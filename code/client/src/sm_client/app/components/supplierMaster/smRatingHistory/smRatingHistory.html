@@ -1,0 +1,220 @@
+<div role="tabpanel" class="tab-pane active" id="tab_ratingHistory">
+    <div id="SMRatingHistoryParentId" class="white-bk" ng-show="!vm.showRatingHistoryDetailView">
+        <div class="row">
+        </div>
+        <tipgrid 
+            gridcontainer="vm.smRatingHistoryGridContainer" 
+            gridconfig="vm.smRatingHistoryGridConfig" 
+            results="vm.smRatingHistoryGridData" 
+            gridcanedit="vm.gridCanEdit"
+            stategenericname= "vm.smRatingHistGenericName"
+            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smRatingHistoryGridContainer]" 
+            lang= "vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate= "vm.saveGridConfigOkClick"
+            deletestate= "vm.onGridConfigDeleteClick"
+            pagescope= "vm">
+        </tipgrid>
+        <div style="clear: both;"></div>
+        <!-- Detail button is not required, navigate to process monthly screen instead   -->
+        <!-- <div class="margin-betn-panels">
+            <div class="fixed-footer-button">
+                <div class="div-display-inline">
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.switchDetailView()" ng-disabled="vm.isSmRatingViewOnly">Detail</button>
+                </div>
+            </div>
+        </div> -->
+    </div>
+
+    <!-- <tipadminuidrawer sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
+
+    <div id="SMRatingHistoryDetailParentId" class="white-bk" ng-show="vm.showRatingHistoryDetailView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.showRatingHistoryDetailView" ng-model="vm.historyHeader">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible" ng-if="element.isVisible" ng-repeat="element in vm.historyHeader">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+
+        <div class="panel-group" id="accordionReceiver">
+            <div class="row margin-betn-panels">
+                <div class="col-sm-12">
+                    <div class="panel panel-default panel-border" id="panelReceiving">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapseReceiving" class="collapsed">{{vm.vari[0].RECEIVING}}</a>
+                            </h4>
+                        </div>
+                        <div id="collapseReceiving" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiDeliveryPiecesView" ng-model="vm.riDeliveryPieces">
+                                        <div>
+                                            <label>{{vm.vari[0].DELIVERY}}</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riDeliveryPieces">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                        <div style="clear: both;"></div>
+                                    </div>
+                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiDeliveryLotsView" ng-model="vm.riDeliveryLots">
+                                        <div>
+                                            <label></label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riDeliveryLots">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiQualityPiecesView" ng-model="vm.riQualityPieces">
+                                        <div>
+                                            <label>{{vm.vari[0].QUALITY}}</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riQualityPieces">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiQualityLotsView" ng-model="vm.riQualityLots">
+                                        <div>
+                                            <label></label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riQualityLots">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-group" id="accordionNCCA">
+            <div class="row margin-betn-panels">
+                <div class="col-sm-12">
+                    <div class="panel panel-default panel-border" id="panelNCCA">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapseNCCA" class="collapsed">{{vm.vari[0].NCCA}}</a>
+                            </h4>
+                        </div>
+                        <div id="collapseNCCA" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsNcRatingView" ng-model="vm.ncRating">
+                                        <div>
+                                            <label>{{vm.vari[0].NONCONFORMANCE}}</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ncRating">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                        <div style="clear: both;"></div>
+                                    </div>
+                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsCaRatingView" ng-model="vm.caRating">
+                                        <div>
+                                            <label>{{vm.vari[0].CORRECTIVE_ACTION}}
+                                            </label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.caRating">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-group" id="accordionPO">
+            <div class="row margin-betn-panels">
+                <div class="col-sm-12">
+                    <div class="panel panel-default panel-border" id="panelPO">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapsePO" class="collapsed">{{vm.vari[0].PO}}</a>
+                            </h4>
+                        </div>
+                        <div id="collapsePO" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsPoQuantityView" ng-model="vm.poRatingQty">
+                                        <div>
+                                            <label>{{vm.vari[0].PO_DELIVERY}}</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.poRatingQty">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsPoPercentageView" ng-model="vm.poRatingPct">
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.poRatingPct">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-group" id="accordionBlended">
+            <div class="row margin-betn-panels">
+                <div class="col-sm-12 ">
+                    <div class="panel panel-default panel-border" id="panelBlended">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-target="#collapseBlended" class="collapsed">{{vm.vari[0].BLENDED_RATING}}</a>
+                            </h4>
+                        </div>
+                        <div id="collapseBlended" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="tipitem col-md-12" ui-sortable="vm.sortableOptionsIndividualView" ng-model="vm.individualView">
+                                        <div>
+                                            <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-6 col-md-3" ng-repeat="element in vm.individualView">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                        <div style="clear: both;"></div>
+                                    </div>
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingOverallView" ng-model="vm.ratingOverall">
+                                        <div>
+                                            <label>{{vm.vari[0].BLENDED_RATING}}</label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ratingOverall">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingDeliveryView" ng-model="vm.ratingDelivery">
+                                        <div>
+                                            <label></label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ratingDelivery">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingQualityView" ng-model="vm.ratingQuality">
+                                        <div>
+                                            <label></label>
+                                        </div>
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ratingQuality">
+                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="fixed-footer-button">
+            <div class="div-display-inline">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.switchDetailView()"  ng-disabled="vm.isSmRatingViewOnly"><!--{{vm.vari[0].Apply}}-->Close</button>
+            </div>
+        </div>
+    </div>
+</div>

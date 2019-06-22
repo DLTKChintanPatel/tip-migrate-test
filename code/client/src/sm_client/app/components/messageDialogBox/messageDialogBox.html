@@ -1,0 +1,14 @@
+<div class="modal-content">
+    <div class="modal-header" ng-if="vm.modalHeader">
+        <h4 class="modal-title">{{vm.modalHeader}}</h4>
+    </div>
+    <div class="modal-body" style="white-space:pre-line;">
+        {{vm.message}}
+    </div>
+    <div class="modal-footer">
+        <button type="button" ng-if="vm.showNo" class="btn btn-primary" ng-click="vm.cancel('NO')" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+        <button type="button" ng-if="vm.showYes" class="btn btn-primary" ng-enter="vm.ok('YES')" ng-click="vm.ok('YES')" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+        <button type="button" ng-if="vm.showCancel" class="btn btn-primary" ng-click="vm.cancel('CANCEL')" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vm.vari[0].CANCEL}}</div></button>
+        <button type="button" ng-if="vm.showOk" class="btn btn-primary" ng-enter="vm.ok('OK')" ng-click="vm.ok('OK')" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+    </div>
+</div>

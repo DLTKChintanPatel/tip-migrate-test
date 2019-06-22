@@ -1,0 +1,596 @@
+
+<div id="offlineAuditParentId" class="white-bk">
+    <div  id="offline">
+            <div class="row">
+                <div id="type" class="col-xs-2">
+                    <img src="images/default.png" alt="logo" class="img-responsive">
+                    <b>Audit Type: Supplier</b>
+                </div>
+                <div  class="col-xs-3"></div>
+                <div  class="col-xs-2">
+                    <b>Supplier Audit Report</b>
+                    <select class="form-control update-view" id="amsn">
+                        <option id="selectamsn">Select Sequence Number</option>
+                    </select>
+                    </div>
+                <div  class="col-xs-2"></div>
+                <div id="businessUnit"  class="col-xs-2"><b>Business Unit:</b></div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center"><b>Supplier Information</b></div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-3 col-xs-3">
+                            <p id="supplierInformationSupplier">Supplier</p>
+                            <p id="supplierInformationAdd1">Supplier Address</p>
+                        </div>
+                        <div class="col-md-3 col-xs-3" >
+                            <b>Rating</b>
+                            <p>Current Month</p>
+                            <p>3 Month Average</p>
+                            <p>6 Month Average</p>
+                            <p>12 Month Average</p>
+                        </div>
+                        <div class="col-md-3 col-xs-3">
+                            <b>Quality</b>
+                            <p id="supplierInfomationRating"></p>
+                            <p id="supplierInfomationRating3"></p>
+                            <p id="supplierInfomationRating6"></p>
+                            <p id="supplierInfomationRating12"></p>
+                        </div>
+                        <div class="col-md-3 col-xs-3">
+                            <b>Overall</b>
+                            <p id="supplierInfomationOverall"></p>
+                            <p id="supplierInfomationOverall3"></p>
+                            <p id="supplierInfomationOverall6"></p>
+                            <p id="supplierInfomationOverall12"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center"><b>Audit Identification</b></div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-1"></div>
+                        <div class="col-md-5 col-xs-5">
+                            <div id="IdentificationSummary"><b>Summary:</b> </div>
+                            <div id="IdentificationSupplier"><b>Supplier:</b> </div>
+                            <div id="IdentificationSiteCode"><b>Site Code:</b> </div>
+                            <div id="IdentificationDateAuditDue"><b>Date Audit Due:</b> </div>
+                            <div id="IdentificationDateStarted"><b>Date Started:</b> </div>
+                            <div id="IdentificationDateCompleted"><b>Date Completed:</b> </div>
+                            <div id="IdentificationAuditStatus"><b>Audit Status:</b> </div>
+                            <div id="IdentificationStartedBy"><b>Started By:</b> </div>
+                            <div id="IdentificationRevisitedBy"><b>Revisited By:</b> </div>
+                            <div id="IdentificationDateRevised"><b>Date Revised:</b> </div>
+                            <div id="IdentificationRevision"><b>Revision:</b> </div>
+                            <div id="IdentificationDateApproved"><b>Date Approved:</b> </div>
+                            <div id="IdentificationApprovedBy"><b>Approved By:</b> </div>
+                        </div>
+                        <div class="col-md-5 col-xs-5">
+                            <div id="IdentificationLocationCode"><b>Location Code:</b> </div>
+                            <div id="IdentificationLocationDescription"><b>Location Description:</b> </div> 
+                            <div id="IdentificationFactoryCode"><b>Factory Code:</b> </div>
+                            <div id="IdentificationFactoryDesc"><b>Factory Desc:</b> </div>
+                            <div id="IdentificationProgramCode"><b>ProgramCode:</b> </div>
+                            <div id="IdentificationAssignedTo"><b>Assigned To:</b> </div>
+                            <div id="IdentificationToBeAudited"><b>To Be Audited:</b> </div>
+                            <div id="IdentificationCustomer"><b>Customer:</b> </div>
+                        </div>
+                        <div class="col-md-1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Audit Objectives</div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-2"></div>
+                        <div id="AuditObjectives" class="col-md-8"></div>
+                        <div class="col-md-2"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="processListVisible"class="panel panel-default">
+                <div class="panel-heading text-center">Process Code List</div>
+                <div class="panel-body">
+                    <table class="table">
+                        <thread>
+                            <tr>
+                                <th>Process Code</th>
+                                <th>Description</th>
+                                <th>Originating Business Unit</th>
+                            </tr>
+                        </thread>
+                        <tbody id="processList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="commodityListVisible"class="panel panel-default">
+                <div class="panel-heading text-center">Commodity Code List</div>
+                <div class="panel-body">
+                    <table class="table">
+                        <thread>
+                            <tr>
+                                <th>Commodity Code</th>
+                                <th>Description</th>
+                                <th>Originating Business Unit</th>
+                            </tr>
+                        </thread>
+                        <tbody id="commodityList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="partNumberListVisible"class="panel panel-default">
+                <div class="panel-heading text-center">Part Number List</div>
+                <div class="panel-body">
+                    <table class="table">
+                        <thread>
+                            <tr>
+                                <th>Part Number</th>
+                                <th>Description</th>
+                                <th>Originating Business Unit</th>
+                            </tr>
+                        </thread>
+                        <tbody id="partNumberList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="partGroupListVisible"class="panel panel-default">
+                <div class="panel-heading text-center">Part Group List</div>
+                <div class="panel-body">
+                    <table class="table">
+                        <thread>
+                            <tr>
+                                <th>Part Group</th>
+                                <th>Description</th>
+                                <th>Originating Business Unit</th>
+                            </tr>
+                        </thread>
+                        <tbody id="partGroupList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Criteria Codes</div>
+                <div class="panel-body">
+                    <table class="table" id="criteriaTable">
+                        <thread>
+                            <tr>
+                                <th>Criteria Code</th>
+                                <th>Description</th>
+                                <th>Minimum</th>
+                                <th>Maximum</th>
+                                <th>Weight</th>
+                                <th>Score</th>
+                                <th>Weighted Score</th>
+                                <th>Pass or Fail</th>
+                                <th>CA Required</th>
+                                <th>Criteria Status</th>
+                                <th>CA Number</th>
+                            </tr>
+                        </thread>
+                        <tbody id="criteriaCodes">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Criteria Instructions</div>
+                <div class="panel-body" id="criteriaInstructions">
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Criteria Results</div>
+                <div class="panel-body">
+                    <textarea style="width:100%;" rows="5" id="criteriaResults"></textarea>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Audit Tools</div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-1">,</div> 
+                        <div class="col-md-5 col-xs-5">
+                            <div id="auditToolsTotalPossibleScore"><b>Total Possible Score:</b></div>
+                            <div id="auditToolsTotalScore"><b>Total Score:</b></div>
+                            <div id="auditToolsTotalWeightedScore"><b>Total Weighted Score:</b></div>
+                            <div id="auditToolsPerMaxScore"><b>% of Max Weighted Score:</b></div>
+                            <div id="auditToolsTotalPassed"><b>Total Passed:</b></div>
+                            <div id="auditToolsTotalFailed"><b>Total Failed:</b></div>
+                            <div id="auditToolsPerQualityPassed"><b>% of Quality Passed:</b></div>
+                        </div>
+                        <div class="col-md-5 col-xs-5">
+                            <div id="auditToolsDateStarted"><b>Date Started:</b></div>
+                            <div id="auditToolsPerformedBy"><b>Performed By:</b></div>
+                            <div id="auditToolsDateCompleted"><b>Date Completed:</b></div>
+                            <div id="auditToolsCompletedBy"><b>Completed By:</b></div>
+                            <div id="auditToolsAuditApproved"><b>Audit Approved:</b></div>
+                            <div id="auditToolsApproved By"><b>Approved By:</b></div>
+                            <div id="auditToolsDateApproved"><b>Date Approved:</b></div>
+                        </div>
+                        <div class="col-md-1">,</div> 
+                     </div>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Auditor's Remarks</div>
+                <div class="panel-body">
+                    <textarea style="width:100%;" rows="5" id="auditRemarks"></textarea>
+                </div>
+            </div>
+            <script>
+               
+               
+                
+                var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+                window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+                window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+
+                var openType =indexedDB.open("offlineAudit",1);
+                var tableRow = null;
+
+                openType.onsuccess = function(e){
+                    var db = e.target.result;
+                    var tx = db.transaction("offlineAudit", "readwrite");
+                    var store = tx.objectStore("offlineAudit");
+
+                    var request = store.getAll();
+                    request.onsuccess = function(e){
+                        var amsn = request.result;
+                        for(var i=0;i<amsn.length;i++){
+                            $('#amsn').append('<option>' + amsn[i] + '</option>');
+                        }
+                        
+                    }
+                    
+                }
+
+                    $('.form-control.update-view').on('change', function(){
+                    var selected = $(this).find("option:selected").val();
+                    if(tableRow != null){
+                        saveCriteriaRow(tableRow);
+                    }
+                    tableRow = null;
+                    $('#selectAudit').hide();
+                    openCriteria();
+                    openIdentification();
+                    openAuditRemarks();
+                
+                    });
+
+
+                $("#criteriaTable").on('click', '.clickable-row',function(e){
+                    $(this).addClass('active').siblings().removeClass('active');
+                    var target = e.currentTarget.id;
+                    if(tableRow != null){
+                        saveCriteriaRow(tableRow);
+                        
+                    }
+                    fillMemoText(target);
+                    tableRow = target;
+                    
+                });
+
+                function fillMemoText(id){
+                    amsn = $('#amsn').val()
+                    var temp = indexedDB.open(amsn,1);
+                    temp.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(amsn, "readwrite");
+                        var store = tx.objectStore(amsn);
+                    
+                        
+                        
+
+                        var getCriteria = store.get("criteria");
+                        getCriteria.onsuccess = function(){
+
+                            key = getCriteria.result.criteriaDetailsResponseListDTO[id].amResult.resultMtsn;
+                            $('#criteriaInstructions').text("");
+                            $('#criteriaResults').val("");
+                            $('#criteriaInstructions').text(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.instructionText);
+                            $('#criteriaResults').val(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.resultText);
+                        }
+                        
+                            
+                    }
+
+                }
+
+                function isNull(record)
+                {
+                    if (record == null){
+                        return " ";
+                    }
+                    else{                           
+                        return record;
+                    }
+                    
+                }
+
+                function cancelAudit(){
+
+                    amsn = $('#amsn').val()
+
+                    if(amsn != "Select Sequence Number"){
+                
+                        $("#cancelButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
+
+                        var DBDeleteRequest = indexedDB.deleteDatabase(amsn,1);
+                        
+                        var openType =indexedDB.open("offlineAudit",1);
+
+                        openType.onsuccess = function(e){
+                            var db = e.target.result;
+                            var tx = db.transaction("offlineAudit", "readwrite");
+                            var store = tx.objectStore("offlineAudit");
+                            var DBKeyDelete = store.delete(parseInt(amsn));
+                            
+                        }
+                    }
+                    
+
+                }
+
+                function saveAudit(){
+            
+                    amsn = $('#amsn').val()
+                    if(amsn != "Select Sequence Number"){
+                        $("#saveButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
+                        var open = indexedDB.open(amsn,1);
+
+                        open.onsuccess = function(e) {
+                            var db = e.target.result;
+                            var tx = db.transaction(amsn, "readwrite");
+                            var store = tx.objectStore(amsn);
+                        
+                            var getCriteria = store.get("criteria");
+
+                            getCriteria.onsuccess = function(){
+                                if(tableRow != null){
+                                    saveCriteriaRow(tableRow);
+                                }
+                            }
+
+                            var getRemarks = store.get("auditRemarks");
+                            
+                            getRemarks.onsuccess = function(){
+                                data = getRemarks.result;
+                                data = $("#auditRemarks").val();
+                                var updateRemarks = store.put(data,"auditRemarks");
+                            }
+                        }
+                    }
+                }
+
+                function saveCriteriaRow(row){
+
+                    amsn = $('#amsn').val();
+                    var open = indexedDB.open(amsn,1);
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(amsn, "readwrite");
+                        var store = tx.objectStore(amsn);
+                    
+                        var getCriteria = store.get("criteria");
+
+                        getCriteria.onsuccess = function(){
+                            var criteriaData =  getCriteria.result;
+                            criteriaData.criteriaDetailsResponseListDTO[row].amResult.pfCode = $('#passFail'+row).val();
+                            criteriaData.criteriaDetailsResponseListDTO[row].memo.resultText = $('#criteriaResults').val();
+                            var updatePassFail = store.put(criteriaData,"criteria");
+                        }
+                    }
+
+                }
+                function openAuditRemarks(){
+                    var amsn = $('#amsn').val();
+                    var open = indexedDB.open(amsn,1);
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(amsn, "readwrite");
+                        var store = tx.objectStore(amsn)
+
+                        var getRemarks = store.get("auditRemarks");
+                        
+                        getRemarks.onsuccess = function(){
+
+                            $('#auditRemarks').text(getRemarks.result);
+                        }
+                        
+
+                    }   
+                }
+
+                function openCriteria(){
+
+                    var amsn = $('#amsn').val();
+                    var open = indexedDB.open(amsn,1);
+                    $('#criteriaCodes').empty();
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(amsn, "readwrite");
+                        var store = tx.objectStore(amsn)
+
+                        var getCriteria = store.get("criteria");
+
+                        getCriteria.onsuccess = function(){
+
+                            $("#auditToolsTotalPossibleScore").html('<b>Total Possible Score: </b>' + isNull(getCriteria.result.auditRecord.totalPossible));
+                            $("#auditToolsTotalScore").html('<b>Total Score: </b>' + isNull(getCriteria.result.auditRecord.totalScore));
+                            $("#auditToolsTotalWeightedScore").html('<b>Total Weighted Score: </b>' + isNull(getCriteria.result.auditRecord.totalWeighted));
+                            $("#auditToolsPerMaxScore").html('<b>% of Max Weighted Score: </b>' + isNull(getCriteria.result.auditRecord.pcntMaxWeighted));
+                            $("#auditToolsTotalPassed").html('<b>Total Passed: </b>' + isNull(getCriteria.result.auditRecord.totalPassed));
+                            $("#auditToolsTotalFailed").html('<b>Total Failed: </b>' + isNull(getCriteria.result.auditRecord.totalFailed));
+                            $("#auditToolsPerQualityPassed").html('<b>% of Quality Passed: </b>' + isNull(getCriteria.result.auditRecord.pcntPassed));
+                            
+                            $("#auditToolsDateStarted").html('<b>Date Started: </b>' + isNull(getCriteria.result.auditRecord.dateStarted));
+                            $("#auditToolsPerformedBy").html('<b>Performed By :</b>' + isNull(getCriteria.result.auditRecord.whoModified));
+                            $("#auditToolsDateCompleted").html('<b>Date Completed: </b>' + isNull(getCriteria.result.auditRecord.dateCompleted));
+                            $("#auditToolsCompletedBy").html('<b>Completed By :</b>' + isNull(getCriteria.result.auditRecord.completedByName));
+                            $("#auditToolsAuditApproved").html('<b>Audit Approved: </b>' + isNull(getCriteria.result.auditRecord.auditApproved));
+                            $("#auditToolsApproved").html('<b>Approved By: </b>' + isNull(getCriteria.result.auditRecord.whoApproved));
+                            $("#auditToolsDateApproved").html('<b>Date Approved: </b>' + isNull(getCriteria.result.auditRecord.dateApproved));
+
+
+                            if(getCriteria.result.criteriaDetailsResponseListDTO.length > 0){
+                                for (var i=0;i<getCriteria.result.criteriaDetailsResponseListDTO.length;i++){
+                                    $('#criteriaCodes').append('<tr class="clickable-row" id='+i+'><td>'+ getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critCode +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].critDesc) +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].minScore) +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].maxScore) +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].weight) +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.score) +
+                                    '</td><td>'+ ' ' +
+                                    '</td><td>'+ '<select id="passFail'+i+'" class="form-control update-view"></select>' +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caRequired) +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.operationStatus) +
+                                    '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caNumber) +
+                                    '</td></tr>');
+                                }
+                                for(var a=0;a< $('#criteriaCodes tr').length;a++){
+                                    for(var i=0;i<getCriteria.result.passFailCodesListDTO.length;i++){
+                                        $('#passFail'+a).append('<option>'+ getCriteria.result.passFailCodesListDTO[i].pfCode +'</option>'); 
+                                    }
+
+                                    $('#passFail'+a).val(getCriteria.result.criteriaDetailsResponseListDTO[a].amResult.pfCode);
+                                
+                                }
+                                var tableLength = $('#criteriaCodes').length;
+                                if(tableLength >= 1){
+                                    $('#0').addClass('active').siblings().removeClass('active');
+                                    fillMemoText(0);
+                                }
+                            }
+                            
+                        }
+                    }
+
+                    return;
+
+                }
+
+                function openIdentification(){
+
+                    var amsn = $('#amsn').val();
+                    var open = indexedDB.open(amsn,1);
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(amsn, "readwrite");
+                        var store = tx.objectStore(amsn)
+
+                        var getIdentification = store.get("identification");
+
+                        getIdentification.onsuccess = function(){
+
+                            $("#businessUnit").html('<b>Business Unit: </b>' + isNull(getIdentification.result.amRecord.businessUnit));
+
+                            $("#supplierInformationSupplier").html(isNull(getIdentification.result.amRecord.supplier));
+                            $("#supplierInformationAdd1").html(isNull(getIdentification.result.amRecord.Add1));
+                            $("#supplierInfomationRating").html(isNull(getIdentification.result.amRecord.voverall));
+                            $("#supplierInfomationRating3").html(isNull(getIdentification.result.amRecord.voverall3));
+                            $("#supplierInfomationRating6").html(isNull(getIdentification.result.amRecord.voverall6));
+                            $("#supplierInfomationRating12").html(isNull(getIdentification.result.amRecord.voverall12));
+                            $("#supplierInfomationOverall").html(isNull(getIdentification.result.amRecord.vquality));
+                            $("#supplierInfomationOverall3").html(isNull(getIdentification.result.amRecord.vquality3));
+                            $("#supplierInfomationOverall6").html(isNull(getIdentification.result.amRecord.vquality6));
+                            $("#supplierInfomationOverall12").html(isNull(getIdentification.result.amRecord.vquality12));
+
+                            $("#IdentificationSummary").html('<b>Summary: </b>' + isNull(getIdentification.result.amRecord.summary));
+                            $("#IdentificationSupplier").html('<b>Supplier: </b>' + isNull(getIdentification.result.amRecord.supplier));
+                            $("#IdentificationSiteCode").html('<b>Site Code: </b>' + isNull(getIdentification.result.amRecord.siteCode));
+                            $("#IdentificationDateAuditDue").html('<b>Date Audit Due: </b>' + isNull(getIdentification.result.amRecord.dateComplete));
+                            $("#IdentificationDateStarted").html('<b>Date Started: </b>' + isNull(getIdentification.result.amRecord.dateStarted));
+                            $("#IdentificationDateCompleted").html('<b>Date Completed: </b>' + isNull(getIdentification.result.amRecord.dateCompleted));
+                            $("#IdentificationAuditStatus").html('<b>Audit Status: </b>' + isNull(getIdentification.result.amRecord.auditStatus));
+                            $("#IdentificationStartedBy").html('<b>Started By: </b>' + isNull(getIdentification.result.amRecord.startedBy));
+                            $("#IdentificationRevisitedBy").html('<b>Revisited By: </b>' + isNull(getIdentification.result.amRecord.whoModified));
+                            $("#IdentificationDateRevised").html('<b>Date Revised: </b>' + isNull(getIdentification.result.amRecord.dateModified));
+                            $("#IdentificationRevision").html('<b>Revision:</b>' + isNull(getIdentification.result.amRecord.revision));
+                            $("#IdentificationDateApproved").html('<b>Date Approved: </b>' + isNull(getIdentification.result.amRecord.dateApproved));
+                            $("#IdentificationApprovedBy").html('<b>Approved By: </b>' + isNull(getIdentification.result.amRecord.whoApproved));
+
+                            $("#IdentificationLocationCode").html('<b>Location Code: </b>' + isNull(getIdentification.result.amRecord.location));
+                            $("#IdentificationLocationDescription").html("<b>Location Description: </b>" + isNull(getIdentification.result.amRecord.locateCodeDesc));
+                            $("#IdentificationFactoryCode").html('<b>Factory Code: </b>' + isNull(getIdentification.result.amRecord.factoryCode));
+                            $("#IdentificationFactoryDesc").html("<b>Factory Desc: </b>" + isNull(getIdentification.result.amRecord.factoryDesc));
+                            $("#IdentificationProgramCode").html('<b>ProgramCode: </b>' + isNull(getIdentification.result.amRecord.programCode));
+                            $("#IdentificationAssignedTo").html('<b>Assigned To: </b>' + isNull(getIdentification.result.amRecord.assignedTo));
+                            $("#IdentificationToBeAudited").html('<b>To Be Audited: </b>' + isNull(getIdentification.result.amRecord.toBeAudited));
+                            $("#IdentificationCustomer").html('<b>Customer: </b>' + isNull(getIdentification.result.amRecord.customerNumber));
+                            
+                            //Audit Objective
+                            $("#AuditObjectives").append(isNull(getIdentification.result.objCommentText));
+
+                            //Process Code List
+                            $('#processList').empty();
+                            if(getIdentification.result.procCodeTabVisible == false){
+                                $("#processListVisible").hide();
+                            }
+                        
+                            for (var i=0;i<getIdentification.result.amAuditToProcTabDTO.length;i++){
+                                $('#processList').append('<tr><td> '+getIdentification.result.amAuditToProcTabDTO[i].processCode+'</td><td>'+getIdentification.result.amAuditToProcTabDTO[i].description+'</td><td>'+getIdentification.result.amAuditToProcTabDTO[i].businessUnit+'</td></tr>');
+                            }
+
+                            //commodityList
+                            $('#commodityList').empty();
+                            if(getIdentification.result.commCodeTabVisible == false){
+                                $("#commodityListVisible").hide();
+                            }
+
+                            for (var i=0;i<getIdentification.result.amAuditToCommCodeTabDTO.length;i++){
+                                $('#commodityList').append('<tr><td> '+getIdentification.result.amAuditToCommCodeTabDTO[i].commRefNum+'</td><td>'+getIdentification.result.amAuditToCommCodeTabDTO[i].description+'</td><td>'+getIdentification.result.amAuditToCommCodeTabDTO[i].businessUnit+'</td></tr>');
+                            }
+
+                            //partNumberList
+                                $('#partNumberList').empty();
+                            if(getIdentification.result.partNumTabVisible == false){
+                                $("#partNumberListVisible").hide();
+                            }
+
+                            for (var i=0;i<getIdentification.result.amAuditToPartNumTabDTO.length;i++){
+                                $('#partNumberList').append('<tr><td> '+getIdentification.result.amAuditToPartNumTabDTO[i].partNumber+'</td><td>'+getIdentification.result.amAuditToPartNumTabDTO[i].description+'</td><td>'+getIdentification.result.amAuditToPartNumTabDTO[i].businessUnit+'</td></tr>');
+                            }
+
+                            //partGroupList
+                            $('#partGroupList').empty();
+                            if(getIdentification.result.partGroupTabVisible == false){
+                                $("#partGroupList").hide();
+                            }
+
+                            for (var i=0;i<getIdentification.result.amAuditToPgrpTabDTO.length;i++){
+                                $('#partGroupList').append('<tr><td> '+getIdentification.result.amAuditToPgrpTabDTO[i].partGroup+'</td><td>'+getIdentification.result.amAuditToPgrpTabDTO[i].description+'</td><td>'+getIdentification.result.amAuditToPgrpTabDTO[i].businessUnit+'</td></tr>');
+                            }
+                            
+                        }
+                    }
+
+                    return;
+
+                }
+                
+
+            </script>
+        <div class="fixed-footer-button">
+            <div class="div-display-inline"> 
+                <button id="cancelButton" class="btn btn-primary btn-md" type="button" name="button" onclick="cancelAudit()" ng-click="vm.cancelAudit()">Cancel</button>
+            </div>
+            <div class="div-display-inline" style="margin-left:15px">
+                <button id="saveButton" class="btn btn-primary btn-md" type="button" name="button" onclick="saveAudit()" ng-click="vm.saveAudit()">Save</button>
+            </div>
+        </div>
+        </div> 
+    </div>
+

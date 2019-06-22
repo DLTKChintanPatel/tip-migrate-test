@@ -36,7 +36,6 @@ public class TC001_01 extends ApplicationKeywords{
 		
 		//WR-V-35484-0001.01
 		//WR-V-35484-0001.21
-		testStepInfo("WR-V-35484-0001.01 & WR-V-35484-0001.21");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -45,7 +44,6 @@ public class TC001_01 extends ApplicationKeywords{
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
@@ -54,7 +52,6 @@ public class TC001_01 extends ApplicationKeywords{
 		
 		
 		//WR-V-35484-0001.03
-		testStepInfo("WR-V-35484-0001.03");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -63,7 +60,6 @@ public class TC001_01 extends ApplicationKeywords{
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
@@ -71,7 +67,6 @@ public class TC001_01 extends ApplicationKeywords{
 		administration.verifyACTabMayPresent("Login ID");
 
 		//WR-V-35484-0001.02
-		testStepInfo("WR-V-35484-0001.02");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -80,18 +75,16 @@ public class TC001_01 extends ApplicationKeywords{
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Login ID");
+		administration.verifyACTabMayPresent("Approval Group");
 		clickOnTab("Login ID");	
 		administration.verifyInputFieldisDisplayed("Login ID");
 		
 		
 		//WR-V-35484-0001.09
-		testStepInfo("WR-V-35484-0001.09");
 		//TODO: Verify that this test is accurate; it seems that even if the setting this is tested is NOT set to "Full Access", the user can still edit the whole page on the Logins tab
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
@@ -106,43 +99,33 @@ public class TC001_01 extends ApplicationKeywords{
 		clickOnButton("Ok");
 		administration.clickOnApprovalGroupFindFormRadioButton("Full Access");
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayPresent("Login ID");
+		administration.verifyACTabMayPresent("Approval Group");
 		clickOnAccessControlTab("Login ID");	
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Default Business Unit", bu, "accessControlLoginIdListGridContainer");
 		clickOnTab("Logins");
 		administration.verifyInputFieldEnabled("Email");
 		clickOnButton("Cancel");
-		
 		//WR-V-35484-0001.10
-		testStepInfo("WR-V-35484-0001.10");
 		//TODO: Verify this test is accurate; may need to check a different field
 		clickOnTab("Current Business Unit");
 		administration.verifyInputFieldEnabled("Title / Occupation");
-		
 		//WR-V-35484-0001.12
-		testStepInfo("WR-V-35484-0001.12");
 		clickOnTab("Project Access");
 		administration.verifyInputFieldEnabled("Project Access");
-		
 		//WR-V-35484-0001.13
-		testStepInfo("WR-V-35484-0001.13");
 		clickOnTab("Security Group List");
 		administration.verifyButtonIsEnabled("reporting", "New");
 		clickOnButton("Cancel");
-		
 		//WR-V-35484-0001.17
-		testStepInfo("WR-V-35484-0001.17");
 		clickOnTab("Supplier Access");
 		administration.verifyButtonIsEnabled("reporting", "New");
 		
 		//WR-V-35484-0001.18
-		testStepInfo("WR-V-35484-0001.18");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
@@ -171,7 +154,6 @@ public class TC001_01 extends ApplicationKeywords{
 		administration.verifyButtonIsEnabled("reporting", "New");
 		
 		//WR-V-35484-0001.22
-		testStepInfo("WR-V-35484-0001.22");
 		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");

@@ -45,16 +45,15 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
-		waitTime(2);
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("AM Login ID Relation");
 
 		//To delete all existing Rows	
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+		//administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
 
 		//WR-V-35484-0330.01
 		testStepInfo("WR-V-35484-0330.01");
-		//administration.verifyDataIsAlreadyExist("Login ID", loginID2, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
+		administration.verifyDataIsAlreadyExist("Login ID", loginID2, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		administration.verifyGridMayPresent("tab_secGrpToNcType");
 
 
@@ -71,15 +70,10 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		administration.clickOnApprovalGroupExistingRow("Login Id", loginID2, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-	//	accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
+		accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
 		verifyRecordIsInserted("Login ID", loginID2, "gridListContainer");
 
-		//WR-V-35484-0330.19
-		testStepInfo("WR-V-35484-0330.19");
-		administration.clickOnelipseIcon("Login ID", "right");
-		administration.verifyDataMayPresentinElipse("Login ID",loginId);
-		waitTime(2);
-		administration.clickonElipseOkButton("OK");
+
 
 		//WR-V-35484-0330.03
 		testStepInfo("WR-V-35484-0330.03");
@@ -125,7 +119,7 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		//WR-V-35484-0330.09
 		testStepInfo("WR-V-35484-0330.09");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary AM Email Recipient");
-		clickOnConfigurationButton("Save", "tab_secGrpToNcType");
+
 		//WR-V-35484-0330.05
 		testStepInfo("WR-V-35484-0330.05");
 		administration.clickOnExistingColumn("gridListContainer","Login ID",loginIdwithMailID);
@@ -139,11 +133,10 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIDMissingEmail);
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupExistingRow("Login Id", loginIDMissingEmail, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		//accessControl.verifyModalWindowIsDisplayed();
-		administration.verifyEmailIdMayNotHave("Ok","Cancel","amLoginIdRelationWarningModal");
+		accessControl.verifyModalWindowIsDisplayed();
+		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		
 		//accessControl.verifyModalWindowText("Login ID "+loginIDMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
@@ -155,6 +148,21 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0330.13");
 		administration.verifyButtonisDisplayed("Insert Multiple");
 
+
+		//TODO: WR-V-35484-0330.14
+		testStepInfo("WR-V-35484-0330.14");
+		administration.clickonGridButton("tab_secGrpToNcType","Insert Multiple");
+		administration.verifyFindFormPresent("findLoginIdQuery");
+		clickOnButton("Query");
+		administration.clickOnfindFormCheckBox("Select all");
+		administration.clickOnfindFormCheckBox("Select all");
+		administration.selectMultipleFindFormdata("findLoginIdQueryResult","Login Id",multipleLoginId,"findLoginIdQueryResult");
+		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
+		administration.verifyApprovedGroupGridData("Login ID", multipleLoginId);
+
+		//To delete all existing Rows	
+		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");
+
 		//WR-V-35484-0330.22
 		testStepInfo("WR-V-35484-0330.22");
 		testStepInfo("partial verification only. The 'AM Login ID Relation' sub-tab shall validate inserted Login ID's are configured to receive email notifications via the Login ID");
@@ -163,40 +171,20 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", loginIDMissingEmail);
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupExistingRow("Login Id", loginIDMissingEmail, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		//accessControl.verifyModalWindowIsDisplayed();
-		administration.verifyEmailIdMayNotHave("Ok","Cancel","amLoginIdRelationWarningModal");
+		accessControl.verifyModalWindowIsDisplayed();
+		administration.verifyEmailIdMayNotHave("Ok","Cancel","ncLoginIdRelationWarningModal");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
-		waitTime(2);
 		/*accessControl.verifyModalWindowText("Login ID "+loginIDMissingEmail+" does not have a corresponding email address in Login ID Setup. This user will not receive email notifications until this is corrected.");
 		clickOnButton("Ok");*/
 		//Not sure if we need below line of code for this test or not...
 		//accessControl.clickonConfigurationButton("tab_secGrpToNcType", "Cancel");
 
 
-		//WR-V-35484-0330.14
-		testStepInfo("WR-V-35484-0330.14");
-		administration.clickonGridButton("tab_secGrpToNcType","Insert Multiple");
-		administration.verifyFindFormPresent("findLoginIdQuery");
-		accessControl.enterQueryDetailsofProjectAccess("Login ID", "");
-		clickOnButton("Query");
-		administration.clickOnfindFormCheckBox("Select all");
-		administration.clickOnfindFormCheckBox("Select all");
-		waitTime(2);
-		administration.clickOnFindFormelipseIcon("Login Id", "right");
-		administration.enterDatainElipseForm("indium,indium1");
-		waitTime(2);
-		administration.clickOnfindFormCheckBox("Select all");
-		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
-		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		administration.verifyApprovedGroupGridData("Login ID", "indium,indium1");
-
 
 		//WR-V-35484-0330.23
 		testStepInfo("WR-V-35484-0330.23");
-		
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login ID");
 		accessControl.enterQueryDetailsofProjectAccess("Login ID", inactiveLoginId);
@@ -205,8 +193,7 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Cancel");
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
-		//To delete all existing Rows	
-		administration.deleteApprovalGroupExistingGridRow("Login ID","tab_secGrpToNcType", "Delete","Delete Record","Yes");		
+		
 		
 		//WR-V-35484-0310.10 - Possibly Out of Scope
 		//WR-V-35484-0310.12 - Possibly Out of Scope

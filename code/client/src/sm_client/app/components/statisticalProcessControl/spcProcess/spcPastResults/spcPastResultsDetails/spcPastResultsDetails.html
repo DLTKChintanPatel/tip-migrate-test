@@ -1,0 +1,252 @@
+  <div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-6" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
+            <div id="xbarChart"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="xbarSigmaZones" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="xbarChartExpand" ng-click="vm.toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
+            <div id="histogramChart"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <label>{{vm.vari[0].CP}}</label>: {{vm.cp}} <label>{{vm.vari[0].CPK}}</label>: {{vm.cpk}} <button type="button" class="btn btn-default" id="histogramChartExpand" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.xbarChartIsExpanded">
+            <div id="xbarChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-primary" id="xbarChartShrink" ng-click="vm.toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.histogramChartIsExpanded">
+            <div id="histogramChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <label>{{vm.vari[0].CP}}</label>: {{vm.cp}} <label>{{vm.vari[0].CPK}}</label>: {{vm.cpk}} <button type="button" class="btn btn-primary" id="histogramChartShrink" ng-click="vm.toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.rangeChartIsExpanded">
+            <div id="rangeChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-primary" id="rangeChartShrink" ng-click="vm.toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" ng-show="vm.runChartIsExpanded">
+            <div id="runChartExpanded"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-primary" id="runChartShrink" ng-click="vm.toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
+        <div class="col-sm-6">
+            <div id="rangeChart"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="rangeSigmaZones" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="rangeChartExpand" ng-click="vm.toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div id="runChart"></div>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="runChartExpand" ng-click="vm.toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="pointInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedPointData.workOrder ? vm.selectedPointData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedPointData.operationCode ? vm.selectedPointData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedPointData.partNumber ? vm.selectedPointData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedPointData.machine ? vm.selectedPointData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedPointData.sessionSn ? vm.selectedPointData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedPointData.sessionDate ? vm.selectedPointData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedPointData.employee ? vm.selectedPointData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MEASURE}}</label>: {{vm.selectedPointData.measure != null && vm.selectedPointData.measure != undefined ? vm.selectedPointData.measure : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="xbarSubgroupInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].XBAR}}</label>: {{vm.selectedSubgroupData.xbar != null && vm.selectedSubgroupData.xbar != undefined ? vm.selectedSubgroupData.xbar : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].XBARBAR}}</label>: {{vm.selectedSubgroupData.xbarBar != null && vm.selectedSubgroupData.xbarBar != undefined ? vm.selectedSubgroupData.xbarBar : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="rangeSubgroupInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RANGE}}</label>: {{vm.selectedSubgroupData.range != null && vm.selectedSubgroupData.range != undefined ? vm.selectedSubgroupData.range : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].RBAR}}</label>: {{vm.selectedSubgroupData.rbar != null && vm.selectedSubgroupData.rbar != undefined ? vm.selectedSubgroupData.rbar : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

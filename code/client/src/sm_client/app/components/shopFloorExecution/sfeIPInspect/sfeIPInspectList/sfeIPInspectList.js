@@ -1,0 +1,40 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../../grid/grid';
+import ipInspectListService from '../../../ipInspect/ipInspectList/ipInspectList.svc';
+
+import controller from '../../../ipInspect/ipInspectList/ipInspectList.controller';
+import template from '../../../ipInspect/ipInspectList/ipInspectList.html!text';
+
+let ipInspectListComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
+
+let ipInspectList = angular.module('sfeipinspectlist', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.shopfloorexecution.sfeipinspect.sfeipinspectlist', {
+                url: '/sfeipinspectlist',
+                template: '<sfeipinspectlist></sfeipinspectlist>'
+            });
+    })
+.directive('sfeipinspectlist', ipInspectListComponent)
+.factory('ipInspectListService', ipInspectListService.factory);
+
+export default ipInspectList;

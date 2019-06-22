@@ -1,0 +1,31 @@
+<!--Change Language Modal-->
+<div class="modal fade" id="selectLang" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;width:325px;">
+        <div class="modal-content ">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <h2>
+                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px">{{vm.vari[0].CHANGE_LANGUAGE}}</div>
+                                </h2>
+                                <div class="changePWDModal" style="height:100px; overflow:hidden">
+                                    <select ng-model="vm.selectedLang" class="form-control" ng-options="lang for lang in vm.languages" style="width:290px; margin-top:20px;"></select>
+                                </div>
+                                <div style="margin-top:10px">
+                                    <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT}}">
+                                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div>
+                                    </button>
+                                    <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelLANG()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

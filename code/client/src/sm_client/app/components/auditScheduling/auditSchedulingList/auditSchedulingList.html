@@ -1,0 +1,68 @@
+<div role="tabpanel" class="tab-pane active" id="tab_auditSchedulingListTab">
+    <div id="AmSchedulingListParentId" class="white-bk">
+        <div>
+            <button class="btn" title="FullLeft"><i class="glyphicon glyphicon-fast-backward noMargin"></i></button>
+            <button class="btn" title="Left"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Right"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="FullRight"><i class="glyphicon glyphicon-fast-forward noMargin"></i></button>
+            <button class="btn" title="New"  ng-click="vm.scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete"> <i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Cancel"> <i class="glyphicon glyphicon-remove noMargin"></i></button>
+        </div>
+        
+        <tipgrid 
+            gridcontainer="vm.gridContainer" 
+            gridconfig="vm.gridConfig" 
+            results="vm.auditScheduleListGridData"
+            stategenericname= "vm.auditScheduleListGenericName"
+            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+            lang= "vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate= "vm.saveGridConfigOkClick"
+            deletestate= "vm.onGridConfigDeleteClick"
+            pagescope= "vm">
+        </tipgrid>
+
+    </div>
+</div>
+
+<!-- AM Type Select -->
+<div class="modal" id="AmTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please Select An AM Type</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.amTypeListGridContainer" gridconfig="vm.amTypeListGridConfig" results="vm.amTypeListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.amTypeSelectOkClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
+
+
+<!-- General warning model -->
+<div class="modal" id="warningMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

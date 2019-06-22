@@ -1,0 +1,89 @@
+<div class="modal" id="trainingManagementModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center"><b> {{ vm.vari[0].TRAININGMANAGEMENT_SETUP }} </b></h5>
+            </div>
+            <div class="modal-body">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"><b> {{vm.vari[0].GENERAL_TM_SETUP}} </b></legend>
+                    <div class="row equal-margin">
+                        <div class="col-md-12">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.trainingManagement.modSpecificMotd"></div>
+                                {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"><b> {{vm.vari[0].PERSONNEL_MASTER_AND_CLASS_SCHEDULING_VIEW_EDIT_ALLOWANCES}} </b></legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-4">
+                            <label><input type="radio" ng-model="vm.trainingManagement.personnelAccess" ng-value="0" />{{
+                                vm.vari[0].ALLOW_ONLY_LOGIN_PERSONNEL_ID }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label><input type="radio" ng-model="vm.trainingManagement.personnelAccess" ng-value="1" />{{
+                                vm.vari[0].ALLOW_ONLY_DEPARTMENT }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label><input type="radio" ng-model="vm.trainingManagement.personnelAccess" ng-value="2" />{{
+                                vm.vari[0].NO_RESTRICTION }}</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"><b> {{vm.vari[0].CLASS_SCHEDULING}} </b></legend>
+                    <div class="row equal-margin">
+                        <div class="col-md-12">
+                            <div>
+                                <label>
+                                    <div dx-check-box="{value: true}" ng-model="vm.trainingManagement.editInstructorInfo"></div>
+                                    {{vm.vari[0].ALLOW_VIEW_EDIT_OF_CLASS_INSTRUCTOR_INFORMATION_TO_A_LOGIN_ID_OTHER_THAN_THE_CURRENT_CLASS_INSTRUCTOR}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <div dx-check-box="{value: true}" ng-model="vm.trainingManagement.removePersonnelFromSchedule"></div>
+                                    {{vm.vari[0].ALLOW_REMOVING_PERSONNEL_FROM_CLASS_SCHEDULING}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <div dx-check-box="{value: true}" ng-model="vm.trainingManagement.editScaFields"></div>
+                                    {{vm.vari[0].ALLOW_EDITING_OF_SCHEDULED_CONFIRM_AND_ATTENDANCE_FIELDS}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <div dx-check-box="{value: true}" ng-model="vm.trainingManagement.editReasonForAbsence"></div>
+                                    {{vm.vari[0].ALLOW_EDITING_OF_REASON_FOR_ABSENCE_FIELD}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <div dx-check-box="{value: true}" ng-model="vm.trainingManagement.alwSkillValidationOverride"></div>
+                                    {{vm.vari[0].ALLOW_USER_TO_OVERRIDE_SKILL_LEVEL_VALIDATION_SO_THEY_CAN_EDIT_THE_DATE_OBTAINED_AND_DATE_EXPIRES_FIELDS_IF_NOT_ALL_TRAINING_CLASSES_HAVE_BEEN_SATISFIED}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" class="btn btn-primary" ng-click="vm.performUpdate()"
+                            ng-attr-title="{{vm.vari[0].OK}}">{{
+                            vm.vari[0].OK }}</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL
+                            }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

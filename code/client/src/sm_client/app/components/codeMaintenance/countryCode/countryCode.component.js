@@ -1,0 +1,17 @@
+// LINT_TAG 52039FEFDC7B21FF8C79F60B571F9BC6D5343AF72B566087D1B17EA4729A6CFE
+'use strict';
+import template from './countryCode.html!text';
+import controller from './countryCodeState.controller';
+
+let countryCodeComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
+
+export default countryCodeComponent;

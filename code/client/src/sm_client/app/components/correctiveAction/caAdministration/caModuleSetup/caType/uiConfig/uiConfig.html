@@ -1,0 +1,35 @@
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
+        <li id="generalUiConfig" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="generalUiConfig" class="inner_tab wrap-lablel" ui-sref="app.catype.catypeuiconfig.caidentification"
+                aria-controls="" role="tab">
+                {{vm.vari[0].IDENTIFICATION}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.catype.catypeuiconfig.cadiscrepancy"
+                aria-controls="" role="tab">
+                {{vm.vari[0].DISCREPANCY}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.catype.catypeuiconfig.cacausecorrectiveaction"
+                aria-controls="" role="tab">
+                {{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}
+            </a>
+        </li>
+        <li id="caFollowUp" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].FOLLOW_UP}}" class="inner_tab wrap-lablel" ui-sref="app.catype.catypeuiconfig.cafollowup"
+                aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].FOLLOW_UP}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" ui-sref-active="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" ui-sref="app.catype.catypeuiconfig.caclosure"
+                aria-controls="" role="tab">
+                {{vm.vari[0].CLOSURE}}
+            </a>
+        </li>
+    </ul>
+</div>
+<ui-view></ui-view>

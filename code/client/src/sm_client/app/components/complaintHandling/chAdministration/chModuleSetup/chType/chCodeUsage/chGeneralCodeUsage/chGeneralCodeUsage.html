@@ -1,0 +1,72 @@
+<div id="reporting" class="white-bk">
+        <div class="row">
+            <div class="col-sm-6">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].USE_CUSTOMER_NUMBER_TO_PART_NUMBER_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCustomerToPartRelValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chShowCcDescValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chShowCaDescValue"></div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].CH_TYPE_RELATIONS}}</legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_CAUSE_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCauseToTypeRelValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_COMPLAINT_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useComplaintToTypeRelValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_SOURCE_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useSourceToTypeRelValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin"></div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_PRODUCT_GROUP_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToProdGrpRelValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_PRODUCT_SUB_GROUP_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToProdSubgrpRelValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-12 text-right">
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_PROGRAM_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToProgramRelValue"></div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    

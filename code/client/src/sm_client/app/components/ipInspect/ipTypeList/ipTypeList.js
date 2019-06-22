@@ -1,0 +1,27 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import ipTypeListComponent from './ipTypeList.component';
+import ipTypeListService from './ipTypeList.svc';
+
+let ipTypeList = angular.module('ipTypeList', [
+	'ui.router','dx','ngSanitize','app.common', 'grid'
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.ipinspect.iptypelist', {
+                url: '/iptypelist',
+                template: '<iptypelist></iptypelist>'
+            });
+    })
+.directive('iptypelist', ipTypeListComponent)
+.factory('ipTypeListService', ipTypeListService.factory);
+
+export default ipTypeList;

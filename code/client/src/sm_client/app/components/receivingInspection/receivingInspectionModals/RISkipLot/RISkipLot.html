@@ -1,0 +1,46 @@
+<div class="modal" id="riskiplotmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1045">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>{{vm.vari[0].SKIPLOT_INFO</span>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <span>{{vm.vari[0].SKIPLOT_CAN_SKIP}}</span>
+                </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+                    <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" ng-repeat="element in vm.criticalView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div style="margin-top:5px; margin-bottom:5px;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
+                            <textarea id="lotResult" name="" ng-model="vm.resultText" class="form-control" style="height:83px"  ng-disabled="vm.fieldReadOnly" ></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" style="height:24px;">
+                            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)">
+                            </attachmentbar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.clickContinue()">{{vm.vari[0].CONTINUE}}</button>
+                        <button type="submit" class="btn btn-md btn-sm btn-primary" ng-click="vm.clickSkip()">{{vm.vari[0].SKIP}}</button>
+                        <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability()"
+                            ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].TRACEABILITY}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList"></ritraceabilitymodal>

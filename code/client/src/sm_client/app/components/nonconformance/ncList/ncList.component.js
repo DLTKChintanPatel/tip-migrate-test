@@ -1,0 +1,16 @@
+'use strict';
+import template from './ncList.html!text';
+import controller from './ncList.controller';
+
+let ncListComponent = function(){
+	return {
+		template,
+		controller,
+		restrict: 'E',
+		controllerAs: 'vm',
+		scope: {},
+		bindToController: true
+	};
+};
+
+export default ncListComponent;

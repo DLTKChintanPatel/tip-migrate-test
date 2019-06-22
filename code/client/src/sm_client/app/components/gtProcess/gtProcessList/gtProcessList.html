@@ -1,0 +1,58 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <fieldset class="scheduler-border"> 
+            <div class="col-md-4 col-sm-6">
+                <select ng-model="vm.domain.processChoice" class="form-control" ng-change="vm.changeProcessChoice()" ng-options="temp.id as temp.name for temp in vm.domain.processChoices"></select>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <span  ng-if="vm.domain.processChoice == 'C'">
+                    <select ng-model="vm.domain.calStatus" class="form-control" ng-options="temp.id as temp.name for temp in vm.domain.calStatusChoices"></select>
+                </span>
+                <span ng-if="vm.domain.processChoice == 'P'">
+                    <select ng-model="vm.domain.pmStatus" class="form-control" ng-options="temp.id as temp.name for temp in vm.domain.pmStatusChoices"></select>
+                </span>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <span ng-if="vm.domain.processChoice == 'P'">
+                    <select ng-model="vm.domain.pmTypes" class="form-control" multiple ng-options="temp.id as temp.name for temp in vm.domain.pmTypeChoices"></select>
+                </span>
+            </div>
+        </fieldset>
+    </div>
+    <div id="" class="white-bk">
+        <div id="QueryParentId" class="white-bk">
+            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.gtProcessGridContainer"
+                gridconfig="vm.gtProcessGridConfig"
+                results="vm.domain.gtProcessListGridData"
+                stategenericname="vm.gtProcessGenericName"
+                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gtProcessGridContainer]"
+                lang="vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate="vm.saveGridConfigOkClick"
+                deletestate="vm.onGridConfigDeleteClick"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal2 fade" id="warningMessGtList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

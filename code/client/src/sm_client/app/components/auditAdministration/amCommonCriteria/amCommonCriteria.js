@@ -1,0 +1,44 @@
+// LINT_TAG AF399ABDAE0FBA297BE05B5EF0B9C941CD012FCA7A28BDDCEE088EF63A461F85
+'use strict';
+import 'angular-ui';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import amCommonCriteriaComponent from './amCommonCriteria.component';
+import amCommonCriteriaService from './amCommonCriteria.svc';
+import amCommonCriteriaDomain from './amCommonCriteria.domain';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import amCommonCriteriaQuery from './amCommonCriteriaQuery/amCommonCriteriaQuery';
+import amCommonCriteriaList from './amCommonCriteriaList/amCommonCriteriaList';
+import amCommonCriteriaDetail from './amCommonCriteriaDetail/amCommonCriteriaDetail';
+
+let AmCommonCriteria = angular.module( 'app.amcommoncriteria', [
+    'ui.router',
+    'dx',
+    'ngSanitize',
+    'app.common',
+    'grid',
+    amCommonCriteriaQuery.name,
+    amCommonCriteriaList.name,
+    amCommonCriteriaDetail.name
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
+
+        $stateProvider
+            .state( 'app.amcommoncriteria', {
+                "abstract": true,
+                "url":      '/amcommoncriteria',
+                "template": '<amcommoncriteria></amcommoncriteria>'
+            } );
+    } )
+    .directive( 'amcommoncriteria', amCommonCriteriaComponent )
+    .factory( 'amcommoncriteriadomain', amCommonCriteriaDomain.factory )
+    .factory( 'amCommonCriteriaService', amCommonCriteriaService.factory );
+
+export default AmCommonCriteria;

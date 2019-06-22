@@ -1,0 +1,48 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SMListParentId" class="white-bk">
+         <div class="row">
+            <div class="col-sm-7">
+                <button class="btn btn-default" ng-disabled="vm.isSmSuppRecoveryViewOnly" ng-click="vm.clickAdd()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button class="btn btn-default" ng-disabled="vm.isSmSuppRecoveryViewOnly" ng-click="vm.clickDelete()">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isSmSuppRecoveryViewOnly"> 
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+        </div>
+             <tipgrid gridcontainer="vm.smSupplierRecoveryGridContainer" gridconfig="vm.smSupplierRecoveryGridConfig" results="vm.smSupplierRecoveryGridData" gridcanedit="vm.smSupplierRecoverygridCanEdit"></tipgrid>
+        <div class="fixed-footer-button" ng-show="vm.smPwadmin.allowDocumentCreation == 'T'">
+           <div class="div-display-inline"> 
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()" ng-disabled="vm.isSmSuppRecoveryViewOnly">{{vm.vari[0].CREATE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- CA Type Select -->
+<div class="modal" id="SmTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please Select a SM Type</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.smTypeListGridContainer" gridconfig="vm.smTypeListGridConfig" results="vm.smTypeListGridData"></tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.smTypeSelectOKClick()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>    

@@ -1,4 +1,5 @@
 package scenarios.AccessControl.General.RecordLock;
+
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -32,6 +33,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		String cbu = retrieve("CBU");
 		String lockedRecord = retrieve("LockedRecordSequenceNumber");
 		String nonexistentRecord = retrieve("NonexistentRecord");
+		String firstRecord = retrieve("FirstRecord");
 		String recordLockGridId = "recordLockListGridData";
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
@@ -42,55 +44,51 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 		//WR-AC/NC-JMW0002.01
 		testStepInfo("WR-AC/NC-JMW0002.01");
-		administration.verifyCurrentTab("Query");
+		administration.verifyCurrentTab("QUERY");
 
 		//WR-AC/NC-JMW0002.02
 		testStepInfo("WR-AC/NC-JMW0002.02");
 		administration.verifyButtonisDisplayed("Clear");
-		administration.verifyButtonisDisplayed("Ok");
+		administration.verifyButtonisDisplayed("OK");
 		administration.validateInputFieldDisplayed("Sequence Number");
 		administration.validateInputFieldDisplayed("Locked By");
-		administration.verifyGroupHeaderValue("Date Locked");
+		administration.validateInputFieldDisplayed("Date Locked");
 		administration.validateInputFieldDisplayed("Module");
-		accessControl.verifyCheckboxisDisplayed("Lock Status");
-		accessControl.verifyCheckboxisDisplayed("Locked For Offline");
-		clickOnButton("Ok");
-		administration.verifyListRecords("Record Lock", recordLockGridId);
+		administration.validateDivCheckboxDisplayed("Lock Status");
+		administration.validateDivCheckboxDisplayed("Locked For Offline");
 
 		//WR-AC/NC-JMW0002.03
 		testStepInfo("WR-AC/NC-JMW0002.03");
-		clickOnTab("Query");
-		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
-		//administration.clickOnActiveCheckboxI1(fieldName);
-		administration.unCheckedACRecordLockCheckbox("Lock Status");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
+		administration.clickOnDivCheckbox("Lock Status");
 		clickOnButton("Clear");
-		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
 
 		//WR-AC/NC-JMW0002.04
 		testStepInfo("WR-AC/NC-JMW0002.04");
-		administration.unCheckedACRecordLockCheckbox("Lock Status");
-		administration.VerifyACRecordLockCheckboxstatusisFalse("Lock Status");
-		administration.checkedACRecordLockCheckbox("Lock Status");
-		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
-		administration.clickACRecordLockMixedCheckbox("Locked For Offline");
-		administration.VerifyACRecordLockCheckboxstatusisTrue("Locked For Offline");
-		administration.unCheckedACRecordLockCheckbox("Locked For Offline");
-		administration.VerifyACRecordLockCheckboxstatusisFalse("Locked For Offline");
-		administration.checkedACRecordLockCheckbox("Locked For Offline");
-		administration.VerifyACRecordLockCheckboxstatusisMixed("Locked For Offline");
+		administration.clickOnDivCheckbox("Lock Status");
+		administration.verifyDivCheckboxState("Lock Status", "false");
+		administration.clickOnDivCheckbox("Lock Status");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
+		administration.clickOnDivCheckbox("Locked For Offline");
+		administration.verifyDivCheckboxState("Lock Status", "checked");
+		administration.clickOnDivCheckbox("Locked For Offline");
+		administration.verifyDivCheckboxState("Lock Status", "false");
+		administration.clickOnDivCheckbox("Locked For Offline");
+		administration.verifyDivCheckboxState("Lock Status", "mixed");
+
 		clickOnButton("Clear");
 
-/*		//WR-AC/NC-JMW0002.05
+		//WR-AC/NC-JMW0002.05
 		testStepInfo("WR-AC/NC-JMW0002.05");
 		clickOnButton("OK");
 		administration.verifyTableContains("Business Unit", mbu, recordLockGridId);
 		administration.verifyTableContains("Business Unit", cbu, recordLockGridId);
-*/
+
 		//WR-AC/NC-JMW0002.06
 		testStepInfo("WR-AC/NC-JMW0002.06");
-		clickOnButton("Ok");
-		//administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
-		administration.verifyTableIsNotEmpty("Record Lock");
+		administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
+
 		//WR-AC/NC-JMW0002.07
 		testStepInfo("WR-AC/NC-JMW0002.07");
 		administration.verifyColumnHeader("Sequence Number", recordLockGridId);
@@ -104,32 +102,29 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 		//WR-AC/NC-JMW0002.08
 		testStepInfo("WR-AC/NC-JMW0002.08");
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		clickOnButton("Clear");
-		administration.enterDatainNumberInputBox("Sequence Number", nonexistentRecord);
-		clickOnButton("Ok");
+		administration.enterDatainInputBox("Sequence Number", nonexistentRecord);
+		clickOnButton("OK");
 		administration.verifyTableIsEmpty(recordLockGridId);
 
 		//WR-AC/NC-JMW0002.10
 		testStepInfo("WR-AC/NC-JMW0002.10");
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		clickOnButton("Clear");
-		clickOnButton("Ok");
-		administration.verifyFirstRowIsSelected();
+		administration.enterDatainInputBox("Sequence Number", firstRecord);
+		clickOnButton("OK");
+		administration.verifyRowIsSelected(recordLockGridId, "Sequence Number", firstRecord);
 
 		//WR-AC/NC-JMW0002.11
 		testStepInfo("WR-AC/NC-JMW0002.11");
-		administration.clickOnTabs("Query");
+		administration.clickOnTabs("QUERY");
 		clickOnButton("Clear");
-		clickOnButton("Ok");
-		waitTime(2);
-		administration.verifyHeaderButtoninEditMode("Beginning");
-		administration.verifyHeaderButtoninEditMode("Back");
-		administration.verifyHeaderButtoninEditMode("Forward");
-		administration.verifyHeaderButtoninEditMode("End");
-		administration.verifyFirstRowIsSelected();
-		clickOnConfigurationButton("Forward", "pageContent");
-		
+		clickOnButton("OK");
+		administration.verifyHeaderButton("Beginning");
+		administration.verifyHeaderButton("Back");
+		administration.verifyHeaderButton("Forward");
+		administration.verifyHeaderButton("End");
 
 		//WR-AC/NC-JMW0002.09 - Out of Scope
 		testStepInfo("WR-AC/NC-JMW0002.09 - Out of Scope");

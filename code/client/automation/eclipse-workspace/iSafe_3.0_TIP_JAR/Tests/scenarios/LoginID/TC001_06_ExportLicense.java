@@ -43,7 +43,6 @@ public class TC001_06_ExportLicense extends ApplicationKeywords{
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
@@ -62,7 +61,6 @@ public class TC001_06_ExportLicense extends ApplicationKeywords{
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
@@ -89,7 +87,6 @@ public class TC001_06_ExportLicense extends ApplicationKeywords{
 		clickOnRadioButton("Limit to \"User Control\" Group Box Only");
 		accessControl.clickOnButtonAccessControl("Ok");
 		clickOnTab("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
 		logout();
 		login();
@@ -129,16 +126,7 @@ public class TC001_06_ExportLicense extends ApplicationKeywords{
 		clickOnTab("Export License List");
 		administration.verifyButtonIsEnabled("pageContent", "New");
 		
-		testStepInfo("to stablize the application");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		accessControl.SelectValueFromDropdownMenuItemAccess("E");
-		clickOnButton("Default All");
-		waitTime(2);
-		clickOnAccessControlButton("Save","tab_identification");
+		
 		
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;

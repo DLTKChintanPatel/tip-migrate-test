@@ -24,66 +24,102 @@ public class TC002_02 extends ApplicationKeywords {
 			accessControl = new AccessControl(obj);
 			administration = new Administration(obj);
 			String loginGridId = "accessControlLoginIdListGridContainer";
-			//String fieldName=retrieve("FieldName");
+			String fieldName=retrieve("FieldName");
 			String inactiveLoginId = retrieve("InactiveLoginId");
 			String activeLoginId = retrieve("ActiveLoginId");
 			String partialSearchTerm = retrieve("PartialSearchTerm");
-			//String fullSearchTerm = retrieve("FullSearchTerm");
+			String fullSearchTerm = retrieve("FullSearchTerm");
 			String fromDate = retrieve("FromDate");
 			String toDate = retrieve("ToDate");
-			
 			
 			//WR-V-35484-0002.25
 			testStepInfo("WR-V-35484-0002.25");
 			accessControl.verifyDateFieldisDisplayed("Date Last Logged In");			
 			
-			//WR-V-35484-0002.26 & WR-V-35484-0002.27
-			testStepInfo("WR-V-35484-0002.26 & WR-V-35484-0002.27");
-			accessControl.enterDateinInputBox("To:", toDate, "pageContent");
-			accessControl.enterDateinInputBox("From:", fromDate, "pageContent");
+			//WR-V-35484-0002.26
+			testStepInfo("WR-V-35484-0002.26");
+			accessControl.enterDateinInputBox("To:", toDate, "vm.domain.loginIdQuery.lastLoggedInDateTo");
+			accessControl.enterDateinInputBox("From:", fromDate, "vm.domain.loginIdQuery.lastLoggedInDateFrom");
 			clickOnButton("Ok");
 			accessControl.validateQueryDetails("Date Last Logged In", "Date Last Logged In");
 			
 		//WR-V-35484-0002.31
-			testStepInfo("WR-V-35484-0002.31");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");
 			administration.validateDivCheckboxDisplayed("Active");
-			//administration.verifyDivCheckboxEnabled("Active");
+			administration.verifyDivCheckboxEnabled("Active");
 			administration.verifyDivCheckboxState("Active", "checked");
-				
+			
 			//WR-V-35484-0002.32
-			testStepInfo("WR-V-35484-0002.32");
 			clickOnButton("Ok");
-			accessControl.clickOnLoginIdExistingRow("Login ID", activeLoginId, loginGridId);
-			//administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, loginGridId);
+			administration.verifyTableDoesNotContain("Login ID", inactiveLoginId, loginGridId);
 			administration.verifyTableContains("Login ID", activeLoginId, loginGridId);
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");
-			administration.clickOnTab("Query");
+			administration.clickOnTab("QUERY");
 			clickOnButton("Clear");
 			
-		//WR-V-35484-0002.33
-			testStepInfo("WR-V-35484-0002.33");
-			administration.clickOnActiveCheckboxtoMakeInactive("Active");
+			//WR-V-35484-0002.33
+			administration.clickOnActiveCheckbox("Active");
 			administration.verifyDivCheckboxState("Active", "false");
 			clickOnButton("Ok");
-			//accessControl.clickOnLoginIdExistingRow("Login ID", inactiveLoginId, loginGridId);
-			//administration.verifyTableDoesNotContain("Login ID", activeLoginId, loginGridId);
+			administration.verifyTableDoesNotContain("Login ID", activeLoginId, loginGridId);
 			administration.verifyTableContains("Login ID", inactiveLoginId, loginGridId);
-			
-		
+
 			//WR-V-35484-0002.34
-			testStepInfo("WR-V-35484-0002.34");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");
-			administration.clickOnTab("Query");
+			administration.clickOnTab("QUERY");
 			clickOnButton("Clear");
 			administration.verifyDivCheckboxState("Active","checked");
 			administration.enterDatainInputBox("Login ID", partialSearchTerm);
-			clickOnButton("Ok");
-			accessControl.verifyListofDetaisDisplayed();
+			administration.verifyTableContains("Login ID", partialSearchTerm, loginGridId);
+			administration.verifyTableContains("Login ID", fullSearchTerm, loginGridId);
+
+			accessControl.clickOnFormIcon(fieldName);
 			
+			switch (fieldName) {
+			
+			//WR-V-35484-0002.22
+			case "Department Number":
+				accessControl.fillAndValidateQueryForm("Department Number", dataRowNo);
+				accessControl.clickOnButtonInFormList("Department Number", "Cancel");
+				break;
+				
+			//WR-V-35484-0002.28
+			case "Supplier":
+				accessControl.fillAndValidateQueryForm("Supplier", dataRowNo);
+				accessControl.clickOnButtonInFormList("Supplier", "Cancel");
+				break;
+			
+			//WR-V-35484-0002.23
+			case "Security Group":
+				accessControl.fillAndValidateQueryForm("Security Group", dataRowNo);
+				accessControl.clickOnButtonInFormList("Security Group", "Cancel");
+				break;
+		
+			//WR-V-35484-0002.24
+			case "Country Code":
+				accessControl.fillAndValidateQueryForm("Country Code", dataRowNo);
+				accessControl.clickOnButtonInFormList("Country Code", "Cancel");
+				break;
+			
+			
+			case "Restrict Access To Customer":
+				accessControl.fillAndValidateQueryForm("Restrict Access To Customer", dataRowNo);
+				accessControl.clickOnButtonInFormList("Restrict Access To Customer", "Cancel");
+				break;
+			
+			//WR-V-35484-0002.30
+			case "Project":
+				accessControl.fillAndValidateQueryForm("Project", dataRowNo);
+				accessControl.clickOnButtonInFormList("Project", "Cancel");
+				break;
+				
+			//WR-V-35484-0002.29
+			case "Customer":
+				accessControl.fillAndValidateQueryForm("Customer", dataRowNo);
+				accessControl.clickOnButtonInFormList("Customer", "Cancel");
+				break;
+				
+			
+			default:
+				break;
+			}
 		
 			
 

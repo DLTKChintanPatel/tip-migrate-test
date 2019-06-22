@@ -1,7 +1,5 @@
 package scenarios.AccessControl.General.RecordLock;
 
-import java.net.ConnectException;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -51,12 +49,12 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save", "tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayNotPresent("Record Lock");
+
 
 		//WR-AC/NC-JMW0001.04
 		testStepInfo("WR-AC/NC-JMW0001.04");
@@ -68,43 +66,28 @@ public class TC014_01_MenuItemAccess extends ApplicationKeywords {
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
 		clickOnAccessControlButton("Save", "tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Record Lock");
-		clickOnAccessControlTab("Record Lock");
-		clickOnButton("Ok");
-		accessControl.verifyButtonisDisabled("Delete", "pageContent");
-		administration.clickOnTabs("Record Lock");
-		administration.verifyDivCheckboxsDisabled("Locked For Offline");
-		
+
 		//WR-AC/NC-JMW0001.03
 		testStepInfo("WR-AC/NC-JMW0001.03");
-		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", ""
-				+ "tab_identification");
+		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
 		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type", "Record Lock", "tab_identification", "Form");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
 		administration.scrollUpMenuItemAccess();
 		administration.clickOnTabs("Menu Item Access");
-	
-		waitTime(2);
 		clickOnAccessControlButton("Save", "tab_identification");
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Record Lock");
 		clickOnAccessControlTab("Record Lock");
-		clickOnButton("Ok");
-		administration.verifyFirstRowIsSelected();
-		administration.verifyButtonIsEnabled("pageContent", "Delete");
-		administration.clickOnTabs("Record Lock");
-		administration.verifyDivCheckboxEnabled("Locked For Offline");
 
 
 

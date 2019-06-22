@@ -3,7 +3,6 @@ package scenarios.MenuItemAccessTab;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
 import pages.Setup;
 
@@ -13,7 +12,7 @@ public class TC008_08_NC extends ApplicationKeywords{
 	AccessControl accessControl;
 	Login_Logout login_logout;
 	Setup setup;
-	AccessControl_MenuItemAccess accessControl_MenuItemAccess;
+
 	public TC008_08_NC(BaseClass obj) 
 	{
 		super(obj);
@@ -25,7 +24,6 @@ public class TC008_08_NC extends ApplicationKeywords{
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
@@ -44,12 +42,11 @@ public class TC008_08_NC extends ApplicationKeywords{
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue("NC");
 		clickOnTab("Menu Item Access");
-		clickOnButton("Module Setup");
 
 		//WR-V-35484-0018.02
 		testStepInfo("WR-V-35484-0018.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess();
+		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
 		
 		//WR-V-35484-0018.04
 		testStepInfo("WR-V-35484-0018.04");
@@ -57,102 +54,75 @@ public class TC008_08_NC extends ApplicationKeywords{
 		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
 		waitTime(2);
 		
-		//WR-V-35484-0018.05	
-		testStepInfo("WR-V-35484-0018.05");
-		accessControl.verifyMenuItemAccessTabPopupGroupName("General NC Setup");
-		
 		//WR-V-35484-0018.06
 		testStepInfo("WR-V-35484-0018.06");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Maintain Module Specific Message of the Day");
-		
-		//WR-V-35484-0018.07
-		testStepInfo("WR-V-35484-0018.07");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Creation of NC documents");
-
-		//WR-V-35484-0018.08
-		testStepInfo("WR-V-35484-0018.08");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Supervisor Approval Required");
-
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.modSpecificMotd","");
 		
 		//WR-V-35484-0018.09
 		testStepInfo("WR-V-35484-0018.09");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Alow FRACAS Record Identification and Reporting");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");
 		
 		//WR-V-35484-0018.10
 		testStepInfo("WR-V-35484-0018.10");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Use of Templates on the NC Process Screen");
-		
-		//WR-V-35484-0018.11
-		testStepInfo("WR-V-35484-0018.11");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Physical Accountability Processing");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.useTemplates","Allow Use of Templates on the NC Process Screen");
 		
 		//WR-V-35484-0018.12
 		testStepInfo("WR-V-35484-0018.12");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow user to link new IP Inspection to existing NC");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowLinkIpToNc","Allow user to link new IP Inspection to existing NC");
 		
 		//WR-V-35484-0018.13
 		testStepInfo("WR-V-35484-0018.13");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow to Mark Disposition Manager Action Complete");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMarkDispActionComp","Allow to Mark Disposition Manager Action Complete");
 		
 		//WR-V-35484-0018.14
 		testStepInfo("WR-V-35484-0018.14");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow user to update a serialized configuration when NC Type allows integration");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowConfigUpdate","Allow user to update a serialized configuration when NC Type allows integration");
 		
 		//WR-V-35484-0018.15
 		testStepInfo("WR-V-35484-0018.15");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Pre-Filling of Closure Comments");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEarlyEditWclComments","Allow Pre-Filling of Closure Comments");
 		
 		//WR-V-35484-0018.16
 		testStepInfo("WR-V-35484-0018.16");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Pre-Filling of Cause / Corrective Action Comments");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEarlyEditWcaComments","Allow Pre-Filling of Cause / Corrective Action Comments");
 		
 		//WR-V-35484-0018.21
 		testStepInfo("WR-V-35484-0018.21");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow to Mark Disposition Manager Inspection Complete");
-		
-		//WR-V-35484-0018.23
-		testStepInfo("WR-V-35484-0018.23");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Requirements to be Added");	
-		
-		//WR-V-35484-0018.24
-		testStepInfo("WR-V-35484-0018.24");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Approval Override to Mark as Not Applicable");	
-		
-		
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMarkDispInspectComp","Allow to Mark Disposition Manager Inspection Complete");
 		
 		//WR-V-35484-0018.32
 		testStepInfo("WR-V-35484-0018.32");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Selection of Cc... Email Login ID When Reassigning a Document");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowReassignEmailCc","Allow Selection of Cc... Email Login ID When Reassigning a Document");
 		
 		//WR-V-35484-0018.33
 		testStepInfo("WR-V-35484-0018.33");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Maintenance of the NC Priority Field");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMaintainPriority","Allow Maintenance of the NC Priority Field");
 		
 		//WR-V-35484-0018.34
 		testStepInfo("WR-V-35484-0018.34");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Editing of Key Data");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditKeyData","Allow Editing of Key Data");
 		
 		//WR-V-35484-0018.37
 		testStepInfo("WR-V-35484-0018.37");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Visibility to the Purchasing Detail Button");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowViewPurchDetailsBtn","Allow Visibility to the Purchasing Detail Button");
 		
 				
 		//WR-V-35484-0018.39
 		testStepInfo("WR-V-35484-0018.39");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Mass Comments in NC on Create Tab");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMassComments","Allow Mass Comments in NC on Create Tab");
 		
 		
 		//WR-V-35484-0018.40
 		testStepInfo("WR-V-35484-0018.40");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Creation of Multiple NCs");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMultipleNc","Allow Creation of Multiple NCs");
 				
 				
 		//WR-V-35484-0018.41
 		testStepInfo("WR-V-35484-0018.41");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Split NC at Create");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowSplitNcFromCreate","Allow Split NC at Create");
 
 		testStepInfo("WR-V-35484-0018.17");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow user to view Dispositon Tab prior to the status of WCL");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowViewWdPriorToWcl","Allow user to view Dispositon Tab prior to the status of WCL");
 		
 		//WR-V-35484-0018.18
 		testStepInfo("WR-V-35484-0018.18");
@@ -160,52 +130,35 @@ public class TC008_08_NC extends ApplicationKeywords{
 		
 		//WR-V-35484-0018.35
 		testStepInfo("WR-V-35484-0018.35");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Process Report to be Printed/Previewed");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.alwProcessRptPrint","Allow Process Report to be Printed/Previewed");
 		
 		//WR-V-35484-0018.36
 		testStepInfo("WR-V-35484-0018.36");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Process Data Grid to be Exported / Printed");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.alwProcessGridExport","Allow Process Data Grid to be Exported / Printed");
 		
 		//WR-V-35484-0018.42
 		testStepInfo("WR-V-35484-0018.42");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Mass Emailing from NC Process");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMassEmail","Allow Mass Emailing from NC Process");
 		
 		//WR-V-35484-0018.43
 		testStepInfo("WR-V-35484-0018.43");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Process of Multiple NCs");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMassProcess","Allow Process of Multiple NCs");
 		
 		//WR-V-35484-0018.44
 		testStepInfo("WR-V-35484-0018.44");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Split NC at Disposition");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowSplitNcFromDisp","Allow Split NC at Disposition");
 		
 		//WR-V-35484-0018.45
 		testStepInfo("WR-V-35484-0018.45");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Reverse of Multiple NCs");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMassReverse","Allow Reverse of Multiple NCs");
 				
 		//WR-V-35484-0018.46
 		testStepInfo("WR-V-35484-0018.46");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Copying of NCs");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowCopyNc","Allow Copying of NCs");
 		
 		//WR-V-35484-0018.47
 		testStepInfo("WR-V-35484-0018.47");
 		accessControl.verifyMenuItemAccessTabPopupGroupName("Allow Process from Status");
-		
-		//WR-V-35484-0018.48
-		testStepInfo("WR-V-35484-0018.48");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Process from PRE");
-		
-		//WR-V-35484-0018.49
-		testStepInfo("WR-V-35484-0018.49");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Process from WCA");
-		
-		//WR-V-35484-0018.50
-		testStepInfo("WR-V-35484-0018.50");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Process from DIS");
-		
-		//WR-V-35484-0018.51
-		testStepInfo("WR-V-35484-0018.51");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Process from WCL");
-		
 		
 		//WR-V-35484-0018.52
 		testStepInfo("WR-V-35484-0018.52");
@@ -213,11 +166,11 @@ public class TC008_08_NC extends ApplicationKeywords{
 		
 		//WR-V-35484-0018.53
 		testStepInfo("WR-V-35484-0018.53");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Subscription of Documents to Currently Logged In User Only");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowSubscribeOwnLogin","Allow Subscription of Documents to Currently Logged In User Only");
 			
 		//WR-V-35484-0018.54
 		testStepInfo("WR-V-35484-0018.54");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Subscription of Documents to Any Login ID");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowSubscribeAllLogin","Allow Subscription of Documents to Any Login ID");
 			
 		//WR-V-35484-0018.55
 		testStepInfo("WR-V-35484-0018.55");
@@ -225,56 +178,54 @@ public class TC008_08_NC extends ApplicationKeywords{
 		
 		//WR-V-35484-0018.56
 		testStepInfo("WR-V-35484-0018.56");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Editing of Detail Task Planning Required Check Box");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditTaskPlanReq","Allow Editing of Detail Task Planning Required Check Box");
 		
 		//WR-V-35484-0018.57
 		testStepInfo("WR-V-35484-0018.57");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow to Unmark Task / Inspection Complete");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowRemoveTaskComplete","Allow to Unmark Task / Inspection Complete");
 		
 		//WR-V-35484-0018.58
 		testStepInfo("WR-V-35484-0018.58");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow to Mark Task Complete");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMarkTaskComplete","Allow to Mark Task Complete");
 		
 		
 		//WR-V-35484-0018.59
 		testStepInfo("WR-V-35484-0018.59");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow to Mark Inspection Complete");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowMarkInspectComplete","Allow to Mark Inspection Complete");
 		
 		//WR-V-35484-0018.60
 		testStepInfo("WR-V-35484-0018.60");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Add, Delete and Sequencing of Task Plan");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowTaskPlanSequence","Allow Add, Delete and Sequencing of Task Plan");
 				
 		//WR-V-35484-0018.61
 		testStepInfo("WR-V-35484-0018.61");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Editing of NC Task Planning Tasks out of Sequence");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowTaskEditOutOfSeq","Allow Editing of NC Task Planning Tasks out of Sequence");
 		
 		//WR-V-35484-0018.62
 		testStepInfo("WR-V-35484-0018.62");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Editing of Task Code Description in an NC Task Planning Template");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditDescTaskPlanTemp","Allow Editing of Task Code Description in an NC Task Planning Template");
 		
 		//WR-V-35484-0018.63
 		testStepInfo("WR-V-35484-0018.63");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Editing of Task Code Description in an NC Task Plan");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditDescTaskPlan","Allow Editing of Task Code Description in an NC Task Plan");
 				
 		//WR-V-35484-0018.64
 		testStepInfo("WR-V-35484-0018.64");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow user to mark Task / Inspection Complete if they are not the Assigned To Login ID / Approval Group");	
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowCompleteBesidesAssign","Allow user to mark Task / Inspection Complete if they are not the Assigned To Login ID / Approval Group");	
 		
 		//WR-V-35484-0018.65
 		testStepInfo("WR-V-35484-0018.65");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow User to Add/Modify Assigned To field");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditAssignedTo","Allow User to Add/Modify Assigned To field");
 		
 		//WR-V-35484-0018.66
 		testStepInfo("WR-V-35484-0018.66");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow edit of key task planning data only at WCL");
-		
-		//WR-V-35484-0018.19	
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowEditKeyTaskData","Allow edit of key task planning data only at WCL");//WR-V-35484-0018.19	
 		testStepInfo("WR-V-35484-0018.19");
-		accessControl.verifyRadioButtonsPresent("Nonconformance Setup",radioButtonName1);
+		accessControl.verifyRadioButtonsPresent(radioButtonName1);
 		
 		//WR-V-35484-0018.20	
 		testStepInfo("WR-V-35484-0018.20");
-		accessControl.verifyRadioButtonDefaultingtoTrueInMenuItemAccess("Nonconformance Setup","Allow Viewing/ Editing of Investigation Text","No Access");
+		accessControl.verifyRadioButtonDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowEditInvestigation","Allow Viewing/ Editing of Investigation Text");
 		
 		
 		//WR-V-35484-0018.22	
@@ -284,37 +235,6 @@ public class TC008_08_NC extends ApplicationKeywords{
 		//WR-V-35484-0018.25	
 		testStepInfo("WR-V-35484-0018.25");
 		accessControl.verifyMenuItemAccessTabPopupGroupName("Nonconformance privilege after data is processed");
-		
-		//WR-V-35484-0018.26	
-		testStepInfo("WR-V-35484-0018.26");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Reassign");
-		
-		
-		//WR-V-35484-0018.27
-		testStepInfo("WR-V-35484-0018.27");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Edit Without Reversing for Status(es) other than Closed");
-		
-		
-		//WR-V-35484-0018.28	
-		testStepInfo("WR-V-35484-0018.28");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Edit Without Reversing for Status of Closed");
-		
-		
-		//WR-V-35484-0018.29
-		testStepInfo("WR-V-35484-0018.29");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Reverse / Revise for statuses other than closed");
-		
-		
-		//WR-V-35484-0018.30
-		testStepInfo("WR-V-35484-0018.30");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Reverse / Revise for status of closed");
-		
-		
-		//WR-V-35484-0018.31
-		testStepInfo("WR-V-35484-0018.31");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Clearing of Data When Reversing");
-		
-		
 		
 		//WR-V-35484-0018.38	
 		testStepInfo("WR-V-35484-0018.38");
@@ -326,38 +246,30 @@ public class TC008_08_NC extends ApplicationKeywords{
 				
 		//WR-V-35484-0018.68	
 		testStepInfo("WR-V-35484-0018.68");
-		accessControl.verifyRadioButtonsPresent("Nonconformance Setup",radioButtonName2);
+		accessControl.verifyRadioButtonsPresent(radioButtonName2);
 		
 		//WR-V-35484-0018.69	
 		testStepInfo("WR-V-35484-0018.69");
-		accessControl.verifyRadioButtonDefaultingtoTrueInMenuItemAccess("Nonconformance Setup","Editing of Skill Level Controlled Tasks - Skill Level is:","Not Required");
+		accessControl.verifyRadioButtonDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowTaskPlanWoSkill","Not Required");
 		
 		//WR-V-35484-0018.70	
-		testStepInfo("WR-V-35484-0018.70");		
-		accessControl.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Requirements to be Added");
-		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","true");
-		accessControl.clickOnButton1("Ok","nonConformanceModule");
+		testStepInfo("WR-V-35484-0018.70");
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");
+		setup.clickOnCheckbox("Alow FRACAS Record Identification and Reporting");
+		clickOnButton("Ok");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
-		accessControl.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Requirements to be Added");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");
 		
 		//WR-V-35484-0018.71	
 		testStepInfo("WR-V-35484-0018.71");
-		accessControl.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Requirements to be Added");
-		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","false");
-		accessControl.clickOnButton1("Cancel","nonConformanceModule");
+		accessControl.verifyCheckboxDefaultingtoTrueInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");
+	    setup.clickOnCheckbox("Alow FRACAS Record Identification and Reporting");
+		clickOnButton("Cancel");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
-		accessControl.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Requirements to be Added");
-		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","false");
-		accessControl.clickOnButton1("Ok","nonConformanceModule");
-
-		testStepInfo("To stablize for the application");
-		clickOnButton("Module Setup");
-		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
-		accessControl.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Requirements to be Added");
-		accessControl.clickOnButton1("Ok","nonConformanceModule");
-		
+		accessControl.verifyCheckboxDefaultingtoFalseInMenuItemAccess("vm.nonConformance.allowFracasReporting","Alow FRACAS Record Identification and Reporting");	
+						
 		
 		
 

@@ -39,13 +39,13 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 		//WR-V-35484-0310.01
 		testStepInfo("WR-V-35484-0310.01");
 		administration.verifyCodeMaintainanceTabMayPresent("Approval Group","print-view-container");
+		
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
 		
 		//WR-V-35484-0310.02
 		testStepInfo("WR-V-35484-0310.02");
-		waitTime(2);
 		administration.clickOnApprovalGroupTab("Approval Group");
 		administration.verifyApprovalGroupHeader(approvalGroup, "col-md-4 col-sm-6");
 		//WR-V-35484-0310.03
@@ -57,16 +57,7 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 
 		//WR-V-35484-0310.05
 		testStepInfo("WR-V-35484-0310.05");
-		clickOnTab("Query");
-		administration.enterDatainInputBox("Approval Group","","reporting");
-		administration.enterDatainInputBox("Description","","reporting");
-		clickOnButton("Ok");
-		clickOnTab("Approval Group");
-		administration.moveToFirstApprovalGroup("Beginning");
 		administration.verifyCheckboxDefaultingtoTrue("Force Login ID to be used when reassigning to this Approval Group");
-		administration.moveToNextApprovalGroup("Forward");
-		administration.verifyCheckboxDefaultingtoFalse("Force Login ID to be used when reassigning to this Approval Group");
-
 		//WR-V-35484-0310.06
 		testStepInfo("WR-V-35484-0310.06");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Force Login ID to be used when reassigning to this Approval Group");

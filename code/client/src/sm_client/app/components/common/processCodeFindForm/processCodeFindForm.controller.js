@@ -1,0 +1,237 @@
+// LINT_TAG D0AA905EE18C144D92568BD9FDF4B4918D7CAF3180FEBA8AD5B61682F089214
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var multiSelect = false;
+
+class ProcessCodeFindFormController{
+	constructor($stateParams, $state, $q, $scope, dataService){
+        this.name = 'processCodeFindForm';
+        this.dataService = dataService
+        this.processCodeListGridContainer = 'processCodeListGridContainer'
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+    
+    initialize(){
+        this.processCodeListGridData = [];
+        this.findForm ={}
+    }
+
+    isNullOrEmpty(field){
+        if(field == '' || field == null || field == 0){
+            return true
+        }
+        return false
+    }
+
+    findProcessCode(){
+        angular.element('#fproccdResult').trigger('click');
+        let screen =""
+        if(parentScope.name =="auditIdentification"){
+            screen = "AM"
+        }
+        else if(parentScope.name == "ipInspect"){
+            screen = "IP"
+        }
+        this.processCodeListGridData = [];
+        let params ={
+            processCode:this.findForm.processCode? this.findForm.processCode.toUpperCase():"",
+            description:this.findForm.description,
+            businessUnit: this.userData.businessUnit,
+            screen: screen,
+            specification: this.findForm.specification,
+            specificationRevision: this.findForm.specificationRevision,
+            categoryCode: this.findForm.categoryCode,
+            internalSpecification: this.findForm.internalSpecification,
+            internalSpecificationRevision: this.findForm.internalSpecificationRevision
+        }
+        this.dataService.findProcessCodeList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            }
+            else{
+                this.processCodeListGridConfig = this.getProcessCodeListGridConfig();
+                this.processCodeListGridData = data.data.processCodeList;
+            }
+        });
+    }
+
+    getProcessCodeListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getProcessCodeListGridColumns(this.vari[0]);
+        gridConfig['selection'] = { mode: "multiple" };
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results'
+        }
+        gridConfig['height'] = 320
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {   
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            if (multiSelect) {
+                getGridInstance( this.processCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.processCodeListGridContainer ).option( 'selection.mode', 'single' );
+            } 
+            var dataGrid = getGridInstance(this.processCodeListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.processCodeRowData = e.component.getSelectedRowsData(0)[0];
+            }     
+        }
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.processCodeRowData = e.data;
+        }
+        return gridConfig; 
+    }
+
+    getProcessCodeListGridColumns(lang){
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'processCode',
+                caption: lang.PROCESS_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processDesc',
+                caption: lang.DESCRIPTION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processSpec',
+                caption: lang.SPECIFICATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processSRev',
+                caption: lang.REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processCategory',
+                caption: lang.CATEGORY_CODE,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processIntS',
+                caption: lang.INTERNAL_SPECIFICATION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'processIntSRev',
+                caption: lang.REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: lang.APPLIES_TO_AM,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: lang.APPLIES_TO_CA,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang.APPLIES_TO_IP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNcIdent',
+                caption: lang.APPLIES_TO_NC_IDENTIFICATION,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToNcCreate',
+                caption: lang.APPLIES_TO_NC_CREATE_PRESDISP,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'appliesToSr',
+                caption: lang.APPLIES_TO_SR,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESSS_UNIT,
+            },
+        ]
+
+        return columns;
+    }
+
+    processCodeGridClickOK(){
+        let dataGrid = getGridInstance(this.processCodeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        parentScope.processCodeFindFormGridClickOK(selectedRows);  
+    }
+
+    processCodeGridClickCancel(){
+        this.clearFields();
+    }
+
+    clearFields(){
+        this.findForm ={}
+        this.processCodeRowData = {}
+    }
+
+    
+
+}
+
+export function openProcessCodeFindForm(pageScope, selectionModeMultiple){
+    angular.element('#fproccdQuery').trigger('click');
+    parentScope = pageScope;
+    if (selectionModeMultiple) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+}
+
+export default ProcessCodeFindFormController;

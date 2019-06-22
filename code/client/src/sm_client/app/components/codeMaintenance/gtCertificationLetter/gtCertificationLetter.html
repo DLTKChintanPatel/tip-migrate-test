@@ -1,0 +1,48 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                    <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-lg-6">  
+          
+               <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION_SEQ_NUM}}">{{vm.vari[0].CALIBRATION_SEQ_NUM}}</label>
+                        <input type="number" min="0" class="form-control" ng-model="vm.record.amsn">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}">{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}
+                            <input type="checkbox" ng-model="vm.record.waitingAudit"/>
+                            </legend>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                            <input type="checkbox" ng-model="vm.record.waitingAudit"/>
+                            </legend>
+                        </fieldset>
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+</div>
+            <!-- Find Form -->
+    <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+    <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+    <tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+    <tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+    <tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+    <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+    <tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+    <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

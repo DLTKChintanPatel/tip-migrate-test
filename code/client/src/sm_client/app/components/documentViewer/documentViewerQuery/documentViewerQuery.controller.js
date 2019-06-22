@@ -1,0 +1,303 @@
+// LINT_TAG 82C6ED4E2753F5BC623A030053B195717C690094AC446DC224C7FA370FDCFE1
+'use strict';
+import $log from 'hlog';
+import DocumentViewerController from '../documentViewer.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+
+class DocumentViewerQueryController extends DocumentViewerController {
+    constructor(documentViewerQueryService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('documentViewerQuery', dataService, documentviewerdomain,documentViewerQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.scope = $scope;
+        this.location =  $location;
+        this.fromState = $stateParams.fromState;
+        this.domain.clear();
+        this.service = documentViewerQueryService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.initMiscProperties();
+        var self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info("documentViewerQuery tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        this.activate();
+
+    }
+
+    initMiscProperties() {
+        this.dataObject = {};
+        this.userData = {};
+    }
+    
+    activate() {
+        super.activate();
+        this.userData = this.dataService.getUser().getUserData();
+        if(this.domain.getDmPwadmin()){
+            this.dmPwadmin = this.domain.getDmPwadmin();
+        }
+        else{
+            this.getPwadmin();
+        }
+        
+       
+    }
+
+    queryApply(lang){
+        var self = this;
+        let params = this.setBaseParams();
+        this.service.retriveDMDocuments(params).then(dmDocRtn => {
+            $log.info( 'DMViewerQueryResult Received: ', dmDocRtn.data );
+            let data = dmDocRtn.data;
+            if ( data.message ) {
+                // error message
+                if ( lang[data.message] ) {
+                    self.warningMessage = lang[data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.dmViewerListGridData = data.resultList;
+                this.$state.go("app.documentviewer.documentviewerlist");
+            }
+        });
+    }
+
+    insertPartNumber () {
+        openPartNumberFindForm( this, true );
+    }
+    
+    partNumberFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        this.dataObject.partNumber = selectedRow[0].partNumber;
+    }
+
+    openCustomerFindForm () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        this.dataObject.customer = selectedRow[0].customer;
+    }
+
+    openCaSupplierFindForm () {
+        angular.element( '#supplierQuery' ).modal( 'show' );
+        openSupplierFindForm( this );
+    }
+
+    supplierFindFormGridClickOK ( supplierRowData ) {
+        //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
+        this.dataObject.supplier = supplierRowData.supplierNumber;
+    }
+
+    openProjectFindForm () {
+        let findFormParams = {};
+        findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
+        findFormParams.programCode = this.dataObject.programCode;
+
+        angular.element( '#projectQuery' ).modal( 'show' );
+        openProjectFindForm( this, findFormParams );
+    }
+
+    projectFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#projectQuery' ).modal( 'hide' );
+        this.dataObject.project = selectedRow[0].project;
+    }
+
+    openContractFindForm () {
+        angular.element( '#contractQuery' ).modal( 'show' );
+        openContractFindForm( this );
+    }
+
+    contractFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#contractQuery' ).modal( 'hide' );
+        this.caRecord.caContract = selectedRow[0].contract;
+    }
+
+    openProgramFindForm () {
+        let findFormParams = {};
+        findFormParams.moduleType = "";
+        findFormParams.useContractToProgram = 'F'; // Need to discuss for this param //this.ncType.useContractToProgram;
+        findFormParams.contract = this.dataObject.contract;
+        findFormParams.useProjectToProgram = 'F'; // Need to discuss for this param //this.ncType.useProjectToProgram;
+        findFormParams.project = this.dataObject.project;
+
+        angular.element( '#programQuery' ).modal( 'show' );
+        openProgramFindForm( this, findFormParams );
+    }
+
+    programFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#programQuery' ).modal( 'hide' );
+        this.dataObject.programCode = selectedRow[0].programCode;
+        this.dataModified();
+    }
+
+    openLocationForm () {
+        angular.element( '#locationQuery' ).modal( 'show' );
+        openLocationFindForm( this, null ); // Need to discuss for this param//enums.MODULE_NAME_NC
+    }
+
+    locationFindFormGridClickOK ( selectedRow ) {
+        this.dataObject.locationCode = selectedRow[0].locateCode;
+        angular.element( '#locationQuery' ).modal( 'hide' );
+    }
+
+    openFactoryFindForm () {
+        angular.element( '#factoryQuery' ).modal( 'show' );
+        openFactoryFindForm( this, "" ); // Need to discuss for this param //"NC"
+    }
+
+    factoryFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+        this.dataObject.factoryCode = selectedRow[0].factoryCode;
+    }
+
+    openDepartmentFindForm () {
+        angular.element( '#departmentQuery' ).modal( 'show' );
+        openDepartmentFindForm( this );
+    }
+
+    departmentFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#departmentQuery' ).modal( 'hide' );
+        this.dataObject.departmentNumber = selectedRow[0].contract;
+    }
+
+    openAuthorFindForm() {
+        this.idSwitch = 'author';
+        openLoginIdFindForm(this);
+        angular.element('#loginIdQuery').modal('show');
+    }
+
+    openOwnerFindForm() {
+        this.idSwitch = 'owner';
+        openLoginIdFindForm(this);
+        angular.element('#loginIdQuery').modal('show');
+    }
+
+
+    loginIdFindFormGridClickOK(rowData) {
+        angular.element('#loginIdQuery').modal('hide');
+        switch ( this.idSwitch ) {
+            case 'author':
+                this.dataObject.author = rowData[0].loginId;
+                break;
+            case 'owner':
+                this.dataObject.owner = rowData[0].loginId;
+                break;
+            default:
+        }
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setDmPwadmin( data.data.dmPwadmin );
+                    this.dmPwadmin = data.data.dmPwadmin;
+                }
+            } );
+    }
+
+    setBaseParams(){
+        return{
+            "loginId": this.userData.loginId ? this.userData.loginId : null,
+            "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
+            "dmsn": this.dataObject.dmDocumentNumber ? this.dataObject.dmDocumentNumber : null,
+            "documentIdentifier": this.dataObject.identifier ? this.dataObject.identifier : null,
+            "docTitle": this.dataObject.title ? this.dataObject.title : null,
+            "mReferenceDoc": this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
+            "dmTypeCode": this.dataObject.dmType ? this.dataObject.dmType : null,
+            "dmCategory": this.dataObject.dmCategoryCode ? this.dataObject.dmCategoryCode : null,
+            "deptNumber": this.dataObject.departmentNumber ? this.dataObject.departmentNumber : null,
+            "customerNumber": this.dataObject.customer ? this.dataObject.customer : null,
+            "docAuthor": this.dataObject.author ? this.dataObject.author : null,
+            "owner": this.dataObject.owner ? this.dataObject.owner : null,
+            "dateCreate": this.dataObject.dateCreated ? this.dataObject.dateCreated : null,
+            "dateReleased": this.dataObject.dateReleased ? this.dataObject.dateReleased : null,
+            "docReviewDate": this.dataObject.datePeriodicReviewDue ? this.dataObject.datePeriodicReviewDue : null,
+            "factoryCode": this.dataObject.factoryCode ? this.dataObject.factoryCode : null,
+            "location": this.dataObject.locationCode ? this.dataObject.locationCode : null,
+            "programCode": this.dataObject.programCode ? this.dataObject.programCode : null,
+            "Keyword": this.dataObject.keyword ? this.dataObject.keyword : null,
+            "contract": this.dataObject.contract ? this.dataObject.contract : null,
+            "project": this.dataObject.project ? this.dataObject.project : null,
+            "priorityRating": this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
+            "isdocSuperseded": this.dataObject.docSuperseded == true ? 'T' : (this.dataObject.docSuperseded == false ? 'F' : this.dataObject.docSuperseded),
+            "isObsoleteDocument": this.dataObject.showObsoleteDoc == true ? 'T' : (this.dataObject.showObsoleteDoc == false ? 'F' : this.dataObject.showObsoleteDoc),
+            "isFillInTemplate": this.dataObject.docUsedAsTemplates == true ? 'T' : (this.dataObject.docUsedAsTemplates == false ? 'F' : this.dataObject.docUsedAsTemplates),
+            "partNumber": this.dataObject.partNumber ? this.dataObject.partNumber : null,
+            "supplier": this.dataObject.supplier ? this.dataObject.supplier : null,
+            "siteCode": this.dataObject.siteCode ? this.dataObject.siteCode : null,
+            "showWhereUsed": this.dataObject.showWhereUsed == true ? 'T' : (this.dataObject.showWhereUsed == false ? 'F' : this.dataObject.showWhereUsed),
+            "isParentDocument": this.dataObject.parentDoc == true ? 'T' : (this.dataObject.parentDoc == false ? 'F' : this.dataObject.parentDoc),
+            "isOwnedByParent": this.dataObject.isOwnedByparent == true ? 'T' : (this.dataObject.isOwnedByparent == false ? 'F' : this.dataObject.isOwnedByparent)
+        }
+    }
+
+    clearAllFields(){
+        this.dataObject.dmDocumentNumber = "";
+        this.dataObject.identifier = "";
+        this.dataObject.title = "";
+        this.dataObject.referenceDocument = "";
+        this.dataObject.dmType = "";
+        this.dataObject.dmCategoryCode = "";
+        this.dataObject.departmentNumber = "";
+        this.dataObject.customer = "";
+        this.dataObject.author = "";
+        this.dataObject.owner = "";
+        this.dataObject.dateCreated = "";
+        this.dataObject.dateReleased = "";
+        this.dataObject.datePeriodicReviewDue = "";
+        this.dataObject.factoryCode = "";
+        this.dataObject.locationCode = "";
+        this.dataObject.programCode = "";
+        this.dataObject.keyword = "";
+        this.dataObject.contract = "";
+        this.dataObject.project = "";
+        this.dataObject.priorityRating = "";
+        this.dataObject.docSuperseded = undefined;
+        this.dataObject.showObsoleteDoc = undefined;
+        this.dataObject.docUsedAsTemplates = undefined;
+        this.dataObject.partNumber = "";
+        this.dataObject.supplier = "";
+        this.dataObject.siteCode = "";
+        this.dataObject.showWhereUsed = undefined;
+        this.dataObject.parentDoc = undefined;
+        this.dataObject.isOwnedByparent = undefined;
+
+    }
+
+  
+}
+export default DocumentViewerQueryController;

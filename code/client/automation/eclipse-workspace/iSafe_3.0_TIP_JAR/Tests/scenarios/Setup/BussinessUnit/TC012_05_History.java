@@ -94,7 +94,7 @@ public class TC012_05_History extends ApplicationKeywords{
 
 	//WR-V-35484-0500.12
 	testStepInfo("WR-V-35484-0500.12");
-	setup.verifyHistoryScreenHeaderDate("Date Revised","vm.domain.currentBuRecord.dateRevised","Business Unit List","Business Unit List");
+	setup.verifyHistoryScreenHeaderText("Date Revised","vm.domain.currentBuRecord.dateRevised","Business Unit List","Business Unit List");
 
 	//WR-V-35484-0500.13
 	testStepInfo("WR-V-35484-0500.13");

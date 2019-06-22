@@ -36,7 +36,6 @@ public class TC011_01_Query extends ApplicationKeywords{
 		String licenseValidLesserThan = retrieve("LicenseValidLesserThan");
 		String licenseValidGreaterThan = retrieve("LicenseValidGreaterThan");
 		String issuingAgency = retrieve("IssuingAgency");
-		String businessUnit = retrieve("BusinessUnit");
 		String destinationCountry = retrieve("DestinationCountry");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
@@ -150,7 +149,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 		//WR-V-35484-0400.17
 		testStepInfo("WR-V-35484-0400.17");
-		administration.clickOnActiveCheckboxtoMakeInactive("Active");
+		administration.clickOnActiveCheckbox("Active");
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","gridListContainer");
 
@@ -163,7 +162,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 		administration.verifyGridDataMayPresent("Lesser than", "Date Prepared");
 
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("Date Prepared",datePreparedGreaterThan,"reporting","preparesToDate");
+		administration.enterDateinInputBox("Date Prepared",datePreparedGreaterThan,"reporting","preparesFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("greater than", "Date Prepared");	
 
@@ -176,24 +175,23 @@ public class TC011_01_Query extends ApplicationKeywords{
 		//WR-V-35484-0400.14
 		testStepInfo("WR-V-35484-0400.14");
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","validFromDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","preparesFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("Lesser than", "Date Prepared");
 
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","validToDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","preparesFromDate");
 		clickOnButton("Ok");
 		administration.verifyGridDataMayPresent("greater than", "Date Prepared");	
 
 		administration.clickOnExportLicenseTabs("Query");
-		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","validFromDate");
-		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","validToDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidLesserThan,"reporting","preparesFromDate");
+		administration.enterDateinInputBox("License Valid Until",licenseValidGreaterThan,"reporting","preparesToDate");
 		clickOnButton("Ok");
-		administration.verifyGridDataMayPresent("Between two date", "Date Prepared");
+		administration.verifyGridDataMayPresent("Between", "Date Prepared");
 
 		//WR-V-35484-0400.15
 		testStepInfo("WR-V-35484-0400.15");
-		administration.clickOnExportLicenseTabs("Query");
 		administration.verifyLicenseTypeRadioGroup("All License Types");
 		administration.verifyLicenseTypeRadioGroup("Permanent Export");
 		administration.verifyLicenseTypeRadioGroup("Temporary Export");
@@ -202,13 +200,13 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 
 
-		//WR-V-35484-0400.18 Fail due to MBU Record not displayed 5/8/2019
+		//WR-V-35484-0400.18
 		testStepInfo("WR-V-35484-0400.18");
 		administration.clickOnExportLicenseTabs("Query");
-		administration.clickOnInActiveCheckboxtoMakeActive("Active");
+		administration.clickOnInActiveCheckbox("Active");
 		administration.enterDatainInputBox("Export License",exportLicenseMBU,"reporting");
 		clickOnButton("Ok");
-		administration.verifyeExportLicenseMBUColumnData("tab_identification","Business Unit", businessUnit);
+		administration.verifyeExportLicenseMBUColumnData("tab_identification","Business Unit", "MBU");
 
 		//WR-V-35484-0400.09
 		testStepInfo("WR-V-35484-0400.09");
@@ -272,7 +270,7 @@ public class TC011_01_Query extends ApplicationKeywords{
 
 		//WR-V-35484-0400.25
 		testStepInfo("WR-V-35484-0400.25");
-		administration.clickOnInActiveCheckboxtoMakeActive("Include Child BU");
+		administration.clickOnInActiveCheckbox("Include Child BU");
 		clickOnButton("Ok");
 
 

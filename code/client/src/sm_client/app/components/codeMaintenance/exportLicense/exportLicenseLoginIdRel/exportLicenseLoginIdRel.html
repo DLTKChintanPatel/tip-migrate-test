@@ -1,0 +1,67 @@
+<div class="white-bk">
+        <div class="row margin-btn-rows">   
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="row margin-btn-rows" style="margin-bottom: 5px">
+                    <div class=" col-md-12 col-sm-12">
+                        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                            <button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
+                                 ng-click="vm.addRow()" ng-attr-title="{{vm.vari[0].NEW}}">
+                                <span class="glyphicon glyphicon-plus"></span>
+                            </button><button class="btn btn-default" ng-disabled=" vm.isScreenReadOnlyGrid || vm.disableDeleteButton || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)"
+                                 ng-click="vm.deleteData()"  ng-attr-title="{{vm.vari[0].DELETE}}">
+                                <span class="glyphicon glyphicon-minus"></span>
+                            </button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].INSERT_MULTIPLE}}" ng-click="vm.openGridMultipleLoginIdFieldModal()"
+                                ng-disabled="vm.isScreenReadOnlyGrid || !vm.domain.currentSelectedRecord|| !(vm.domain.currentSelectedRecord.acExportLicensePk > 0)">{{vm.vari[0].INSERT_MULTIPLE }}</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- stategenericname= "vm.loginIdRelationListGenericName"
+                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.loginIdRelationListGridContainer]" 
+                lang= "vm.vari[0]"
+                securitygroups= "vm.securityGroups"
+                savestate= "vm.saveGridConfigOkClick"
+                deletestate= "vm.onGridConfigDeleteClick"
+                pagescope= "vm" -->
+                <tipgrid 
+                    gridcontainer= "vm.loginIdRelationListGridContainer" 
+                    gridconfig= "vm.loginIdRelationListGridConfig" 
+                    results= "vm.loginIdRelationList" 
+                    gridcanedit= "vm.gridCanEdit"
+                    >
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+
+
+<!-- Warning Modal -->
+<div class="modal fade" id="loginIdRelWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+
+<!-- Warning YES NO Modal -->
+<div class="modal fade" id="loginIdRelWarningYesNoMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-deafult" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickNoSoftWarning()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickYesSoftWarning()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

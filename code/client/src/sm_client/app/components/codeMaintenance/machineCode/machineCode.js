@@ -1,0 +1,39 @@
+// LINT_TAG 46A61CB73E79ED0D4629F94030C1AC06FED436A7A9AC1B7BF68D3196633648C7
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import machineCodeComponent from './machineCode.component';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import machineCodeQuery from './machineCodeQuery/machineCodeQuery';
+import machineCodeList from './machineCodeList/machineCodeList';
+import machineCodeFormView from './machineCodeFormView/machineCodeFormView';
+import machineCodeService from './machineCode.svc';
+import machineCodeDomain from './machineCode.domain';
+
+import 'angular-ui-sortable';
+
+let machineCode = angular.module('machineCode', [
+    'ui.router',
+    'ui.bootstrap',
+    machineCodeQuery.name,
+    machineCodeList.name,
+    machineCodeFormView.name
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.codemaintenance.machinecode', {
+                abstract: true,
+                url: '/machinecode',
+                template: '<machinecode></machinecode>'
+            });
+    })
+.directive('machinecode', machineCodeComponent)
+.factory('machineCodeDomain', machineCodeDomain.factory)
+.factory('machineCodeService', machineCodeService.factory)
+export default machineCode;

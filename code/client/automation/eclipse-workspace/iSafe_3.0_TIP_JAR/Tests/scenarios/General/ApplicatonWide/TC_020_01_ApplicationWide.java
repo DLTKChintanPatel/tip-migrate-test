@@ -44,7 +44,6 @@ public class TC_020_01_ApplicationWide extends ApplicationKeywords {
 		administration.enterDatainInputBox("Warehouse", warehouse);
 		clickOnButton("Ok");	
 		clickOnTab("Query");
-		waitTime(2);
 		masterData.verifyQueryTabDisplaySameData("Warehouse", warehouse);
 
 		if (accessControl.testFailure || administration.testFailure || masterData.loadFailure) {

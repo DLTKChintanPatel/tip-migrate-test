@@ -1,9 +1,5 @@
 package scenarios.MenuItemAccessTab;
 
-import java.util.concurrent.TimeUnit;
-
-import org.junit.rules.Timeout;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -47,10 +43,10 @@ public class TC008_02_AC extends ApplicationKeywords{
 		//WR-V-35484-0011.02
 		testStepInfo("WR-V-35484-0011.02");
 		accessControl.verifyDefaultDropdownOption("N");
-		accessControl.validateColumnDetailsMenuItemAccess();
+		accessControl.validateColumnDetailsMenuItemAccess(tabelColumndata);
 		
-		//WR-V-35484-0011.04
-		testStepInfo("WR-V-35484-0011.04");
+		//WR-V-35484-0011.03
+		testStepInfo("WR-V-35484-0011.03");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Access Control Setup");
 		
@@ -101,6 +97,8 @@ public class TC008_02_AC extends ApplicationKeywords{
 	}
 	
 	
+	
+
 	public void login() {
 		
 		

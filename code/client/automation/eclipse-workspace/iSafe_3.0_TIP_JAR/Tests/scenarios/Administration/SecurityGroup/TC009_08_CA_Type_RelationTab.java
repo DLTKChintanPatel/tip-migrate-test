@@ -1,4 +1,3 @@
-
 package scenarios.Administration.SecurityGroup;
 
 import baseClass.BaseClass;
@@ -45,8 +44,8 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
-		//administration.enterDatainInputBox("Security Group",securityGroup);
-		//administration.enterDatainInputBox("Description",securityGroupDescription);
+		administration.enterDatainInputBox("Security Group",securityGroup);
+		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
 		waitTime(5);
 		clickOnTab("CA Type Relation");
@@ -92,7 +91,6 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 		administration.clickonDropdownIcon("CA Type");
 		administration.clickonDropdownOption("CA Type", caType);
 		clickOnConfigurationButton( "Save","tab_secGrpToCaType");
-
 		verifyRecordIsInserted("CA Type", caType, "tab_secGrpToCaType");
 		//..WR-V-35484-0160.13
 		testStepInfo("WR-V-35484-0160.13");

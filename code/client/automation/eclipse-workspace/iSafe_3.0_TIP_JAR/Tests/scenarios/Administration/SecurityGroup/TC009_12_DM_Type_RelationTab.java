@@ -42,11 +42,9 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
-/*		administration.enterDatainInputBox("Security Group",securityGroup);
-		administration.enterDatainInputBox("Description",securityGroupDescription);*/
-		
+		administration.enterDatainInputBox("Security Group",securityGroup);
+		administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
-		waitTime(2);
 		clickOnTab("DM Type Relation");
 
 		//To delete all existing Rows	
@@ -160,10 +158,10 @@ public class TC009_12_DM_Type_RelationTab extends ApplicationKeywords{
 		//Please make as check it.
 		testStepInfo("WR-V-35484-200.22");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
-		administration.selectTypeAccessDropdownValue("A");
+/*		administration.selectTypeAccessDropdownValue("A");
 		administration.validateDropdownDefaultValue("A");
 		administration.selectTypeAccessDropdownValue("D");
-		administration.validateDropdownDefaultValue("D");
+		administration.validateDropdownDefaultValue("D");*/
 
 		//WR-V-35484-200.24
 		testStepInfo("WR-V-35484-200.24");

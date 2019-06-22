@@ -1,10 +1,6 @@
 package scenarios.Setup.BussinessUnit;
 
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -48,47 +44,35 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		waitTime(3);
 		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 		administration.clickOnTabs("Activation");
-		
-		//WR-V-35484-0470.01
+
 		testStepInfo("WR-V-35484-0470.01");
 		administration.verifyTabMayPresent("Activation");
 		
-		//WR-V-35484-0470.02
 		testStepInfo("WR-V-35484-0470.02");
 		administration.verifyCheckboxHeaderLabel("General");
 		
-		//WR-V-35484-0470.04
 		testStepInfo("WR-V-35484-0470.04");
 		setup.verifyDropdownMayDisplayed("Issuing Agency Code");
-		
-		//WR-V-35484-0470.05
-		testStepInfo("WR-V-35484-0470.05");
+
 		setup.validateDropDownOptions("Issuing Agency Code",issuingAgencyCode);
 		
 		//WR-V-35484-0470.08
-		testStepInfo("WR-V-35484-0470.08");
 		administration.verifyCheckboxHeaderLabel("Business Unit Type");
 		//WR-V-35484-0470.49
-		testStepInfo("WR-V-35484-0470.49");
 		administration.verifyCheckboxHeaderLabel("Increase Level of Process Screen Audit Trail Recording In");
 		//WR-V-35484-0470.24
-		testStepInfo("WR-V-35484-0470.24");
 		administration.verifyCheckboxHeaderLabel("Mass Nonconformance / Corrective Action Comments");
 		//WR-V-35484-0470.30
-		testStepInfo("WR-V-35484-0470.30");
 		administration.verifyCheckboxHeaderLabel("Complaint Handling Version");
 		//WR-V-35484-0470.35
-		testStepInfo("WR-V-35484-0470.35");
 		administration.verifyCheckboxHeaderLabel("Attachment");
 		//WR-V-35484-0470.47
-		testStepInfo("WR-V-35484-0470.47");
 		administration.verifyCheckboxHeaderLabel("SFE Shop Floor Control");
 		
 		//WR-V-35484-0470.16
-		testStepInfo("WR-V-35484-0470.16");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Enable Data Archiving");
 		
-		//WR-V-35484-0470.23
+	//WR-V-35484-0470.23
 		testStepInfo("WR-V-35484-0470.23");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Allow synchronization of Item");
 		
@@ -113,16 +97,17 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Enable Data Purging");
 		setup.verifyinputFieldMayNotDisplayed("Allow Purging Approval Group");
 
+
+
 		//WR-V-35484-0470.18
 		testStepInfo("WR-V-35484-0470.18");
 		setup.deselectCheckbox("Enable Data Archiving");
-		setup.verifyCheckboxMayNotPresent("Enable Data Purging");
-				
+		setup.verifyCheckboxMayNotPresent("Enable Data Purging");	
 		//WR-V-35484-0470.03
 		testStepInfo("WR-V-35484-0470.03");
-		setup.verifyActivationFieldValues("Administrator","Business Unit List","vm.domain.currentBuRecord.administrator","SAM");
+		setup.verifyActivationFieldValues("Administrator","Business Unit List","vm.domain.currentBuRecord.administrator","BJ0");
+	
 		administration.clickOnTabs("Activation");
-		
 		//WR-V-35484-0470.10
 		testStepInfo("WR-V-35484-0470.10");
 		setup.verifyUserMayNotEditInCurrentButton("Business Unit Type");
@@ -192,13 +177,8 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		administration.clickOnTabs("Business Unit List");
 		setup.clickonLeftMostSideButton("businessUnitSetupListGridContainer","Business Unit", masterBusinessUnit);
 		setup.clickOnExistingColumn("Business Unit",childBusinessUnit);
-		JavascriptExecutor js = (JavascriptExecutor) driver;
-		WebElement scrollBar = driver
-				.findElement(By.xpath("//a[@title='Activation']"));
-		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
 		administration.clickOnTabs("Activation");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Control Sampling, First Article and Skip Lot Inspection at the Master Business Unit Level");
-		
 		//WR-V-35484-0470.09
 		testStepInfo("WR-V-35484-0470.09");
 		clickOnConfigurationButton( "New","pageContent");
@@ -207,7 +187,6 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		//WR-V-35484-0470.11
 		testStepInfo("WR-V-35484-0470.11");
 		setup.validateDropDownOptions("Business Unit Type",bussinessUnitType);
-		setup.popupOkAndCancelButton("Add Business Unit", "Cancel");
 		
 		//Out of Scope:WR-V-35484-0470.25 through WR-V-35484-0470.29 and WR-V-35484-0470.38 and WR-V-35484-0470.11
 	
