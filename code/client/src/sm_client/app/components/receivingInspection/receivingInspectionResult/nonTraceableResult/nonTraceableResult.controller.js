@@ -1,4 +1,4 @@
-// LINT_TAG D2F6A5EA946AAFD06E339D6AD1B624B8DADBEED77E1861E3BC118E4ABF9514D9
+// LINT_TAG C2C36D88875804516AAB3DF654A6E0F15E75B0F952058BD4414E71C09DF81EB
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller'
@@ -11,6 +11,7 @@ import {
     updatePivotGridConfig
 } from '../../../grid/grid.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
+import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
 
 class NonTraceableResultController extends RIResultController {
     constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
@@ -536,6 +537,35 @@ class NonTraceableResultController extends RIResultController {
             };
             openRiAuditTrailModal(params);
         }
+    }
+
+    openRIAssociatedSubTierModal() {
+        let associatedSubtiersRequestDTO = {
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode
+        };
+        this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
+                }
+            });
+        openRIAssociatedSubTierSuppliersListingModal(this);
+    }
+
+    RIAssocaitedSubTierSuppliersCLickOk() {
+
+    }
+    RIAssociatedSubTierSuppliersClickCancel() {
+
+    }
+
+    disableAddToSupplier() {
+        return (this.domain.queryCheckBoxData.completedInspection == 'T' && this.domain.riPwAdmin.editClosedInspection == 'F');
     }
 }
 

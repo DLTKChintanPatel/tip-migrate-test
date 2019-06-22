@@ -73,6 +73,7 @@
             <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' " ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' " ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button></button>
+            <button type = "button" class = "btn btn-primary" ng-attr-title = "{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}" ng-click = "vm.openRIAssociatedSubTierModal()" ng-diabled = "vm.disableAddToSupplier()">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
         </div>
     </div>
 </div>
@@ -294,3 +295,4 @@
 <tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 <riaudittrailmodal lang="vm.vari[0]" parentscope="vm"></riaudittrailmodal>
+<riassociatedsubtiersupplierslistingmodal parentscope="vm" okfunction="RIAssocaitedSubTierSuppliersCLickOk" cancelfunction ="RIAssociatedSubTierSuppliersClickCancel"></riassociatedsubtiersupplierslistingmodal>

@@ -1,4 +1,4 @@
-// LINT_TAG 35651D88A2F706B3D676742671BE2AD49FABF3AA2666C0310B3D694A35CAD3A7
+// LINT_TAG D3B1084F3B604AD8B927AC5D980350F1E2BEE55AB157701C66B0C62BA4722AE1
 'use strict';
 import $log from 'hlog';
 
@@ -11,6 +11,8 @@ class ReceivingInspectionDomain {
         this.riSetup = {};
         this.riPwAdmin = {};
         this.psPwAdmin = {};
+        this.riAssociatedSubTierSuppliersGridData = [];
+        this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
 
         // Query Check boxes
@@ -85,6 +87,10 @@ class ReceivingInspectionDomain {
 
         // Initiation Modal
         this.initiationData = {};
+
+        //AssociatedSubTierSupplier Modal
+        this.riAssociatedSubTierSuppliersGridData = [];
+        this.currentSelectedAssociatedSubTierSuppliers = [];
     }
 
     clearQueryCheckBoxData() {

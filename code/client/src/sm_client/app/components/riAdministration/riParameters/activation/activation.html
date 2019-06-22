@@ -35,26 +35,54 @@
                 </div>
             </div>
         </div>
-        <fieldset class="scheduler-border">
-            <legend class="scheduler-border">{{vm.vari[0].ACTIVATE_THE_PURCHASING_DETAIL_BUTTON_ON_THE_RECEIVING_INSPECTION_SCREEN}}</legend>
-            <div class="row equal-margin">
-                <div class="col-sm-4">
-                    <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="D"
-                            ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                        vm.vari[0].DISABLED }}</label>
-                </div>
-                <div class="col-sm-4">
-                    <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="O"
-                            ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                        vm.vari[0].OPTIONAL }}</label>
-                </div>
-                <div class="col-sm-4">
-                    <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="R"
-                            ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                        vm.vari[0].REQUIRED }}</label>
+        <div class = "row">
+            <div class = "col-md-6">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].ACTIVATE_THE_PURCHASING_DETAIL_BUTTON_ON_THE_RECEIVING_INSPECTION_SCREEN}}</legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-4">
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="D"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                                vm.vari[0].DISABLED }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="O"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                                vm.vari[0].OPTIONAL }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="R"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                                vm.vari[0].REQUIRED }}</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class = "row">
+                <div class = "col-md-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vm.vari[0].ACTIVATE_SUB_TIER_SUPPLIER_ENTRY}}</legend>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4">
+                                <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSupplierDetail" value="D"
+                                        ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                                    vm.vari[0].DISABLED }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSupplierDetail" value="O"
+                                        ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                                    vm.vari[0].OPTIONAL }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <label><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSupplierDetail" value="R"
+                                        ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
+                                    vm.vari[0].REQUIRED }}</label>
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
             </div>
-        </fieldset>
     </fieldset>
 
     <fieldset class="scheduler-border">

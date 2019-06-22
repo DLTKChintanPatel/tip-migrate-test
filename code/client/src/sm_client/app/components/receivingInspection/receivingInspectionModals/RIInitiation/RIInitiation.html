@@ -15,21 +15,44 @@
             </div>
             <div class="modal-footer">
                 <div class="row">
-                    <div class="col-sm-12 col-md-6">
+                    <div class = "col-sm-12 col-md-2">
                         <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.modifiedRiIdentRec.riRecord.isSerialized != 'T'"
                             ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADD_SERIALS}}</button>
+                    </div>
+                    <div class = "col-sm-12 col-md-2">
                         <button type="button" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability()"
                             ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].TRACEABILITY}}</button>
                     </div>
-                    <div class="col-sm-12 col-md-6">
+                    <div class="col-sm-12 col-md-3">
+                        <button type = "button" class ="btn btn-md btn-sm btn-primary" ng-disabled = "vm.disableAddSubTier()" ng-click = "vm.openRIAssociatedSubTierModal()">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
+                    </div>
+                    <div class="col-sm-12 col-md-3">
                         <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelChanges()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                        <button type="submit" class="btn btn-md btn-sm btn-primary" ng-click="vm.clickOK()">{{vm.vari[0].OK}}</button>
+                    </div>
+                    <div class="col-sm-12 col-md-2">
+                            <button type="submit" class="btn btn-md btn-sm btn-primary" ng-click="vm.clickOK()">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Warning Message Modal-->
+
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
@@ -38,3 +61,4 @@
 <riserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
     confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></riserialnumbermodal>
 <ritraceabilitymodal parentscope="vm" saveevent="updateTransactList"></ritraceabilitymodal>
+<riassociatedsubtiersupplierslistingmodal parentscope="vm" okfunction="RIAssocaitedSubTierSuppliersCLickOk" cancelfunction ="RIAssociatedSubTierSuppliersClickCancel"></riassociatedsubtiersupplierslistingmodal>

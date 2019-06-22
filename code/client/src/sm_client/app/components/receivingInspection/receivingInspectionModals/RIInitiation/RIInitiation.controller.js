@@ -1,4 +1,4 @@
-// LINT_TAG BC4797700B6C15DA5F3C388507D633912F2F1F93563A4D76A89FB8FD74015512
+// LINT_TAG 227D21FECCD6FCAC48CA66D7C628B45F48977EE593714B85A685B765975392BB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -18,13 +18,14 @@ from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import {
     showInfoDrilldown
 } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import {openRISerialNumberModal} from '../RISerialNumber/RISerialNumber.controller';
-import {openRITraceabilityModal} from '../RITraceability/RITraceability.controller';
+import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
+import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
+import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
 
 var riic;
 class RIInitiationController extends ReceivingInspectionController {
-    constructor(RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("RIInitiation",RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope,$timeout)
+    constructor(RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, riParametersDomain) {
+        super("RIInitiation", RIInitiationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -48,6 +49,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.assignUILayoutDataSources(this.criticalView);
         });
         riic = this;
+        this.riParametersDomain = riParametersDomain;
     }
 
     clickOK() {
@@ -432,6 +434,72 @@ class RIInitiationController extends ReceivingInspectionController {
         return this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length;
     }
 
+    openRIAssociatedSubTierModal() {
+        let associatedSubtiersRequestDTO = {
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode
+        };
+        this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
+                }
+            });
+        angular.element('#riinitiationmodal').modal('hide');
+        openRIAssociatedSubTierSuppliersListingModal();
+    }
+
+    validateAssociatedSubTierSuppliers() {
+        var i = 0;
+        for ( ; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
+            let currentSubTierSupplier = this.domain.currentSelectedAssociatedSubTierSuppliers[i];
+            let partStatusRequestDTO = {
+                "srCategory":     this.domain.currentSelectedRI.srCategory,
+                "businessUnit":   this.userData.businessUnit,
+                "supplierNumber": this.currentSubTierSupplier.supplierNumber,
+                "siteCode":       this.domain.currentSelectedRI.siteCode,
+            };
+            this.smPartStatusData = this.dataService.getPartStatusList(partStatusRequestDTO)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.smPartStatusGridData = data.data.partStatusResponseDTO;
+                        this.originalGridData = angular.copy(this.smPartStatusData);
+                        if (this.domain.queryCheckBoxData.startedInspection == 'F' || this.smPartStatusData.usesSubTierSuppliers == 'F' ||  this.riParametersDomain.currentSelectedRevision.activateSupplierDetail != 'R') {
+                            let msg = vm.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                            this.warningMessage = msg.replace("%1%", this.smPartStatusData.partNumber);
+                            angular.element('#warningMess').modal('show');
+                            return false;
+                        }
+                    }
+                });
+        }
+        if (i == this.domain.currentSelectedAssociatedSubTierSuppliers.length) {
+            return true;
+        }
+    }
+
+    RIAssocaitedSubTierSuppliersCLickOk() {
+        angular.element('#riinitiationmodal').modal('show');
+        if (!this.validateAssociatedSubTierSuppliers()) {
+            //Save to database
+        }
+    }
+
+    RIAssociatedSubTierSuppliersClickCancel() {
+        angular.element('#riinitiationmodal').modal('show');
+    }
+
+    disableAddSubTier() {
+        return this.domain.riSetup.activateSupplierDetail == "D";
+    }
 }
 
 export function openRIInitiationModal() {

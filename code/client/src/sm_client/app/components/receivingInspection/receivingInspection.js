@@ -1,4 +1,4 @@
-// LINT_TAG F63EEBDFF993E5C1AF663CFED6EF711B1C8ED91841001113F50500A0B5CD8B9A
+// LINT_TAG 2EAA3E26A3B66F1A2F013FCFC9C943F2DA6095B36D6A7EACBC2795D4DB43BB4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,6 +24,7 @@ import RiNcHistory from './receivingInspectionModals/RiNcHistory/RiNcHistory';
 import RiAuditTrail from './receivingInspectionModals/RiAuditTrail/RiAuditTrail';
 import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
 import InspectionLevelToLotQty from './inspectionLevelToLotQty/inspectionLevelToLotQty';
+import RIAssociatedSubTierSuppliersListing from './receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing';
 
 import RiCommodityToCommonCrit from './commodityToCommonCrit/riCommodityToCommonRelation';
 import RiPartGroupToCommonRelation from './partGroupToCommonCrit/riPartGroupToCommonRelation';
@@ -72,7 +73,8 @@ let receivingInspection = angular.module('app.receivinginspection', [
     InspectionLevelToLotQty.name,
     DataSegmentFindForm.name,
     RIInventoryMaster.name,
-    queryBuilder.name
+    queryBuilder.name,
+    RIAssociatedSubTierSuppliersListing.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

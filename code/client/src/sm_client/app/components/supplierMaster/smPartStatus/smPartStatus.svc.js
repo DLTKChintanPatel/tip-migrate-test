@@ -1,4 +1,4 @@
-// LINT_TAG 644C65A29F2C7FED4647CAD53F30BB6A9A58F72D06F39144594BAEF0B17F6DC2
+// LINT_TAG 82A88A0F39128C2F34D3DFBBAD83AA7541B351A314F6F33FF4DAD02315399750
 'use strict';
 import $log from 'hlog';
 
@@ -122,12 +122,19 @@ class smPartStatusService {
                     container[0].innerText = options.data.hostOrganization? options.data.hostOrganization : "";
                 }
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                allowEditing: false,
-                cssClass: 'readonly',
-                caption: lang.BU
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.BU
+            },
+            {
+                "alignment":    'center',
+                "allowEditing": true,
+                "dataField":    'usesSubTierSuppliers', // dummy datafield, need to change
+                "dataType":     'boolean',
+                "caption":      lang.USES_SUB_TIER_SUPPLIERS
             }
         ];
         return columns;
