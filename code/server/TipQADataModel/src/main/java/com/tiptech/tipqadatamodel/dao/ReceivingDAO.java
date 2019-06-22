@@ -1,4 +1,4 @@
-// LINT_TAG E25276E881C91A0F42CCA8684D1E936F106D2BD9244B2DD98468772DBA9C22D7
+// LINT_TAG 39FC8217D7A515998AB9E56F34C1E971B041E18AB3669DFFDABD55859C7ED3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1296,7 +1296,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
         sql.append("  G_VENDOR.V_NAME, \n");    // 87
         sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
-        sql.append("  RI_RECORD_EXT.CERT_NUM");
+        sql.append("  RI_RECORD_EXT.CERT_NUM, \n");
+        sql.append(" G_VENDOR.SR_CATEGORY");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1343,6 +1344,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
 
         for(String crit : qOptions.getCriteria()) {
+            if(crit.contains("G_VENDOR_SUBTIERS.V_NAME") 
+                    || crit.contains("G_VENDOR_SUBTIERS.V_NUMBER")) {
+                crit = crit.replace("G_VENDOR_SUBTIERS", "G_VENDOR");
+            }
             sql.append(crit);
             sql.append("\n");
         }
@@ -1559,6 +1564,7 @@ public class ReceivingDAO extends BaseDAO {
                 }
             }
             dto.setAdditionalFields(addFields);
+            dto.setSrCategory((String) item[90]);
 
             results.add(dto);
         }
