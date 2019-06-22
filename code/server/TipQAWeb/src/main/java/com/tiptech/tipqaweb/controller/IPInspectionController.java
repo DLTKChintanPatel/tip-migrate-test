@@ -1,4 +1,4 @@
-// LINT_TAG 5BE6A79DFE461A69942524551165D6135CD4042F81DAF541E2D4DA9E0B0C8E09
+// LINT_TAG EC3CAB21232B2A4283411856E1A6910A452D6E526BC47F16496A52CE67AF9F96
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -77,6 +77,8 @@ import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
@@ -982,6 +984,22 @@ public class IPInspectionController {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new QIFUploadDTO();
             response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/getIpCriteriaReqToolList", method = RequestMethod.PUT)
+    public IpCriteriaReqToolListResponseDTO getIpCriteriaReqToolList(@RequestBody IpCriteriaReqToolListRequestDTO request){
+        IpCriteriaReqToolListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = inspectionService.getIpCriteriaReqToolList(request);
+            }
+        } catch (Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpCriteriaReqToolListResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

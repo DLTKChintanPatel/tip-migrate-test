@@ -8140,3 +8140,4 @@ ASSET_NUMBER_ASSET_FAMILY = Asset number/Asset Family
 REQUIRED_TOOLS = Required Tools
 DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE = Default Open Container Transaction Value
 OPEN_CONTAINER_TRANSACTION = Open Container Transaction
+THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS = The Selected Asset Number already exists

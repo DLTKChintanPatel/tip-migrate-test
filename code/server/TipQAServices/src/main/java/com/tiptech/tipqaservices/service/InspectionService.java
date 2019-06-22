@@ -1,4 +1,4 @@
-// LINT_TAG 3B1AE455B5AFC9C9FBE5CCEE2B80F9011E5CD52C7047AD216A55841F334969A9
+// LINT_TAG 4B3914661A3F3EE9DE88AC782D270F603E9CECEEBAA91BDBD1A51BC16816A1CE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
@@ -158,6 +159,8 @@ import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
@@ -4880,6 +4883,19 @@ public class InspectionService {
         
             saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
         }
+        return response;
+    }
+    
+    public IpCriteriaReqToolListResponseDTO getIpCriteriaReqToolList(IpCriteriaReqToolListRequestDTO request){
+        IpCriteriaReqToolListResponseDTO response = new IpCriteriaReqToolListResponseDTO();
+        if(!isNull(request.getCritSn())){
+            IpCriteria record = inspectionDAO.getIpCriteria(request.getCritSn(), request.getBusinessUnit());
+            if(!isNull(record)){
+                request.setIpCriteriaPk(record.getIpCriteriaPk());
+            }
+        }
+        List<IpCritRequiredTools> results = inspectionDAO.getIpCriteriaReqToolListByPk(request.getIpCriteriaPk());
+        response.setIpCritRequiredToolsList(results);
         return response;
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 50B09C33907673DE530A1F022740DBB27119D352FD50561782D804551B7EB76B
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -7,7 +8,7 @@ public class IpCritRequiredTools extends DomainBase  {
     private long ipCritReqToolsPk;
     private long ipCriteriaPk;
     private String assetName;
-    private String assetTyep;
+    private String assetType;
 
     public IpCritRequiredTools() {
     }
@@ -20,7 +21,6 @@ public class IpCritRequiredTools extends DomainBase  {
         this.ipCritReqToolsPk = ipCritReqToolsPk;
     }
 
- 
     public long getIpCriteriaPk() {
         return ipCriteriaPk;
     }
@@ -37,14 +37,12 @@ public class IpCritRequiredTools extends DomainBase  {
         this.assetName = assetName;
     }
 
-    public String getAssetTyep() {
-        return assetTyep;
+    public String getAssetType() {
+        return assetType;
     }
 
-    public void setAssetTyep(String assetTyep) {
-        this.assetTyep = assetTyep;
+    public void setAssetType(String assetType) {
+        this.assetType = assetType;
     }
-
-   
     
 }

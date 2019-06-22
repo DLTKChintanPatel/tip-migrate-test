@@ -1,3 +1,4 @@
+// LINT_TAG D25A2A54C7D65CDF74F48BFF3B4BDE6E7B9353978485265A1BCB3B2EE3AAFDE2
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -17,30 +18,37 @@ public class IpToolUsageDTO {
     private long revision;
     private String reasonModified;    
     private long ipResultToolUsagePk;
+    private String toolFamily;
      
     public IpToolUsageDTO(){
         
     }
     
     public IpToolUsageDTO(Object[] queryResult){
-        if (queryResult[0] != null)    
+        if (queryResult[0] != null){  
             this.usageSn = ((BigDecimal)queryResult[0]).longValueExact();
-        if (queryResult[1] != null)
+        }
+        if (queryResult[1] != null){
             this.ipsn = ((BigDecimal)queryResult[1]).longValueExact();
+        }
         this.toolNum = (String)queryResult[2];
         this.critCode = (String)queryResult[3];
         this.critType = (String)queryResult[4];
-        if (queryResult[5] != null)
+        if (queryResult[5] != null){
             this.critSn = ((BigDecimal)queryResult[5]).longValueExact();
+        }
         this.loginid = (String)queryResult[6];
         this.dateUsed = (Date)queryResult[7];
         this.businessUnit = (String)queryResult[8];
-        if (queryResult[9] != null)
+        if (queryResult[9] != null){
             this.revision = ((BigDecimal)queryResult[9]).longValueExact();
+        }
         this.reasonModified = (String)queryResult[10];
-        if (queryResult[11] != null)
+        if (queryResult[11] != null){
             this.ipResultToolUsagePk = ((BigDecimal)queryResult[11]).longValueExact();
+        }
         this.toolNumDesc = (String)queryResult[12];
+        this.toolFamily = (String) queryResult[13];
     }    
 
     public long getIpResultToolUsagePk() {
@@ -144,6 +152,14 @@ public class IpToolUsageDTO {
 
     public void setCritCode(String critCode) {
         this.critCode = critCode;
+    }
+
+    public String getToolFamily() {
+        return toolFamily;
+    }
+
+    public void setToolFamily(String toolFamily) {
+        this.toolFamily = toolFamily;
     }
     
     public boolean validate() throws Exception {

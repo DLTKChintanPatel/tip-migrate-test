@@ -1,4 +1,4 @@
-// LINT_TAG DCB883B09A8C6F543794723B7EF4CC04DE5A8964C220855ACDDC02CED987C432
+// LINT_TAG A9C4E73A48DA0C0EE5BC96D40DBC748DFCE076ED37D07E524A49346940D05F58
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
+import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
@@ -2522,6 +2523,10 @@ public class InspectionDAO extends BaseDAO {
             PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
             session.saveOrUpdate( ipCriteria );
             session.save( ipResultHist );
+            for(IpCritRequiredTools item: ipCriteria.getRequiredToolsList()){
+                item.setIpCriteriaPk(ipCriteria.getIpCriteriaPk());
+                session.save(item);
+            }
             tx.commit();
             session.close();
         } catch ( Exception e ) {
@@ -2907,6 +2912,13 @@ public class InspectionDAO extends BaseDAO {
         for(Object[] record : records){
             response.add(new IpTraceableHistoryResponseDTO(record));
         }
+        return response;
+    }
+    
+    public List<IpCritRequiredTools> getIpCriteriaReqToolListByPk(long ipCriteriaPk){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipCriteriaPk", ipCriteriaPk));
+        List<IpCritRequiredTools> response = queryList(IpCritRequiredTools.class, conditions);
         return response;
     }
 }

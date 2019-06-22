@@ -1,6 +1,8 @@
+// LINT_TAG 7A7C910EFAEF6D6C461FE2214AC62BE0BB0FBF4877CEB414CFCC7B15867556AF
 //mwi 4/14/2016 #31946
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.IpResultToolUsageHist;
@@ -26,6 +28,9 @@ public class IpToolUsageService {
 
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
         
     public IpToolUsageResponseDTO getIpToolUsage(IpToolUsageRequestDTO request) throws Exception{
         if (isNull(request)){
@@ -35,7 +40,9 @@ public class IpToolUsageService {
         String businessUnit = request.getBusinessUnit();
         Long ipsn = request.getIpsn();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(businessUnit)){
+            businessUnit = null;
+        }
         response.setIpToolUsage(ipToolUsageDAO.getIpToolUsage(businessUnit, ipsn));
         if (response.getIpToolUsage() == null){
             response.setMessage("Improperly formed request");
@@ -52,7 +59,8 @@ public class IpToolUsageService {
         ipResultToolUsage.setRevision(1L);
         ipResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
         ipResultToolUsage = ipToolUsageDAO.saveTool(ipResultToolUsage);        
-        BeanUtils.copyProperties(req, ipResultToolUsage);   //merge back modified values.     
+        BeanUtils.copyProperties(req, ipResultToolUsage);   //merge back modified values.
+        req.setToolFamily(gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum()).getToolFamily());
         resp.setIpToolUsage(req);  //return new values to caller. 
         return resp;
     }

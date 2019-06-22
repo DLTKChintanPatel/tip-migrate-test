@@ -1,4 +1,4 @@
-// LINT_TAG 2671CB8D7C00ACB1080295B62723B765EA7C178F38A91FF0AFC4CADA9F3CD683
+// LINT_TAG 4FA883FFC1601BAABD149E9627810D244F3D1E6FF682666648324CD2EEDA4F3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,8 @@ public class IpToolUsageDAO extends BaseDAO {
         sql.append("SELECT IP.USAGE_SN, IP.IPSN, IP.TOOL_NUM, IP.CRIT_CODE, ");
         sql.append("IP.CRIT_TYPE, IP.CRIT_SN, IP.LOGINID, IP.DATE_USED, ");
         sql.append("IP.BUSINESS_UNIT, IP.REVISION, IP.REASON_MODIFIED, ");
-        sql.append("IP.IP_RESULT_TOOL_USAGE_PK, GT.TOOL_NUM_DESC ");
+        sql.append("IP.IP_RESULT_TOOL_USAGE_PK, GT.TOOL_NUM_DESC, ");
+        sql.append("GT.TOOL_FAMILY ");
         sql.append("FROM IP_RESULT_TOOL_USAGE IP ");
         sql.append("LEFT OUTER JOIN GT_MASTER GT ");
         sql.append("  ON IP.BUSINESS_UNIT = GT.BUSINESS_UNIT ");  
