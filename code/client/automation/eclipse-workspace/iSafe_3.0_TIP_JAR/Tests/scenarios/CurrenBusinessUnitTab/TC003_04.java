@@ -1,11 +1,11 @@
-package scenarios.CurrenBusinessUnitTab;
+/*package scenarios.CurrenBusinessUnitTab;
 
 import org.openqa.selenium.remote.RemoteWebDriver;
 
 import baseClass.BaseClass;
 import pages.AccessControl;
 import pages.Login_Logout;
-import pages.CurrentBusinessUnit;
+//import pages.CurrentBusinessUnit;
 
 public class TC003_04 {
   BaseClass obj;
@@ -16,7 +16,7 @@ private boolean testFailure;
 		RemoteWebDriver driver = null;
 		obj.driver = driver;
 		AccessControl accessControl = new AccessControl(obj);
-		CurrentBusinessUnit currentBusinessUnit = new CurrentBusinessUnit(obj);
+		//CurrentBusinessUnit currentBusinessUnit = new CurrentBusinessUnit(obj);
 		
 		String loginIdFieldName = retrieve("FieldName");
 		String loginId = retrieve("InputData");
@@ -27,13 +27,13 @@ private boolean testFailure;
 		clickOnSideTab("Access Control");
 		currentBusinessUnit.ClickLoginIdbtn();
 		clickOnSideTab("Current Business Unit");
-		/*Requirement Id = 0005.34*/
+		Requirement Id = 0005.34
 		currentBusinessUnit.VerifySupervisortxtfield();
 		
-		/*Requirement Id = 0005.37*/
+		Requirement Id = 0005.37
 		currentBusinessUnit.VerifyDepartmentNumbertxtfield();
 		
-		/*Requirement Id = 0005.40*/
+		Requirement Id = 0005.40
 		currentBusinessUnit.VerifyWorkShifttxtfield();
 
 		accessControl.enterQueryAndVerifyAutoFillElementPresent(loginIdFieldName, loginId,elementLabel);
@@ -80,3 +80,4 @@ private String getConfigProperty(String string) {
 	return null;
 }
 }
+*/

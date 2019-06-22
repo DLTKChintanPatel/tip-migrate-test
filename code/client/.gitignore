@@ -17,3 +17,52 @@ dist/
 tmp
 reports
 temp
+<<<<<<< HEAD
+/automation/eclipse-workspace/iSafe_3.0_TIP_JAR/data/TestCaseSettings.xls
+/automation/eclipse-workspace/iSafe_3.0_TIP_JAR/data/TestConfiguration.xls
+/automation/eclipse-workspace/iSafe_3.0_TIP_JAR/data/TestData.xls
+*.png
+*.jpg
+*.html
+*.js
+*.xml
+*.css
+*.class
+*.log
+*.gif
+=======
+/automation/eclipse-workspace/iSafe_3.0_TIP_JAR/TestResults/2019_02_22_03_22_51_AM/testng
+/automation/eclipse-workspace/iSafe_3.0_TIP_JAR/TestResults/2019_02_22_03_11_27_AM/Desktop1-Windows(10)-Chrome-60/Resultfiles
+<<<<<<< HEAD
+SM_REQ_529.html
+*.html
+*.png
+*.xml
+*.css
+*.jpg
+*.js
+*.log
+*.class
+*.gif
+*.zip
+*.xls#
+=======
+*.class
+*.xls#
+<<<<<<< HEAD
+*.png
+=======
+*.html
+>>>>>>> 1d2f6622982bde88816cf03c0d5c7eceba9b10a0
+*.css
+*.gif
+*.jpg
+*.js
+*.log
+*.xml
+>>>>>>> a8f536f3c461a44b0e1f54df165f8e46001ec015
+>>>>>>> 7be2c74997aabffe9cf0d11509b4df0784e67722
+data
+/automation/eclipse-workspace/iSafe_3.0_TIP_JAR/TestResults/2019_02_06_10_28_54_PM/testng/*.js
+testng
+/automation/eclipse-workspace/iSafe_3.0_TIP_JAR/TestResults/2019_02_06_10_28_54_PM/testng/skipped.png
