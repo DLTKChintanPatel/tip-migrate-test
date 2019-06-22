@@ -1,6 +1,7 @@
-// LINT_TAG 642DD28074427D255A418DEA5510BB8CF59E4F3BF87261432EAB17D0A1F8971F
+// LINT_TAG 2850262E5C7711E74FF90A6F297A13FDF91163A3FF7C4BA222BCC85F3B095E57
 'use strict';
 import $log from 'hlog';
+import JsBarcode from 'jsbarcode';
 import ComponentController from './../../components.controller';
 
 class ViewAllocationsController extends ComponentController {
@@ -96,6 +97,57 @@ class ViewAllocationsController extends ComponentController {
                             "disabled": !self.domain.pwAdmin.conditionalFormattingAllowance
                         });
                     }, 0);
+                }
+            });
+    }
+
+    printLabel() {
+        if (!this.domain.currentSelectedRecord.workOrder) return;
+        let params = {
+            "parentWorkOrder": this.domain.currentSelectedRecord.workOrder,
+            "rStatus":         "A"
+        };
+        let that = this;
+        this.dataService.getWOYellowSheetMaterialInfo(params)
+            .then(result => {
+                let data = result.data;
+                if (data.message === null) {
+                    that.labelData = data.data;
+                    let formattedDate = new Date(that.labelData.utc);
+                    formattedDate = formattedDate.toLocaleDateString('en-US');
+                    that.labelData.printDate = formattedDate;
+                    if (that.labelData['earliestNonCuredAt']) {
+                        that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", { "hour12": false });
+                    }
+                    that.labelData.children = that.labelData.children.map((item) => {
+                        if (item['shelfExpiresAt']) {
+                            item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", { "hour12": false });
+                        }
+                        if (item['roomExpiresAt']) {
+                            item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", { "hour12": false });
+                        }
+                        return item;
+                    });
+
+                    let labelElement = angular.element('#wo-allocation-label1')[0];
+                    let opt = {
+                        "margin":      0,
+                        "filename":    that.labelData.workOrder + '.pdf',
+                        "image":       { "type": 'jpeg', "quality": 1.0 },
+                        "html2canvas": { "scale": 2 },
+                        "jsPDF":       { "unit": 'in', "format": [ 8.0, 11.0 ], "orientation": 'portrait' }
+                    };
+
+                    // Build PDF and output to new window
+                    that.timeout(() => {
+                        html2pdf().set(opt).from(labelElement).toPdf()
+                            .get('pdf').then(function (pdf) {
+                                pdf.autoPrint();
+                                window.open(pdf.output('bloburl'), '_blank');
+
+                                that.labelData = {};
+                            });
+                    });
                 }
             });
     }
