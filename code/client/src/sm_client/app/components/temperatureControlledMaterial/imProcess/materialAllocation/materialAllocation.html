@@ -5,8 +5,9 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.saveData()">Submit</button>
-                <button class="btn btn-md btn-primary" ng-click="vm.cancelAllChanges()" ng-disabled="vm.domain.isScreenReadOnly">Cancel</button>
+                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.canSubmit"
+                    ng-click="vm.saveData()">Submit</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.cancelAllChanges()">Cancel</button>
             </div>
         </div>
     </div>

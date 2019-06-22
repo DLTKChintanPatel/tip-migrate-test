@@ -1,4 +1,4 @@
-// LINT_TAG A42CA627858BF23BF2EE429D4A4558344AA8353C6C24DF9FF3E0D1DC48B83789
+// LINT_TAG 438B1D25283942C7B2F26B68B258A2121675BB0474035211C373781EF265125D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -329,6 +329,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                     .then(response => {
                         if (response === that.enums.MESSAGE_DIALOG_BOX.OK) {
                             that.domain.currentBuffer = [];
+                            this.domain.currentSelectedRecord = {};
                             that.queryData();
                         }
                     });
@@ -393,7 +394,7 @@ class TcmWorkOrderRelationController extends ComponentController {
 
     // when childWorkOrder input box is changed
     childWorkOrderChanged() {
-        if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
+        if (this.domain.mode == this.enums.FROM_MODE_BROWSE && !this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.domain.mode = this.enums.FROM_MODE_EDIT;
             this.domain.setEditModeButtonState();
         }
