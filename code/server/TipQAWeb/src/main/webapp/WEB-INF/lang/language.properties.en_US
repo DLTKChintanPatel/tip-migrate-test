@@ -8141,3 +8141,5 @@ REQUIRED_TOOLS = Required Tools
 DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE = Default Open Container Transaction Value
 OPEN_CONTAINER_TRANSACTION = Open Container Transaction
 THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS = The Selected Asset Number already exists
+EMAIL_TEMPLATE = Email Template
+ENABLE_EMAIL_NOTIFICATION_FOR_LOWER_LEVEL_CONFIGURATION_DELETION_OR_ADDITION = Enable Email Notification for Lower Level User initiated Part Number Additions/Deletions

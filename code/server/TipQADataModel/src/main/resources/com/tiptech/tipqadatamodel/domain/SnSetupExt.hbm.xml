@@ -41,5 +41,8 @@
         <property name="shelfLifeWipExpireValidate" type="string">
             <column length="1" name="SHELF_LIFE_WIP_EXPIRE_VALIDATE" not-null="true" default="O"/>
         </property>
+        <property name="enableLowerTraceConfEmail" type="string">
+            <column length="1" name="ENABLE_LOWER_TRACE_CONF_EMAIL" not-null="true" default="F"/>
+        </property>
     </class>
 </hibernate-mapping>

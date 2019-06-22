@@ -1,4 +1,4 @@
-// LINT_TAG 502B5871A6C810D910EDD8B1DE7717E68F64666CF8FAE8FE7250EBF369B2FDAB
+// LINT_TAG 5B4A0BD564641FA70C7DBA702D066E69BC5AE5AA45272E08A8E5FB2D701AE440
 package com.tiptech.tipqadatamodel.domain;
 
 /**
@@ -18,6 +18,7 @@ public class SnSetupExt {
     private String inventoryItemNumberValidate;
     private String shelfLifeExpireValidate;
     private String shelfLifeWipExpireValidate;
+    private String enableLowerTraceConfEmail;
     // one-to-one
     private SnSetup snSetup;
 
@@ -32,6 +33,7 @@ public class SnSetupExt {
         this.inventoryItemNumberValidate = "0";
         this.shelfLifeExpireValidate = "O";
         this.shelfLifeWipExpireValidate = "O";
+        this.enableLowerTraceConfEmail = "F";
     }
 
     public long getSnSetupPk() {
@@ -40,6 +42,14 @@ public class SnSetupExt {
 
     public void setSnSetupPk(long snSetupPk) {
         this.snSetupPk = snSetupPk;
+    }
+
+    public void setEnableLowerTraceConfEmail(String enableLowerTraceConfEmail) {
+        this.enableLowerTraceConfEmail = enableLowerTraceConfEmail;
+    }
+
+    public String getEnableLowerTraceConfEmail() {
+        return enableLowerTraceConfEmail;
     }
 
     public void setInventoryItemNumberValidate(String inventoryItemNumberValidate) {

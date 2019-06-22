@@ -1,4 +1,4 @@
-// LINT_TAG 77BDB25F0BCFAEDB9393646B081FE027F044ABEBDAC12E5674435DB38A4440BB
+// LINT_TAG 418B7E4A056ADFD394DBF5C7D3C8AC7064E23C15E7C2C2E0BBFCE0E4D3DDC98C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -1704,5 +1704,11 @@ public class AccessControlDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.IN, "loginid", liginIds));
         return queryList(AcIdsBum.class, conditions);
+    }
+    
+    public List<AcIds> getAcIdsByPartPlanner(String partPlanner) {
+        List<QueryCondition> criteriaList = new ArrayList<>();
+        criteriaList.add(new QueryCondition(ConditionType.EQ, "partPlanner", partPlanner));
+        return queryList(AcIds.class, criteriaList);
     }
 }

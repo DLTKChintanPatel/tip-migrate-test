@@ -1,4 +1,4 @@
-// LINT_TAG C147BB49F8BD16CFAF7160BC3A6C4102A836EF01F834A144C3E8CBFEC092FBCD
+// LINT_TAG 130C2DCC04406C93E7B342C2C97AD3FD336CD53D3D7D48551C26298D12067D73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,6 +160,7 @@ public class SnSetupDTO {
     private String inventoryItemNumberValidate;
     private String shelfLifeExpireValidate;
     private String shelfLifeWipExpireValidate;
+    private String enableLowerTraceConfEmail;
 
     // not in any table
     private String isActive = "F";
@@ -175,6 +176,14 @@ public class SnSetupDTO {
 
     public void setSnSetupPk(long snSetupPk) {
         this.snSetupPk = snSetupPk;
+    }
+
+    public void setEnableLowerTraceConfEmail(String enableLowerTraceConfEmail) {
+        this.enableLowerTraceConfEmail = enableLowerTraceConfEmail;
+    }
+
+    public String getEnableLowerTraceConfEmail() {
+        return enableLowerTraceConfEmail;
     }
 
     public long getSnsetupSn() {
