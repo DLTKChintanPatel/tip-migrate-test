@@ -1,17 +1,20 @@
-// LINT_TAG 702CDC5763BDFC7B0FCE736D827BE898599D4C7CF09B1450E44C232B052346B1
+// LINT_TAG 154D1375814B30FF13C9A6260F33125628CF323FB104D43FFC305E7A6A687B1C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaDetailService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ipCommonCriteriaDetailService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, $compile ) {
         super( 'ipCommonCriteriaDetail', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
         this.scope = $scope;
         this.location = $location;
+        this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.ipcommoncriteriadomain = ipcommoncriteriadomain;
         this.ipCommonCriteriaDetailService = ipCommonCriteriaDetailService;
@@ -21,6 +24,17 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.vari = this.dataService.returnLanguage();
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         var self = this;
+
+        this.searchOnAssetType = "assetNumber";
+        this.reqToolsDuplicateWarning = "";
+        this.requiredToolsEdit = false;
+        this.customEditField = {};
+        this.toolNumberBtnDisable = {
+            "add":    true,
+            "delete": true,
+            "save":   true,
+            "cancel": true
+        };
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ipCommonCriteriaDetail tip:logout" );
@@ -103,6 +117,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 self.dataChanged();
             }
         } );
+
+        this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
+        this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
+        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
     }
 
     initAttachmentBars () {
@@ -190,6 +208,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.deleteDisable = true;
             this.updateHeaderInfo();
         }
+        this.getRequiredToolsGridList(this.critRecord);
         this.manageScreenAccess();
         setTimeout( function () {
             self.dataLoading = false;
@@ -222,6 +241,184 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     convertStringToBoolean ( property ) {
         return property == "T" ? true : false;
+    }
+
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       0,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        this.ipCommonCriteriaDetailService.getRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.requiredToolsList = res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : [];
+            }
+        });
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#assetNumberQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolNum;
+            }).length > 0) {
+                this.reqToolsDuplicateWarning = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                angular.element("#riRecordToolsWarning").modal("show");
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolNum;
+            this.assetRecordType = 'N';
+        }
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRows) {
+        angular.element('#assetFamilyQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolFamily;
+            }) > 0) {
+                angular.element("#riRecordToolsWarning").modal("show");
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolFamily;
+            this.assetRecordType = 'F';
+        }
+    }
+
+    openSearchOnTypeFindForm(showOrHide) {
+        if (showOrHide == "hideOkay") {
+            if (this.searchOnAssetType == "assetNumber") {
+                angular.element("#assetNumberQuery").modal("show");
+                openAssetNumberFindForm(this, true);
+            } else {
+                angular.element("#assetFamilyQuery").modal("show");
+                openAssetFamilyFindForm(this, true);
+            }
+
+            angular.element('#assetTypeModal').modal('hide');
+            //TODO: Set data on grid column
+        } else {
+            angular.element('#assetTypeModal').modal(showOrHide);
+        }
+    }
+
+    handleAssetType() {
+        if (this.searchOnAssetType == "assetNumber") {
+            console.log('assetNumber');
+            this.searchOnAssetNumber = true;
+            this.searchOnAssetFamily = false;
+        } else if (this.searchOnAssetType == "assetFamily") {
+            console.log('assetFamily');
+            this.searchOnAssetFamily = true;
+            this.searchOnAssetNumber = false;
+        }
+    }
+
+    requiredToolsListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ipCommonCriteriaDetailService.getRequiredToolsGridColumns( this.vari[0] );
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'assetName') {
+                    col.editCellTemplate = (container, options) => {
+                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
+                        templtet += `class="form-control input-sm" `;
+                        templtet += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
+                        templtet += `</div><div class="col-sm-1 text-center">`;
+                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
+                        templtet += `</i></div>`;
+                        container.append(self.$compile(templtet)(self.scope));
+                    };
+                }
+            });
+        };
+
+        gridConfig['editing'] = {
+            "mode": 'column',
+        };
+
+        gridConfig.onRowInserted = (e) => {
+
+        };
+
+        gridConfig.onRowRemoved = (e) => {
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+
+        };
+        gridConfig.onRowClick = (e) => {
+            this.reToolsEditRowIndex = e.rowIndex;
+            if (this.critRecord.toolNumbersRequired === 'F') return;
+            if (gridDoubleClick(e)) {
+                this.requiredToolsEdit = true;
+                self.customEditField.assetName = e.data.assetName;
+                e.component.editRow(e.rowIndex);
+                this.toolNumberBtnDisable.add = true;
+                this.toolNumberBtnDisable.delete = true;
+                this.toolNumberBtnDisable.save = false;
+                this.toolNumberBtnDisable.cancel = false;
+            }
+        };
+        //Setup the data items
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+
+        return gridConfig;
+    }
+
+    addNewRequiredTool() {
+        this.toolNumberBtnDisable.add = true;
+        this.toolNumberBtnDisable.delete = true;
+        this.toolNumberBtnDisable.save = false;
+        this.toolNumberBtnDisable.cancel = false;
+        this.customEditField.assetName = "";
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.addRow();
+    }
+
+    deleteRequiredTool() {
+        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+    }
+    saveRequiredToolRecord() {
+        if (!this.requiredToolsEdit) {
+            let NewRecord = {};
+            NewRecord.assetName = this.customEditField.assetName;
+            NewRecord.assetType = this.assetRecordType;
+            this.requiredToolsList.push(angular.copy(NewRecord));
+            this.customEditField.assetName = '';
+            this.assetRecordType = '';
+            if (this.critRecord.minimumNumberToolsRequired < this.requiredToolsList.length) {
+                this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired + 1;
+            }
+        } else {
+            this.requiredToolsEdit = false;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+        }
+        this.cancelEdit();
+    }
+
+    cancelEdit() {
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.cancelEditData();
+        this.toolNumberBtnDisable.add = false;
+        this.toolNumberBtnDisable.delete = false;
+        this.toolNumberBtnDisable.save = true;
+        this.toolNumberBtnDisable.cancel = true;
     }
 
     // enableDisableFrequencyFields () {
@@ -496,9 +693,17 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
             this.isToolNumberDisable = false;
+            this.toolNumberBtnDisable.add = false;
+            this.toolNumberBtnDisable.delete = false;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
         } else {
             this.critRecord.minimumNumberToolsRequired = 0;
             this.isToolNumberDisable = true;
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
         }
         this.dataChanged();
     }
@@ -618,6 +823,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
+                this.critRecord.requiredToolsList = this.requiredToolsList;
                 this.ipcommoncriteriadomain.modifiedCritRecord = this.critRecord;
             } else {
                 this.ipcommoncriteriadomain.modifiedCritRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? this.ipcommoncriteriadomain.modifiedCritRecord : null;

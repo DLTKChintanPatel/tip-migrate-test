@@ -1,4 +1,4 @@
-// LINT_TAG 7605E9D59BF02CA469068656B39113EC3E40A34FE35CD14F928F9D2FE92721AD
+// LINT_TAG 5F5FCADD2F10FB02A5A9FF0BAC6713D7129FFB0F352AC2EABAA8EE87DBC33967
 'use strict';
 
 class ipCommonCriteriaDetailService {
@@ -6,11 +6,11 @@ class ipCommonCriteriaDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
-    getAqlSampleList(request){
+    getAqlSampleList(request) {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
@@ -254,6 +254,26 @@ class ipCommonCriteriaDetailService {
             }
         ];
         return columns;
+    }
+
+    getRequiredToolsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'assetType',
+                "allowEditing": false,
+                "caption":      lang.ASSET_TYPE
+            } ];
+        return columns;
+    }
+
+    getRequiredToolsGridList(params) {
+        return this.dataService.getIpCriteriaReqToolList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
