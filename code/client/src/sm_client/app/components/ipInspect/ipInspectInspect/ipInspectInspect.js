@@ -1,4 +1,4 @@
-// LINT_TAG 960CB182261EFA13F7D6E2B47480178C7820A9FE8166F2BB0A2859C38B0A3744
+// LINT_TAG 191F2B9F6D79A0B459FE376F12F30C973B1DB5E2062E6AF7F447846945FF1C9C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -17,23 +17,25 @@ import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFi
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
 // import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let ipInspectInspect = angular.module('ipinspectinspect', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name,
+    messageDialogBox.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.ipinspect.ipinspectinspect', {
-                url: '/ipinspectinspect',
-                template: '<ipinspectinspect></ipinspectinspect>',
-				params: {
-                    ipSelectRow: null
+                "url":      '/ipinspectinspect',
+                "template": '<ipinspectinspect></ipinspectinspect>',
+                "params":   {
+                    "ipSelectRow": null
                 }
             });
     })
-.directive('ipinspectinspect', ipInspectInspectComponent)
-.factory('ipInspectInspectService', ipInspectInspectService.factory);
+    .directive('ipinspectinspect', ipInspectInspectComponent)
+    .factory('ipInspectInspectService', ipInspectInspectService.factory);
 
 export default ipInspectInspect;

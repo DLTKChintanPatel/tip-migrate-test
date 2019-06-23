@@ -1,4 +1,4 @@
-// LINT_TAG 72CDFFCACF3C12135E84D2B414273CD7CEB2DE3FF16A2128B52D116164B22609
+// LINT_TAG 3E1C1CF7C983E3AFA54763E47640FAAE5240D3D4C1A17FB64C9709B0F1B61F48
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1236,7 +1236,7 @@ class IpInspectInspectController extends IpInspectController {
         this.criteriaToolUsageData = this.ipToolUsageData.filter( row => {
             return ( row.critCode === currRow.critCode ) && ( row.critSn === currRow.critSN ) && ( row.critType === currRow.critType );
         } );
-        this.getRequiredToolsGridList(this.selectedCriteria.critSN, this.selectedCriteria.businessUnit);
+        this.getRequiredToolsGridList(this.selectedCriteria);
         $log.info( "criteriaToolUsageData", this.criteriaToolUsageData );
         //modal is already launched by button click.
         this.reqToolSatisfied();
@@ -1274,7 +1274,7 @@ class IpInspectInspectController extends IpInspectController {
 
     compareToolFamilyAndAssetFamily(element) {
         for (let item of this.reqToolListingData) {
-            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F') {
+            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
                 item.req_satisfied = true;
                 break;
             }
@@ -2114,10 +2114,12 @@ class IpInspectInspectController extends IpInspectController {
         angular.element('#assetNumberQuery').modal('hide');
     }
 
-    getRequiredToolsGridList(critSN, businessUnit) {
+    getRequiredToolsGridList(record) {
         let params = {
-            "critSn":       critSN,
-            "businessUnit": businessUnit
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
         };
         this.dataService.getIpCriteriaReqToolList(params).then(res => {
             if (res.data.message) {
@@ -2126,6 +2128,10 @@ class IpInspectInspectController extends IpInspectController {
                 this.reqToolListingData = res.data.ipCritRequiredToolsList ? res.data.ipCritRequiredToolsList : [];
             }
         });
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }
 

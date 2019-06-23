@@ -1,4 +1,4 @@
-// LINT_TAG F6758F701CC51E652F02D0BF93CB08AE2AA41CAFAEF77C1CEF6D4364A644156
+// LINT_TAG BFF9B5FE5995B1E6A36E22B644E12404178B9F39738E779D525A48E3226CBBB6
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -289,7 +289,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 // $("#instructionsMemo").html(this.critRecord.instText);
             }
             this.updateHeaderInfo(this.critRecord);
-            this.getRequiredToolsGridList(this.critRecord.ipCriteriaPk);
+            this.getRequiredToolsGridList(this.critRecord);
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -297,10 +297,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }, 300 );
     }
 
-    getRequiredToolsGridList(ipCriteriaPk) {
+    getRequiredToolsGridList(record) {
         let params = {
-            "ipCriteriaPk": ipCriteriaPk,
-            "businessUnit": this.userData.businessUnit
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
         };
         this.specificCriteriaDetailService.getRequiredToolsGridList(params).then(res => {
             if (res.message) {
@@ -737,13 +739,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
-                this.saveRequiredToolsList = [];
-                this.requiredToolsList.forEach(item => {
-                    if (item.saveItem) {
-                        this.saveRequiredToolsList.push(item);
-                    }
-                });
-                this.critRecord.requiredToolsList = this.saveRequiredToolsList;
+                this.critRecord.requiredToolsList = this.requiredToolsList;
                 this.specificcriteriadomain.modifiedCritRecord = this.critRecord;
             } else {
                 this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord ? this.specificcriteriadomain.modifiedCritRecord : null;
@@ -1198,7 +1194,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             let NewRecord = {};
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
-            NewRecord.saveItem = true;
             this.requiredToolsList.push(angular.copy(NewRecord));
             this.customEditField.assetName = '';
             this.assetRecordType = '';
@@ -1209,7 +1204,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.requiredToolsEdit = false;
             this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
             this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
-            this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
         }
 
         this.cancelEdit();
