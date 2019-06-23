@@ -1,4 +1,4 @@
-// LINT_TAG D09D9143D3329969EDDF828C32C0B3489111E948C2D378FC70691C47E38DF8C
+// LINT_TAG 7F24B30379FF50EA33F042BBE0D7E6678351B3D1FAEB7AD594A746D15D949FE6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -14,7 +14,6 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -132,7 +131,6 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved asl status: " + asl.getId());
             }
@@ -146,6 +144,8 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
             }
             session.close();
             throw e;
+        } finally {
+            session.close();
         }
 
         return response;

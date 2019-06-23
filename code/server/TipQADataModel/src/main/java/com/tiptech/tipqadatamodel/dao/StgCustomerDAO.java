@@ -1,4 +1,4 @@
-// LINT_TAG 4149AA37BCB547ED7EB4C5296AFB206D40BA2DE6CEC2A6294BE208CC051718B3
+// LINT_TAG BF16D927DC4154020903A68221514C2B6CF9C39414822DC89F160FC503052F4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,7 +69,6 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Customer: " + stgCustomer.getCustomerId());
             }
@@ -84,6 +83,8 @@ public class StgCustomerDAO {
             }
             session.close();
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }
