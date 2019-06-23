@@ -1,4 +1,4 @@
-// LINT_TAG 8AF1C0207C0ACFBB1542322B16409B7E5604DED78829DFCD29E6E84363356528
+// LINT_TAG D0630BF1CF187ED9E4516255ABF203A02B99DA6D1C5B3A4A10937B29DA4E0FFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 
 @Repository(value = "GtCustTransDAO")
 @Transactional
@@ -280,7 +280,7 @@ public class GtCustTransDAO extends BaseDAO{
     
 }
         
-        public GtCustTrans getOutTransactions(String OutEmployee,List<String> businessUnits) {
+    public GtCustTrans getOutTransactions(String OutEmployee,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCustTrans.class);
         //cr.add(Restrictions.eq("deptNum", DeptNum));
@@ -320,8 +320,20 @@ public class GtCustTransDAO extends BaseDAO{
       return responseList;
   }  
         
-       public void saveOrUpdateOutTransactions(GtCustTrans gtCustTrans, boolean isNewRecord) throws Exception {
-           Transaction tx = null;
+    public void saveOrUpdateOutTransactions(GtCustTrans gtCustTrans, boolean isNewRecord) throws Exception {
+        if(gtCustTrans.getGtCustTransPk() == 0 ){
+            ZNextId zNextIdSn = null;
+            if (gtCustTrans.getCustUseSn() == 0) {
+                zNextIdSn = getNext("GT_CUST_TRANS", gtCustTrans.getBusinessUnit(), "CUST_USE_SN");
+                gtCustTrans.setCustUseSn(zNextIdSn.getNextId());
+            }
+            ZNextId zNextIdGroupSn = null;
+            if (gtCustTrans.getCustUseGroup() == 0) {
+                zNextIdGroupSn = getNext("GT_CUST_TRANS", gtCustTrans.getBusinessUnit(), "CUST_USE_GROUP");
+                gtCustTrans.setCustUseGroup(zNextIdGroupSn.getNextId());
+            }
+        }
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();

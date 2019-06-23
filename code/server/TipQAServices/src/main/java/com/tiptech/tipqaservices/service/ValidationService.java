@@ -1,4 +1,4 @@
-// LINT_TAG E2450406D37365DBDA544700F4331D6858DCBF7FD90CD996ECCD256301C4CD28
+// LINT_TAG D4D97B1AFA7F97F788D86D991C20979D445F3609FC84A1A663545FD2899048C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -892,6 +892,23 @@ public class ValidationService {
         String s = message.toString().equals("") ? null : message.toString();  //Return null not empty string if there is validation errors.
         response.setMessage(s);
         return response;
+    }
+    
+    public ResultAndMessage validateSupplierByToolManufacturing(String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GVendor aRecord;
+            aRecord = supplierDAO.getSupplier(value, aBusinessUnit, userService.getParentBusinessUnit(aBusinessUnit));
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getVNumber()) && "T".equals(aRecord.getToolMfgOnly()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Supplier number", value);
+            }
+        }
+
+        return resultPair;
     }
 
     public ResultAndMessage validateSupplier(String value, String aBusinessUnit, ValidationType aValidationType) {

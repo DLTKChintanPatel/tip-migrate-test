@@ -1,4 +1,4 @@
-// LINT_TAG C95ED1807E29DE39813D466561CDB2C1581D698B2CCFFFF7FA1333A1F563A3B0
+// LINT_TAG 9E2CB0873336E924830D8F43C75F690415D863414F8761A4CEBF3726EF71157
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -118,10 +118,7 @@ public class NcAppr  extends DomainBase {
     public String toString() {
         return "NcAppr{" + "ncApprPk=" + ncApprPk + ", presp=" + presp + ", ncsn=" + ncsn + ", revision=" + revision + ", asmntOrder=" + asmntOrder + ", approvedby=" + approvedby + ", datetimeAppr=" + datetimeAppr + ", approvalStatus=" + approvalStatus + ", businessUnit=" + businessUnit + ", linkedApprGroup=" + linkedApprGroup + ", markNoNaAppr=" + markNoNaAppr + '}';
     }
-
-
-
-
+    
 }
 
 

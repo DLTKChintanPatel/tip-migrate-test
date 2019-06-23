@@ -1,4 +1,4 @@
-// LINT_TAG 1463B39939BF148F8ECF314A46A79BED16835696AD0E201736BD8AD1909B7F4C
+// LINT_TAG 6E52464BD89F7CAC6DB4FB926DBF9592C2D1CFA8046CF60E8FDBD90AB55D2024
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -172,7 +172,7 @@ public class TemperatureControlledMaterialService {
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
             }
         }
@@ -306,7 +306,7 @@ public class TemperatureControlledMaterialService {
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
             }
         }
@@ -360,6 +360,9 @@ public class TemperatureControlledMaterialService {
                 Long outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
                 Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0: inventoryRecord.getRemainingRoomMinutes();
                 remainingRoomMinutes = remainingRoomMinutes - outTime;
+                if(remainingRoomMinutes < 0L) {
+                    remainingRoomMinutes = 0L;
+                }
                 inventoryRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                 transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                 TcmInventoryHist inventoryHist = new TcmInventoryHist();

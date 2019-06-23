@@ -1,4 +1,4 @@
-// LINT_TAG 61770C5C4BA9C7DEA5EC0B7FA9C50430C96CBE05F843949A857427910EE02BD8
+// LINT_TAG DC160FF357B7AF7DCC0E102F3837DB90E5C3E25FAE888D9E6B71D0813B941FA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ public class AgentInfoDTO {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+    private String mrpVersion;
     
     private String interfaceOptionsString;
     private String agentOptionsString;
@@ -89,6 +90,9 @@ public class AgentInfoDTO {
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
         this.revisedBy = (String)queryResult[15];
         this.dateRevised = (Date)queryResult[16];
+        if (queryResult.length > 17) {
+            this.mrpVersion = (String)queryResult[17];
+        }
     }
 
     private <T> T jsonToTypeOptions(Class<T> classType, String options) throws IOException, SQLException {
@@ -253,4 +257,20 @@ public class AgentInfoDTO {
         this.agentOptionsString = agentOptionsString;
     }
     
+    public long getAgentOprionsPk() {
+        return agentOprionsPk;
+    }
+
+    public void setAgentOprionsPk(long agentOprionsPk) {
+        this.agentOprionsPk = agentOprionsPk;
+    }
+
+    public String getMrpVersion() {
+        return mrpVersion;
+    }
+
+    public void setMrpVersion(String mrpVersion) {
+        this.mrpVersion = mrpVersion;
+    }
+
 }

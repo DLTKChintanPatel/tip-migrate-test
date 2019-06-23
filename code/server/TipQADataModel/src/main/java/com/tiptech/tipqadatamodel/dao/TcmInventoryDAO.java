@@ -1,4 +1,4 @@
-// LINT_TAG 178A67D1A7668322CC3472AA35F417599AA7158A41183ACDE47D7E398B65FCD5
+// LINT_TAG 1E3298B21F9C92449248BCA2A0C8F75364A31163BCB5BB34D46A2B141555BDAE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -919,22 +919,22 @@ public class TcmInventoryDAO extends BaseDAO{
         Date dateOfInventory = req.getDateOfInventory();
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
-            predicates.add(builder.in(root.get("inventoryItemNumber")).value(inventoryItemNumber));
+            predicates.add(builder.like(root.get("inventoryItemNumber"), inventoryItemNumber));
         }
         if (!isNullOrEmpty(lotCode)) {
-            predicates.add(builder.in(root.get("lotCode")).value(lotCode));
+            predicates.add(builder.like(root.get("lotCode"), lotCode));
         }
         if (!isNullOrEmpty(container)) {
-            predicates.add(builder.in(root.get("container")).value(container));
+            predicates.add(builder.like(root.get("container"), container));
         }
         if (!isNullOrEmpty(toolNum)) {
-            predicates.add(builder.in(root.get("toolNum")).value(toolNum));
+            predicates.add(builder.like(root.get("toolNum"), toolNum));
         }
         if (!isNullOrEmpty(inventoryStatus)) {
-            predicates.add(builder.in(root.get("inventoryStatus")).value(inventoryStatus));
+            predicates.add(builder.like(root.get("inventoryStatus"), inventoryStatus));
         }
         if (!isNullOrEmpty(poNumber)) {
-            predicates.add(builder.in(root.get("poNumber")).value(poNumber));
+            predicates.add(builder.like(root.get("poNumber"), poNumber));
         }
         if (!isNullOrEmpty(dateOfInventory)) {
             predicates.add(builder.in(root.get("dateOfInventory")).value(dateOfInventory));

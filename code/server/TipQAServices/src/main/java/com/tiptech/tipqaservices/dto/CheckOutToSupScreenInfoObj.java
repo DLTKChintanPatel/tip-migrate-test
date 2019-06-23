@@ -1,4 +1,4 @@
-// LINT_TAG B96967E090F23F0D90813491073B8FF6EDA7C7309467CF8E46788CB072DA5D94
+// LINT_TAG F2B17EA74E465BE4CD63A23F898F91E4BC7B83C0A6F8549DFD70411451B436F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -18,10 +22,17 @@ public class CheckOutToSupScreenInfoObj {
     private String poNumber;
     private Long poLineNumber;
     private String shipperNumber;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfShipperDocument;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateSent;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfExpectedReturn;
     private String commentsText;
+    private String activateSuppBySiteCode;
 
     public String getSupplier() {
         return supplier;
@@ -93,6 +104,14 @@ public class CheckOutToSupScreenInfoObj {
 
     public void setCommentsText(String commentsText) {
         this.commentsText = commentsText;
+    }
+
+    public String getActivateSuppBySiteCode() {
+        return activateSuppBySiteCode;
+    }
+
+    public void setActivateSuppBySiteCode(String activateSuppBySiteCode) {
+        this.activateSuppBySiteCode = activateSuppBySiteCode;
     }
     
     

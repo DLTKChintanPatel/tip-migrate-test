@@ -1,4 +1,4 @@
-// LINT_TAG 2B53402401873EA148478295AB671B47B834DCEB4FEB35289992D2D7451B402D
+// LINT_TAG 806877E85628F541E4EF03833B912F5DB71D8DCD5A0F06D586443EC444B7D57D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,9 +19,11 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
     private String stockRoom;
     private String employee;
     private List<String> warningAccepted;
+    private String empSupervisor;
 //    private String businessUnit;
     private CheckOutByEmpScreenInfoObj employeeScreenInfo;
     private CheckOutToSupScreenInfoObj supplierScreenInfo;
+    private CheckOutToCustScreenInfoObj customerScreenInfo;
 
     public List<String> getTransactionToolList() {
         return transactionToolList;
@@ -85,6 +87,22 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
 
     public void setSupplierScreenInfo(CheckOutToSupScreenInfoObj supplierScreenInfo) {
         this.supplierScreenInfo = supplierScreenInfo;
+    }
+
+    public CheckOutToCustScreenInfoObj getCustomerScreenInfo() {
+        return customerScreenInfo;
+    }
+
+    public void setCustomerScreenInfo(CheckOutToCustScreenInfoObj customerScreenInfo) {
+        this.customerScreenInfo = customerScreenInfo;
+    }
+
+    public String getEmpSupervisor() {
+        return empSupervisor;
+    }
+
+    public void setEmpSupervisor(String empSupervisor) {
+        this.empSupervisor = empSupervisor;
     }
     
     
