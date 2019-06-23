@@ -1,4 +1,4 @@
-// LINT_TAG 52F9D20D5BB4F84E79215B578858E1254860A70540FBA70DC62BEBE90D0765F
+// LINT_TAG DAC4646534772549252468573A72E8F9DD0ACA70FEBF811BCC8E3CD28A6FFE42
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -189,6 +189,7 @@ import java.util.List;
 import java.util.Locale;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.stream.Collectors;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.apache.logging.log4j.Level;
@@ -460,6 +461,25 @@ public class InspectionService {
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         response.setSpecificCriteriaDTOList( transformIpResults( ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn() ) );
         
+        if(response.getSpecificCriteriaDTOList() != null && response.getSpecificCriteriaDTOList().size() > 0) {
+            List<IpCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList();
+            List<IpCritRequiredTools> critRequiredTools = new ArrayList<>();
+            for(InspectionCriteriaDTO item : response.getSpecificCriteriaDTOList()) {
+                if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode() == item2.getCritCode())
+                        .collect(Collectors.toList())
+                        .size() < 1) {
+                    criteriaRequiredTolsRequestDTO.add(new IpCritRequiredTools(item.getCritSN(), item.getCritCode(), item.getCritRev(), item.getBusinessUnit()));
+                }
+            }
+            
+            for(IpCritRequiredTools item : criteriaRequiredTolsRequestDTO) {
+                List<IpCritRequiredTools> requiredTools = inspectionDAO.getIpCriteriaReqToolList(item.getCritCode(), item.getCritRev(), item.getCritSn(), item.getBusinessUnit());
+                if(requiredTools != null && requiredTools.size() > 0) {
+                    critRequiredTools.addAll(requiredTools);
+                }
+            }
+            response.setCritRequiredTools(critRequiredTools);
+        }
         List<GSkillsToEmp> gSkillsToEmpList
                 = userService.getGSkillsToEmpList(
                         userInfo.getLoginId(),

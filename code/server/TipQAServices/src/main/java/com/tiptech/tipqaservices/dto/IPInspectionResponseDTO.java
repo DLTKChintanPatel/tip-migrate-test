@@ -1,4 +1,4 @@
-// LINT_TAG 29EB48F498B202B5BB0CB69BD45257DFA8DDDA94D139873A2B83B6CD1249E18E
+// LINT_TAG 2906024F384331E29E5B140EE6C326E1BB7E5C979FD9DDB40D2EEB2A51A82565
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpType;
@@ -49,6 +50,8 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     // used if we shouldn't repeat faiComplete items
     private Long faiIpsn;
+    
+    private List<IpCritRequiredTools> critRequiredTools;
 
     public IPInspectionResponseDTO () {
         gOperationStatusList = new ArrayList<>();
@@ -57,6 +60,15 @@ public class IPInspectionResponseDTO extends BaseDTO {
         specificCriteriaDTOList = new ArrayList<>();
         userAcceptedWarnings = new ArrayList<>();
         linkedNcRecords = new ArrayList<>();
+        critRequiredTools = new ArrayList<>();
+    }
+
+    public void setCritRequiredTools(List<IpCritRequiredTools> critRequiredTools) {
+        this.critRequiredTools = critRequiredTools;
+    }
+
+    public List<IpCritRequiredTools> getCritRequiredTools() {
+        return critRequiredTools;
     }
 
     public List<IpRecordToProcDTO> getProcessCodeRel() {
