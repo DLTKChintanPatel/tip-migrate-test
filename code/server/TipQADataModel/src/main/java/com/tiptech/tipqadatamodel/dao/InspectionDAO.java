@@ -1,4 +1,4 @@
-// LINT_TAG 5C65AC8FA1AE17C4A698C08397F20BCE828AFC2F6CCD129882C4177136ADE4D1
+// LINT_TAG E694013D4B1E7A0F10551835337601ACEFCB49A66C13FC30215BFFC378C543C8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2524,8 +2524,11 @@ public class InspectionDAO extends BaseDAO {
             session.saveOrUpdate( ipCriteria );
             session.save( ipResultHist );
             for(IpCritRequiredTools item: ipCriteria.getRequiredToolsList()){
-                item.setIpCriteriaPk(ipCriteria.getIpCriteriaPk());
-                session.saveOrUpdate(item);
+                item.setCritCode(ipCriteria.getCritCode());
+                item.setCritSn(ipCriteria.getCritSn());
+                item.setCritRev(ipCriteria.getCritRev());
+                item.setBusinessUnit(ipCriteria.getBusinessUnit());
+                session.save(item);
             }
             tx.commit();
             session.close();
@@ -2915,9 +2918,12 @@ public class InspectionDAO extends BaseDAO {
         return response;
     }
     
-    public List<IpCritRequiredTools> getIpCriteriaReqToolListByPk(long ipCriteriaPk){
+    public List<IpCritRequiredTools> getIpCriteriaReqToolList(String critCode, long critRev, long critSn, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "ipCriteriaPk", ipCriteriaPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<IpCritRequiredTools> response = queryList(IpCritRequiredTools.class, conditions);
         return response;
     }

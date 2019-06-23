@@ -1,4 +1,4 @@
-// LINT_TAG 4B3914661A3F3EE9DE88AC782D270F603E9CECEEBAA91BDBD1A51BC16816A1CE
+// LINT_TAG 52F9D20D5BB4F84E79215B578858E1254860A70540FBA70DC62BEBE90D0765F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4888,13 +4888,8 @@ public class InspectionService {
     
     public IpCriteriaReqToolListResponseDTO getIpCriteriaReqToolList(IpCriteriaReqToolListRequestDTO request){
         IpCriteriaReqToolListResponseDTO response = new IpCriteriaReqToolListResponseDTO();
-        if(!isNull(request.getCritSn())){
-            IpCriteria record = inspectionDAO.getIpCriteria(request.getCritSn(), request.getBusinessUnit());
-            if(!isNull(record)){
-                request.setIpCriteriaPk(record.getIpCriteriaPk());
-            }
-        }
-        List<IpCritRequiredTools> results = inspectionDAO.getIpCriteriaReqToolListByPk(request.getIpCriteriaPk());
+        List<IpCritRequiredTools> results = inspectionDAO.getIpCriteriaReqToolList(request.getCritCode(), 
+                request.getCritRev(), request.getCritSn(), request.getBusinessUnit());
         response.setIpCritRequiredToolsList(results);
         return response;
     }

@@ -9,14 +9,20 @@
           <param name="sequence">IP_CRIT_REQ_TOOLS_SEQ</param>
         </generator>
    </id>
-    <property name="ipCriteriaPk" type="long">
-      <column name="IP_CRITERIA_PK" not-null="true" precision="10" scale="0">
-        <comment>Internal id for criteria</comment>
-      </column>
+    <property name="critSn" type="long">
+      <column name="CRIT_SN" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="critCode" type="string">
+      <column length="20" name="CRIT_CODE" not-null="true"/>
+    </property>
+    <property name="critRev" type="long">
+      <column name="CRIT_REV" not-null="true" precision="10" scale="0"/>
+    </property>
+   <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true"/>
     </property>
     <property name="assetName" type="string">
-      <column length="32" name="ASSET_NAME" not-null="true">
-      </column>
+      <column length="32" name="ASSET_NAME" not-null="true"/>
     </property>
    <property name="assetType" type="string">
       <column length="1" name="ASSET_TYPE" not-null="true"/>
