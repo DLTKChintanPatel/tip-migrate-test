@@ -1,4 +1,4 @@
-// LINT_TAG E9F5F6D65CF44CDA29E240706F38EDB370F1F04A5CD8B3D46974E66F7DBEE0CA
+// LINT_TAG 66CF30355EDCDB3F036575AA84F2EB4DC050A2510C252C8693F6C28A0B275E5E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgPoLineShipment;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -67,7 +66,6 @@ public class StgPoLineDAO {
                     session.update(poLine);
                 }
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Po Line: " + poLine.getPoNumber());
 
@@ -85,6 +83,8 @@ public class StgPoLineDAO {
             session.close();
             throw e;
 
+        } finally {
+            session.close();
         }
         return response;
     }

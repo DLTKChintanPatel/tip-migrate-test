@@ -1,4 +1,4 @@
-// LINT_TAG 9A3CCDE7AFEF6B24D59E58F5F17078925E05D08A39312EA3EDCFCBA0D442BDF6
+// LINT_TAG 6742E8C1D522818456F5D2388B48077EA5199A81C1E086BDFCE1A1761FFE7423
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -402,7 +402,7 @@ public class InterfaceOracleToTipQaDAO {
             }
 
 
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage());
