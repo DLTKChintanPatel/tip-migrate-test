@@ -8151,3 +8151,5 @@ ASSOCIATED_TO_RECEIPT = Associated To Receipt
 SUB_TIER_SUPPLIER_NAME = Sub-Tier Supplier Name
 SUB_TIER_SUPPLIER_NUMBER = Sub-Tier Supplier Number
 PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY =  The Part %1%  received is Flaged for using Sub-Tier Suppliers and the system is setup to require Sub-Tier Entry. Please ensure Sub-Tier Supplier information is recorded.
+NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN = Not all Required Tools have been recorded. The Following Criteria still need tools recorded: %1%
+NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN = Not all Required Tools have been recorded. The Following Criteria still need tools recorded: %1% Do you wish to continue?

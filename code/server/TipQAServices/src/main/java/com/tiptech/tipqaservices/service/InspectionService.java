@@ -1,4 +1,4 @@
-// LINT_TAG DAC4646534772549252468573A72E8F9DD0ACA70FEBF811BCC8E3CD28A6FFE42
+// LINT_TAG FD17ABA2F1A5B51B9C8136FFBBFCB3351F1E3195D11F41D51A03DC6EDF06BF7A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -465,7 +465,10 @@ public class InspectionService {
             List<IpCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList();
             List<IpCritRequiredTools> critRequiredTools = new ArrayList<>();
             for(InspectionCriteriaDTO item : response.getSpecificCriteriaDTOList()) {
-                if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode() == item2.getCritCode())
+                if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode().equals(item2.getCritCode())
+                && item.getCritSN().longValue() == item2.getCritSn()
+                && item.getCritRev().equals(item2.getCritRev())
+                && item.getBusinessUnit().equals(item2.getBusinessUnit()))
                         .collect(Collectors.toList())
                         .size() < 1) {
                     criteriaRequiredTolsRequestDTO.add(new IpCritRequiredTools(item.getCritSN(), item.getCritCode(), item.getCritRev(), item.getBusinessUnit()));
