@@ -1,4 +1,4 @@
-// LINT_TAG 3E1C1CF7C983E3AFA54763E47640FAAE5240D3D4C1A17FB64C9709B0F1B61F48
+// LINT_TAG 38C7CB6D82B4CB83E324EBBEC33529233F1A0097401858D889DBFC82280C8211
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -42,6 +42,7 @@ class IpInspectInspectController extends IpInspectController {
 
         // this.isRecordToolsHidden = true;
         this.ipToolUsageData = [];
+        this.critRequiredTools = [];
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.focusId = "";
@@ -50,6 +51,7 @@ class IpInspectInspectController extends IpInspectController {
         if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
             this.inspectionData = this.domain.inspectDetails;
             this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
+            this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
             this.domain.setFlagChange( false );
             this.activate();
         } else {
@@ -208,6 +210,7 @@ class IpInspectInspectController extends IpInspectController {
                 $log.info( "getData: ", data );
                 this.inspectionData = this.domain.inspectDetails;
                 this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
+                this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
                 this.activate();
             } );
         }
@@ -1236,10 +1239,12 @@ class IpInspectInspectController extends IpInspectController {
         this.criteriaToolUsageData = this.ipToolUsageData.filter( row => {
             return ( row.critCode === currRow.critCode ) && ( row.critSn === currRow.critSN ) && ( row.critType === currRow.critType );
         } );
-        this.getRequiredToolsGridList(this.selectedCriteria);
+        this.reqToolListingData = this.critRequiredTools.filter( row => {
+            return (row.critCode === currRow.critCode) && (row.critSn === currRow.critSN) && (row.critRev === currRow.critRev) && (row.businessUnit === currRow.businessUnit);
+        });
+        this.reqToolSatisfied();
         $log.info( "criteriaToolUsageData", this.criteriaToolUsageData );
         //modal is already launched by button click.
-        this.reqToolSatisfied();
     }
 
     reqToolSatisfied() {
@@ -1269,7 +1274,6 @@ class IpInspectInspectController extends IpInspectController {
                 this.compareToolFamilyAndAssetFamily(item);
             }
         }
-        return flag;
     }
 
     compareToolFamilyAndAssetFamily(element) {
@@ -2112,22 +2116,6 @@ class IpInspectInspectController extends IpInspectController {
             this.toolNumEntry.toolNum = dataList[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
-    }
-
-    getRequiredToolsGridList(record) {
-        let params = {
-            "critSn":       record.critSn,
-            "critCode":     record.critCode,
-            "critRev":      record.critRev,
-            "businessUnit": record.businessUnit
-        };
-        this.dataService.getIpCriteriaReqToolList(params).then(res => {
-            if (res.data.message) {
-                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.reqToolListingData = res.data.ipCritRequiredToolsList ? res.data.ipCritRequiredToolsList : [];
-            }
-        });
     }
 
     showWarningMessage(msg, decision) {

@@ -1,4 +1,4 @@
-// LINT_TAG 382947A9B30CBB96A6DE39A319E311B34D23DEBD9FA0CC7ED53E6CCCB091391B
+// LINT_TAG 3D0D63C58417B86AA931DD85136BCC32F95BD401618DB5592650E744BA13BE11
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -85,6 +85,7 @@ class IpInspectController extends ComponentController {
         this.ipTraceGridCanEdit = true;
 
         this.getNcPwAdmin();
+        this.getIpSetup();
 
         this.ipInspectGridData = [];
         this.ncGridData = [];
@@ -231,6 +232,23 @@ class IpInspectController extends ComponentController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.domain.ncPwAdmin = data.data.ncPwAdmin;
+                }
+            } );
+    }
+
+    getIpSetup() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getIpSetup( params )
+            .then( data => {
+                $log.info( 'Get Ip Setup: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.ipSetup = data.data.ipSetup;
                 }
             } );
     }

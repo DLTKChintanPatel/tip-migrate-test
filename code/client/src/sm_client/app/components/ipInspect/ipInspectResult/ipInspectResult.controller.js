@@ -1,4 +1,4 @@
-// LINT_TAG 19FEC4BC7040A734BB87EDF8EE45F6E448C53815C7BC37FD22BF969A2630457D
+// LINT_TAG A6D418327150A44E794592D62455F53D6B17A0E82D5B1C0F90B1597AC1CBD524
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -835,19 +835,98 @@ class IpInspectResultController extends IpInspectController {
         this.completionsClick();
     }
 
-    completionsClick () {
+    completionsClick (ignoreRequiredToolValidation) {
         $log.info( "completionsClick openQuantity: ", this.quantities.openQuantity );
         if ( this.quantities.openQuantity < 1 ) {
-            if ( this.completionValidations() == true ) {
-                //check Open nc's then save
-                this.checkOpenNc();
-            } else {
-                angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+            if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
+                if ( this.completionValidations() == true ) {
+                    //check Open nc's then save
+                    this.checkOpenNc();
+                } else {
+                    angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                }
             }
         } else {
             //this.warningMessage = this.vari[0];
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+        }
+    }
+
+    //Validate required tools usage
+    validateRequiredTools() {
+        let isValid = true;
+        let ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
+        let critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
+        this.reqToolSatisfied(ipToolUsageData, critRequiredTools);
+        let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
+        if (unSatisfiedRequiredTools.length > 0) {
+            let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
+            if (this.domain.ipSetup.toolNumbersEntered == 'P') {
+                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.domain.ipSetup.toolNumbersEntered == 'M') {
+                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.completionsClick(true);
+                        }
+                    });
+            }
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    reqToolSatisfied(toolUsageData, critRequiredToolsData) {
+        this.normalizeAllReqAsset(critRequiredToolsData);
+        if (toolUsageData.length > 0 && critRequiredToolsData.length > 0) {
+            this.compareToolNumAndAssetNum(toolUsageData, critRequiredToolsData);
+        }
+    }
+
+    normalizeAllReqAsset(critRequiredToolsData) {
+        critRequiredToolsData.forEach(item => {
+            item.req_satisfied = false;
+        });
+    }
+
+    compareToolNumAndAssetNum(toolUsageData, critRequiredToolsData) {
+        for (let item of toolUsageData) {
+            let flag = false;
+            for (let item2 of critRequiredToolsData) {
+                if (item.critSn == item2.critSn
+                    && item.critCode == item2.critCode
+                    && item.businessUnit == item2.businessUnit
+                    && item.toolNum == item2.assetName
+                    && item2.assetType === 'N'
+                    && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamily(item, critRequiredToolsData);
+            }
+        }
+    }
+
+    compareToolFamilyAndAssetFamily(element, critRequiredToolsData) {
+        for (let item of critRequiredToolsData) {
+            if (element.toolFamily != null
+                && item.critSn == item2.critSn
+                && item.critCode == item2.critCode
+                && item.businessUnit == item2.businessUnit
+                && element.toolFamily == item.assetName
+                && item.assetType === 'F'
+                && item.req_satisfied == false) {
+                item.req_satisfied = true;
+                break;
+            }
         }
     }
 

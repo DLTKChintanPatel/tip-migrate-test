@@ -1,4 +1,4 @@
-// LINT_TAG CC2F1AAF51F517AFA3D6B7504DB87327A23A16157A549B03114044C1069C2B04
+// LINT_TAG C992BD59B67613E25A2AD5951E16A506C7D7C8EC28BF18F8205BC7667522667D
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class IpInspectDomain {
         this.ipInspectListGridData = [];
         this.flagChange = false;
         this.ncPwAdmin = {};
+        this.ipSetup = {};
         this.isShopFloorIP = false;
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();
