@@ -47,6 +47,7 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.StringJoiner;
@@ -116,6 +117,8 @@ public class InterfaceOracleToTipQaDAO {
         List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(MRP_TYPE.ORACLE);
 
         for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
+           interfaceProfile.setSchemaName("system");
+           interfaceProfile.setSchemaPassword("manager");
             if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile)) {
                 logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
             }
@@ -684,13 +687,12 @@ public class InterfaceOracleToTipQaDAO {
             throws Exception {
         Boolean response = false;
 
-
-
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
             lastRan = hostDateObj.getDateModified();
+
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_VENDOR_V ");
@@ -1137,6 +1139,7 @@ public class InterfaceOracleToTipQaDAO {
             throws SQLException, IOException, Exception {
 
         Boolean response = false;
+        //this.getOracleEBSConnection();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -1151,13 +1154,13 @@ public class InterfaceOracleToTipQaDAO {
             lastRan = hostDateObj.getDateModified();
             StringBuilder sql = new StringBuilder(1204);
             sql.append("select * from TIPQA_QUALITY_CLAUSE_V ");
-            sql.append("where upper(USAGE_TYPE) in :categorySetName ");
-            sql.append("and ( upper(ORGANIZATION_ID) in :orgIds or upper(ORGANIZATION_ID) in :operatingUnits ) ");
+            sql.append("where upper(USAGE_TYPE) in ( :categorySetName ) ");
+            sql.append("and ( upper(ORGANIZATION_ID) in ( :orgIds ) or upper(ORGANIZATION_ID) in ( :operatingUnits ) ) ");
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
             if (!agentOptions.attachmentCategories.isEmpty()) {
-                sql.append("and upper(ATTACHMENT_CATEGORY) in :attachmentCategory: ");
+                sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
             }
             if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                 sql.append("and upper(ATTACHMENT_TITLE) like %:attachmentTitle%");
@@ -1175,7 +1178,9 @@ public class InterfaceOracleToTipQaDAO {
                     if(!isNull(agentOptions.activateAttachments) &&  !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                         query.setParameter("categorySetName", agentOptions.attachmentUsageType);
                     } else {
-                        query.setParameter("categorySetName", "('S')");
+                        List<String> categorySetName = new ArrayList<>();
+                        categorySetName.add("S");
+                        query.setParameterList("categorySetName",categorySetName);
                     }
                     if(!isNull(agentOptions.attachmentOrganization)) {
                         organizationIds = getOrganizationIds(sessionFactoryORA,agentOptions.attachmentOrganization.split((";")));
@@ -1185,8 +1190,8 @@ public class InterfaceOracleToTipQaDAO {
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
-                    query.setParameter("orgIds", organizationIds);
-                    query.setParameter("operatingUnits", operatingUnits);
+                    query.setParameterList("orgIds", organizationIds);
+                    query.setParameterList("operatingUnits", operatingUnits);
 
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
