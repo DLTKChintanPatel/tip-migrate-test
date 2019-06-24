@@ -76,6 +76,19 @@
         <property name="totalIncurredCost" type="java.lang.Long">
             <column name="TOTAL_INCURRED_COST" precision="15" scale="4"/>
         </property>
+        <property name="contract" type="java.lang.Long">
+            <column name="CONTRACT" length="130"/>
+        </property>
+        <property name="jobDate" type="timestamp">
+            <column length="7" name="JOB_DATE"/>
+        </property>
+        <property name="schCompleteDate" type="timestamp">
+            <column length="7" name="SCH_COMPLETE_DATE"/>
+        </property>
+        <property name="configEffDate" type="timestamp">
+            <column length="7" name="CONFIG_EFF_DATE"/>
+        </property>
+                
         <property name="errorCode" type="java.lang.Boolean">
             <column name="ERROR_CODE" precision="1" scale="0"/>
         </property>

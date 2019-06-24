@@ -1,4 +1,4 @@
-// LINT_TAG 9A3CCDE7AFEF6B24D59E58F5F17078925E05D08A39312EA3EDCFCBA0D442BDF6
+// LINT_TAG 77CD14925F30293B4CC36F168D0F755FFF7BF8E0DF8AABB05DBCE45A3B6F8C4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,7 +109,7 @@ public class InterfaceOracleToTipQaDAO {
     
     @Autowired
     private StgOperationDAO stgOperationDAO;
-
+    
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
 
@@ -414,70 +414,128 @@ public class InterfaceOracleToTipQaDAO {
             throws Exception {
         Boolean response = false;
 
-//        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
+            String organizationID = agentOptions.organizationID;
+            String[] orgIds = organizationID.split(";");
 
-        Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
-        lastRan = hostDateObj.getDateModified();
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
+            lastRan = hostDateObj.getDateModified();
 
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("select * from TIPQA_WORK_ORDER_V ");
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_WORK_ORDER_V ");
+            sql.append("WHERE 1=1 ");
 
-        //@TODO SET FILTER
-        //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-        sql.append("where upper(WORK_ORDER) = :workOrder ");
-        if (!isNull(lastRan)) {
-            sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan)");
-        }
-
-        Date hostRecordDate = null;
-        Date currentDate = null;
-
-        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-        if (!isNull(sessionFactoryORA)) {
-            Session session = sessionFactoryORA.openSession();
-            try {
-                SQLQuery query = session.createSQLQuery(sql.toString());
-                //@TODO UPDATE FILTER AFTER REQUIREMENTS IS CLARIFIED
-                if (!isNull(lastRan)) {
-                    query.setParameter("lastRan", lastRan);
-                } else {
-                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
-                }
-
-                currentDate = lastRan;
-
-                List<Object[]> hostWorkOrders = query.list();
-                for (Object[] queryResult : hostWorkOrders) {
-                    hostRecordDate = (Date) queryResult[0];
-                    StgWorkOrder stgWorkOrder = new StgWorkOrder();
-                    stgWorkOrder.setBusinessUnit(agentInfo.getBusinessUnit());
-                    stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
-                    stgWorkOrder.setHostMrpType(agentInfo.getMrpType());
-                    stgWorkOrder.setHostOrganization((String) queryResult[1]);
-                    stgWorkOrder.setWorkOrder((String) queryResult[3]);
-                    stgWorkOrder.setOrderQty((Long) queryResult[5]);
-                    stgWorkOrder.setProject((String) queryResult[9]);
-                    stgWorkOrder.setPartNumber((String) queryResult[10]);
-                    stgWorkOrder.setPlanner((String) queryResult[11]);
-                    stgWorkOrder.setPartRevision((String) queryResult[12]);
-                    stgWorkOrder.setWorkOrderType((String) queryResult[13]);
-                    stgWorkOrder.setWorkOrderStatus((String) queryResult[14]);
-                    stgWorkOrder.setAcctClassCode((String) queryResult[15]);
-                    stgWorkOrder.setWarehouse((String) queryResult[16]);
-
-                    response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo);
-
-                    if (hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
-                    }
-                }
-            } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                session.close();
+            if (!agentOptions.organizationID.isEmpty()) {
+                sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
             }
+
+            if (!isNull(lastRan)) {
+                sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            
+            StringBuilder projectSql = new StringBuilder(1024);
+            sql.append("select PROJECT from TIPQA_CONTRACT_V ");
+            sql.append("where PROJECT_ID = :projectId ");
+            if (!agentOptions.organizationID.isEmpty()) {
+                sql.append("and ORGANIZATION_ID in (:orgIds) ");
+            }
+            
+            StringBuilder contractSql = new StringBuilder(1024);
+            sql.append("select CONTRACT from G_CONTRACT ");
+            sql.append("where PROJECT = :project and (BUSINESS_UNIT in (:businessUnit)) ");
+
+            if (!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
+                    SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
+
+                    if (!agentOptions.organizationID.isEmpty()) {
+                        query.setParameterList("orgIds", orgIds);
+                    }
+
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+                    
+                    String project = null;
+                    String contract = null;
+
+                    List<Object[]> hostItemMasters = query.list();
+                    for (Object[] queryResult : hostItemMasters) {
+                        hostRecordDate = (Date) queryResult[0];
+                        Long projectId = (queryResult[9] != null)? ((BigDecimal) queryResult[9]).longValue() : null;
+                        
+                        if (projectId != null) {
+                            projectQuery.setParameter("projectId", projectId);
+                            projectQuery.setParameter("ordIds", orgIds);
+                            
+                            project = (String) projectQuery.getSingleResult();
+                        } else {
+                            project = null;
+                        }
+                        
+                        if (project != null) {
+                            contractQuery.setParameter("project", project);
+                            contractQuery.setParameter("businessUnit", agentInfo.getBusinessUnit());
+                            
+                            contract = (String) contractQuery.getSingleResult();
+                        } else {
+                            contract = null;
+                        }
+                        
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3]);
+
+                        StgWorkOrder stgWorkOrder = new StgWorkOrder();
+                        
+                        stgWorkOrder.setHostLastImportDate((Date) queryResult[0]);
+                        stgWorkOrder.setHostOrganization((String) queryResult[1]);
+                        stgWorkOrder.setHostLastModifiedDate(hostRecordDate);
+                        
+                        stgWorkOrder.setWorkOrder((String) queryResult[3]);
+                        stgWorkOrder.setOrderQty((queryResult[5] != null)? ((BigDecimal)queryResult[5]).longValue(): null);
+                        stgWorkOrder.setJobDate((Date) queryResult[6]);
+                        stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
+                        stgWorkOrder.setPartNumber((String) queryResult[10]);
+                        stgWorkOrder.setPlanner((String) queryResult[11]);
+                        stgWorkOrder.setPartRevision((String) queryResult[12]);
+                        stgWorkOrder.setWorkOrderType((queryResult[13] != null)? (String) queryResult[13] : "P");
+                        stgWorkOrder.setWorkOrderStatus((queryResult[14] != null)? (String) queryResult[14] : "REL");
+                        stgWorkOrder.setAcctClassCode((String) queryResult[15]);
+                        stgWorkOrder.setWarehouse((String) queryResult[16]);
+                        
+                        stgWorkOrder.setProject(project);
+                        stgWorkOrder.setContract(contract);
+
+                        response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
         }
         return response;
     }

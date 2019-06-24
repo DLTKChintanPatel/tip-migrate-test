@@ -1,4 +1,4 @@
-// LINT_TAG 6FDE7EFB23550345AD099A1BBAC7F9ABD9A933702DD8F6AA1BD74458E83116FF
+// LINT_TAG 233F9492309B05B222D708F069B5DB653BDCBCE2D94D83230A8061E7C35B205F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -21,9 +22,11 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
+import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
@@ -61,9 +64,9 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.Arrays;
@@ -75,6 +78,9 @@ import java.util.stream.Stream;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import java.util.ArrayList;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 
 /**
  * @author mob
@@ -183,6 +189,12 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private OperationDAO gOperationDAO;
+    
+    @Autowired
+    private InterfaceDAO interfaceDAO;
+    
+    @Autowired
+    private WarehouseDAO warehouseDAO;
 
     public  Boolean checkVendorFieldChange(GVendor gVendor, StgVendor stgVendor) {
         if(!gVendor.getBusinessUnit().equals(stgVendor.getBusinessUnit()) ) {
@@ -449,14 +461,60 @@ public class InterfaceToTipQaDAO {
     public Boolean processAgentWorkOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
-
+        Boolean routingExists = false;
+        GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
+        
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            String organizationID = agentOptions.organizationID;
+            String[] orgIds = organizationID.split(";");
+            
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
+            lastRan = hostDateObj.getDateModified();
+            
+            StringBuilder routingSql = new StringBuilder(1024);
+            routingSql.append("select STEP_ORDER from TIPQA_WO_ROUTING_V ");
+            routingSql.append("WHERE 1=1 ");
+            
+            if (!agentOptions.organizationID.isEmpty()) {
+                routingSql.append("AND ORGANIZATION_ID IN (:orgIds) ");
+            }
 
+            if (!Objects.isNull(lastRan)) {
+                routingSql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            
+            if (!Objects.isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(routingSql.toString());
+                    
+                    if (!agentOptions.organizationID.isEmpty()) {
+                        query.setParameterList("orgIds", orgIds);
+                    }
+                    if (!Objects.isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    
+                    routingExists = ((Object) query.getSingleResult()) != null;
+                } catch (Exception e) {
+                    routingExists = false;
+                }
+            }
+            
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrderId());
+                
+                String[] propertiesToSkip = null;
+                Boolean saveResult = true;
+                
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
                 if ("A".equals(workOrder.getRStatus())) {
@@ -468,44 +526,63 @@ public class InterfaceToTipQaDAO {
                     if ("D".equals(stgWorkOrder.getTransType()) && !newRecord) {
                         workOrder.setRStatus("I");  //Inactivate the Work Order in main table
                     }
+                    
+                    String[] nullPropertyNames = getNullPropertyNames(stgWorkOrder);
+                    
+                    if (!routingExists && stgWorkOrder.getPartNumber() != null) {
+                        // process routing
+                        GItemMaster routingInfo = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit);
+                        if (routingInfo != null) {
+                            // get route rev;
+                            Long routeRev = stgWorkOrderDAO.getTemplateRouteRev(routingInfo.getRouteCodeSn(), businessUnit);
+                            
+                            workOrder.setTemplateRouteCodeUsed(routingInfo.getRouteCodeSn());
+                            workOrder.setSnPattern(routingInfo.getPatternNumber());
+                            workOrder.setTemplateRouteRevUsed(routeRev);
+                        }
+                    }
+                    if (newRecord) {
+                        workOrder.setRoutingFromHost("F");
+                        workOrder.setWorkOrderType("P");
+                        workOrder.setWorkOrderStatus("REL");
+                        workOrder.setRouteType("S");
+                        workOrder.setRouteReleased("T");
+                        workOrder.setTemplateRouteNumberUsed(1L);
+                    } else {
+                        String[] defaultProperties = {};
 
-//                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgWorkOrder.get()) && !(stgWorkOrder.getCommDesc().equals(workOrder.getCommDesc())))) {
-//                        workOrder.setCommDesc(stgWorkOrder.getCommDesc());
-//                    }
-
-                    workOrder.setHostLastImportDate(stgWorkOrder.getHostLastImportDate());
-                    workOrder.setHostMrpType(stgWorkOrder.getHostMrpType());
-                    workOrder.setHostOrganization(stgWorkOrder.getHostOrganization());
-
-                    workOrder.setPartNumber(stgWorkOrder.getPartNumber());
-                    workOrder.setPartRevision(stgWorkOrder.getPartRevision());
-                    workOrder.setOrderQty(BigDecimal.valueOf(stgWorkOrder.getOrderQty()));
-                    workOrder.setPlanner(stgWorkOrder.getPlanner());
-                    workOrder.setProject(stgWorkOrder.getProject());
-                    workOrder.setWarehouse(stgWorkOrder.getWarehouse());
-                    workOrder.setWorkOrderType(stgWorkOrder.getWorkOrderType());
-                    workOrder.setAcctClassCode(stgWorkOrder.getAcctClassCode());
-                    workOrder.setRepairNumber(stgWorkOrder.getRepairNumber());
-                    workOrder.setActualCost(BigDecimal.valueOf(stgWorkOrder.getActualCost()));
-                    workOrder.setPartStdCost(BigDecimal.valueOf(stgWorkOrder.getPartStdCost()));
-                    workOrder.setTotalIncurredCost(BigDecimal.valueOf(stgWorkOrder.getTotalIncurredCost()));
-                    workOrder.setWorkOrderStatus(stgWorkOrder.getWorkOrderStatus());
-                    workOrder.setWorkSupervisor(stgWorkOrder.getWorkSupervisor());
-                    workOrder.setProductGroup(stgWorkOrder.getProductGroup());
-                    workOrder.setProductSubgroup(stgWorkOrder.getProductSubgroup());
-                    //For new work order, need to update Opportunity Count in ItemMaster
-//                    if ((saveResult) && (newRecord)) {
-//                        stgWorkOrderDAO.updateOpportunityCount(stgWorkOrder);
-//                    }
+                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                    .toArray(String[]::new);
+                    }
+                    
+                    copyProperties(stgWorkOrder, workOrder, propertiesToSkip);
+                    
+                    Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
+                    if (!warehouseExists) {
+                        GWarehouse warehouse = new GWarehouse();
+                        warehouse.setWarehouse(stgWorkOrder.getWarehouse());
+                        warehouse.setRStatus("A");
+                        warehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());
+                        warehouse.setReasonCdReject(businessUnitObject.getReasonCdReject());
+                        warehouse.setReasonCdDestroy(businessUnitObject.getReasonCdDestroy());
+                        warehouse.setReqBaanAutomation("F");
+                        warehouse.setAutoCompleteReceiver("F");
+                        warehouse.setCostpointLeftpadRisn("F");
+                        
+                        warehouseDAO.saveOrUpdateWarehouseRecord(warehouse, true);
+                    }
+                    
                     try {
                         workOrderDAO.saveGWorkOrders(workOrder);
+                        saveResult = true;
                         stgWorkOrder.setrStatus("C");
                     } catch (Exception e) {
+                        saveResult = false;
                         stgWorkOrder.setrStatus("E");
                     }
-
+                       
+                    stgWorkOrder.setrStatus(saveResult? "C" : "E");
                     stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo);
-//                    stgWorkOrderDAO.saveObject(stgWorkOrder);
                 }
             }
             response = true;

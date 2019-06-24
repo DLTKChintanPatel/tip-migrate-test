@@ -1,4 +1,4 @@
-// LINT_TAG 7CB85BEE1486DF3EB2068EB4DEC37E9F1E92CD8A2BEFA0A7836A926C2BEF9598
+// LINT_TAG 67315769E221FEF3C9A8BE508303602F5C2C8169F48C54C7D504C8B6E3CEFB00
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -19,6 +22,9 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -58,7 +64,8 @@ public class StgWorkOrderDAO extends BaseDAO{
         Criteria cr = session.createCriteria(StgWorkOrder.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transType", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
         List<StgWorkOrder> response = (List<StgWorkOrder>) cr.list();
         return response;
     }
@@ -100,5 +107,54 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
         
         return response;
+    }
+    
+    public GItemMaster getRouteInfo(String partNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        return gItemMaster;
+    }
+    
+    public Long getTemplateRouteRev(String routeCodeSn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class);
+        maxRev.setProjection(Projections.max("routeRev"));
+        
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.eq("routeCode", routeCodeSn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Property.forName("routeRev").eq(maxRev));
+        
+        GRouteCode routeCode = (GRouteCode) cr.uniqueResult();
+        
+        if (Objects.isNull(routeCode)) {
+            return null;
+        } else {
+            return (Long) routeCode.getRouteRev();
+        }
+    }
+    
+    public Boolean checkIfExistsWarehouse(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GWarehouse.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("reqBaanAutomation", "F"));
+        cr.add(Restrictions.eq("autoCompleteReceiver", "F"));
+        cr.add(Restrictions.eq("costpointLeftpadRisn", "F"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        GWarehouse warehouse = (GWarehouse) cr.uniqueResult();
+        
+        if (warehouse != null) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
