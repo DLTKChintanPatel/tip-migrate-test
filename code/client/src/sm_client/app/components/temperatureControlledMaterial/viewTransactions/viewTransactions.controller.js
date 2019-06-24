@@ -1,4 +1,4 @@
-// LINT_TAG 6CA45E826238D3746F0EA9DC1BF8A4037630CA0F6577EF4BF04BAC15AEF3B445
+// LINT_TAG 8452420625D1399EF8DCEEF047CD4A8479E35957512EB79142D955B70494A08A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -85,39 +85,8 @@ class ViewTransactionsController extends ComponentController {
             this.segmentScope.$broadcast('PRINT_LABEL');
             return;
         }
-        var params = {
-            "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
-            "rStatus":       this.domain.addCol.showLine.val ? 'A' : 'I'
-        };
-        this.dataService.getCurrentDBTime().then(result => {
-            //Create dto to save
-            let currentDate = this.dateToFrmtDate(result.data.currentDate);
-            this.viewTransactionsService.getMaterialInfo(params)
-                .then(data => {
-                    if (data.message) {
-                        console.log("error");
-                        this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element("#warningMessViewTransactions").modal("show");
-                    } else {
-                        let concatenatedText = data.data.inventoryItemNumber;
-                        if (!!data.data.siteCode && data.data.siteCode != 'N/A') {
-                            concatenatedText = data.data.siteCode + " - " + concatenatedText;
-                        }
-                        this.domain.materialLabelPdf = {
-                            'materialDescription':    data.data.desc,
-                            'partNumber':             data.data.partNumber,
-                            'manufacturer':           concatenatedText,
-                            'dateOfInventory':        this.dateToFrmtDate(data.data.dateOfInventory),
-                            'supplierLotCode':        data.data.lotCode,
-                            'container':              data.data.containerCode,
-                            'materialExpirationDate': this.dateToFrmtDate(data.data.dateOfExpiration),
-                            'inventoryItemNumber':    data.data.inventoryItemNumber,
-                            'currentDate':            currentDate,
-                        };
-                        this.segmentScope.$broadcast('PRINT_LABEL');
-                    }
-                });
-        });
+        this.segmentScope.$broadcast('PRINT_LABEL');
+        return;
     }
 }
 

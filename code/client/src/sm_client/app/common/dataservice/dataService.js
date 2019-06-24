@@ -1,4 +1,4 @@
-// LINT_TAG 4B134E5B5468685B5F7F957D72E559A36E7A133B0B4A47BEE607260CD6B38454
+// LINT_TAG AFF2D89C6FDA00125A7995C5EFA6BD37BC88302E71D864B187D30887DAE9AF83
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -299,14 +299,15 @@ class DataService {
             }
         });
     }
-    doPut(api, queryData, hideLoadPanel) {
+    doPut(api, queryData, hideLoadPanel, customHeader) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
-        return HTTP.get(this).put(url, queryJson).then(data => {
+        if (!customHeader) customHeader = {};
+        return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
         }, response => {
@@ -5316,10 +5317,6 @@ class DataService {
         return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
     }
 
-    getRiSampleLevelListForRiMaster(params) {
-        return this.doPut("/ri/getRiSampleLevelListForRiMaster", params);
-    }
-
     getRiFirstReceiptHistoryList(params) {
         return this.doPut("/ri/getRiFirstReceiptHistoryList", params);
     }
@@ -5658,10 +5655,6 @@ class DataService {
         return this.doPut('audit/updateAmTypeToCaType', params);
     }
 
-    getRiSetup(params) {
-        return this.doPut('ri/getRiSetup', params);
-    }
-
     getRiPriorityByInspList(params) {
         return this.doPut('ri/getRiPriorityByInspList', params);
     }
@@ -5998,9 +5991,7 @@ class DataService {
     checkInCheckOutDmDocument(params) {
         return this.doPut("dm/checkInCheckOutDmDocument", params);
     }
-    getData(params) {
-        return this.doPut("cm/getCommonRelation", params);
-    }
+
     getToolTypeToStockRoom(params) {
         return this.doPut("gt/toolTypeStockRoomRel", params);
     }
@@ -6962,9 +6953,6 @@ class DataService {
         return this.doPut('dm/validateFiles', params);
     }
 
-    documentProcessToNextStatus(params) {
-        return this.doPut('dm/documentProcessToNextStatus', params);
-    }
     createIndependentTcRecord(params) {
         return this.doPut('tc/standaloneCreate', params);
     }
@@ -7440,11 +7428,6 @@ class DataService {
         return this.doPut('tcm/validateToolNum', params);
     }
 
-    //Allocation status
-    getAllocationStatusList(params) {
-        return this.doPut("/tcm/cm/allocationStatus/getStatusList", params);
-    }
-
     saveOrUpdateAllocationStatus(params) {
         if (params.id)
             return this.doPut("tcm/cm/allocationStatus/updateAllocationStatus/" + params.id, params);
@@ -7680,6 +7663,14 @@ class DataService {
 
     getIpCriteriaReqToolList(params) {
         return this.doPut("ip/getIpCriteriaReqToolList", params);
+    }
+
+    printMaterialLabel(params) {
+        return this.doPut("label/printMaterialLabel", params, { "responseType": 'arraybuffer' });
+    }
+
+    printTcmBondingMaterialInfo(params) {
+        return this.doPut("label/printMaterialLabel", params, { "responseType": 'arraybuffer' });
     }
 
     static factory($q, $http, restService) {

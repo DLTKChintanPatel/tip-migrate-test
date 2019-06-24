@@ -1,10 +1,11 @@
-// LINT_TAG 5F459A9B47465BFCA2CD539BDE78BA1C518CD4B788226F3679F017155930154E
+// LINT_TAG 47DC2349FF82F64A7C6544B759C2B7D7EF57D91010130B57DD2F86142CC85103
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import JsBarcode from 'jsbarcode';
+//import 'html2pdf';
 import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
 class ViewTransactionsListController extends ViewTransactionsController {
     constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -329,69 +330,37 @@ class ViewTransactionsListController extends ViewTransactionsController {
             "businessUnit":  this.userData.businessUnit
         };
         let that = this;
-        this.dataService.getTcmBondingMaterialInfo(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message === null) {
-                    that.labelData = data.data;
-                    let dispositionMapping = {
-                        "A": 'ACCEPT',
-                        "O": 'SHORT_FORM_OPEN',
-                        "R": 'REJECT',
-                        "S": 'SCRAP',
-                        "D": 'DESTROYED_IN_TEST'
-                    };
-                    let tempKey = dispositionMapping[that.labelData.receiverDisposition];
-                    that.labelData.receiverDisposition = this.vari[0][tempKey] ? this.vari[0][tempKey] : tempKey;
-                    let labelElement = angular.element('#bonding-material-label')[0];
-                    let opt = {
-                        "margin":      0,
-                        "filename":    that.labelData.workOrder + '.pdf',
-                        "image":       { "type": 'jpeg', "quality": 1.0 },
-                        "html2canvas": { "scale": 2 },
-                        "jsPDF":       { "unit": 'in', "format": [ 8.0, 11.0 ], "orientation": 'portrait' }
-                    };
-
-                    // Build PDF and output to new window
-                    that.timeout(() => {
-                        JsBarcode("#bonding-material-barcode", this.labelData.inventoryItemNumber, {
-                            "format": "CODE39"
-                        });
-                        html2pdf().set(opt).from(labelElement).toPdf()
-                            .get('pdf').then(function (pdf) {
-                                pdf.autoPrint();
-                                window.open(pdf.output('bloburl'), '_blank');
-
-                                that.labelData = {};
-                            });
-                    });
-                }
+        this.dataService.printTcmBondingMaterialInfo(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'application/pdf' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
             });
     }
 
     printLabel() {
-        this.materialLabelPdf = this.domain.materialLabelPdf;
-
-        let that = this;
-
-        JsBarcode("#barcode", this.materialLabelPdf.inventoryItemNumber, {
-            "format": "CODE39"
-        });
-
-        var labelElement = document.querySelector('#material-label');
-        let opt = {
-            "margin":      0,
-            "filename":    this.materialLabelPdf.inventoryItemNumber + '.pdf',
-            "image":       { "type": 'jpeg', "quality": 1.0 },
-            "html2canvas": { "scale": 2 },
-            "jsPDF":       { "unit": 'in', "format": [ 8.0, 11.0 ], "orientation": 'portrait' }
+        var params = {
+            "businessUnit":  this.userData.businessUnit,
+            "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
+            "rStatus":       this.domain.addCol.showLine.val ? 'A' : 'I'
         };
-
-        html2pdf().set(opt).from(labelElement).toPdf()
-            .get('pdf').then(function (pdf) {
-                pdf.autoPrint();
-                window.open(pdf.output('bloburl'), '_blank');
-            });
+        this.dataService.printMaterialLabel(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'application/pdf' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+        });
     }
 }
 
