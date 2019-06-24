@@ -1,4 +1,4 @@
-// LINT_TAG DC8B9CAA12B0E8A7BF57FCDB62AB679E4024585D86C73909AFF476231A49924
+// LINT_TAG B2092F2B582FFAF51D3641EDC987CA2BAF534F4DCFAD0A81C6D475CA59D4D213
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1388,6 +1388,7 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.disOkRemoveSerialBtn = false;
             }
+            this.numberOfSn = this.traceBySerialGridData.length;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
