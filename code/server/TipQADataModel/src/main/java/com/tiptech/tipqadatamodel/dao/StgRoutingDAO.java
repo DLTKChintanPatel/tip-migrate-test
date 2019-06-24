@@ -1,4 +1,4 @@
-// LINT_TAG 34EF31C23B411DC90D70B6DF6079893CB171387EE6D30E60ED004D51CC582E97
+// LINT_TAG CC57C02BA380877F8893D7370D37B46F809150AD445CA9467BD035ADBBF4756C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,7 +96,6 @@ public class StgRoutingDAO {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Customer: " + stgRouting.getRouteCodeId());
             }
@@ -111,6 +110,8 @@ public class StgRoutingDAO {
             }
             session.close();
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }

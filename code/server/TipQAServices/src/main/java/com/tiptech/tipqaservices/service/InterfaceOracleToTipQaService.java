@@ -1,4 +1,4 @@
-// LINT_TAG 559CB15783799B67F421B47BB860FB9C5E2775E04B683D98000DF5C24BE19865
+// LINT_TAG E32AA330B028DF5D0312A4357B74AA6BBB8BCF5851FBB345F21A7AD24E746713
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,8 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -43,9 +41,6 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     @Autowired
     ProcessAgentService processAgentService;
 
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
         interfaceOracleToTipQaDAO.getOracleEBSConnection();
         Boolean response = false;
@@ -69,37 +64,37 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
-        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentProcessRequest.getBusinessUnit());
+        //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
             case COMMODITY:
-                response = processAgentCommodity(gBusinessUnit, agentInfo);
+                response = processAgentCommodity(agentInfo);
                 break;
             case 
                 PROJECT:
-                response = processAgentProject(gBusinessUnit, agentInfo);
+                response = processAgentProject(agentInfo);
                 break;
             case CUSTOMER:
-                response = processAgentCustomer(gBusinessUnit, agentInfo);
+                response = processAgentCustomer(agentInfo);
                 break;
             case ITEM_MASTER:
-                response = processAgentItemMaster(gBusinessUnit, agentInfo);
+                response = processAgentItemMaster(agentInfo);
             	break;
             case ROUTING:
-                response = processAgentRouting(gBusinessUnit, agentInfo);
+                response = processAgentRouting(agentInfo);
             	break;
             case VENDOR:
-                response = processAgentVendor(gBusinessUnit, agentInfo);
+                response = processAgentVendor(agentInfo);
                 break;
 
             case WORK_ORDER:
-                response = processAgentWorkOrder(gBusinessUnit, agentInfo);
+                response = processAgentWorkOrder(agentInfo);
                 break;
             case ASL:
-                response = processAgentASL(gBusinessUnit, agentInfo);
+                response = processAgentASL(agentInfo);
                 break;
             case PO_LINE:
-                response = processAgentPoLine(gBusinessUnit, agentInfo);
+                response = processAgentPoLine(agentInfo);
                 break;
 
             default:
@@ -110,13 +105,13 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
     
-    private Boolean processAgentCommodity(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentCommodity(AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentCommodity(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentCommodity(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface to staging");
         }    
         catch (Exception e) {
@@ -127,13 +122,13 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
 
-    private Boolean processAgentItemMaster(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentItemMaster(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started ItemMaster interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentItemMaster(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentItemMaster(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface to staging");
         }
         catch (Exception e) {
@@ -144,13 +139,13 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
 
-    private Boolean processAgentWorkOrder(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentWorkOrder(AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
         }    
         catch (Exception e) {
@@ -161,14 +156,14 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
 
-    private Boolean processAgentASL(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentASL(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " +
                     "ASL interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentASL(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentASL(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ASL interface to staging");
         }
         catch (Exception e) {
@@ -179,12 +174,12 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
 
-    private Boolean processAgentVendor(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentVendor(AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Vendor interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentVendor(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentVendor(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor interface to staging");
         }
         catch (Exception e) {
@@ -195,13 +190,13 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
     
-    private Boolean processAgentProject(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentProject(AgentInfoDTO agentInfo) throws Exception {
         
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentProject(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentProject(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface to staging");
         }    
         catch (Exception e) {
@@ -213,12 +208,12 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     }
 
 
-    private Boolean processAgentCustomer(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentCustomer(AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Customer interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentCustomer(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentCustomer(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Customer interface to staging");
         }
         catch (Exception e) {
@@ -228,12 +223,12 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
         return response;
     }
-private Boolean processAgentPoLine(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+private Boolean processAgentPoLine(AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Po line to staging");
-            response = interfaceOracleToTipQaDAO.processAgentPoLine(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentPoLine(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po line interface to staging");
         }
         catch (Exception e) {
@@ -244,13 +239,13 @@ private Boolean processAgentPoLine(GBusinessUnit gBusinessUnit, AgentInfoDTO age
         return response;
     }
 
-    private Boolean processAgentRouting(GBusinessUnit gBusinessUnit, AgentInfoDTO agentInfo) throws Exception {
+    private Boolean processAgentRouting(AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Routing interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentRouting(gBusinessUnit, agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentRouting(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Routing interface to staging");
         }
         catch (Exception e) {

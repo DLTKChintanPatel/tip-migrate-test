@@ -1,4 +1,4 @@
-// LINT_TAG E58F5AC02DA59897FF2F1A6B62434FBD9501590F864B8BBF95DC748A2A2B0750
+// LINT_TAG 7DE97BF20E9B6994E6C1AD5A6B01210ED89E9390E77D6AE698D691E3495831BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -419,6 +419,8 @@ public class TCMInventoryMasterService {
     public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
+        request.getMaterialExpirationDate().setHours(23);
+        request.getMaterialExpirationDate().setMinutes(59);
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "tcmLabelReport" + File.separator + "TCMLabelReport.jasper";
         response = this.fillTcmLabel(compiledReportFilePath, request);

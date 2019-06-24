@@ -1,4 +1,4 @@
-// LINT_TAG 8BBE6DB376DA07D388B0DC969C865E64C2BB1CF63CD108C5952072E34FA48999
+// LINT_TAG E6E97967D426D7EA90B43025DC3FAA31928B11F4A937F46BA7F7FE2671B420D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,7 @@ public class StgBase extends DomainBase {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
                             "NULL value not allowed for property: " + propName);
             }
-            else if (value.length() > length) {
+            else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
                 response = value.substring(0, length-1);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, 
