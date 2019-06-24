@@ -1,4 +1,4 @@
-// LINT_TAG 154D1375814B30FF13C9A6260F33125628CF323FB104D43FFC305E7A6A687B1C
+// LINT_TAG 8032BD6BAC1CB4D8F15A914319DBA9689C3F6D350DC32F8F69D6E4E58A1F0D41
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -292,10 +292,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         if (showOrHide == "hideOkay") {
             if (this.searchOnAssetType == "assetNumber") {
                 angular.element("#assetNumberQuery").modal("show");
-                openAssetNumberFindForm(this, true);
+                openAssetNumberFindForm(this, false);
             } else {
                 angular.element("#assetFamilyQuery").modal("show");
-                openAssetFamilyFindForm(this, true);
+                openAssetFamilyFindForm(this, false);
             }
 
             angular.element('#assetTypeModal').modal('hide');
