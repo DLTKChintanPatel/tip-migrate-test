@@ -1,4 +1,4 @@
-// LINT_TAG FD17ABA2F1A5B51B9C8136FFBBFCB3351F1E3195D11F41D51A03DC6EDF06BF7A
+// LINT_TAG B5F2346EC1CF8F527C97EAF898299A60BB063511BC1694A8315B6FD8FCA9CBD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4189,9 +4189,9 @@ public class InspectionService {
             
             if (request.isIsCreating()) {
                 ipCommonCriteria.setCritRev(1L);
-                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
+                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
             } else if(request.isIsUpdating()){
-                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
+                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
             }
 
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);

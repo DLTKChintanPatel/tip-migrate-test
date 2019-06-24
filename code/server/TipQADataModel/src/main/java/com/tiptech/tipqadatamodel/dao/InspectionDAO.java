@@ -1,4 +1,4 @@
-// LINT_TAG E694013D4B1E7A0F10551835337601ACEFCB49A66C13FC30215BFFC378C543C8
+// LINT_TAG 726F44E6D7DE6D4196A4BA07B5A15AD3345F81FEF7360D3F9BC14A0C70A11B35
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2638,7 +2638,7 @@ public class InspectionDAO extends BaseDAO {
     }
     
     // This method saves the Ip Criteria and it's history record for maintenance screen
-    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria ) throws Exception {
+    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria, List<IpCritRequiredTools> requiredToolList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -2648,6 +2648,13 @@ public class InspectionDAO extends BaseDAO {
             PropertyHelper.copyProperties( ipCommonCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCommonCriteria ) );
             session.saveOrUpdate( ipCommonCriteria );
             session.save( ipResultHist );
+            for(IpCritRequiredTools item: requiredToolList){
+                item.setCritCode(ipCommonCriteria.getCritCode());
+                item.setCritSn(0);
+                item.setCritRev(ipCommonCriteria.getCritRev());
+                item.setBusinessUnit(ipCommonCriteria.getBusinessUnit());
+                session.save(item);
+            }
             tx.commit();
             session.close();
         } catch ( Exception e ) {
