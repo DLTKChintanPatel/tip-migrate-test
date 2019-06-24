@@ -8450,3 +8450,6 @@ ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION = Only Sen
 SEND_RECEIPT_SERIAL_NUMBERS_TO_ORACLE = Send Receipt Serial Numbers to Oracle
 ORACLE_INTERFACE = Oracle InterfaceSUPPLIER_SITE_COMBINATION = Supplier / Site Code combination
 SUPPLIER_PO_NUM_COMBINATION = Supplier, PO Number and PO Line Number combination
+USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Project to Approval Relation for the Project entered on the Identification Tab
+USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL = The Currently Logged in user is not assigned to the Program to Approval Relation for the Program entered on the Identification Tab
+USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Program or Project to Approval Relation for the Program or Project entered on the Identification Tab
