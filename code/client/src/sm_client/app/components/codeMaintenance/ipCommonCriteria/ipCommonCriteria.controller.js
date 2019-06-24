@@ -1,4 +1,4 @@
-// LINT_TAG CBC9BC15F038A8FC7A93E8AF810596A5AE56352C024AF17AE471F4E8B9E3196F
+// LINT_TAG 6BBBD5B2FCAD7EF3420AE8108B5459D3AC6F1737246676BE626EA999323FA5B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -277,7 +277,8 @@ class IpCommonCriteriaController extends ComponentController {
             "businessUnit":         this.userData.businessUnit,
             "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
-            "userAcceptedWarnings": this.domain.userAcceptedWarnings
+            "userAcceptedWarnings": this.domain.userAcceptedWarnings,
+            "requiredToolsList":    this.domain.modifiedCritRecord.requiredToolsList
         };
         this.ipCommonCriteriaService.saveIpCommonCriteria( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );

@@ -248,10 +248,10 @@
                             <div class="row">
                                 <div id="navBar"class="col-sm-12">
                                     <button class="btn" title="New" ng-click="vm.addNewRequiredTool()"
-                                        ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
+                                        ng-disabled=" vm.critRecord.toolNumbersRequired == 'F' || vm.isScreenReadOnly"><i class=" glyphicon glyphicon-plus
                                         noMargin"></i></button>
                                     <button class="btn" title="Delete" ng-click="vm.deleteRequiredTool()"
-                                        ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.delete"><i
+                                        ng-disabled=" vm.critRecord.toolNumbersRequired == 'F' || vm.isScreenReadOnly"><i
                                             class="glyphicon glyphicon-minus noMargin"></i></button>
                                     <button class="btn" title="Save" ng-click="vm.saveRequiredToolRecord()"
                                         ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok

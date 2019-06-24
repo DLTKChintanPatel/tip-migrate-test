@@ -1,4 +1,4 @@
-// LINT_TAG BFF9B5FE5995B1E6A36E22B644E12404178B9F39738E779D525A48E3226CBBB6
+// LINT_TAG CD61EBCE650F872217C1C81D858EBF0B04B0961514885944B0234D313070A827
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -184,10 +184,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if (showOrHide == "hideOkay") {
             if (this.searchOnAssetType == "assetNumber") {
                 angular.element("#assetNumberQuery").modal("show");
-                openAssetNumberFindForm(this, true);
+                openAssetNumberFindForm(this, false);
             } else {
                 angular.element("#assetFamilyQuery").modal("show");
-                openAssetFamilyFindForm(this, true);
+                openAssetFamilyFindForm(this, false);
             }
 
             angular.element('#assetTypeModal').modal('hide');
