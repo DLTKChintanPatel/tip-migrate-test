@@ -5,16 +5,27 @@ import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TCMWORelationsService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
+import static com.tiptech.tipqaweb.controller.TCMInventoryMasterController.logger;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
@@ -71,5 +82,65 @@ public class LabelController {
         } catch (Exception e) {
             return ResponseEntity.status(200).body(new ResponseDTO<>(e));
         }
+    }
+    
+    @PutMapping(path = "printMaterialLabel")
+    public ResponseEntity<byte[]> downloadMaterialLabel(@RequestBody MaterialInfoRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        
+        try {
+            if (req != null && req.validate()) {
+                ReportResponseDTO attachment = inventoryService.generateMaterialLabel(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                String filename = attachment.getFilename();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "printBondingMaterialLabel", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadBondingMaterialLabel(@RequestBody TcmBondingMaterialLabelInformationRequestDTO req){
+        ResponseEntity<byte[]> response = null;
+        
+        try {
+            if (req != null && req.validate()) {
+                ReportResponseDTO attachment = temperatureControlledMaterialService.generateBondingMaterialLabel(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
     }
 }

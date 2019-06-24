@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -29,6 +30,7 @@ public class MaterialInfoResponseDTO {
     private String containerCode;
     @JsonProperty(value = "dateOfExpiration")
     private Date expiresAt;
+    private BigDecimal remainingRoomMinutes;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
         setDescription((String)rawQResult[1]);
@@ -39,5 +41,6 @@ public class MaterialInfoResponseDTO {
         setLotCode(Long.parseLong((String)rawQResult[6]));
         setContainerCode((String)rawQResult[7]);
         setExpiresAt(new Date(((Timestamp) rawQResult[8]).getTime()));
+        setRemainingRoomMinutes((BigDecimal) remainingRoomMinutes);
     }
 }

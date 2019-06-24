@@ -1,0 +1,123 @@
+package com.tiptech.tipqadatamodel.dto;
+
+public class MaterialLabel {
+    private String inventoryItemNumber;
+    private String date;
+    private String description;
+    private String container;
+    private String lotCode;
+    private String partNumber;
+    private String expirationDate;
+    private String manufacturer;
+    private String dateOfInventory;
+    private String qrCode;
+    private String remainingRoomMinutes;
+
+    public MaterialLabel() {
+    }
+
+    public MaterialLabel(String inventoryItemNumber, String date, String description, String container, String lotCode, String partNumber, String expirationDate, String manufacturer, String dateOfInventory, String qrCode, String remainingRoomMinutes) {
+        this.inventoryItemNumber = inventoryItemNumber;
+        this.date = date;
+        this.description = description;
+        this.container = container;
+        this.lotCode = lotCode;
+        this.partNumber = partNumber;
+        this.expirationDate = expirationDate;
+        this.manufacturer = manufacturer;
+        this.dateOfInventory = dateOfInventory;
+        this.qrCode = qrCode;
+        this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public String getDate() {
+        return date;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getContainer() {
+        return container;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public String getExpirationDate() {
+        return expirationDate;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public String getDateOfInventory() {
+        return dateOfInventory;
+    }
+
+    public String getQrCode() {
+        return qrCode;
+    }
+
+    public String getRemainingRoomMinutes() {
+        return remainingRoomMinutes;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setContainer(String container) {
+        this.container = container;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public void setExpirationDate(String expirationDate) {
+        this.expirationDate = expirationDate;
+    }
+
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
+    public void setDateOfInventory(String dateOfInventory) {
+        this.dateOfInventory = dateOfInventory;
+    }
+
+    public void setQrCode(String qrCode) {
+        this.qrCode = qrCode;
+    }
+
+    public void setRemainingRoomMinutes(String remainingRoomMinutes) {
+        this.remainingRoomMinutes = remainingRoomMinutes;
+    }
+    
+
+    
+}

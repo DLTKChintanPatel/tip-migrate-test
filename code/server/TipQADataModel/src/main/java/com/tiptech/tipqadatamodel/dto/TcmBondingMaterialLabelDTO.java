@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
+import java.math.BigDecimal;
 import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,6 +15,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private String inventoryItemNumber;
     private String partNumber;
     private String partDesc;
+    private BigDecimal minimumWarmUpDays;
     private String supplier;
     private String siteCode;
     private String lotCode;
@@ -39,6 +41,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
     private String preReleaseNumber;
+    private BigDecimal remainingRoomMinutes;
 
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date currentDate; // print on
@@ -54,6 +57,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.inventoryItemNumber = (String) element[i++];
         this.partNumber = (String) element[i++];
         this.partDesc = (String) element[i++];
+        this.minimumWarmUpDays = (BigDecimal) element[i++];
         this.supplier = (String) element[i++];
         this.siteCode = (String) element[i++];
         this.lotCode = (String) element[i++];
@@ -68,5 +72,6 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.shelfLifeExpirationDate = (Date) element[i++];
         this.roomTemperatureExpirationDate = (Date) element[i++];
         this.preReleaseNumber = (String) element[i++];
+        this.remainingRoomMinutes = (BigDecimal) element[i++];
     }
 }

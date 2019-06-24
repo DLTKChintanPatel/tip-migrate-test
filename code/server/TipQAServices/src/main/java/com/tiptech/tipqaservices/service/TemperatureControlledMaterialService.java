@@ -1,12 +1,14 @@
 // LINT_TAG 689E2B2D89AA4478D5AAD923B92B87470CB795BF0C3AF994A046CF0AB7CE3C0A
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -17,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
@@ -27,20 +30,31 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
+import java.io.File;
 import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import javax.servlet.ServletContext;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -80,8 +94,18 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
     @Autowired 
     private ItemDAO itemDAO;
+    
+    @Autowired
+    private ServletContext context;
+    
+    @Autowired
+    private ReportService reportService;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDao;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -512,5 +536,89 @@ public class TemperatureControlledMaterialService {
         buList.add(req.getBusinessUnit());
         List<String> withParentBuList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         return temperatureControlledMaterialDAO.getBondingMaterialInformation(req.getTransactionSn(), buList, withParentBuList);
+    }
+    
+    public ReportResponseDTO generateBondingMaterialLabel(TcmBondingMaterialLabelInformationRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+        String compiledReportFilePath = "";
+        if(bu.getUseCode39Extended().equals("F")){
+            compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "BondingMaterialLabelReport.jasper";
+        }
+        else{
+            compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "materialLabelReport" + File.separator + "BondingMaterialLabelReportWithExtended.jasper";
+        }
+        response = this.fillBondingMaterialLabel(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillBondingMaterialLabel(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<BondingMaterialLabel> labelContents = new ArrayList<>();
+        TcmBondingMaterialLabelDTO bondingMaterialInfo = this.getBondingMaterialInformation(request);
+        BondingMaterialLabel label = new BondingMaterialLabel();
+        
+        label.setLotCode(bondingMaterialInfo.getLotCode());
+        if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A"))
+            label.setManufacturer(bondingMaterialInfo.getSupplier());
+        else if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals(""))
+            label.setManufacturer(request.getBusinessUnit());
+        else
+            label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
+        label.setPartNumber(bondingMaterialInfo.getPartNumber());
+        label.setInventoryItemNumber(bondingMaterialInfo.getInventoryItemNumber());
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
+        label.setDateOfInventory(dateOfInventory);
+        String roomTemperatureExpirationDate = df.format(bondingMaterialInfo.getRoomTemperatureExpirationDate());
+        label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
+        label.setExpirationDate(roomTemperatureExpirationDate);
+        label.setContainer(bondingMaterialInfo.getContainer());
+        label.setDescription(bondingMaterialInfo.getPartDesc());
+        Date printDate = dateUtils.getCurrentDBDate();
+        label.setDate(df.format(printDate));
+        //label.setQrCode(request.getQrCode());
+        label.setPreReleaseNumber(bondingMaterialInfo.getPreReleaseNumber());
+        label.setReceiverDisposition(bondingMaterialInfo.getReceiverDisposition());
+        String dateReceiverComplete = "-";
+        if(bondingMaterialInfo.getDateReceiverCompleted() != null)
+            dateReceiverComplete = df.format(bondingMaterialInfo.getDateReceiverCompleted());
+        label.setDateReceiverCompleted(dateReceiverComplete);
+        label.setInspectedBy(bondingMaterialInfo.getInspectedBy());
+        String inTransactionDate = "-";
+        if(bondingMaterialInfo.getInDate() != null)
+            inTransactionDate = df.format(bondingMaterialInfo.getInDate());
+        label.setInTransactionDate(inTransactionDate);
+        String outTransactionDate = "-";
+        if(bondingMaterialInfo.getOutDate() != null)
+            outTransactionDate = df.format(bondingMaterialInfo.getOutDate());
+        label.setOutTransactionDate(outTransactionDate);
+        String shelfLifeExpirationDate = "-";
+        if(bondingMaterialInfo.getShelfLifeExpirationDate() != null)
+            shelfLifeExpirationDate = df.format(bondingMaterialInfo.getShelfLifeExpirationDate());
+        label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
+        label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
+        Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpDays().doubleValue() * 1440;
+        label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
+        String qrCodeString = "";
+        qrCodeString += "PN:" + label.getPartNumber() + "; ";
+        qrCodeString += "RR:" + label.getLotCode() + "; ";
+        qrCodeString += "SN:" + label.getContainer() + "; ";
+        qrCodeString += "INV:" + label.getInventoryItemNumber() + "; ";
+        qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
+        qrCodeString += "R/T S/L:" + bondingMaterialInfo.getRemainingRoomMinutes().toString() + " Min";
+        //label.setQrCode(materialLabelInfo.etQrCode());
+        label.setQrCode(qrCodeString);
+        labelContents.add(label);
+        JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
+        Map parameters = new HashMap();
+        parameters.put("labelData", bondingMaterialLabelDataSource);
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, bondingMaterialLabelDataSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        String split[] = bondingMaterialInfo.getInventoryItemNumber().split("/");
+        reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
+        return response;
     }
 }
