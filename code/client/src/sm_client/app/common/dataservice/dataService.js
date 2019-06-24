@@ -1,4 +1,4 @@
-// LINT_TAG AFF2D89C6FDA00125A7995C5EFA6BD37BC88302E71D864B187D30887DAE9AF83
+// LINT_TAG BDA08245EF7C579FC223BC2A0D5899E0F8DDCB75B0F861F9B7ADC595EFBB25A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7666,11 +7666,11 @@ class DataService {
     }
 
     printMaterialLabel(params) {
-        return this.doPut("label/printMaterialLabel", params, { "responseType": 'arraybuffer' });
+        return this.doPut("label/printMaterialLabel", params, undefined, { "responseType": 'arraybuffer' });
     }
 
     printTcmBondingMaterialInfo(params) {
-        return this.doPut("label/printMaterialLabel", params, { "responseType": 'arraybuffer' });
+        return this.doPut("label/printBondingMaterialLabel", params, undefined, { "responseType": 'arraybuffer' });
     }
 
     static factory($q, $http, restService) {
