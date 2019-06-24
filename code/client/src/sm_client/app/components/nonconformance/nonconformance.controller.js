@@ -1,4 +1,4 @@
-// LINT_TAG A7E299D1DFC4339047D81E92BFA6A7558F535A41B1B3A2A38079C730CEAF1A8
+// LINT_TAG E834C6CF5128FFFE7B26424FD36C77BDE658DD38F2578F421C1FEC031809999C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1547,7 +1547,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult")))) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
@@ -1559,6 +1559,11 @@ class NonconformanceController extends ComponentController {
             let params = {};
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
+        } else if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.$state.go(stateToGo, params);
+            this.domain.stateToReturn = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };

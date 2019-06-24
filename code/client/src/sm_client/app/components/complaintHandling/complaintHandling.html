@@ -59,6 +59,7 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].CREATE_NC}}" ng-disabled="!vm.allowNcCreate()" ng-click="vm.ncCreateClick()">{{vm.vari[0].CREATE_NC}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].CREATE_CA}}" ng-disabled="!vm.allowCaCreate()" ng-click="vm.caCreateClick()">{{vm.vari[0].CREATE_CA}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isChUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
         </div>
     </div>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7B71EE1F0E3F5C891F70CC01D1224CD2742ABDBF1260201FEE0AE6E8D1A92DD5
+// LINT_TAG DC8B9CAA12B0E8A7BF57FCDB62AB679E4024585D86C73909AFF476231A49924
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -37,6 +37,7 @@ class NcIdentificationController extends NonconformanceController {
 
         //if redirected from an nc-link
         let url = new URL(window.location.href);
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
         if (url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
             if (ncsn && !this.domain.ignoreUrl) {
@@ -3833,6 +3834,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.saveData();
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
                     }
                     doLogout = false;
                     break;
