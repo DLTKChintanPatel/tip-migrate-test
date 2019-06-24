@@ -5,9 +5,9 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <button ng-disabled="vm.isScreenReadOnly" class="btn btn-md btn-primary ng-binding" ng-click="vm.printSheet()">{{vm.vari[0].PRINT_SHEET}}</button>
-                <button ng-disabled="vm.isScreenReadOnly" class="btn btn-md btn-primary ng-binding" ng-click="vm.submitData()">{{vm.vari[0].SUBMIT}}</button>
-                <button ng-disabled="vm.isScreenReadOnly" class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelAllChanges()">{{vm.vari[0].CANCEL}}</button>
+                <button ng-disabled="vm.isScreenReadOnly || !vm.domain.currentSelectedRecord.childWorkOrder" class="btn btn-md btn-primary ng-binding" ng-click="vm.printSheet()">{{vm.vari[0].PRINT_SHEET}}</button>
+                <button ng-disabled="vm.isScreenReadOnly || !vm.domain.canSubmit" class="btn btn-md btn-primary ng-binding" ng-click="vm.submitData()">{{vm.vari[0].SUBMIT}}</button>
+                <button ng-disabled="vm.isScreenReadOnly || !vm.domain.canSubmit" class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelAllChanges()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -44,7 +44,7 @@
                 <label class="ng-binding">{{vm.vari[0].CHILD_WORK_ORDER}}</label>
                 <input type="text" id="tcmWorkOrderChildInput" ng-model="vm.domain.currentInputField.childWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched"
-                    ng-change="vm.childWorkOrderChanged()" name="tcmWorkOrderChildInput" autocomplete="off">
+                    ng-change="vm.childWorkOrderChanged()" capitalize="true" name="tcmWorkOrderChildInput" autocomplete="off">
                 <span
                     ng-click="vm.childWorkOrderFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
@@ -60,6 +60,7 @@
                     </i>
                 </span>
                 <span
+                    ng-hide="true"
                     ng-click="vm.openCustomerFindForm()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
                     class="form-control-feedback">

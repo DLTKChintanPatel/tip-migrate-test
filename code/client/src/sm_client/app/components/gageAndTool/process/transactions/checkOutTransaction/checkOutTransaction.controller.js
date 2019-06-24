@@ -1,4 +1,4 @@
-// LINT_TAG A1F03687A36F0FF6A16EF428FA0523F924944C970C5DE086E125415F0DF35268
+// LINT_TAG A5B6C559AFBC41CF6011AF16DC48733A7618EF935176B61DF7923D404A38376E
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -27,19 +27,19 @@ class CheckOutTransactionController extends ComponentController {
         // this.preventDefaultGridContainer = this.enums.PREVENT_DEFAULT_GRID_CONTAINER;
         // this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
-        // if (this.name != 'checkOutTransaction') {
-        //     this.focusId('checkOutTransactionRequestEmployee');
-        // } else {
-        //     if(!this.transactionDate) {
-        //         this.checkOutTransactionService.getCurrentDBTime().then(data => {
-        //             if(data.message) {
-        //                 this.transactionDate = new Date();
-        //             } else {
-        //                 this.transactionDate = new Date(data.currentDate);
-        //             }
-        //         })
-        //     }
-        // }
+        if (this.name != 'checkOutTransaction') {
+            this.focusId('checkOutTransactionRequestEmployee');
+        } else {
+            if (!this.domain.transactionDate) {
+                this.checkOutTransactionService.getCurrentDBTime().then(data => {
+                    if (data.message) {
+                        this.domain.transactionDate = new Date();
+                    } else {
+                        this.domain.transactionDate = new Date(data.currentDate);
+                    }
+                });
+            }
+        }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
         }
@@ -718,6 +718,7 @@ class CheckOutTransactionController extends ComponentController {
                         this.validateCheckOutServerSide(data.failsList);
                     } else {
                         this.removeTransactionFromCheckOut();
+                        this.resetScreenData();
                     }
                 });
             }
@@ -730,6 +731,8 @@ class CheckOutTransactionController extends ComponentController {
             isValid = this.validateEmployeeScreenInfo();
         } else if (this.domain.screenName == "OutToSupplier") {
             isValid = this.validateSupplierScreenInfo();
+        } else if (this.domain.screenName == "OutToCustomer") {
+            isValid = this.validateCustomerScreenInfo();
         }
         return isValid;
     }
@@ -739,8 +742,8 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
             return false;
         }
-        this.domain.outByEmployeeInfo.dateTaken = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateTaken);
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateOfExpectedReturn);
+        this.domain.outByEmployeeInfo.dateTaken = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateTakenForUI);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI);
         return true;
     }
 
@@ -751,12 +754,25 @@ class CheckOutTransactionController extends ComponentController {
         } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
             return false;
-        } else if (this.domain.gtSetup.poValidate == 'V' && (!this.domain.outToSupplierInfo.poNumber || !this.domain.outToSupplierInfo.poLineNumber)) {
+        } else if ((this.domain.gtSetup.poValidate == 'V' || this.domain.gtSetup.poValidate == 'L') && (!this.domain.outToSupplierInfo.poNumber || !this.domain.outToSupplierInfo.poLineNumber)) {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_VALID_PO_NUMBER_AND_PO_LINE_NUMBER_COMBINATION);
             return false;
         }
-        this.domain.outToSupplierInfo.dateTaken = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateTaken);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfExpectedReturn);
+        this.domain.outToSupplierInfo.activateSuppBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode;
+        this.domain.outToSupplierInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
+        this.domain.outToSupplierInfo.dateSent = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateSentForUI);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
+        return true;
+    }
+
+    validateCustomerScreenInfo() {
+        if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
+            this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
+            return false;
+        }
+        this.domain.outToSupplierInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
+        this.domain.outToSupplierInfo.dateSent = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateSentForUI);
+        this.domain.outToSupplierInfo.shipperAuthDate = this.dateToFrmtDate(this.domain.outToSupplierInfo.shipperAuthDateForUI);
         return true;
     }
 
@@ -772,7 +788,10 @@ class CheckOutTransactionController extends ComponentController {
             "programCode":         this.vari[0].PROGRAM_CODE,
             "supplier":            this.vari[0].SUPPLIER,
             "supplierAndSiteCode": this.vari[0].SUPPLIER_SITE_COMBINATION,
-            "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_COMBINATION
+            "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_COMBINATION,
+            "supplierToolManf":    this.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANF,
+            "customer":            this.vari[0].CUSTOMER,
+            "owningContract":      this.vari[0].OWNING_CONTRACT,
         };
         // for (let tool in failsList) {
         //     let fails = failsList[tool];
@@ -827,13 +846,13 @@ class CheckOutTransactionController extends ComponentController {
 
     checkOutTransactionDataResponse(params) {
         if (this.domain.screenName == "OutToSupplier") {
-            return this.checkOutTransactionService.checkOutTransactionToSupplier(params);
+            return this.checkOutTransactionService.checkOutTransactionOutToSupplier(params);
         } else if (this.domain.screenName == "TransferIn") {
             return this.checkOutTransactionService.saveGtTransactionInTransferIn(params);
         } else if (this.domain.screenName == "OutByEmployee") {
             return this.checkOutTransactionService.checkOutTransactionOutByEmployee(params);
         } else if (this.domain.screenName == "OutToCustomer") {
-            return this.checkOutTransactionService.checkOutTransactionToCustomer(params);
+            return this.checkOutTransactionService.checkOutTransactionOutToCustomer(params);
         }
         return null;
     }
@@ -931,42 +950,26 @@ class CheckOutTransactionController extends ComponentController {
 
     cancelCheckOutTransaction() {
         this.$scope.$broadcast('GT_CANCEL_TRANSACTION_CHECK_IN');
+        this.resetScreenData();
+    }
+
+    resetScreenData() {
         $("#checkOutEmployeeComments").attr('contenteditable', false);
         $("#checkOutSupplierComments").attr('contenteditable', false);
         $("#checkOutCustomerComments").attr('contenteditable', false);
+
+        this.domain.outByEmployeeInfo = {};
+        this.domain.outByEmployeeInfo.dateTakenForUI = null;
         this.domain.outByEmployeeInfo.commentsText = "";
+
+        this.domain.outToSupplierInfo = {};
+        this.domain.outToSupplierInfo.dateSentForUI = null;
         this.domain.outToSupplierInfo.commentsText = "";
+
+        this.domain.outByCustomerInfo = {};
+        this.domain.outByCustomerInfo.dateSentForUI = null;
         this.domain.outByCustomerInfo.commentsText = "";
     }
-
-    // allowMaintenanceDetails() {
-    //     return this.currentSelectedRecord && this.currentSelectedRecord.toolNum && this.currentSelectedRecord.intervalCount;
-    // }
-
-    // maintenanceDetails() {
-    //     angular.element("#preventDefaultModal").modal("show");
-    //     let params = {
-    //         businessUnit: this.userData.businessUnit,
-    //         toolNum: this.currentSelectedRecord.toolNum
-    //     }
-    //     this.checkOutTransactionService.getgtMasterPreventiveMaintenance(params).then(data => {
-    //         if(data.message) {
-    //             angular.element("#preventDefaultModal").modal("hide");
-    //             let warningMessage = this.getVariMessage(data.message);
-    //             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.domain.preventDefaultGridData = data.gtPreventMaintenanceList;
-    //         }
-    //     })
-    // }
-
-    // openMaintenanceDetails() {
-    //     let dataGrid = getGridInstance(this.preventDefaultGridContainer);
-    //     let selectedRows = dataGrid.getSelectedRowsData();
-    //     if(selectedRows && selectedRows[0]) {
-    //         openMaintenanceDetails(this, selectedRows[0])
-    //     }
-    // }
 
     getAssetStatusList() {
         if (!this.domain.statusList || this.domain.statusList.length == 0) {

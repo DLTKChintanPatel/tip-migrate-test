@@ -1,4 +1,4 @@
-// LINT_TAG BDA25A1AD2168E16EC7466B14000D5C96BC9E9FD4DD577FD89424CF094B429A8
+// LINT_TAG DC8B9CAA12B0E8A7BF57FCDB62AB679E4024585D86C73909AFF476231A49924
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -37,6 +37,7 @@ class NcIdentificationController extends NonconformanceController {
 
         //if redirected from an nc-link
         let url = new URL(window.location.href);
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
         if (url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
             if (ncsn && !this.domain.ignoreUrl) {
@@ -790,6 +791,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.paUpdatedComments = null;
                     } else {
                         // this.domain.setNcType({});
+                        super.ncDataWasSaved();
                         super.navigateToPage('ncdiscrepancy');
                     }
                     if (this.userData.restrictSupplier) {
@@ -1069,7 +1071,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.unassigned.length == 1 && this.assigned.length == 0 ) {   //Auto assign if there is only 1 serial #36941
             this.assigned.push(this.unassigned[0]);
             this.unassigned = [];
-            this.twoPaneDone();
+            this.twoPaneDone(true);
         } else {
             this.assignedTemp = angular.copy(this.assigned);
             this.unassignedTemp = angular.copy(this.unassigned);
@@ -1242,7 +1244,7 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    twoPaneDone() {
+    twoPaneDone(autoAssign) {
         $log.info("twoPaneDone");
         let transactSnBySerial = {};
         let serialByTransactSn = {};
@@ -1261,8 +1263,10 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
         }
-        this.assigned = angular.copy(this.assignedTemp);
-        this.unassigned = angular.copy(this.unassignedTemp);
+        if (!autoAssign) { //If autoAssign then we already have updated assigned and unassigned list
+            this.assigned = angular.copy(this.assignedTemp);
+            this.unassigned = angular.copy(this.unassignedTemp);
+        }
         if (this.assigned.length > this.ncRecord.ncLotQty) {
             this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
             angular.element('#warningMessForSerial').modal('show');
@@ -3830,6 +3834,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.saveData();
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
                     }
                     doLogout = false;
                     break;

@@ -2220,6 +2220,11 @@ $screen-md-min: 992px !default;
 .fa-dashboard:before {
   content: "\f0e4";
 }
+
+.fa-external-link:before {
+  content: "\f08e";
+}
+
 //title
 //nav-link
 //nav-toggle
@@ -4488,6 +4493,11 @@ span.left-menu-icon {
 .icon-position-2 {
     left: calc(100% - 84px);
     line-height: 34px;
+}
+
+.icon-position-3 {
+  left: calc(100% - 122px);
+  line-height: 34px;
 }
 
 .side_Menu a {

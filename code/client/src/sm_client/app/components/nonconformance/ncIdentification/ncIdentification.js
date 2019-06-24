@@ -1,4 +1,4 @@
-// LINT_TAG B11FC5DFADF76975F887226716A658F87F8CC87DA3D23106B53AD2D09D5BB0C7
+// LINT_TAG 61E146D75CB621A5185A75E0617B107902975C4DA6A8FC9CC66E36476A73D026
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -33,9 +33,8 @@ import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm'
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
-
 let ncIdentification = angular.module('ncIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'supplierfindform', 'partnumberfindform',
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', WorkOrderFindForm.name,
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
     'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFind.name,
@@ -46,15 +45,16 @@ let ncIdentification = angular.module('ncIdentification', [
 
         $stateProvider
             .state('app.nonconformance.ncidentification', {
-                url: '/ncidentification',
-                template: '<ncidentification></ncidentification>',
-                params: {
-                    ncType : null,   //Used on create of new NC
-                    ncsn: null,
+                "url":      '/ncidentification',
+                "template": '<ncidentification></ncidentification>',
+                "params":   {
+                    "ncType":        null,   //Used on create of new NC
+                    "ncsn":          null,
+                    "stateToReturn": null
                 },
             });
     })
-.directive('ncidentification', ncIdentificationComponent)
-.factory('ncIdentificationService', ncIdentificationService.factory);
+    .directive('ncidentification', ncIdentificationComponent)
+    .factory('ncIdentificationService', ncIdentificationService.factory);
 
 export default ncIdentification;

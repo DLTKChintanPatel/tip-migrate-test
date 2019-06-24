@@ -1,4 +1,4 @@
-// LINT_TAG 68047B6133F5012A7CB94296874ADA666AED3D056F50089582EC9D1E97AEE7E2
+// LINT_TAG 6619C33DB8FB27FF0E38DA033513F725AE5E84AB54E909709CD573927D7A04F3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -45,7 +45,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.casn = $stateParams.casn;
         }
 
-        this.domain.caReturnState = $stateParams.caReturnState;
+        this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
         this.continueWithoutSaving = false;
         this.isPoValid = true;
@@ -176,6 +176,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord = this.caData.caResults;
             this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+            super.setHeaderInfo(this.caRecord, this.parentScope);
             this.initUISortingOptions();
             this.loadCAIdentificationData();
             this.showCaLinkedDocuments();
@@ -2586,7 +2587,11 @@ class CaIdentificationController extends CorrectiveActionController {
                             } else {
                                 container.append(`${""} `);
                             }
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
+                            if (!options.data.modLinkNum) {
+                                container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
+                            } else {
+                                container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-findform" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
+                            }
                         };
                     }
                 } else if (col.dataField === 'modLinkFrom') {
@@ -2873,6 +2878,27 @@ class CaIdentificationController extends CorrectiveActionController {
                 openNonconformanceFindForm(this);
             } else if (row.modLinkFrom == 'CH') {
                 openComplaintFindForm(this, false);
+            }
+        }
+    }
+
+    navigateToLinkedDocument (rowIndex) {
+        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+        if (row.caLinkedDocumentsPk &&
+           row.modLinkSn &&
+           row.modLinkFrom) {
+            if (row.modLinkFrom == 'CA') {
+                let casn = row.modLinkSn;
+                this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name }, { "reload": 'app.correctiveaction.caidentification' });
+            } else if (row.modLinkFrom == 'NC') {
+                let ncsn = row.modLinkSn;
+                this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+            } else if (row.modLinkFrom == 'CH') {
+                let chsn = row.modLinkSn;
+                this.$state.go('app.complainthandling.chidentification', { "chsn": chsn, "stateToReturn": this.$state.current.name });
+            } else if (row.modLinkFrom == 'AM') {
+                let amsn = row.modLinkSn;
+                this.$state.go('app.auditprocess.auditidentification', { "amsn": amsn, "stateToReturn": this.$state.current.name });
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 94239F0334702635BE724AE96C91A18785CAB3D0D6BF4EAD904780E2F216A5A8
+// LINT_TAG 2EB81F7C7366D6A618A226A94478F86BB28215DA866A98E45CE5D4301589738E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -100,7 +100,7 @@ class AuditProcessController extends ComponentController {
 
     canDeleteAudit() {
         let disableDelete = true;
-        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             let params = this.domain.getAmPwadmin();
             let selectedRow = this.domain.getSelectedListRow();
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
@@ -177,7 +177,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if ((!this.userData.restrictSupplier) && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if ((!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
@@ -555,6 +555,27 @@ class AuditProcessController extends ComponentController {
 
     clickOfflineAudit() {
         this.scope.$broadcast('AM_OFFLINE_AUDIT');
+    }
+
+    viewCompleteButton() {
+        let canView = false;
+        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+            canView = true;
+        }
+        return canView;
+    }
+
+    isCompleteEnabled () {
+        // $log.info('alwCompleteAudit', this.domain.getAmPwadmin().alwCompleteAudit);
+        // $log.info('amRecord', this.domain.amRecord);
+        // if (this.domain.amRecord) {
+        //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
+        // }
+        return this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' && this.domain.amRecord && this.domain.amRecord.auditStatus == 'S';
+    }
+
+    clickComplete () {
+        this.scope.$broadcast('AM_COMPLETE');
     }
 
     //reverse Function
@@ -1028,6 +1049,23 @@ class AuditProcessController extends ComponentController {
                     this.isCustomElementUpdated = false;
                 }
             });
+        }
+    }
+
+    canClickDone() {
+        if (this.domain.stateToReturn) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    onDoneClick() {
+        if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.$state.go(stateToGo, params);
+            this.domain.stateToReturn = null;
         }
     }
 }

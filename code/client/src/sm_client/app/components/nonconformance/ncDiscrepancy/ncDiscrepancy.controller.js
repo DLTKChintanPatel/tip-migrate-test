@@ -1,4 +1,4 @@
-// LINT_TAG 5B1A0140AA79A975D22B986D38323F4D37574AB8F0A94558805FCE3627C83E2E
+// LINT_TAG 7699314696C4FFFF68B65888CB8D50E01378AFF21ACD6B30E7596CFFC6EC98DD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -506,16 +506,17 @@ class ncDiscrepancyController extends NonconformanceController {
                 "drawRedBorder":           false
             },
             {
-                "id":                "canumber",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "CANUMBER",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSourceName":    "ncLineItem",
-                "bindValue":         "canumber",
-                "ngChangeEventName": "handleCaChange",
-                "ngClickEventName":  "handleCaSearch",
-                "showSearch":        false,
+                "id":                    "canumber",
+                "elementType":           "searchableinput",
+                "displayLabelID":        "CANUMBER",
+                "isVisible":             true,
+                "isReadOnly":            true,
+                "dataSourceName":        "ncLineItem",
+                "bindValue":             "canumber",
+                "ngChangeEventName":     "handleCaChange",
+                "ngClickEventName":      "handleCaSearch",
+                "externalLinkEventName": "navigateToCorrectiveAction",
+                "showSearch":            false,
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -2889,6 +2890,11 @@ class ncDiscrepancyController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+    }
+
+    navigateToCorrectiveAction() {
+        let casn = this.getSnFromNumber(this.ncLineItem.canumber);
+        this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name });
     }
 }
 

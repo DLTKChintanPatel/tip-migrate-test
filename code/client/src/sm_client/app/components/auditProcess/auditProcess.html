@@ -43,6 +43,9 @@
         </div>
     </div>
     <div class="row pull-right">
+        <div class="div-display-inline" ng-if="vm.canClickDone()">
+            <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+        </div>
         <div class="div-display-inline" ng-show="vm.viewInitializeButton()">
             <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.clickInitiate()">{{vm.vari[0].INITIATE}}</button>
         </div>
@@ -59,6 +62,9 @@
             <button id="offlineButton" ng-click="vm.clickOfflineAudit()" class="btn btn-primary btn-md"  type="submit" name="button">
                 <i class="fa fa-dashboard"></i>
             </button>
+        </div>
+        <div class="div-display-inline" ng-show="vm.viewCompleteButton()">
+            <button id="complete" ng-click="vm.clickComplete()" ng-disabled="!vm.isCompleteEnabled()" class="btn btn-primary btn-md" name="button">{{vm.vari[0].COMPLETE}}</button>
         </div>
     </div>
 </h4>

@@ -1,10 +1,10 @@
-// LINT_TAG F1CA1F95D3652F1F39709036B0F9CCE52EF947555701351552EB0D5D1E7039D6
+// LINT_TAG 8268BA0043C4C31B94D8E6BB60CC5E882BDB1EA42E55494FF13317E10EC872A3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
 import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick} from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
@@ -23,14 +23,14 @@ class AuditResultController extends AuditProcessController {
         this.fromState = this.$state.previousState.url;
         $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
-        this.auditToCaListGridData =[]
+        this.auditToCaListGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
-        this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly)? true : false);
-        this.state = $state
+        this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
+        this.state = $state;
         this.stateParams = $stateParams;
         this.defaultContacts = [];
-        this.unsavedDataIsOk = false
-        this.dataChanged = false
+        this.unsavedDataIsOk = false;
+        this.dataChanged = false;
         this.$scope = $scope;
         this.$compile = $compile;
         this.uiDataSource = {};
@@ -47,7 +47,7 @@ class AuditResultController extends AuditProcessController {
 
         var self = this;
 
-        this.loadDataBasedOnPreviousState()
+        this.loadDataBasedOnPreviousState();
         if (this.vari) {
             this.activate(self);
         } else {
@@ -66,85 +66,84 @@ class AuditResultController extends AuditProcessController {
 
         this.instructionText = "Describe Instruction";
         this.placeholderText = "Placeholder Text";
-        
 
-        this.internalUser = (this.userData.restrictSupplier==null? true:false);
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 
         this.resultAttachSettings = {
-            isViewOnly: true,
-            moduleType: "AM",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          true,
+            "moduleType":          "AM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.instructionAttachSettings = {
-            isViewOnly: true,
-            moduleType: "AM",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          true,
+            "moduleType":          "AM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.auditorsRemarksAttachSettings = {
-            isViewOnly: false,
-            moduleType: "AM",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "AM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.sortableObptions = {
-            connectWith: '#parentId .tipitem',
+            "connectWith": '#parentId .tipitem',
             'ui-floating': true,
-            stop: function (e, ui) {
+            "stop":        function (e, ui) {
                 var logEntry = self.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry);
             }
-        }
+        };
         this.sortableObptions2 = {
-            connectWith: '#parentId .tipitem',
+            "connectWith": '#parentId .tipitem',
             'ui-floating': true,
-            stop: function (e, ui) {
+            "stop":        function (e, ui) {
                 var logEntry2 = self.criteriaSectionElements.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry2);
             }
-        }
+        };
         this.sortableObptions3 = {
-            connectWith: '#parentId .tipitem',
+            "connectWith": '#parentId .tipitem',
             'ui-floating': true,
-            stop: function (e, ui) {
+            "stop":        function (e, ui) {
                 var logEntry3 = self.resultSectionElements.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry3);
             }
-        }
+        };
 
-        if(!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ){
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ) {
             this.sortableObptions = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableObptions2 = {
-                disabled : true
-            }
+                "disabled": true
+            };
             this.sortableObptions3 = {
-                disabled : true
-            }
+                "disabled": true
+            };
         }
 
         //If auditTypeCode is present in parameter that means, User is in UI config mode so we do not need to load data
@@ -171,16 +170,20 @@ class AuditResultController extends AuditProcessController {
             }
         });
 
-        $scope.$on('AM_RECORD_SAVE', function(event,arg){
+        $scope.$on('AM_RECORD_SAVE', function(event, arg) {
             self.saveAudit();
-         });
+        });
 
-        $scope.$on('AM_RECORD_CHANGED', function(event,arg){
+        $scope.$on('AM_COMPLETE', () => {
+            self.complete();
+        });
+
+        $scope.$on('AM_RECORD_CHANGED', function(event, arg) {
             self.params = self.domain.getAuditIdentificationParams();
             self.loadCriteria(self.params);
-         });
+        });
 
-        $scope.$on('AM_RELOAD', function(event,arg){
+        $scope.$on('AM_RELOAD', function(event, arg) {
             self.loadCriteria(self.params);
         });
 
@@ -197,7 +200,7 @@ class AuditResultController extends AuditProcessController {
         });
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("parentId",displayAdminPane);
+        this.handleAdminUIPaneOpenClose("parentId", displayAdminPane);
     }
 
     setAttachmentBars() {
@@ -207,10 +210,10 @@ class AuditResultController extends AuditProcessController {
         this.setupAttachBars(this.auditorsRemarksAttachSettings);
     }
 
-    loadDataBasedOnPreviousState(){
-        if(this.state.previousState.name == "app.auditprocess.auditresult"){
-            console.log("AmIdentification params from CA Info:", this.stateParams)
-            this.domain.setAuditIdentificationParams(this.stateParams.amIdentificationPrams)
+    loadDataBasedOnPreviousState() {
+        if (this.state.previousState.name == "app.auditprocess.auditresult") {
+            console.log("AmIdentification params from CA Info:", this.stateParams);
+            this.domain.setAuditIdentificationParams(this.stateParams.amIdentificationPrams);
         }
     }
 
@@ -219,54 +222,62 @@ class AuditResultController extends AuditProcessController {
         this.isFirstLoad = true;
     }
 
-    setGridConfigForCriteriaGrid(){
-        let self1 = this
+    setGridConfigForCriteriaGrid() {
+        let self1 = this;
         this.gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        this.gridConfig.columns = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile);
+        this.gridConfig.columns = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile, this);
+        this.gridConfig.columnAutoWidth = true;
+        this.gridConfig.wordWrapEnabled = true;
+        this.gridConfig.export = {
+            "enabled": true
+        };
+        this.gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
         this.gridConfig.editing = {
-            mode: 'cell'
-        }
+            "mode": 'cell'
+        };
         this.gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
-        }
+        };
         let superCustomizeColumns = this.gridConfig.customizeColumns;
-        this.gridConfig.customizeColumns = (columns , refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
-            if(refreshColumnOnly){
+        this.gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
                 return;
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'amResult.pfCode') {
                     col.lookup = {
-                        dataSource: function (options) {
+                        "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self1.auditCriteriaAndDetails.passFailCodesListDTO
+                                "store": self1.auditCriteriaAndDetails.passFailCodesListDTO
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'pfCode',
-                        displayExpr: 'pfCode'
-                    }
+                        "valueExpr":   'pfCode',
+                        "displayExpr": 'pfCode'
+                    };
                 }
                 if (col.dataField === 'amResult.operationStatus') {
                     col.lookup = {
-                        dataSource: function (options) {
+                        "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self1.auditCriteriaAndDetails.gOperationStatusList
+                                "store": self1.auditCriteriaAndDetails.gOperationStatusList
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'statusCode',
-                        displayExpr: 'statusCode'
-                    }
+                        "valueExpr":   'statusCode',
+                        "displayExpr": 'statusCode'
+                    };
                 }
             });
-        }
+        };
         let superOnContentReady = this.gridConfig.onContentReady;
-        this.gridConfig.onContentReady = (e) => {   
+        this.gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.gridInstance = e.component;
             /* var selectedRowKeys = e.component.getSelectedRowKeys();
              if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
@@ -278,7 +289,7 @@ class AuditResultController extends AuditProcessController {
                       e.component.editRow(e.component.getRowIndexByKey(selectedRowKeys[0])); //test
 
              }*/
-        }
+        };
         this.gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             let cont = true;
@@ -287,16 +298,16 @@ class AuditResultController extends AuditProcessController {
                 let deferred = gridSaveEditData(this.gridContainer);
                 deferred.done(function (result) {
                     cont = self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey);
-                    if (cont){
+                    if (cont) {
                         self1.changeRow(e.selectedRowKeys[0], dataGrid);
                     }
                 });
             } else {
-                if (cont){
+                if (cont) {
                     this.changeRow(e.selectedRowKeys[0], dataGrid);
                 }
             }
-        }
+        };
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, true);
@@ -305,18 +316,18 @@ class AuditResultController extends AuditProcessController {
                 this.lookUpUIElementById[2].isReadOnly = false;
                 this.resultAttachSettings.isViewOnly = false;
             }*/
-        }
+        };
 
         this.gridConfig.onCellClick = (e) =>{
             $log.info('onCellClick ', e);
             this.selectedRows = e.key;
             e.component.selectRows(e.key, false);
-        }
+        };
 
         this.gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             //Need to check this.selectedRows == e.data because onEditingStart start called every row if boolean column exist in grid
-            if(this.gridInstance && (this.selectedRows == e.data)){
+            if (this.gridInstance && (this.selectedRows == e.data)) {
                 let rowData = e.data;
                 this.hasRequiredSkill = true;
                 if (rowData.amResult.skillLevel) {
@@ -334,19 +345,19 @@ class AuditResultController extends AuditProcessController {
                     }
                 }
                 self1.isFirstLoad = false;
-            }else{
+            } else {
                 //If we don't cancel this editing and if we click on any boolean cell, then onCellClick won't called.
                 //Hence selected row data would be different then actual selected data in grid
-                if(e.column.dataField == 'amResult.caRequired'){
+                if (e.column.dataField == 'amResult.caRequired') {
                     e.cancel = true;
                 }
             }
-        }
+        };
         this.gridConfig.onRowUpdated = (e) => {
             $log.info('onRowUpdated', e);
             //this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
             self1.isFirstLoad = false;
-        }
+        };
         this.gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (e.isEditing && e.isSelected && this.lookUpUIElementById) {
@@ -358,11 +369,10 @@ class AuditResultController extends AuditProcessController {
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
                 }
             }
-        }
-        this.gridConfig.paging = { pageSize: 8 }
+        };
+        this.gridConfig.paging = { "pageSize": 8 };
         this.gridConfig.stateStoring = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);
         this.gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0]);
-
     }
 
     setAuditToCaListGrid() {
@@ -376,16 +386,16 @@ class AuditResultController extends AuditProcessController {
             let rowData = e.data;
             if (gridDoubleClick(e)) {
                 let params = {
-                    casn : rowData.casn
-                } 
+                    "casn": rowData.casn
+                };
                 this.$state.go('app.correctiveaction.caidentification', params);
             }
-        }
+        };
 
-        this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList
+        this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList;
     }
 
-    changeRow(rowData, gridInstance){
+    changeRow(rowData, gridInstance) {
         this.selRowKey = rowData;
         this.selRowData = rowData;
         this.updateCriteriaSection(rowData);
@@ -399,97 +409,96 @@ class AuditResultController extends AuditProcessController {
 
         this.criteriaSectionElements = [
             {
-                id: 1,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "INSTRUCTION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "instructionText",
-                attachmentSettingsName: "instructionAttachSettings",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                     1,
+                "elementType":            "attachmentbarWithTextarea",
+                "displayLabelID":         "INSTRUCTION",
+                "isVisible":              true,
+                "isReadOnly":             true,
+                "dataSourceName":         "uiDataSource",
+                "bindValue":              "instructionText",
+                "attachmentSettingsName": "instructionAttachSettings",
+                "zoomMemoEventName":      "openZoomMemoForm"
             }, {
-                id: 2,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "RESULT",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "resultText",
-                attachmentSettingsName: "resultAttachSettings",
-                attachmentSaveEventName: "saveResultAttachments",
-                ngChangeEventName: "recChanged",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                      2,
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "RESULT",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "uiDataSource",
+                "bindValue":               "resultText",
+                "attachmentSettingsName":  "resultAttachSettings",
+                "attachmentSaveEventName": "saveResultAttachments",
+                "ngChangeEventName":       "recChanged",
+                "zoomMemoEventName":       "openZoomMemoForm"
             }, {
-                id: 3,
-                elementType: "input",
-                displayLabelID: "REVISION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "revision"
+                "id":             3,
+                "elementType":    "input",
+                "displayLabelID": "REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "uiDataSource",
+                "bindValue":      "revision"
             }, {
-                id: 4,
-                elementType: "input",
-                displayLabelID: "DATE_REVISED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "revisionDate"
+                "id":             4,
+                "elementType":    "input",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "uiDataSource",
+                "bindValue":      "revisionDate"
             }
         ];
 
         this.resultSectionElements = [
             {
-                id: 5,
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "AUDITORS_REMARKS",
-                isVisible: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "auditorsRemarks",
-                attachmentSettingsName: "auditorsRemarksAttachSettings",
-                attachmentSaveEventName: "saveAuditorRemarksAttachments",
-                ngChangeEventName: "recChanged",
-                zoomMemoEventName: "openZoomMemoForm"
+                "id":                      5,
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "AUDITORS_REMARKS",
+                "isVisible":               true,
+                "dataSourceName":          "uiDataSource",
+                "bindValue":               "auditorsRemarks",
+                "attachmentSettingsName":  "auditorsRemarksAttachSettings",
+                "attachmentSaveEventName": "saveAuditorRemarksAttachments",
+                "ngChangeEventName":       "recChanged",
+                "zoomMemoEventName":       "openZoomMemoForm"
             }, {
-                id: 6,
-                elementType: "input",
-                displayLabelID: "PASS_OR_FAIL",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "passFail",
+                "id":             6,
+                "elementType":    "input",
+                "displayLabelID": "PASS_OR_FAIL",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "uiDataSource",
+                "bindValue":      "passFail",
             }, {
-                id: 8,
-                elementType: "input",
-                displayLabelID: "DATE_COMPLETED",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "dateAuditCompleted",
+                "id":             8,
+                "elementType":    "input",
+                "displayLabelID": "DATE_COMPLETED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "uiDataSource",
+                "bindValue":      "dateAuditCompleted",
             }, {
-                id: 9,
-                elementType: "mixedcaseinput",
-                displayLabelID: "REVISED_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "revisedBy",
-                isDrilldown: true,
-                drilldownClickEventName: 'drilldownStandaloneRevisedBy'
+                "id":                      9,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "REVISED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "uiDataSource",
+                "bindValue":               "revisedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": 'drilldownStandaloneRevisedBy'
             }, {
-                id: 10,
-                elementType: "input",
-                displayLabelID: "COMPLETED_BY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "uiDataSource",
-                bindValue: "completedByName",
-                isDrilldown: true,
-                drilldownClickEventName: 'drilldownCompletedBy'
+                "id":                      10,
+                "elementType":             "input",
+                "displayLabelID":          "COMPLETED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "dataSourceName":          "uiDataSource",
+                "bindValue":               "completedByName",
+                "isDrilldown":             true,
+                "drilldownClickEventName": 'drilldownCompletedBy'
             }
         ];
-
     }
 
     drilldownStandaloneRevisedBy() {
@@ -505,26 +514,27 @@ class AuditResultController extends AuditProcessController {
         //If user do not have required skill to pass/fail criteria then allow row change without saving
         if (!this.domain.isAuditReadOnly && this.hasRequiredSkill) {
             let params = {
-                amsn: rowData.amsn,
-                critSn: rowData.critSn,
-                critCode: rowData.critCode,
-                critType: rowData.critType,
-                passFailCode: modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
-                operationStatus: modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
-                caRequired: rowData.caRequired,
-                caNumber: rowData.caNumber,
-                resultMtsn: rowData.resultMtsn,
-                resultMemoText: this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
-                resultAttachmentGrp: this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
-                businessUnit: rowData.businessUnit
-            }
+                "amsn":                rowData.amsn,
+                "critSn":              rowData.critSn,
+                "critCode":            rowData.critCode,
+                "critType":            rowData.critType,
+                "passFailCode":        modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
+                "score":               rowData.score,
+                "operationStatus":     modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
+                "caRequired":          rowData.caRequired,
+                "caNumber":            rowData.caNumber,
+                "resultMtsn":          rowData.resultMtsn,
+                "resultMemoText":      this.resultText == this.uiDataSource.resultText ? null : this.uiDataSource.resultText,
+                "resultAttachmentGrp": this.uiDataSource.attachmentUpdated ? this.resultAttachSettings.attachmentGrp : 0,
+                "businessUnit":        rowData.businessUnit
+            };
             this.rowDataToSave = params; //Need to access params from html as vm.rowDataToSave
             this.updatedRow = key;
             result = this.validateRowSave(modifiedData, rowData, key, params);
         }
         return result;
     }
-    validateRowSave(modifiedData, rowData, key, rowDataToSave){
+    validateRowSave(modifiedData, rowData, key, rowDataToSave) {
         let contin = false;
         if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'P') {
             if (rowData.pfCode) {
@@ -534,47 +544,51 @@ class AuditResultController extends AuditProcessController {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;
                 angular.element('#warningMess').modal('show');
                 let gridInstance = getGridInstance(this.gridContainer);
-                gridInstance.selectRowsByIndexes([gridInstance.getRowIndexByKey(key)]);
+                gridInstance.selectRowsByIndexes([ gridInstance.getRowIndexByKey(key) ]);
             }
-        }
-        else if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'M') {
+        } else if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'M') {
             if (rowData.pfCode) {
                 this.doSave(rowDataToSave, key, true);
                 contin = true;
             } else {
                 this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED_CONTINUE;
+                this.clickNo = () => {
+                    this.passFailWarnNo();
+                };
+                this.clickYes = () => {
+                    this.passFailWarnYes();
+                };
                 angular.element('#OKCancelWarn').modal('show');
             }
-        }
-        else { //If 'N';
+        } else { //If 'N';
             this.doSave(rowDataToSave, key, true);
             contin = true;
         }
         return contin;
     }
 
-    clickNo(){
+    passFailWarnNo() {
         let gridInstance = getGridInstance(this.gridContainer);
-        gridInstance.selectRowsByIndexes([gridInstance.getRowIndexByKey(this.updatedRow)]);
+        gridInstance.selectRowsByIndexes([ gridInstance.getRowIndexByKey(this.updatedRow) ]);
     }
 
-    clickYes() {
+    passFailWarnYes() {
         this.doSave(this.rowDataToSave, this.updatedRow);
         let gridInstance = getGridInstance(this.gridContainer);
         this.changeRow(gridGetSelectedRowKeys(this.gridContainer)[0], gridInstance);
     }
 
     doSave(rowDataToSave, key, hideLoadPanel) {
-        this.auditResultService.saveCriteriaRow(rowDataToSave , hideLoadPanel)
+        this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show');
                 } else {
-                    if(data.isSuccess){
+                    if (data.isSuccess) {
                         angular.merge(key.amResult, data.amResult);
                         key.amResult.isTextRevised = 'F';
-                        this.dataChanged = false
+                        this.dataChanged = false;
                         this.resultText = this.uiDataSource.resultText;
                         this.uiDataSource.attachmentUpdated = false;
                     }
@@ -585,20 +599,19 @@ class AuditResultController extends AuditProcessController {
     loadUILayout(auditType, revision) {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([loadCustomElementPromise]).then(() => {
+        Promise.all([ loadCustomElementPromise ]).then(() => {
             let params = {
-                loginId: this.userData.loginId,
-                screenName: 'auditResult',
-                typeCode: auditType,
-                typeRev: revision,
-                businessUnit: this.userData.businessUnit
-            }
+                "loginId":      this.userData.loginId,
+                "screenName":   'auditResult',
+                "typeCode":     auditType,
+                "typeRev":      revision,
+                "businessUnit": this.userData.businessUnit
+            };
             super.loadUILayout(params).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
-                    
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
-                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView]);
+                    let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
+                    let allDefaultElements = super.createAndLoadLookUpMap([ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ]);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
                         if (uiLayoutObj.criticalView) {
@@ -611,15 +624,14 @@ class AuditResultController extends AuditProcessController {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
-                }
-                else {
+                } else {
                     $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView);
-                let combinedArrayOfAllSection = [this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView];
+                let combinedArrayOfAllSection = [ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.applyMenuItemAccess();
                 this.loadCustomElementsData();
@@ -682,23 +694,22 @@ class AuditResultController extends AuditProcessController {
             let dataGrid = getGridInstance(self2.gridContainer);
             let selRowData = dataGrid.getSelectedRowsData();
             let selRowKey = gridGetSelectedRowKeys(self2.gridContainer)[0];
-            let cont = false
-            if(selRowData && selRowData[0] && selRowKey){
-                 cont = self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey);
+            let cont = false;
+            if (selRowData && selRowData[0] && selRowKey) {
+                cont = self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey);
+            } else {
+                cont = true;
             }
-            else{
-                cont = true
-            }
-            if (cont){
+            if (cont) {
                 //Save Auditor's remarks
                 let params = {
-                    loginId: self2.userData.loginId,
-                    businessUnit: self2.userData.businessUnit,
-                    amSn: self2.uiDataSource.amsn,
-                    inspMtsn: self2.uiDataSource.inspMtsn,
-                    auditRemarksText: '',
-                    attachmentGrp: self2.auditorsRemarksAttachSettings.attachmentGrp
-                }
+                    "loginId":          self2.userData.loginId,
+                    "businessUnit":     self2.userData.businessUnit,
+                    "amSn":             self2.uiDataSource.amsn,
+                    "inspMtsn":         self2.uiDataSource.inspMtsn,
+                    "auditRemarksText": '',
+                    "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp
+                };
 
                 if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
                     //TODO need to be able to handle change to empty comments
@@ -722,16 +733,13 @@ class AuditResultController extends AuditProcessController {
             }
             self2.unsavedDataIsOk = true;
         });
-
-
     }
 
-    getAuditCriteriaPassFailData(critCode){
+    getAuditCriteriaPassFailData(critCode) {
         let selItem = this.auditCriteriaGridData.filter(function(item) {
             return item.amResult.critCode === critCode;
-          })[0];
+        })[0];
         return (selItem ? selItem.passFailRequired : 'F');
-
     }
 
     saveUILayout(auditType, auditTypeRev) {
@@ -740,16 +748,16 @@ class AuditResultController extends AuditProcessController {
         let standardView = this.getViewWithoutDataSources(this.resultSectionElements);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = { criticalView: criticalView, standardView: standardView, adminDrawerView: adminDrawerView };
+        let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
         let params = {
-            loginId: this.userData.loginId,
-            screenName: this.name,
-            typeCode: auditType,
-            typeRev: auditTypeRev,
-            businessUnit: this.userData.businessUnit,
-            layoutObject: uiLayoutString
-        }
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     auditType,
+            "typeRev":      auditTypeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
@@ -797,12 +805,12 @@ class AuditResultController extends AuditProcessController {
 
     reassignAudit() {
         let params = {
-            supplier: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            amsn: this.uiDataSource.amsn,
-            siteCode: this.userData.defaultSiteCode,
-            activateSupplierBySiteCode: this.userData.activateSupplierBySiteCode
-        }
+            "supplier":                   this.userData.loginId,
+            "businessUnit":               this.userData.businessUnit,
+            "amsn":                       this.uiDataSource.amsn,
+            "siteCode":                   this.userData.defaultSiteCode,
+            "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+        };
         $log.info("UI Layout save obj:", params);
         this.auditResultService.reassignAudit(params).then(data => {
             $log.info(' this.auditResultService.reassignAudit data: ', data);
@@ -818,13 +826,13 @@ class AuditResultController extends AuditProcessController {
 
     loadCriteria(params) {
         let request = {
-            amSn: params.amsn,
-            loginId: this.userData.loginId,
-            businessUnit: params.businessUnit,
-            auditTypeCode: params.auditType,
-            auditTypeRev: params.auditTypeRev,
-            lockRecord: !this.isRecordViewOnly
-        }
+            "amSn":          params.amsn,
+            "loginId":       this.userData.loginId,
+            "businessUnit":  params.businessUnit,
+            "auditTypeCode": params.auditType,
+            "auditTypeRev":  params.auditTypeRev,
+            "lockRecord":    !this.isRecordViewOnly
+        };
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.domain.isAuditReadOnly = false;
             this.auditResultService.getCriteria(request)
@@ -832,31 +840,31 @@ class AuditResultController extends AuditProcessController {
                     $log.info('Received getCriteria: ', data);
 
                     if (data.message && data.messageType == 'ERROR') {
-                        this.$state.go('error', { data: data.message });
+                        this.$state.go('error', { "data": data.message });
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
 
                         /*Make read only screen when record is locked*/
-                        this.isRecordViewOnly = true
+                        this.isRecordViewOnly = true;
                         this.setScreenViewOnly();
                         this.gridCanEdit = false;
                     }
                     this.auditCriteriaAndDetails = data;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
                     this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
-                    this.loadUILayout(data.auditRecord.auditType, data.auditRecord.auditTypeRev)
+                    this.loadUILayout(data.auditRecord.auditType, data.auditRecord.auditTypeRev);
                     this.updateResultSection(this.auditCriteriaAndDetails.auditRecord);
+                    this.domain.amRecord = this.auditCriteriaAndDetails.auditRecord;
                     this.setAttachmentBars();
                     this.setGridConfigForCriteriaGrid();
                     this.setAuditToCaListGrid();
                     if (params && params.isAuditViewOnly) {
                         this.setScreenViewOnly();
-                    } else if(this.userData.restrictSupplier) {
+                    } else if (this.userData.restrictSupplier) {
                         this.getDefaultContacts();
                     }
                     this.checkForCaRequired();
-
                 });
         }
     }
@@ -876,8 +884,8 @@ class AuditResultController extends AuditProcessController {
     updateResultSection(auditRecord) {
         $log.info('auditRecord: ', auditRecord);
         let auditorRemarksMemoReqDto = {
-            mtsn: auditRecord.inspMtsn,
-            businessUnit: auditRecord.businessUnit
+            "mtsn":         auditRecord.inspMtsn,
+            "businessUnit": auditRecord.businessUnit
         };
         if (auditorRemarksMemoReqDto.mtsn != null && auditorRemarksMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
@@ -911,53 +919,317 @@ class AuditResultController extends AuditProcessController {
 
     getCriteriaSectionMemoText(rowData) {
         let instMemoReqDto = {
-            mtsn: rowData.instMtsn,
-            businessUnit: rowData.amResult.origBusinessUnit
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.amResult.origBusinessUnit
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
                     this.uiDataSource.instructionText = data.text;
-                    rowData.instructionText = data.text
+                    rowData.instructionText = data.text;
                 });
         } else {
             this.uiDataSource.instructionText = '';
-
         }
 
         let resultMemoReqDto = {
-            mtsn: rowData.amResult.resultMtsn,
-            businessUnit: rowData.amResult.businessUnit
+            "mtsn":         rowData.amResult.resultMtsn,
+            "businessUnit": rowData.amResult.businessUnit
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(resultMemoReqDto)
                 .then(data => {
                     this.uiDataSource.resultText = data.text;
-                    rowData.resultText = data.text
+                    rowData.resultText = data.text;
                     this.resultText = data.text;
                 });
         } else {
             this.uiDataSource.resultText = '';
             this.resultText = '';
         }
+    }
 
+    complete () {
+        let offendingRecords = [];
+        if (this.auditCriteriaAndDetails.amType.pventClsWOpnCa == 'T') {
+            for (let caRecord of this.auditToCaListGridData) {
+                if (caRecord.caStatus != 'CLS') {
+                    offendingRecords.push(caRecord.canumber);
+                }
+            }
+            if (offendingRecords.length > 0) {
+                this.warningMessage = this.getVariMessage('AUDIT_CANNOT_BE_COMPLETED_CA_DOCUMENTS_ARE_OPEN').replace('%1%', offendingRecords.join(', '));
+                angular.element('#warningMess').modal('show');
+                return;
+            }
+        }
+        offendingRecords = [];
+        if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa != 'N') {
+            for (let criteria of this.auditCriteriaGridData) {
+                if (criteria.amResult.caRequired == 'T' && !criteria.amResult.caNumber) {
+                    offendingRecords.push(criteria.amResult.critCode);
+                }
+            }
+            if (offendingRecords.length > 0) {
+                if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa == 'M') {
+                    this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW_BUT_NONE_IS_RECORDED_CONTINUE').replace('%1%', offendingRecords.join(', '));
+                    this.clickNo = () => {};
+                    this.clickYes = () => {
+                        this.continueComplete();
+                    };
+                    angular.element('#OKCancelWarn').modal('show');
+                } else {
+                    this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW').replace('%1%', offendingRecords.join(', '));
+                    angular.element('#warningMess').modal('show');
+                }
+            } else {
+                this.continueComplete();
+            }
+        } else {
+            this.continueComplete();
+        }
+    }
+
+    continueComplete () {
+        let offendingRecords = [];
+        if (this.auditCriteriaAndDetails.amType.reqPassFail != 'N') {
+            for (let criteria of this.auditCriteriaGridData) {
+                if (!criteria.amResult.pfCode) {
+                    offendingRecords.push(criteria.amResult.critCode);
+                }
+            }
+            if (offendingRecords.length > 0) {
+                if (this.auditCriteriaAndDetails.amType.reqPassFail == 'M') {
+                    this.warningMessage = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW_CONTINUE').replace('%1%', offendingRecords.join(', '));
+                    this.clickNo = () => {};
+                    this.clickYes = () => {
+                        this.continueComplete1();
+                    };
+                    angular.element('#OKCancelWarn').modal('show');
+                } else {
+                    this.warningMessage = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW').replace('%1%', offendingRecords.join(', '));
+                    angular.element('#warningMess').modal('show');
+                }
+            } else {
+                this.continueComplete1();
+            }
+        } else {
+            this.continueComplete1();
+        }
+    }
+
+    continueComplete1 () {
+        let auditParams = this.domain.getAuditIdentificationParams();
+        let request = {
+            "amSn":          auditParams.amsn,
+            "auditTypeRev":  auditParams.auditTypeRev,
+            "loginId":       this.userData.loginId,
+            "businessUnit":  auditParams.businessUnit,
+            "auditTypeCode": auditParams.auditType,
+            "lockRecord":    false
+        };
+        var self = this;
+        if (request.amSn && request.loginId && request.businessUnit) {
+            this.dataService.getAuditIdentificationData(request).then(response => {
+                let data = response.data;
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    let params1 = {
+                        "amRecord":             data.amRecord,
+                        "isAuditUpdating":      true,
+                        "isAuditCreating":      false,
+                        "amAuditToCommList":    data.amAuditToCommCodeTabDTO,
+                        "amAuditToPnList":      data.amAuditToPartNumTabDTO,
+                        "amAuditToPartGrp":     data.amAuditToPgrpTabDTO,
+                        "amAuditToProcessCode": data.amAuditToProcTabDTO
+                    };
+                    this.updateAmRecord(params1.amRecord);
+                    this.dataService.createOrUpdateAudit(params1).then(response1 => {
+                        let data1 = response1.data;
+                        if (data1.message) {
+                            this.warningMessage = this.getVariMessage(data1.message);
+                            angular.element('#warningMess').modal('show');
+                        }
+                        this.domain.amRecord = data1.auditIdentificationData.amRecord;
+                        this.auditCriteriaAndDetails.auditRecord = this.domain.auditRecord;
+                        this.setHeaderInfo(this.domain.amRecord, this.parentScope);
+                        this.updateResultSection(this.domain.amRecord);
+                        if (this.auditCriteriaAndDetails.amType.freqNumber > 0) {
+                            this.createFutureAmRecord(angular.copy(this.domain.amRecord),
+                                angular.copy(data.amAuditToCommCodeTabDTO),
+                                angular.copy(data.amAuditToPartNumTabDTO),
+                                angular.copy(data.amAuditToPgrpTabDTO),
+                                angular.copy(data.amAuditToProcTabDTO));
+                        }
+                    });
+                }
+            });
+        }
+    }
+
+    updateAmRecord (amRecord) {
+        amRecord.auditStatus = 'C';
+        amRecord.lastEscLoginid = null;
+        amRecord.nextEscDate = null;
+        amRecord.dateCompleted = this.dateToFrmtDate(new Date());
+        if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
+            let totalPossible = 0;
+            let totalScore = 0;
+            let totalPosWeighted = 0;
+            let totalWeighted = 0;
+            let totalPassed = 0;
+            let totalFailed = 0;
+            for (let row of this.auditCriteriaGridData) {
+                let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
+                let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
+                let weight = row.weight || row.weight == 0 ? row.weight : 1;
+                let score = row.amResult.score ? row.amResult.score : 0;
+                totalPossible += maxScore;
+                totalScore += score;
+                totalPosWeighted += maxScore * weight;
+                totalWeighted += score * weight;
+                if (row.amResult.pfCode == 'PASS') {
+                    totalPassed++;
+                } else if (row.amResult.pfCode == 'FAIL') {
+                    totalFailed++;
+                }
+            }
+            amRecord.pcntMaxWeighted = (totalWeighted / totalPosWeighted) * 100;
+            amRecord.totalPossible = totalPossible;
+            amRecord.totalScore = totalScore;
+            amRecord.totalPosWeighted = totalPosWeighted;
+            amRecord.totalWeighted = totalWeighted;
+            amRecord.totalPassed = totalPassed;
+            amRecord.totalFailed = totalFailed;
+            amRecord.pcntPassed = (totalPassed / this.auditCriteriaGridData.length) * 100;
+        }
+    }
+
+    createFutureAmRecord (amRecord, amAuditToCommCodeTabDTO, amAuditToPartNumTabDTO, amAuditToPgrpTabDTO, amAuditToProcTabDTO) {
+        let currentDate = new Date();
+        let supplier = null;
+        if (this.auditCriteriaAndDetails.amType.clearSupplier != 'T') {
+            supplier = amRecord.supplier;
+        }
+        let project = null;
+        if (this.auditCriteriaAndDetails.amType.clearProject != 'T') {
+            project = amRecord.project;
+        }
+        let siteCode = null;
+        if (this.auditCriteriaAndDetails.amType.clearSiteCode != 'T') {
+            siteCode = amRecord.siteCode;
+        }
+        let location = null;
+        if (this.auditCriteriaAndDetails.amType.clearLocation != 'T') {
+            location = amRecord.location;
+        }
+        let factoryCode = null;
+        if (this.auditCriteriaAndDetails.amType.clearFactory != 'T') {
+            factoryCode = amRecord.factoryCode;
+        }
+        let scheduledDate = new Date(currentDate);
+        if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'C') {
+            scheduledDate = new Date(amRecord.scheduledDate);
+        }
+        if (this.auditCriteriaAndDetails.amType.freqType == 'D') {
+            scheduledDate.setDate(scheduledDate.getDate() +
+                this.auditCriteriaAndDetails.amType.freqNumber);
+        } else if (this.auditCriteriaAndDetails.amType.freqType == 'W') {
+            scheduledDate.setDate(scheduledDate.getDate() +
+                (this.auditCriteriaAndDetails.amType.freqNumber * 7));
+        } else if (this.auditCriteriaAndDetails.amType.freqType == 'M') {
+            scheduledDate.setMonth(scheduledDate.getMonth() +
+                this.auditCriteriaAndDetails.amType.freqNumber);
+        } else if (this.auditCriteriaAndDetails.amType.freqType == 'Y') {
+            scheduledDate.setFullYear(scheduledDate.getFullYear() +
+                this.auditCriteriaAndDetails.amType.freqNumber);
+        }
+        let delay = null;
+        if ((this.auditCriteriaAndDetails.amType.assigneeDelay || this.auditCriteriaAndDetails.amType.assigneeDelay == 0) && (this.auditCriteriaAndDetails.amType.auditedDelay || this.auditCriteriaAndDetails.amType.auditedDelay == 0)) {
+            if (this.auditCriteriaAndDetails.amType.assigneeDelay < this.auditCriteriaAndDetails.amType.auditedDelay) {
+                delay = this.auditCriteriaAndDetails.amType.assigneeDelay;
+            } else {
+                delay = this.auditCriteriaAndDetails.amType.auditedDelay;
+            }
+        } else if (this.auditCriteriaAndDetails.amType.assigneeDelay || this.auditCriteriaAndDetails.amType.assigneeDelay == 0) {
+            delay = this.auditCriteriaAndDetails.amType.assigneeDelay;
+        } else if (this.auditCriteriaAndDetails.amType.auditedDelay || this.auditCriteriaAndDetails.amType.auditedDelay == 0) {
+            delay = this.auditCriteriaAndDetails.amType.auditedDelay;
+        }
+        let nextEscDate = null;
+        if (delay != null) {
+            nextEscDate = new Date(scheduledDate);
+            nextEscDate.setDate(nextEscDate.getDate() + delay);
+        }
+        let newAmRecord = {
+            "auditType":     amRecord.auditType,
+            "auditTypeRev":  amRecord.auditTypeRev,
+            "revision":      1,
+            "whoModified":   'system',
+            "dateModified":  this.dateToFrmtDate(new Date(currentDate)),
+            "auditStatus":   'W',
+            "toBeAudited":   amRecord.toBeAudited,
+            "assignedTo":    amRecord.assignedTo,
+            "supplier":      supplier,
+            "project":       project,
+            "siteCode":      siteCode,
+            "location":      location,
+            "factoryCode":   factoryCode,
+            "scheduledDate": this.dateToFrmtDate(scheduledDate),
+            "nextEscDate":   this.dateToFrmtDate(nextEscDate),
+            "businessUnit":  this.userData.businessUnit
+        };
+        for (let row of amAuditToCommCodeTabDTO) {
+            row.whoModified = 'system';
+            row.dateModified = this.dateToFrmtDate(new Date(currentDate));
+        }
+        for (let row of amAuditToPartNumTabDTO) {
+            row.whoModified = 'system';
+            row.dateModified = this.dateToFrmtDate(new Date(currentDate));
+        }
+        for (let row of amAuditToPgrpTabDTO) {
+            row.whoModified = 'system';
+            row.dateModified = this.dateToFrmtDate(new Date(currentDate));
+        }
+        for (let row of amAuditToProcTabDTO) {
+            row.whoModified = 'system';
+            row.dateModified = this.dateToFrmtDate(new Date(currentDate));
+        }
+        let params = {
+            "amRecord":             newAmRecord,
+            "isAuditUpdating":      false,
+            "isAuditCreating":      true,
+            "amAuditToCommList":    amAuditToCommCodeTabDTO,
+            "amAuditToPnList":      amAuditToPartNumTabDTO,
+            "amAuditToPartGrp":     amAuditToPgrpTabDTO,
+            "amAuditToProcessCode": amAuditToProcTabDTO
+        };
+        this.dataService.createOrUpdateAudit(params).then(response => {
+            let data = response.data;
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMess').modal('show');
+            }
+        });
     }
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
                 if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks || this.dataChanged) {
                     // this.saveAudit(false);
-                    if(!this.unsavedDataIsOk){
+                    if (!this.unsavedDataIsOk) {
                         event.preventDefault();
                         angular.element('#unsavedDataWarning').modal('show');
                     }
-
                 }
                 switch (super.getGoingToState()) {
                     case "app.auditprocess.auditidentification":
@@ -983,7 +1255,6 @@ class AuditResultController extends AuditProcessController {
                 this.saveAudit(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -991,28 +1262,23 @@ class AuditResultController extends AuditProcessController {
     unlockAudit() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "amSn": this.uiDataSource.amsn
-        }
+            "loginId":      this.userData.loginId,
+            "amSn":         this.uiDataSource.amsn
+        };
         this.auditResultService.unlockAudit(params);
     }
-
-
-
-
 
     //offline
     offlineStatus(params) {
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { READ_WRITE: "readwrite" };
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         var open = indexedDB.open("offlineAudit", 1);
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore("offlineAudit", { keypath: "audit" });
-
+            var store = db.createObjectStore("offlineAudit", { "keypath": "audit" });
         };
 
         open.onsuccess = function (e) {
@@ -1025,18 +1291,12 @@ class AuditResultController extends AuditProcessController {
                     if (getStatus.result == params.amsn) {
                         $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
                     }
-                    else {
-
-                    }
-
-                }
+                };
             }
-        }
+        };
     }
 
     offlineAudit() {
-
-
         if (this.gridCanEdit == true) {
             this.storedbNames(this.params);
             this.loadCriteriaIndexeddb(this.params);
@@ -1044,24 +1304,23 @@ class AuditResultController extends AuditProcessController {
             $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
             this.$state.go("app.auditprocess.offlineaudit");
         }
-
     }
 
     loadCriteriaIndexeddb(params) {
         let request = {
-            amSn: params.amsn,
-            loginId: this.userData.loginId,
-            businessUnit: params.businessUnit,
-            auditTypeCode: params.auditType,
-            auditTypeRev: params.auditTypeRev,
-            lockRecord: !this.isRecordViewOnly
-        }
+            "amSn":          params.amsn,
+            "loginId":       this.userData.loginId,
+            "businessUnit":  params.businessUnit,
+            "auditTypeCode": params.auditType,
+            "auditTypeRev":  params.auditTypeRev,
+            "lockRecord":    !this.isRecordViewOnly
+        };
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditResultService.getCriteria(request)
                 .then(data => {
                     $log.info('Criteria Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.$state.go('error', { data: data.message });
+                        this.$state.go('error', { "data": data.message });
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
@@ -1069,46 +1328,40 @@ class AuditResultController extends AuditProcessController {
                         /*Make read only screen when record is locked*/
                         this.isRecordViewOnly = true;
                         this.gridCanEdit = false;
-
                     }
                     this.auditCriteriaAndDetails = data;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
                     this.storeCriteriaIndexeddb(this.auditCriteriaAndDetails);
                     this.getAuditRemarksIndexeddb(this.auditCriteriaAndDetails.auditRecord.businessUnit, this.auditCriteriaAndDetails.auditRecord.inspMtsn);
-
                 });
         }
     }
 
     getAuditRemarksIndexeddb(businessUnit, inspMtsn) {
-
         let auditorRemarksMemoReqDto = {
-            mtsn: inspMtsn,
-            businessUnit: businessUnit
+            "mtsn":         inspMtsn,
+            "businessUnit": businessUnit
         };
         this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
             .then(data => {
                 this.storeAuditRemarksIndexedb(this.params, data.text);
-
             });
-
-
     }
 
     getCriteriaSectionMemoTextIndexeddb(criteriaCode, criteria, i) {
         var resultText = null;
 
         var CriteriaMemo = {
-            criteriaCode: criteriaCode.amResult.critCode,
-            instructionText: " ", 
-            resultText: " ", 
-            instMtsn: criteriaCode.instMtsn,
-            resultMtsn: criteriaCode.amResult.resultMtsn
+            "criteriaCode":    criteriaCode.amResult.critCode,
+            "instructionText": " ",
+            "resultText":      " ",
+            "instMtsn":        criteriaCode.instMtsn,
+            "resultMtsn":      criteriaCode.amResult.resultMtsn
         };
 
         let resultMemoReqDto = {
-            mtsn: criteriaCode.amResult.resultMtsn,
-            businessUnit: criteriaCode.amResult.origBusinessUnit
+            "mtsn":         criteriaCode.amResult.resultMtsn,
+            "businessUnit": criteriaCode.amResult.origBusinessUnit
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(resultMemoReqDto)
@@ -1116,56 +1369,50 @@ class AuditResultController extends AuditProcessController {
                     CriteriaMemo.resultText = data.text;
                     resultText = data.text;
                     this.getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText);
-
                 });
         } else {
             CriteriaMemo.resultText = '';
             resultText = " ";
             this.getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText);
         }
-
-
     }
 
     getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText) {
         var instructionText = null;
         let instMemoReqDto = {
-            mtsn: criteriaCode.instMtsn,
-            businessUnit: criteriaCode.amResult.origBusinessUnit
+            "mtsn":         criteriaCode.instMtsn,
+            "businessUnit": criteriaCode.amResult.origBusinessUnit
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
-                    CriteriaMemo.instructionText = data.text
+                    CriteriaMemo.instructionText = data.text;
                     instructionText = data.text;
                     this.storeMemoTextIndexeddb(this.params, CriteriaMemo, criteria, i, resultText, instructionText);
                 });
         } else {
-
             CriteriaMemo.instructionText = " ";
             instructionText = " ";
             this.storeMemoTextIndexeddb(this.params, CriteriaMemo, criteria, i, resultText, instructionText);
         }
-
-
     }
 
     loadAuditIdentificationDataIndexeddb(auditParams) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
-            amSn: auditParams.amsn,
-            auditTypeRev: auditParams.auditTypeRev,
-            loginId: userData.loginId,
-            businessUnit: auditParams.businessUnit,
-            auditTypeCode: auditParams.auditType,
-            lockRecord: !this.domain.isAuditReadOnly
-        }
+            "amSn":          auditParams.amsn,
+            "auditTypeRev":  auditParams.auditTypeRev,
+            "loginId":       userData.loginId,
+            "businessUnit":  auditParams.businessUnit,
+            "auditTypeCode": auditParams.auditType,
+            "lockRecord":    !this.domain.isAuditReadOnly
+        };
         if (request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditResultService.getAuditIdentificationData(request)
                 .then(data => {
                     $log.info('Ident Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.$state.go('error', { data: data.message });
+                        this.$state.go('error', { "data": data.message });
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
@@ -1173,7 +1420,6 @@ class AuditResultController extends AuditProcessController {
                         /*Make read only screen when record is locked*/
                         this.isRecordViewOnly = true;
                         this.storeIdentificationIndexeddb(data, userData);
-
                     } else {
                         this.storeIdentificationIndexeddb(data, userData);
                     }
@@ -1184,11 +1430,11 @@ class AuditResultController extends AuditProcessController {
     storeCriteriaIndexeddb(criteria) {
         var _this = this;
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { READ_WRITE: "readwrite" };
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         if (!window.indexedDB) {
-            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
+            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
         }
         $log.info("criteria: " + criteria);
 
@@ -1196,12 +1442,10 @@ class AuditResultController extends AuditProcessController {
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore(criteria.auditRecord.amsn, { keypath: "dataType" });
-
+            var store = db.createObjectStore(criteria.auditRecord.amsn, { "keypath": "dataType" });
         };
 
         open.onsuccess = function (e) {
-
             var db = e.target.result;
             var tx = db.transaction(criteria.auditRecord.amsn, "readwrite");
             var store = tx.objectStore(criteria.auditRecord.amsn);
@@ -1209,33 +1453,28 @@ class AuditResultController extends AuditProcessController {
             addCriteria.onsuccess = function () {
                 for (var i = 0; i < criteria.criteriaDetailsResponseListDTO.length; i++) {
                     _this.getCriteriaSectionMemoTextIndexeddb(criteria.criteriaDetailsResponseListDTO[i], criteria, i);
-
                 }
-            }
-        }
-
+            };
+        };
     }
 
     storeIdentificationIndexeddb(identification, userData) {
-
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { READ_WRITE: "readwrite" };
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         if (!window.indexedDB) {
-            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
+            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
         }
 
         var open = indexedDB.open(identification.amRecord.amsn, 1);
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore(identification.amRecord.amsn, { keypath: "dataType" });
-
+            var store = db.createObjectStore(identification.amRecord.amsn, { "keypath": "dataType" });
         };
 
         open.onsuccess = function (e) {
-
             var db = e.target.result;
             var tx = db.transaction(identification.amRecord.amsn, "readwrite");
             var store = tx.objectStore(identification.amRecord.amsn);
@@ -1243,57 +1482,49 @@ class AuditResultController extends AuditProcessController {
             var addIdentification = store.add(identification, "identification");
 
             var addUser = store.add(userData.loginId, "user");
-
-        }
-
+        };
     }
 
     storeAuditRemarksIndexedb(params, remarks) {
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { READ_WRITE: "readwrite" };
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         if (!window.indexedDB) {
-            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
+            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
         }
         var open = indexedDB.open(params.amsn, 1);
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore(params.amsn, { keypath: "dataType" });
-
+            var store = db.createObjectStore(params.amsn, { "keypath": "dataType" });
         };
 
         open.onsuccess = function (e) {
-
             var db = e.target.result;
             var tx = db.transaction(params.amsn, "readwrite");
             var store = tx.objectStore(params.amsn);
 
             var addremarks = store.add(remarks, "auditRemarks");
-
-        }
-
+        };
     }
 
     storeMemoTextIndexeddb(params, memo, criteria, i, resultText, instructionText) {
-
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { READ_WRITE: "readwrite" };
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         if (!window.indexedDB) {
-            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB)
+            window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
         }
         var open = indexedDB.open(criteria.auditRecord.amsn, 1);
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore(criteria.auditRecord.amsn, { keypath: "dataType" });
+            var store = db.createObjectStore(criteria.auditRecord.amsn, { "keypath": "dataType" });
         };
 
         open.onsuccess = function (e) {
-
             var db = e.target.result;
             var tx = db.transaction(criteria.auditRecord.amsn, "readwrite");
             var store = tx.objectStore(criteria.auditRecord.amsn);
@@ -1301,7 +1532,6 @@ class AuditResultController extends AuditProcessController {
             var getCriteria = store.get("criteria");
 
             getCriteria.onsuccess = function (C) {
-
                 var data = C.target.result;
 
                 data.criteriaDetailsResponseListDTO[i].memo = memo;
@@ -1311,30 +1541,25 @@ class AuditResultController extends AuditProcessController {
                 data.criteriaDetailsResponseListDTO[i].memo.resultText = resultText;
                 data.criteriaDetailsResponseListDTO[i].memo.instructionText = instructionText;
 
-
                 var addMemo = store.put(data, "criteria");
                 $log.info("revised criteria: " + data);
-            }
-
-        }
-
+            };
+        };
     }
 
     storedbNames(params) {
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { READ_WRITE: "readwrite" };
+        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         var open = indexedDB.open("offlineAudit", 1);
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore("offlineAudit", { keypath: "audit" });
-
+            var store = db.createObjectStore("offlineAudit", { "keypath": "audit" });
         };
 
         open.onsuccess = function (e) {
-
             var db = e.target.result;
             var tx = db.transaction("offlineAudit", "readwrite");
             var store = tx.objectStore("offlineAudit");
@@ -1346,9 +1571,8 @@ class AuditResultController extends AuditProcessController {
                 var pathname = window.location.pathname; // Returns path only
                 var url = window.location.href;
 
-                var fields = url.split("/")
+                var fields = url.split("/");
                 var test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/app/auditprocess/offlineaudit.html";
-
 
                 var hiddenElement = document.createElement('a');
 
@@ -1356,31 +1580,28 @@ class AuditResultController extends AuditProcessController {
                 hiddenElement.target = '_blank';
                 hiddenElement.download = 'offlineaudit_' + params.amsn + '.URL';
                 hiddenElement.click();
-            }
-        }
+            };
+        };
     }
 
-
-
     //CA Generation
-    checkForCaRequired(){
+    checkForCaRequired() {
         let isCaRequired = false;
         let displayGenerateCa = false;
-        if(this.auditCriteriaGridData){
-            for(let i=0;i<this.auditCriteriaGridData.length;i++){
-                if(this.auditCriteriaGridData[i].amResult.caRequired == "T"){
-                    if(this.auditCriteriaGridData[i].amResult.caNumber == null){
+        if (this.auditCriteriaGridData) {
+            for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
+                if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
+                    if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
                         isCaRequired = true;
-                        break
+                        break;
                     }
                 }
             }
-            if(this.isRecordViewOnly == false && isCaRequired == true){
-                if(this.auditCriteriaAndDetails.caPwadmin.allowDocumentCreation == "T" && this.auditCriteriaAndDetails.auditRecord.auditStatus == "S"){
+            if (this.isRecordViewOnly == false && isCaRequired == true) {
+                if (this.auditCriteriaAndDetails.caPwadmin.allowDocumentCreation == "T" && this.auditCriteriaAndDetails.auditRecord.auditStatus == "S") {
                     displayGenerateCa = true;
                 }
-            }
-            else{
+            } else {
                 displayGenerateCa = false;
             }
         }
@@ -1388,12 +1609,11 @@ class AuditResultController extends AuditProcessController {
         return displayGenerateCa;
     }
 
-    generateCA(){
-
+    generateCA() {
         var element = [];
-        for(let i=0;i<this.auditCriteriaGridData.length;i++){
-            if(this.auditCriteriaGridData[i].amResult.caRequired == "T"){
-                if(this.auditCriteriaGridData[i].amResult.caNumber == null){
+        for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
+            if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
+                if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
                     element.push(this.auditCriteriaGridData[i]);
                 }
             }
@@ -1402,34 +1622,33 @@ class AuditResultController extends AuditProcessController {
         this.generatingCaSelectListGridConfig = this.getGeneratingCaSelectListGrid();
         this.generatingCaSelectListGridData = element;
         angular.element('#generateCaSelect').modal('show');
-
     }
 
     getGeneratingCaSelectListGrid() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.selection = { mode: "multiple" }
+        gridConfig.selection = { "mode": "multiple" };
         gridConfig.columns = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig.editing = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
             }
-        }
+        };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig.onRowClick = (e) => {
             if ( gridDoubleClick(e) ) {
                 this.generatingCaSelectOKClick();
             }
-        }
+        };
         gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch ( e.jQueryEvent.key ) {
@@ -1442,69 +1661,67 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#generateCaSelect').modal('hide');
                     break;
             }
-        }
+        };
 
         return gridConfig;
     }
 
-    generatingCaSelectOKClick(){
+    generatingCaSelectOKClick() {
         let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
         let selectedCriterias = dataGrid.getSelectedRowsData();
-        if(selectedCriterias && selectedCriterias.length > 0){
+        if (selectedCriterias && selectedCriterias.length > 0) {
             angular.element('#generateCaSelect').modal('hide');
-            this.caTypeListGridData =[]
+            this.caTypeListGridData = [];
             this.caTypeListGridConfig = this.getCaTypeListGrid();
             let request = {
-                amType: this.auditCriteriaAndDetails.amType.auditTypeCode,
-                amTypeRev: this.auditCriteriaAndDetails.amType.typeRev
-            }
+                "amType":    this.auditCriteriaAndDetails.amType.auditTypeCode,
+                "amTypeRev": this.auditCriteriaAndDetails.amType.typeRev
+            };
 
             this.auditResultService.getCaTypesListForCaGeneration(request)
                 .then(data => {
                     if (data.message) {
-                        this.warningMessage = data.message
+                        this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
-                    }else{
+                    } else {
                         this.caTypeListGridData = data.caTypes;
                         angular.element('#CaTypeSelect').modal('show');
                     }
                     for (let i = 0; i < selectedCriterias.length; i++) {
-                        this.getCriteriaSectionMemoText(selectedCriterias[i])
-                      }
+                        this.getCriteriaSectionMemoText(selectedCriterias[i]);
+                    }
                 });
         }
-
     }
-
 
     getCaTypeListGrid() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.auditResultService.getCaTypeListGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig.editing = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.caTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 // this.caType = e.component.getSelectedRowsData(0)[0];
                 // if(this.caType){
                 //     this.getCA(this.caType);
                 // }
             }
-        }
+        };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig.onRowClick = (e) => {
             if ( gridDoubleClick(e) ) {
                 this.caTypeSelectOKClick();
             }
-        }
+        };
         gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch ( e.jQueryEvent.key ) {
@@ -1517,114 +1734,112 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#CaTypeSelect').modal('hide');
                     break;
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);
         gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;
     }
 
-    caTypeSelectOKClick(){
+    caTypeSelectOKClick() {
         this.generateLinkedCA();
     }
 
-
-    generateLinkedCA(){
+    generateLinkedCA() {
         let dataGridCaType = getGridInstance(this.caTypeListGridContainer);
         let selectedRowCaType = dataGridCaType.getSelectedRowsData();
-        if(selectedRowCaType && selectedRowCaType.length > 0){
+        if (selectedRowCaType && selectedRowCaType.length > 0) {
             angular.element('#CaTypeSelect').modal('hide');
             let caObj = {
-                typeRev: selectedRowCaType[0].typeRev,
-                modLinkFrom: "AM",
-                modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
-                businessUnit: this.userData.businessUnit,
-                caSummary: '',
-                caPn: '',
-                caPo: '',
-                caLn: 0,
-                releaseNum: 0,
-                mfgPartNumber:'',
-                caCommodity: '',
-                caSupPn: '',
-                caLotQty: 0,
-                caQtyInsp: 0,
-                caQtyNc: 0,
-                caBuyer: '',
-                caInspector: this.userData.loginId,
-                caType:selectedRowCaType[0].type,
-                caSupplier: this.auditCriteriaAndDetails.auditRecord.supplier,
-                siteCode: this.auditCriteriaAndDetails.auditRecord.siteCode,
-                caRev: '',
-                caWhoResp: this.userData.loginId,
-                caLocation: this.auditCriteriaAndDetails.auditRecord.location,
-                caFactoryCode: this.auditCriteriaAndDetails.auditRecord.factoryCode,
-                fracasIdentifier: this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
-                caProject: this.auditCriteriaAndDetails.auditRecord.project,
-                caProgramCode: this.auditCriteriaAndDetails.auditRecord.programCode
+                "typeRev":          selectedRowCaType[0].typeRev,
+                "modLinkFrom":      "AM",
+                "modLinkSn":        this.auditCriteriaAndDetails.auditRecord.amsn,
+                "businessUnit":     this.userData.businessUnit,
+                "caSummary":        '',
+                "caPn":             '',
+                "caPo":             '',
+                "caLn":             0,
+                "releaseNum":       0,
+                "mfgPartNumber":    '',
+                "caCommodity":      '',
+                "caSupPn":          '',
+                "caLotQty":         0,
+                "caQtyInsp":        0,
+                "caQtyNc":          0,
+                "caBuyer":          '',
+                "caInspector":      this.userData.loginId,
+                "caType":           selectedRowCaType[0].type,
+                "caSupplier":       this.auditCriteriaAndDetails.auditRecord.supplier,
+                "siteCode":         this.auditCriteriaAndDetails.auditRecord.siteCode,
+                "caRev":            '',
+                "caWhoResp":        this.userData.loginId,
+                "caLocation":       this.auditCriteriaAndDetails.auditRecord.location,
+                "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
+                "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+                "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
+                "caProgramCode":    this.auditCriteriaAndDetails.auditRecord.programCode
             };
-            let caRecordDataInfo ={
-                loginId: this.userData.loginId,
-                isCaCreating: true,
-                isCaUpdating: false,
-                isCaDeleting: false,
-                correct: caObj,
-                typeRev: selectedRowCaType[0].typeRev,
-                modLinkFrom: "AM",
-                modLinkSn: this.auditCriteriaAndDetails.auditRecord.amsn,
-                businessUnit: this.userData.businessUnit,
-                caSummary: '',
-                caPn: '',
-                caPo: '',
-                caLn: 0,
-                releaseNum: 0,
-                mfgPartNumber:'',
-                caCommodity: '',
-                caSupPn: '',
-                caLotQty: 0,
-                caQtyInsp: 0,
-                caQtyNc: 0,
-                caBuyer: '',
-                caInspector: this.userData.loginId,
-                caType:selectedRowCaType[0].type,
-                caSupplier: this.auditCriteriaAndDetails.auditRecord.supplier,
-                siteCode: this.auditCriteriaAndDetails.auditRecord.siteCode,
-                caRev: '',
-                caWhoResp: this.userData.loginId,
-                caLocation: this.auditCriteriaAndDetails.auditRecord.location,
-                caFactoryCode: this.auditCriteriaAndDetails.auditRecord.factoryCode,
-                fracasIdentifier: this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
-                caProject: this.auditCriteriaAndDetails.auditRecord.project,
-                caProgramCode: this.auditCriteriaAndDetails.auditRecord.programCode
-            }
+            let caRecordDataInfo = {
+                "loginId":          this.userData.loginId,
+                "isCaCreating":     true,
+                "isCaUpdating":     false,
+                "isCaDeleting":     false,
+                "correct":          caObj,
+                "typeRev":          selectedRowCaType[0].typeRev,
+                "modLinkFrom":      "AM",
+                "modLinkSn":        this.auditCriteriaAndDetails.auditRecord.amsn,
+                "businessUnit":     this.userData.businessUnit,
+                "caSummary":        '',
+                "caPn":             '',
+                "caPo":             '',
+                "caLn":             0,
+                "releaseNum":       0,
+                "mfgPartNumber":    '',
+                "caCommodity":      '',
+                "caSupPn":          '',
+                "caLotQty":         0,
+                "caQtyInsp":        0,
+                "caQtyNc":          0,
+                "caBuyer":          '',
+                "caInspector":      this.userData.loginId,
+                "caType":           selectedRowCaType[0].type,
+                "caSupplier":       this.auditCriteriaAndDetails.auditRecord.supplier,
+                "siteCode":         this.auditCriteriaAndDetails.auditRecord.siteCode,
+                "caRev":            '',
+                "caWhoResp":        this.userData.loginId,
+                "caLocation":       this.auditCriteriaAndDetails.auditRecord.location,
+                "caFactoryCode":    this.auditCriteriaAndDetails.auditRecord.factoryCode,
+                "fracasIdentifier": this.auditCriteriaAndDetails.auditRecord.fracasIdentifier,
+                "caProject":        this.auditCriteriaAndDetails.auditRecord.project,
+                "caProgramCode":    this.auditCriteriaAndDetails.auditRecord.programCode
+            };
             let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
             let selectedCriterias = dataGrid.getSelectedRowsData();
-            let amResultList = []
-            if(selectedCriterias){
-                for(let i = 0;i<selectedCriterias.length;i++){
-                    amResultList.push(selectedCriterias[i].amResult)
+            let amResultList = [];
+            if (selectedCriterias) {
+                for (let i = 0;i < selectedCriterias.length;i++) {
+                    amResultList.push(selectedCriterias[i].amResult);
                 }
             }
 
-            let params ={
-                caRecordDataInfo: caRecordDataInfo,
-                calineList: this.generateCalineDList(),
-                amResultList: amResultList
-            }
+            let params = {
+                "caRecordDataInfo": caRecordDataInfo,
+                "calineList":       this.generateCalineDList(),
+                "amResultList":     amResultList
+            };
 
             this.auditResultService.createLinkedCA(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show');
-                }
-                else{
+                } else {
                     let stateParams = {
-                        caParams: data,
-                        amIdentificationParams: this.params
-                    }
+                        "caParams":               data,
+                        "amIdentificationParams": this.params
+                    };
                     this.$state.go('app.correctiveaction.caidentification', stateParams);
                 }
-            })
+            });
         }
     }
 
@@ -1643,88 +1858,88 @@ class AuditResultController extends AuditProcessController {
         return firstLetter + secondLetter;
     }
 
-    generateCalineDList(){
+    generateCalineDList() {
         let dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
         let selectedCriterias = dataGrid.getSelectedRowsData();
 
-        let caLineDList = []
-        for(let i=0;i<selectedCriterias.length;i++){
-            let descriptionText ="";
-            if(this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T'){
-                if(selectedCriterias[i].instructionText && selectedCriterias[i].instructionText.trim() != ""){
-                    descriptionText = "Instructions: " + '\n' + selectedCriterias[i].instructionText
+        let caLineDList = [];
+        for (let i = 0;i < selectedCriterias.length;i++) {
+            let descriptionText = "";
+            if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
+                if (selectedCriterias[i].instructionText && selectedCriterias[i].instructionText.trim() != "") {
+                    descriptionText = "Instructions: " + '\n' + selectedCriterias[i].instructionText;
                 }
-                if(selectedCriterias[i].resultText && selectedCriterias[i].resultText.trim() != ""){
-                    descriptionText = descriptionText + '\n' + "Result: " + '\n' + selectedCriterias[i].resultText
+                if (selectedCriterias[i].resultText && selectedCriterias[i].resultText.trim() != "") {
+                    descriptionText = descriptionText + '\n' + "Result: " + '\n' + selectedCriterias[i].resultText;
                 }
             }
-            let caLineObject ={
-                "casn": 0,
-                "caLetter": this.getLetterFromNumber(i),
-                "discrepMtsn": 0,
-                "revisedBy": null,
-                "revisedDate": null,
-                "popupComplete": 'F',
-                "attachmentGrp": 0,
-                "caCategory": '',
-                "businessUnit": this.userData.businessUnit,
-                "revision": 1,
-                "isTextRevised": 'T',
-                "processCode": '',
-                "caLetterOrd": 0,
-                "isPopupRevised": 'F',
-                "isAttachmentRevised": 'F',
-                "eraImplemented": 'F',
-                "eraPerformedBy": '',
-                "dateEraComplete": null,
-                "eraMtsn": 0,
-                "eraAttachmentGrp": 0,
-                "isEraTextRevised": 'F',
-                "isEraAttachmentRevised": 'F',
-                "containImplemented": 'F',
-                "containPerformedBy": '',
-                "dateContainComplete": null,
-                "containMtsn": 0,
-                "containAttachmentGrp": 0,
-                "isContainTextRevised": 'F',
+            let caLineObject = {
+                "casn":                       0,
+                "caLetter":                   this.getLetterFromNumber(i),
+                "discrepMtsn":                0,
+                "revisedBy":                  null,
+                "revisedDate":                null,
+                "popupComplete":              'F',
+                "attachmentGrp":              0,
+                "caCategory":                 '',
+                "businessUnit":               this.userData.businessUnit,
+                "revision":                   1,
+                "isTextRevised":              'T',
+                "processCode":                '',
+                "caLetterOrd":                0,
+                "isPopupRevised":             'F',
+                "isAttachmentRevised":        'F',
+                "eraImplemented":             'F',
+                "eraPerformedBy":             '',
+                "dateEraComplete":            null,
+                "eraMtsn":                    0,
+                "eraAttachmentGrp":           0,
+                "isEraTextRevised":           'F',
+                "isEraAttachmentRevised":     'F',
+                "containImplemented":         'F',
+                "containPerformedBy":         '',
+                "dateContainComplete":        null,
+                "containMtsn":                0,
+                "containAttachmentGrp":       0,
+                "isContainTextRevised":       'F',
                 "isContainAttachmentRevised": 'F',
-                "d2ProblemDefined": 'F',
-                "dateContainmentDue": null,
-                "isLetterDeleted": 'F',
-                "defectLocation": '',
-                "riskCompleted": 'F',
-                "riskCompletedBy": '',
-                "dateRiskCompleted": null,
-                "riskMtsn": 0,
-                "riskAttachmentGrp": 0,
-                "isRiskTextRevised": 'F',
-                "isRiskAttachmentRevised": 'F',
-                "riskAssessmentLevel": '',
-                "descriptionText": descriptionText
-            }
+                "d2ProblemDefined":           'F',
+                "dateContainmentDue":         null,
+                "isLetterDeleted":            'F',
+                "defectLocation":             '',
+                "riskCompleted":              'F',
+                "riskCompletedBy":            '',
+                "dateRiskCompleted":          null,
+                "riskMtsn":                   0,
+                "riskAttachmentGrp":          0,
+                "isRiskTextRevised":          'F',
+                "isRiskAttachmentRevised":    'F',
+                "riskAssessmentLevel":        '',
+                "descriptionText":            descriptionText
+            };
             caLineDList.push(caLineObject);
         }
 
         return caLineDList;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
     getDefaultContacts() {
         let selected = this.domain.getSelectedListRow();
         let params = {
-            "supplier": selected.supplier,
-            "siteCode": selected.siteCode,
+            "supplier":     selected.supplier,
+            "siteCode":     selected.siteCode,
             "businessUnit": selected.businessUnit
-        }
+        };
         this.dataService.getSupplierDefaultContacts(params).then(data =>{
-            if (data.data.message){
-                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP
+            if (data.data.message) {
+                this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                 angular.element('#warningMess').modal('show');
             } else {
                 if ( data.data.contactList.length > 0 ) {
@@ -1753,48 +1968,45 @@ class AuditResultController extends AuditProcessController {
     }
 
     reassignAm(toWho) {
-        if(!this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0) {
+        if (!this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0) {
             let params = {
-                amsn: this.uiDataSource.amsn,
-                assignTo: toWho
-            }
+                "amsn":     this.uiDataSource.amsn,
+                "assignTo": toWho
+            };
             this.dataService.reassignAudit(params).then(data =>{
                 $log.info("reassignAm: " + data);
                 $log.info("message: " + data.data.message);
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element('#warningMess').modal('show');
-                }
-                else{
+                } else {
                     this.updateRecordFieldAfterReassign(data.data);
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }
             });
-        }
-        else{
-            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN
+        } else {
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
             angular.element('#warningMess').modal('show');
         }
-
     }
 
-    inputChanged(){
+    inputChanged() {
         let dataGrid = getGridInstance(this.gridContainer);
         let selRowData = dataGrid.getSelectedRowsData();
-        if(selRowData && selRowData[0]){
-            this.dataChanged = true
+        if (selRowData && selRowData[0]) {
+            this.dataChanged = true;
             this.unsavedDataIsOk = false;
         }
     }
 
-    unsavedDataOk(){
-        this.unsavedDataIsOk = true
+    unsavedDataOk() {
+        this.unsavedDataIsOk = true;
     }
 
     openZoomMemoForm(element) {
         this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show")
+        angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
     }
 
@@ -1809,7 +2021,7 @@ class AuditResultController extends AuditProcessController {
     }
 
     canMarkApproved() {
-        if(!this.auditCriteriaAndDetails || !this.auditCriteriaAndDetails.amType || !this.domain.amPwadmin || !this.params) {
+        if (!this.auditCriteriaAndDetails || !this.auditCriteriaAndDetails.amType || !this.domain.amPwadmin || !this.params) {
             return false;
         }
         let amType = this.auditCriteriaAndDetails.amType;
@@ -1841,7 +2053,7 @@ class AuditResultController extends AuditProcessController {
         req.auditApproved = 'T';
         req.whoApproved = this.userData.loginId;
         this.updateApproved(req);
-   }
+    }
 
     canMarkUnapproved() {
         let amType = this.auditCriteriaAndDetails.amType;

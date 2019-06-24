@@ -102,7 +102,7 @@
                         <label>{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="text" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateOfShipperDocument" ng-change="" >
+                        <input type="date" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateOfShipperDocumentForUI" ng-change="" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -111,7 +111,7 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="date" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateSent" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'">
+                        <input type="date" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateSentForUI" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -120,7 +120,7 @@
                         <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="date" class="form-control"  ng-model="vm.domain.outToSupplierInfo.dateOfExpectedReturn" ng-change="">
+                        <input type="date" class="form-control"  ng-model="vm.domain.outToSupplierInfo.dateOfExpectedReturnForUI" ng-change="">
                     </div>
                 </div>
             </div>
