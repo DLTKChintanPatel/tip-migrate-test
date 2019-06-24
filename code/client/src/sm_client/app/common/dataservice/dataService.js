@@ -1,4 +1,4 @@
-// LINT_TAG 5D4FD6F2E002B4E3B0895156E53C56D7A8D53980190AEEB9F7ED58FFE72FEDA8
+// LINT_TAG AC17FD6649571D6D5912C01B008346AE73746ED029A222635FF5915F4C9E2477
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7532,6 +7532,10 @@ class DataService {
 
     uploadIpInspection(params) {
         return this.doPut("ip/uploadIpInspection", params);
+    }
+
+    uploadIpCriteriaResults(params) {
+        return this.doPut("ip/uploadIpCriteriaResults", params);
     }
 
     runOnceAgentBackgroundProcessHostToStg(params) {
