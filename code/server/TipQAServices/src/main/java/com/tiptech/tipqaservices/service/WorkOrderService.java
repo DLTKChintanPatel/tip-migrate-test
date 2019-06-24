@@ -1,4 +1,4 @@
-// LINT_TAG 678BD197851280FFDF7DFCD81B904C34601C338B4B01207DF5805A023225712E
+// LINT_TAG F49287181A1F59C0A72F97BC1A7394F8F482CF2F675639D9E43DD8429AE91ACE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -988,7 +988,10 @@ public class WorkOrderService {
                             routeRev);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
-
+                
+                if (gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG) && "A".equals(gWorkOrderOperationSteps.getRStatus()) && "Y".equals(gWorkOrderOperationSteps.getAltOperation())) {
+                    continue;
+                }
                 orderQtySN = new BigDecimal(0L);
                 orderQtySNScrapped = new BigDecimal(0L);
                 orderQtyIP = new BigDecimal(0L);
