@@ -1,4 +1,4 @@
-// LINT_TAG E775816FEFFDCD71847E02F83583A618E45FDE9B2976F87B24BF1389F549633
+// LINT_TAG 39A4A14A8C0659B8EDD7F402D7CD683D15FF2B098A7497B83E399A8E4D769ACB
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -41,6 +41,6 @@ public class MaterialInfoResponseDTO {
         setLotCode(Long.parseLong((String)rawQResult[6]));
         setContainerCode((String)rawQResult[7]);
         setExpiresAt(new Date(((Timestamp) rawQResult[8]).getTime()));
-        setRemainingRoomMinutes((BigDecimal) remainingRoomMinutes);
+        setRemainingRoomMinutes((BigDecimal) rawQResult[9]);
     }
 }

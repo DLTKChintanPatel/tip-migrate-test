@@ -1,4 +1,4 @@
-// LINT_TAG E58F5AC02DA59897FF2F1A6B62434FBD9501590F864B8BBF95DC748A2A2B0750
+// LINT_TAG A20F4F9DFC9E632DE285FE4130B850D97821D2D8BCF808605AE79AC9F7394E2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 
 //import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
-import com.tiptech.tipqadatamodel.dto.BondingMaterialLabel;
 import com.tiptech.tipqadatamodel.dto.MaterialLabel;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
@@ -65,7 +64,6 @@ import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
-import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -493,12 +491,15 @@ public class TCMInventoryMasterService {
         MaterialLabel label = new MaterialLabel();
         MaterialInfoResponseDTO  materialLabelInfo = this.getMaterialInfo(request.getTransactionId(), "A".equals(request.getrStatus()));
         label.setLotCode(Long.toString(materialLabelInfo.getLotCode()));
-        if(materialLabelInfo.getSiteCode() == null || materialLabelInfo.getSiteCode().equals("N/A"))
+        if(materialLabelInfo.getSiteCode() == null || materialLabelInfo.getSiteCode().equals("N/A")){
             label.setManufacturer(materialLabelInfo.getSupplier());
-        else if(materialLabelInfo.getSupplier() == null || materialLabelInfo.getSupplier().equals(""))
+        }
+        else if(materialLabelInfo.getSupplier() == null || materialLabelInfo.getSupplier().equals("")){
             label.setManufacturer(request.getBusinessUnit());
-        else
+        }
+        else{
             label.setManufacturer(materialLabelInfo.getSupplier() + "-" + materialLabelInfo.getSiteCode());
+        }
         label.setPartNumber(materialLabelInfo.getPartNumber());
         label.setInventoryItemNumber(Long.toString(materialLabelInfo.getLotCode()) + "/" + materialLabelInfo.getContainerCode());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
@@ -513,8 +514,11 @@ public class TCMInventoryMasterService {
         label.setDescription(materialLabelInfo.getDescription());
         Date printDate = dateUtils.getCurrentDBDate();
         label.setDate(df.format(printDate));
-        
-        label.setRemainingRoomMinutes(materialLabelInfo.getRemainingRoomMinutes().toString());
+        String remainingRoomMinutes = "0";
+        if (materialLabelInfo.getRemainingRoomMinutes() != null){
+            remainingRoomMinutes = materialLabelInfo.getRemainingRoomMinutes().toString();
+        }
+        label.setRemainingRoomMinutes(remainingRoomMinutes + " minutes.");
         String qrCodeString = "";
         qrCodeString += "PN:" + label.getPartNumber() + "; ";
         qrCodeString += "RR:" + label.getLotCode() + "; ";

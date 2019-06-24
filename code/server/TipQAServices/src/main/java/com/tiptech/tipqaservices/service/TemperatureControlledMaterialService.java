@@ -1,4 +1,4 @@
-// LINT_TAG 689E2B2D89AA4478D5AAD923B92B87470CB795BF0C3AF994A046CF0AB7CE3C0A
+// LINT_TAG 715B01A52720ACBCE5974947FAD71103BA833AF68BB233344E4B7979E4E8C82A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -559,12 +559,15 @@ public class TemperatureControlledMaterialService {
         BondingMaterialLabel label = new BondingMaterialLabel();
         
         label.setLotCode(bondingMaterialInfo.getLotCode());
-        if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A"))
+        if(bondingMaterialInfo.getSiteCode() == null || bondingMaterialInfo.getSiteCode().equals("N/A")){
             label.setManufacturer(bondingMaterialInfo.getSupplier());
-        else if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals(""))
+        }
+        else if(bondingMaterialInfo.getSupplier() == null || bondingMaterialInfo.getSupplier().equals("")){
             label.setManufacturer(request.getBusinessUnit());
-        else
+        }
+        else{
             label.setManufacturer(bondingMaterialInfo.getSupplier() + "-" + bondingMaterialInfo.getSiteCode());
+        }
         label.setPartNumber(bondingMaterialInfo.getPartNumber());
         label.setInventoryItemNumber(bondingMaterialInfo.getInventoryItemNumber());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
@@ -581,21 +584,25 @@ public class TemperatureControlledMaterialService {
         label.setPreReleaseNumber(bondingMaterialInfo.getPreReleaseNumber());
         label.setReceiverDisposition(bondingMaterialInfo.getReceiverDisposition());
         String dateReceiverComplete = "-";
-        if(bondingMaterialInfo.getDateReceiverCompleted() != null)
+        if(bondingMaterialInfo.getDateReceiverCompleted() != null){
             dateReceiverComplete = df.format(bondingMaterialInfo.getDateReceiverCompleted());
+        }
         label.setDateReceiverCompleted(dateReceiverComplete);
         label.setInspectedBy(bondingMaterialInfo.getInspectedBy());
         String inTransactionDate = "-";
-        if(bondingMaterialInfo.getInDate() != null)
+        if(bondingMaterialInfo.getInDate() != null){
             inTransactionDate = df.format(bondingMaterialInfo.getInDate());
+        }
         label.setInTransactionDate(inTransactionDate);
         String outTransactionDate = "-";
-        if(bondingMaterialInfo.getOutDate() != null)
+        if(bondingMaterialInfo.getOutDate() != null){
             outTransactionDate = df.format(bondingMaterialInfo.getOutDate());
+        }
         label.setOutTransactionDate(outTransactionDate);
         String shelfLifeExpirationDate = "-";
-        if(bondingMaterialInfo.getShelfLifeExpirationDate() != null)
+        if(bondingMaterialInfo.getShelfLifeExpirationDate() != null){
             shelfLifeExpirationDate = df.format(bondingMaterialInfo.getShelfLifeExpirationDate());
+        }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
         label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
         Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpDays().doubleValue() * 1440;
@@ -606,7 +613,11 @@ public class TemperatureControlledMaterialService {
         qrCodeString += "SN:" + label.getContainer() + "; ";
         qrCodeString += "INV:" + label.getInventoryItemNumber() + "; ";
         qrCodeString += "EXPIR:" + label.getExpirationDate() + "; ";
-        qrCodeString += "R/T S/L:" + bondingMaterialInfo.getRemainingRoomMinutes().toString() + " Min";
+        String remainingRoomMinutes = "0";
+        if (bondingMaterialInfo.getRemainingRoomMinutes() != null){
+            remainingRoomMinutes = bondingMaterialInfo.getRemainingRoomMinutes().toString();
+        }
+        qrCodeString += "R/T S/L:" + remainingRoomMinutes + " Min";
         //label.setQrCode(materialLabelInfo.etQrCode());
         label.setQrCode(qrCodeString);
         labelContents.add(label);
