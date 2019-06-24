@@ -1,4 +1,4 @@
-// LINT_TAG B2092F2B582FFAF51D3641EDC987CA2BAF534F4DCFAD0A81C6D475CA59D4D213
+// LINT_TAG 9184D0AC284E83C5ECC6CCD0A327E714A71C70C6741D3AF03262707E4913C870
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -58,7 +58,7 @@ class NcIdentificationController extends NonconformanceController {
                 // url.searchParams.delete("state");
                 // url.searchParams.delete("businessUnit");
                 // window.location.href = url;
-                
+
                 // $location.url($location.path());
 
                 // $location.search({});
@@ -1167,7 +1167,7 @@ class NcIdentificationController extends NonconformanceController {
                     // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                     //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
                     //     angular.element('#warningMessNcIdent').modal('show');
-                    // } else 
+                    // } else
                     if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
                         this.assignSerial();
                     } else {
@@ -3027,6 +3027,21 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
+        {
+            "id":                      "splitFromNc",
+            "elementType":             "input",
+            "displayLabelID":          "SPLIT_FROM_NC_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "splitFromNc",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        }
         ];
     }
 

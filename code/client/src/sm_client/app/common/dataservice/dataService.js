@@ -1,4 +1,4 @@
-// LINT_TAG AC17FD6649571D6D5912C01B008346AE73746ED029A222635FF5915F4C9E2477
+// LINT_TAG 1B77181F5A282690C3B2BA5BE74D98ACE13F4979AF629FCA93551C5243B03F5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2569,6 +2569,14 @@ class DataService {
 
     getNcRecord(params) {
         return this.doPut('nc/get', params);
+    }
+
+    splitNcTraceable(params) {
+        return this.doPut('nc/splitTraceable', params);
+    }
+
+    splitNcLetter(params) {
+        return this.doPut('nc/splitLetter', params);
     }
 
     getNcActionHistoryList(params) {

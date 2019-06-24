@@ -1,4 +1,4 @@
-// LINT_TAG E834C6CF5128FFFE7B26424FD36C77BDE658DD38F2578F421C1FEC031809999C
+// LINT_TAG 265F3128CA52A12FF9E24F63B182B618039532A7BB4EA3A5343973B9DD6FDAB6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -544,11 +544,11 @@ class NonconformanceController extends ComponentController {
     }
 
     saveData() {
-        this.scope.$broadcast('NC_RECORD_SAVE');
+        this.ncscope.$broadcast('NC_RECORD_SAVE');
     }
 
     process() {
-        this.scope.$broadcast('NC_RECORD_PROCESS');
+        this.ncscope.$broadcast('NC_RECORD_PROCESS');
     }
 
     childNcCreationDone() {
@@ -1165,21 +1165,65 @@ class NonconformanceController extends ComponentController {
     ncSplitBySerial(selected) {
         $log.info("ncSplitBySerial ", this.splitToSingle);
         $log.info("selected: ", selected);
+        this.ncTraceableSplit(selected);
     }
 
     ncSplitByLot(selected) {
         $log.info("ncSplitByLot ", this.splitToSingle);
         $log.info("selected: ", selected);
+        this.ncTraceableSplit(selected);
+    }
+
+    ncTraceableSplit(selected) {
+        let params = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        params.splitToSingle = this.splitToSingle;
+        params.splitList = selected;
+        let self = this;
+        this.splitNcTraceable(params).then(data => {
+            $log.info("splitNcTraceable result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.setNcData(data);
+                self.setHeaderInfo(data.ncRecord, ncscope);
+                self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                self.splitByChoices();
+                self.letterLists = null;
+            }
+        });
     }
 
     ncLetterSplitClickOK() {
         let grid = getGridInstance(this.splitLetterContainer);
         let selected = grid.getSelectedRowsData();
         $log.info("ncLetterSplitClickOK: ", selected);
-        // validate
 
-        // validations passed
         angular.element("#splitLetterChoose").modal('hide');
+        // show NEW message
+        let warningMessage = this.vari[0].SPLIT_NC_REVERSED_TO_NEW;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // params
+        let params = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        params.splitList = selected;
+        let self = this;
+        this.splitNcLetter(params).then(data => {
+            $log.info("splitNcLetter result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.setNcData(data);
+                self.setHeaderInfo(data.ncRecord, self.Scope);
+                self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                self.splitByChoices();
+                self.letterLists = null;
+            }
+        });
     }
 
     ncDataWasSaved() {
@@ -2091,7 +2135,7 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessNc').modal('show');
             } else {
-                this.scope.$broadcast('NC_MODIFY_KEY_DATA_UPDATED');
+                this.ncscope.$broadcast('NC_MODIFY_KEY_DATA_UPDATED');
                 angular.element('#modifyKeyDataModal').modal('hide');
             }
         });
@@ -2945,9 +2989,7 @@ class NonconformanceController extends ComponentController {
     emptyLetterCheck(selected) {
         let message = null;
         //
-        if (!this.letterLists) {
-            this.getLetterLists();
-        }
+        this.getLetterLists();
         let tsn = null;
         let letter = null;
         let reduceLists = angular.copy(this.letterLists);
@@ -2994,6 +3036,14 @@ class NonconformanceController extends ComponentController {
             message = message.replace("%2%", letter);
         }
         return message;
+    }
+
+    splitNcTraceable(request) {
+        return this.dataService.splitNcTraceable( request ).then( result => result.data );
+    }
+
+    splitNcLetter(request) {
+        return this.dataService.splitNcLetter( request ).then( result => result.data );
     }
 }
 
