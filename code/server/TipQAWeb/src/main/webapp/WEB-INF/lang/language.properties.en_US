@@ -7978,4 +7978,5 @@ SUPPLIER_SITE_COMBINATION = Supplier / Site Code combination
 SUPPLIER_PO_NUM_COMBINATION = Supplier, PO Number and PO Line Number combination
 USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Project to Approval Relation for the Project entered on the Identification Tab
 USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL = The Currently Logged in user is not assigned to the Program to Approval Relation for the Program entered on the Identification Tab
-USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Program or Project to Approval Relation for the Program or Project entered on the Identification Tab
+USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Program or Project to Approval Relation for the Program or Project entered on the Identification TabORACLE_INTERFACE = Oracle Interface
+IMPORT_CRITERIA_RESULTS=Import Criteria Results

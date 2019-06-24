@@ -4,10 +4,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dto;
+package com.tiptech.tipqaservices.dto;
 
-//import com.fasterxml.jackson.annotation.JsonProperty;
-//import org.w3c.dom.Document;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
  *
@@ -17,9 +16,8 @@ public class QIFUploadDTO extends BaseDTO {
     
     private String businessUnit;
     private String loginId;
-    //@JsonProperty("xmlFile")
-    //private Document xmlFile;
     private String xmlString;
+    private SaveInspectionRowRequestDTO  inspectionData;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -37,19 +35,21 @@ public class QIFUploadDTO extends BaseDTO {
         this.loginId = loginId;
     }
 
-    //public Document getXmlFile() {
-    //    return xmlFile;
-    //}
-
-    //public void setXmlFile(Document xmlFile) {
-    //    this.xmlFile = xmlFile;
-    //}
-
     public String getXmlString() {
         return xmlString;
     }
 
     public void setXmlString(String xmlString) {
         this.xmlString = xmlString;
-    }    
+    }  
+
+    public SaveInspectionRowRequestDTO getInspectionData() {
+        return inspectionData;
+    }
+
+    public void setInspectionData(SaveInspectionRowRequestDTO inspectionData) {
+        this.inspectionData = inspectionData;
+    }
+    
+    
 }
