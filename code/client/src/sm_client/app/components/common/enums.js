@@ -1,4 +1,4 @@
-// LINT_TAG 27644EE9566A05367A242B464A2FB44769B217916DE7BBE6975D2F357D450F16
+// LINT_TAG F6840CF063BEA3A8ED955B20CDC4C1716C2D6AC141D3CE9EA910A95A00D7174C
 'use strict';
 
 class Enums {
@@ -600,7 +600,8 @@ class Enums {
             "CANCEL":      "CANCEL",
             "OK":          "Ok",
             "YESNO":       "YesNo",
-            "YESNOCANCEL": "YesNoCancel"
+            "YESNOCANCEL": "YesNoCancel",
+            "OKCANCEL":    "OkCancel"
         };
 
         //Ca Type List
