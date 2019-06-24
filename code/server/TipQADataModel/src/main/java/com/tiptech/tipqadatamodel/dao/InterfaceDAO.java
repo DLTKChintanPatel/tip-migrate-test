@@ -1,4 +1,4 @@
-// LINT_TAG EB7E41DB125422A8E26D4531F73EEEE45FE6BF22D413E9068F609D8FF532B3BC
+// LINT_TAG 6FF8AB4DCC1F4E7667132A6FB438C6E939CE080F5DE750D58BABB95EDC436674
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,30 +170,26 @@ public class InterfaceDAO {
     
     public List<InterfaceProfileToBuDTO> getInterfaceProfilesByMrp(EnumTypes.MRP_TYPE mrpType) {
         List<InterfaceProfileToBuDTO> response = new ArrayList();
-        
+
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select PB.BUSINESS_UNIT, P.* ");
-		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB, G_BUSINESS_UNIT B ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
-		sql.append("  and PB.BUSINESS_UNIT = B.BUSINESS_UNIT");
-		sql.append("  and P.MRP_VERSION = B.MRP_VERSION");
 		sql.append("  and P.MRP_TYPE = :mrpType");
-		sql.append("  and B.R_STATUS = :rStatus");
-		
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
-        query.setParameter("rStatus", "A");
 
         List<Object[]> profiles = query.list();
         for (Object[] queryResult : profiles) {
             InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
             response.add(dto);
-        }    
+        }
 
         return response;
     }
-    
+
     public List<GInterfaceProfile> getInterfaceProfiles() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
@@ -292,7 +288,7 @@ public class InterfaceDAO {
 		sql.append("from G_AGENT_STATUS_V ");
 		sql.append("where BUSINESS_UNIT = :businessUnit ");
 		sql.append("  and SERVICE_TYPE = :serviceType ");
-		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
+                sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -357,12 +353,14 @@ public class InterfaceDAO {
     
     public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent) throws SQLException, IOException {
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
-		sql.append("from G_AGENT_STATUS_V ");
-		sql.append("where BUSINESS_UNIT = :businessUnit ");
-		sql.append("  and SERVICE_TYPE = :serviceType ");
+		sql.append("select V.*, P.MRP_VERSION ");
+		sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+		sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+		sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+		sql.append("  and V.BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and V.SERVICE_TYPE = :serviceType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
-		sql.append("order by INTERFACE_TYPE");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -434,7 +432,7 @@ public class InterfaceDAO {
         return true;
     }
     
-    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus) {
+    public boolean updateAgentStpratusForAgent(long agentStatusPk, String agentStatus) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" UPDATE G_AGENT_STATUS "
                 + " SET AGENT_STATUS = :agentStatus ");

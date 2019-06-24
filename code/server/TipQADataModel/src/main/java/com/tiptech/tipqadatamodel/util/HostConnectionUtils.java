@@ -1,4 +1,4 @@
-// LINT_TAG 65B856215C60394B0EC03810E99EFBC0699CAD5B0EB0C289A85F88F43A036ACB
+// LINT_TAG 3804DEC718EAAC00B6DB81B2024A009634396EC13E8DEF4CC7D5E7C743720401
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
@@ -41,11 +42,11 @@ public final class HostConnectionUtils {
     
 
     /** @TODO: Need to create ConnectionFactory for each HOST and Host version 
-     *          Also for each DB type - Oracle MSSQL
-     *  Oracle EBS + R12
-     *  Oracle EBS + R12.2.5
-     *  CP + 7.1
-     *  CP + 7.1.1
+     *          Also for each DB type - Oracle & MSSQL
+     *  BU + Oracle EBS + R12
+     *  BU + Oracle EBS + R12.2.5
+     *  BU + CP + 7.1
+     *  BU + CP + 7.1.1
      *  ..so forth
      *  Once complete, probably we can rename the calling method getOracleEBSConnection to getHostConnections and move to InterfaceDAO
      */
@@ -99,10 +100,10 @@ public final class HostConnectionUtils {
         });
     }
     
-    public static SessionFactory getHostConnectionFactory(String businessUnit, String mrpType, String mrpVersion) {
+    public static SessionFactory getHostConnectionFactory(AgentInfoDTO agentInfo) {
         SessionFactory response = null;
         
-        String sessionFactoryKey = businessUnit + mrpType + mrpVersion;
+        String sessionFactoryKey = agentInfo.getBusinessUnit() + agentInfo.getMrpType() + agentInfo.getMrpVersion();
         
         if (sessionFactories.containsKey(sessionFactoryKey)) {
             response = sessionFactories.get(sessionFactoryKey);
@@ -111,26 +112,6 @@ public final class HostConnectionUtils {
         return response;
     }
         
-//    public static final SessionFactory sessionFactoryORA = null;
-//    static {
-//        try {
-//            Properties prop = new Properties();
-//            prop.setProperty("dialect", "org.hibernate.dialect.OracleDialect");
-//            prop.setProperty("hibernate.connection.driver_class", "oracle.jdbc.driver.OracleDriver");
-//            prop.setProperty("hibernate.connection.url", "jdbc:oracle:thin:@erpr12:1521:vis");
-//            prop.setProperty("hibernate.connection.username", "TIPQA710");
-//            prop.setProperty("hibernate.connection.password", "TipqaAdmin1");
-//
-//            sessionFactoryORA = new Configuration()
-//                .addPackage("com.tiptech.tipqadatamodel")
-//                .addProperties(prop)
-//                .buildSessionFactory();
-//        }
-//        catch (Throwable th) {
-//            System.err.println("Oracle EBS SessionFactory creation failed" + th);
-//            throw new ExceptionInInitializerError(th);
-//        }
-//    }
 
 //    public static Session getHostSession()
 //            throws HibernateException {

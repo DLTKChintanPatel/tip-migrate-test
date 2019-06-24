@@ -19,8 +19,8 @@
         <property name="contract" type="string">
           <column name="CONTRACT" length="130"/>
         </property>
-        <property name="projectId" type="long">
-          <column name="PROJECT_ID" precision="10" scale="0" not-null="true"/>
+        <property name="hostProjectId" type="long">
+          <column name="HOST_PROJECT_ID" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="priorityRating" type="string">
           <column name="PRIORITY_RATING" length="30"/>

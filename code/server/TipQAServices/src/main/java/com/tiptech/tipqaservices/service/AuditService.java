@@ -1,4 +1,4 @@
-// LINT_TAG B02C6BD6CBB163B79C59AFDE294FBDAE2BD0EBE1BEAF7822A0F14482BADB76E7
+// LINT_TAG D75AF5EFC3866AA694B6E1B3155A6B3D9689E1569FB5BC3BB9800DC8493AA99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1049,6 +1049,7 @@ public class AuditService {
         logger.debug("AMResult : " + amResult + ", and Request: " + request);
         amResult.setCaRequired(((request.getCaRequired() == null) ? "F" : request.getCaRequired()));        
         amResult.setPfCode(request.getPassFailCode());
+        amResult.setScore(request.getScore());
         amResult.setOperationStatus(request.getOperationStatus());
         amResult.setRevision(amResult.getRevision() + 1);
         amResult.setWhoModified(userInfo.getLoginId());

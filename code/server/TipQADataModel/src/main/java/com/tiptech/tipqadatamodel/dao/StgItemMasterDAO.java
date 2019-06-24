@@ -1,4 +1,4 @@
-// LINT_TAG 3587C2242585631594D039EDC4FD22CD6423875E1A71AA5D8FE85B0C85904724
+// LINT_TAG A6AFB32928D88A27DCD242F4E425FA2762E435B9EF773E36299FE893D92C7DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,7 +75,6 @@ public class StgItemMasterDAO {
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
                         "Saved itemMaster: " + itemMaster.getPartNumber());
             }
@@ -90,6 +89,8 @@ public class StgItemMasterDAO {
             }
             session.close();
             throw e;
+        } finally {
+            session.close();
         }
         
         return response;

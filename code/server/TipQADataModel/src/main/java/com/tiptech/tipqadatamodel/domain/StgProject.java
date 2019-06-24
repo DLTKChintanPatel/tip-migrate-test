@@ -1,8 +1,8 @@
+// LINT_TAG E171FB8288D1962174787D47B681970F377B094A73EBFCFC790A2FC0EC59E205
 
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.sql.Clob;
 
 public class StgProject extends StgMasterBase {
@@ -10,6 +10,7 @@ public class StgProject extends StgMasterBase {
     private long projectId;
     private String project;
     private String projectDesc;
+    private long hostProjectId;
     private long taskId;
     private String taskNumber;
     private String taskName;
@@ -17,11 +18,12 @@ public class StgProject extends StgMasterBase {
     private String priorityRating;
     private String useProjMrbAppr;
     
-    public StgProject(long projectId, String project, String projectDesc, long taskId, String taskNumber, String taskName, String contract, String priorityRating, String useProjMrbAppr, String businessUnit, String transType, String rStatus, Boolean errorCode, Clob errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
+    public StgProject(long projectId, String project, String projectDesc, long hostProjectId, long taskId, String taskNumber, String taskName, String contract, String priorityRating, String useProjMrbAppr, String businessUnit, String transType, String rStatus, Boolean errorCode, Clob errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
         
         this.projectId = projectId;
         this.project = project;
         this.projectDesc = projectDesc;
+        this.hostProjectId = hostProjectId;
         this.taskId = taskId;
         this.taskNumber = taskNumber;
         this.taskName = taskName;
@@ -58,6 +60,14 @@ public class StgProject extends StgMasterBase {
 
     public void setProject(String project) {
         this.project = project;
+    }
+    
+    public long getHostProjectId() {
+        return hostProjectId;
+    }
+
+    public void setHostProjectId(long hostProjectId) {
+        this.hostProjectId = hostProjectId;
     }
 
     public String getProjectDesc() {

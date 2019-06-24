@@ -1,6 +1,6 @@
+// LINT_TAG B8A03792C9F163DE1947910900100F86EF938530B08A25A14435E3486D45E63F
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
@@ -28,11 +27,9 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.ProjectionList;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,8 +37,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ToolDAO extends BaseDAO {
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
     
     final static Logger logger = LogManager.getLogger(ToolDAO.class);
     
@@ -264,6 +261,8 @@ public class ToolDAO extends BaseDAO {
                 break;
             case "GtCustTrans": 
                 snFieldName = "custUseSn";
+                break;
+            default:
                 break;
         }
         if (!StringHelper.isNullorEmpty(snFieldName)) {           
