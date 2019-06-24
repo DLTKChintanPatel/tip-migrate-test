@@ -1,4 +1,4 @@
-// LINT_TAG 16035AA32BF44DC364ADB30953D284DA6C9CA02009D8FD3DCB8F4594A42F088B
+// LINT_TAG 3C6962996480FC484B71DE1A9A12A659EE514B358DC1D5C2B04DA4AEA4084865
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -19,9 +23,15 @@ public class CheckOutToCustScreenInfoObj {
     private String packingSlipMsNumDD250;
     private String packingSlipMsNumDD1149;
     private String shippingDocuments;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateOfShipperDocument;
     private String shipperAuthDoc;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateSent;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shipperAuthDate;
     private String commentsText;
     private boolean sendNotifToProgram;

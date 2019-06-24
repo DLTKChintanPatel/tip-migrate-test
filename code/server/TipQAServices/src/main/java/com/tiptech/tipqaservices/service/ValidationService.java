@@ -1,4 +1,4 @@
-// LINT_TAG D4D97B1AFA7F97F788D86D991C20979D445F3609FC84A1A663545FD2899048C5
+// LINT_TAG 830290ED44F1227169D4283392D164E189AA0E277178FFF7CFBA5DC2A2F7823B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
+import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
@@ -86,6 +87,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
@@ -96,6 +98,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
@@ -112,11 +115,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -271,6 +277,9 @@ public class ValidationService {
 
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
+    
+    @Autowired
+    private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -2506,5 +2515,251 @@ public class ValidationService {
             }
         }
         return resultPair;
+    }
+    
+    public boolean validateAssetNumberForCheckOut(String toolNum, String requestingEmp, String businessUnit, List<String> buList, GtType gtType, List<GtCheckoutPreventValidInfo> listOfFailedTools, Enum trasnactionType, Date currentDate){
+        boolean isToolValid = true;
+        GtCheckoutPreventValidInfo failedToolInfo = null;
+        
+        GtMaster gtMaster = toolDAO.getToolNumber(toolNum, businessUnit);
+        if(isNull(gtMaster)){
+            isToolValid = false;
+            failedToolInfo = new GtCheckoutPreventValidInfo();
+            failedToolInfo.setToolNum(toolNum);
+            failedToolInfo.setFailureType("P");
+            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+            failedToolInfo.setFailureInfo("TOOL_DOES_NOT_EXIST");
+            listOfFailedTools.add(failedToolInfo);
+            return isToolValid;
+        }
+        
+        isToolValid = this.validCalibratonDueDate(gtMaster, gtType, trasnactionType, currentDate, buList, listOfFailedTools) && isToolValid;
+        
+        isToolValid = this.validCalibratonInspStatus(gtMaster, gtType, trasnactionType, listOfFailedTools) && isToolValid;
+        
+        isToolValid = this.validSkillLevel(gtMaster, requestingEmp, listOfFailedTools) && isToolValid;
+        
+        isToolValid = this.validPreventTransactionCheckOut(gtMaster, listOfFailedTools) && isToolValid;
+        
+        isToolValid = this.validAssetTestStation(gtMaster, gtType, trasnactionType, listOfFailedTools) && isToolValid;
+        
+        isToolValid = this.validPartialTestStationCheck(gtMaster, gtType, listOfFailedTools) && isToolValid;
+        
+        return isToolValid;
+           
+    }
+    
+    private boolean validCalibratonDueDate(GtMaster gtMaster, GtType gtType, Enum trasnactionType, Date currentDate, List<String> buList , List<GtCheckoutPreventValidInfo> listOfFailedTools){
+        boolean isValid = true;
+        boolean performCalibvalidation = false;
+        boolean performPmvalidation = false;
+        String validClibType= "";
+        String validPmType = ""; 
+        
+        switch(trasnactionType.toString()){
+            case "CHECK_OUT_EMPLOYEE":
+                performCalibvalidation = "M".equals(gtType.getCalDueBfCkOut()) || "P".equals(gtType.getCalDueBfCkOut());
+                performPmvalidation = "M".equals(gtType.getPmDueBfCkOut()) || "P".equals(gtType.getPmDueBfCkOut());
+                validClibType = gtType.getCalDueBfCkOut();
+                validPmType = gtType.getPmDueBfCkOut();
+                break;
+            case "CHECK_OUT_SUPPLIER":
+                performCalibvalidation = "M".equals(gtType.getChkOutVCaldue()) || "P".equals(gtType.getChkOutVCaldue());
+                performPmvalidation = "M".equals(gtType.getChkOutVPmdue()) || "P".equals(gtType.getChkOutVPmdue());
+                validClibType = gtType.getChkOutVCaldue();
+                validPmType = gtType.getChkOutVPmdue();
+                break;
+            case "CHECK_OUT_TRANSFER":
+                performCalibvalidation = "M".equals(gtType.getTransOutCaldue()) || "P".equals(gtType.getTransOutCaldue());
+                performPmvalidation = "M".equals(gtType.getTransOutPmdue()) || "P".equals(gtType.getTransOutPmdue());
+                validClibType = gtType.getTransOutCaldue();
+                validPmType = gtType.getTransOutPmdue();
+                break;
+            case "CHECK_OUT_CUSTOMER":
+                performCalibvalidation = "M".equals(gtType.getChkOutCustomerCalDue()) || "P".equals(gtType.getChkOutCustomerCalDue());
+                performPmvalidation = "M".equals(gtType.getChkOutCustomerPmDue()) || "P".equals(gtType.getChkOutCustomerPmDue());
+                validClibType = gtType.getChkOutCustomerCalDue();
+                validPmType = gtType.getChkOutCustomerPmDue();
+                break;
+            default:
+                break;
+        }
+        
+        // For Calib
+        if(performCalibvalidation && gtMaster.getCalDueDate() != null && currentDate.after(gtMaster.getCalDueDate())){
+            GtCheckoutPreventValidInfo failedToolInfo =  new GtCheckoutPreventValidInfo();
+            failedToolInfo.setToolNum(gtMaster.getToolNum());
+            failedToolInfo.setFailureType(validClibType);
+            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+            failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+            listOfFailedTools.add(failedToolInfo);
+            isValid = false;
+        }
+            
+        // For PM
+        if(performPmvalidation && (isValid || (!isValid && "M".equals(validClibType))) ){
+            GtPreventMaintenanceRequestDTO pmMaintReq = new GtPreventMaintenanceRequestDTO();
+            pmMaintReq.setToolNum(gtMaster.getToolNum());
+            List<GtPreventMaintenance> gtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(buList, pmMaintReq);
+            if(!isNull(gtPreventMaintenance) && !gtPreventMaintenance.isEmpty()){
+                List<GtPreventMaintenance> invalidcalDueList = gtPreventMaintenance.stream().filter(pmRec -> !isNull(pmRec.getPmDueDate()) && currentDate.after(pmRec.getPmDueDate())).collect(Collectors.toList());
+                if(!isNull(invalidcalDueList) && !invalidcalDueList.isEmpty()){
+                    GtCheckoutPreventValidInfo failedToolInfo =  new GtCheckoutPreventValidInfo();
+                    failedToolInfo.setToolNum(gtMaster.getToolNum());
+                    failedToolInfo.setFailureType(validPmType);
+                    failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                    failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
+                    listOfFailedTools.add(failedToolInfo);
+                    isValid = false;
+                }
+            }
+        }
+        
+        return isValid;
+    }
+    
+    private boolean validCalibratonInspStatus(GtMaster gtMaster, GtType gtType, Enum trasnactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
+        boolean isValid = true;
+        String clibStatusValidType= "T";
+        
+        switch(trasnactionType.toString()){
+            case "CHECK_OUT_EMPLOYEE":
+                clibStatusValidType = gtType.getChkOutCustIfCalFail();
+                break;
+            case "CHECK_OUT_SUPPLIER":
+                clibStatusValidType = gtType.getChkOutVIfCalFail();
+                break;
+            case "CHECK_OUT_TRANSFER":
+                clibStatusValidType = gtType.getTransOutIfCalFail();
+                break;
+            case "CHECK_OUT_CUSTOMER":
+                clibStatusValidType = gtType.getChkOutCustIfCalFail();
+                break;
+            default:
+                break;
+        }
+        
+        if("F".equals(clibStatusValidType) && "F".equals(gtMaster.getPassFail())){
+            GtCheckoutPreventValidInfo failedToolInfo =  new GtCheckoutPreventValidInfo();
+            failedToolInfo.setToolNum(gtMaster.getToolNum());
+            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+            failedToolInfo.setFailureType("P");
+            failedToolInfo.setFailureInfo("FAILED_CALIB_INSP_STATUS");
+            listOfFailedTools.add(failedToolInfo);
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    private boolean validSkillLevel(GtMaster gtMaster, String reqEmp, List<GtCheckoutPreventValidInfo> listOfFailedTools ){
+        String response = validateSkillLevel(
+                    userDAO.getGSkillsToEmpList(reqEmp,
+                            gtMaster.getBusinessUnit()),
+                    gtMaster.getSkillLevel());
+        
+        if(!response.isEmpty()){
+            GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+            failedToolInfo.setToolNum(gtMaster.getToolNum());
+            failedToolInfo.setFailureType("P");
+            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+            failedToolInfo.setFailureInfo("DOES_NOT_HAVE_SKILL");
+            failedToolInfo.setSkillLevel(response);
+            listOfFailedTools.add(failedToolInfo);
+        }
+        
+       return response.isEmpty();
+    }
+    
+    private boolean validPreventTransactionCheckOut(GtMaster gtMaster , List<GtCheckoutPreventValidInfo> listOfFailedTools){
+        Boolean preventCheckout = toolDAO.getPreventTransCheckOut(gtMaster.getToolNum(), gtMaster.getGtype(), gtMaster.getStockRoom(), gtMaster.getBusinessUnit());
+        if(!isNull(preventCheckout) && preventCheckout){
+            GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+            failedToolInfo.setToolNum(gtMaster.getToolNum());
+            failedToolInfo.setFailureType("P");
+            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+            failedToolInfo.setFailureInfo("TOOL_STATUS_PREVENT_CHECK_OUT");
+            listOfFailedTools.add(failedToolInfo);
+            return false;
+        }
+        return true;
+    }
+    
+    private boolean validAssetTestStation(GtMaster gtMaster, GtType gtType, Enum trasnactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
+        GtTstStation gtTstStation = toolDAO.getGtTstStationRec(gtMaster.getToolNum(), gtMaster.getBusinessUnit());
+        if(!isNull(gtTstStation)){
+            GtMaster gtMasterParent = toolDAO.getToolNumber(gtTstStation.getToolNum(), gtTstStation.getBusinessUnit());
+            if("T".equals(gtMasterParent.getUseAsTstStation())){
+                String testStationCheckOutValidType = "";
+
+                switch(trasnactionType.toString()){
+                   case "CHECK_OUT_EMPLOYEE":
+                       testStationCheckOutValidType = gtType.getWarnIfToolKitEmployee();
+                       break;
+                   case "CHECK_OUT_SUPPLIER":
+                       testStationCheckOutValidType = gtType.getWarnIfToolKitSupplier();
+                       break;
+                   case "CHECK_OUT_TRANSFER":
+                       testStationCheckOutValidType = gtType.getWarnIfToolKitTransfer();
+                       break;
+                   case "CHECK_OUT_CUSTOMER":
+                       testStationCheckOutValidType = gtType.getWarnIfToolKitCustomer();
+                       break;
+                   default:
+                       break;
+                }
+                
+                String failureType = "";
+                if("M".equals(testStationCheckOutValidType)){
+                    failureType = "M";
+                }
+                else if("P".equals(testStationCheckOutValidType)){
+                    failureType = "P";
+                }
+                if(!failureType.isEmpty()){
+                    GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                    failedToolInfo.setToolNum(gtMasterParent.getToolNum());
+                    failedToolInfo.setFailureType(failureType);
+                    failedToolInfo.setToolDesc(gtMasterParent.getToolNumDesc());
+                    failedToolInfo.setFailureInfo("PART_OF_TEST_STATION");
+                    listOfFailedTools.add(failedToolInfo);
+                    return false;
+                }
+            }
+        }
+        
+        return true;
+    }
+    
+    private boolean validPartialTestStationCheck(GtMaster gtMaster, GtType gtType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
+        boolean validPartialTrans = true;
+        if("T".equals(gtMaster.getUseAsTstStation()) && ("M".equals(gtType.getAlwPartialTstStationTrans()) || "P".equals(gtType.getAlwPartialTstStationTrans()))){
+           List<GtTstStation> getGtTstStations = toolDAO.getGtTstStations(gtMaster.getToolNum(), gtMaster.getBusinessUnit());
+           if(!isNull(getGtTstStations) && !getGtTstStations.isEmpty()){
+               HashSet<String> statusSet = new HashSet<>();
+               HashMap<String, GtMaster> subToolmap = new HashMap<>();
+               for(GtTstStation tstStation: getGtTstStations){
+                   GtMaster subToolGtMaster = toolDAO.getToolNumber(tstStation.getSubToolNum(), tstStation.getBusinessUnit());
+                   statusSet.add(subToolGtMaster.getGtStatusCode());
+                   subToolmap.put(tstStation.getToolNum(), subToolGtMaster);
+               }
+               if(statusSet.size() > 1){
+                   validPartialTrans = false;
+                   for(GtTstStation tstStation: getGtTstStations){
+                        GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                        failedToolInfo.setToolNum(gtMaster.getToolNum());
+                        failedToolInfo.setAssetStatus(gtMaster.getGtStatusCode());
+                        failedToolInfo.setFailureType(gtType.getAlwPartialTstStationTrans());
+                        failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                        failedToolInfo.setSubToolNum(tstStation.getToolNum());
+                        failedToolInfo.setSubToolStatus(subToolmap.get(tstStation.getToolNum()).getGtStatusCode());
+                        failedToolInfo.setFailureInfo("SUB_TOOLS_NOT_AT_SAME_STATUS");
+                        listOfFailedTools.add(failedToolInfo);
+                   }
+                   return validPartialTrans;
+               }
+           }
+        }
+        return validPartialTrans;
     }
 }
