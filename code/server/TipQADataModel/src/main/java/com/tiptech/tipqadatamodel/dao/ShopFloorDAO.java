@@ -1,4 +1,4 @@
-// LINT_TAG 870DD25C41F94A4FF2A7017EC7830F6F6DF870242CF7BF1325FF1584052324BC
+// LINT_TAG FF6AA7D60902366C8DBA76A9EBDB7BA93A4321E29615AC6B45DA342891878A33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -159,7 +159,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.FACTORY_CODE, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
-        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
+        sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP, \n" );
         sb.append( "G_WORK_ORDERS.PLAN_APPROVAL_STATUS \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 

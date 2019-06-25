@@ -1,4 +1,4 @@
-// LINT_TAG EABD3F27D27F6AD625C5980941B02EC5D2CD75FEC6D4B1C89B219A8C9CB45022
+// LINT_TAG 8C07E667833306C40326E015A8B75B8625647149A5B2FA9F9B9C68A7EB53EC96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1933,7 +1933,7 @@ public class ValidationService {
             ValidationType workOrderValidationType = ValidationType.fromString(snSetup.getLowerWorkOrderValidate());
             ValidationType inventoryValidationType = ValidationType.fromString(snSetup.getInventoryItemNumberValidate());
 
-            ValidationType shelfLifeExpirValidationType = ValidationType.fromString("L");
+            ValidationType shelfLifeExpirValidationType = ValidationType.fromString(snSetup.getShelfLifeExpireValidate());
             ValidationType shelfLifeWipExpirValidationType = ValidationType.fromString(snSetup.getShelfLifeWipExpireValidate());
             
             debugMessage = new StringBuilder(300);
