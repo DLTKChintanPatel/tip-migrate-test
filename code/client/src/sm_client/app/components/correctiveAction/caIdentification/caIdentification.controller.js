@@ -1,4 +1,4 @@
-// LINT_TAG 6619C33DB8FB27FF0E38DA033513F725AE5E84AB54E909709CD573927D7A04F3
+// LINT_TAG C01BE6C703618D9D93FB0504A46EC8840964A16D0BCE5D5EA26FF0E3E193FA21
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2924,19 +2924,14 @@ class CaIdentificationController extends CorrectiveActionController {
     updateModLinkNumForFindForm (modLinkNum) {
         let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
         dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
-            for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-                if (this.caLinkedDocumentGridData[i].caLinkedDocumentsPk === data.caLinkedDocumentsPk) {
-                    if (!this.caLinkedDocumentModifiedRow) {
-                        this.caLinkedDocumentModified = true;
-                        this.caLinkedDocumentModifiedRow = this.caLinkedDocumentGridData[i];
-                        if (!this.caLinkedDocumentSavedRow) {
-                            this.caLinkedDocumentSavedRow = angular.copy(this.caLinkedDocumentGridData[i]);
-                        }
-                    }
-                    this.caLinkedDocumentGridData[i].modLinkNum = modLinkNum;
-                    break;
+            if (!this.caLinkedDocumentModifiedRow) {
+                this.caLinkedDocumentModified = true;
+                this.caLinkedDocumentModifiedRow = data;
+                if (!this.caLinkedDocumentSavedRow) {
+                    this.caLinkedDocumentSavedRow = angular.copy(data);
                 }
             }
+            data.modLinkNum = modLinkNum;
         });
     }
 

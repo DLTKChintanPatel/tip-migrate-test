@@ -1,4 +1,4 @@
-// LINT_TAG 7699314696C4FFFF68B65888CB8D50E01378AFF21ACD6B30E7596CFFC6EC98DD
+// LINT_TAG 5CCADA42842F225C3EBFF9CC5A8043F972003374D0E1348B1D2B147955AC1D46
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -662,6 +662,7 @@ class ncDiscrepancyController extends NonconformanceController {
     handleCaChange () {
         if ( this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length ) {
             this.caChanged.add( this.scope.currentNumber );
+            this.dataModified();
         }
     }
 
@@ -689,6 +690,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( row && row.caNumber && this.ncLineItem ) {
             this.ncLineItem.canumber = row.caNumber;
             this.caChanged.add( this.scope.currentNumber );
+            this.dataModified();
         }
     }
 
