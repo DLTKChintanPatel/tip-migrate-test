@@ -1,4 +1,4 @@
-// LINT_TAG 56B9C89BBF7712D6029E7FBDA1966FF329946E8693068BCB011E82DFB86B4202
+// LINT_TAG 756A221A8857E124D16AE69F27B66F2CC38BA19BEA0B329C0A5D3C1AE535F81C
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -231,15 +231,24 @@ class mdRoutingController extends masterDataController {
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
         this.copyRoute = angular.copy(this.domain.routingData.routeCode);
+        this.copyRoute.planNumber = null;
+        this.copyRoute.planRevision = null;
         angular.element('#copyRouteCodeModal').modal('show');
     }
 
     saveCopy () {
+        let copyOperationSteps = angular.copy(this.domain.routingData.operationSteps);
+        if (copyOperationSteps != null && copyOperationSteps.length > 0) {
+            copyOperationSteps.forEach(item => {
+                item.planNumber = null;
+                item.planRevision = null;
+            });
+        }
         let params = {
             "businessUnit":   this.userData.businessUnit,
             "isNew":          true,
             "routeCode":      this.copyRoute,
-            "operationSteps": this.domain.routingData.operationSteps,
+            "operationSteps": copyOperationSteps
         };
         this.dataService.saveUpdateRouting( params )
             .then( data => {
