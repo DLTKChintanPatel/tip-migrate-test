@@ -1,4 +1,4 @@
-// LINT_TAG 19AE6E16E1134F6708558257BE840D5E3A36E5A925AF0864900DC4FBD1ED58D
+// LINT_TAG 2DFC7CD03FA56E9A9134D544D7254FE1EBDF414C6E297CC05314C396882C6B00
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -106,11 +106,11 @@ public class ViewAllocationDTO {
         this.siteCode = (String)element[i++];
         this.partNumber = (String)element[i++];
         this.vName = (String)element[i++];
-//        this.operationCode = (String)element[i++];
-//        this.stepOrder = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
-//        i++;
-//        this.stepOrderSub = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
-//        i++;
+        this.operationCode = (String)element[i++];
+        this.stepOrder = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
+        this.stepOrderSub = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        i++;
         this.partDesc = (String)element[i++];
         this.partPlanner = (String)element[i++];
         this.partBuyer = (String)element[i++];
