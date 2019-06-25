@@ -1,4 +1,4 @@
-// LINT_TAG 7188C83039304580218F30FFCFBB4E2390C803460B92FAD27AF73CB662A46DD2
+// LINT_TAG F5F35CFCAC07B6F330CEC5CAB4643A372802C67F912B2EE9CCDF1F1179B4FB14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7667,6 +7667,10 @@ class DataService {
 
     printMaterialLabel(params) {
         return this.doPut("label/printMaterialLabel", params, undefined, { "responseType": 'arraybuffer' });
+    }
+
+    getGtCriteriaReqToolList(params) {
+        return this.doPut("gt/getGtCriteriaReqToolList", params);
     }
 
     printTcmBondingMaterialInfo(params) {

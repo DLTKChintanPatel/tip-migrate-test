@@ -1,16 +1,19 @@
-// LINT_TAG 694E72ED8223533F00776E02435922978A2A8A6DDB8B55BC8BEA1DEA286A9EF8
+// LINT_TAG EF3FC4514E3FCEA3D754A618D4BB03A6E99D9E6E7328E2AEEEBEDC235EC713E
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
 import GridController from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridDoubleClick, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 class SpecificCalibrationListController extends SpecificCalibrationController {
-    constructor ( specificCalibrationDetailService, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'specificCalibrationDetail', dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( specificCalibrationDetailService, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
+        super( 'specificCalibrationDetail', dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService  );
         this.scope = $scope;
+        this.$compile = $compile;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.specificcalibrationdomain = specificcalibrationdomain;
@@ -31,6 +34,26 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         // this.EnableDataCapture = function() {
         //     alert(this.DataCapture);
         // };
+
+        this.toolNumberBtnDisable = {
+            "add":    true,
+            "delete": true,
+            "save":   true,
+            "cancel": true
+        };
+
+        this.searchOnAssetType = "assetNumber";
+        this.searchOnAssetNumber = true;
+        this.searchOnAssetFamily = false;
+        this.requiredToolsEdit = false;
+        this.customEditField = {};
+        this.requiredToolsList = [];
+        this.warningMessage = "";
+
+        this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
+        this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
+        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCalibrationDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -103,6 +126,188 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 self.dataChanged();
             }
         } );
+    }
+
+    getRequiredToolsGridList(critRecord) {
+        let params = {
+            "critSn":       critRecord.critSn,
+            "critCode":     critRecord.critCode,
+            "critRev":      critRecord.critRev,
+            "businessUnit": critRecord.businessUnit
+        };
+        this.specificCalibrationDetailService.getRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.requiredToolsList = res.gtCritRequiredTools ? res.gtCritRequiredTools : [];
+                this.toolNumberBtnDisable.delete = !this.critRecord || this.critRecord.toolNumbersRequired === 'F' || this.requiredToolsList.length == 0;
+            }
+        });
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#assetNumberQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolNum;
+            }).length > 0) {
+                this.showWarningMessage("THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolNum;
+            this.assetRecordType = 'N';
+        }
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRows) {
+        angular.element('#assetFamilyQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolFamily;
+            }).length > 0) {
+                this.showWarningMessage("THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolFamily;
+            this.assetRecordType = 'F';
+        }
+    }
+
+    openSearchOnTypeFindForm(showOrHide) {
+        if (showOrHide == "hideOkay") {
+            if (this.searchOnAssetType == "assetNumber") {
+                angular.element("#assetNumberQuery").modal("show");
+                openAssetNumberFindForm(this, false);
+            } else {
+                angular.element("#assetFamilyQuery").modal("show");
+                openAssetFamilyFindForm(this, false);
+            }
+            angular.element('#assetTypeModal').modal('hide');
+        } else {
+            angular.element('#assetTypeModal').modal(showOrHide);
+        }
+    }
+
+    handleAssetType() {
+        if (this.searchOnAssetType == "assetNumber") {
+            this.searchOnAssetNumber = true;
+            this.searchOnAssetFamily = false;
+        } else if (this.searchOnAssetType == "assetFamily") {
+            this.searchOnAssetFamily = true;
+            this.searchOnAssetNumber = false;
+        }
+    }
+
+    requiredToolsListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.specificCalibrationDetailService.getrequiredToolsGridColumns(this.vari[0]);
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'assetName') {
+                    col.editCellTemplate = (container, options) => {
+                        let template = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
+                        template += `class="form-control input-sm" `;
+                        template += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
+                        template += `</div><div class="col-sm-1 text-center">`;
+                        template += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
+                        template += `</i></div>`;
+                        container.append(self.$compile(template)(self.scope));
+                    };
+                }
+            });
+        };
+
+        gridConfig['editing'] = {
+            "mode": 'column',
+        };
+
+        gridConfig.onRowInserted = (e) => {
+        };
+
+        gridConfig.onRowRemoved = (e) => {
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+        };
+        gridConfig.onRowClick = (e) => {
+            this.reToolsEditRowIndex = e.rowIndex;
+            if (this.critRecord.toolNumbersRequired === 'F') return;
+            if (gridDoubleClick(e)) {
+                this.requiredToolsEdit = true;
+                self.customEditField.assetName = e.data.assetName;
+                e.component.editRow(e.rowIndex);
+                this.toolNumberBtnDisable.add = true;
+                this.toolNumberBtnDisable.delete = true;
+                this.toolNumberBtnDisable.save = false;
+                this.toolNumberBtnDisable.cancel = false;
+                this.dataChanged();
+            }
+        };
+        //**End */
+
+        //Setup the data items
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+
+        return gridConfig;
+    }
+
+    addNewRequiredTool() {
+        this.toolNumberBtnDisable.add = true;
+        this.toolNumberBtnDisable.delete = true;
+        this.toolNumberBtnDisable.save = false;
+        this.toolNumberBtnDisable.cancel = false;
+        this.customEditField.assetName = "";
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.addRow();
+        this.dataChanged();
+    }
+
+    deleteRequiredTool() {
+        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        if (this.requiredToolsList.length == 0) {
+            this.toolNumberBtnDisable.delete = true;
+        }
+        this.dataChanged();
+    }
+
+    saveRequiredToolRecord() {
+        if (!this.requiredToolsEdit) {
+            let NewRecord = {};
+            NewRecord.assetName = this.customEditField.assetName;
+            NewRecord.assetType = this.assetRecordType;
+            NewRecord.saveItem = true;
+            this.requiredToolsList.push(angular.copy(NewRecord));
+            this.customEditField.assetName = '';
+            this.assetRecordType = '';
+            if (this.critRecord.minimumNumberToolsRequired < this.requiredToolsList.length) {
+                this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired + 1;
+            }
+        } else {
+            this.requiredToolsEdit = false;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+            this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
+        }
+        this.cancelEdit();
+    }
+
+    cancelEdit() {
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.cancelEditData();
+        this.toolNumberBtnDisable.add = false;
+        this.toolNumberBtnDisable.delete = false;
+        this.toolNumberBtnDisable.save = true;
+        this.toolNumberBtnDisable.cancel = true;
     }
 
     instTextEdited() {
@@ -187,6 +392,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 $( "#instructionsMemo" ).html( this.critRecord.instText );
             }
             this.updateHeaderInfo( this.critRecord );
+            this.getRequiredToolsGridList(this.critRecord);
+            this.toolNumberBtnDisable.add = !this.critRecord || this.critRecord.toolNumbersRequired === 'F';
         } else {
             this.specificcalibrationdomain.deleteDisable = true;
             this.updateHeaderInfo();
@@ -448,9 +655,17 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
             this.isToolNumberDisable = false;
+            this.toolNumberBtnDisable.add = false;
+            this.toolNumberBtnDisable.delete = false;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
         } else {
             this.critRecord.minimumNumberToolsRequired = 0;
             this.isToolNumberDisable = true;
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
         }
         this.dataChanged();
     }
@@ -567,9 +782,12 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 this.specificcalibrationdomain.modifiedCritRecord = this.critRecord;
                 this.specificcalibrationdomain.modifiedCritRecord.toolNum = this.specificcalibrationdomain.toolNum;
+                this.critRecord.requiredToolsList = this.requiredToolsList;
             } else {
                 this.specificcalibrationdomain.modifiedCritRecord = this.specificcalibrationdomain.modifiedCritRecord ? this.specificcalibrationdomain.modifiedCritRecord : null;
-                this.specificcalibrationdomain.modifiedCritRecord.toolNum = this.specificcalibrationdomain.toolNum ? this.specificcalibrationdomain.toolNum : null;
+                if (this.specificcalibrationdomain.modifiedCritRecord) {
+                    this.specificcalibrationdomain.modifiedCritRecord.toolNum = this.specificcalibrationdomain.toolNum ? this.specificcalibrationdomain.toolNum : null;
+                }
             }
         }
     }

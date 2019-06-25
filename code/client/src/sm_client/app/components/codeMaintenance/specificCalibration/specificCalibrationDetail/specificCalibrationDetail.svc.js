@@ -1,4 +1,4 @@
-// LINT_TAG D6A57D1837555B4296D463CC4179305E159E3F7B48BF723853DC9A49E6A3962A
+// LINT_TAG B99B29D05F227B0600D1DFB2FC313CD7D0ABF0E492E3B1633901CED4BA7F7C66
 'use strict';
 
 class specificCalibrationDetailService {
@@ -6,11 +6,11 @@ class specificCalibrationDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
-    getAqlSampleList(request){
+    getAqlSampleList(request) {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
@@ -20,6 +20,27 @@ class specificCalibrationDetailService {
 
     getSpecificCalibrationHist(request) {
         return this.dataService.getSpecificCalibrationHist(request).then(result => result.data);
+    }
+
+    getrequiredToolsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'assetType',
+                "allowEditing": false,
+                "caption":      lang.ASSET_TYPE
+            }
+        ];
+        return columns;
+    }
+
+    getRequiredToolsGridList(params) {
+        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
     }
 
     getListGridColumns ( lang ) {
@@ -104,9 +125,9 @@ class specificCalibrationDetailService {
             {
                 "alignment": 'center',
                 "dataField": 'measurementType',
-                "caption": lang.ATTRIBUTE_VARIABLE
-             },
-             {
+                "caption":   lang.ATTRIBUTE_VARIABLE
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'units2',
                 "caption":   lang.UNIT_OF_MEASURE
@@ -134,24 +155,24 @@ class specificCalibrationDetailService {
             {
                 "alignment": 'center',
                 "dataField": 'preloadQtyType',
-                "caption": lang.PRELOAD_DATA_CAPTURE_GRID
-             },
-             {
-                 "alignment": 'center',
-                 "dataField": 'toolNumbersRequired',
-                 "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
-             },
-             {
-                 "alignment": 'center',
-                 "dataField": 'minimumNumberToolsRequired',
-                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
-             },
-             {
+                "caption":   lang.PRELOAD_DATA_CAPTURE_GRID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumbersRequired',
+                "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minimumNumberToolsRequired',
+                "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'showMeasurementLimits',
-                "caption": lang.SHOW_MEASUREMENT_LIMITS
-             },
-             {
+                "caption":   lang.SHOW_MEASUREMENT_LIMITS
+            },
+            {
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
                 "caption":   lang.GDT

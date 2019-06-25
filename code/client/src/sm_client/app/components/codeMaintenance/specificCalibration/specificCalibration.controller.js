@@ -1,14 +1,15 @@
-// LINT_TAG 4908A94AB8D8D6358236A5A1F95035193322B361A39CAA7CEA7A7E069C7A4F47
+// LINT_TAG 34DEB6C420D29AA4AE4674DCF7C6247097CB4F814EE690612755C4F5C0ADE66F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class SpecificCalibrationController extends ComponentController {
-    constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
         this.domain = specificcalibrationdomain;
         this.specificCalibrationService = specificCalibrationService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
@@ -20,6 +21,10 @@ class SpecificCalibrationController extends ComponentController {
         }
 
         this.getIpSetup();
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     getIpSetup () {
