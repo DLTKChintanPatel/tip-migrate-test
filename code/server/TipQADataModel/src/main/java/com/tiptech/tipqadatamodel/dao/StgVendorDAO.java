@@ -34,6 +34,8 @@ public class StgVendorDAO {
     @Autowired
     private AgentLog agentLog;
 
+    
+
     public List<StgVendor> getVendors(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgVendor.class);

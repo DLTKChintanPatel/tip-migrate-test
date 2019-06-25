@@ -110,57 +110,6 @@ public class StgPoLineDAO {
         return poLineItem;
     }
 
-    //Po line shipments
-
-//    public List<StgPoLineShipment> getPoLineShipments(String businessUnit) {
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(StgPoLineShipment.class);
-//        cr.add(Restrictions.eq("businessUnit", businessUnit));
-//        cr.add(Restrictions.eq("rStatus", "A"));
-//        String transType[] = {"A", "U", "D"};
-//        cr.add(Restrictions.in("transType", transType));
-//        List<StgPoLineShipment> response = (List<StgPoLineShipment>) cr.list();
-//        return  response;
-//    }
-
-//    public Boolean savePoLineShipment(StgPoLineShipment poLineShipment, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
-//        Boolean response = false;
-//        Transaction tx = null;
-//        Session session = sessionFactory.openSession();
-//
-//        try {
-//            validatePoLineShipment(poLineShipment, logId, agentInfo);
-//            if (poLineShipment.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
-//
-//                if (isNewRecord) {
-//                    session.save(poLineShipment);
-//                }
-//                else{
-//                    session.update(poLineShipment);
-//                }
-//
-//                tx.commit();
-//                session.close();
-//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-//                        "Saved Po Line Shipment: " + poLineShipment.getPoNumber());
-//            }
-//            response = true;
-//        }
-//        catch (Exception e) {
-//            poLineShipment.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-//            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-//                    "Saved Po Line Shipment: " + poLineShipment.getPoNumber() + "; Exception: " + e.getMessage());
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            session.close();
-//            throw e;
-//
-//        }
-//        return response;
-//    }
 
     public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber,long poLine,long releaseNum) {
         Session session = sessionFactory.getCurrentSession();
@@ -195,10 +144,9 @@ public class StgPoLineDAO {
                 if (isNewRecord) {
                     session.save(stgClauseCode);
                 } else {
-                    session.save(stgClauseCode);
+                    session.update(stgClauseCode);
                 }
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Stg Clause Code: " + stgClauseCode.getClauseCode());
             }
@@ -213,6 +161,9 @@ public class StgPoLineDAO {
             }
             session.close();
             throw e;
+        }
+        finally {
+            session.close();
         }
         return  response;
     }
@@ -230,10 +181,9 @@ public class StgPoLineDAO {
                 if (isNewRecord) {
                     session.save(stgPoLineItemClause);
                 } else {
-                    session.save(stgPoLineItemClause);
+                    session.update(stgPoLineItemClause);
                 }
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getClauseCode());
             }
@@ -246,8 +196,10 @@ public class StgPoLineDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        }
+        finally {
+            session.clear();
         }
         return  response;
     }
@@ -291,20 +243,22 @@ public class StgPoLineDAO {
         return response;
     }
 
-    RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, String clauseCode ) {
+    RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr  = session.createCriteria(GCauseCodes.class);
+        Criteria cr  = session.createCriteria(RiPoLineItemClause.class);
         cr.add(Restrictions.eq("businessUnit",businessUnit));
         cr.add(Restrictions.eq("clauseCode",clauseCode));
         cr.add(Restrictions.eq("poNumber",poNumber));
+        cr.add(Restrictions.eq("poLine", poLine));
 
         RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
         if(Objects.isNull(riPoLineItemClause)) {
             riPoLineItemClause = new RiPoLineItemClause();
-           // riPoLineItemClause.setR("A");
+            // riPoLineItemClause.setR("A");
             riPoLineItemClause.setClauseCode(clauseCode);
             riPoLineItemClause.setBusinessUnit(businessUnit);
             riPoLineItemClause.setPoNumber(poNumber);
+            riPoLineItemClause.setPoLine(poLine);
         }
         return riPoLineItemClause;
     }
@@ -313,21 +267,21 @@ public class StgPoLineDAO {
     private void validatePoLine(StgPoLineItem poLine, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
             poLine.setPoNumber(poLine.validate("PO_NUMBER", poLine.getPoNumber(), 20, true, logId, agentInfo, agentLog));
             poLine.setBusinessUnit(poLine.validate("BUSINESS_UNIT", poLine.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-            poLine.setPartNumber(poLine.validate("PART_NUMBER", poLine.getPartNumber(), 8, false, logId, agentInfo, agentLog));
-            poLine.setPartRevision(poLine.validate("PART_REVISION", poLine.getPartRevision(), 8, false, logId, agentInfo, agentLog));
-            poLine.setSupplier(poLine.validate("SUPPLIER", poLine.getSupplier(), 8, false, logId, agentInfo, agentLog));
-            poLine.setSiteCode(poLine.validate("SITE_CODE", poLine.getSiteCode(), 50, false, logId, agentInfo, agentLog));
-            poLine.setSupplierPartNumber(poLine.validate("SUPPLIER_PART_NUMBER", poLine.getSupplierPartNumber(), 10, false, logId, agentInfo, agentLog));
-            poLine.setPoLineStatus(poLine.validate("PO_LINE_STATUS", poLine.getPoLineStatus(), 30, true, logId, agentInfo, agentLog));
-            poLine.setInspRequired(poLine.validate("INSP_REQUIRED", poLine.getInspRequired(), 15, false, logId, agentInfo, agentLog));
-            poLine.setPurchaseType(poLine.validate("PURCHASE_TYPE", poLine.getPurchaseType(), 50, false, logId, agentInfo, agentLog));
-            poLine.setMfgPartNumber(poLine.validate("MFG_PART_NUMBER", poLine.getMfgPartNumber(), 1, true, logId, agentInfo, agentLog));
-            poLine.setContractHeader(poLine.validate("CONTRACT_HEADER", poLine.getContractHeader(), 1, false, logId, agentInfo, agentLog));
-            poLine.setPriorityRating(poLine.validate("PRIORITY_RATING", poLine.getPriorityRating(), 1, false, logId, agentInfo, agentLog));
-            poLine.setrStatus(poLine.validate("R_STATUS", poLine.getrStatus(), 50, false, logId, agentInfo, agentLog));
-            poLine.setTransType(poLine.validate("TRANS_TYPE", poLine.getTransType(), 40, false, logId, agentInfo, agentLog));
-            poLine.setHostMrpType(poLine.validate("HOST_MRP_TYPE", poLine.getHostMrpType(), 30, false, logId, agentInfo, agentLog));
-            poLine.setHostOrganization(poLine.validate("HOST_ORGANIZATION", poLine.getHostOrganization(), 1, true, logId, agentInfo, agentLog));
+            poLine.setPartNumber(poLine.validate("PART_NUMBER", poLine.getPartNumber(), 50, false, logId, agentInfo, agentLog));
+            poLine.setPartRevision(poLine.validate("PART_REVISION", poLine.getPartRevision(), 10, false, logId, agentInfo, agentLog));
+            poLine.setSupplier(poLine.validate("SUPPLIER", poLine.getSupplier(), 30, true, logId, agentInfo, agentLog));
+            poLine.setSiteCode(poLine.validate("SITE_CODE", poLine.getSiteCode(), 15, false, logId, agentInfo, agentLog));
+            poLine.setSupplierPartNumber(poLine.validate("SUPPLIER_PART_NUMBER", poLine.getSupplierPartNumber(), 50, false, logId, agentInfo, agentLog));
+            poLine.setPoLineStatus(poLine.validate("PO_LINE_STATUS", poLine.getPoLineStatus(), 1, true, logId, agentInfo, agentLog));
+            poLine.setInspRequired(poLine.validate("INSP_REQUIRED", poLine.getInspRequired(), 1, false, logId, agentInfo, agentLog));
+            poLine.setPurchaseType(poLine.validate("PURCHASE_TYPE", poLine.getPurchaseType(), 1, false, logId, agentInfo, agentLog));
+            poLine.setMfgPartNumber(poLine.validate("MFG_PART_NUMBER", poLine.getMfgPartNumber(), 50, false, logId, agentInfo, agentLog));
+            poLine.setContractHeader(poLine.validate("CONTRACT_HEADER", poLine.getContractHeader(), 40, false, logId, agentInfo, agentLog));
+            poLine.setPriorityRating(poLine.validate("PRIORITY_RATING", poLine.getPriorityRating(), 30, false, logId, agentInfo, agentLog));
+            poLine.setrStatus(poLine.validate("R_STATUS", poLine.getrStatus(), 1, true, logId, agentInfo, agentLog));
+            poLine.setTransType(poLine.validate("TRANS_TYPE", poLine.getTransType(), 1, true, logId, agentInfo, agentLog));
+            poLine.setHostMrpType(poLine.validate("HOST_MRP_TYPE", poLine.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
+            poLine.setHostOrganization(poLine.validate("HOST_ORGANIZATION", poLine.getHostOrganization(), 10, true, logId, agentInfo, agentLog));
 
     }
 

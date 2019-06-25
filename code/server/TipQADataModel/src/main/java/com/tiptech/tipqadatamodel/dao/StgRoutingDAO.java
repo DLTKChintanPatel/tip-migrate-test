@@ -131,8 +131,39 @@ public class StgRoutingDAO {
         return RouteStepList;
     }
     
-    public void validateRouting(StgRouting stgRouting, long logId, AgentInfoDTO agentInfo) {
-        // pass
+    public void validateRouting(StgRouting stgRouting, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        stgRouting.setRouteCode(stgRouting.validate("ROUTE_CODE", stgRouting.getRouteCode(), 32, true, logId, agentInfo, agentLog));
+        stgRouting.setOperationCode(stgRouting.validate("OPERATION_CODE", stgRouting.getOperationCode(), 15, true, logId, agentInfo, agentLog));
+        stgRouting.setBusinessUnit(stgRouting.validate("BUSINESS_UNIT", stgRouting.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        stgRouting.setrStatus(stgRouting.validate("R_STATUS", stgRouting.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        stgRouting.setTransType(stgRouting.validate("TRANS_TYPE", stgRouting.getTransType(), 1, true, logId, agentInfo, agentLog));
+        stgRouting.setWorkOrder(stgRouting.validate("WORK_ORDER", stgRouting.getWorkOrder(), 50, false, logId, agentInfo, agentLog));
+        stgRouting.setMrpRouteRev(stgRouting.validate("MRP_ROUTE_REV", stgRouting.getMrpRouteRev(), 6, false, logId, agentInfo, agentLog));
+        stgRouting.setRouteDesc(stgRouting.validate("ROUTE_DESC", stgRouting.getRouteDesc(), 60, false, logId, agentInfo, agentLog));
+        stgRouting.setSupersedePrev(stgRouting.validate("SUPERSEDE_PREV", stgRouting.getSupersedePrev(), 1, true, logId, agentInfo, agentLog));
+        stgRouting.setOperationDesc(stgRouting.validate("OPERATION_DESC", stgRouting.getOperationDesc(), 60, false, logId, agentInfo, agentLog));
+        stgRouting.setOperationRemarks(stgRouting.validate("OPERATION_REMARKS", stgRouting.getOperationRemarks(), 255, false, logId, agentInfo, agentLog));
+        stgRouting.setWorkCenter(stgRouting.validate("WORK_CENTER", stgRouting.getWorkCenter(), 30, false, logId, agentInfo, agentLog));
+        stgRouting.setOperationStatus(stgRouting.validate("OPERATION_STATUS", stgRouting.getOperationStatus(), 10, false, logId, agentInfo, agentLog));
+        stgRouting.setDeptCode(stgRouting.validate("DEPT_CODE", stgRouting.getDeptCode(), 20, false, logId, agentInfo, agentLog));
+        stgRouting.setReworkType(stgRouting.validate("REWORK_TYPE", stgRouting.getReworkType(), 1, false, logId, agentInfo, agentLog));
+        stgRouting.setProcessCode(stgRouting.validate("PROCESS_CODE", stgRouting.getProcessCode(), 20, false, logId, agentInfo, agentLog));
+        stgRouting.setToolNum(stgRouting.validate("TOOL_NUM", stgRouting.getToolNum(), 32, false, logId, agentInfo, agentLog));
+        stgRouting.setPriorityOverrideType(stgRouting.validate("PRIORITY_OVERRIDE_TYPE", stgRouting.getPriorityOverrideType(), 1, false, logId, agentInfo, agentLog));
+        stgRouting.setSkillLevel(stgRouting.validate("SKILL_LEVEL", stgRouting.getSkillLevel(), 10, false, logId, agentInfo, agentLog));
+        stgRouting.setLaunchExternalType(stgRouting.validate("LAUNCH_EXTERNAL_TYPE", stgRouting.getLaunchExternalType(), 1, true, logId, agentInfo, agentLog));
+        stgRouting.setWhoModified(stgRouting.validate("WHO_MODIFIED", stgRouting.getWhoModified(), 8, false, logId, agentInfo, agentLog));
+        stgRouting.setStepOrderDesc(stgRouting.validate("STEP_ORDER_DESC", stgRouting.getStepOrderDesc(), 60, false, logId, agentInfo, agentLog));
+        stgRouting.setAltOperation(stgRouting.validate("ALT_OPERATION", stgRouting.getAltOperation(), 1, true, logId, agentInfo, agentLog));
+        stgRouting.setOpControlInspection(stgRouting.validate("OP_CONTROL_INSPECTION", stgRouting.getOpControlInspection(), 1, false, logId, agentInfo, agentLog));
+        stgRouting.setOpControlManufacturing(stgRouting.validate("OP_CONTROL_MANUFACTURING", stgRouting.getOpControlManufacturing(), 1, false, logId, agentInfo, agentLog));
+        stgRouting.setOpControlOsp(stgRouting.validate("OP_CONTROL_OSP", stgRouting.getOpControlOsp(), 1, false, logId, agentInfo, agentLog));
+        stgRouting.setTypeRecord(stgRouting.validate("TYPE_RECORD", stgRouting.getTypeRecord(), 10, false, logId, agentInfo, agentLog));
+        stgRouting.setRouteReleased(stgRouting.validate("ROUTE_RELEASED", stgRouting.getRouteReleased(), 1, true, logId, agentInfo, agentLog));
+        stgRouting.setRouteType(stgRouting.validate("ROUTE_TYPE", stgRouting.getRouteType(), 1, true, logId, agentInfo, agentLog));
+        stgRouting.setAlternate(stgRouting.validate("ALTERNATE", stgRouting.getAlternate(), 10, false, logId, agentInfo, agentLog));
+        stgRouting.setHostMrpType(stgRouting.validate("HOST_MRP_TYPE", stgRouting.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
+        stgRouting.setHostOrganization(stgRouting.validate("HOST_ORGANIZATION", stgRouting.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
 
     

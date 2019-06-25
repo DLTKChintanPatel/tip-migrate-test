@@ -28,6 +28,7 @@ public class StgPoLineItem extends StgMasterBase{
     private Clob purchaseHeaderText;
     private Clob purchaseText;
 
+
     public Clob getPurchaseHeaderText() {
         return purchaseHeaderText;
     }
