@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -107,6 +109,13 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private ProjectDAO projectDAO;
+    
+    @Autowired
+    private RepairOrderDAO repairOrderDAO;
+    
+    @Autowired
+    private StgRepairOrderDAO stgRepairOrderDAO;
+    
     @Autowired
     private StgItemMasterDAO stgItemMasterDAO;
 
@@ -129,6 +138,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private GRepairOrdersDAO gRepairOrderDAO;
 
     @Autowired
     private StgVendorDAO stgVendorDAO;
@@ -342,6 +354,56 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage());
+        }
+        return response;
+    }
+    
+     public Boolean processAgentRepairOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder");
+            //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
+            List<StgRepairOrder> stgRepairOrders = stgRepairOrderDAO.getRepairOrders(businessUnit);
+            for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "RepairOrder record: " + stgRepairOrder.getRepairNumber());
+                GRepairOrders repairOrder = stgRepairOrderDAO.getRepairOrder(businessUnit, stgRepairOrder.getRepairNumber());
+                Boolean newRecord = !(repairOrder.getGRepairOrdersPk() > 0L);
+                if ("A".equals(repairOrder.getRStatus())) {
+                    /** transType -
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
+                    if ("D".equals(stgRepairOrder.getTransType()) && !newRecord) {
+                        repairOrder.setRStatus("I");  //Inactivate the commodity in main table
+                    }
+
+//                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgRepairOrder.getCommDesc()) && !(stgRepairOrder.getCommDesc().equals(repairOrder.getCommDesc())))) {
+//                        repairOrder.setCommDesc(stgRepairOrder.getCommDesc());
+//                    }
+
+//                    repairOrder.setHostLastImportDate(stgRepairOrder.getHostLastImportDate());
+//                    repairOrder.setHostMrpType(stgRepairOrder.getHostMrpType());
+//                    repairOrder.setHostOrganization(stgRepairOrder.getHostOrganization());
+//                    repairOrder.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+//                    repairOrder.setDateModified(dateUtils.getDateTime());
+
+
+                    copyProperties(stgRepairOrder, repairOrder, getNullPropertyNames(stgRepairOrder));
+
+                    Boolean saveResult = repairOrderDAO.updateSaveRepairOrder(repairOrder, newRecord);
+
+                    stgRepairOrder.setrStatus(saveResult ? "C" : "E");
+                    stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, false, logId, agentInfo);
+                }
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage());
         }
         return response;
     }

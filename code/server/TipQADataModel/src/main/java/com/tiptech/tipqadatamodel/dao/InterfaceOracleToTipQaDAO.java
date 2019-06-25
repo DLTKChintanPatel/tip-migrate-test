@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -76,6 +77,9 @@ public class InterfaceOracleToTipQaDAO {
 
     @Autowired
     private StgProjectDAO stgProjectDAO;
+    
+    @Autowired
+    private StgRepairOrderDAO stgRepairOrderDAO;
 
 //    @Autowired
 //    private GProjectTaskDAO gProjectTaskDAO;
@@ -1634,6 +1638,97 @@ public class InterfaceOracleToTipQaDAO {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
+        }
+        return response;
+    }
+    
+    public Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder");
+
+
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_REPAIR_ORDER_V ");
+            //sql.append("where upper(PROJECT_CATEGORY_SET) = :projectCategorySet ");
+            if (!isNull(lastRan)) {
+                sql.append("where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+            //Date hostRecordDateSets = null;
+            Date currentDate = null;
+
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    //@TODO add filter
+                    //query.setParameter("categorySetName", agentOptions.project);  //"PURCHASING"
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostRepairOrders = query.list();
+                     for (Object[] queryResult : hostRepairOrders) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "repairOrder record: ");
+                        
+                        Date hostRecordDate = (Date)queryResult[0];
+ 
+                        StgRepairOrder stgRepairOrder = new StgRepairOrder();                    
+                        stgRepairOrder.setRepairNumber((String)queryResult[10]);
+                        stgRepairOrder.setWorkOrder((String)queryResult[5]);
+                        stgRepairOrder.setPartNumber((String)queryResult[15]);
+                        stgRepairOrder.setPartRevision((String)queryResult[16]);
+                        stgRepairOrder.setSerialNumber((String)queryResult[17]);
+                        stgRepairOrder.setProblemDescription((String)queryResult[18]);
+                        stgRepairOrder.setCustomerNumber((String)queryResult[19]);
+                        stgRepairOrder.setServiceRequestNumber((String)queryResult[20]);
+                        stgRepairOrder.setRequestType((String)queryResult[21]);
+                        stgRepairOrder.setDateCreated((Date)queryResult[22]);
+                        stgRepairOrder.setDateClosed((Date)queryResult[23]);
+                        stgRepairOrder.setResolveByDate((Date)queryResult[24]);
+                        stgRepairOrder.setPromiseDate((Date)queryResult[25]);
+                        stgRepairOrder.setQuantity((Long)queryResult[26]);
+                        stgRepairOrder.setUnitOfMeasure((String)queryResult[27]);
+                        stgRepairOrder.setQuantityRcvd((Long)queryResult[28]);
+                        stgRepairOrder.setQuantityShipped((Long)queryResult[29]);
+                        stgRepairOrder.setQuantityInWip((Long)queryResult[30]);
+                        
+                        stgRepairOrder.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgRepairOrder.setTransType((String)queryResult[1]);
+                        stgRepairOrder.setrStatus("A");
+                        stgRepairOrder.setHostLastImportDate(dateUtils.getDateTime());
+                        stgRepairOrder.setHostOrganization(queryResult[1].toString());
+                        stgRepairOrder.setHostMrpType(agentInfo.getMrpType());
+                        stgRepairOrder.setHostLastModifiedDate(hostRecordDate);
+
+                        response = stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, true, logId, agentInfo);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceOracleToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage());
         }
         return response;
     }

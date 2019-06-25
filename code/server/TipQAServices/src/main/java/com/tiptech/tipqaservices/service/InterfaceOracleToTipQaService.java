@@ -96,6 +96,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             case PO_LINE:
                 response = processAgentPoLine(agentInfo);
                 break;
+            case REPAIR_ORDER:
+                response = processAgentRepairOrder(agentInfo);
+                break;
 
             default:
                 logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
@@ -200,7 +203,24 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface to staging");
         }    
         catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentContract Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentProject Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        
+        return response;
+    }
+    
+    private Boolean processAgentRepairOrder(AgentInfoDTO agentInfo) throws Exception {
+        
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started RepairOrder interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentProject(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed RepairOrder interface to staging");
+        }    
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentRepairOrder Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
         
