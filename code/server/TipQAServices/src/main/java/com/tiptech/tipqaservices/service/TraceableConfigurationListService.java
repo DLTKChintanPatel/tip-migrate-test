@@ -1,4 +1,4 @@
-// LINT_TAG 4F57CFCF21791E0972D6142AA7B3C8F05E6DE7B9162287D65174B46B374419F6
+// LINT_TAG A49A6F039111124D426A83D2E5245F045830D318B7CB169BCD6806CF03CA956
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -64,6 +64,7 @@ import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
+import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
@@ -122,17 +123,23 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service(value = "TraceableConfigurationListService")
 @Scope("singleton")
 public class TraceableConfigurationListService {
 
     final static Logger logger = LogManager.getLogger(TraceableConfigurationListService.class);
-
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -500,6 +507,68 @@ public class TraceableConfigurationListService {
 //        }
 
         return response;
+    }
+    
+    @Transactional
+    public TcBOMLowerResponseDTO getTraceableBOMDrilldown(TcBOMDrilldownRequestDTO request) {
+        TcBOMLowerResponseDTO response = new TcBOMLowerResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
+        GWorkOrders workOrder = null;
+        if(!isNull(request.getWorkOrder())) {
+            workOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
+        }
+        List<SnBomUpper> bomUpperLevelList;
+        List<SnBomLower> bomUnfilteredLowerLevelList = new ArrayList<>();
+        List<SnBomLower> bomLowerLevelList = new ArrayList<>();
+        if (!isNullorEmpty(request.getWorkOrder())) {
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, null, null, request.getWorkOrder(), request.getBusinessUnit());
+        } else if (!isNullorEmpty(request.getPartRev())) {
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), request.getPartRev(), "N/A", request.getBusinessUnit());
+        } else {
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), "N/A", "N/A", request.getBusinessUnit());
+        }
+        for (SnBomUpper upper : bomUpperLevelList) {
+            getTraceableBOMLowerAtDepth(session, upper.getUlsn(), upper.getUlRev(), request.getBusinessUnit(), bomUnfilteredLowerLevelList, 0);
+        }
+        for (SnBomLower lower : bomUnfilteredLowerLevelList) {
+            if((!isNull(request.getCompPartNumber()) && request.getCompPartNumber().equals(lower.getLlPartNumber()) && isNull(request.getReferenceDesignator())) ||
+                    (!isNull(request.getReferenceDesignator()) && request.getReferenceDesignator().equals(lower.getLlRefDesignator()) && isNull(request.getCompPartNumber())) ||
+                    (!isNull(request.getCompPartNumber()) && !isNull(request.getReferenceDesignator()) && request.getCompPartNumber().equals(lower.getLlPartNumber()) && request.getReferenceDesignator().equals(lower.getLlRefDesignator()))) {
+                if (!isNull(workOrder) && "T".equals(snSetup.getUseEffDateToCreateConfig())) {
+                    if( "R".equals(snSetup.getWoConfigEffDate())) {
+                        if ((isNull(lower.getLlEffectStartDate()) || (lower.getLlEffectStartDate().compareTo(workOrder.getJobdate()) <= 0)) &&
+                            (isNull(lower.getLlEffectEndDate()) || ((lower.getLlEffectEndDate().compareTo(workOrder.getJobdate()) >= 0)))) {
+                            bomLowerLevelList.add(lower);
+                        }
+                    } else if("E".equals(snSetup.getWoConfigEffDate())) {
+                        if ((isNull(lower.getLlEffectStartDate()) || (lower.getLlEffectStartDate().compareTo(workOrder.getConfigEffDate()) <= 0)) &&
+                            (isNull(lower.getLlEffectEndDate()) || ((lower.getLlEffectEndDate().compareTo(workOrder.getConfigEffDate()) >= 0)))) {
+                            bomLowerLevelList.add(lower);
+                        }
+                    } else {
+                        bomLowerLevelList.add(lower);
+                    }
+                } else {
+                    bomLowerLevelList.add(lower);
+                }
+            }
+        }
+        response.setSnBOMLowerList(bomLowerLevelList);
+        return response;
+    }
+    
+    public void getTraceableBOMLowerAtDepth(Session session, long ulsn, BigDecimal ulRev, String businessUnit, List<SnBomLower> bomLowerLevelList, long depth) {
+        List<SnBomLower> lowers = itemDAO.getsnBomLowerList(session, businessUnit, ulsn, ulRev);
+        bomLowerLevelList.addAll(lowers);
+        if(depth < 4) {
+            for(SnBomLower lower : lowers) {
+                List<SnBomUpper> uppers = itemDAO.getBomUpperLevelListSpecific(session, lower.getLlPartNumber(), lower.getLlPnRev(), null, businessUnit);
+                for(SnBomUpper upper : uppers) {
+                    getTraceableBOMLowerAtDepth(session, upper.getUlsn(), upper.getUlRev(), businessUnit, bomLowerLevelList, depth + 1);
+                }
+            }
+        }
     }
 
     public TcBOMLowerResponseDTO getTraceableBOMLower(TcBOMLowerRequestDTO request) {
