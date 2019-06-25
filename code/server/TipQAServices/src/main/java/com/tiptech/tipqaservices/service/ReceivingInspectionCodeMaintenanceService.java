@@ -1,4 +1,4 @@
-// LINT_TAG 63023A9C324642E0C59A02081B41B16C09F6E22BD48B332419170826C6E9A46
+// LINT_TAG E3AFF6A3B5A9ACD861351767F15E0917094822855381043701957B73114C161
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,6 +330,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiSetup riSetup = riSetupDao.getSiConfig(requestData.getBusinessUnit());
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
             riCriteria.setWhoModified(userInfo.getLoginId());
+            if(riCriteria.getInstMtsn() == null){
+                riCriteria.setInstMtsn(0L);
+            }
             if("F".equals(riSetup.getReqCritApproval()) || (!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T"))){
                 riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
                 riCriteria.setCritStatus("A");
