@@ -1,4 +1,4 @@
-// LINT_TAG 7B71EE1F0E3F5C891F70CC01D1224CD2742ABDBF1260201FEE0AE6E8D1A92DD5
+// LINT_TAG 9184D0AC284E83C5ECC6CCD0A327E714A71C70C6741D3AF03262707E4913C870
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -37,6 +37,7 @@ class NcIdentificationController extends NonconformanceController {
 
         //if redirected from an nc-link
         let url = new URL(window.location.href);
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
         if (url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
             if (ncsn && !this.domain.ignoreUrl) {
@@ -57,7 +58,7 @@ class NcIdentificationController extends NonconformanceController {
                 // url.searchParams.delete("state");
                 // url.searchParams.delete("businessUnit");
                 // window.location.href = url;
-                
+
                 // $location.url($location.path());
 
                 // $location.search({});
@@ -1166,7 +1167,7 @@ class NcIdentificationController extends NonconformanceController {
                     // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                     //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
                     //     angular.element('#warningMessNcIdent').modal('show');
-                    // } else 
+                    // } else
                     if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
                         this.assignSerial();
                     } else {
@@ -1387,6 +1388,7 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.disOkRemoveSerialBtn = false;
             }
+            this.numberOfSn = this.traceBySerialGridData.length;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -3025,6 +3027,21 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
+        {
+            "id":                      "splitFromNc",
+            "elementType":             "input",
+            "displayLabelID":          "SPLIT_FROM_NC_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "splitFromNc",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        }
         ];
     }
 
@@ -3833,6 +3850,7 @@ class NcIdentificationController extends NonconformanceController {
                     // this.saveData();
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
                     }
                     doLogout = false;
                     break;

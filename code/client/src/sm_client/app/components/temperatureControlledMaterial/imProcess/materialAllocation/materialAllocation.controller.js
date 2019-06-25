@@ -1,4 +1,4 @@
-// LINT_TAG 405525CF7E708868524306422C35AB6BBE542B9F929AD60968279F139FA0F281
+// LINT_TAG 7248499B0447ED012550CBA35A6CD51129813DDCE7476ADCBDEDA4646EA44459
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -255,6 +255,9 @@ class MaterialAllocationController extends ComponentController {
     }
 
     getLowerGridDataList() {
+        if (!this.domain.currentUpperSelectedRecord || !this.domain.currentUpperSelectedRecord.workOrder) {
+            return;
+        }
         let params = {
             "workOrder":    this.domain.currentUpperSelectedRecord.workOrder,
             "businessUnit": this.userData.businessUnit

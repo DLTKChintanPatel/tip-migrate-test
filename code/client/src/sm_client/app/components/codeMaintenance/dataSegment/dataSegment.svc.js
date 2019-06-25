@@ -1,4 +1,4 @@
-// LINT_TAG 9EF6475942A99AFCE770AC63BB62F6F7BF2009556C4CDBAE4BB2F0838525258A
+// LINT_TAG F8CBB24DC26A2CC02050975121F9123D728F20EED8FBF26103CD4A9143D3007D
 'use strict';
 
 class DataSegmentService {
@@ -32,10 +32,10 @@ class DataSegmentService {
             { "id": 'sectionHeader', "name": lang.SECTION_HEADER },
             { "id": 'radiogroup', "name": lang.RADIO_SELECT },
             { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY }
-        ]
+        ];
         return elementTypes;
     }
-    
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataSegmentService( dataService );

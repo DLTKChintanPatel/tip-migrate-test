@@ -1,4 +1,4 @@
-// LINT_TAG 94239F0334702635BE724AE96C91A18785CAB3D0D6BF4EAD904780E2F216A5A8
+// LINT_TAG 2EB81F7C7366D6A618A226A94478F86BB28215DA866A98E45CE5D4301589738E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1049,6 +1049,23 @@ class AuditProcessController extends ComponentController {
                     this.isCustomElementUpdated = false;
                 }
             });
+        }
+    }
+
+    canClickDone() {
+        if (this.domain.stateToReturn) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    onDoneClick() {
+        if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.$state.go(stateToGo, params);
+            this.domain.stateToReturn = null;
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5D4FD6F2E002B4E3B0895156E53C56D7A8D53980190AEEB9F7ED58FFE72FEDA8
+// LINT_TAG 1B77181F5A282690C3B2BA5BE74D98ACE13F4979AF629FCA93551C5243B03F5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2569,6 +2569,14 @@ class DataService {
 
     getNcRecord(params) {
         return this.doPut('nc/get', params);
+    }
+
+    splitNcTraceable(params) {
+        return this.doPut('nc/splitTraceable', params);
+    }
+
+    splitNcLetter(params) {
+        return this.doPut('nc/splitLetter', params);
     }
 
     getNcActionHistoryList(params) {
@@ -7532,6 +7540,10 @@ class DataService {
 
     uploadIpInspection(params) {
         return this.doPut("ip/uploadIpInspection", params);
+    }
+
+    uploadIpCriteriaResults(params) {
+        return this.doPut("ip/uploadIpCriteriaResults", params);
     }
 
     runOnceAgentBackgroundProcessHostToStg(params) {
