@@ -1,4 +1,4 @@
-// LINT_TAG CA4A296A750F21262C791183E93B4B3BC803072E3CF6F0AA75141626C1B7297B
+// LINT_TAG 1B553A0EEA849183B85F97E9F1C174D5FB8172C0BB5602A2B0EA241E11A7DE26
 'use strict';
 import $log from 'hlog';
 
@@ -413,7 +413,21 @@ class ShopFloorExecutionService {
                         container.css('background-color', '#3693F8');
                     }
                 }
-            }
+            },
+            {
+                "alignment":    'center',
+                "dataType":     'datetime',
+                "allowEditing": userCanEdit,
+                "dataField":    'shelfLifeExpiration',
+                "caption":      lang.SHELF_LIFE_EXPIRATION
+            },
+            {
+                "alignment":    'center',
+                "dataType":     'datetime',
+                "allowEditing": userCanEdit,
+                "dataField":    'shelfLifeWipExpiration',
+                "caption":      lang.SHELF_LIFE_WIP_EXPIRATION
+            },
         ];
         return columns;
     }
