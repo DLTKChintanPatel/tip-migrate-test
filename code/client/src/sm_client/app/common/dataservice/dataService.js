@@ -1,4 +1,4 @@
-// LINT_TAG 5D4FD6F2E002B4E3B0895156E53C56D7A8D53980190AEEB9F7ED58FFE72FEDA8
+// LINT_TAG 87348667921F3BBB23E0FE27B4A65E170ED299A9E173A26162480620F5F1A4E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3974,6 +3974,10 @@ class DataService {
 
     getTraceableBOMUpper(params) {
         return this.doPut('tc/getTraceableBOMUpper', params);
+    }
+
+    getTraceableBOMDrilldown(params) {
+        return this.doPut('tc/getTraceableBOMDrilldown', params);
     }
 
     getTcLowerAudit(params) {

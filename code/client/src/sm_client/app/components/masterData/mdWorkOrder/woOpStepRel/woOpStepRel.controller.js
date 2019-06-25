@@ -1,4 +1,4 @@
-// LINT_TAG C02F2912F0483AA2A0F829567B89CF356422365F4AF64856AA7517AD04A38EC8
+// LINT_TAG FCBF79EC46A44BA9CCD430A6AE25CC10E272E64EE126061EA95B5A7F105B5271
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -534,13 +534,13 @@ class WOOpStepRelController extends MasterDataController {
                     for (var i = 0; i < self.operationCodes.length; i++) {
                         if (self.operationCodes[i].operationCode == args.value) {
                             e.row.data.opcodeRevision = self.operationCodes[i].revision;
-                            e.row.data.fromHost = self.operationCodes[i].opControlFromHost;
+                            // e.row.data.fromHost = self.operationCodes[i].opControlFromHost;
                             e.row.data.opControlInspection = self.operationCodes[i].opControlInspection;
                             e.row.data.opControlManufacturing = self.operationCodes[i].opControlManufacturing;
                             e.row.data.opControlOsp = self.operationCodes[i].opControlOsp;
                             e.row.data.reworkStep = self.operationCodes[i].reworkStep;
-                            e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
-                            e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
+                            // e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
+                            // e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
                             e.row.data.businessUnit = self.operationCodes[i].businessUnit;
                             e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
                         }
