@@ -1,4 +1,4 @@
-// LINT_TAG E271469DB5F124F808A78B145F0497E57288FC6EF42698A379135EED3DF3A5CC
+// LINT_TAG DD6F932963B3B32FDBA490A70339E1A09CAD6A23FBE4D6A7A62FE104BDA5C2AA
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -932,7 +932,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialNum = '';

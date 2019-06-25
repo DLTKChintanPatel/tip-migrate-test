@@ -1,4 +1,4 @@
-// LINT_TAG ED8E1C6ABF701B645D5D2E505349E6408419E7CDEC0A69A657C5C3EB2E49A978
+// LINT_TAG 5A4E248B6FDD33F57077B7462858468C35B7AADC92611CE8C2B8A7D10FE5136D
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -19,7 +19,7 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
 
         this.parentScope = $scope.$parent.$parent.vm;
         this.ipSerialService = ipMaintenanceSerialService;
-        
+
         this.results = null;
         var self = this;
         if ( this.vari ) {
@@ -45,7 +45,6 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
     activate () {
         super.activate();
     }
-
 
     getSerialGridConfig ( lang ) {
         var self = this;
@@ -76,12 +75,10 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                 e.component.selectRowsByIndexes( 0 );
                 if ( e.component.getSelectedRowsData( 0 )[0] ) {
                     e.component.selectRowsByIndexes( 0 );
-                    
                 }
             } else {
                 //e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
             }
-
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -105,15 +102,13 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
     addRemoveSerialNum() {
         //select from workorder serials also need to check ip type for use of model
         this.assignedSerialNumbers = this.domain.inspectDetails.assignedSerialNumbers;
-        if(this.domain.gSerialAssign.length > 0 ){
-            if( this.domain.inspectDetails.ipTypeObj.useSerialFromSn == "T" || this.domain.inspectDetails.ipTypeObj.forceWoSn == "T" ) {
+        if (this.domain.gSerialAssign.length > 0 ) {
+            if ( this.domain.inspectDetails.ipTypeObj.useSerialFromSn == "T" || this.domain.inspectDetails.ipTypeObj.forceWoSn == "T" ) {
                 this.serialNumbers = this.domain.inspectDetails.serialNumbers;
                 angular.element( '#serialAllocationModal' ).modal( 'show' );
-            }
-            else {
+            } else {
                 this.openManualAssign('assign');
             }
-
         } else {
             this.openManualAssign('assign');
         }
@@ -156,9 +151,9 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
         if (serialNumberList.length > 0) {
             for (let i = 0; i < serialNumberList.length; i++) {
                 let srl = {
-                    serialNum: serialNumberList[i],
-                    mrpStatus: "O"
-                }
+                    "serialNum": serialNumberList[i],
+                    "mrpStatus": "O"
+                };
                 this.domain.inspectDetails.serialList.push(srl);
             }
         }
@@ -215,26 +210,26 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
     clearSerialFields() {
         this.timeout(()=>{
             this.serialNumberParams = {
-                lotQty: this.domain.inspectDetails.ipRec.lotQty,
-                partNumber: this.domain.inspectDetails.ipRec.partNumber,
-                numberOfSn: this.domain.inspectDetails.serialList.length,
-                serialPattern: '',
-                startSerialNum: '',
-                endSerialNum: ''
+                "lotQty":         this.domain.inspectDetails.ipRec.lotQty,
+                "partNumber":     this.domain.inspectDetails.ipRec.partNumber,
+                "numberOfSn":     this.domain.inspectDetails.serialList.length,
+                "serialPattern":  '',
+                "startSerialNum": '',
+                "endSerialNum":   ''
             };
-        },0);
+        }, 0);
     }
 
     generateSerialNums() {
         // TODO:
         let params = {
-            "serialPattern": this.serialNumberParams.serialPattern,
+            "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
-            "endingSerial": this.serialNumberParams.endSerialNum,
-            "quantity": this.domain.inspectDetails.ipRec.lotQty,
-            "moduleType": "IP",
-            "checkDupPnSn": "F",
-            "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+            "endingSerial":   this.serialNumberParams.endSerialNum,
+            "quantity":       this.domain.inspectDetails.ipRec.lotQty,
+            "moduleType":     "IP",
+            "checkDupPnSn":   "F",
+            "businessUnit":   this.domain.inspectDetails.ipRec.businessUnit
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {
@@ -244,10 +239,11 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
             if (data.data.message) {
                 this.invalidSerialRange = true;
                 switch (data.data.messageCode) {
-                    case 1:
+                    case 1: {
                         let msg = this.vari[0].SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.data.messageText);
                         break;
+                    }
                     case 2:
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
@@ -265,14 +261,14 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
                 this.rangeGridData = this.rangeGridData.concat(serialsList.map(row => {
                     return {
-                        beginningSn: this.serialNumberParams.endingSerial,
-                        serialNum: row,
+                        "beginningSn": this.serialNumberParams.endingSerial,
+                        "serialNum":   row,
                     };
                 }));
                 this.serialNumberParams.numberOfSn = this.rangeGridData.length;
@@ -281,16 +277,16 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
         });
     }
 
-    manualAssignOkClick(){
-        if( this.rangeGridData.length() <= this.domain.inspectDetails.ipRec.lotQty ) {
+    manualAssignOkClick() {
+        if ( this.rangeGridData.length() <= this.domain.inspectDetails.ipRec.lotQty ) {
             this.valChanged();
             this.domain.inspectDetails.serialList = [];
             if (this.rangeGridData.length > 0) {
                 for (let i = 0; i < this.rangeGridData.length; i++) {
                     let srl = {
-                        serialNum: this.rangeGridData[i].serialNum,
-                        mrpStatus: "O"
-                    }
+                        "serialNum": this.rangeGridData[i].serialNum,
+                        "mrpStatus": "O"
+                    };
                     this.domain.inspectDetails.serialList.push(srl);
                 }
             }
@@ -304,7 +300,6 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
             this.serialNumberParams.numberOfSn = this.rangeGridData.length;
         }
     }
-
 }
 
 export default IpMaintenanceSerialController;

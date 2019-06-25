@@ -1,4 +1,4 @@
-// LINT_TAG ADAD02E8B457A7937A7158ED87CB8CEC77D9FBCF87B359DD4C6C1511CF1139A4
+// LINT_TAG EEFD0265AD4F6480A5F57D57E2AEBA6A2D0DDAD9F968334F0BF3E4B1B557FE22
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -6,7 +6,7 @@ import GridController from '../../../grid/grid.controller';
 let childScope;
 class RISerialNumberController extends ReceivingInspectionController {
     constructor(RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("RISerialNumber", RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout)
+        super("RISerialNumber", RISerialNumberService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -31,14 +31,14 @@ class RISerialNumberController extends ReceivingInspectionController {
     clearSerialFields() {
         this.timeout(()=>{
             this.serialNumberParams = {
-                lotQty: this.domain.currentSelectedRI.lotQty,
-                partNumber: this.domain.currentSelectedRI.partNumber,
-                numberOfSn: this.RISerialData.length,
-                serialPattern: '',
-                startSerialNum: '',
-                endSerialNum: ''
+                "lotQty":         this.domain.currentSelectedRI.lotQty,
+                "partNumber":     this.domain.currentSelectedRI.partNumber,
+                "numberOfSn":     this.RISerialData.length,
+                "serialPattern":  '',
+                "startSerialNum": '',
+                "endSerialNum":   ''
             };
-        },0);
+        }, 0);
     }
 
     clickOK() {
@@ -50,13 +50,13 @@ class RISerialNumberController extends ReceivingInspectionController {
     generateSerialNums() {
         // TODO:
         let params = {
-            "serialPattern": this.serialNumberParams.serialPattern,
+            "serialPattern":  this.serialNumberParams.serialPattern,
             "startingSerial": this.serialNumberParams.startSerialNum,
-            "endingSerial": this.serialNumberParams.endSerialNum,
-            "quantity": this.domain.currentSelectedRI.lotQty,
-            "moduleType": "RI",
-            "checkDupPnSn": this.domain.riSetup.checkDupPnSn,
-            "businessUnit": this.domain.currentSelectedRI.businessUnit
+            "endingSerial":   this.serialNumberParams.endSerialNum,
+            "quantity":       this.domain.currentSelectedRI.lotQty,
+            "moduleType":     "RI",
+            "checkDupPnSn":   this.domain.riSetup.checkDupPnSn,
+            "businessUnit":   this.domain.currentSelectedRI.businessUnit
         };
 
         this.dataService.getSerialNumberRange(params).then(data => {
@@ -66,10 +66,11 @@ class RISerialNumberController extends ReceivingInspectionController {
             if (data.data.message) {
                 this.invalidSerialRange = true;
                 switch (data.data.messageCode) {
-                    case 1:
+                    case 1: {
                         let msg = this.vari[0].SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.data.messageText);
                         break;
+                    }
                     case 2:
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
@@ -96,14 +97,14 @@ class RISerialNumberController extends ReceivingInspectionController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialsList = data.data.serialNumbers;
                 this.RISerialData = this.RISerialData.concat(serialsList.map(row => {
                     return {
-                        beginningSn: row,
-                        endingSn: this.serialNumberParams.endingSerial,
+                        "beginningSn": row,
+                        "endingSn":    this.serialNumberParams.endingSerial,
                     };
                 }));
                 this.serialNumberParams.numberOfSn = this.RISerialData.length;
@@ -158,7 +159,6 @@ class RISerialNumberController extends ReceivingInspectionController {
         }
         return true;
     }
-
 }
 
 export function openRISerialNumberModal() {

@@ -1,4 +1,4 @@
-// LINT_TAG E430FE3F31353136FA36902EBE217E4B18DEF6D9C28EE564DCCA635576062380
+// LINT_TAG CAFAF18D5255E390AF075EE1172D796DED0077430EE274F4472CFC663C7E4C9C
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -97,7 +97,7 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialsList = data.data.serialNumbers;

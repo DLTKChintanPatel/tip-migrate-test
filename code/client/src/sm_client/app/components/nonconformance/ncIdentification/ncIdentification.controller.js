@@ -1,4 +1,4 @@
-// LINT_TAG AAC057A6CB8A8A4AFF8E7437345AE23C794F7AD9A6A9A1CEB826A54E35BBE5CE
+// LINT_TAG 664E8268C4C2869806B03254DE9320639353A89CFB2141AA41ECDA20DEDB777E
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1353,7 +1353,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialNum = '';
