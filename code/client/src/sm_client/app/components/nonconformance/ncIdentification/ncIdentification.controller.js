@@ -1,4 +1,4 @@
-// LINT_TAG DC8B9CAA12B0E8A7BF57FCDB62AB679E4024585D86C73909AFF476231A49924
+// LINT_TAG AAC057A6CB8A8A4AFF8E7437345AE23C794F7AD9A6A9A1CEB826A54E35BBE5CE
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -239,6 +239,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.setNcData(data);
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                        this.domain.setNcType(this.ncType);
                         this.ncRecord = this.ncData.ncRecord;
                         this.setHoldRelData();
                         super.setHeaderInfo( this.ncRecord, this.parentScope );
