@@ -1,13 +1,13 @@
-// LINT_TAG 7755FDAC0788455390917A2BCCB7F18E9FCEA4441755AC928B1A367F8608A3B2
+// LINT_TAG 255DC77437366490A85D06C2F4D148DA028EF6F91F7F5DCC98E7F16E3E46E647
 'use strict';
 import $log from 'hlog';
-import FactoryCodeController from '../factoryCode.controller'
+import FactoryCodeController from '../factoryCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class FactoryCodeListController extends FactoryCodeController {
     constructor(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
-        super(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope)
+        super(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -18,14 +18,14 @@ class FactoryCodeListController extends FactoryCodeController {
         this.domain = factorycodedomain;
 
         this.gridListContainer = this.enums.FACTORY_CODE_LIST_GRID_CONTAINER;
-        debugger;
+
         this.gridListGenericName = this.enums.FACTORY_CODE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -35,10 +35,9 @@ class FactoryCodeListController extends FactoryCodeController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -52,14 +51,14 @@ class FactoryCodeListController extends FactoryCodeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -67,14 +66,14 @@ class FactoryCodeListController extends FactoryCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -87,81 +86,80 @@ class FactoryCodeListController extends FactoryCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'factoryCode',
-               caption: lang.FACTORY_CODE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'factoryDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+            {
+                "alignment": 'center',
+                "dataField": 'factoryDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToAm',
+                "caption":            lang.APPLIES_TO_AM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCa',
+                "caption":            lang.APPLIES_TO_CA,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
                 },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'appliesToDm',
-                caption: lang.APPLIES_TO_DM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true)? true: false;
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToDm',
+                "caption":            lang.APPLIES_TO_DM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true) ? true : false;
                     return cellvalue;
                 },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToIp',
+                "caption":            lang.APPLIES_TO_IP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
                 },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToNc',
+                "caption":            lang.APPLIES_TO_NC,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
                 },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToRi',
+                "caption":            lang.APPLIES_TO_RI,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
                     return cellvalue;
                 },
-            }, 
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default FactoryCodeListController;
