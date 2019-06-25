@@ -1579,7 +1579,7 @@ CH_MEDWATCH_A_REPORT=CH Medwatch 3500A Report
 D7_EFFECTIVENESS_COMMENTS=D7 Effectiveness Comments
 MISSING_MACHINE_CODE=Please enter an Machine Code before continuing.
 SECURITY_ACCESS_TO_TM=Security Access To TM
-PLEASE_ENTER_DATE_OF_EXPECTED_RETURN=Please enter a Date of Expected Return 
+PLEASE_ENTER_DATE_OF_EXPECTED_RETURN=Please enter a Date of Expected Return
 DATE_LAST_SKIP=Date Last Skipped
 OPEN_NC_EXIST_FOR_INSPECTION=Open Nonconformance exist for the following Serial Numbers (%1%). The Inspection cannot be completed with Open Nonconformance
 PIECES_REJECTED=Pieces Rejected
@@ -7948,7 +7948,7 @@ DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT=Do you want to reverse the current d
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 
 ##############################################################changes after TIPWEB.01.D goes below##################################################################################################################
-PLEASE_ENTER_SITE_CODE = Please enter Site Code 
+PLEASE_ENTER_SITE_CODE = Please enter Site Code
 PLEASE_ENTER_VALID_PO_NUMBER_AND_PO_LINE_NUMBER_COMBINATION = Please enter valid PO Number / PO Line Number combination before continuing.
 ORACLE_INBOUND_INTERFACE = Oracle Inbound Interface
 ORACLE_OUTBOUND_INTERFACE = Oracle Outbound Interface
@@ -7973,3 +7973,11 @@ PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW_CONTINUE = A Pass/Fail value is require
 PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW = A Pass/Fail value is required on one or more Criteria (%1%) before the Audit can be completed.
 THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE = The Inventory Item Number Shelf Life Expiration Date has expired or is near expiration. Do you wish to continue?
 PLEASE_SELECT_A_WORK_ORDER_BEFORE_CONTINUING = Please select a work order before continuing.
+USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Project to Approval Relation for the Project entered on the Identification Tab
+USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL = The Currently Logged in user is not assigned to the Program to Approval Relation for the Program entered on the Identification Tab
+IMPORT_CRITERIA_RESULTS=Import Criteria Results
+USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Program or Project to Approval Relation for the Program or Project entered on the Identification Tab
+ENTER_TOOL_TYPE = Please enter a Tool Type before continuing.
+PLEASE_SELECT_A_WORK_ORDER_BEFORE_CONTINUING = Please select a work order before continuing.
+SPLIT_NC_REVERSED_TO_NEW = The "Split From NC" will be reversed to a status of 'NEW'. Please review the NC and adjust any NC letter Quantity as needed.
+SPLIT_FROM_NC_NUMBER = Split From NC Number

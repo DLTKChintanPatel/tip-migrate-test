@@ -1,4 +1,4 @@
-// LINT_TAG 3AB93B9CC88A63896DF4994B1843A89ECF135278B150887FFB300F7D3C05982D
+// LINT_TAG CB8939A4BF9A11C31A9C114B6585EDBD97EA8172EDC66C818E62349870BDC103
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,18 @@ public class RiPoLineItemDAO {
         cr.add(Restrictions.eq("poLine", poLine));
         cr.add(Restrictions.eq("RStatus", "A"));
         RiPoLineItem siRecords = (RiPoLineItem)cr.uniqueResult();
+        return siRecords;
+    }
+    
+    @Transactional
+    public List<RiPoLineItem> getSiRecordsForPoLineAndPoLineNum(String businessUnit, String poNumber, long poLine, String supplier) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItem.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<RiPoLineItem> siRecords = cr.list();
         return siRecords;
     }
 

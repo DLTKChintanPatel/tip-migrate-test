@@ -1,4 +1,4 @@
-// LINT_TAG 233F9492309B05B222D708F069B5DB653BDCBCE2D94D83230A8061E7C35B205F
+// LINT_TAG B30B5CE98FC0A5CFB835C876D438F5D0F19D4BF245CA3673C73C0B727EFD586D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,7 +423,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception e) {
                             saveResult = false;
                         }
-
+                        
                     }
                 } else {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
@@ -445,9 +445,9 @@ public class InterfaceToTipQaDAO {
                         saveResult = warehouseToItemRelDAO.updateSaveWarehouseItemRel(warehouseToItemRel, true);
                     }
 
-                    stgItemMaster.setrStatus(saveResult ? "C" : "E");
-                    stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo);
                 }
+                stgItemMaster.setrStatus(saveResult ? "C" : "E");
+                stgItemMasterDAO.saveItemMaster(stgItemMaster, false, logId, agentInfo);
             }
             response = true;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ItemMaster");

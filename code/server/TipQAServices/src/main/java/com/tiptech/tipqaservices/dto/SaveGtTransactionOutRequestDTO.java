@@ -1,4 +1,4 @@
-// LINT_TAG 806877E85628F541E4EF03833B912F5DB71D8DCD5A0F06D586443EC444B7D57D
+// LINT_TAG ACF4387F4C2934BCDC5E0165D5D91F8DFBE613BE493B74A87771E29A07A31D31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
     private CheckOutByEmpScreenInfoObj employeeScreenInfo;
     private CheckOutToSupScreenInfoObj supplierScreenInfo;
     private CheckOutToCustScreenInfoObj customerScreenInfo;
+    private CheckOutToTransScreenInfoObj transferScreenInfo;
 
     public List<String> getTransactionToolList() {
         return transactionToolList;
@@ -103,6 +104,14 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
 
     public void setEmpSupervisor(String empSupervisor) {
         this.empSupervisor = empSupervisor;
+    }
+
+    public CheckOutToTransScreenInfoObj getTransferScreenInfo() {
+        return transferScreenInfo;
+    }
+
+    public void setTransferScreenInfo(CheckOutToTransScreenInfoObj transferScreenInfo) {
+        this.transferScreenInfo = transferScreenInfo;
     }
     
     

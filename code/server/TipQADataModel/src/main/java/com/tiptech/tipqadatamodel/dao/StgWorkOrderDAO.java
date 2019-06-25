@@ -1,4 +1,4 @@
-// LINT_TAG 67315769E221FEF3C9A8BE508303602F5C2C8169F48C54C7D504C8B6E3CEFB00
+// LINT_TAG 8D62EC80931B69BCDB3754CFB7889AD308D201A1DC87ED611455E20E56F0DF84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,6 @@ public class StgWorkOrderDAO extends BaseDAO{
                 }
 
                 tx.commit();
-                session.close();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
                         "Saved work order: " + workOrder.getWorkOrder());
             }
@@ -104,6 +103,8 @@ public class StgWorkOrderDAO extends BaseDAO{
             }
             session.close();
             throw e;
+        } finally {
+            session.close();
         }
         
         return response;
