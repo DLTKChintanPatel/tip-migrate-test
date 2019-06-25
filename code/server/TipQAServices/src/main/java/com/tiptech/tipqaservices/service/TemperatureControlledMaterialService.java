@@ -1,4 +1,4 @@
-// LINT_TAG 715B01A52720ACBCE5974947FAD71103BA833AF68BB233344E4B7979E4E8C82A
+// LINT_TAG 3DF52D73E0656AF3E686FD93FBC0D30AFAA265A9A0E89BD778ACE61FE67A0266
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -573,6 +573,7 @@ public class TemperatureControlledMaterialService {
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateOfInventory = df.format(bondingMaterialInfo.getDateOfInventory());
         label.setDateOfInventory(dateOfInventory);
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         String roomTemperatureExpirationDate = df.format(bondingMaterialInfo.getRoomTemperatureExpirationDate());
         label.setRoomTemperatureExpirationDate(roomTemperatureExpirationDate);
         label.setExpirationDate(roomTemperatureExpirationDate);
@@ -580,7 +581,6 @@ public class TemperatureControlledMaterialService {
         label.setDescription(bondingMaterialInfo.getPartDesc());
         Date printDate = dateUtils.getCurrentDBDate();
         label.setDate(df.format(printDate));
-        //label.setQrCode(request.getQrCode());
         label.setPreReleaseNumber(bondingMaterialInfo.getPreReleaseNumber());
         label.setReceiverDisposition(bondingMaterialInfo.getReceiverDisposition());
         String dateReceiverComplete = "-";
@@ -599,14 +599,22 @@ public class TemperatureControlledMaterialService {
             outTransactionDate = df.format(bondingMaterialInfo.getOutDate());
         }
         label.setOutTransactionDate(outTransactionDate);
+        df = new SimpleDateFormat("MM/dd/yyyy");
         String shelfLifeExpirationDate = "-";
         if(bondingMaterialInfo.getShelfLifeExpirationDate() != null){
             shelfLifeExpirationDate = df.format(bondingMaterialInfo.getShelfLifeExpirationDate());
         }
         label.setShelfLifeExpirationDate(shelfLifeExpirationDate);
         label.setCertificateNumber(bondingMaterialInfo.getCertificateNumber());
-        Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpDays().doubleValue() * 1440;
+        Double minimumWarmUpMinutues = bondingMaterialInfo.getMinimumWarmUpDays().doubleValue();
         label.setMinimumWarmUpMinutes(Double.toString(minimumWarmUpMinutues) + " minutes");
+        try{
+        Date minDate = dateUtils.addOrSubtractSeconds(bondingMaterialInfo.getOutDate(), minimumWarmUpMinutues.intValue()*60);
+        df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        label.setMinDate(df.format(minDate));
+        } catch(Exception e) {
+            label.setMinDate("-");
+        }
         String qrCodeString = "";
         qrCodeString += "PN:" + label.getPartNumber() + "; ";
         qrCodeString += "RR:" + label.getLotCode() + "; ";

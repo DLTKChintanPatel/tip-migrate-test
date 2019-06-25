@@ -1,3 +1,4 @@
+// LINT_TAG 14836AF7A6581E340EABC3EB04945E0F1B617045BC139671E5E07AB231527920
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -23,6 +24,7 @@ public class BondingMaterialLabel {
     private String shelfLifeExpirationDate;
     private String preReleaseNumber;
     private String certificateNumber;
+    private String minDate;
 
     public BondingMaterialLabel() {
     }
@@ -167,27 +169,30 @@ public class BondingMaterialLabel {
     }
 
     public void setReceiverDisposition(String receiverDisposition) {
-        if (receiverDisposition == null)
+        if (receiverDisposition == null){
             this.receiverDisposition = "null";
-        else switch (receiverDisposition) {
-            case "A":
-                this.receiverDisposition = "Accept";
-                break;
-            case "O":
-                this.receiverDisposition = "Open";
-                break;
-            case "R":
-                this.receiverDisposition = "Reject";
-                break;
-            case "S":
-                this.receiverDisposition = "Scrap";
-                break;
-            case "D":
-                this.receiverDisposition = "Destroyed in Test";
-                break;
-            default:
-                this.receiverDisposition = "N/A";
-                break;
+        }
+        else{ 
+            switch (receiverDisposition) {
+                case "A":
+                    this.receiverDisposition = "Accept";
+                    break;
+                case "O":
+                    this.receiverDisposition = "Open";
+                    break;
+                case "R":
+                    this.receiverDisposition = "Reject";
+                    break;
+                case "S":
+                    this.receiverDisposition = "Scrap";
+                    break;
+                case "D":
+                    this.receiverDisposition = "Destroyed in Test";
+                    break;
+                default:
+                    this.receiverDisposition = "N/A";
+                    break;
+            }
         }
     }
 
@@ -221,6 +226,14 @@ public class BondingMaterialLabel {
 
     public void setCertificateNumber(String certificateNumber) {
         this.certificateNumber = certificateNumber;
+    }
+
+    public String getMinDate() {
+        return minDate;
+    }
+
+    public void setMinDate(String minDate) {
+        this.minDate = minDate;
     }
     
 }
