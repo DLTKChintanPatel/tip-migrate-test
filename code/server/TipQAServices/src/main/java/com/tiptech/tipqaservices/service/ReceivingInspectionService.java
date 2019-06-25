@@ -1,4 +1,4 @@
-// LINT_TAG C63236113E0C34E2BE98952D805B049C51A7013F68635F790253AB574A071B1D
+// LINT_TAG 5FAA94C55E42CA1440CB737EE65F7EC79F6EC9723FC828CDB079F37C45488630
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -66,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
@@ -151,6 +152,8 @@ import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -2545,7 +2548,7 @@ public class ReceivingInspectionService {
                 riCritRecord.setIsInstTextRevised("F");
                 //riCritRecord.setIsReviewTextRevised("F");
                 riCritRecord.setRStatus("A");
-                riCriteriaDAO.saveUpdateRiSpecCriteria(riCritRecord, true);
+                riCriteriaDAO.saveUpdateRiSpecCriteria(riCritRecord, true, null);
                 riCritList.add(riCritRecord);
             }
             response.setRiCritList(riCritList);
@@ -5062,5 +5065,13 @@ public class ReceivingInspectionService {
             }
         }
         return new BaseDTO();
+    }
+
+    public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolList(RiCriteriaReqToolListRequestDTO request){
+        RiCriteriaReqToolListResponseDTO response = new RiCriteriaReqToolListResponseDTO();
+        List<RiCritRequiredTools> results = riCriteriaDAO.getRiCriteriaReqToolList(request.getCritCode(),
+                request.getCritRev(), request.getCritSn(), request.getBusinessUnit());
+        response.setRiCritRequiredToolsList(results);
+        return response;
     }
 }

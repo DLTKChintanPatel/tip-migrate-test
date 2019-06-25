@@ -1,4 +1,4 @@
-// LINT_TAG 127723E98985351A95B23B7DAF8E4AF7369818D09FA68A9F120857573FFA18F1
+// LINT_TAG 97B19D726B9A51D46119CB8C0825530CF664244C6D42D83E96D31642B61B6FE9
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -66,6 +66,8 @@ import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
@@ -80,6 +82,7 @@ import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -971,6 +974,22 @@ public class ReceivingInspectionController {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiCriteriaReqToolList", method = RequestMethod.PUT)
+    public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolList(@RequestBody RiCriteriaReqToolListRequestDTO request){
+        RiCriteriaReqToolListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = receivingInspectionService.getRiCriteriaReqToolList(request);
+            }
+        } catch (Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiCriteriaReqToolListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

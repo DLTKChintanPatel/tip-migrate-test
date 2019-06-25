@@ -8154,3 +8154,4 @@ PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUI
 NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN = Not all Required Tools have been recorded. The Following Criteria still need tools recorded: %1%
 NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN = Not all Required Tools have been recorded. The Following Criteria still need tools recorded: %1% Do you wish to continue?
 REQ_SATISFIED = Req Satisfied
+THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS = The Selected Asset Family already exists

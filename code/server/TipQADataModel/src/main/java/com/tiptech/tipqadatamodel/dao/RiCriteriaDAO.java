@@ -1,9 +1,10 @@
-// LINT_TAG B5010626EA7CCC43F859F3EA4C9AD08AA21DE7629904F9A2545057068EF411B
+// LINT_TAG 299694AE134A7A23D4C48141FD6459ACFA7A385FA3BF131D9C116C3E2502180D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageDTO;
 import com.tiptech.tipqadatamodel.dto.RiCriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
@@ -288,7 +289,7 @@ public class RiCriteriaDAO extends BaseDAO{
         return response;
     }
     
-    public void saveUpdateRiSpecCriteria( RiCriteria riSpecCriteria, boolean isNew) throws Exception {
+    public void saveUpdateRiSpecCriteria( RiCriteria riSpecCriteria, boolean isNew, List<RiCritRequiredTools> requiredToolsList) throws Exception {
         ZNextId zNextIdRiCrit = null;
         if (isNew) {
             zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
@@ -306,6 +307,17 @@ public class RiCriteriaDAO extends BaseDAO{
             else{
                 session.update( riSpecCriteria );
             }
+
+            if(requiredToolsList != null){
+                for(RiCritRequiredTools item: requiredToolsList){
+                    item.setCritCode(riSpecCriteria.getCritCode());
+                    item.setCritSn(riSpecCriteria.getCritSn());
+                    item.setCritRev(riSpecCriteria.getCritRev());
+                    item.setBusinessUnit(riSpecCriteria.getBusinessUnit());
+                    session.save(item);
+                }
+            }
+
             tx.commit();
             session.close();
         } catch ( Exception e ) {
@@ -605,5 +617,14 @@ public class RiCriteriaDAO extends BaseDAO{
         }
         return response;
     }
-    
+
+    public List<RiCritRequiredTools> getRiCriteriaReqToolList(String critCode, long critRev, long critSn, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<RiCritRequiredTools> response = queryList(RiCritRequiredTools.class, conditions);
+        return response;
+    }
 }
