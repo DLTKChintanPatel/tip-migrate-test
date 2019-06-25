@@ -1,4 +1,4 @@
-// LINT_TAG F89EB3C9D324184C03946D1D019A6638869C1F182AA25DB9A7548257F4FA7195
+// LINT_TAG 86BD58ED4AACD2360A56A1D5684B1EA8B22DDA46D47E07F3F850A30ACC9FC92C
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -76,7 +76,10 @@ class DataSegmentListController extends DataSegmentController {
                     if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedDataSegment = rowData;
-                        this.domain.elementType = rowData.elementType;
+                        let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                        let segmentType = segmentTypeList.find( x => x.id === rowData.elementType );
+                        this.domain.elementType = segmentType ? segmentType.name : rowData.elementType;
+                        //this.domain.elementType = rowData.elementType;
                         this.domain.label = rowData.label;
                     }
                 } else if ( lastSelectedRow ) {
@@ -111,7 +114,10 @@ class DataSegmentListController extends DataSegmentController {
                 this.$state.go("app.datasegment.datasegmentdetail");
             } else {
                 this.domain.currentSelectedDataSegment = e.data;
-                this.domain.elementType = e.data.elementType;
+                let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                let segmentType = segmentTypeList.find( x => x.id === e.data.elementType );
+                this.domain.elementType = segmentType ? segmentType.name : e.data.elementType;
+                //this.domain.elementType = e.data.elementType;
                 this.domain.label = e.data.label;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }

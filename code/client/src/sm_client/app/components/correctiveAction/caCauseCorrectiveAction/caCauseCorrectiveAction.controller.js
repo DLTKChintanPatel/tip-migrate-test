@@ -1,4 +1,4 @@
-// LINT_TAG 97EF1CC5EE54AAE909E24FEC24FAF78D6F15DEFABFEDE4971011C848BCD00195
+// LINT_TAG BF4B5A6E9B5B1CEE62A76CF0163615561B54B7C4F1548983E8A402297C962A40
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -997,7 +997,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             let causeMemoText = this.domain.getMemoText( causeMemoReqDto.mtsn );
 
             if ( causeMemoText != null ) {
-                this.caLineItem.descriptionText = causeMemoText;
+                this.caLineItem.causeDescription = causeMemoText;
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
                     .then( data => {

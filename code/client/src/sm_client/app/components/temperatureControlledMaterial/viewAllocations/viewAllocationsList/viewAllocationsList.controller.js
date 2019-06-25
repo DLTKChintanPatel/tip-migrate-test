@@ -1,10 +1,11 @@
-// LINT_TAG 1B7FC71E3B46927C5F2F3FBCA2DBE89524D591A9132D03B3301809C5AD5ACD96
+// LINT_TAG 964DD74FA4A2C3D2DC59EEDB8A5304DAF06A2FE6E2D34EF05D6EA24161EED6A5
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
+import moment from 'moment';
 class ViewAllocationsListController extends ViewAllocationsController {
     constructor ( viewAllocationsListService, dataService, $state, viewAllocationsDomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'viewAllocationsList', dataService, viewAllocationsDomain, viewAllocationsListService, $state, $stateParams, $q, $scope, $timeout, $location );
@@ -16,6 +17,7 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.domain = viewAllocationsDomain;
         let self = this;
         this.domain.clear();
+        this.formattingConditions = [];
         this.gridListContainer = this.enums.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
@@ -42,6 +44,143 @@ class ViewAllocationsListController extends ViewAllocationsController {
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
             setupConditionFormat(self, "SN");
         });
+        this.getCurrentDate();
+    }
+
+    getCurrentDate() {
+        this.dataService.getCurrentDBTime().then(data => {
+            if (data.message) {
+                this.currentDate = new Date();
+            } else {
+                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+            }
+        });
+    }
+
+    refreshGrid() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.repaint();
+    }
+
+    formatRows(e) {
+        $log.info("formatRows", e);
+        if ( e.rowType == 'data') {
+            for (let i = 0; i < this.formattingConditions.length; i++) {
+                let cf = this.formattingConditions[i];
+                if (cf.enabled == 'T') {
+                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
+                    //If condition conflicts with each other than later condition will override previous condition
+                    if (appliesToRow && cf.fillColor) {
+                        e.rowElement.css('background', cf.fillColor);
+                        e.rowElement.removeClass("dx-row-alt");
+                    }
+                    if (appliesToRow && cf.textColor) {
+                        e.rowElement.css('color', cf.textColor);
+                    }
+                }
+            }
+        }
+    }
+
+    processFormatGroup(group, data) {
+        $log.info("processFormatGroup", group);
+        let relation = group.relation;
+        let conditions = group.conditions;
+        if (relation == 'AND') {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (!res) {
+                    return false;
+                }
+            }
+            return true;
+        } else {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (res) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    processFormatCriteria(crit, data) {
+        $log.info("processFormatCriteria: ", crit, data);
+        let arr = crit.criteriaValue;
+        switch (crit.columnValue) {
+            case "shelfLifeExpirationDate":
+                if (data.shelfLifeExpirationDate) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            let updatedDate = moment(this.currentDate);
+                            if (updatedDate.add(val, 'days').isSame(data.shelfLifeExpirationDate, 'day')) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case "roomTemperatureExpirationDate":
+                if (data.roomTemperatureExpirationDate) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            let updatedDate = moment(this.currentDate);
+                            if (updatedDate.add(val, 'days').isSame(data.roomTemperatureExpirationDate, 'day')) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case "partNumber":
+                if (data.partNumber) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        switch (crit.operationValue) {
+                            case "START":
+                                if (data.partNumber.startsWith(val)) {
+                                    return true;
+                                }
+                                break;
+                            case "END":
+                                if (data.partNumber.endsWith(val)) {
+                                    return true;
+                                }
+                                break;
+                            case "CONTAIN":
+                                if (data.partNumber.indexOf(val) > -1) {
+                                    return true;
+                                }
+                                break;
+                            case "NOTCONTAIN":
+                                if (data.partNumber.indexOf(val) == -1) {
+                                    return true;
+                                }
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return false;
+        }
     }
 
     updateGridRow() {
@@ -54,11 +193,13 @@ class ViewAllocationsListController extends ViewAllocationsController {
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
+        let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.viewAllocationsListGridData.length > 0) {
                 if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
@@ -71,9 +212,16 @@ class ViewAllocationsListController extends ViewAllocationsController {
             }
         };
 
+        gridConfig.onSelectionChanged = (e) => {
+            this.domain.currentSelectedRecordList = e.selectedRowsData;
+        };
+
         gridConfig.onRowClick = ( e ) => {
             self.domain.currentSelectedRecord = e.data;
             self.domain.currentRecordIndex = self.domain.viewAllocationsListGridDataResult.indexOf(e.data);
+        };
+        gridConfig.onRowPrepared = (e) => {
+            self.formatRows(e);
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -298,6 +446,22 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
                 "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureLoginId',
+                "caption":   lang.CURE_LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCured',
+                "caption":   lang.DATE_CURED,
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ovenAutoclave',
+                "caption":   lang.OVEN_AUTOCLAVE
             }
         ];
         return columns;

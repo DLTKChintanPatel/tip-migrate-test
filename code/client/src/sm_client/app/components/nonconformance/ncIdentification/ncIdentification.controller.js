@@ -1,4 +1,4 @@
-// LINT_TAG DC8B9CAA12B0E8A7BF57FCDB62AB679E4024585D86C73909AFF476231A49924
+// LINT_TAG B1A114147095C331EAA92DAC6FAA2186D209B96FB3CDCC1F05153662337A03CE
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -58,7 +58,7 @@ class NcIdentificationController extends NonconformanceController {
                 // url.searchParams.delete("state");
                 // url.searchParams.delete("businessUnit");
                 // window.location.href = url;
-                
+
                 // $location.url($location.path());
 
                 // $location.search({});
@@ -1167,7 +1167,7 @@ class NcIdentificationController extends NonconformanceController {
                     // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                     //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
                     //     angular.element('#warningMessNcIdent').modal('show');
-                    // } else 
+                    // } else
                     if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
                         this.assignSerial();
                     } else {
@@ -1388,6 +1388,7 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 this.disOkRemoveSerialBtn = false;
             }
+            this.numberOfSn = this.traceBySerialGridData.length;
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
             this.warningMessage = this.vari[0].PLEASE_SELECT_THE_SERIAL_NUMBER;
@@ -3026,6 +3027,21 @@ class NcIdentificationController extends NonconformanceController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
+        {
+            "id":                      "splitFromNc",
+            "elementType":             "input",
+            "displayLabelID":          "SPLIT_FROM_NC_NUMBER",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true, // never editable
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "splitFromNc",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        }
         ];
     }
 

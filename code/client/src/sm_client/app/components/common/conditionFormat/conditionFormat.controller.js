@@ -1,4 +1,4 @@
-// LINT_TAG 874283BC1765735E75C445FF29925C46208288913539865678157A19F2AC6A37
+// LINT_TAG D83426A1616C5A21DBA3851B47A41519B8C46F510560046995CBF1C3DF6482D5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -123,7 +123,7 @@ class ConditionFormatController extends ComponentController {
                 "caption":   'Revised By'
             },
             {
-                "dataType": 'date',
+                "dataType":  'date',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   'Date Reviesed'
@@ -147,8 +147,6 @@ class ConditionFormatController extends ComponentController {
                     .findIndex(login => login.loginId === item.loginId) > -1;
 
                 if (!available) {
-                    item.revisedBy = this.userData.loginId;
-                    item.dateRevised = new Date();
                     this.emailRecipientList.push(item);
                     this.cancelDisable = false;
                 }
