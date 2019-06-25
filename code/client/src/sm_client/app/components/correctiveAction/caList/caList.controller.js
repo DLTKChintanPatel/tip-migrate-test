@@ -1,4 +1,4 @@
-// LINT_TAG 94B8AFF6DADE03DA86E7DE7FCA35B6D2E27C1EC4132664A4360A303C7BCDCC85
+// LINT_TAG E096B71145CDFA1A510CE7191BC4AF28419149C1AAB6A89B6DBD31E166896C22
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -172,7 +172,8 @@ class CaListController extends CorrectiveActionController {
 
             $log.info( 'onContentReady', e );
             var dataGrid = getGridInstance(self.caListGridContainer);
-            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
+            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0 && this.firstLoad) {
+                this.firstLoad = false;
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -201,7 +202,7 @@ class CaListController extends CorrectiveActionController {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.setCurrentGridResults(self.mapSource.store()._array);
+                self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
