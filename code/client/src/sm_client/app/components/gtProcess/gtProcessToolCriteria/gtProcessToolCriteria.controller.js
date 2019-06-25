@@ -1,4 +1,4 @@
-// LINT_TAG 25C3711527E18B026D5ECCE59FACA40366767AF82C05A4DA97FDC42DFE0048A9
+// LINT_TAG 9200D9C9B15ED13F8CCFAEAF6747DDC127790668F7372BB53B378BF63B7913B8
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -10,9 +10,10 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
-    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
         super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout);
-
+        this.$compile = $compile;
+        this.scope = $scope;
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.domain = gtprocessdomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -24,6 +25,17 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.futureRowIndex = null;
         this.gtToolUsageGridContainer = 'gtProcessToolGridContainer';
         this.gtCriteriaGridContainer = 'gtCriteriaGridContainer';
+        this.gtToolListingGridContainer = this.enums.GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER;
+        this.reqToolListingData = [
+            {
+                "assetName":     "ASDF",
+                "req_satisfied": true
+            },
+            {
+                "assetName":     "QWER",
+                "req_satisfied": false
+            }
+        ];
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.$state = $state;
@@ -279,6 +291,48 @@ class GtProcessToolCriteriaController extends GtProcessController {
             };
         };
         return gridConfig;
+    }
+
+    getRequiredGtToolListingGridConfig (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getRequiredGtToolGridColumns( self.vari[0] );
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'req_satisfied') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.req_satisfied) {
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-ok
+                         noMargin " style="color:green"></i>`)(self.scope));
+                        } else {
+                            container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
+                            noMargin " style="color:red"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+    getRequiredGtToolGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'req_satisfied',
+                "caption":   lang.REQ_SATISFIED
+            } ];
+        return columns;
     }
 
     expandGtInspectGrid() {
@@ -663,6 +717,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     gtRecordToolsClick () {
         this.getGtRecordToolsGridSettings();
         this.gtToolCriteriaGridConfig = this.getGridCriteriaModalConfig(this.vari[0]);
+        this.gtRequiredToolListingGridConfiguration = this.getRequiredGtToolListingGridConfig(this);
         //JPC 8/18/16 ID#31946
         //Filter by current criteria.
         // let rows = getGridInstance( this.gtCriteriaGridContainer ).getSelectedRowsData();

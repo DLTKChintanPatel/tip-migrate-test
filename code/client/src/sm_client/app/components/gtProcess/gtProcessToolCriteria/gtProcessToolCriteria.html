@@ -264,6 +264,19 @@
                         </tipgrid>
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12" style="height: 300px">
+                        <label>Required Tools Listing</label>
+                        <tipgrid
+                         gridcontainer="vm.gtToolListingGridContainer"
+                         gridconfig="vm.gtRequiredToolListingGridConfiguration"
+                         results="vm.reqToolListingData"
+                         gridcanedit="false"
+                         lang="vm.vari[0]"
+                         pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
            </div>
            <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" >{{vm.vari[0].DELETE_SELECTED_TOOLS }}</button>

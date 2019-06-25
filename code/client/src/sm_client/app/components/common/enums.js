@@ -1,4 +1,4 @@
-// LINT_TAG 6778826B859CC8C040889AE57DA8D1EE9B710DA863ADB1B9E8459D1BA4EB73E7
+// LINT_TAG 4DB9291FB0FFF68F1FAB713AF71A33079B39033D8BC37DBDB5D8600D3FFE5BBF
 'use strict';
 
 class Enums {
@@ -155,6 +155,7 @@ class Enums {
         this.GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList';
 
         this.GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer';
+        this.GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER = 'gtRequiredToolListingGridContainer';
 
         this.GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer";
         this.GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName";
