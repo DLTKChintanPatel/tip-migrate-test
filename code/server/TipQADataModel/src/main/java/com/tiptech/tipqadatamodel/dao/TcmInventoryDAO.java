@@ -1,4 +1,4 @@
-// LINT_TAG 2AA45D00D7AC682EB973FC6DCF5CBDFE687BA84BDAB8071CADB5A6B64CDFBB96
+// LINT_TAG C9930F98DB9CB4B4313472E5A8B30E4B30AFE6484912ECC3F4989899EB370184
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -739,9 +739,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
         sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
-//        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
-//        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
-//        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
         sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
         sql.append("        G_ITEM_MASTER.PART_BUYER, ");
@@ -778,9 +778,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-//        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS ");
-//        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
-//        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS ");
+        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
+        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_WORK_ORDERS ");
         sql.append("        ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ");
