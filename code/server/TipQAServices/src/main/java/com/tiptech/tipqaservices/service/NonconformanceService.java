@@ -1,4 +1,4 @@
-// LINT_TAG 545CE5D2B58F452994913844A6A3779CDD3ECA8DC13238E72EBF87BC0234B6E7
+// LINT_TAG 5B6B0DE2177D49BAFEA5660E400ECCCE2C157AFD76564260B478A5332F75E7D6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3925,7 +3925,7 @@ public class NonconformanceService {
         Set<Long> destroyedSerials = new HashSet<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(("S").equals(disp.getMrpDisCode())){
+            if(disp != null && ("S").equals(disp.getMrpDisCode())){
                 for(NcSerialDisp ncSerialDisp : ncSerialDispList){
                     if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
                         destroyedSerials.add(ncSerialDisp.getNcTransactSn());
