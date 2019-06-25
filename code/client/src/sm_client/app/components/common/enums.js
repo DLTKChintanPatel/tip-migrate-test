@@ -1,4 +1,4 @@
-// LINT_TAG F6840CF063BEA3A8ED955B20CDC4C1716C2D6AC141D3CE9EA910A95A00D7174C
+// LINT_TAG 96E11206C2BC31AFE5E8C650239B30F381479F27244B357FD2C5625E34E715AA
 'use strict';
 
 class Enums {
@@ -1104,6 +1104,10 @@ class Enums {
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
         this.REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = 'repairOrderWorkOrdersListGridContainer';
         this.REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = 'repairOrderWorkOrdersListGenericName';
+
+        // Lower Level BOM constants
+        this.LL_BOM_LIST_GRID_CONTAINER = 'llBomListGridContainer';
+        this.LL_BOM_LIST_GENERIC_NAME = 'llBomListGenericName';
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3088DC6335B2165761C79614D2F8497FC113B8B7507C6801F7011FF0C3D5745B
+// LINT_TAG 8345EF7F28ADD93FD07962607E4CD2BEABFE8B6EC74D9EC5FBFAF9DA1C6CDEB8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2076,7 +2076,7 @@ class IpInspectInspectController extends IpInspectController {
                 "businessUnit":   this.userData.businessUnit,
                 "loginId":        this.userData.loginId,
                 "xmlString":      xmlData,
-                "inspectionData": saveInspectionRowRequestDTO 
+                "inspectionData": saveInspectionRowRequestDTO
             };
             this.dataService.uploadIpCriteriaResults(params);
         };
