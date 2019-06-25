@@ -1,4 +1,4 @@
-// LINT_TAG 7605E9D59BF02CA469068656B39113EC3E40A34FE35CD14F928F9D2FE92721AD
+// LINT_TAG 55D9DB7989A948674337DD8082994A5FCF8EF54338A5A59539246317CE10B98F
 'use strict';
 
 class commonCalibrationDetailService {
@@ -6,11 +6,11 @@ class commonCalibrationDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
-    getAqlSampleList(request){
+    getAqlSampleList(request) {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
@@ -20,6 +20,27 @@ class commonCalibrationDetailService {
 
     getIpCommonCriteriaHistory(request) {
         return this.dataService.getIpCommonCriteriaHistory(request).then(result => result.data);
+    }
+
+    getRequiredToolsGridList(params) {
+        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
+    }
+
+    getrequiredToolsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'assetType',
+                "allowEditing": false,
+                "caption":      lang.ASSET_TYPE
+            }
+        ];
+        return columns;
     }
 
     getListGridColumns ( lang ) {

@@ -1,13 +1,14 @@
-// LINT_TAG 25F27F32B026C5BEAF5C41C71BD874D7CC2611270F76C294F1A2D03F038F28F1
+// LINT_TAG B235A7F7C38C44A1F228A204FDFBC50C0E4649B69ABAD0ABFD19CF54740ED389
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class CommonCalibrationController extends ComponentController {
-    constructor ( name, dataService, commoncalibrationdomain, commonCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( name, dataService, commoncalibrationdomain, commonCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
         this.domain = commoncalibrationdomain;
         this.commonCalibrationService = commonCalibrationService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
@@ -19,6 +20,10 @@ class CommonCalibrationController extends ComponentController {
         }
 
         this.getIpSetup();
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     getIpSetup () {
