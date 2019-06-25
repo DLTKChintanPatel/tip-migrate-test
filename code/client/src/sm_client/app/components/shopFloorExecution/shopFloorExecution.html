@@ -1187,3 +1187,26 @@
 <tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
+
+<!-- Yes No warning model for serial validation -->
+<div class="modal3" id="ovenAutoclaveModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-sm" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vm.vari[0].OVEN_AUTOCLAVE}}</label>
+                    </div>
+                    <div class="col-md-6" style="padding-left: 0px">
+                        <input type="text" ng-model="vm.ovenAutoclaveModalInput" class="form-control col-md-6"
+                         name="none" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.setOvenAutoclave()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.setOvenAutoclave()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

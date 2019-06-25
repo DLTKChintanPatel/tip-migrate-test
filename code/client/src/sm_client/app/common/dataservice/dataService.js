@@ -3984,6 +3984,10 @@ class DataService {
         return this.doPut('tc/getTraceableBOMUpper', params);
     }
 
+    getTraceableBOMDrilldown(params) {
+        return this.doPut('tc/getTraceableBOMDrilldown', params);
+    }
+
     getTcLowerAudit(params) {
         return this.doPut('tc/getLowerAudit', params);
     }

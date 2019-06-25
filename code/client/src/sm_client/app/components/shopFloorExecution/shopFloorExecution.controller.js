@@ -1,4 +1,4 @@
-// LINT_TAG E33F830E956ECAE10C3427E63CC88AAA8DA6EBE6F22A538C54AE76ABDAC962F3
+// LINT_TAG 867476608F53D1370FE509FF1BD7F3E76DA6148B29C9F52FFCA4D6C0372690E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4084,13 +4084,30 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    checkForOvenAutoclave(element) {
+        if (element.ovenAutoclaveNeeded == 'T') {
+            this.ovenAutoclaveModalInput = '';
+            this.timeControlledElementForOvenAutoclave = element;
+            angular.element('#ovenAutoclaveModal').modal('show');
+            return false;
+        }
+        return true;
+    }
+
+    setOvenAutoclave() {
+        this.timeControlledElementForOvenAutoclave.ovenAutoclave = this.ovenAutoclaveModalInput;
+        this.initiateInventoryGrid(this.timeControlledElementForOvenAutoclave, true);
+    }
+
     startStampClickEvent(element) {
         if (!element.dataSource[element.bindValue2]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);
                 this.startOperationIfNotStarted();
-                this.initiateInventoryGrid(element, true);
+                if (this.checkForOvenAutoclave(element)) {
+                    this.initiateInventoryGrid(element, true);
+                }
             });
         } else {
             //Un-Stemp

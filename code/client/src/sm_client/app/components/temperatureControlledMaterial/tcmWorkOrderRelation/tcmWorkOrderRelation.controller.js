@@ -1,4 +1,4 @@
-// LINT_TAG 438B1D25283942C7B2F26B68B258A2121675BB0474035211C373781EF265125D
+// LINT_TAG 97BBFF35801F55B757567CF1BFE52CC18163912162BB5BAC597EE6BA5FF22CB4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -315,14 +315,15 @@ class TcmWorkOrderRelationController extends ComponentController {
     submitData() {
         let that = this;
         let params = this.domain.currentBuffer;
+        let workOrder = this.domain.currentBuffer && this.domain.currentBuffer.length ? this.domain.currentBuffer[0].parentWorkOrder : '';
         this.dataService.patchTcmWorkOrderRelationList(params).then(result => {
             let data = result.data;
             if (data.message === null) {
                 that.domain.currentBuffer = [];
-                that.queryData();
                 this.domain.canSubmit = false;
                 // print label
-                that.printSheet();
+                that.printSheet(workOrder);
+                this.cancelAllChanges();
             } else {
                 let warningMessage = data.message;
                 that.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK)
@@ -344,6 +345,8 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.setBrowseModeButtonState();
         this.domain.currentBuffer = [];
         this.domain.canSubmit = false;
+        this.domain.currentInputField.parentWorkOrder = '';
+        this.domain.currentInputField.childWorkOrder = '';
         this.queryData();
     }
 
@@ -400,10 +403,10 @@ class TcmWorkOrderRelationController extends ComponentController {
         }
     }
 
-    printSheet() {
-        if (!this.domain.currentInputField.parentWorkOrder) return;
+    printSheet(workOrder) {
+        if (!workOrder && !this.domain.currentInputField.parentWorkOrder) return;
         let params = {
-            "parentWorkOrder": this.domain.currentInputField.parentWorkOrder,
+            "parentWorkOrder": workOrder ? workOrder : this.domain.currentInputField.parentWorkOrder,
             "rStatus":         "A"
         };
         let that = this;
