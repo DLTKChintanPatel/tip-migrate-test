@@ -1,4 +1,4 @@
-// LINT_TAG D3EC027B09DC780CBCD710449B53E6CDFE213AAA5CA2412719A4AE07BCCED5A6
+// LINT_TAG 4ABE5683AFADB2144FC0C2CA8F6FA0748EE0D7C3EC2B8C4F4B9F48F7EE2FA4EE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -198,11 +198,16 @@ public class SerialNumberRangeService {
 
             String lastSn = serials.get( serials.size() - 1 );
             if ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) {
-                serials.clear();
                 isSuccessful = false;
-                messageCode = 1;
-                messageText = lastSn;
-                errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+                if(serials.size() == 1000) {
+                    errMessage = "START_END_SERIAL_INVALID";
+                    messageCode = 0;
+                } else {
+                    errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+                    messageCode = 1;
+                    messageText = lastSn;
+                }
+                serials.clear();
             }
         }
 
