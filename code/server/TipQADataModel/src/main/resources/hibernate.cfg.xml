@@ -675,5 +675,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GProjectTask.hbm.xml"/>
         <!--<mapping resource="com/tiptech/tipqadatamodel/domain/StgRouting.hbm.xml"/>-->
         <!--<mapping resource="com/tiptech/tipqadatamodel/domain/StgOperation.hbm.xml"/>-->
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgBomUpper.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgBomLower.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
