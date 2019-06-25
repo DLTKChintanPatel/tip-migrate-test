@@ -1,4 +1,4 @@
-// LINT_TAG BAE76344156E29A73DD03C601C120E2D637D6136F27F2D616870BCF823C05651
+// LINT_TAG 9AC29DEF91B9A9812CCF89012D54647E3055554171767858BA7516D26CE66527
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2050,7 +2050,7 @@ public class ItemDAO extends BaseDAO {
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " ) WHERE ROWNUM <= 1000 ");
+            sql.append( " ) WHERE ROWNUM <= :maxRecordCount ");
         }
         
         
