@@ -1,4 +1,4 @@
-// LINT_TAG 80179F163BC9559655B7FB496B9AD98A490A22D98005CA81C2A5A4C9AF3A9613
+// LINT_TAG 15AA29C6417EE2B58F5E7CEA4B03008BA9A6654B4FF589A604CF9DBB2B68A806
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor(riSpecificCriteriaListService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain) {
-        super('riSpecificCriteriaList', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riSpecificCriteriaListService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService) {
+        super('riSpecificCriteriaList', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -17,11 +17,11 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.riSpecificCriteriaListService = riSpecificCriteriaListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
-        this.riSpecificCriteriaListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER
-        this.riSpecificCriteriaListGenericName = this.enums.RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME
-        this.riSpecificCriteriaList = []
+        this.riSpecificCriteriaListGridContainer = this.enums.RI_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;
+        this.riSpecificCriteriaListGenericName = this.enums.RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME;
+        this.riSpecificCriteriaList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -52,31 +52,29 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
-        this.loadListData()
-
+        this.loadListData();
     }
 
-    loadListData(){
-        this.riSpecificCriteriaList = this.rispecificcriteriadomain.criteriaGridData? this.rispecificcriteriadomain.criteriaGridData: [];
+    loadListData() {
+        this.riSpecificCriteriaList = this.rispecificcriteriadomain.criteriaGridData ? this.rispecificcriteriadomain.criteriaGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.riSpecificCriteriaList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.riSpecificCriteriaList,
             "paginate": false
         } );
-        if(this.rispecificcriteriadomain.newQueryExecuted){
+        if (this.rispecificcriteriadomain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.rispecificcriteriadomain.newQueryExecuted = false
+            this.rispecificcriteriadomain.newQueryExecuted = false;
             this.rispecificcriteriadomain.currentRecordIndex = 0;
         }
-        
     }
 
     listGetGridConfig ( self ) {
@@ -104,7 +102,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.rispecificcriteriadomain.criteriaGridData && this.rispecificcriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -140,7 +138,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                                 self_.rispecificcriteriadomain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.rispecificcriteriadomain.getCurrentGridResults()[self_.rispecificcriteriadomain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.rispecificcriteriadomain.createNewDisable = true
+                                self_.rispecificcriteriadomain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -169,9 +167,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             } else {
                 this.rispecificcriteriadomain.currentCritRecordIndex = this.rispecificcriteriadomain.currentGridResults.indexOf( e.data );
                 this.rispecificcriteriadomain.selectedListRow = this.rispecificcriteriadomain.currentGridResults[this.rispecificcriteriadomain.currentCritRecordIndex];
-                this.changeSelectedRow()
+                this.changeSelectedRow();
             }
-
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -206,42 +203,39 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         }
     }
 
-
     // Below Code is related to IP Spec Crit in SFE Work Instruction
 
-    performQueryForWorkInsSpecCrit(){
+    performQueryForWorkInsSpecCrit() {
         let deferred = this.$q.defer();
-        if(this.workinstructiondomain.workInstructions.selectedOperationStep){
+        if (this.workinstructiondomain.workInstructions.selectedOperationStep) {
             let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
             let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
-            let params ={
-                operationCode: selectedOperationStep.operationCode,
-                stepOrderSub: selectedOperationStep.stepOrderSub,
-                stepOrder: selectedOperationStep.stepOrder,
-                businessUnit: selectedOperationStep.businessUnit,
-                partNumber: currentRecord ? currentRecord.partNumber :"",
+            let params = {
+                "operationCode": selectedOperationStep.operationCode,
+                "stepOrderSub":  selectedOperationStep.stepOrderSub,
+                "stepOrder":     selectedOperationStep.stepOrder,
+                "businessUnit":  selectedOperationStep.businessUnit,
+                "partNumber":    currentRecord ? currentRecord.partNumber : "",
                 // partRevision: currentRecord ? currentRecord.partRevision : ""
-            }
+            };
             this.dataService.getSpecificCriteriaList(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element("#specCriteriaListWarningModal").modal("show")
+                    angular.element("#specCriteriaListWarningModal").modal("show");
                     deferred.reject();
-                }
-                else{
+                } else {
                     this.rispecificcriteriadomain.clear();
                     this.rispecificcriteriadomain.criteriaGridData = data.data.ipCriteriaList;
-                    this.rispecificcriteriadomain.newQueryExecuted = true
+                    this.rispecificcriteriadomain.newQueryExecuted = true;
                     this.rispecificcriteriadomain.modifiedCritRecord = null;
                     deferred.resolve();
                     // this.rispecificcriteriadomain.clear();
                     // this.$state.go( 'app.rispecificcriteria.rispecificcriterialist' );
                 }
-            })
+            });
         }
         return deferred.promise;
     }
-  
 }
 
 export default SpecificCriteriaListController;

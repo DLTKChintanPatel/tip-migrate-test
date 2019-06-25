@@ -1,4 +1,4 @@
-// LINT_TAG BDA08245EF7C579FC223BC2A0D5899E0F8DDCB75B0F861F9B7ADC595EFBB25A5
+// LINT_TAG 7188C83039304580218F30FFCFBB4E2390C803460B92FAD27AF73CB662A46DD2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7671,6 +7671,10 @@ class DataService {
 
     printTcmBondingMaterialInfo(params) {
         return this.doPut("label/printBondingMaterialLabel", params, undefined, { "responseType": 'arraybuffer' });
+    }
+
+    getRiCriteriaReqToolList(params) {
+        return this.doPut("ri/getRiCriteriaReqToolList", params);
     }
 
     static factory($q, $http, restService) {

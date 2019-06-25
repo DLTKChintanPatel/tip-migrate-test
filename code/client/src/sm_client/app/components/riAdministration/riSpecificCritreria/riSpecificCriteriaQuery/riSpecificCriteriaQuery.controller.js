@@ -1,4 +1,4 @@
-// LINT_TAG 5A3C2CFA045F79A43707E62D2DA8DC1AA0567E1F745C155FAB6B22374BB39425
+// LINT_TAG 93AA057F29CA3B7A50595157FBF9933AF8B214FCB214418CA36FEAE7D9E0B7D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -13,8 +13,8 @@ import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFind
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
-    constructor(riSpecificCriteriaQueryService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riSpecificCriteriaQuery', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riSpecificCriteriaQueryService, dataService, $state, rispecificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('riSpecificCriteriaQuery', dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService,  $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

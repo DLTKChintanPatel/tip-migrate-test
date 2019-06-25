@@ -1,4 +1,4 @@
-// LINT_TAG E45793FCFBBF103EB7CD9253EB52D40AFEE2B537CA945C8B30601934E7D945A0
+// LINT_TAG F7FD6861EDDC7B1B5E85E0DB6C97DD44159F501F2E6B52D8BA8C934AE5D841F5
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -9,13 +9,14 @@ import ComponentController from '../../components.controller';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class RiSpecificCriteriaController extends ComponentController {
-    constructor ( name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = rispecificcriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
@@ -326,6 +327,7 @@ class RiSpecificCriteriaController extends ComponentController {
         $log.info( "saveDataToDb" );
         let params = {
             "critRecord":           this.domain.modifiedCritRecord,
+            "requiredToolsList":    this.domain.requiredToolsList,
             "businessUnit":         this.userData.businessUnit,
             "isCreating":           ( this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0 ) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
@@ -1145,6 +1147,10 @@ class RiSpecificCriteriaController extends ComponentController {
         if (rowData) {
             this.domain.queryObject.skillLevel = rowData.skillLevel;
         }
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }
 
