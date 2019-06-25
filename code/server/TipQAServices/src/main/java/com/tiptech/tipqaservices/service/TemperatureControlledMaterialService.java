@@ -1,4 +1,4 @@
-// LINT_TAG 6E52464BD89F7CAC6DB4FB926DBF9592C2D1CFA8046CF60E8FDBD90AB55D2024
+// LINT_TAG F6A8D18AE2759B4035D100BD8AEDE68DF2DA70C4C2CAA104AC46920CB60C06E2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -135,36 +135,42 @@ public class TemperatureControlledMaterialService {
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreventCheckOut())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if (!"IN".equals(invStatus.getStatus())) {
                     success = false;
                     response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 Calendar compareDate = Calendar.getInstance();
@@ -269,36 +275,42 @@ public class TemperatureControlledMaterialService {
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreventCheckIn())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if (!"OUT".equals(invStatus.getStatus())) {
                     success = false;
                     response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 Calendar compareDate = Calendar.getInstance();

@@ -1,4 +1,4 @@
-// LINT_TAG 1E3298B21F9C92449248BCA2A0C8F75364A31163BCB5BB34D46A2B141555BDAE
+// LINT_TAG 2AA45D00D7AC682EB973FC6DCF5CBDFE687BA84BDAB8071CADB5A6B64CDFBB96
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -714,6 +714,9 @@ public class TcmInventoryDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.DATE_CURED, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ");
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
         sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
@@ -736,9 +739,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
         sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
+//        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
+//        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
+//        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
         sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
         sql.append("        G_ITEM_MASTER.PART_BUYER, ");
@@ -775,9 +778,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
-        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnitList ) ");
+//        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS ");
+//        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
+//        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN G_WORK_ORDERS ");
         sql.append("        ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ");
