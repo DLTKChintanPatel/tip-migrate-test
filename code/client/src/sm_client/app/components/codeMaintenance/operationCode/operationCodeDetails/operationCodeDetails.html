@@ -12,7 +12,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision"  name="operationCodeField" autocomplete="off"> 0" capitalize="true">
+                    <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision > 0"  name="operationCodeField" autocomplete="off" capitalize="true">
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
