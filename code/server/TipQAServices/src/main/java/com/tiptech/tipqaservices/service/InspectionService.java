@@ -1,4 +1,4 @@
-// LINT_TAG 9692D3D246FB41D63DECD0F71434DDAD2BF95E31AF22D9F1B4EE49B8512F3740
+// LINT_TAG 63E44B00136D503B0407E94B58387E895B799B929BE1E96B857EE0DA63E79B2B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4914,6 +4914,13 @@ public class InspectionService {
         
         GetIpCriteriaHistAuditTrailResponseDTO critList;
         
+        StringBuilder missingCriteria = new StringBuilder();
+        
+        HashMap<String, String> measurementTypes = new HashMap();
+        String measurementTypeValue = "";
+        
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
+        
         for ( int i = 0; i < measurementDataList.size(); i++ ) {
             //first check to make sure all the measurement have matching Specific Criteria
             QIFMeasurementDataDTO measurementData = measurementDataList.get(i);
@@ -4946,13 +4953,26 @@ public class InspectionService {
             }
             critRequest.setBusinessUnit(request.getBusinessUnit());
             
-            critList = inspectionDAO.getSpecificCrit(critRequest, false);
+            critList = inspectionDAO.getSpecificCriteriaList(critRequest, businessUnits, false);
             
             if(!isNull(critList.getIpCriteriaList()) &&  critList.getIpCriteriaList().size() > 0){
-                //criteria exists - might need to get measurement type here
+                if (critList.getIpCriteriaList().size() == 1) {
+                    measurementTypeValue = critList.getIpCriteriaList().get(0).getMeasurementType();
+                    measurementTypes.put(measurementData.getCritCode(), measurementTypeValue);
+                }
+                measurementTypeValue = "";
             } else {
-                //criteria does not exists - add it to the message
+                if (missingCriteria.length() == 0) {
+                    missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
+                }
+                missingCriteria.append("/n");
+                missingCriteria.append(measurementData.getCritCode());
             }
+        }
+        
+        if (missingCriteria.length() > 0) {
+            response.setMessage(missingCriteria.toString());
+            return response;
         }
         
         
@@ -4976,12 +4996,16 @@ public class InspectionService {
             ipCriteriaData.setPassQty(measurementData.getPassQty());
             ipCriteriaData.setFailQty(measurementData.getFailQty());
             
-            if ("PASS".equals(measurementData.getAttribute())) {
+            if (measurementTypes.containsKey(measurementData.getCritCode())){
+                ipCriteriaData.setMeasurementType(measurementTypes.get(measurementData.getCritCode()));
+            }
+            
+            if ("PASS".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnPass());
                 ipCriteriaData.setAttribute(measurementData.getAttribute());
             }
             
-            if ("FAIL".equals(measurementData.getAttribute())) {
+            if ("FAIL".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnFail());
                 ipCriteriaData.setAttribute(measurementData.getAttribute());
             }
