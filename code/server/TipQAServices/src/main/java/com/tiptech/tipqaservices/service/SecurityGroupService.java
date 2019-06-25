@@ -1,4 +1,4 @@
-// LINT_TAG FBE7084E8089E5FF28D5B7D5C857794689A3F18FB167B2AC977964E0742E2F36
+// LINT_TAG C1A8736D53B907C23C243E8AAAAABA6A8490A1533E38BD8B3C1D7A9D8C2B610
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -369,6 +369,10 @@ public class SecurityGroupService {
             GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(currentRelation.getStockRoom(),"A", businessUnits);
             if( gtType == null || stockRoom == null ) {
                iterator.remove(); 
+            }
+            else{
+                currentRelation.setStockRoomDesc(!isNull(stockRoom) ? stockRoom.getStockRoomDesc() : "");
+                currentRelation.setGtTypeDesc(!isNull(gtType) ? gtType.getGtypeDesc() : "");
             }
         }
         response.setSecurityGrpToGtTypeRelList(secGrpToGtTypes);

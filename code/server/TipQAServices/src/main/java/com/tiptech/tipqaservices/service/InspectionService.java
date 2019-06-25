@@ -1,4 +1,4 @@
-// LINT_TAG 3B1AE455B5AFC9C9FBE5CCEE2B80F9011E5CD52C7047AD216A55841F334969A9
+// LINT_TAG 63E44B00136D503B0407E94B58387E895B799B929BE1E96B857EE0DA63E79B2B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -125,13 +125,10 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.QIFUploadDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
-import com.tiptech.tipqadatamodel.dto.QIFCriteriaDataDTO;
-import com.tiptech.tipqadatamodel.dto.QIFStatisticalDataDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -165,6 +162,10 @@ import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
+import com.tiptech.tipqaservices.dto.QIFStatisticalDataDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
@@ -4880,6 +4881,142 @@ public class InspectionService {
         
             saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
         }
+        return response;
+    }
+    
+    public QIFUploadDTO uploadIpCriteriaResults(QIFUploadDTO request) throws Exception, Throwable {
+        QIFUploadDTO response = new QIFUploadDTO();
+        
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
+        //Source schemaFile = new StreamSource(new File(schemaPath));
+        //Schema schema = sf.newSchema(schemaFile);
+        //dbf.setSchema(schema);
+        dbf.setNamespaceAware(true);
+        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+        doc.getDocumentElement().normalize();
+        
+        SaveInspectionRowRequestDTO inspectionData = request.getInspectionData();
+        
+        List<InspectionSaveCritDTO> inspectionCriteriaList = new ArrayList();
+        
+        //Date now = dateUtils.getCurrentDBDate();
+        
+        IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionData.getBusinessUnit(), inspectionData.getIpsn() );
+        
+        IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
+        
+        IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
+        
+        List<QIFMeasurementDataDTO> measurementDataList = qifService.getQIFMeasurementData(doc);
+        
+        GetIpCriteriaHistAuditTrailResponseDTO critList;
+        
+        StringBuilder missingCriteria = new StringBuilder();
+        
+        HashMap<String, String> measurementTypes = new HashMap();
+        String measurementTypeValue = "";
+        
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
+        
+        for ( int i = 0; i < measurementDataList.size(); i++ ) {
+            //first check to make sure all the measurement have matching Specific Criteria
+            QIFMeasurementDataDTO measurementData = measurementDataList.get(i);
+            
+            IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+            
+            critRequest.setCritCode(measurementData.getCritCode());
+            if ( !isNullorEmpty(ipRecord.getOperationCode())) {
+                critRequest.setOperationCode(ipRecord.getOperationCode());
+            } else {
+                critRequest.setOperationCode(ipSetup.getDfltKeyValue());
+            }
+            if ( !isNullorEmpty(ipRecord.getProcessCode())) {
+                critRequest.setProcessCode(ipRecord.getProcessCode());
+            } else {
+                critRequest.setProcessCode(ipSetup.getDfltKeyValue());
+            }
+            if ( !isNullorEmpty(ipRecord.getPartNumber())) {
+                critRequest.setPartNumber(ipRecord.getPartNumber());
+            } else {
+                critRequest.setPartNumber(ipSetup.getDfltKeyValue());
+            }
+            if ( !isNullorEmpty(ipRecord.getPartRevision())) {
+                critRequest.setPartRevision(ipRecord.getPartRevision());
+            }
+            if ( !isNullorEmpty(ipRecord.getCustomerNumber())) {
+                critRequest.setCustomer(ipRecord.getCustomerNumber());
+            } else {
+                critRequest.setCustomer(ipSetup.getDfltKeyValue());
+            }
+            critRequest.setBusinessUnit(request.getBusinessUnit());
+            
+            critList = inspectionDAO.getSpecificCriteriaList(critRequest, businessUnits, false);
+            
+            if(!isNull(critList.getIpCriteriaList()) &&  critList.getIpCriteriaList().size() > 0){
+                if (critList.getIpCriteriaList().size() == 1) {
+                    measurementTypeValue = critList.getIpCriteriaList().get(0).getMeasurementType();
+                    measurementTypes.put(measurementData.getCritCode(), measurementTypeValue);
+                }
+                measurementTypeValue = "";
+            } else {
+                if (missingCriteria.length() == 0) {
+                    missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
+                }
+                missingCriteria.append("/n");
+                missingCriteria.append(measurementData.getCritCode());
+            }
+        }
+        
+        if (missingCriteria.length() > 0) {
+            response.setMessage(missingCriteria.toString());
+            return response;
+        }
+        
+        
+        for ( int i = 0; i < measurementDataList.size(); i++ ) {
+            //now populate all the data
+            QIFMeasurementDataDTO measurementData = measurementDataList.get(i);
+                    
+            InspectionSaveCritDTO ipCriteriaData = new InspectionSaveCritDTO();
+            
+            ipCriteriaData.setLoginID(request.getLoginId());
+            ipCriteriaData.setBusinessUnit(request.getBusinessUnit());
+            ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
+            ipCriteriaData.setWhoModified(request.getLoginId());
+            
+            ipCriteriaData.setCritCode(measurementData.getCritCode());
+            
+            if ( !isNullorEmpty(measurementData.getSerialNumber())) {
+                ipCriteriaData.setSerialNumber(measurementData.getSerialNumber());
+            }
+            
+            ipCriteriaData.setPassQty(measurementData.getPassQty());
+            ipCriteriaData.setFailQty(measurementData.getFailQty());
+            
+            if (measurementTypes.containsKey(measurementData.getCritCode())){
+                ipCriteriaData.setMeasurementType(measurementTypes.get(measurementData.getCritCode()));
+            }
+            
+            if ("PASS".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
+                ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnPass());
+                ipCriteriaData.setAttribute(measurementData.getAttribute());
+            }
+            
+            if ("FAIL".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
+                ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnFail());
+                ipCriteriaData.setAttribute(measurementData.getAttribute());
+            }
+            
+            inspectionCriteriaList.add(ipCriteriaData);
+        }
+        
+        inspectionData.setIpCrit(inspectionCriteriaList);
+        
+        
+               
         return response;
     }
 }

@@ -1,7 +1,8 @@
-// LINT_TAG 5AA76E69DA13DF4235D30D34D9ABC64FD45AB8888B2D4C6A2CEACA6366BBAC4B
+// LINT_TAG B0F8AD8DBBAE5EA609C98F399F2817DF3815D165FD643DFC690462F731F6D26F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -24,7 +26,9 @@ import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
+import java.io.InputStream;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -32,6 +36,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.swing.text.Document;
+import javax.swing.text.rtf.RTFEditorKit;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -56,6 +62,9 @@ public class NonconformSplitService {
 
     @Autowired
     private InspectionDAO inspectionDAO;
+    
+    @Autowired
+    private MemosDAO memosDAO;
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
@@ -281,11 +290,11 @@ public class NonconformSplitService {
         BigDecimal newQtyNc = ncOrig.getNcQtyNc().subtract(splitNcQty);
         ncOrig.setNcQtyNc(newQtyNc);
         
-        List<NcAppr> apprList = nonconformanceDAO.getNcApprovals(ncOrig.getNcsn(), busUnit);
-//        String memoAdd = null;
-//        if(apprList.size() > 0) {
-//            memoAdd = "Split From Nonconformance (" + ncOrig.getNcnumber() + ") \n";
-//        }
+        List<NcAppr> apprList = nonconformanceDAO.getNcApprovals(session, ncOrig.getNcsn(), busUnit);
+        String memoAdd = null;
+        if(apprList.size() > 0) {
+            memoAdd = "Split From Nonconformance (" + ncOrig.getNcnumber() + ") \n";
+        }
         
         List<NcCustomData> cdList = nonconformanceDAO.getNcCustomData(session, ncOrig.getNcsn(), busUnit, "ncIdentification", null, 0);
 
@@ -308,7 +317,7 @@ public class NonconformSplitService {
         exclude = excludeSet.toArray(exclude);
 
         String[] cdExclude = {"ncCustomDataPk", "ncsn", "ncLetter", "ncLine", "revision"};
-        List<NcSerialMaster> origSmList = nonconformanceDAO.getNcSerialMasters(session, numCopies, busUnit);
+        List<NcSerialMaster> origSmList = nonconformanceDAO.getNcSerialMasters(session, ncOrig.getNcsn(), busUnit);
 
         for(int i = 0; i < numCopies; i++) {
             Nonconform nc = new Nonconform();
@@ -326,7 +335,35 @@ public class NonconformSplitService {
             // copy approvals if we have any
             if(apprList.size() > 0) {
                 copyApprovals(session, apprList, nc.getNcsn());
-                //TODO update NONCONFORM.APPROVAL_MTSN, prepend memoAdd
+                // update NONCONFORM.APPROVAL_MTSN, prepend memoAdd
+                long existMtsn = 0;
+                String newText = memoAdd;
+                if(nc.getApprovalMtsn() != null && nc.getApprovalMtsn() > 0) {
+                    // get exising
+                    existMtsn = nc.getApprovalMtsn();
+                    MemoTextIntfc mi = memosDAO.getMemoText(session, busUnit, "NC", null, existMtsn, false);
+                    Clob mt = mi.getMemoText();
+                    String t = mt.getSubString(1, (int) mt.length());
+                    String text = null;
+
+                    if (t.startsWith("{\\rtf1")) {
+                        try( InputStream inForText = mt.getAsciiStream()) {
+                            RTFEditorKit rtfParser = new RTFEditorKit();
+                            Document document = rtfParser.createDefaultDocument();
+                            rtfParser.read(inForText, document, 0);
+                            text = document.getText(0, document.getLength());
+                            newText = memoAdd + text;
+                        } catch (Exception e) {
+                            logger.error(e.getMessage(), e);
+                            throw e;
+                        }
+                    } else {
+                        newText = memoAdd + t;
+                    }
+
+                }
+                long tm = memosDAO.updateMemo(session, "NC", newText, busUnit, existMtsn);
+                nc.setApprovalMtsn(tm);
             }
 
             HoldStructure hs = new HoldStructure();
@@ -381,16 +418,18 @@ public class NonconformSplitService {
             smList.add(newSm);
             oldNewSm.put(origSm.getNcTransactSn(), newSm.getNcTransactSn());
             
-            switch( origSm.getModLinkFrom() ) {
-                case "RI":
-                    updateRiTransact(session, nc.getNcsn(), busUnit, origSm.getModLinkTransactSn());
-                    break;
-                case "IP":
-                    updateIpTransact(session, nc.getNcsn(), busUnit, origSm.getModLinkTransactSn());
-                    break;
-                default:
-                    // Do nothing
-                    break;
+            if(origSm.getModLinkFrom() != null) {
+                switch(origSm.getModLinkFrom()) {
+                    case "RI":
+                        updateRiTransact(session, nc.getNcsn(), busUnit, origSm.getModLinkTransactSn());
+                        break;
+                    case "IP":
+                        updateIpTransact(session, nc.getNcsn(), busUnit, origSm.getModLinkTransactSn());
+                        break;
+                    default:
+                        // Do nothing
+                        break;
+                }
             }
         }
 
@@ -457,8 +496,10 @@ public class NonconformSplitService {
         for(String key : dispKeyList) {
             List<Long> curTrans = curDispLetters.get(key);
             List<Long> moveTrans = newDispLetters.get(key);
-            for(Long move : moveTrans) {
-                curTrans.remove(move);
+            if(moveTrans != null) {
+                for(Long move : moveTrans) {
+                    curTrans.remove(move);
+                }
             }
         }
 
@@ -472,8 +513,8 @@ public class NonconformSplitService {
         List<NclineC> curCLines = nonconformanceDAO.getNclinesCaCo(session, req.getNcsn(), busUnit);
         List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit);
 
-        String[] lexclude = {"ncLetter", "ncLinePk", "ncsn", "revision", "lineQty", "defectQty"};
-        String[] lcexclude = {"ncLetter", "ncLineCPk", "ncsn", "revision"};
+        String[] lexclude = {"ncLetter", "nclinePk", "ncsn", "revision", "lineQty", "defectQty"};
+        String[] lcexclude = {"ncLetter", "nclineCPk", "ncsn", "revision"};
         String[] ldexclude = {"ncLetter", "nclineDPk", "ncsn", "revision"};
         String[] mexclude = {"ncLetter", "ncDispManagerPk", "ncsn", "lineNumber"}; 
         for(HoldStructure rec : ncNew) {
@@ -670,8 +711,10 @@ public class NonconformSplitService {
         for(String let : letList) {
             List<Long> curTrans = curCreateLetters.get(let);
             List<Long> moveTrans = newLetters.get(let);
-            for(Long move : moveTrans) {
-                curTrans.remove(move);
+            if(moveTrans != null) {
+                for(Long move : moveTrans) {
+                    curTrans.remove(move);
+                }
             }
             // fix Ncline qty/defect 
             Ncline curLine = getLetterLine(curLines, let);
@@ -697,26 +740,28 @@ public class NonconformSplitService {
 
         // fix up numbering in the Old NclineD's 
         curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit);
-        String lastLetter = curDLines.get(0).getNcLetter();
-        String curLetter;
-        long lastNum = 0;
-        long curNum;
-        for(int i = 0; i < curDLines.size(); i++) {
-            NclineD current = curDLines.get(i);
-            curLetter = current.getNcLetter();
-            if(!curLetter.equals(lastLetter)) {
-                lastNum = 0;
-                lastLetter = curLetter;
-            }
-            curNum = current.getLineNumber();
-            if(curNum != (lastNum + 1)) {
-                // we need to move
-                lastNum++;
-                long ncsn = current.getNcsn();
-                nonconformanceDAO.moveNclineD(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
-                nonconformanceDAO.moveNclineDHist(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
-                nonconformanceDAO.moveNcDispManager(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
-                nonconformanceDAO.moveNcDispManagerHist(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
+        if(curDLines != null && !curDLines.isEmpty()) {
+            String lastLetter = curDLines.get(0).getNcLetter();
+            String curLetter;
+            long lastNum = 0;
+            long curNum;
+            for(int i = 0; i < curDLines.size(); i++) {
+                NclineD current = curDLines.get(i);
+                curLetter = current.getNcLetter();
+                if(!curLetter.equals(lastLetter)) {
+                    lastNum = 0;
+                    lastLetter = curLetter;
+                }
+                curNum = current.getLineNumber();
+                if(curNum != (lastNum + 1)) {
+                    // we need to move
+                    lastNum++;
+                    long ncsn = current.getNcsn();
+                    nonconformanceDAO.moveNclineD(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
+                    nonconformanceDAO.moveNclineDHist(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
+                    nonconformanceDAO.moveNcDispManager(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
+                    nonconformanceDAO.moveNcDispManagerHist(session, busUnit, ncsn, ncsn, curLetter, curLetter, curNum, lastNum);
+                }
             }
         }
         session.flush();
@@ -757,11 +802,11 @@ public class NonconformSplitService {
             throw new IllegalArgumentException("NCSN Not Found");
         }
         
-        List<NcAppr> apprList = nonconformanceDAO.getNcApprovals(ncOrig.getNcsn(), busUnit);
-//        String memoAdd = null;
-//        if(apprList.size() > 0) {
-//            memoAdd = "Split From Nonconformance (" + ncOrig.getNcnumber() + ") \n";
-//        }
+        List<NcAppr> apprList = nonconformanceDAO.getNcApprovals(session, ncOrig.getNcsn(), busUnit);
+        String memoAdd = null;
+        if(apprList.size() > 0) {
+            memoAdd = "Split From Nonconformance (" + ncOrig.getNcnumber() + ") \n";
+        }
         
         List<NcCustomData> cdList = nonconformanceDAO.getNcCustomData(session, ncOrig.getNcsn(), busUnit, "ncIdentification", null, 0);
         
@@ -786,7 +831,35 @@ public class NonconformSplitService {
         // copy approvals if we have any
         if(apprList.size() > 0) {
             copyApprovals(session, apprList, nc.getNcsn());
-            //TODO update NONCONFORM.APPROVAL_MTSN, prepend memoAdd
+            // update NONCONFORM.APPROVAL_MTSN, prepend memoAdd
+            long existMtsn = 0;
+            String newText = memoAdd;
+            if(nc.getApprovalMtsn() != null && nc.getApprovalMtsn() > 0) {
+                // get exising
+                existMtsn = nc.getApprovalMtsn();
+                MemoTextIntfc mi = memosDAO.getMemoText(session, busUnit, "NC", null, existMtsn, false);
+                Clob mt = mi.getMemoText();
+                String t = mt.getSubString(1, (int) mt.length());
+                String text = null;
+                
+                if (t.startsWith("{\\rtf1")) {
+                    try( InputStream inForText = mt.getAsciiStream()) {
+                        RTFEditorKit rtfParser = new RTFEditorKit();
+                        Document document = rtfParser.createDefaultDocument();
+                        rtfParser.read(inForText, document, 0);
+                        text = document.getText(0, document.getLength());
+                        newText = memoAdd + text;
+                    } catch (Exception e) {
+                        logger.error(e.getMessage(), e);
+                        throw e;
+                    }
+                } else {
+                    newText = memoAdd + t;
+                }
+                
+            }
+            long tm = memosDAO.updateMemo(session, "NC", newText, busUnit, existMtsn);
+            nc.setApprovalMtsn(tm);
         }
 
         //copy custom data
@@ -803,8 +876,8 @@ public class NonconformSplitService {
         List<NclineC> curCLines = nonconformanceDAO.getNclinesCaCo(session, req.getNcsn(), busUnit);
         List<NclineD> curDLines = nonconformanceDAO.getNclinesD(session, req.getNcsn(), busUnit);
 
-        String[] lexclude = {"ncLetter", "ncLinePk", "ncsn", "revision"};
-        String[] lcexclude = {"ncLetter", "ncLineCPk", "ncsn", "revision"};
+        String[] lexclude = {"ncLetter", "nclinePk", "ncsn", "revision"};
+        String[] lcexclude = {"ncLetter", "nclineCPk", "ncsn", "revision"};
         String[] ldexclude = {"ncLetter", "nclineDPk", "ncsn", "revision"};
         String[] mexclude = {"ncLetter", "ncDispManagerPk", "ncsn"}; 
         
@@ -814,26 +887,30 @@ public class NonconformSplitService {
         List<String> moveLetters = splitList.stream().map(c -> c.getNcLetter()).collect(Collectors.toList());
         Collections.sort(moveLetters);
         
-        String maxOldLetter = null;
+        BigDecimal newOldQty = BigDecimal.ZERO;
         for(String let : curLetters) {
             if (moveLetters.contains(let)) {
                 break;
             }
-            maxOldLetter = let;
+            Ncline curLine = getLetterLine(curLines, let);
+            if(curLine.getLineQty() != null && newOldQty.compareTo(curLine.getLineQty()) < 0) {
+                newOldQty = curLine.getLineQty();
+            }
         }
         
-        Ncline maxOldLine = getLetterLine(curLines, maxOldLetter);
-        ncOrig.setNcQtyNc(maxOldLine.getLineQty());
+        ncOrig.setNcQtyNc(newOldQty);
         
         //move lines
         int idx = -1;
-        Ncline lastLine = null;
+        BigDecimal newQty = BigDecimal.ZERO;
         for(String let : moveLetters) {
             idx++;
             String newLetter = getLetterFromIndex(idx);
             
             Ncline curLine = getLetterLine(curLines, let);
-            lastLine = curLine;
+            if(curLine.getLineQty() != null && newQty.compareTo(curLine.getLineQty()) < 0) {
+                newQty = curLine.getLineQty();
+            }
             
             List<NcCustomData> lineCdList = nonconformanceDAO.getNcCustomData(session, ncOrig.getNcsn(), busUnit, "ncDiscrepancy", let, 0);
 
@@ -853,6 +930,8 @@ public class NonconformSplitService {
                 newCd.setNcLetter(newLetter);
                 nonconformanceDAO.saveNcCustomData(session, newCd);
             }
+            
+            nonconformanceDAO.deleteNcline(session, curLine);
             
             NclineC curLineC = getLetterLineC(curCLines, let);
             
@@ -874,6 +953,8 @@ public class NonconformSplitService {
                     newCd.setNcLetter(newLetter);
                     nonconformanceDAO.saveNcCustomData(session, newCd);
                 }
+                
+                nonconformanceDAO.deleteNclineC(session, curLineC);
             }
 
             List<NclineD> dlineList = getNclineDsForLetter(curDLines, let);
@@ -896,6 +977,8 @@ public class NonconformSplitService {
                     newCd.setNcLine(d.getLineNumber());
                     nonconformanceDAO.saveNcCustomData(session, newCd);
                 }
+                
+                nonconformanceDAO.deleteNclineD(session, d);
             }
             
             // do NC_DISP_MANAGER TODO
@@ -912,7 +995,7 @@ public class NonconformSplitService {
             }
         }
         
-        nc.setNcQtyNc(lastLine.getLineQty());
+        nc.setNcQtyNc(newQty);
         
         // all done.
 
@@ -927,8 +1010,6 @@ public class NonconformSplitService {
         response.setSecurityGroups(userInfo.getSecurityGroups());
         response.setSiteCode(userInfo.getRestrictSupplierSite());
         response.setSupplierNumber(userInfo.getRestrictSupplier());
-        
-        
         
         return response;
     }

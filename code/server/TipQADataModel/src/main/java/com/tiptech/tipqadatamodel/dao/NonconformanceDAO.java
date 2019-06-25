@@ -1,4 +1,4 @@
-// LINT_TAG 71023648E82CDDE0BBD9363E8BB76E161A34E62849E74E4355D562449E379E49
+// LINT_TAG FD18E44773902113DEE7EC254E8C75FE8EEB64ECC2D6DD8CBFA154A5DF30F08F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3781,7 +3781,7 @@ public class NonconformanceDAO extends BaseDAO {
         
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ncsn", ncsn);
-        query.setParameter("businessUnit", busUnit);
+        query.setParameter("busUnit", busUnit);
         query.setParameterList("transList", transSn);
         query.executeUpdate();
     }
