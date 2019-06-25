@@ -1,4 +1,4 @@
-// LINT_TAG 7B71FF3B9D16A015D92C9749FA6BDFB24C8B24A758D0E24CFCF7F28183923279
+// LINT_TAG FDB1A5D2DFA4424E1F4D410595AE9E50DA50590877D00F47386B34A7EAC6DBAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,10 +53,11 @@ import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtTransactionOutByEmployeeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
+import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
@@ -67,8 +68,10 @@ import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToSupResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutToTransResponseDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
@@ -723,6 +726,38 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutToCustResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutToTransfer", method = RequestMethod.PUT)
+    public GtTransactionOutToTransResponseDTO checkOutToTransfer(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
+        GtTransactionOutToTransResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionToTransfer(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutToTransResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getDateOfExpectedReturnForCheckOut", method = RequestMethod.PUT)
+    public DateOfExpectedReturnForGtCheckOutResponseDTO getDateOfExpectedReturnForCheckOut(@RequestBody DateOfExpectedReturnForGtCheckOutRequestDTO request){
+        DateOfExpectedReturnForGtCheckOutResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getDateOfExpectedReturnForCheckOut(request);
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new DateOfExpectedReturnForGtCheckOutResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 7BDE49B477A1399CEA742C4682E642E1B13BE925A91DF6A2013603F7EF6B3C57
+// LINT_TAG A780224178EA1B7BC7B9A68C2D32EBFAF01C6D29D7E557BC00968EF13F27D2FA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -558,7 +558,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
             sql.append("NONCONFORM.WORK_CENTER, \n");
             sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL \n");
+            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL, \n");
+            sql.append("NONCONFORM.SPLIT_FROM_NC \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -705,11 +706,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcFailChain((String) item[64]);
                 Long ncFailChainLvl = (item[65] != null ? ((BigDecimal) item[65]).longValue() : null);
                 ncRecord.setNcFailChainLvl(ncFailChainLvl);
+                ncRecord.setSplitFromNc((String) item[66]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 65;
+                    int i = 66;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

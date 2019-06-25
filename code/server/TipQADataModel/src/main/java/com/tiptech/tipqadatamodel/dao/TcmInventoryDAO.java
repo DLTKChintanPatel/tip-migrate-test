@@ -1,4 +1,4 @@
-// LINT_TAG 1E3298B21F9C92449248BCA2A0C8F75364A31163BCB5BB34D46A2B141555BDAE
+// LINT_TAG CA391C5808CE65AF98E51A7FB4F284F06D19733D2FDF045527CD05E60808E4AF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -714,6 +714,9 @@ public class TcmInventoryDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.DATE_CURED, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ");
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
         sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");

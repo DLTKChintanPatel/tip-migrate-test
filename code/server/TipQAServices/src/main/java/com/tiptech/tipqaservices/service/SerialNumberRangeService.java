@@ -1,4 +1,4 @@
-// LINT_TAG 94C287F508CE78D0DC6AD59E002DA34DA17B8A35B469655A26F15DC73FB8233E
+// LINT_TAG BCFDCE4EEDB7DF91D81F31321362F230F91DB40452D6562D16BDBCB50D57071A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -174,7 +174,7 @@ public class SerialNumberRangeService {
             serials.add( startingSn );
         } else if ( StringUtils.isEmpty( startingSn ) && StringUtils.isNotEmpty( endingSn ) ) {
             serials.add( endingSn );
-        } else {
+        } else {          
             // We need to figure out ending commonality and create a psuedo pattern to increment numeric
             for ( int i = startingSn.length() - 1; i > 0; i-- ) {
                 s = startingSn.charAt( i );
@@ -189,7 +189,12 @@ public class SerialNumberRangeService {
                 startingSn = startingSn.substring( 0, ( startingSn.length() - patternEnd.length() ) );
             }
 
-            serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), false );
+            boolean intRange = false;
+            if ( StringHelper.isValidInteger(startingSn) && StringHelper.isValidInteger(endingSn) && startingSn.length() != endingSn.length()) {
+                intRange = true;
+            } 
+            
+            serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), intRange );
 
             String lastSn = serials.get( serials.size() - 1 );
             if ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) {

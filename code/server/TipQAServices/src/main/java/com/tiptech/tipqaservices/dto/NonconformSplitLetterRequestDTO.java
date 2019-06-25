@@ -1,4 +1,4 @@
-// LINT_TAG B5D0F5721FE608DC2840F1E6D021902B93CBE1C65D6571F3E2750D4724959AD
+// LINT_TAG F1042DEC11E5AEC44100118847E9AC9A7A42BAC4463DA56D40D12D77058FCA94
 /*
  */
 package com.tiptech.tipqaservices.dto;
@@ -15,7 +15,6 @@ import org.apache.commons.lang3.StringUtils;
 public class NonconformSplitLetterRequestDTO extends RequestDTO {
     private long ncsn;
     private String businessUnit;
-    private String splitToSingle;
     private List<Ncline> splitList;
     
     public NonconformSplitLetterRequestDTO() {}
@@ -36,14 +35,6 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getSplitToSingle() {
-        return splitToSingle;
-    }
-
-    public void setSplitToSingle(String splitToSingle) {
-        this.splitToSingle = splitToSingle;
-    }
-
     public List<Ncline> getSplitList() {
         return splitList;
     }
@@ -62,10 +53,6 @@ public class NonconformSplitLetterRequestDTO extends RequestDTO {
         if(getNcsn() < 1) {
             message = addMessage(message, "\nNCSN : ");
             message.append(getNcsn());
-        }
-        if(!"T".equals(getSplitToSingle()) && !"F".equals(getSplitToSingle())) {
-            message = addMessage(message, "\nSplit to Single : ");
-            message.append(getSplitToSingle());
         }
         if(splitList == null || splitList.isEmpty()) {
             message = addMessage(message, "\nSplit List size : ");

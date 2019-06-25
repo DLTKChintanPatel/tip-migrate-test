@@ -1,4 +1,4 @@
-// LINT_TAG EABF790B91422CB7F131A3621D775C347FA9B621DDD0CD0DFA29CE81FC6E219A
+// LINT_TAG 3C099E099D505C88BAD29E1FF5A189645878D9AAA144ACDEC858E63C96E9DCB5
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -13,8 +13,11 @@ public class ViewAllocationDTO {
     //IM_MATERIAL_ALLOCATION
     private long imMaterialAllocationPk;
     private String workOrder;
+    private String cureLoginId;
+    private Date dateCured;
+    private String ovenAutoclave;
     
-    //TCM_INVENTORY
+    //TCM_INVENTORYTcm
     private String lotCode;
     private String container;
     private String inventoryStatus;
@@ -74,6 +77,9 @@ public class ViewAllocationDTO {
         this.imMaterialAllocationPk = ((BigDecimal)element[i]).longValue();
         i++;
         this.workOrder = (String)element[i++];
+        this.cureLoginId = (String)element[i++];
+        this.dateCured = (Date)element[i++];
+        this.ovenAutoclave = (String)element[i++];
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];
         this.inventoryStatus = (String)element[i++];

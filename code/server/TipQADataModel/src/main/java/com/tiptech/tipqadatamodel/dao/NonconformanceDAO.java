@@ -1,4 +1,4 @@
-// LINT_TAG 6401F6E19E217749352356F4FFAA8935B504EDEBAD13CF122DC7AD7B0E482C92
+// LINT_TAG A5441B95197ACEE84414C48F15BA7189DA13C11DAA85A06DAD235BFF97E463A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
@@ -124,7 +126,10 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private UtilDAO utilDAO;
-
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
     //lgh - 12/3/2015: This query is specific to the portal. Please implement a general nonconformance request as a separate method
     
     public List<Nonconform> getPortalNonconformances(PortalRequestDTO portalRequest, List<String> allowedTypes) throws Exception {
@@ -2567,6 +2572,42 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         return (List<NcProLog>)cr.list();
     }
+    
+    public List<String> getProjectToNCRRelation(String project, String loginId, GBusinessUnit businessUnit){
+        List<String> response = new ArrayList<>();
+        AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBum( loginId, businessUnit.getBusinessUnit() );
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT NC_PRO_LOG.LOGINID, NC_PRO_LOG.NC_PROJECT, G_CONTRACT.USE_PROJ_MRB_APPR \n"
+                + " FROM NC_PRO_LOG \n"
+                + " LEFT JOIN G_CONTRACT ON (G_CONTRACT.PROJECT = NC_PRO_LOG.NC_PROJECT AND G_CONTRACT.BUSINESS_UNIT = NC_PRO_LOG.BUSINESS_UNIT) \n"
+                + " WHERE G_CONTRACT.BUSINESS_UNIT = :businessUnit \n"
+                + " AND G_CONTRACT.USE_PROJ_MRB_APPR = 'T' \n"); 
+        
+        sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE '" + project + "%' \n"
+                + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        if(!"A".equals(userBuInfo.getProjectAccess())){
+            sb.append(" NOT ");
+        }
+        sb.append(" IN (SELECT SUBSTRING(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+        
+//        String projFilteredQuery = projectAccess.CreateProjectSQL("G_CONTRACT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
+//        sb.append(projFilteredQuery);
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );       
+        query.setParameter("businessUnit", businessUnit.getBusinessUnit());
+        query.setParameter("loginId", loginId);
+        
+        
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            response.add( (String) item[0] );
+        }
+        
+        return response;
+    }
 
     public List<NcKeyDataDTO> getNcKeyData(long ncsn, List<String> businessUnitList) {
         List<NcKeyDataDTO> response = new ArrayList<>();
@@ -3740,7 +3781,7 @@ public class NonconformanceDAO extends BaseDAO {
         
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ncsn", ncsn);
-        query.setParameter("businessUnit", busUnit);
+        query.setParameter("busUnit", busUnit);
         query.setParameterList("transList", transSn);
         query.executeUpdate();
     }

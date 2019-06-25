@@ -1,4 +1,4 @@
-// LINT_TAG A62A49238B03392A3145C82538F53BB2F695FF8A1E821D325068C57A128747F3
+// LINT_TAG BE10421F52E97F07258BF8BFB2502CBCC0D640384B9754985D4E5500110BAC07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,5 +226,20 @@ public final class StringHelper {
             return null;
         }
     }
+    
+    public static boolean isValidInteger(String s) {
+      boolean isValidInteger = false;
+      if(s != null) {
+        try {
+           Integer.parseInt(s);
+           // s is a valid integer
+           isValidInteger = true;
+        }
+        catch (NumberFormatException ex) {
+           // s is not an integer
+        }
+      }
+      return isValidInteger;
+   }
 
 }
