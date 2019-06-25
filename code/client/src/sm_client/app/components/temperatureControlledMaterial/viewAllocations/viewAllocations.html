@@ -4,7 +4,8 @@
             <label>{{vm.vari[0].WORK_ORDER_ALLOCATIONS}}</label>
         </div>
         <div class="col-md-4">
-            <button class="btn btn-md bg-primary" type="button" ng-click ="vm.printLabel()">
+            <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.screenIsViewOnly"
+                ng-click="vm.printMultipleLabel()">
                 {{vm.vari[0].PRINT_LABEL}}
             </button>
         </div>
