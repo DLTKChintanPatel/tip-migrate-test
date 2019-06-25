@@ -1,4 +1,4 @@
-// LINT_TAG D40E2AA4AA8A35FA2AF73490A4D52001302D4EB575A5C6AD017AEF411B98452E
+// LINT_TAG 143FA2F2E0796AD9F41D33932CFB1B8B68883FDACB475EE4B0808BFCEB8CD389
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -432,21 +432,21 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "dataField": 'workOrder',
                 "caption":   lang.WORK_ORDER
             },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'operationCode',
-            //     "caption":   lang.OPERATION_CODE
-            // },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'stepOrder',
-            //     "caption":   lang.STEP_ORDER
-            // },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'stepOrderSub',
-            //     "caption":   lang.SUB_STEP_ORDER
-            // },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
+            },
             {
                 "alignment": 'center',
                 "dataField": 'cureLoginId',
