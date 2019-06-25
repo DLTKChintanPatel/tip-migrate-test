@@ -7982,3 +7982,5 @@ PLEASE_SELECT_A_WORK_ORDER_BEFORE_CONTINUING = Please select a work order before
 SPLIT_NC_REVERSED_TO_NEW = The "Split From NC" will be reversed to a status of 'NEW'. Please review the NC and adjust any NC letter Quantity as needed.
 SPLIT_FROM_NC_NUMBER = Split From NC Number
 DAYS_REMAINING = Days Remaining
+TI_MODULE = TI
+SQM_MODULE = SQM
