@@ -9,5 +9,4 @@
  New Fields: 
 */
 
-
-Alter Table TCM_INV_STAT Add Column DFLT_OPN_CNTNR_TRNCTN nvarchar(1)
+alter table TCM_INV_STAT add DFLT_OPN_CNTNR_TRNCTN varchar2(1 char);
