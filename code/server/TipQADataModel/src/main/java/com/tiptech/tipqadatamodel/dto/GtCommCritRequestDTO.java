@@ -1,4 +1,4 @@
-// LINT_TAG 4B1A8B458B43F16223BD180470BE83D4995F8392D06CA767CFA6FF96DF6E7BE0
+// LINT_TAG 977914078167EFEA992D5EE50783E67C9F29AB25B2CD95F72DFDC939BD090956
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -61,6 +63,15 @@ public class GtCommCritRequestDTO extends BaseRequestDTO{
      private String instText;
      private String isInstTextRevised;
      private String useHist;
+     private List<GtCritRequiredTools> requiredToolsList;
+
+    public List<GtCritRequiredTools> getRequiredToolsList() {
+        return requiredToolsList;
+    }
+
+    public void setRequiredToolsList(List<GtCritRequiredTools> requiredToolsList) {
+        this.requiredToolsList = requiredToolsList;
+    }
 
     public String getUseHist() {
         return useHist;

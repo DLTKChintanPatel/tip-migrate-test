@@ -1,4 +1,4 @@
-// LINT_TAG AB529A4120802443AF6BC383407A37A5999DC0115CA33637FF8BB60790B83B31
+// LINT_TAG 9D88B51C4BD165FC3457F0FD345F86B5C8005DC1EC6CB0C0C98C896952179C39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCalResult;
@@ -121,6 +122,8 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
@@ -3478,6 +3481,13 @@ public class GageAndToolService {
         
         response.setToolFamilyList(slist);
         
+        return response;
+    }
+    
+    public GtCriteriaReqToolListResponseDTO getGtCriteriaReqToolList(GtCriteriaReqToolListRequestDTO req){
+        GtCriteriaReqToolListResponseDTO response = new GtCriteriaReqToolListResponseDTO();
+        List<GtCritRequiredTools> results = gtCalRecordDAO.getGtCriteriaReqToolList(req.getCritSn(), req.getCritRev(), req.getCritCode(), req.getBusinessUnit());
+        response.setGtCritRequiredTools(results);
         return response;
     }
     

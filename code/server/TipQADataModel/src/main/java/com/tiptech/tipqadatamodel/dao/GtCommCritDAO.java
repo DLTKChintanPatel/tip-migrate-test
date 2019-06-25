@@ -1,4 +1,4 @@
-// LINT_TAG 6B8B1A7AF7F3F07571AB1A6DE89F8B49FFAE9C4649DD3E609238727B75DE34E
+// LINT_TAG E210153405AAF647831DDF2DFC8C0FBBF568572D0EFB02F4112671027E51E56C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -13,7 +14,6 @@ import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -356,7 +356,7 @@ public class GtCommCritDAO extends BaseDAO {
         return response;
     }
 
-    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord) throws Exception {
+    public void saveOrUpdateCommonCalibration(GtCommCrit gtCommCrit, boolean isNewRecord, List<GtCritRequiredTools> reqToolsList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         ZNextId zNextId = null;
@@ -378,6 +378,13 @@ public class GtCommCritDAO extends BaseDAO {
             GtCommCritHist gtCommCritHist = new GtCommCritHist();
             copyProperties(gtCommCrit, gtCommCritHist, excluded);
             session.save(gtCommCritHist);
+            for(GtCritRequiredTools item: reqToolsList){
+                item.setCritCode(gtCommCrit.getCritCode());
+                item.setCritSn(gtCommCrit.getCritSn());
+                item.setCritRev(gtCommCrit.getCritRev());
+                item.setBusinessUnit(gtCommCrit.getBusinessUnit());
+                session.save(item);
+            }
             tx.commit();
             session.close();
         } catch (Exception e) {

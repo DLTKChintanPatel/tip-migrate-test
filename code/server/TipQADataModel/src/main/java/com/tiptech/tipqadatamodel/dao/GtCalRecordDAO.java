@@ -1,4 +1,4 @@
-// LINT_TAG D2ADB3B0438E800CE2691841719CB6FE99E657331B8F6C8B8B6B76B54C4924C5
+// LINT_TAG 8C68E85E53AC6BBEF3462E8594B1C7B526D68FF2A1FBB3935D9FD50F7E6AD1AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import java.util.ArrayList;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -93,5 +96,15 @@ public class GtCalRecordDAO extends BaseDAO{
             throw e;
         }
         return gtCalRecord.getGtsn();
+    }
+    
+    public List<GtCritRequiredTools> getGtCriteriaReqToolList(long critSn, long critRev, String critCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GtCritRequiredTools> response = queryList(GtCritRequiredTools.class, conditions);
+        return response;
     }
 }

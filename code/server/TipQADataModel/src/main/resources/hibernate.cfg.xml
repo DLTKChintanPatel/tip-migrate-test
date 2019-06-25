@@ -673,5 +673,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentLogDetail.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpCritRequiredTools.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiCritRequiredTools.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtCritRequiredTools.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

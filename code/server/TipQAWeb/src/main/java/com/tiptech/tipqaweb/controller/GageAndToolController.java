@@ -1,4 +1,4 @@
-// LINT_TAG 4E49B10A35378F214F76DDAA82AB9646895AA745A45B37C80760428342F6020C
+// LINT_TAG 7A7F3B6AAD50CF06C4DA980AC2A60D6B92773566F3F4023672FB5C6F308C42B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,8 @@ import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
@@ -670,6 +672,22 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtToolFamilyListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "gt/getGtCriteriaReqToolList", method = RequestMethod.PUT)
+    public GtCriteriaReqToolListResponseDTO getGtCriteriaReqToolList(@RequestBody GtCriteriaReqToolListRequestDTO request){
+        GtCriteriaReqToolListResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = gageAndToolService.getGtCriteriaReqToolList(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtCriteriaReqToolListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 688BF1373DDE41BED5D7D19E21F22396A6A3E44E679458A2D53BBC159AEC0989
+// LINT_TAG 2EFBEB7446801F3C86A1F6496C30FECD2420D200CBC110F8EDD8FC04AE1BAC59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -65,6 +67,15 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
      private String instText;
      private String isInstTextRevised;
      private String useHist;
+     private List<GtCritRequiredTools> requiredToolsList;
+
+    public List<GtCritRequiredTools> getRequiredToolsList() {
+        return requiredToolsList;
+    }
+
+    public void setRequiredToolsList(List<GtCritRequiredTools> requiredToolsList) {
+        this.requiredToolsList = requiredToolsList;
+    }
 
     public String getUseHist() {
         return useHist;

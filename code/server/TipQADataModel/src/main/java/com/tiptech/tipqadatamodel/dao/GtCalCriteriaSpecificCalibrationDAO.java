@@ -1,6 +1,7 @@
-// LINT_TAG DE53096E3BA45DE76B2803BCAF08E9B1692855ED072648BFDF5E747636125C3C
+// LINT_TAG C00C4D0B4CD65E2AD7A990E5017F7D000DBB35C0608DFABD5818BE458CB36406
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -211,7 +212,7 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         return gtCalCriteria;
     }
 
-    public void saveOrUpdate(GtCalCriteria gtCalCriteria, boolean isNewRecord) {
+    public void saveOrUpdate(GtCalCriteria gtCalCriteria, boolean isNewRecord, List<GtCritRequiredTools> reqToolsList) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         ZNextId zNextId = null;
@@ -234,6 +235,13 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             GtCalCriteriahst gtCommCritHist = new GtCalCriteriahst();
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
             session.save(gtCommCritHist);
+            for(GtCritRequiredTools item: reqToolsList){
+                item.setCritCode(gtCalCriteria.getCritCode());
+                item.setCritSn(gtCalCriteria.getCritSn());
+                item.setCritRev(gtCalCriteria.getCritRev());
+                item.setBusinessUnit(gtCalCriteria.getBusinessUnit());
+                session.save(item);
+            }
             transaction.commit();
             session.close();
         } catch (Exception e) {
