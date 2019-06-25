@@ -1,4 +1,4 @@
-// LINT_TAG 6F1E57115DE9370FFB4262650E198558BE9C6DA15A7AA49FCE19E0D25BFC5524
+// LINT_TAG 43F4DE4DCC76B927C66DA3D7012F3B410126CC4A0387C380DAF2DDD8AF2FEF4B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1807,9 +1807,13 @@ class ncDispositionController extends NonconformanceController {
             angular.element( '#letterSelect' ).modal( 'show' );
         } else {
             this.selectedLetter  = this.letterList[0];
-            this.saveData().then(() => {
+            if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
+                this.saveData().then(() => {
+                    this.addLetter();
+                });
+            } else {
                 this.addLetter();
-            });
+            }
         }
     }
 
@@ -1817,9 +1821,13 @@ class ncDispositionController extends NonconformanceController {
         $log.info('clickAddLeter');
         angular.element('#letterSelect').modal('hide');
         let self = this;
-        this.saveData().then(() => {
+        if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
+            this.saveData().then(() => {
+                self.addLetter();
+            });
+        } else {
             self.addLetter();
-        });
+        }
     }
 
     addLetter() {
@@ -1866,23 +1874,24 @@ class ncDispositionController extends NonconformanceController {
                 "dispDescription":            '',
                 "ncInvestigation":            ''
             };
-        this.getAllocatedBasedOnLetter();
-        this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
-        this.sortLines();
-        this.customElementData = {};
-        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
-            this.getDispCodeDesc();
-        }
-        // this.ncData.nclinesD.push(this.ncLineItem);
-        // this.scope.letterHighest = this.ncLineItem.ncLetter;
-        this.scope.highestLine = this.getHighestLine();
-        let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
-        this.setActiveRecord(index);
-        if (this.isFirstLoad) {
-            this.determineCanEditThisStatus();
-            this.enableDisableFields();
-            this.isFirstLoad = false;
-        }
+        this.getAllocatedBasedOnLetter().then(() => {
+            this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
+            this.sortLines();
+            this.customElementData = {};
+            if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
+                this.getDispCodeDesc();
+            }
+            // this.ncData.nclinesD.push(this.ncLineItem);
+            // this.scope.letterHighest = this.ncLineItem.ncLetter;
+            this.scope.highestLine = this.getHighestLine();
+            let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
+            this.setActiveRecord(index);
+            if (this.isFirstLoad) {
+                this.determineCanEditThisStatus();
+                this.enableDisableFields();
+                this.isFirstLoad = false;
+            }
+        });
     }
 
     getDispCodeDesc() {
@@ -3293,6 +3302,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
+        var deferred = this.$q.defer();
         if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
             let self = this;
             let params = {
@@ -3335,10 +3345,13 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         self.updateViews();
                     }
+                    deferred.resolve();
                 } );
         } else {
             this.updateViews();
+            deferred.resolve();
         }
+        return deferred.promise;
     }
 
     insertNcSerialDisp ( moveData ) {
@@ -3367,9 +3380,9 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     self.getAllocatedBasedOnLetter( true );
                     self.moveData = [];
-                    if (this.autoAssignSerial) {
-                        this.closeAllocateDeallocate ();
-                    }
+                    // if (this.autoAssignSerial) {
+                    //     this.closeAllocateDeallocate ();
+                    // }
                 }
             } );
     }
