@@ -1,3 +1,4 @@
+// LINT_TAG 486E319A29BC7B1A73A9E1E06893C974CE2E45A827FBB2CD113C4BC5C29DAA65
 package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.util.EnumTypes.INFO_DRILLDOWN_TYPE;
 /**
@@ -6,9 +7,19 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.INFO_DRILLDOWN_TYPE;
  */
 public class InfoDrilldownRequestDTO {
     private String drilldownValue;
+    //added for supplier site code relation
+    private String drilldownValue2;
     private long drilldownSn;
     private String businessUnit;
     private INFO_DRILLDOWN_TYPE drilldownType;
+
+    public String getDrilldownValue2() {
+        return drilldownValue2;
+    }
+
+    public void setDrilldownValue2(String drilldownValue2) {
+        this.drilldownValue2 = drilldownValue2;
+    }
 
     public String getDrilldownValue() {
         return drilldownValue;

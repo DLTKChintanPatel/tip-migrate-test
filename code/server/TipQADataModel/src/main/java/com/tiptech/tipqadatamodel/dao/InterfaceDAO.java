@@ -1,4 +1,4 @@
-// LINT_TAG 6FF8AB4DCC1F4E7667132A6FB438C6E939CE080F5DE750D58BABB95EDC436674
+// LINT_TAG B72C0A4449121E9B2FF2F50098FFC747260549B009EE22B895B13045369496D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -305,8 +305,8 @@ public class InterfaceDAO {
     }
 
     public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer) throws SQLException, IOException {
-        List<AgentInfoDTO> response = new ArrayList();
-        
+        List<AgentInfoDTO> response = new ArrayList<>();
+
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select * ");
 		sql.append("from G_AGENT_STATUS_V ");
@@ -314,7 +314,7 @@ public class InterfaceDAO {
 		sql.append("  and AGENT_SERVER = :agentServer ");
 		sql.append("  and AGENT_STATUS = :agentStatus ");
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
-		
+
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
