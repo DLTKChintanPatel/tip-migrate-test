@@ -1,4 +1,4 @@
-// LINT_TAG 7DE97BF20E9B6994E6C1AD5A6B01210ED89E9390E77D6AE698D691E3495831BD
+// LINT_TAG 11D3FFD1D2BCCCD891171D85D401154942FC418EA10030EBAAB6AE014778444F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
@@ -254,7 +255,7 @@ public class TCMInventoryMasterService {
     public GetMaterialAllocationListResponseDTO getMaterialAllocationListWithBlankDataSegment(GetMaterialAllocationListRequestDTO request) throws SQLException {
         GetMaterialAllocationListResponseDTO response = new GetMaterialAllocationListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationListWithBlankDataSegment(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList));
+        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationListWithBlankDataSegment(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getElementId()));
         return response;
     }
     
@@ -348,10 +349,14 @@ public class TCMInventoryMasterService {
     
     public BaseDTO sfeCureMaterialAllocationRecord(CureMaterialAllocationRecordRequestDTO request) throws SQLException {
         List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
+        saveMaterialAllocationListForDataSegment(request, true);
         List<Object> saveObjectList = new ArrayList<>();
         for(MaterialAllocationDTO record: materialAllocationList) {
             ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
             if(allocationRecord == null) {
+                continue;
+            }
+            if(allocationRecord.getIsCured() != null && !allocationRecord.getIsCured().isEmpty()) {
                 continue;
             }
             allocationRecord.setIsCured("T");
@@ -359,6 +364,35 @@ public class TCMInventoryMasterService {
             allocationRecord.setDateCured(dateUtils.getCurrentDBDate());
             allocationRecord.setElementId(request.getElementId());
             allocationRecord.setOvenAutoclave(request.getOvenAutoclave());
+            saveObjectList.add(allocationRecord);
+        }
+        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+        return new BaseDTO();
+    }
+    
+    public BaseDTO saveMaterialAllocationListForDataSegment(CureMaterialAllocationRecordRequestDTO request) throws SQLException {
+        return saveMaterialAllocationListForDataSegment(request, false);
+    }
+    public BaseDTO saveMaterialAllocationListForDataSegment(CureMaterialAllocationRecordRequestDTO request, boolean onlyDelete) throws SQLException {
+        List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
+        List<MaterialAllocationDTO> deleted = request.getDeletedList();
+        List<Object> saveObjectList = new ArrayList<>();
+        if(onlyDelete == false) {
+            for(MaterialAllocationDTO record: materialAllocationList) {
+                ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
+                if(allocationRecord == null) {
+                    continue;
+                }
+                allocationRecord.setElementId(request.getElementId());
+                saveObjectList.add(allocationRecord);
+            }
+        }
+        for(MaterialAllocationDTO record: deleted) {
+            ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
+            if(allocationRecord == null || !Objects.equals(allocationRecord.getElementId(), request.getElementId())) {
+                continue;
+            }
+            allocationRecord.setElementId(null);
             saveObjectList.add(allocationRecord);
         }
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
