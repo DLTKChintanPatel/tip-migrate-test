@@ -1,4 +1,4 @@
-// LINT_TAG 190B1FB2378F83D3E0B7AF9990DE78B448A7F2C4C445DC0A1A32A73F442BE91E
+// LINT_TAG 28A961CDCE4E3AC6D4165970086A66852F20199771DA4644E22A918543F0A8C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7526,6 +7526,10 @@ class DataService {
         return this.doPut("tcm/getRequalificationData", params);
     }
 
+    getWorkOrderOperationStepsListFindForm(params) {
+        return this.doPut('wo/getMatchingWorkOrderOperationStepsRecord', params);
+    }
+
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
     }
@@ -7564,6 +7568,10 @@ class DataService {
 
     runOnceAgentBackgroundProcess(params) {
         return this.doPut("interface/processAgentToTipQa", params);
+    }
+
+    saveMaterialAllocationListForDataSegment(params) {
+        return this.doPut("im/saveMaterialAllocationListForDataSegment", params);
     }
 
     static factory($q, $http, restService) {
