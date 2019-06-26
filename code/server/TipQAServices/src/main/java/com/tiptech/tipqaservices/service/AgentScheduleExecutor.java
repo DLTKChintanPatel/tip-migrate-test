@@ -1,4 +1,4 @@
-// LINT_TAG 8C89BF236C63591A5C686C09D0B238FEE6F6690822B281F78C897B0A614D236A
+// LINT_TAG 9D71C7256E3FEB2787DFB22783491B0576A642AC219B04BFE06C5CA65A463F31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -47,13 +46,11 @@ public class AgentScheduleExecutor implements Runnable {
     private Map<String, Future<?>> threadMap = new HashMap<>();
 //    private Map<String, InterfaceAgentOptions> agentsMap = new HashMap<>();
 
-    private ScheduledExecutorService executorService = null;
+    //private ScheduledExecutorService executorService = null;
 
-    @Autowired
     public AgentScheduleExecutor(
             InterfaceOracleToTipQaService interfaceOracleToTipQaService,
-            InterfaceDAO interfaceDAO,
-            ScheduledTaskExecutorService scheduledTaskExecutorService
+            InterfaceDAO interfaceDAO
     ) {
         this.interfaceOracleToTipQaService = interfaceOracleToTipQaService;
         this.interfaceDAO = interfaceDAO;
