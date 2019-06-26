@@ -1,4 +1,4 @@
-// LINT_TAG DA1FDEFDD7030E89B8E3B0EDC5272FA74A31E98A7ACB9971E89DEDA981AD0439
+// LINT_TAG ED978893E9F75E015E1C4D02AB21994A83EB47DCB51145D2F20940D6644A9FD7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -7,6 +7,7 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
@@ -452,8 +453,10 @@ class AuditResultController extends AuditProcessController {
         this.resultSectionElements = [
             {
                 "id":                      5,
-                "elementType":             "attachmentbarWithTextarea",
+                "elementType":             "attachmentbarWithTextareaAndButton",
                 "displayLabelID":          "AUDITORS_REMARKS",
+                "displayButtonID":         "STANDARD_TEXT",
+                "ngClickEventName":        "insertMemoText",
                 "isVisible":               true,
                 "dataSourceName":          "uiDataSource",
                 "bindValue":               "auditorsRemarks",
@@ -724,6 +727,7 @@ class AuditResultController extends AuditProcessController {
                                 angular.element('#warningMess').modal('show');
                             }
                             self2.clearRecordChanged();
+                            self2.auditorsRemarksText = angular.copy(self2.uiDataSource.auditorsRemarks);
                         });
                     }
                 } else {
@@ -2073,6 +2077,23 @@ class AuditResultController extends AuditProcessController {
 
     recChanged() {
         this.markRecordChanged();
+    }
+
+    //Audit Objective/ memo Text
+    insertMemoText() {
+        openMemoTextFindForm(this, "appliesToAmResult");
+        angular.element("#memoTextQuery").modal("show");
+    }
+
+    memoTextFindFormGridClickOK(data) {
+        angular.element("#memoTextQuery").modal("hide");
+
+        if (this.uiDataSource.auditorsRemarks) {
+            this.uiDataSource.auditorsRemarks = data + "\n" + this.uiDataSource.auditorsRemarks;
+        } else {
+            this.uiDataSource.auditorsRemarks = data;
+        }
+        this.recChanged();
     }
 }
 
