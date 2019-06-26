@@ -7981,7 +7981,9 @@ ENTER_TOOL_TYPE = Please enter a Tool Type before continuing.
 PLEASE_SELECT_A_WORK_ORDER_BEFORE_CONTINUING = Please select a work order before continuing.
 SPLIT_NC_REVERSED_TO_NEW = The "Split From NC" will be reversed to a status of 'NEW'. Please review the NC and adjust any NC letter Quantity as needed.
 SPLIT_FROM_NC_NUMBER = Split From NC Number
-TOOL_DOES_NOT_EXIST = Tool %1% not found. Cannot perform checkout.
+
+
+PLEASE_ENTER_VALID_ASSET_NUMBER = Please enter valid Asset Number(%1%) before continuting.
 PLEASE_SELECT_DIFFERENT_STOCK_ROOM = Please select different Stock Room
 PLEASE_SELECT_TOOL_TYPE_STOCK_ROOM = Please select Tool Type / Stock Room
 FOLLOWING_TOOL_FAILED_VALIDATIONS_WHILE_PERFORMING_CHECK_OUT = Following Tool(s) failed validations while performing Check Out
@@ -7999,3 +8001,5 @@ PLEASE_SELECT_A_LOWER_LEVEL_BOM = Please Select a Lower Level BOM
 DAYS_REMAINING = Days Remaining
 TI_MODULE = TI
 SQM_MODULE = SQM
+NEXT_DUE_DATE_RECALCULATED_MESSAGE = The following assets (Asset Number: %1%, Description: %2%, Asset Status: %3%, Current Date Next Calibration Due: %4%, Recalculated Date Next Calibration Due Date: %5%)will have the Date Next Calibration Due Date Recalculated based on the GT Master and current Asset Status. Do you wish to continue?
+FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS = Following are the messages for checked out tools

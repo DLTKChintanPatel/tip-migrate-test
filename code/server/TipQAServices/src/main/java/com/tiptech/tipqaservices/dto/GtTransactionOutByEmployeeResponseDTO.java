@@ -17,6 +17,7 @@ import java.util.Map;
 public class GtTransactionOutByEmployeeResponseDTO extends BaseRequestDTO{
     Map<String, String>  failsList;
     private List<GtCheckoutPreventValidInfo> failedToolListForPreventValid;
+    private List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList;
 
     public Map<String, String> getFailsList() {
         return failsList;
@@ -33,6 +34,16 @@ public class GtTransactionOutByEmployeeResponseDTO extends BaseRequestDTO{
     public void setFailedToolListForPreventValid(List<GtCheckoutPreventValidInfo> failedToolListForPreventValid) {
         this.failedToolListForPreventValid = failedToolListForPreventValid;
     }
+
+    public List<CheckOutToolDisplayMessageDTO> getCheckedOutToolMessageList() {
+        return checkedOutToolMessageList;
+    }
+
+    public void setCheckedOutToolMessageList(List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList) {
+        this.checkedOutToolMessageList = checkedOutToolMessageList;
+    }
+
+  
     
 }
 

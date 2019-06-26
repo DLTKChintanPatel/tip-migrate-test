@@ -33,6 +33,9 @@ public class GtCheckoutPreventValidInfo {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date pmDueDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newCalibDueDate;
 
     public String getFailureType() {
         return failureType;
@@ -128,6 +131,14 @@ public class GtCheckoutPreventValidInfo {
 
     public void setPmDueDate(Date pmDueDate) {
         this.pmDueDate = pmDueDate;
+    }
+
+    public Date getNewCalibDueDate() {
+        return newCalibDueDate;
+    }
+
+    public void setNewCalibDueDate(Date newCalibDueDate) {
+        this.newCalibDueDate = newCalibDueDate;
     }
     
     
