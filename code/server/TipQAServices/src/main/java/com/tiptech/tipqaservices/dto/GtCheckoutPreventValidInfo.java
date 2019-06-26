@@ -1,10 +1,16 @@
-// LINT_TAG EF10BE1C50218B8616CAF600503EE260DA0398B75C3C60ECE61E3591F44A4BB3
+// LINT_TAG 26BCDBB7AB79FBC288DF6F6CCA74F2F449C237BC53E6C0E703D4E76AEE082CCC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -21,6 +27,12 @@ public class GtCheckoutPreventValidInfo {
     private String subToolNum;
     private String subToolNumDesc;
     private String subToolStatus;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date calibDueDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date pmDueDate;
 
     public String getFailureType() {
         return failureType;
@@ -100,6 +112,22 @@ public class GtCheckoutPreventValidInfo {
 
     public void setSubToolStatus(String subToolStatus) {
         this.subToolStatus = subToolStatus;
+    }
+
+    public Date getCalibDueDate() {
+        return calibDueDate;
+    }
+
+    public void setCalibDueDate(Date calibDueDate) {
+        this.calibDueDate = calibDueDate;
+    }
+
+    public Date getPmDueDate() {
+        return pmDueDate;
+    }
+
+    public void setPmDueDate(Date pmDueDate) {
+        this.pmDueDate = pmDueDate;
     }
     
     
