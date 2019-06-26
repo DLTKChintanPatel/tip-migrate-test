@@ -1,4 +1,4 @@
-// LINT_TAG D630128A6ED57C3486FBA736E72C121C4EE370345838EFB898EBB68BF4FFB12E
+// LINT_TAG BD4F3FE5E016EB9079EC589072982063BA4ACBB5A2907EEE609B0C0962297A31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -799,6 +799,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
         this.validationMap.set(key, mapEntry);
         if (validation) {
+            getGridInstance(this.RICriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
                 this.validationData.overrideComments = overrideComments;
