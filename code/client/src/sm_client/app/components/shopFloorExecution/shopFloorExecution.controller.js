@@ -1,4 +1,4 @@
-// LINT_TAG 6C8C742ADBE1F0F0E3D0B3B391D837FDC79B49F8121F50298BD954B50A85D6D5
+// LINT_TAG 5643561084A1AB5D85B5511BEF515A7172C0E95AD39825931742F633172E6B14
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5128,7 +5128,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
-                if (gridData[i].operationStatus != "C") {
+                if (!(gridData[i].preventIfPriorIncomplete == "T" && gridData[i].operationStatus == "A") && gridData[i].operationStatus != "C") {
                     incompleteOperation = gridData[i].operationCode;
                     break;
                 }
