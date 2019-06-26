@@ -1,4 +1,4 @@
-// LINT_TAG 61145E4693A482597BC34CE3F1B19C1DAA569A4134B359EE07840B42267FB76C
+// LINT_TAG 94E5041D4AD229089099302499DDE4FCEBED7D3D08B2F53FF174E909E32A4C9D
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -499,41 +499,44 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveData() {
-        if (this.validateRequiredFields()) {
+        let self = this;
+        this.validateRequiredFields().then(success => {
+            if (success) {
             // rjw: this was merged from SQM, not sure why we're doing this on save
-            let pprom = null;
-            if (this.ncRecord.ncPn) {
-                let params = {
-                    "partNumber":   this.ncRecord.ncPn,
-                    "businessUnit": this.userData.businessUnit
-                };
-                pprom = this.ncIdentificationService.getPartDetail(params).then(data => {
-                    this.partInfo = data;
-                });
-            } else {
-                this.partInfo = null;
-            }
-
-            if (this.domain.isNcCreating && !this.serialsAlreadyAssigned) {
-                if (pprom) {
-                    pprom.then( () => {
-                        if (this.isSfeLinkedSerializedNc()) {
-                            this.handleLinkedSerializedAssignment(true);
-                        } else {
-                            this.popUpTracebilityModal();
-                        }
+                let pprom = null;
+                if (self.ncRecord.ncPn) {
+                    let params = {
+                        "partNumber":   self.ncRecord.ncPn,
+                        "businessUnit": self.userData.businessUnit
+                    };
+                    pprom = self.ncIdentificationService.getPartDetail(params).then(data => {
+                        self.partInfo = data;
                     });
                 } else {
-                    if (this.isSfeLinkedSerializedNc()) {
-                        this.handleLinkedSerializedAssignment(true);
-                    } else {
-                        this.popUpTracebilityModal();
-                    }
+                    self.partInfo = null;
                 }
-            } else {
-                this.saveNcDataToDb();
+
+                if (self.domain.isNcCreating && !self.serialsAlreadyAssigned) {
+                    if (pprom) {
+                        pprom.then( () => {
+                            if (self.isSfeLinkedSerializedNc()) {
+                                self.handleLinkedSerializedAssignment(true);
+                            } else {
+                                self.popUpTracebilityModal();
+                            }
+                        });
+                    } else {
+                        if (self.isSfeLinkedSerializedNc()) {
+                            self.handleLinkedSerializedAssignment(true);
+                        } else {
+                            self.popUpTracebilityModal();
+                        }
+                    }
+                } else {
+                    self.saveNcDataToDb();
+                }
             }
-        }
+        });
     }
 
     updateViews() {
@@ -909,6 +912,8 @@ class NcIdentificationController extends NonconformanceController {
         this.validData = true;
         this.focusId = "";
         let self = this;
+        let defer = $.Deferred();
+        let promise = defer.promise();
 
         self.criticalView.forEach(function (element) {
             self.isElementValid(element);
@@ -926,23 +931,75 @@ class NcIdentificationController extends NonconformanceController {
             self.isElementValid(element);
         });
 
-        if (!this.validData) {
+        if (!self.validData) {
             angular.element('#warningMessNcIdent').modal('show');
-            return false;
+            defer.resolve(false);
         }
 
-        if (this.ncRecord.ncQtyNc > this.ncRecord.ncLotQty) {
-            this.lookUpUIElementById.ncQtyNc.drawRedBorder = true;
-            this.lookUpUIElementById.ncLotQty.drawRedBorder = true;
-            this.warningMessage = this.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
-            this.focusId = 'ncQtyNc';
+        if (self.ncRecord.ncQtyNc > self.ncRecord.ncLotQty) {
+            self.lookUpUIElementById.ncQtyNc.drawRedBorder = true;
+            self.lookUpUIElementById.ncLotQty.drawRedBorder = true;
+            self.warningMessage = self.vari[0].NC_QTY_GREATER_THAN_LOT_QTY;
+            self.focusId = 'ncQtyNc';
             angular.element('#warningMessNcIdent').modal('show');
-            return false;
+            defer.resolve(false);
         } else {
-            this.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
+            self.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
         }
 
-        return true;
+        if (self.ncType && self.ncType.validateRouting && 'N' != self.ncType.validateRouting) {
+            self.isValidRouting().then(validRouting => {
+                if (validRouting) {
+                    defer.resolve(true);
+                } else {
+                    defer.resolve(false);
+                }
+            });
+        } else {
+            defer.resolve(true);
+        }
+
+        return promise;
+    }
+
+    isValidRouting() {
+        let self = this;
+        let defer = $.Deferred();
+        let promise = defer.promise();
+
+        let params = {
+            "workOrder":     self.ncRecord.workOrder,
+            "operationCode": self.ncRecord.operationCode,
+            "stepOrder":     self.ncRecord.stepOrder,
+            "stepOrderSub":  self.ncRecord.stepOrderSub,
+            "businessUnit":  self.userData.businessUnit
+        };
+        self.dataService.getWorkOrderOperationStepsListFindForm(params).then(data => {
+            data = data.data;
+            $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
+            if (data.message) {
+                validRouting = false;
+                warningMessage = self.vari[0].INVALID_ROUTING_MESSAGE;
+                if ('M' == self.ncType.validateRouting) {
+                    warningMessage = warningMessage + self.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                defer.resolve(true);
+                            } else {
+                                defer.resolve(false);
+                            }
+                        });
+                } else if ('P' == self.ncType.validateRouting) {
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    defer.resolve(false);
+                }
+            } else {
+                validRouting = true;
+                defer.resolve(true);
+            }
+        });
+        return promise;
     }
 
     setTraceableByPart(self, partObject) {

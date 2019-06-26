@@ -7526,6 +7526,10 @@ class DataService {
         return this.doPut("tcm/getRequalificationData", params);
     }
 
+    getWorkOrderOperationStepsListFindForm(params) {
+        return this.doPut('wo/getMatchingWorkOrderOperationStepsRecord', params);
+    }
+
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
     }
