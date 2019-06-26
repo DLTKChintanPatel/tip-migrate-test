@@ -1,4 +1,4 @@
-// LINT_TAG B6F6FC2D41AFB7DFF4D9DB975B66B00E5D43F41D0E8CF3C9D7C9B46D5C4A1209
+// LINT_TAG E0458C49B1F9324FBE0BD646E8CC9714C29C019663451B4049A468F56333E44A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -617,6 +617,7 @@ public class CustomDataCaptureService {
             }
         }
         Set<Long> allElementIds = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toSet()); 
+        List<Long> allElementIdList = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList()); 
         List<GUiElements> uiElements = new ArrayList<>();
         if(!allElementIds.isEmpty()) {
             //Get element revision associated to document. e.g. Locked elements revison when NC was created
@@ -632,9 +633,9 @@ public class CustomDataCaptureService {
             if(elementPkList.isEmpty()) {
                 //If locked revision doesn't exist then get element with latest revision
                 if(session != null) {
-                    uiElements = customElementDao.getLatestElementsByIds(session, allElementIds);
+                    uiElements = customElementDao.getAllElementsByPk(session, allElementIdList);
                 } else {
-                    uiElements = customElementDao.getLatestElementsByIds(allElementIds);
+                    uiElements = customElementDao.getAllElementsByPk(allElementIdList);
                 }
             } else {
                 //If locked revision exist then get element at that revision
@@ -647,7 +648,7 @@ public class CustomDataCaptureService {
         }
         Map<Long, GUiElements> elementsMap = new HashMap<>();
         for(GUiElements gUiElement : uiElements) {
-            elementsMap.put(gUiElement.getElementId(), gUiElement);
+            elementsMap.put(gUiElement.getGUiElementsPk(), gUiElement);
         }
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiRecordsToElements recordToElementRel : recordsToElementsRel){
