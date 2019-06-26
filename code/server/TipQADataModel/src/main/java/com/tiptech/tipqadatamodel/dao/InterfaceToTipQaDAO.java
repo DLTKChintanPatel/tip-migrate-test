@@ -936,46 +936,50 @@ public class InterfaceToTipQaDAO {
                         gClauseCode.setRStatus("I");
                     }
 
-
-                    ZNextIdResultDTO zNextIdForMemoText = zNextIdDAO.getZNextId("G_MEMO_TEXT","MTSN", businessUnit);
+                    ZNextIdResultDTO zNextIdForMemoText = zNextIdDAO.getZNextId("G_MEMO_TEXT", "MTSN", businessUnit);
                     long mtsn = zNextIdForMemoText.getNextId();
-                    mtsn = memosDAO.updateMemo("G", "", businessUnit , mtsn);
+                    mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
                     gClauseCode.setClauseMtsn(mtsn);
 
-                    //getting attachment group
                     Blob attachment = stgClauseCode.getFileAttachment();
-                    if(attachment.length() > 5000) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Po Line Attachment Warning: " + stgClauseCode.getClauseCode() );
-                        continue;
+                    if( !Objects.isNull(attachment)) {
+                        //getting attachment group
+                        if (attachment.length() > 5000) {
+                            //@TODO MB
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File (%s) not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,The Attachment File" + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,");
+                            continue;
+                        }
+                        ZNextIdResultDTO zNextIdForAttachmentGroup = zNextIdDAO.getZNextId("G_CRIT_ATTACH", "ATTACHMENT", businessUnit);
+                        long atsn = zNextIdForAttachmentGroup.getNextId();
+                        AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
+                        attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
+                        attachmentUpdateRequestDTO.setModuleType("G");
+                        attachmentUpdateRequestDTO.setFilename(stgClauseCode.getAttachmentFileName());
+                        attachmentUpdateRequestDTO.setAttachment(attachment.getBytes(1l, (int) attachment.length()));
+                        attachmentUpdateRequestDTO.setStoreFile("T");
+                        attachmentUpdateRequestDTO.setStoreDoc("F");
+                        attachmentUpdateRequestDTO.setBusinessUnit(businessUnit);
+                        attachmentUpdateRequestDTO.setProprietary("F");
+                        attachmentUpdateRequestDTO.setAtRev(0);
+                        attachmentUpdateRequestDTO.setDocRev("1A");
+                        attachmentUpdateRequestDTO.setDocViewed("F");
+                        attachmentUpdateRequestDTO.setAtSn(atsn);
+                        attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
+
+                        ZNextIdResultDTO zNextIdForAttachGroup = zNextIdDAO.getZNextId("G_GRP_TO_ATTACH", "ATTACHMENT_GRP", businessUnit);
+                        long attachGrp = zNextIdForAttachGroup.getNextId();
+
+                        AttachmentUpdateRequestDTO attachmentUpdateRequestDTOForAttachGrp = new AttachmentUpdateRequestDTO();
+                        attachmentUpdateRequestDTOForAttachGrp.setBusinessUnit(businessUnit);
+                        attachmentUpdateRequestDTOForAttachGrp.setAtSn(atsn);
+                        attachmentUpdateRequestDTOForAttachGrp.setAttachmentGrp(attachGrp);
+                        attachmentUpdateRequestDTOForAttachGrp.setAtRev(0);
+
+                        AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTOForAttachGrp);
+                        gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
+                    } else {
+                        gClauseCode.setAttachmentGrp(0);
                     }
-                    ZNextIdResultDTO zNextIdForAttachmentGroup = zNextIdDAO.getZNextId("G_CRIT_ATTACH", "ATTACHMENT", businessUnit);
-                    long atsn = zNextIdForAttachmentGroup.getNextId();
-                    AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
-                    attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
-                    attachmentUpdateRequestDTO.setModuleType("G");
-                    attachmentUpdateRequestDTO.setFilename(stgClauseCode.getAttachmentFileName());
-                    attachmentUpdateRequestDTO.setAttachment(attachment.getBytes(1l, (int) attachment.length()));
-                    attachmentUpdateRequestDTO.setStoreFile("T");
-                    attachmentUpdateRequestDTO.setStoreDoc("F");
-                    attachmentUpdateRequestDTO.setBusinessUnit(businessUnit);
-                    attachmentUpdateRequestDTO.setProprietary("F");
-                    attachmentUpdateRequestDTO.setAtRev(0);
-                    attachmentUpdateRequestDTO.setDocRev("1A");
-                    attachmentUpdateRequestDTO.setDocViewed("F");
-                    attachmentUpdateRequestDTO.setAtSn(atsn);
-                    attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
-
-                    ZNextIdResultDTO zNextIdForAttachGroup = zNextIdDAO.getZNextId("G_GRP_TO_ATTACH", "ATTACHMENT_GRP", businessUnit);
-                    long attachGrp = zNextIdForAttachGroup.getNextId();
-
-                    AttachmentUpdateRequestDTO attachmentUpdateRequestDTOForAttachGrp = new AttachmentUpdateRequestDTO();
-                    attachmentUpdateRequestDTOForAttachGrp.setBusinessUnit(businessUnit);
-                    attachmentUpdateRequestDTOForAttachGrp.setAtSn(atsn);
-                    attachmentUpdateRequestDTOForAttachGrp.setAttachmentGrp(attachGrp);
-                    attachmentUpdateRequestDTOForAttachGrp.setAtRev(0);
-
-                    AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTOForAttachGrp);
-                    gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
 
                     copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
 
@@ -988,7 +992,7 @@ public class InterfaceToTipQaDAO {
                             saveResult = false;
                     }
                     stgClauseCode.setrStatus(saveResult ? "C" : "E");
-                    stgPoLineDAO.saveClauseCode(stgClauseCode, newRecord,logId, agentInfo);
+                    stgPoLineDAO.saveClauseCode(stgClauseCode, false,logId, agentInfo);
                 }
             }
 

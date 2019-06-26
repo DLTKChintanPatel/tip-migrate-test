@@ -48,10 +48,8 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.StringJoiner;
+import java.util.*;
+
 import static java.util.Objects.isNull;
 
 
@@ -1171,8 +1169,21 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
+    private String  concatObject(Object text1, Object text2 ){
+        if(isNull(text1) && isNull(text2)) {
+            return  null;
+        }
+        if(isNull(text1)) {
+            return  text2.toString();
+        }
+        if(isNull(text2)){
+            return  text1.toString();
+        }
+        return  text1.toString() + " " + text2.toString();
+    }
+
     public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
 
         Boolean response = false;
         try {
@@ -1245,9 +1256,9 @@ public class InterfaceOracleToTipQaDAO {
                     List<Object[]> hostQualityClause = query.list();
                     for (Object[] queryResult : hostQualityClause) {
                         StgClauseCode stgClauseCode = new StgClauseCode();
-                        stgClauseCode.setClauseCode((String) queryResult[1]);
+                        stgClauseCode.setClauseCode(queryResult[1].toString());
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Clause Code record: " + stgClauseCode.getClauseCode());
-                        String clauseCodeDes = (String) queryResult[6] + (String) queryResult[7];
+                        String clauseCodeDes =   concatObject(queryResult[6] ,  queryResult[7]) ;
                         stgClauseCode.setClauseDesc(clauseCodeDes);
                         stgClauseCode.setAttachmentFileName((String) queryResult[8]);
                         stgClauseCode.setFileAttachment((Blob) queryResult[9]);
@@ -1255,7 +1266,8 @@ public class InterfaceOracleToTipQaDAO {
                         stgClauseCode.setrStatus("A");
                         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
-                        stgClauseCode.setHostLastModifiedDate((Date) queryResult[0]);  //or hostRecordDateSets
+                        hostRecordDate = (Date) queryResult[0];
+                        stgClauseCode.setHostLastModifiedDate(hostRecordDate);  //or hostRecordDateSets
                         stgClauseCode.setHostOrganization( queryResult[16].toString());
 
                         response = stgPoLineDAO.saveClauseCode(stgClauseCode, true, logId, agentInfo);
@@ -1378,7 +1390,7 @@ public class InterfaceOracleToTipQaDAO {
                         stgPoLineItem.setReleaseNum( releaseNum.longValue() );
                         stgPoLineItem.setPoLine(poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum.longValue());
-                        stgPoLineItem.setShipmentQty(shiptmentQty.longValue());
+                        stgPoLineItem.setShipmentQty( isNull(shiptmentQty) ? null : shiptmentQty.longValue());
                         stgPoLineItem.setScheduleDate((Date) queryResult[8]);
                         stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
                         stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
@@ -1526,16 +1538,13 @@ public class InterfaceOracleToTipQaDAO {
                     session.close();
                 }
             }
-
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
-
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
         }
         return response;
     }
-    
     public Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId)
             throws  Exception {
         Boolean response = false;

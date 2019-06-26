@@ -1,7 +1,5 @@
 // LINT_TAG 66CF30355EDCDB3F036575AA84F2EB4DC050A2510C252C8693F6C28A0B275E5E
 package com.tiptech.tipqadatamodel.dao;
-
-import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
@@ -217,7 +215,7 @@ public class StgPoLineDAO {
 
     public GClauseCode getClauseCode(String businessUnit, String clauseCode) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr  = session.createCriteria(GCauseCodes.class);
+        Criteria cr  = session.createCriteria(GClauseCode.class);
         cr.add(Restrictions.eq("businessUnit",businessUnit));
         cr.add(Restrictions.eq("clauseCode",clauseCode));
 
