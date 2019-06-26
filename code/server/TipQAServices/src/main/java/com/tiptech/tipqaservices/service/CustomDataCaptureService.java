@@ -1,4 +1,4 @@
-// LINT_TAG CC4145FBC6CAC0A6C3C288FE8EB457F14D88B0D4161D3E60DF2DB0C7A6FA9D94
+// LINT_TAG 16F55F607F39FEB980920D2256A96FC0728175956AEF35EFBC336A1254A210B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -975,14 +975,18 @@ public class CustomDataCaptureService {
     }
     
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException{
-        GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());   
-        //Create new element with updated data
-        //GUiElements uiElement = new GUiElements();
-        GUiElements uiElement = oldUiElement;
-        this.initializeCustomElement(uiElement, request);
-        //uiElement.setElementId(oldUiElement.getElementId());
+        GUiElements oldUiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk()); 
+        GUiElements uiElement = null;
         if(!request.isNonUpdateRevision()) {
+            //Create new element with updated data
+            uiElement = new GUiElements();
+            this.initializeCustomElement(uiElement, request);
+            uiElement.setElementId(oldUiElement.getElementId());
             uiElement.setRevision(oldUiElement.getRevision()+1);
+        } else {
+            //Only for SPC
+            uiElement = oldUiElement;
+            this.initializeCustomElement(uiElement, request);
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         CustomElementDTO elementDto = new CustomElementDTO();
