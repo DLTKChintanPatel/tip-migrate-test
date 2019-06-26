@@ -1,4 +1,4 @@
-// LINT_TAG 26DD929BC04862BB5374F6BBE148E414FC2F69174BF0C8D71BE3A3CB4690E9AA
+// LINT_TAG AE2E0EC568017136121A750D94581EA9BD272EB950EB988E2C55FBA71995B125
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,7 @@ public class GtStatusDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GtStatus.class);
         cr.add(Restrictions.eq("gtStatusCode", gtStatusCode));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.in("RStatus", rstatus));
+        cr.add(Restrictions.eq("RStatus", rstatus));
         GtStatus response = (GtStatus) cr.uniqueResult();
         return response;
     }

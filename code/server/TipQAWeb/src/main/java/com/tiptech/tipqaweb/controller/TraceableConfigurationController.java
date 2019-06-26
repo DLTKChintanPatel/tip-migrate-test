@@ -1,4 +1,4 @@
-// LINT_TAG BE5600BD3706B975229B0355B5D1708BBEF75A1BD4C664CCB2091046A0804C87
+// LINT_TAG 577E4A49CF7D46E35FDA47E82A72C0E2F9AF300CD0E2EFB8757E569B3B8C9E6A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -35,6 +35,7 @@ import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
+import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
@@ -610,6 +611,21 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcBOMUpperResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/getTraceableBOMDrilldown", method = RequestMethod.PUT)
+    public TcBOMLowerResponseDTO getTraceableBOMDrilldown(@RequestBody TcBOMDrilldownRequestDTO request) throws Exception {
+        TcBOMLowerResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableBOMDrilldown(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcBOMLowerResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
