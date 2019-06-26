@@ -1,4 +1,4 @@
-// LINT_TAG C63236113E0C34E2BE98952D805B049C51A7013F68635F790253AB574A071B1D
+// LINT_TAG 5C2E47CF0CE6AA4206845D4820495510ED51903356D038B28D26644A94CF8650
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -842,7 +842,7 @@ public class ReceivingInspectionService {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
 
-        RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
+        RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());//BAD
 
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 

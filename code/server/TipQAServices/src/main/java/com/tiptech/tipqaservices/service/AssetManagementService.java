@@ -1,4 +1,4 @@
-// LINT_TAG 17A78103375FF015DD61454B91CB664C236A26A282937957B31BB64CC32C0A7D
+// LINT_TAG B61D5A2E2F2EBF29D36997CE9D86EDA0EB50F222FBD49DC58B79AB83E9F591EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,8 +53,8 @@ import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.net.InetAddress;

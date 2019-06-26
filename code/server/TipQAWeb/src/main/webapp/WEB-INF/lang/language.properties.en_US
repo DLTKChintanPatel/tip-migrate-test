@@ -7999,3 +7999,4 @@ PLEASE_SELECT_A_LOWER_LEVEL_BOM = Please Select a Lower Level BOM
 DAYS_REMAINING = Days Remaining
 TI_MODULE = TI
 SQM_MODULE = SQM
+INVALID_ROUTING_MESSAGE = The routing [WorkOrder, Operation Code, Step Order and Sub Step Order] information  provided is invalid.
