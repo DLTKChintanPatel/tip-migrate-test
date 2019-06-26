@@ -1,4 +1,4 @@
-// LINT_TAG F3D997AEA31A0F24730A3F1F14DF7FFC2E4627454492351F0B2E2AEC0700CF5B
+// LINT_TAG 567E04A40CBE17147EEF1B75BA3927AB9BBF024AB10140160C538DC2593B8332
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -29,7 +29,14 @@ class OutToSupplierController extends CheckOutTransactionController {
         this.domain.screenName = "OutToSupplier";
         this.domain.outToSupplierInfo = {};
         this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
+        this.domain.outToSupplierInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
+
+        let self = this;
+
+        $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
+            self.domain.outToSupplierInfo.dateOfExpectedReturnForUI = self.domain.dateOfExpectedReturn ? self.domain.dateOfExpectedReturn : null;
+        });
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
         // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];

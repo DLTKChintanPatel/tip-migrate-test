@@ -52,6 +52,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                             <label>{{vm.vari[0].CUSTOMER}}</label>
+                            <span class="required">*</span>
                         </div>
                         <div class="col-sm-8 has-feedback">
                             <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outToCustomerInfo.customer" ng-change="">
@@ -76,8 +77,8 @@
                             <label>{{vm.vari[0].OWNING_CONTRACT}}</label>
                         </div>
                         <div class="col-sm-6 has-feedback">
-                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.contract" ng-change="">
-                            <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.contract" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                            <span ng-click="vm.domain.gtSetup.editContract == 'T' && vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -97,10 +98,10 @@
                             <label>{{vm.vari[0].PACKING_SLIP_MS_NUMBERS}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD250" ng-change="" >
+                            <input type="text" class="form-control" capitalize="true" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD250" ng-change="" >
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD1149" ng-change="" >
+                            <input type="text" class="form-control" capitalize="true" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD1149" ng-change="" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -114,7 +115,7 @@
                             <label>{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocumentForUI" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                            <input type="date" class="form-control"   ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocumentForUI" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -128,7 +129,7 @@
                             <label>{{vm.vari[0].DATE_SENT}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.dateSentForUI" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                            <input type="date" class="form-control"   ng-model="vm.domain.outToCustomerInfo.dateSentForUI" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -136,7 +137,7 @@
                             <label>{{vm.vari[0].SHIPPER_AUTH_DATE}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
+                            <input type="date" class="form-control"   ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'">
                         </div>
                     </div>
                 </div>

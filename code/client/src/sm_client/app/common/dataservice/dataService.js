@@ -1,4 +1,4 @@
-// LINT_TAG 5D4FD6F2E002B4E3B0895156E53C56D7A8D53980190AEEB9F7ED58FFE72FEDA8
+// LINT_TAG D5463BA36A237A9CFD78F511A591EB8452837D0B9C50921EB8CC134A546AD383
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7210,6 +7210,10 @@ class DataService {
         return this.doPut('gt/getGtCalResultList', params);
     }
 
+    getDateOfExpectedReturnForCheckOut(params) {
+        return this.doPut('gt/getDateOfExpectedReturnForCheckOut', params);
+    }
+
     checkOutTransactionOutByEmployee(params) {
         return this.doPut('gt/checkOutTransactionOutByEmployee', params);
     }
@@ -7220,6 +7224,10 @@ class DataService {
 
     checkOutTransactionOutToCustomer(params) {
         return this.doPut('gt/checkOutTransactionOutToCustomer', params);
+    }
+
+    checkOutTransactionOutToTransfer(params) {
+        return this.doPut('gt/checkOutTransactionOutToTransfer', params);
     }
 
     getRiTransactHistList(params) {

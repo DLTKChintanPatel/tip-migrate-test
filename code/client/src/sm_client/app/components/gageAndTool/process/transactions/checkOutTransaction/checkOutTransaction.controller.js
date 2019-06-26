@@ -1,4 +1,4 @@
-// LINT_TAG A5B6C559AFBC41CF6011AF16DC48733A7618EF935176B61DF7923D404A38376E
+// LINT_TAG 4906442968D46600E943F00E73E88F6DFD70D93EB80DDD3BFA5C47D31A8335B8
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -51,6 +51,7 @@ class CheckOutTransactionController extends ComponentController {
         }
 
         this.getAssetStatusList();
+        this.getDateOfExpectedReturn();
         let self = this;
 
         // if(this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E'){
@@ -154,6 +155,19 @@ class CheckOutTransactionController extends ComponentController {
         this.checkOutTransactionService.getGtType(params).then(data => {
             this.domain.gtSetup = data.gtType;
         });
+    }
+
+    getDateOfExpectedReturn() {
+        if (!this.domain.dateOfExpectedReturn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "gtType":       this.userData.gtData.gtype
+            };
+            this.checkOutTransactionService.getDateOfExpectedReturnForCheckOut(params).then(data => {
+                this.domain.dateOfExpectedReturn = data.dateOfExpectedReturn ? new Date(data.dateOfExpectedReturn) : null;
+                this.$scope.$broadcast('DATE_OF_EXPECTED_RETURN');
+            });
+        }
     }
 
     getCurrentLoggedInUserData() {
@@ -358,6 +372,7 @@ class CheckOutTransactionController extends ComponentController {
         };
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys = event.selectedRowKeys;
+            console.log("event=", event);
             let selectedRows = [];
             if (this.canCheckInPartialTransaction() && event.currentDeselectedRowKeys.length && event.currentSelectedRowKeys.length == 0) {
                 this.domain.selectedRows = event.selectedRowsData;
@@ -675,18 +690,19 @@ class CheckOutTransactionController extends ComponentController {
         if (this.domain.screenName == "OutToSupplier") {
             commentsText = $("#checkOutSupplierComments").html();
             this.domain.outToSupplierInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-        } else if (this.domain.screenName == "TransferIn") {
-            // TODO
+        } else if (this.domain.screenName == "OutToTransfer") {
+            commentsText = $("#checkOutTransferComments").html();
+            this.domain.outToTransferInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
         } else if (this.domain.screenName == "OutByEmployee") {
             commentsText = $("#checkOutEmployeeComments").html();
             this.domain.outByEmployeeInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
         } else if (this.domain.screenName == "OutToCustomer") {
             commentsText = $("#checkOutCustomerComments").html();
-            this.domain.outToSupplierInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
+            this.domain.outToCustomerInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
         }
     }
 
-    checkOutTransactionData(warningAccepted = []) {
+    checkOutTransactionData(warningAccepted = [], contDespiteFails = false) {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
         // let commentsText = $('#checkInTransactionMemo2').html();
         // this.domain.selectedRows = this.domain.selectedRows.map(item => {
@@ -706,7 +722,8 @@ class CheckOutTransactionController extends ComponentController {
                 "employeeScreenInfo":  this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
                 "supplierScreenInfo":  this.domain.screenName == "OutToSupplier" ? this.domain.outToSupplierInfo : null,
                 "customerScreenInfo":  this.domain.screenName == "OutToCustomer" ? this.domain.outToCustomerInfo : null,
-                // "transferScreenInfo": this.domain.screenName == "OutByEmployee" ? this.domain.outToTransferInfo : null,
+                "transferScreenInfo":  this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo : null,
+                "continueCheckOut":    contDespiteFails
             };
 
             let response = this.checkOutTransactionDataResponse(params);
@@ -716,6 +733,9 @@ class CheckOutTransactionController extends ComponentController {
                         this.showWarningMessage(data.message);
                     } else if (!this.objectIsEmpty(data.failsList)) {
                         this.validateCheckOutServerSide(data.failsList);
+                    } else if (data.failedToolListForPreventValid && data.failedToolListForPreventValid.length > 0) {
+                        this.handleFailedToolValidation(data.failedToolListForPreventValid);
+                        this.removeCheckedOutTools(data.failedToolListForPreventValid);
                     } else {
                         this.removeTransactionFromCheckOut();
                         this.resetScreenData();
@@ -723,6 +743,14 @@ class CheckOutTransactionController extends ComponentController {
                 });
             }
         }
+    }
+
+    removeCheckedOutTools(failToolObjList) {
+        let toolsFailedList = failToolObjList.map(row => row.toolNum);
+        this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => toolsFailedList.includes(row.toolNum));
+        this.domain.selectedRows = angular.copy(this.domain.originalTreeListData);
+        this.currentSelectedKey = this.domain.selectedRows ? this.domain.selectedRows[0].toolNum : "";
+        this.generateTree();
     }
 
     isScreenDataValid() {
@@ -733,12 +761,14 @@ class CheckOutTransactionController extends ComponentController {
             isValid = this.validateSupplierScreenInfo();
         } else if (this.domain.screenName == "OutToCustomer") {
             isValid = this.validateCustomerScreenInfo();
+        } else if ( this.domain.screenName == 'OutToTransfer') {
+            isValid = this.validateTransferScreenInfo();
         }
         return isValid;
     }
 
     validateEmployeeScreenInfo() {
-        if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outByEmployeeInfo.dateOfExpectedReturn) {
+        if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI) {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
             return false;
         }
@@ -748,7 +778,7 @@ class CheckOutTransactionController extends ComponentController {
     }
 
     validateSupplierScreenInfo() {
-        if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outToSupplierInfo.dateOfExpectedReturn) {
+        if (this.domain.gtSetup.allowNullDateOfReturn == 'F' && !this.domain.outToSupplierInfo.dateOfExpectedReturnForUI) {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
             return false;
         } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
@@ -770,9 +800,21 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
             return false;
         }
-        this.domain.outToSupplierInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
-        this.domain.outToSupplierInfo.dateSent = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateSentForUI);
-        this.domain.outToSupplierInfo.shipperAuthDate = this.dateToFrmtDate(this.domain.outToSupplierInfo.shipperAuthDateForUI);
+        this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
+        this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateSentForUI);
+        this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDate(this.domain.outToCustomerInfo.shipperAuthDateForUI);
+        return true;
+    }
+
+    validateTransferScreenInfo() {
+        if (!this.domain.outToTransferInfo.newToolType || !this.domain.outToTransferInfo.newStockRoom) {
+            this.showWarningMessage(this.vari[0].PLEASE_SELECT_TOOL_TYPE_STOCK_ROOM);
+            return false;
+        } else if (this.domain.outToTransferInfo.newStockRoom == this.userData.gtData.stockRoom) {
+            this.showWarningMessage(this.vari[0].PLEASE_SELECT_DIFFERENT_STOCK_ROOM);
+            return false;
+        }
+        this.domain.outToTransferInfo.dateTransferOut = this.dateToFrmtDate(this.domain.outToTransferInfo.dateTransferOutForUI);
         return true;
     }
 
@@ -796,7 +838,7 @@ class CheckOutTransactionController extends ComponentController {
         // for (let tool in failsList) {
         //     let fails = failsList[tool];
         for (let field in fails) {
-            if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION) {
+            if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION || fails[field] == this.enums.VALIDATION_TYPE.NULL_ALLOW) {
                 if (!preventList.includes(field)) {
                     preventList.push(field);
                 }
@@ -847,8 +889,8 @@ class CheckOutTransactionController extends ComponentController {
     checkOutTransactionDataResponse(params) {
         if (this.domain.screenName == "OutToSupplier") {
             return this.checkOutTransactionService.checkOutTransactionOutToSupplier(params);
-        } else if (this.domain.screenName == "TransferIn") {
-            return this.checkOutTransactionService.saveGtTransactionInTransferIn(params);
+        } else if (this.domain.screenName == "OutToTransfer") {
+            return this.checkOutTransactionService.checkOutTransactionOutToTransfer(params);
         } else if (this.domain.screenName == "OutByEmployee") {
             return this.checkOutTransactionService.checkOutTransactionOutByEmployee(params);
         } else if (this.domain.screenName == "OutToCustomer") {
@@ -929,6 +971,8 @@ class CheckOutTransactionController extends ComponentController {
             this.setCheckOutCommentDivAccess("checkOutEmployeeComments", accessType);
         } else if (this.domain.screenName == 'OutToCustomer') {
             this.setCheckOutCommentDivAccess("checkOutCustomerComments", accessType);
+        } else if (this.domain.screenName == 'OutToTransfer') {
+            this.setCheckOutCommentDivAccess("checkOutTransferComments", accessType);
         }
     }
 
@@ -957,18 +1001,26 @@ class CheckOutTransactionController extends ComponentController {
         $("#checkOutEmployeeComments").attr('contenteditable', false);
         $("#checkOutSupplierComments").attr('contenteditable', false);
         $("#checkOutCustomerComments").attr('contenteditable', false);
+        $("#checkOutTransferComments").attr('contenteditable', false);
 
         this.domain.outByEmployeeInfo = {};
         this.domain.outByEmployeeInfo.dateTakenForUI = null;
         this.domain.outByEmployeeInfo.commentsText = "";
+        this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
 
         this.domain.outToSupplierInfo = {};
-        this.domain.outToSupplierInfo.dateSentForUI = null;
+        this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
         this.domain.outToSupplierInfo.commentsText = "";
+        this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
 
-        this.domain.outByCustomerInfo = {};
-        this.domain.outByCustomerInfo.dateSentForUI = null;
-        this.domain.outByCustomerInfo.commentsText = "";
+        this.domain.outToCustomerInfo = {};
+        this.domain.outToCustomerInfo.dateSentForUI = this.domain.transactionDate;
+        this.domain.outToCustomerInfo.commentsText = "";
+        this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
+
+        this.domain.outToTransferInfo = {};
+        this.domain.outToTransferInfo.commentsText = "";
+        this.domain.outToTransferInfo.tranferOutDateForUI = this.domain.transactionDate;
     }
 
     getAssetStatusList() {
@@ -989,6 +1041,73 @@ class CheckOutTransactionController extends ComponentController {
                 }
             });
         }
+    }
+
+    // Check out Tool validation handling
+    handleFailedToolValidation(failedToolList) {
+        let preventToolList = [];
+        preventToolList = failedToolList ? failedToolList.filter(row => row.failureType == 'P') : [];
+        if (preventToolList.length > 0) {
+            this.generateMessageAndDisplay(preventToolList, false);
+        } else {
+            preventToolList = failedToolList ? failedToolList.filter(row => row.failureType == 'M') : [];
+            if (preventToolList.length > 0) {
+                this.generateMessageAndDisplay(preventToolList, true);
+            }
+        }
+    }
+
+    generateMessageAndDisplay(preventToolList, isYesNoModal) {
+        this.warningToolFailedMsg = "";
+        for (let elem of preventToolList) {
+            this.warningToolFailedMsg = this.warningToolFailedMsg.concat(this.generateMessageBasedOnFailureInfo(elem));
+        }
+        if (this.warningToolFailedMsg) {
+            // display
+            if (!isYesNoModal) {
+                angular.element("#preventToolModal").modal("show");
+            } else {
+                angular.element("#yesNoToolModal").modal("show");
+            }
+        }
+    }
+
+    generateMessageBasedOnFailureInfo(failedToolObj) {
+        let message = "\n";
+        switch (failedToolObj.failureInfo) {
+            case "TOOL_DOES_NOT_EXIST":
+                message = message.concat(this.vari[0].TOOL_DOES_NOT_EXIST.replace('%1%', failedToolObj.toolNum));
+                message = message.concat("\n ");
+                break;
+            case "CALIB_DUE_DATE_IS_PASS":
+                message = message.concat(this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM.replace('%1%', failedToolObj.toolNum).replace("%2%", failedToolObj.toolDesc || "").replace("%3%", this.dateToFrmtDate(failedToolObj.calibDueDate) ).replace("%4%", this.dateToFrmtDate(failedToolObj.pmDueDate)));
+                message = message.concat("\n ");
+                break;
+            case "FAILED_CALIB_INSP_STATUS":
+                message = message.concat(this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECK_OUT_CALIB_INSP_STATUS_FAILED.replace('%1%', failedToolObj.toolNum).replace("%2%", failedToolObj.toolDesc || ""));
+                message = message.concat("\n ");
+                break;
+            case "DOES_NOT_HAVE_SKILL":
+                message = message.concat(this.vari[0].SKILL_LEVEL_REQUIRED_FOR_THIS_ASSET_HAS_NOT_BEEN_OBTAINED_OR_HAVE_EXPIRED_FOR_REQUESTING_EMP.replace('%1%', failedToolObj.toolNum).replace("%2%", failedToolObj.toolDesc).replace("%3%", failedToolObj.skillLevel));
+                message = message.concat("\n ");
+                break;
+            case "TOOL_STATUS_PREVENT_CHECK_OUT":
+                message = message.concat(this.vari[0].ASSET_ASSET_STATUS_IS_SET_TO_PREVENT_CHECKOUT.replace('%1%', failedToolObj.toolNum).replace("%2%", failedToolObj.assetStatus));
+                message = message.concat("\n ");
+                break;
+            case "PART_OF_TEST_STATION":
+                message = message.concat(this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECKOUT_ARE_PART_OF_A_TEST_STATION.replace('%1%', failedToolObj.toolNum).replace("%2%", failedToolObj.toolDesc));
+                message = message.concat("\n ");
+                break;
+            case "SUB_TOOLS_NOT_AT_SAME_STATUS":
+                message = message.concat(this.vari[0].YOU_ARE_ATTEMPTING_TO_PROCESS_A_TRANSACTION_FOR_A_TEST_STATION_WHERE_ONE_OR_MORE_OF_TE_SUB_ASSETS_WILL_NOT_BE_INCLUDED_AS_THEY_ARE_NOT_AT_SAME_ASSET_STATUS.replace('%1%', failedToolObj.toolNum).replace("%2%", failedToolObj.toolDesc).replace("%3%", failedToolObj.assetStatus).replace("%4%", failedToolObj.subToolNum).replace("%5%", failedToolObj.subToolNumDesc).replace("%6%", failedToolObj.subToolStatus));
+                message = message.concat("\n ");
+                break;
+            default:
+                break;
+        }
+
+        return message;
     }
 }
 
