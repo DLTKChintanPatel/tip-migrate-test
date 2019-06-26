@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.sun.org.apache.xpath.internal.operations.Bool;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
@@ -52,6 +53,7 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.StringJoiner;
 import static java.util.Objects.isNull;
 
@@ -215,6 +217,7 @@ public class InterfaceOracleToTipQaDAO {
     public Boolean processAgentBom(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        StgBomUpper lastStgUpperProcessed = new StgBomUpper();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
@@ -262,7 +265,9 @@ public class InterfaceOracleToTipQaDAO {
                     }
 
                     StringBuilder sql = new StringBuilder(1024);
-                    sql.append("( SELECT * from TIPQA_MBOM_V ");
+                    sql.append("SELECT * FROM ( ");
+
+                    sql.append(" SELECT * from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql = appendLastRun(sql, lastRan);
 
@@ -307,6 +312,7 @@ public class InterfaceOracleToTipQaDAO {
 
                         hostRecordDate = (Date) queryResult[0];
                         String transType = queryResult[1] == null ? null: queryResult[1].toString();
+                        String typeRecord = queryResult[2].toString();
 
                         StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo);
                         stgBomUpper.setTransType(transType);
@@ -314,15 +320,29 @@ public class InterfaceOracleToTipQaDAO {
 
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber());
 
-                        response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo);
+                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord) && "A".equals(transType));
+
+                        Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
+                                && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
+                                && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
+                                && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
+
+
+                        if (shouldInsertUpper && !isAlreadyInserted) {
+                            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo);
+                            lastStgUpperProcessed = stgBomUpper;
+                        }
 
 
                         StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo);
-
-                        stgBomLower.setBomUpperId(stgBomUpper.getBomUpperId());
+                        stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
 
-                        response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo);
+                        Boolean shouldSkipLower = "BILL".equals(typeRecord);
+
+                        if (!shouldSkipLower) {
+                            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo);
+                        }
 
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
