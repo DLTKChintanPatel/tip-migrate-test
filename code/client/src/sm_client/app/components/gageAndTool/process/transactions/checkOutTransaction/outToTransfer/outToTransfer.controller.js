@@ -1,4 +1,4 @@
-// LINT_TAG 588C1DEF70EBDDE61E952DEBF80A9B0BC7E5964E98809A4E3F5E45B4BE743A2E
+// LINT_TAG 92773A08CCB81A3379C64F38FF8C59A4657C12F30973544444E5AF5ACA21FF7D
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -34,7 +34,10 @@ class OutToTransferController extends CheckOutTransactionController {
         this.loadToolTypeStockRoomCombination();
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
-        // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
+        let self = this;
+        $scope.$on('GT_CANCEL_TRANSACTION_CHECK_OUT', () => {
+            self.loadToolTypeStockRoomCombination();
+        });
     }
 
     // loadAssetStatus() {

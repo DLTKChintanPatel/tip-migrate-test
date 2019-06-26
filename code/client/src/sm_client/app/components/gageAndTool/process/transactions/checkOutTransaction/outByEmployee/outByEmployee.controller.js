@@ -1,4 +1,4 @@
-// LINT_TAG 95D6043AEEA2F85DD6FDBC8AD3AE7C577D2FD67C91382FF7F307AB10DCA22B54
+// LINT_TAG D7407A0AAD12FA1AF33990749F8EF03CFE7703C8CA63624724F1E963DAF557A7
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -33,6 +33,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutByEmployee";
         this.domain.outByEmployeeInfo = {};
+        this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
         this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
 
