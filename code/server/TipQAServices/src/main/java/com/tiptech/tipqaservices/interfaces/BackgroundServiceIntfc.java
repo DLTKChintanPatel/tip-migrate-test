@@ -1,4 +1,4 @@
-// LINT_TAG BA6083DFDDF031E9494BABF07C813E681B082AE36ECBA6EF67A1322D9199C39B
+// LINT_TAG B94D95161B46B1DE7581CB853986465ADFE718EEEE17A682671C423170BBC8AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
  * @author mob
  */
 public interface BackgroundServiceIntfc {
-    
+
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception;
-    
+
 }
