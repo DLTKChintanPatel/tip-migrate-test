@@ -1,3 +1,12 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 06/26/2019
+   versions: WEB
+      issue: TQ-101
+       desc: Stage table for Repire order agent
+*/
 create table STG_REPAIR_ORDER (
 	REPAIR_ORDER_ID NUMBER(10,0) NOT NULL,
 	REPAIR_NUMBER VARCHAR2(30 char) NOT NULL,
@@ -26,9 +35,7 @@ create table STG_REPAIR_ORDER (
 	HOST_LAST_IMPORT_DATE DATE default sysdate not null,
 	HOST_MRP_TYPE VARCHAR2(12 char),
 	HOST_ORGANIZATION VARCHAR2(10 char),
-	HOST_LAST_MODIFIED_DATE DATE,
-	
-	
+	HOST_LAST_MODIFIED_DATE DATE
 );
 alter table STG_REPAIR_ORDER add constraint STG_REPAIR_ORDER_PK primary key (REPAIR_ORDER_ID);
 --PL/SQL Start

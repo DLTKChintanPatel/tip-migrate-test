@@ -1,3 +1,12 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 06/26/2019
+   versions: WEB
+      issue: TQ-101
+       desc: Stage table for Repire order agent
+*/
 CREATE TABLE STG_REPAIR_ORDER (
 	REPAIR_ORDER_ID numeric(10,0) NOT NULL IDENTITY(1,1),
 	REPAIR_NUMBER nvarchar(30) NOT NULL,
