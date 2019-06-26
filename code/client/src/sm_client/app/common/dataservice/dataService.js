@@ -1,4 +1,4 @@
-// LINT_TAG 1B77181F5A282690C3B2BA5BE74D98ACE13F4979AF629FCA93551C5243B03F5D
+// LINT_TAG FE43A891DE495EB818B9B303B464685FD1A1C098A5362835D05DDD6F4787F124
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7516,6 +7516,10 @@ class DataService {
 
     getRequalificationData(params) {
         return this.doPut("tcm/getRequalificationData", params);
+    }
+
+    getWorkOrderOperationStepsListFindForm(params) {
+        return this.doPut('wo/getMatchingWorkOrderOperationStepsRecord', params);
     }
 
     saveAgentsInfo(params) {
