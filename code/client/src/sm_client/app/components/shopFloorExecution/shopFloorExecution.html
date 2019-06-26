@@ -587,9 +587,9 @@
                                         <div class='col-xs-12 margin-btn-rows'>
                                             <tipgrid gridcontainer="vm.invItemNumberGridContainer + element.id"
                                                 gridconfig="vm.invItemNumberGridConfig"
-                                                results="element.invItemNumberGridData"
+                                                results="vm.customElementMaterialAllocation[element.id]"
                                                 stategenericname="vm.invItemNumberGridGenericName"
-                                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.invItemNumberGridContainer]"
+                                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.invItemNumberGridContainer + element.id]"
                                                 lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
                                             </tipgrid>
                                         </div>
@@ -670,7 +670,7 @@
                     <div class='col-xs-12 margin-btn-rows'>
                         <tipgrid gridcontainer="vm.promptInvItemNumberGridContainer"
                             gridconfig="vm.invItemNumberMultipleSelectGridConfig" 
-                            results="vm.currentElementRecord.promptInvItemNumberGridData"
+                            results="vm.promptInvItemNumberGridData"
                             stategenericname="vm.promptInvItemNumberGridGenericName"
                             selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.promptInvItemNumberGridContainer]"
                             lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
