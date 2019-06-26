@@ -1,4 +1,4 @@
-// LINT_TAG 69DCB9A8CABB555AE92D0B8263BC68671D6306F312188599C75A40059A55A459
+// LINT_TAG BB78877C16A3BD6BBFC922B51FEF6D116925B257E3C7FF39895F10F991C161AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCritHist;
+import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -223,7 +224,7 @@ public class RiCommCritDAO {
     }
     
         // This method saves the RI Common Criteria and it's history record for maintenance screen
-    public void saveRiCommonCriteriaAndHist ( RiCommCrit riCommonCriteria, boolean isNew) throws Exception {
+    public void saveRiCommonCriteriaAndHist ( RiCommCrit riCommonCriteria, boolean isNew, List<RiCritRequiredTools> requiredToolsList) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -238,6 +239,17 @@ public class RiCommCritDAO {
                 session.update( riCommonCriteria );
             }
             session.save( riCommCritHist );
+
+            if(requiredToolsList != null){
+                for(RiCritRequiredTools item: requiredToolsList){
+                    item.setCritCode(riCommonCriteria.getCritCode());
+                    item.setCritSn(riCommonCriteria.getCritSn());
+                    item.setCritRev(riCommonCriteria.getCritRev());
+                    item.setBusinessUnit(riCommonCriteria.getBusinessUnit());
+                    session.save(item);
+                }
+            }
+
             tx.commit();
             session.close();
         } catch ( Exception e ) {

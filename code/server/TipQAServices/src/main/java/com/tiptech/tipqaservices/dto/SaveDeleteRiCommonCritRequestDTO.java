@@ -1,4 +1,4 @@
-// LINT_TAG CDCCF19958A8A28DCAD6923889FA893AB76F1B3356525E772A2CB2FFAAEBCB64
+// LINT_TAG 5F150319F9D3974D6B4DC3990345584B9CE6D1A6A189E525A5E66E860423865E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -23,6 +24,7 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseDTO  {
     private boolean isReactivating;
     private Boolean useHistory;
     private List<String> userAcceptedWarnings;
+    private List<RiCritRequiredTools> requiredToolsList;
 
     public RiCommCrit getCritRecord() {
         return critRecord;
@@ -98,6 +100,14 @@ public class SaveDeleteRiCommonCritRequestDTO extends BaseDTO  {
         result = true;
 
         return result;
+    }
+
+    public List<RiCritRequiredTools> getRequiredToolsList() {
+        return requiredToolsList;
+    }
+
+    public void setRequiredToolsList(List<RiCritRequiredTools> requiredToolsList) {
+        this.requiredToolsList = requiredToolsList;
     }
     
 }
