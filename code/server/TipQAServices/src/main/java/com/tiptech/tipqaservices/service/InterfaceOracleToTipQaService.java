@@ -216,7 +216,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started RepairOrder interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentProject(agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentRepairOrder(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed RepairOrder interface to staging");
         }    
         catch (Exception e) {

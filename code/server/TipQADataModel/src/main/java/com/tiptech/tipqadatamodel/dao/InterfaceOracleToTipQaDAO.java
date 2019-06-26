@@ -1656,7 +1656,7 @@ public class InterfaceOracleToTipQaDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_REPAIR_ORDER_V ");
-            //sql.append("where upper(PROJECT_CATEGORY_SET) = :projectCategorySet ");
+            sql.append("where upper(REQUEST_TYPE) = :requestType");
             if (!isNull(lastRan)) {
                 sql.append("where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }

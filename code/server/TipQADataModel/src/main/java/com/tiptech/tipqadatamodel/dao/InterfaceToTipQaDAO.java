@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
+import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
@@ -363,7 +364,6 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder");
-            //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             List<StgRepairOrder> stgRepairOrders = stgRepairOrderDAO.getRepairOrders(businessUnit);
             for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
@@ -379,17 +379,6 @@ public class InterfaceToTipQaDAO {
                     if ("D".equals(stgRepairOrder.getTransType()) && !newRecord) {
                         repairOrder.setRStatus("I");  //Inactivate the commodity in main table
                     }
-
-//                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgRepairOrder.getCommDesc()) && !(stgRepairOrder.getCommDesc().equals(repairOrder.getCommDesc())))) {
-//                        repairOrder.setCommDesc(stgRepairOrder.getCommDesc());
-//                    }
-
-//                    repairOrder.setHostLastImportDate(stgRepairOrder.getHostLastImportDate());
-//                    repairOrder.setHostMrpType(stgRepairOrder.getHostMrpType());
-//                    repairOrder.setHostOrganization(stgRepairOrder.getHostOrganization());
-//                    repairOrder.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-//                    repairOrder.setDateModified(dateUtils.getDateTime());
-
 
                     copyProperties(stgRepairOrder, repairOrder, getNullPropertyNames(stgRepairOrder));
 
