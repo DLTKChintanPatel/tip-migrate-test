@@ -2,9 +2,9 @@
     <div class="row margin-btn-rows">
         <div class="col-md-2">
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+            <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
         </div>
         <div class="col-md-2 has-feedback"> 
-            <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
             <input id="checkOutTransactionRequestEmployee" type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
                 ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" name="checkOutTransactionRequestEmployee" autocomplete="off">
             <span ng-click="vm.showLoginIdFindForm()"
@@ -57,28 +57,28 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active" ng-hide="vm.customerTabIsDisabled">
+            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_1" ng-attr-title="{{vm.vari[0].OUT_TO_CUSTOMER}}"
                     class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtocustomer"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].OUT_TO_CUSTOMER}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="vm.employeeTabIsDisabled">
+            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutEmp233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutEmp233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_2" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE}}"
                     class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outbyemployee"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].OUT_BY_EMPLOYEE}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="vm.supplierTabIsDisabled">
+            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233 || vm.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_3" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER}}"
                     class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtosupplier"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].OUT_TO_SUPPLIER}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="vm.transferTabIsDisabled">
+            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 || vm.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_4" ng-attr-title="{{vm.vari[0].TRANSFER_OUT}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtotransfer" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].TRANSFER_OUT}}
@@ -179,6 +179,32 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prevent Tool Modal -->
+<div class="modal fade" id="checkedOutToolMessageModal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="width:500px;">
+            <!-- <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].MAINTENANCE_DETAILS}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].MAINTENANCE_DETAILS}}</div>
+                </h5>
+            </div> -->
+            <div class="modal-body">
+                <label for="">{{ vm.vari[0].FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS}}</label>
+                <div class="row">
+                    <div class='col-sm-12'>
+                        <textarea class="form-control" ng-model="vm.warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" ng-click="vm.checkOutToolMessageClickOk()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
                     <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
                 </button>
             </div>
