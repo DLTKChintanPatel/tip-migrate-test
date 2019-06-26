@@ -1,4 +1,4 @@
-// LINT_TAG 9648CC13C568C381864A71E29359A6B182B84E3D8FECA96A0D5AAD15A3250E89
+// LINT_TAG D35AFF961EAAE872B8D15C30D4E91EC2A01FC5CEAC10E16FA3DC0C5A777BBDD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,7 +82,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String routeType;
-
+    private String selectedWorkOrderSteps;
      // Work Order related variables for report 
     private String serialNmber;
     private String workCenter;
@@ -476,6 +476,12 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setDashboradSelectedBU(String dashboradSelectedBU) {
         this.dashboradSelectedBU = dashboradSelectedBU;
     }
-    
-    
+
+    public String getSelectedWorkOrderSteps() {
+        return selectedWorkOrderSteps;
+    }
+
+    public void setSelectedWorkOrderSteps(String selectedWorkOrderSteps) {
+        this.selectedWorkOrderSteps = selectedWorkOrderSteps;
+    }
 }

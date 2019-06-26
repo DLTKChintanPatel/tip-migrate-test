@@ -1,4 +1,4 @@
-// LINT_TAG F49287181A1F59C0A72F97BC1A7394F8F482CF2F675639D9E43DD8429AE91ACE
+// LINT_TAG FAB60D9ECEE712582F9779BA0514E0F8A3E78173252E24EF174961FBFA7C3785
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,6 +98,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -797,6 +798,14 @@ public class WorkOrderService {
 
         for(WorkOrderQueryResult workORder : workOrderTravelerReportList) {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter());
+            if(request.getSelectedWorkOrderSteps() != null){
+                String[] stepOrdersToPrint = request.getSelectedWorkOrderSteps().split("\\s+");
+                for(int i = workOrderTravelerDetailReportData.size() - 1; i >= 0; i--){
+                    if(!ArrayUtils.contains(stepOrdersToPrint, workOrderTravelerDetailReportData.get(i).getStepOrder().toString())) {
+                        workOrderTravelerDetailReportData.remove(i);
+                    }
+                } 
+            }
             JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
 
             Map parameters = new HashMap();
