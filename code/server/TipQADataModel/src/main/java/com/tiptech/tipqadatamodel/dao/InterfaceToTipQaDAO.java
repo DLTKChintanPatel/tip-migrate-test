@@ -944,7 +944,7 @@ public class InterfaceToTipQaDAO {
                     Blob attachment = stgClauseCode.getFileAttachment();
                     if( !Objects.isNull(attachment)) {
                         //getting attachment group
-                        if (attachment.length() > 5000) {
+                        if (attachment.length() > 2000 * 1024 ) {
                             //@TODO MB
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File (%s) not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,The Attachment File" + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,");
                             continue;
@@ -964,22 +964,14 @@ public class InterfaceToTipQaDAO {
                         attachmentUpdateRequestDTO.setDocRev("1A");
                         attachmentUpdateRequestDTO.setDocViewed("F");
                         attachmentUpdateRequestDTO.setAtSn(atsn);
-                        attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
+                        AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
 
-                        ZNextIdResultDTO zNextIdForAttachGroup = zNextIdDAO.getZNextId("G_GRP_TO_ATTACH", "ATTACHMENT_GRP", businessUnit);
-                        long attachGrp = zNextIdForAttachGroup.getNextId();
-
-                        AttachmentUpdateRequestDTO attachmentUpdateRequestDTOForAttachGrp = new AttachmentUpdateRequestDTO();
-                        attachmentUpdateRequestDTOForAttachGrp.setBusinessUnit(businessUnit);
-                        attachmentUpdateRequestDTOForAttachGrp.setAtSn(atsn);
-                        attachmentUpdateRequestDTOForAttachGrp.setAttachmentGrp(attachGrp);
-                        attachmentUpdateRequestDTOForAttachGrp.setAtRev(0);
-
-                        AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTOForAttachGrp);
                         gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
                     } else {
                         gClauseCode.setAttachmentGrp(0);
                     }
+
+
 
                     copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
 

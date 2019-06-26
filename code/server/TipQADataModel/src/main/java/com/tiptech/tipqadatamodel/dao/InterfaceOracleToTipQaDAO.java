@@ -1270,6 +1270,8 @@ public class InterfaceOracleToTipQaDAO {
                         stgClauseCode.setHostLastModifiedDate(hostRecordDate);  //or hostRecordDateSets
                         stgClauseCode.setHostOrganization( queryResult[16].toString());
 
+                        stgClauseCode.setHostMrpType(agentInfo.getMrpType());
+
                         response = stgPoLineDAO.saveClauseCode(stgClauseCode, true, logId, agentInfo);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
