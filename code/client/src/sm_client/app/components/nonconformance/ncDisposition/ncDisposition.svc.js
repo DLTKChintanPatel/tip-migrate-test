@@ -1,4 +1,4 @@
-// LINT_TAG A25C79DB0A92319E2EAC0A12695727AD502FB956B9EE926AEF62D4355E3E8377
+// LINT_TAG CEF44849102490E72299836632701872F8BDDDEEE8E815EC25D94768B79D994
 'use strict';
 import $log from 'hlog';
 
@@ -301,6 +301,27 @@ class ncDispositionService {
                 "caption":   lang.WHO_MODIFIED
             }
 
+        ];
+        return columns;
+    }
+
+    getLlBomGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'llPartNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llPnRev',
+                "caption":   lang.DESIGN_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llRefDesignator',
+                "caption":   lang.REFERENCE_NUMBER
+            }
         ];
         return columns;
     }

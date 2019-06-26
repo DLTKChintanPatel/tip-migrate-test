@@ -1,4 +1,4 @@
-// LINT_TAG 867476608F53D1370FE509FF1BD7F3E76DA6148B29C9F52FFCA4D6C0372690E0
+// LINT_TAG FAC19B142C3930349A45ED85D36CE559DBB9C859959A80FB3E83107F93470D40
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -64,6 +64,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
         this.shopToolsGridData = [];
+        this.customElementMaterialAllocation = {};
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.laborType = "REG";
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
@@ -3386,6 +3387,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.pieceLevelDataCaptureView = [];
         this.pieceLevelElementsGridData = [];
         this.customElementData = {};
+        this.customElementMaterialAllocation = {};
+        this.deletedMaterialAllocation = {};
+        this.loadPromptInventoryGridData();
         this.enableCustomDataCapture = false;
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
@@ -3773,6 +3777,9 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate(dataFromDb[i].startTime, true);
                                 this.customElementData[dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate(dataFromDb[i].endTime, true);
+                                if (!!dataFromDb[i].startTime && !dataFromDb[i].endTime) {
+                                    this.loadAssociatedMaterialAllocationRecords(dataFromDb[i].elementId);
+                                }
                                 break;
                             }
                             default: {
@@ -3905,6 +3912,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element('#sfeWarningMess').modal('show');
                     } else {
                         this.startOperationIfNotStarted();
+                        this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
                         let promise1 = this.loadCustomElements();
                         Promise.all([ promise1 ]).then(data1 => {
                             this.getSavedElementsData();
@@ -4124,7 +4132,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue3] = this.frmtDateToDate(result.data.currentDate, true);
                 this.updateTimeDurationFields(element);
-                this.cureMaterialAllocationRecords(element);
+                // this.cureMaterialAllocationRecords(element);
             });
         } else {
             //Un-Stemp
@@ -4156,24 +4164,138 @@ class ShopFloorExecutionController extends ComponentController {
                             this.invItemNumberMultipleSelectGridConfig = this.getInvItemNumberMultipleSelectGridConfig(this);
                             angular.element('#inventoryItemAllocationModal').modal('show');
                         } else {
-                            element.invItemNumberGridData = materialAllocationList;
+                            // element.invItemNumberGridData = materialAllocationList;
+                            this.customElementMaterialAllocation[element.id] = materialAllocationList;
                         }
                     }
                 });
         }
     }
 
+    loadPromptInventoryGridData() {
+        let params = {
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getMaterialAllocationListWithBlankDataSegment(params).then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    let materialAllocationList = data.materialAllocationList;
+                    this.promptInvItemNumberGridData = materialAllocationList;
+                }
+            });
+    }
+
+    loadAssociatedMaterialAllocationRecords(elementId) {
+        let params = {
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "elementId":    elementId
+        };
+        this.fromStartTimeStamp = true;
+        this.dataService.getMaterialAllocationListWithBlankDataSegment(params).then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    let materialAllocationList = data.materialAllocationList;
+                    this.customElementMaterialAllocation[elementId] = materialAllocationList ? materialAllocationList : [];
+                    this.deletedMaterialAllocation[elementId] = [];
+                }
+            });
+    }
+
     materialAllocationModalClickOk() {
         let dataGrid = getGridInstance(this.promptInvItemNumberGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
-            this.currentElementRecord.invItemNumberGridData = this.currentElementRecord.invItemNumberGridData ? this.currentElementRecord.invItemNumberGridData : [];
+            // this.currentElementRecord.invItemNumberGridData = this.currentElementRecord.invItemNumberGridData ? this.currentElementRecord.invItemNumberGridData : [];
+            let materialRecord = this.customElementMaterialAllocation[this.currentElementRecord.id];
+            this.customElementMaterialAllocation[this.currentElementRecord.id] = materialRecord ? materialRecord : [];
+            materialRecord = this.customElementMaterialAllocation[this.currentElementRecord.id];
+            // selectedRows.forEach(row => {
+            //     if (this.currentElementRecord.invItemNumberGridData.findIndex(record => record.imMaterialAllocationPk == row.imMaterialAllocationPk) == -1) {
+            //         this.currentElementRecord.invItemNumberGridData.push(row);
+            //     }
+            // });
             selectedRows.forEach(row => {
-                if (this.currentElementRecord.invItemNumberGridData.findIndex(record => record.imMaterialAllocationPk == row.imMaterialAllocationPk) == -1) {
-                    this.currentElementRecord.invItemNumberGridData.push(row);
+                if (materialRecord.findIndex(record => record.imMaterialAllocationPk == row.imMaterialAllocationPk) == -1) {
+                    materialRecord.push(row);
+                    this.customeElementDataUpdated();
                 }
             });
         }
+    }
+
+    initSaveMaterialAllocationCustomData(dataToSave, customElementMaterialAllocation, deletedMaterialAllocationList) {
+        if (dataToSave) {
+            let promises = dataToSave.map(data => {
+                if (data.elementId && customElementMaterialAllocation[data.elementId]) {
+                    if (data.startTime && !data.endTime) {
+                        return this.saveMaterialAllocationListForDataSegment(data, customElementMaterialAllocation, deletedMaterialAllocationList);
+                    } else if (data.startTime && data.endTime) {
+                        this.cureMaterialAllocationRecords(data, customElementMaterialAllocation, deletedMaterialAllocationList);
+                    } else {
+                        return new Promise((resolve, reject) => {
+                            resolve();
+                        });
+                    }
+                } else {
+                    return new Promise((resolve, reject) => {
+                        resolve();
+                    });
+                }
+            });
+            Promise.all(promises).then(data => {
+                this.getSavedElementsData();
+                this.loadUILayout();
+            });
+        }
+    }
+
+    processSaveMaterialAllocationRequest(element, customElementMaterialAllocation, deletedMaterialAllocationList) {
+        let uniquePk = [];
+        let materialAllocationList = customElementMaterialAllocation[element.elementId] ? customElementMaterialAllocation[element.elementId] : [];
+        let deletedMaterialAllocation = deletedMaterialAllocationList[element.elementId];
+        if (deletedMaterialAllocation && deletedMaterialAllocation.length) {
+            let imMaterialAllocationPkSet = new Set();
+            materialAllocationList.forEach( row => {
+                imMaterialAllocationPkSet.add(row.imMaterialAllocationPk);
+            });
+            deletedMaterialAllocation.forEach(row => {
+                if (!imMaterialAllocationPkSet.has(row.imMaterialAllocationPk)) {
+                    uniquePk.push(row);
+                    imMaterialAllocationPkSet.add(row.imMaterialAllocationPk);
+                }
+            });
+        }
+        return {
+            materialAllocationList,
+            "deletedList": uniquePk
+        };
+    }
+
+    saveMaterialAllocationListForDataSegment(element, customElementMaterialAllocation, deletedMaterialAllocationList) {
+        let processedDto = this.processSaveMaterialAllocationRequest(element, customElementMaterialAllocation, deletedMaterialAllocationList);
+        let params = {
+            ...processedDto,
+            "ovenAutoclave": element.ovenAutoclave,
+            "elementId":     element.elementId,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return this.dataService.saveMaterialAllocationListForDataSegment(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    // TODO:
+                } else {
+                    this.deletedMaterialAllocation[element.id] = [];
+                }
+            });
     }
 
     materialAllocationModalClickCancel() {
@@ -4183,12 +4305,13 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    cureMaterialAllocationRecords(element) {
+    cureMaterialAllocationRecords(element, customElementMaterialAllocation, deletedMaterialAllocationList) {
+        let processedDto = this.processSaveMaterialAllocationRequest(element, customElementMaterialAllocation, deletedMaterialAllocationList);
         let params = {
-            "materialAllocationList": element.invItemNumberGridData,
-            "ovenAutoclave":          element.ovenAutoclave,
-            "elementId":              element.id,
-            "businessUnit":           this.userData.businessUnit
+            ...processedDto,
+            "ovenAutoclave": element.ovenAutoclave,
+            "elementId":     element.elementId,
+            "businessUnit":  this.userData.businessUnit
         };
         this.dataService.sfeCureMaterialAllocationRecord(params).then(result => result.data)
             .then(data => {
@@ -4196,7 +4319,8 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#warningMessageTcDetail').modal('show');
                 } else {
-                    element.invItemNumberGridData = [];
+                    // element.invItemNumberGridData = [];
+                    this.customElementMaterialAllocation[element.elementId] = [];
                 }
             });
     }
@@ -4221,7 +4345,16 @@ class ShopFloorExecutionController extends ComponentController {
     deleteDataSegmentInvRecord(element) {
         let dataGrid = getGridInstance(this.invItemNumberGridContainer + element.elementId);
         let selectedRow = dataGrid.getSelectedRowsData()[0];
-        element.invItemNumberGridData = element.invItemNumberGridData.filter(row => row.elementId != selectedRow.elementId);
+        if (!this.deletedMaterialAllocation[element.id] || this.deletedMaterialAllocation[element.id].length == 0) {
+            this.deletedMaterialAllocation[element.id] = [];
+        }
+        this.deletedMaterialAllocation[element.id].push(angular.copy(selectedRow));
+        if (this.promptInvItemNumberGridData.findIndex(row => row.imMaterialAllocationPk == selectedRow.imMaterialAllocationPk) == -1) {
+            this.promptInvItemNumberGridData.push(selectedRow);
+        }
+        // element.invItemNumberGridData = element.invItemNumberGridData.filter(row => row.elementId != selectedRow.elementId);
+        this.customElementMaterialAllocation[element.elementId] = this.customElementMaterialAllocation[element.elementId].filter(row => row.elementId != selectedRow.elementId);
+        this.customeElementDataUpdated();
     }
 
     getListInvItemNumberGridConfig(self) {

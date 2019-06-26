@@ -1,4 +1,4 @@
-// LINT_TAG 6DB9005F497DB570AC356B196336F9766C8D433FC74F9FEF52370B39C0490BB4
+// LINT_TAG 1EA6D164A2BE2455CD4CCF59E5DD6B3D57D39CF16DCC1270BEDE1E01C6E177B
 'use strict';
 
 class CheckOutTransactionService {
@@ -42,12 +42,16 @@ class CheckOutTransactionService {
         return this.dataService.checkOutTransactionOutByEmployee(params).then(result => result.data);
     }
 
-    saveGtTransactionInTransferIn(params) {
-        return this.dataService.saveGtTransactionInTransferIn(params).then(result => result.data);
+    checkOutTransactionOutToTransfer(params) {
+        return this.dataService.checkOutTransactionOutToTransfer(params).then(result => result.data);
     }
 
     validatePassword(params) {
         return this.dataService.validatePassword(params).then(result => result.data);
+    }
+
+    getDateOfExpectedReturnForCheckOut(request) {
+        return this.dataService.getDateOfExpectedReturnForCheckOut(request).then(result => result.data);
     }
 
     getPreventDefaultColumns(lang) {

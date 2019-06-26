@@ -1,4 +1,4 @@
-// LINT_TAG 1EB0BF167B07B0F21792EFCD536050444349A21908DAB22F2F73841C7A085C7A
+// LINT_TAG 95D6043AEEA2F85DD6FDBC8AD3AE7C577D2FD67C91382FF7F307AB10DCA22B54
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -33,7 +33,14 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutByEmployee";
         this.domain.outByEmployeeInfo = {};
+        this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
+
+        let self = this;
+
+        $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
+            self.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = self.domain.dateOfExpectedReturn ? self.domain.dateOfExpectedReturn : null;
+        });
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
         // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
@@ -113,6 +120,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         angular.element('#projectQuery').modal('hide');
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.outByEmployeeInfo.project = selectedRows[0].project;
+            this.domain.outByEmployeeInfo.contract = selectedRows[0].contract;
             // this.recordIsEdited();
         }
     }

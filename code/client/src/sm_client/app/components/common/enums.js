@@ -1,4 +1,4 @@
-// LINT_TAG 96E11206C2BC31AFE5E8C650239B30F381479F27244B357FD2C5625E34E715AA
+// LINT_TAG 49092F712F38864B250DDB220DA809A98B6933C750D6639D212763B29539EF1D
 'use strict';
 
 class Enums {
@@ -1108,6 +1108,8 @@ class Enums {
         // Lower Level BOM constants
         this.LL_BOM_LIST_GRID_CONTAINER = 'llBomListGridContainer';
         this.LL_BOM_LIST_GENERIC_NAME = 'llBomListGenericName';
+        this.LL_BOM_DISP_LIST_GRID_CONTAINER = 'llBomDispListGridContainer';
+        this.LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName';
     }
 }
 

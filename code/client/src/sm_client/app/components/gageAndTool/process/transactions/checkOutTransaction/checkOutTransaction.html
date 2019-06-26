@@ -1,7 +1,9 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-2 has-feedback"> 
+        <div class="col-md-2">
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+        </div>
+        <div class="col-md-2 has-feedback"> 
             <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
             <input id="checkOutTransactionRequestEmployee" type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
                 ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" name="checkOutTransactionRequestEmployee" autocomplete="off">
@@ -22,7 +24,7 @@
             <!-- <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label> -->
             <input type="text" class="form-control" ng-model="vm.domain.header.deptNum" readonly name="none" autocomplete="off">
         </div>
-        <div class="col-md-4">
+        <div class="col-md-2">
             <!-- <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label> -->
             <input type="text" class="form-control" ng-model="vm.domain.header.workShift" readonly name="none" autocomplete="off">
         </div>
@@ -108,7 +110,7 @@
                 <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.domain.screenName == 'OutToTransfer' ? vm.vari[0].CANCEL_TRANSACTION : vm.vari[0].CANCEL_CHECK_OUT}}</button>
         </div>
         <div class="col-md-3" ng-if="vm.domain.screenName == 'OutToCustomer'">
-            <label>{{SEND_NOTIFICATION_TO_PROGRAM}}</label><input type="checkbox" ng-model="vm.domain.outToCustomerInfo.sendNotifToProgram">
+            <label>{{vm.vari[0].SEND_NOTIFICATION_TO_PROGRAM}}</label><input type="checkbox" ng-model="vm.domain.outToCustomerInfo.sendNotifToProgram">
         </div>
     </div>
 </div>
@@ -158,38 +160,56 @@
     </div>
 </div>
 
-<!-- Maintenance Details Prevent Default Modal -->
-<div class="modal fade" id="preventDefaultModal" role="dialog" data-backdrop="static">
+<!-- Prevent Tool Modal -->
+<div class="modal fade" id="preventToolModal" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
+        <div class="modal-content" style="width:500px;">
+            <!-- <div class="modal-header">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].MAINTENANCE_DETAILS}}">
                     <div class="fixed-length" style="width: 270px;">{{vm.vari[0].MAINTENANCE_DETAILS}}</div>
                 </h5>
-            </div>
+            </div> -->
             <div class="modal-body">
+                <label for="">{{ vm.vari[0].FOLLOWING_TOOL_FAILED_VALIDATIONS_WHILE_PERFORMING_CHECK_OUT}}</label>
                 <div class="row">
                     <div class='col-sm-12'>
-                        <tipgrid 
-                            gridcontainer="vm.preventDefaultGridContainer"
-                            gridconfig="vm.preventDefaultGridConfig"
-                            results="vm.domain.preventDefaultGridData"
-                            lang="vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            pagescope="vm">
-                        </tipgrid>
+                        <textarea class="form-control" ng-model="vm.warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <div style="margin-top:10px" align="center">
-                    <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.openMaintenanceDetails()" ng-attr-title="{{vm.vari[0].CONTINUE}}">
-                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CONTINUE}} </div>
-                    </button>
-                    <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
-                    </button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- YES NO Tool Modal -->
+<div class="modal fade" id="yesNoToolModal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="width:500px;">
+            <!-- <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].MAINTENANCE_DETAILS}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].MAINTENANCE_DETAILS}}</div>
+                </h5>
+            </div> -->
+            <div class="modal-body">
+                <label for="">{{ vm.vari[0].FOLLOWING_TOOL_FAILED_VALIDATIONS_WHILE_PERFORMING_CHECK_OUT_DO_YOU_WANT_TO_CONTINUE}}</label>
+                <div class="row">
+                    <div class='col-sm-12'>
+                        <textarea class="form-control" ng-model="vm.warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
+                    </div>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}">
+                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].NO}} </div>
+                </button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.checkOutTransactionData([], true)" ng-attr-title="{{vm.vari[0].YES}}">
+                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].YES}} </div>
+                </button>
             </div>
         </div>
     </div>

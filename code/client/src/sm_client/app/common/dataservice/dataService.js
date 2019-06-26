@@ -1,4 +1,4 @@
-// LINT_TAG FE43A891DE495EB818B9B303B464685FD1A1C098A5362835D05DDD6F4787F124
+// LINT_TAG 28A961CDCE4E3AC6D4165970086A66852F20199771DA4644E22A918543F0A8C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7222,6 +7222,10 @@ class DataService {
         return this.doPut('gt/getGtCalResultList', params);
     }
 
+    getDateOfExpectedReturnForCheckOut(params) {
+        return this.doPut('gt/getDateOfExpectedReturnForCheckOut', params);
+    }
+
     checkOutTransactionOutByEmployee(params) {
         return this.doPut('gt/checkOutTransactionOutByEmployee', params);
     }
@@ -7232,6 +7236,10 @@ class DataService {
 
     checkOutTransactionOutToCustomer(params) {
         return this.doPut('gt/checkOutTransactionOutToCustomer', params);
+    }
+
+    checkOutTransactionOutToTransfer(params) {
+        return this.doPut('gt/checkOutTransactionOutToTransfer', params);
     }
 
     getRiTransactHistList(params) {
@@ -7560,6 +7568,10 @@ class DataService {
 
     runOnceAgentBackgroundProcess(params) {
         return this.doPut("interface/processAgentToTipQa", params);
+    }
+
+    saveMaterialAllocationListForDataSegment(params) {
+        return this.doPut("im/saveMaterialAllocationListForDataSegment", params);
     }
 
     static factory($q, $http, restService) {
