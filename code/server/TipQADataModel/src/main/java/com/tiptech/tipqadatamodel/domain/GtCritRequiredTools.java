@@ -1,4 +1,4 @@
-// LINT_TAG 77B59949025D20D1E27684EC8514EBD00E4AC629044F0695D7DCF64BDCEF33C0
+// LINT_TAG 998AC40E222B5D2AF4786AA9249820650FD669642FFCDBED9398BD98A88CFDE9
 package com.tiptech.tipqadatamodel.domain;
 
 public class GtCritRequiredTools extends DomainBase {
@@ -9,6 +9,16 @@ public class GtCritRequiredTools extends DomainBase {
     private String businessUnit;
     private String assetName;
     private String assetType;
+    
+    public GtCritRequiredTools() {
+    }
+    
+    public GtCritRequiredTools(long critSn, long critRev, String critCode, String businessUnit) {
+        this.critSn = critSn;
+        this.critRev = critRev;
+        this.critCode = critCode;
+        this.businessUnit = businessUnit;
+    }
 
     public long getGtCritReqToolsPk() {
         return gtCritReqToolsPk;

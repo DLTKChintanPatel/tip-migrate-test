@@ -1,4 +1,4 @@
-// LINT_TAG FD7A2401A901A074B1DE3AF3B98A279144BD667051C61BE795AB8C5C7BCB9A0F
+// LINT_TAG 6D383C09E96D68766C3648FF7CEAA5369D89731400882E920EF5A1DF178CB434
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,6 +178,7 @@ import com.tiptech.tipqadatamodel.domain.GtCommCode;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.GtCustTrans;
 import com.tiptech.tipqadatamodel.domain.GtCustTransResDTO;
 import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
@@ -592,6 +593,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -3588,7 +3590,29 @@ public class CommonCodeMaintService {
         }
         //get existing tool criteria
         if(req.getGtsn() != null) {
-            response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
+            List<gtToolCriteriaDTO> critList = transformToolCriteriaResults(businessUnits, req.getGtsn());
+            response.setToolCriteria(critList);
+            
+            if (critList != null && critList.size() > 0) {
+                List<GtCritRequiredTools> uniqueCritList = new ArrayList();
+                List<GtCritRequiredTools> critRequiredTools = new ArrayList();
+                for(gtToolCriteriaDTO item : critList) {
+                    if (uniqueCritList.stream().filter(item2 -> 
+                               item.getCritCode().equals(item2.getCritCode())
+                            && item.getCritSn() == item2.getCritSn()
+                            && item.getCritRev() == item2.getCritRev()
+                            && item.getBusinessUnit().equals(item2.getBusinessUnit()))
+                            .collect(Collectors.toList())
+                            .size() < 1) {
+                        uniqueCritList.add(new GtCritRequiredTools(item.getCritSn(), item.getCritRev() ,item.getCritCode(), item.getBusinessUnit()));
+                        List<GtCritRequiredTools> reqTools = gtCalRecordDAO.getGtCriteriaReqToolList(item.getCritSn(), item.getCritRev(), item.getCritCode(), item.getBusinessUnit());
+                        if (reqTools != null && reqTools.size() > 0) {
+                            critRequiredTools.addAll(reqTools);
+                        }
+                    }
+                }
+                response.setRequiredTools(critRequiredTools);
+            }
         }
        
         return response;
