@@ -1,4 +1,4 @@
-// LINT_TAG C01BE6C703618D9D93FB0504A46EC8840964A16D0BCE5D5EA26FF0E3E193FA21
+// LINT_TAG 94BE7D04B706A48C060FA1E52CB3592DD7D59C49C0CEA72EA51C0D7CF3AE48E8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -783,7 +783,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "elementType":             "date",
                 "displayLabelID":          "DATE_RESPONSE_DUE",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "caRecord",
@@ -870,7 +870,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "elementType":             "date",
                 "displayLabelID":          "DATE_RESPONSE_RECEIVED",
                 "isVisible":               true,
-                "isReadOnly":              true,
+                "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "caRecord",

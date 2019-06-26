@@ -1,4 +1,4 @@
-// LINT_TAG 603726AC72B8905571EF03F9EB1BBB44BE7A592AC7FAE74FAE8ACAD9702D7030
+// LINT_TAG DDF7E0AEADAF496B5A4A6C44BB4372899802B5DA3908E1261AD7C9628F588820
 
 'use strict';
 import $log from 'hlog';
@@ -745,7 +745,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
         this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
-        this.setElementState( "dateContainmentDue", "T", "O", "F" );
+        this.setElementState( "dateContainmentDue", "F", "O", "F" );
         this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
         this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
         this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
@@ -977,7 +977,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     "isContainTextRevised":       'F',
                     "isContainAttachmentRevised": 'F',
                     "d2ProblemDefined":           'F',
-                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? this.getNextDateInRange() : null,
+                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? (this.caData.caTypes.defaultContainDays ? this.getNextDateInRange() : new Date()) : null,
                     "isLetterDeleted":            'F',
                     "defectLocation":             '',
                     "riskCompleted":              'F',
@@ -1830,15 +1830,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             "indexDate":    this.caRecord.caExtension ? this.caRecord.caExtension : this.dateToFrmtDate(this.caRecord.caDateCreat),
             "offset":       this.caData.caTypes.defaultContainDays
         };
-        if ( this.caData.caTypes.defaultContainDays ) {
-            this.caDiscrepancyService.getNextDateInRange( params )
-                .then( data => {
-                    this.caLineItem.dateContainmentDue = data.nextDateInRange;
-                    this.formatDate();
-                } );
-        } else {
-            this.caLineItem.dateContainmentDue = new Date();
-        }
+        this.caDiscrepancyService.getNextDateInRange( params )
+            .then( data => {
+                this.caLineItem.dateContainmentDue = data.nextDateInRange;
+                this.formatDate();
+            } );
     }
 
     /** Convert all string date into javascript object to display in UI*/

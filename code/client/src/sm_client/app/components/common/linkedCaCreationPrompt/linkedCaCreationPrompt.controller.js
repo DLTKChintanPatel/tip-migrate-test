@@ -1,4 +1,4 @@
-// LINT_TAG 33D8F1D1CBBE35047F944C12B684E9137A6D6691C8675ED1B2EB3A560D562D64
+// LINT_TAG 8AAB61807D76AAD1655998FEE544495E50D04BA8BFD7C32CC07F61E0B0DE9A8A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -222,7 +222,7 @@ class LinkedCaCreationPromptController {
         this.dataService.saveCaIdentification(params).then(data => {
             data = data.data;
             if (data.isSuccess) {
-                this.handleCreatedCaRecord(data.caRecord);
+                this.handleCreatedCaRecord(data.caRecord, caType);
             } else {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 if (this.warningMessage) {
@@ -232,7 +232,8 @@ class LinkedCaCreationPromptController {
         });
     }
 
-    handleCreatedCaRecord(caRecord) {
+    handleCreatedCaRecord(caRecord, caType) {
+        let self = this;
         let param_A = {
             "casn":         caRecord.casn,
             "businessUnit": this.userData.businessUnit,
@@ -252,7 +253,7 @@ class LinkedCaCreationPromptController {
                     for (let i = 0; i < this.selectedLetters.length; i++) {
                         if (this.parentLines[j][this.letterFieldName] == this.selectedLetters[i][this.letterFieldName]) {
                             // this.parentLines[j].canumber = data.caResults.canumber;
-                            let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, this.parentLines[j].processCode, this.parentLines[j].defectLocation);
+                            let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, this.parentLines[j].processCode, this.parentLines[j].defectLocation, caType);
                             if ( this.parentLines[j].nclineMtsn && this.parentLines[j].nclineMtsn > 0) {
                                 calineD.discrepSourceMtsn = this.parentLines[j].nclineMtsn;
                                 calineD.discrepSourceBU = this.parentLines[j].businessUnit;
@@ -262,28 +263,30 @@ class LinkedCaCreationPromptController {
                         }
                     }
                 }
-                let param_B = {
-                    "caLineDList":  this.caLineDList,
-                    "casn":         caRecord.casn,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId":      this.userData.loginId
-                };
-                return this.dataService.saveCaDiscrepancy(param_B)
-                    .then(data1 => {
-                        data1 = data1.data;
-                        $log.info('Received: ', data1);
-                        let message = data1.message;
-                        if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
+                this.updateDataBasedOnCaType(caType).then(() => {
+                    let param_B = {
+                        "caLineDList":  this.caLineDList,
+                        "casn":         caRecord.casn,
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    return this.dataService.saveCaDiscrepancy(param_B)
+                        .then(data1 => {
+                            data1 = data1.data;
+                            $log.info('Received: ', data1);
+                            let message = data1.message;
+                            if (message) {
+                                if (message.indexOf("exception") >= 0) {
+                                    self.warningMessage = message;
+                                } else {
+                                    self.warningMessage = self.vari[0][message];
+                                }
+                                angular.element('#warningMessLinedCaCreate').modal('show');
                             } else {
-                                this.warningMessage = this.vari[0][message];
+                                parentScope.createLinkedCaCallback(data.caResults, self.selectedLetters);
                             }
-                            angular.element('#warningMessLinedCaCreate').modal('show');
-                        } else {
-                            parentScope.createLinkedCaCallback(data.caResults, this.selectedLetters);
-                        }
-                    });
+                        });
+                });
             }
         });
     }
@@ -335,7 +338,7 @@ class LinkedCaCreationPromptController {
         return columns;
     }
 
-    getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation) {
+    getCaLineItem(casn, currentNumber, businessUnit, processCode, defectLocation, caType) {
         let caLineItem =
         {
             "casn":                       casn,
@@ -368,7 +371,7 @@ class LinkedCaCreationPromptController {
             "isContainTextRevised":       'F',
             "isContainAttachmentRevised": 'F',
             "d2ProblemDefined":           'F',
-            "dateContainmentDue":         null, //Not sure how to handle this here
+            "dateContainmentDue":         null,
             "isLetterDeleted":            'F',
             "defectLocation":             defectLocation ? defectLocation : '',
             "riskCompleted":              'F',
@@ -381,6 +384,41 @@ class LinkedCaCreationPromptController {
             "riskAssessmentLevel":        ''
         };
         return caLineItem;
+    }
+
+    updateDataBasedOnCaType(caType) {
+        let defer = $.Deferred();
+
+        this.dataService.getCurrentDBTime().then(data => {
+            data = data.data;
+            if (data.currentDate) {
+                if (caType.defaultContainDays) {
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "indexDate":    data.currentDate,
+                        "offset":       caType.defaultContainDays
+                    };
+                    this.dataService.getNextDateInRange( params )
+                        .then( data => {
+                            data = data.data;
+                            this.updateContainementDate(data.nextDateInRange);
+                            defer.resolve();
+                        } );
+                } else {
+                    this.updateContainementDate(data.currentDate);
+                    defer.resolve();
+                }
+            } else {
+                defer.resolve();
+            }
+        });
+        return defer.promise();
+    }
+
+    updateContainementDate(dateContainmentDue) {
+        for (let i = 0; i < this.caLineDList.length; i++) {
+            this.caLineDList[i].dateContainmentDue = dateContainmentDue;
+        }
     }
 
     getLetterDataGridColumns ( lang, letterFieldName ) {
