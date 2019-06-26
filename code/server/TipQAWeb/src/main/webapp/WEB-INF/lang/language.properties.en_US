@@ -7999,4 +7999,4 @@ DAYS_REMAINING = Days Remaining
 TI_MODULE = TI
 SQM_MODULE = SQM
 INVALID_ROUTING_MESSAGE = The routing [WorkOrder, Operation Code, Step Order and Sub Step Order] information  provided is invalid.
-REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED=Require at least one Attachment in Inspector's Remarks Before Inspectiopn can be Completed
+REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED=Require at least one Attachment in Inspector's Remarks Before Inspection can be Completed
