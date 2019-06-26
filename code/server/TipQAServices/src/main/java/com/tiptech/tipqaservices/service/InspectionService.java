@@ -1,4 +1,4 @@
-// LINT_TAG 2AF4F359D91DB127E9933A64CD8490DD801D5C351FB76CEEAAD38D94073DE7B9
+// LINT_TAG FAF60B2967C0BA2F796C542E5A9DAB29CBEAA94AC5EB972592FDE41E2E0FAD7A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -617,7 +617,7 @@ public class InspectionService {
             ipTypeDBObj = inspectionDAO.retrieveLatestIpTypeRevision(
                     inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit() );
             
-            performInitialSaveAndUpdateResponse( inspectionResponseDTO, inspectionListingRequestDTO, ipTypeDBObj );
+            performInitialSaveAndUpdateResponse( inspectionResponseDTO, inspectionListingRequestDTO, ipTypeDBObj, ipSetup );
         } else {
             //don't try to lock completed inspection.  
             IpRecord ipRecord = inspectionDAO.getIpRecord(
@@ -784,6 +784,7 @@ public class InspectionService {
         }
         
         // Do Defaults for IpRecord
+        IpSetup ipSetup = inspectionDAO.getIpSetup( reqRec.getBusinessUnit() );
         
         if ( reqRec.getAttachmentGrp() == null ) {
             reqRec.setAttachmentGrp( Long.valueOf( 0 ) );
@@ -821,10 +822,10 @@ public class InspectionService {
             }
         }
         if ( isNullorEmpty(reqRec.getOperationCode())) {
-            reqRec.setOperationCode( "N/A" );
+            reqRec.setOperationCode( ipSetup.getDfltKeyValue() );
         }
         if ( isNullorEmpty(reqRec.getPartNumber())) {
-            reqRec.setPartNumber( "N/A" );
+            reqRec.setPartNumber( ipSetup.getDfltKeyValue() );
         }
         if ( isNullorEmpty(reqRec.getReinspect()) ) {
             reqRec.setReinspect( "F" );
@@ -888,13 +889,12 @@ public class InspectionService {
         
         copyProperties( reqRec, ipRec, ignoreArray );
         
-        
         List<String> procList = req.getProcessCodeList();
         String[] procCodes = new String[0];
         if ( procList != null ) {
             procCodes = procList.toArray( procCodes );
         }
-        IpSetup ipSetup = inspectionDAO.getIpSetup( ipRec.getBusinessUnit() );
+        
         IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
         
         List<InspectionCriteriaDTO> criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
@@ -1236,7 +1236,7 @@ public class InspectionService {
     private void performInitialSaveAndUpdateResponse (
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
-            IpType ipType ) throws Exception, Throwable {
+            IpType ipType, IpSetup ipSetup ) throws Throwable {
         
         displayNum = 1;
         
@@ -1262,7 +1262,7 @@ public class InspectionService {
             BeanUtils.copyProperties( ipRecord, inspectionResponseDTO );
             ipRecord.setWorkOrder( inspectionResponseDTO.getOrderNum() );
             ipRecord.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
-            ipRecord.setOperationCode( inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation() );
+            ipRecord.setOperationCode( inspectionResponseDTO.getOperation() == null ? ipSetup.getDfltKeyValue() : inspectionResponseDTO.getOperation() );
             ipRecord.setRStatus( "A" );
             ipRecord.setQtyRejected( BigDecimal.ZERO );
             ipRecord.setQtyScrap( BigDecimal.ZERO );
@@ -3505,13 +3505,14 @@ public class InspectionService {
         return response;
     }
     
-    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted ) throws Exception {
+    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted, IpSetup ipSetup ) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         String businessUnit = rec.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
         
         ValidationType validationType = ValidationType.Validation;
+        String defVal = ipSetup.getDfltKeyValue();
         
         // validate required
         resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
@@ -3529,7 +3530,7 @@ public class InspectionService {
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
             addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
         }
-        if ( StringUtils.isEmpty( rec.getOperationCode() ) || "N/A".equals( rec.getOperationCode() )  ) {
+        if ( StringUtils.isEmpty( rec.getOperationCode() ) || defVal.equals( rec.getOperationCode() )  ) {
             List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
             // WARNING_ENTER_VALID_OPERATION_CODE
             int cntO = 0;
@@ -3555,15 +3556,11 @@ public class InspectionService {
                 }
             }
         }
-        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
-            IpSetup ipSetup = inspectionDAO.getIpSetup( rec.getBusinessUnit() );
-            // PARTREV_REQUIRED
-            if ( !"T".equals( ipSetup.getIgnorePartRev() ) ) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful( false );
-                resultPair.setMessage( "PARTREV_REQUIRED" );
-                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
-            }
+        if(StringUtils.isEmpty(rec.getPartRevision()) && !"T".equals(ipSetup.getIgnorePartRev())) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("PARTREV_REQUIRED");
+            addThisFailure(fails, resultPair, validationType, "partRevision", warningsAccepted);
         }
         
         // check for duplicate
@@ -3599,7 +3596,7 @@ public class InspectionService {
         rec.setWhoModified( loginId );
     }
     
-    private FaiDTO createFirstReceipt( FaiDTO req ) throws Exception {
+    private FaiDTO createFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         FaiDTO response = new FaiDTO();
         
@@ -3647,7 +3644,7 @@ public class InspectionService {
             req.setNaturalManMadeEvent( "F" );
         }
         if ( StringUtils.isEmpty( req.getOperationCode() ) ) {
-            req.setOperationCode( "N/A" );
+            req.setOperationCode( ipSetup.getDfltKeyValue() );
         }
         if ( StringUtils.isEmpty( req.getProductionLapse() ) ) {
             req.setProductionLapse( "F" );
@@ -3685,7 +3682,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -3707,7 +3704,7 @@ public class InspectionService {
         return response;
     }
     
-    private FaiDTO updateFirstReceipt( FaiDTO req ) throws Exception {
+    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
@@ -3721,7 +3718,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -3763,11 +3760,12 @@ public class InspectionService {
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
-        
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+                
         if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
-            response = createFirstReceipt( req );
+            response = createFirstReceipt( req, ipSetup );
         } else {
-            response = updateFirstReceipt( req );
+            response = updateFirstReceipt( req, ipSetup );
         }
         
         return response;
