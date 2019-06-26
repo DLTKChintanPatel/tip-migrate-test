@@ -1,4 +1,4 @@
-// LINT_TAG 2DFE41E6D6C8CF88CA5AB4671FBC2C53239B569002F797E4735E91589C56EEC2
+// LINT_TAG D630128A6ED57C3486FBA736E72C121C4EE370345838EFB898EBB68BF4FFB12E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -605,6 +605,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             self.checkSkillValidation(params);
                         }
                     }
+                    e.component.selectRows([ e.row.data ], false);
                 };
                 //had issues with focus after grid was updating
                 // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
@@ -634,9 +635,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel = true;
                 }
             }
-            this.$timeout(() => {
+            if (e.column.dataField != 'faiComplete') {
                 e.component.selectRows([ e.data ], false);
-            }, 100);
+            }
             if (e.cancel != true) {
                 if (e.component.hasEditData()) {
                     e.component.saveEditData();
