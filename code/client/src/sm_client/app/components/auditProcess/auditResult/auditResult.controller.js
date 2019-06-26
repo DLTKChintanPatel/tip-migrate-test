@@ -455,7 +455,7 @@ class AuditResultController extends AuditProcessController {
                 "id":                      5,
                 "elementType":             "attachmentbarWithTextareaAndButton",
                 "displayLabelID":          "AUDITORS_REMARKS",
-                "displayButtonID":         "INSERT",
+                "displayButtonID":         "STANDARD_TEXT",
                 "ngClickEventName":        "insertMemoText",
                 "isVisible":               true,
                 "dataSourceName":          "uiDataSource",
