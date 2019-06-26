@@ -1,4 +1,4 @@
-// LINT_TAG B6B8FE0D5D0D330D656B45A6A4C94ADA63DD372EA777DBD61F5AE105D5BCD457
+// LINT_TAG 665706004083FC3C43D7EA321836A2D37836A8E6E44C0C8F8803356A66C953B3
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riCommonCriteria.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class RiCommonCriteriaListController extends SpecificCriteriaController {
-    constructor(riCommonCriteriaListService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riCommonCriteriaList', dataService, ricommoncriteriadomain,riCommonCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riCommonCriteriaListService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('riCommonCriteriaList', dataService, ricommoncriteriadomain, riCommonCriteriaListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -16,11 +16,11 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
         this.riCommonCriteriaListService = riCommonCriteriaListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
-        this.riCommonCriteriaListGridContainer = this.enums.RI_COMMON_CRIT_LIST_GRID_CONTAINER
-        this.riCommonCriteriaListGenericName = this.enums.RI_COMMON_CRIT_LIST_GENERIC_NAME
-        this.riCommonCriteriaList = []
+        this.riCommonCriteriaListGridContainer = this.enums.RI_COMMON_CRIT_LIST_GRID_CONTAINER;
+        this.riCommonCriteriaListGenericName = this.enums.RI_COMMON_CRIT_LIST_GENERIC_NAME;
+        this.riCommonCriteriaList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -51,36 +51,32 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
-
+        });
 
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        this.riCommonCriteriaList = this.domain.criteriaGridData? this.domain.criteriaGridData: [];
+    loadListData() {
+        this.riCommonCriteriaList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.riCommonCriteriaList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.riCommonCriteriaList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
-        
     }
 
-    setScreenAccess(){
+    setScreenAccess() {
 
     }
 
@@ -109,7 +105,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -145,7 +141,7 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -175,9 +171,8 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                 this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentCritRecordIndex];
                 this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow()
+                this.changeSelectedRow();
             }
-
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -212,11 +207,9 @@ class RiCommonCriteriaListController extends SpecificCriteriaController {
         }
     }
 
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.ricommoncriteria.ricommoncriteriadetail' ); 
+    navigateToDetailPage() {
+        this.$state.go( 'app.ricommoncriteria.ricommoncriteriadetail' );
     }
-  
 }
 
 export default RiCommonCriteriaListController;

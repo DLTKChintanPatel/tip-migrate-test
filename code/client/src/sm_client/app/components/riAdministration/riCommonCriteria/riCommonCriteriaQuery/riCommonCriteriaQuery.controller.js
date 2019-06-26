@@ -1,4 +1,4 @@
-// LINT_TAG B66F8A1594F015F0BFCF3B2F1EF6301B60D016C75EC331E2E949BAF9285C8D08
+// LINT_TAG 9C2865BA1773DDCCCCB545179011571503626E61F8E8A00B4BA71FC37E8771E4
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -11,8 +11,8 @@ import { openCriteriaClassCodeFindForm } from '../../../common/criteriaClassCode
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
-    constructor(riCommonCriteriaQueryService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riCommonCriteriaQuery', dataService, ricommoncriteriadomain, riCommonCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(riCommonCriteriaQueryService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('riCommonCriteriaQuery', dataService, ricommoncriteriadomain, riCommonCriteriaQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

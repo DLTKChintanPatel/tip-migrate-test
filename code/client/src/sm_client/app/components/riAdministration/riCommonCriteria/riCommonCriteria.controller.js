@@ -1,10 +1,10 @@
-// LINT_TAG 9B98DBC097ADF1A17A3A518BEB7A10C26709AE590AFC532FF0483C4D45197356
+// LINT_TAG 661288D64F382B54BE20FF6AE03321796C32314F0207E126392B5E5AC43F53C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class RiCommonCriteriaController extends ComponentController {
-    constructor ( name, dataService, ricommoncriteriadomain, ricommoncriteriaservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, ricommoncriteriadomain, ricommoncriteriaservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = ricommoncriteriadomain;
         this.Scope = $scope.vm;
@@ -12,6 +12,7 @@ class RiCommonCriteriaController extends ComponentController {
         this.$state = $state;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
         this.commonCriteriaService = ricommoncriteriaservice;
         this.vari = this.dataService.returnLanguage();
 
@@ -25,15 +26,15 @@ class RiCommonCriteriaController extends ComponentController {
         } );
 
         this.getRiSetup();
-        this.gridCanEdit = false
-        this.isCritCreated = false
+        this.gridCanEdit = false;
+        this.isCritCreated = false;
     }
 
     getRiSetup () {
         if ( !this.domain.riSetup ||  !this.domain.riSetup.risetupSn ) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
+                "businessUnit": this.userData.businessUnit
+            };
             this.dataService.getRiSetup( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -51,9 +52,9 @@ class RiCommonCriteriaController extends ComponentController {
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.recordCreationInProcess = false;
         this.domain.recordModfied = false;
-        this.domain.deleteDisable = this.domain.accessType != "E" ? true: false;
-        this.domain.createNewDisable = this.domain.accessType != "E" ? true: false;
-        this.domain.headerDisable = this.domain.accessType != "E" ? true: false;
+        this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -126,24 +127,19 @@ class RiCommonCriteriaController extends ComponentController {
         }
     }
 
-
-    validateCriteriaBeforeSaving(){
+    validateCriteriaBeforeSaving() {
         let isValid = true;
-        if(this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.classification){
+        if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.classification) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
             angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
-
-        }
-        else if(this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.inspectionLevel){
+        } else if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.inspectionLevel) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
         }
-        return isValid
+        return isValid;
     }
-
-
 
     cancelEdit () {
         this.domain.modifiedCritRecord = null;
@@ -151,20 +147,22 @@ class RiCommonCriteriaController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
-        this.domain.headerDisable = false
+        this.domain.headerDisable = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
     createNewCrit () {
         // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.domain.selectedListRow = null;
         this.domain.recordCreationInProcess = true;
         this.$state.go( "app.ricommoncriteria.ricommoncriteriadetail", {},  { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' } );
     }
 
-//     copyHeader(){
-//         this.critCodeScope.$broadcast( 'COPY_HEADER' );
-//     }
+    //     copyHeader(){
+    //         this.critCodeScope.$broadcast( 'COPY_HEADER' );
+    //     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
         let htmlText = memoText;
@@ -177,34 +175,35 @@ class RiCommonCriteriaController extends ComponentController {
         return memoText;
     }
 
-    reactivateClickNo(){
-        this.saveDataToDb(false, true, false)
+    reactivateClickNo() {
+        this.saveDataToDb(false, true, false);
     }
 
-    reactivateClickYes(){
-        this.saveDataToDb(false, true, true)
+    reactivateClickYes() {
+        this.saveDataToDb(false, true, true);
     }
 
-    deleteWarning(){
+    deleteWarning() {
         this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element( "#riCommCriteriaYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.saveDataToDb(true);
     }
 
     saveDataToDb (isDeleting, isReactivating, useHistory) {
         $log.info( "saveDataToDb" );
         let params = {
-            "critRecord":           this.domain.selectedListRow,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
-            "isUpdating":           !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
-            "isDeleting" :          isDeleting? true: false,
-            "isReactivating":       isReactivating? true: false,
-            "useHistory":           useHistory? true : false
+            "critRecord":        this.domain.selectedListRow,
+            "requiredToolsList": this.domain.requiredToolsList,
+            "businessUnit":      this.userData.businessUnit,
+            "isCreating":        ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
+            "isUpdating":        !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
+            "isDeleting":        isDeleting ? true : false,
+            "isReactivating":    isReactivating ? true : false,
+            "useHistory":        useHistory ? true : false
         };
         this.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
@@ -225,10 +224,10 @@ class RiCommonCriteriaController extends ComponentController {
             } else {
                 if ( params.isUpdating ) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
-                } else if(params.isCreating) {
+                } else if (params.isCreating) {
                     this.domain.criteriaGridData.push( data.data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
-                } else if(params.isDeleting) {
+                } else if (params.isDeleting) {
                     if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
                         let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                         if ( rowIndex > -1 ) {
@@ -246,7 +245,7 @@ class RiCommonCriteriaController extends ComponentController {
                     this.$state.go( "app.ricommoncriteria.ricommoncriterialist", {},  { "reload": 'app.ricommoncriteria.ricommoncriterialist' } );
                     return;
                 }
-                
+
                 this.setRecord( data.data.critRecord, this.Scope );
             }
         } );
@@ -278,263 +277,267 @@ class RiCommonCriteriaController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {
-               alignment: 'center',
-               dataField: 'critRev',
-               caption: lang.CRITERIA_REVISION
-           },
-           {
-               alignment: 'center',
-               dataField: 'skillLevel',
-               caption: lang.SKILL_LEVEL
-           },
-           {
-               alignment: 'center',
-               dataField: 'referenceLocation',
-               caption: lang.REFERENCE_LOCATION
-           },
-           {
-               alignment: 'center',
-               dataField: 'dateApproved',
-               dataType: "date",
-               caption: lang.DATE_APPROVED
-           },
-           {
-               alignment: 'center',
-               dataField: 'approvedBy',
-               caption: lang.APPROVED_BY
-           },
-           {
-                alignment: 'center',
-                dataField: 'critStatus',
-                caption: lang.CRITERIA_STATUS
-           },
-           {
-               alignment: 'center',
-               dataField: 'defectLocation',
-               caption: lang.DEFECT_LOCATION
-           },
-           {
-               alignment: 'center',
-               dataField: 'critCode',
-               caption: lang.COMMON_CRITERIA_CODE,
-
-           },
-           {
-               alignment: 'center',
-               dataField: 'critDesc',
-               caption: lang.CRITERIA_DESC,
-
-           },
-           {
-               alignment: 'center',
-               dataField: 'aql',
-               caption: lang.AQL,
-
-           },
-           {
-               alignment: 'center',
-               dataField: 'measurementReq',
-               caption: lang.MEASUREMENT_REQURED,
-  
-           },
-           {
-               alignment: 'center',
-               dataField: 'critDate',
-               caption: lang.DATE_REVISED,
-
-           },
-           {            
-               alignment: 'center',
-               dataField: 'whoModified',
-               caption: lang.REVISED_BY
-           },
-           {            
-               alignment: 'center',
-               dataField: 'minimumDecimalPrecision',
-               caption: lang.MINIMUM_DECIMAL_PRECISION
-           },
-           {            
-               alignment: 'center',
-               dataField: 'specMin',
-               caption: lang.MINIMUM
-           },
-           {            
-               alignment: 'center',
-               dataField: 'specMax',
-               caption: lang.MAXIMUM
-           },
-           {            
-               alignment: 'center',
-               dataField: 'target',
-               caption: lang.TARGET
-           },
-           {            
-               alignment: 'center',
-               dataField: 'negativeTolerance',
-               caption: lang.NEGATIVE_TOLERANCE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'positiveTolerance',
-               caption: lang.POSITIVE_TOLERANCE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'bileteralTolerance',
-               caption: lang.BILETERAL_TOLERANCE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'firstarticle',
-               caption: lang.FIRST_ARTICLE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'lotByLot',
-               caption: lang.STANDARD_LOT
-           },
-           {            
-               alignment: 'center',
-               dataField: 'rework',
-               caption: lang.REWORK
-           },
-           {            
-               alignment: 'center',
-               dataField: 'engineering',
-               caption: lang.ENGINEERING
-           },
-           {            
-                alignment: 'center',
-                dataField: 'appliesToCertified',
-                caption: lang.CERTIFIED
+            {
+                "alignment": 'center',
+                "dataField": 'critRev',
+                "caption":   lang.CRITERIA_REVISION
             },
-           {            
-               alignment: 'center',
-               dataField: 'classification',
-               caption: lang.CLASSIFICATION_CODE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'inspectionLevel',
-               caption: lang.INSPECTION_LEVEL
-           },
-        //    {            
-        //        alignment: 'center',
-        //        dataField: 'displayOrder',
-        //        caption: lang.DISPLAY_ORDER
-        //    },
-        //    {            
-        //         alignment: 'center',
-        //         dataField: 'critSn',
-        //         caption: lang.SEQUENCE_NUMBER
-        //     },
-           {            
-               alignment: 'center',
-               dataField: 'spcCritSn',
-               caption: lang.SPC_CRITERIA_SN
-           },
-        //    {            
-        //        alignment: 'center',
-        //        dataField: 'periodType',
-        //        caption: lang.SCHEDULE_TYPE
-        //    },
-        //    {            
-        //        alignment: 'center',
-        //        dataField: 'frequencyType',
-        //        caption: lang.FREQUENCY_TYPE
-        //    },
-        //    {            
-        //        alignment: 'center',
-        //        dataField: 'frequency',
-        //        caption: lang.FREQUENCY
-        //    },
-        //    {            
-        //        alignment: 'center',
-        //        dataField: 'quantityType',
-        //        caption: lang.PEICES_AND_LOTS
-        //    },
-        //    {            
-        //        alignment: 'center',
-        //        dataField: 'quantity',
-        //        caption: lang.QUANTITY
-        //    },
-        //    {            
-        //        alignment: 'center',
-        //        dataField: 'dateExpires',
-        //        dataType: "date",
-        //        caption: lang.DATE_EXPIRES
-        //    },
-           {            
-               alignment: 'center',
-               dataField: 'accountability',
-               caption: lang.ACCOUNTABILITY_TYPE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'numberRowsPerPiece',
-               caption: lang.NUMBER_OF_ROWS_PER_PIECE
-           },
-           {            
-               alignment: 'center',
-               dataField: 'gdtPrimary',
-               caption: lang.GDT
-           },
-           {            
-               alignment: 'center',
-               dataField: 'gdtDescription',
-               caption: lang.GDT_DESC
-           },
-           {            
-               alignment: 'center',
-               dataField: 'toolNumbersRequired',
-               caption: lang.REQUIRE_TOOL_NUMBER_ENTRY
-           },
-           {            
-               alignment: 'center',
-               dataField: 'minimumNumberToolsRequired',
-               caption: lang.MINIMUM_NUM_OF_TOOL_REQUIRED
-           },
-        //    {            
-        //         alignment: 'center',
-        //         dataField: 'isReviewTextRevised',
-        //         caption: lang.REVISION_APPR_COMMENT_REVISED
-        //     },
-            // {            
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'referenceLocation',
+                "caption":   lang.REFERENCE_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateApproved',
+                "dataType":  "date",
+                "caption":   lang.DATE_APPROVED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'approvedBy',
+                "caption":   lang.APPROVED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critStatus',
+                "caption":   lang.CRITERIA_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DEFECT_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.COMMON_CRITERIA_CODE,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption":   lang.CRITERIA_DESC,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'aql',
+                "caption":   lang.AQL,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'measurementReq',
+                "caption":   lang.MEASUREMENT_REQURED,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critDate',
+                "caption":   lang.DATE_REVISED,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minimumDecimalPrecision',
+                "caption":   lang.MINIMUM_DECIMAL_PRECISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'specMin',
+                "caption":   lang.MINIMUM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'specMax',
+                "caption":   lang.MAXIMUM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'target',
+                "caption":   lang.TARGET
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'negativeTolerance',
+                "caption":   lang.NEGATIVE_TOLERANCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'positiveTolerance',
+                "caption":   lang.POSITIVE_TOLERANCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'bileteralTolerance',
+                "caption":   lang.BILETERAL_TOLERANCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstarticle',
+                "caption":   lang.FIRST_ARTICLE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotByLot',
+                "caption":   lang.STANDARD_LOT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rework',
+                "caption":   lang.REWORK
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'engineering',
+                "caption":   lang.ENGINEERING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToCertified',
+                "caption":   lang.CERTIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'classification',
+                "caption":   lang.CLASSIFICATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspectionLevel',
+                "caption":   lang.INSPECTION_LEVEL
+            },
+            //    {
+            //        alignment: 'center',
+            //        dataField: 'displayOrder',
+            //        caption: lang.DISPLAY_ORDER
+            //    },
+            //    {
+            //         alignment: 'center',
+            //         dataField: 'critSn',
+            //         caption: lang.SEQUENCE_NUMBER
+            //     },
+            {
+                "alignment": 'center',
+                "dataField": 'spcCritSn',
+                "caption":   lang.SPC_CRITERIA_SN
+            },
+            //    {
+            //        alignment: 'center',
+            //        dataField: 'periodType',
+            //        caption: lang.SCHEDULE_TYPE
+            //    },
+            //    {
+            //        alignment: 'center',
+            //        dataField: 'frequencyType',
+            //        caption: lang.FREQUENCY_TYPE
+            //    },
+            //    {
+            //        alignment: 'center',
+            //        dataField: 'frequency',
+            //        caption: lang.FREQUENCY
+            //    },
+            //    {
+            //        alignment: 'center',
+            //        dataField: 'quantityType',
+            //        caption: lang.PEICES_AND_LOTS
+            //    },
+            //    {
+            //        alignment: 'center',
+            //        dataField: 'quantity',
+            //        caption: lang.QUANTITY
+            //    },
+            //    {
+            //        alignment: 'center',
+            //        dataField: 'dateExpires',
+            //        dataType: "date",
+            //        caption: lang.DATE_EXPIRES
+            //    },
+            {
+                "alignment": 'center',
+                "dataField": 'accountability',
+                "caption":   lang.ACCOUNTABILITY_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'numberRowsPerPiece',
+                "caption":   lang.NUMBER_OF_ROWS_PER_PIECE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'gdtPrimary',
+                "caption":   lang.GDT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'gdtDescription',
+                "caption":   lang.GDT_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumbersRequired',
+                "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minimumNumberToolsRequired',
+                "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
+            },
+            //    {
+            //         alignment: 'center',
+            //         dataField: 'isReviewTextRevised',
+            //         caption: lang.REVISION_APPR_COMMENT_REVISED
+            //     },
+            // {
             //     alignment: 'center',
             //     dataField: 'forceCompReplacementCount',
             //     caption: lang.FORCE_COMPONENT_REPLACEMENT_VALUE
             // },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'prvntIfPriorCritIncmp',
             //     caption: lang.PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP
             // },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'measurementType',
-                caption: lang.ATTRIBUTE_VARIABLE
+            {
+                "alignment": 'center',
+                "dataField": 'measurementType',
+                "caption":   lang.ATTRIBUTE_VARIABLE
             },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'requireRevision',
             //     caption: lang.CUSTOMER_NC_NUMBER
             // },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'requireRevision',
             //     caption: lang.CUSTOMER_NC_NUMBER
             // },
-       ];
-       return columns;
-   }
+        ];
+        return columns;
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
 }
 
 export default RiCommonCriteriaController;

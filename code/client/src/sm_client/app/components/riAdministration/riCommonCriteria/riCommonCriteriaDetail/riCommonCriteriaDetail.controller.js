@@ -1,4 +1,4 @@
-// LINT_TAG 708F9BF8F4122AE66A035CA33DB4837B2307A3D65EC9F2941FCFF699583B29B8
+// LINT_TAG A1E4F6924C590DA6A6F85D6F4F424460CDE446348C0C221E398A45C691B38678
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -6,11 +6,13 @@ import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
-    constructor ( riCommonCriteriaDetailService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'riCommonCriteriaDetail', dataService, ricommoncriteriadomain, riCommonCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( riCommonCriteriaDetailService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
+        super( 'riCommonCriteriaDetail', dataService, ricommoncriteriadomain, riCommonCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -20,9 +22,21 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
         this.$state = $state;
+        this.$compile = $compile;
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
+
+        this.searchOnAssetType = "assetNumber";
+
+        this.requiredToolsEdit = false;
+        this.customEditField = {};
+        this.toolNumberBtnDisable = {
+            "add":    true,
+            "delete": true,
+            "save":   true,
+            "cancel": true
+        };
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCriteriaDetail tip:logout" );
@@ -103,6 +117,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.riCommonCriteriaHistoryListGenericName = this.enums.RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.riCommonCriteriaHistoryList = [];
         this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig(this);
+
+        this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
+        this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
+
+        this.requiredToolsList = [];
+        this.domain.requiredToolsList = [];
+        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
     }
 
     initAttachmentBars () {
@@ -185,6 +206,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 }
             }
             // this.updateHeaderInfo(this.critRecord)
+            this.getRequiredToolsGridList(this.domain.selectedListRow);
+            this.requiredToolChanged ();
         }
         if (!this.domain.recordCreationInProcess) {
             this.manageScreenAccess();
@@ -420,9 +443,17 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if ( this.domain.selectedListRow.toolNumbersRequired == "T" ) {
             this.domain.selectedListRow.minimumNumberToolsRequired = 1;
             // this.isToolNumberDisable = false;
+            this.toolNumberBtnDisable.add = false;
+            this.toolNumberBtnDisable.delete = false;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
         } else {
             this.domain.selectedListRow.minimumNumberToolsRequired = 0;
             // this.isToolNumberDisable = true;
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
         }
         this.dataChanged();
     }
@@ -546,6 +577,22 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.isInstAttachmentRevised = "T";
     }
 
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        this.riCommonCriteriaDetailService.getRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.requiredToolsList = res.riCritRequiredToolsList ? res.riCritRequiredToolsList : [];
+            }
+        });
+    }
+
     // updateDomainCritObjectOnTabChange () {
     //     if ( this.critRecord ) {
     //         if ( this.isDataModified && !this.isScreenReadOnly ) {
@@ -588,6 +635,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.domain.saveDataDisable = false;
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
+        }
+
+        if ( this.domain.selectedListRow && this.isDataModified && !this.isScreenReadOnly) {
+            this.domain.requiredToolsList = this.requiredToolsList;
         }
     }
 
@@ -639,6 +690,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.attachmentGrpTemplate = 0;
         this.domain.selectedListRow.attachmentGrp = 0;
         this.domain.selectedListRow.attachmentGrpViewable = 0;
+        this.requiredToolsList = [];
+        this.domain.requiredToolsList = [];
         // this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
         this.emptyDescriptionFields();
@@ -903,6 +956,173 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             };
             showInfoDrilldown(this, caption, params);
         }
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#assetNumberQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolNum;
+            }).length > 0) {
+                this.showWarningMessage("THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolNum;
+            this.assetRecordType = 'N';
+        }
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRows) {
+        angular.element('#assetFamilyQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolFamily;
+            }).length > 0) {
+                this.showWarningMessage("THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolFamily;
+            this.assetRecordType = 'F';
+        }
+    }
+
+    openSearchOnTypeFindForm(showOrHide) {
+        if (showOrHide == "hideOkay") {
+            if (this.searchOnAssetType == "assetNumber") {
+                angular.element("#assetNumberQuery").modal("show");
+                openAssetNumberFindForm(this, false);
+            } else {
+                angular.element("#assetFamilyQuery").modal("show");
+                openAssetFamilyFindForm(this, false);
+            }
+
+            angular.element('#assetTypeModal').modal('hide');
+        } else {
+            angular.element('#assetTypeModal').modal(showOrHide);
+        }
+    }
+
+    handleAssetType() {
+        if (this.searchOnAssetType == "assetNumber") {
+            console.log('assetNumber');
+            this.searchOnAssetNumber = true;
+            this.searchOnAssetFamily = false;
+        } else if (this.searchOnAssetType == "assetFamily") {
+            console.log('assetFamily');
+            this.searchOnAssetFamily = true;
+            this.searchOnAssetNumber = false;
+        }
+    }
+
+    requiredToolsListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.vari[0] );
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'assetName') {
+                    col.editCellTemplate = (container, options) => {
+                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
+                        templtet += `class="form-control input-sm" `;
+                        templtet += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
+                        templtet += `</div><div class="col-sm-1 text-center">`;
+                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
+                        templtet += `</i></div>`;
+                        container.append(self.$compile(templtet)(self.scope));
+                    };
+                }
+            });
+        };
+
+        gridConfig['editing'] = {
+            "mode": 'column',
+        };
+
+        gridConfig.onRowInserted = (e) => {
+
+        };
+
+        gridConfig.onRowRemoved = (e) => {
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+
+        };
+        gridConfig.onRowClick = (e) => {
+            this.reToolsEditRowIndex = e.rowIndex;
+            if (this.domain.selectedListRow.toolNumbersRequired === 'F') return;
+            if (gridDoubleClick(e)) {
+                this.requiredToolsEdit = true;
+                self.customEditField.assetName = e.data.assetName;
+                e.component.editRow(e.rowIndex);
+                this.toolNumberBtnDisable.add = true;
+                this.toolNumberBtnDisable.delete = true;
+                this.toolNumberBtnDisable.save = false;
+                this.toolNumberBtnDisable.cancel = false;
+            }
+        };
+
+        //Setup the data items
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+
+        return gridConfig;
+    }
+
+    addNewRequiredTool() {
+        this.toolNumberBtnDisable.add = true;
+        this.toolNumberBtnDisable.delete = true;
+        this.toolNumberBtnDisable.save = false;
+        this.toolNumberBtnDisable.cancel = false;
+        this.customEditField.assetName = "";
+        this.searchOnAssetType = "assetNumber";
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.addRow();
+    }
+
+    deleteRequiredTool() {
+        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+
+        this.dataChanged();
+    }
+
+    saveRequiredToolRecord() {
+        if (!this.requiredToolsEdit) {
+            let NewRecord = {};
+            NewRecord.assetName = this.customEditField.assetName;
+            NewRecord.assetType = this.assetRecordType;
+            this.requiredToolsList.push(angular.copy(NewRecord));
+            this.customEditField.assetName = '';
+            this.assetRecordType = '';
+            if (this.domain.selectedListRow.minimumNumberToolsRequired < this.requiredToolsList.length) {
+                this.domain.selectedListRow.minimumNumberToolsRequired = this.domain.selectedListRow.minimumNumberToolsRequired + 1;
+            }
+        } else {
+            this.requiredToolsEdit = false;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+        }
+
+        this.cancelEdit();
+        this.dataChanged();
+    }
+
+    cancelEdit() {
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.cancelEditData();
+        this.toolNumberBtnDisable.add = false;
+        this.toolNumberBtnDisable.delete = false;
+        this.toolNumberBtnDisable.save = true;
+        this.toolNumberBtnDisable.cancel = true;
     }
 }
 
