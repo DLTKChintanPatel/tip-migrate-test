@@ -1,4 +1,4 @@
-// LINT_TAG 2F42F6EC100600DD7F713D1A830C31E57F9A45E62AEF42DF0395A596E024A53C
+// LINT_TAG 220DEAACF3861061BEB6139C0746405563DA8AAFE3DF8B7BC107FDD6CC88B110
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.GTransactionAuditDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.GtIntervalResultDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
+import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
@@ -36,7 +37,7 @@ import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
-import com.tiptech.tipqadatamodel.domain.GTransactionAudit;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
@@ -53,6 +54,7 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
+import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GtResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrHeader;
@@ -104,7 +106,6 @@ import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaSaveDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -172,8 +173,6 @@ import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -338,10 +337,13 @@ public class GageAndToolService {
     private AssetManagementService assetManagementService;
     
     @Autowired
-    private GTransactionAuditDAO gTransactionAuditDAO;
+    private GtProgramToLoginDAO gtProgramToLoginDAO;
     
-//    @Autowired
-//    private BusinessUnitDAO businessUnitDAO;
+    @Autowired
+    private EmailService emailService;
+    
+    @Autowired 
+    private CustomerDAO customerDAO;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -1642,7 +1644,7 @@ public class GageAndToolService {
         gtCustTrans.setShipperDd1149(request.getCustomerScreenInfo().getPackingSlipMsNumDD1149());
         gtCustTrans.setShipperAuthDoc(request.getCustomerScreenInfo().getShipperAuthDoc());
         gtCustTrans.setShipperAuthDate(request.getCustomerScreenInfo().getShipperAuthDate());
-//        gtCustTrans.setSendProgramNotification(request.getCustomerScreenInfo().get);
+        gtCustTrans.setSendProgramNotification(request.getCustomerScreenInfo().isSendNotifToProgram() ? "T" : "F");
         gtCustTrans.setOutEmployee(request.getEmployee());
         gtCustTrans.setOutDate(request.getCustomerScreenInfo().getDateSent() == null ? currentDbDate : request.getCustomerScreenInfo().getDateSent());
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
@@ -1768,6 +1770,21 @@ public class GageAndToolService {
         toolDAO.saveGtMaster(gtMaster);
     }
     
+    private void sendEmailNotificationForCheckOutToCust(SaveGtTransactionOutRequestDTO request, List<String> businessUnits) throws Exception{
+        if(request.getCustomerScreenInfo().isSendNotifToProgram() && !isNullorEmpty(request.getCustomerScreenInfo().getProgramCode())){
+           GtProgramToLogin gtProgramToLogin = gtProgramToLoginDAO.getProgramToLogin(request.getCustomerScreenInfo().getProgramCode(), request.getEmployee(), businessUnits);
+           if(!isNull(gtProgramToLogin)){
+               String emailText = "";
+               GCustomer customer = customerDAO.getCustomerRecord(request.getCustomerScreenInfo().getCustomer(), businessUnits);
+               if(!isNull(customer)){
+                   emailText = emailText.concat("Customer Name: ").concat(customer.getCustomerNumber()).concat(" ").concat(customer.getCustomerName());
+               }
+               emailService.writeEmailRecord(null, gtProgramToLogin.getLoginid(), "U", "GT", emailText, gtProgramToLogin.getLoginid(), null, request.getBusinessUnit(), null, 0, 0, false, null, null, false, null, null);
+           }
+            
+        }
+    }
+    
     public Date reCalculateCalibDueDate(Date currentDB, GtMaster gtMaster){
         Date newCalibDueDate = null;
         long difference1  = gtMaster.getRecalcCalStatusDate() != null ?  dateUtils.differenceInDays(currentDB, gtMaster.getRecalcCalStatusDate()) : 0;
@@ -1856,6 +1873,9 @@ public class GageAndToolService {
                         checkedOutToolMessageList.add(checkedOutToolInfo);
                     }
                 }
+            }
+            if(failedToolInfo.isEmpty()){
+                this.sendEmailNotificationForCheckOutToCust(request, businessUnits);
             }
             response.setFailedToolListForPreventValid(failedToolInfo);
             // Perfomed cause Handheld does this. Need to check req if we need this
