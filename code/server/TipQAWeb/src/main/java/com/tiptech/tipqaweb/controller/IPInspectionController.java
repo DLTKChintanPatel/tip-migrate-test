@@ -1,4 +1,4 @@
-// LINT_TAG 9121E307505D5E06D49C7E8A33E599B8EBBE2C72E912ECFB2A429CE4DE856E5F
+// LINT_TAG 97439744158D3EBEA8D4D22B8FAF7E69A2211EAE8D423C4FB0758AC308CE0FCF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -960,13 +960,13 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
-    public QIFUploadDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
-        QIFUploadDTO response = null;
+    public SaveIpCriteriaRequestDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
+        SaveIpCriteriaRequestDTO response = null;
         try {
             response = inspectionService.uploadIpCriteria(request);            
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
-            response = new QIFUploadDTO();
+            response = new SaveIpCriteriaRequestDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -988,13 +988,13 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/uploadIpCriteriaResults", method = RequestMethod.PUT)
-    public QIFUploadDTO uploadIpCriteriaResults (@RequestBody QIFUploadDTO request){
-        QIFUploadDTO response = null;
+    public SaveInspectionRowRequestDTO uploadIpCriteriaResults (@RequestBody QIFUploadDTO request){
+        SaveInspectionRowRequestDTO response = null;
         try {
             response = inspectionService.uploadIpCriteriaResults(request);            
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
-            response = new QIFUploadDTO();
+            response = new SaveInspectionRowRequestDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG B1149A6597FCA87CD7DDD11D42C94558FD4833753C8525CD7061F8B916E38DF3
+// LINT_TAG 2AF4F359D91DB127E9933A64CD8490DD801D5C351FB76CEEAAD38D94073DE7B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -172,6 +172,7 @@ import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
+import com.tiptech.tipqaservices.dto.SpecificCriteriaDataDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -4711,8 +4712,8 @@ public class InspectionService {
         return response;
     }
     
-    public QIFUploadDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
-        QIFUploadDTO response = new QIFUploadDTO();
+    public SaveIpCriteriaRequestDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
+        SaveIpCriteriaRequestDTO response = new SaveIpCriteriaRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
         //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
@@ -4879,13 +4880,13 @@ public class InspectionService {
             saveIpCriteriaRequest.setIsCreating(true);
             saveIpCriteriaRequest.setIsUpdating(false);
         
-            saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
+            response = saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
         }
         return response;
     }
     
-    public QIFUploadDTO uploadIpCriteriaResults(QIFUploadDTO request) throws Exception, Throwable {
-        QIFUploadDTO response = new QIFUploadDTO();
+    public SaveInspectionRowRequestDTO uploadIpCriteriaResults(QIFUploadDTO request) throws Exception, Throwable {
+        SaveInspectionRowRequestDTO response = new SaveInspectionRowRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
         //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
@@ -4916,10 +4917,12 @@ public class InspectionService {
         
         StringBuilder missingCriteria = new StringBuilder();
         
-        HashMap<String, String> measurementTypes = new HashMap();
-        String measurementTypeValue = "";
-        
+        Map<String, SpecificCriteriaDataDTO> specificCriteriaDataMap = new HashMap();
+        SpecificCriteriaDataDTO specificCriteriaData;
+        Long critSn;
+                
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
+        
         
         for ( int i = 0; i < measurementDataList.size(); i++ ) {
             //first check to make sure all the measurement have matching Specific Criteria
@@ -4957,10 +4960,12 @@ public class InspectionService {
             
             if(!isNull(critList.getIpCriteriaList()) &&  critList.getIpCriteriaList().size() > 0){
                 if (critList.getIpCriteriaList().size() == 1) {
-                    measurementTypeValue = critList.getIpCriteriaList().get(0).getMeasurementType();
-                    measurementTypes.put(measurementData.getCritCode(), measurementTypeValue);
+                    specificCriteriaData = new SpecificCriteriaDataDTO();
+                    specificCriteriaData.setCritSn(critList.getIpCriteriaList().get(0).getCritSn());
+                    specificCriteriaData.setMeasurementType(critList.getIpCriteriaList().get(0).getMeasurementType());
+                    
+                    specificCriteriaDataMap.put(measurementData.getCritCode(), specificCriteriaData);
                 }
-                measurementTypeValue = "";
             } else {
                 if (missingCriteria.length() == 0) {
                     missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
@@ -4982,6 +4987,20 @@ public class InspectionService {
                     
             InspectionSaveCritDTO ipCriteriaData = new InspectionSaveCritDTO();
             
+            IpResult ipResult = null;
+            
+            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
+                critSn = specificCriteriaDataMap.get(measurementData.getCritCode()).getCritSn();
+                ipResult = inspectionDAO.getIpResult(request.getBusinessUnit(), ipRecord.getIpsn(), measurementData.getCritCode(), critSn);
+            }
+            
+            if (ipResult != null) {
+                ipCriteriaData.setIsNewCriteriaRow(false);
+            } else {
+                ipCriteriaData.setIsNewCriteriaRow(true);
+                ipCriteriaData.setIsNewMeasurement(true);
+            }      
+            
             ipCriteriaData.setLoginID(request.getLoginId());
             ipCriteriaData.setBusinessUnit(request.getBusinessUnit());
             ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
@@ -4996,24 +5015,34 @@ public class InspectionService {
             ipCriteriaData.setPassQty(measurementData.getPassQty());
             ipCriteriaData.setFailQty(measurementData.getFailQty());
             
-            if (measurementTypes.containsKey(measurementData.getCritCode())){
-                ipCriteriaData.setMeasurementType(measurementTypes.get(measurementData.getCritCode()));
+            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
+                ipCriteriaData.setMeasurementType(specificCriteriaDataMap.get(measurementData.getCritCode()).getMeasurementType());
             }
             
-            if ("PASS".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
+            if ("PASS".equals(measurementData.getAttribute())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnPass());
-                ipCriteriaData.setAttribute(measurementData.getAttribute());
             }
             
-            if ("FAIL".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
+            if ("FAIL".equals(measurementData.getAttribute())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnFail());
+            }
+                
+            if ("A".equals(ipCriteriaData.getMeasurementType()) &&
+                    ("PASS".equals(measurementData.getAttribute()) ||
+                    "FAIL".equals(measurementData.getAttribute()))) {
                 ipCriteriaData.setAttribute(measurementData.getAttribute());
+            } 
+            
+            if ("V".equals(ipCriteriaData.getMeasurementType())){
+                ipCriteriaData.setMeasure(new BigDecimal(measurementData.getMeasure()));
             }
             
             inspectionCriteriaList.add(ipCriteriaData);
         }
         
         inspectionData.setIpCrit(inspectionCriteriaList);
+        
+        inspectionData.setIsCriteriaRowSaving(true);
         
         
                
