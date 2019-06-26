@@ -1,4 +1,4 @@
-// LINT_TAG 35420CE3B51F03207155B54D64CA35803074398E44E33D9BCE2CDAF3603ED3A9
+// LINT_TAG 588C1DEF70EBDDE61E952DEBF80A9B0BC7E5964E98809A4E3F5E45B4BE743A2E
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -29,7 +29,9 @@ class OutToTransferController extends CheckOutTransactionController {
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToTransfer";
         this.domain.outToTransferInfo = {};
+        this.domain.outToTransferInfo.tranferOutDateForUI = this.domain.transactionDate ? this.domain.transactionDate : null;
         this.loadTreeList();
+        this.loadToolTypeStockRoomCombination();
         // this.loadAssetStatus();
         // this.domain.header.loginId = this.userData.loginId;
         // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
@@ -67,6 +69,30 @@ class OutToTransferController extends CheckOutTransactionController {
         // gridRow.priority = this.currentSelectedRecord.priority;
         // gridRow.maintenanceDetailsUpdated = true;
         super.cancelChanges();
+    }
+
+    loadToolTypeStockRoomCombination() {
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.userData.securityGroups[0],
+        };
+        this.dataService.getSecGrpToGtTypeRelList(params)
+            .then(data => {
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gtTypeStockRoomList = data.data.securityGrpToGtTypeRelList || [];
+                    this.domain.outToTransferInfo.newToolType = this.userData.gtData.gtype;
+                    this.updateSockRoomList(this.userData.gtData ? this.userData.gtData.stockRoom : "");
+                }
+            });
+    }
+
+    updateSockRoomList(initialStockRoomValue) {
+        // assume gtTypeStockRoomList
+        this.stockRoomList = this.gtTypeStockRoomList.filter(row => row.gtype == this.domain.outToTransferInfo.newToolType);
+        this.domain.outToTransferInfo.newStockRoom = initialStockRoomValue || "";
     }
 }
 

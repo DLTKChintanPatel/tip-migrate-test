@@ -34,13 +34,13 @@
                             <label>{{vm.vari[0].TYPE}}</label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" class="form-control" ng-model="" readonly>
+                            <input type="text" class="form-control" ng-model="vm.userData.gtData.gtype" readonly>
                         </div>
                         <div class="col-md-3">
                             <label>{{vm.vari[0].STOCK_ROOM}}</label>
                         </div>
                         <div class="col-md-2">
-                            <input type="text" ng-model="" class="form-control" readonly>
+                            <input type="text" ng-model="vm.userData.gtData.stockRoom" class="form-control" readonly>
                         </div>
                     </div>
                 </fieldset>
@@ -69,13 +69,17 @@
                         <label>{{vm.vari[0].NEW_ASSET_TYPE}}</label>
                     </div>
                     <div class="col-md-4">
+                        <select ng-model="vm.domain.outToTransferInfo.newToolType" ng-change="vm.updateSockRoomList()" class="form-control"  ng-disabled="vm.domain.gtPwAdmin.allowToolTypeTransfer == 'F'"
+                            ng-options="temp.gtype as (temp.gtype + ' - ' + (temp.gtTypeDesc ? temp.gtTypeDesc : '')) for temp in vm.gtTypeStockRoomList"
+                            >
+                        </select>
                         
                     </div>
                     <div class="col-md-3">
                         <label>{{vm.vari[0].DATE_TRANSFERRED_OUT}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="date" ng-model="" class="form-control">
+                        <input type="date" ng-model="vm.domain.outToTransferInfo.tranferOutDateForUI" class="form-control" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -83,7 +87,10 @@
                         <label>{{vm.vari[0].STOCK_ROOM}}</label>
                     </div>
                     <div class="col-md-4">
-                        
+                        <select ng-model="vm.domain.outToTransferInfo.newStockRoom" ng-change="" class="form-control"
+                        ng-options="temp.stockRoom as (temp.stockRoom + ' - ' + (temp.stockRoomDesc ? temp.stockRoomDesc : '')) for temp in vm.stockRoomList"
+                        >
+                    </select>
                     </div>
                 </div>
             </fieldset>

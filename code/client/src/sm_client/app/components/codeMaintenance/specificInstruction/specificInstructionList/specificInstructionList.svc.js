@@ -1,4 +1,4 @@
-// LINT_TAG C5C34D665B6EE0751C38ADCC70FC80D55D88713FFBE6F6B5D7FC82B936C6F8EE
+// LINT_TAG F80821E83998EDD75C9064AF4FEB5F581D68B81CE2412DEF9F4478DBB7CFA430
 'use strict';
 import $log from 'hlog';
 
@@ -7,74 +7,74 @@ class SpecificInstructionListService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let self = this;
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstOrder',
-                caption: lang.DISPLAY_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'specInstOrder',
+                "caption":   lang.DISPLAY_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'subStepOrder',
-                caption: lang.SUB_STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstRev',
-                caption: lang.REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'specInstRev',
+                "caption":   lang.REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeCode',
-                caption: lang.ROUTE_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'routeCode',
+                "caption":   lang.ROUTE_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeNumber',
-                caption: lang.ROUTING_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTING_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
         ];
         return columns;
@@ -99,5 +99,5 @@ class SpecificInstructionListService {
     }
 }
 
-SpecificInstructionListService.factory.$inject = ['dataService'];
+SpecificInstructionListService.factory.$inject = [ 'dataService' ];
 export default SpecificInstructionListService;

@@ -1,4 +1,4 @@
-// LINT_TAG 1B77181F5A282690C3B2BA5BE74D98ACE13F4979AF629FCA93551C5243B03F5D
+// LINT_TAG 190B1FB2378F83D3E0B7AF9990DE78B448A7F2C4C445DC0A1A32A73F442BE91E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3984,6 +3984,10 @@ class DataService {
         return this.doPut('tc/getTraceableBOMUpper', params);
     }
 
+    getTraceableBOMDrilldown(params) {
+        return this.doPut('tc/getTraceableBOMDrilldown', params);
+    }
+
     getTcLowerAudit(params) {
         return this.doPut('tc/getLowerAudit', params);
     }
@@ -7218,6 +7222,10 @@ class DataService {
         return this.doPut('gt/getGtCalResultList', params);
     }
 
+    getDateOfExpectedReturnForCheckOut(params) {
+        return this.doPut('gt/getDateOfExpectedReturnForCheckOut', params);
+    }
+
     checkOutTransactionOutByEmployee(params) {
         return this.doPut('gt/checkOutTransactionOutByEmployee', params);
     }
@@ -7228,6 +7236,10 @@ class DataService {
 
     checkOutTransactionOutToCustomer(params) {
         return this.doPut('gt/checkOutTransactionOutToCustomer', params);
+    }
+
+    checkOutTransactionOutToTransfer(params) {
+        return this.doPut('gt/checkOutTransactionOutToTransfer', params);
     }
 
     getRiTransactHistList(params) {
