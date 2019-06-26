@@ -1,0 +1,38 @@
+// LINT_TAG 7F4A7BF4236484B7AD6DBC48F091693486CE3771A485F5F4CAC76DD81DFF0639
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import java.util.List;
+import java.util.Map;
+
+/**
+ *
+ * @author Dhaivat
+ */
+public class GtTransactionOutByEmployeeResponseDTO extends BaseRequestDTO{
+    Map<String, String>  failsList;
+    private List<GtCheckoutPreventValidInfo> failedToolListForPreventValid;
+
+    public Map<String, String> getFailsList() {
+        return failsList;
+    }
+
+    public void setFailsList(Map<String, String> failsList) {
+        this.failsList = failsList;
+    }
+
+    public List<GtCheckoutPreventValidInfo> getFailedToolListForPreventValid() {
+        return failedToolListForPreventValid;
+    }
+
+    public void setFailedToolListForPreventValid(List<GtCheckoutPreventValidInfo> failedToolListForPreventValid) {
+        this.failedToolListForPreventValid = failedToolListForPreventValid;
+    }
+    
+}
+

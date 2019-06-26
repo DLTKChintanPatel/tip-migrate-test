@@ -1,4 +1,4 @@
-// LINT_TAG E245531E6CC399BF06CED84E6178EE93500845442EB4EC84360AA60BCE2FB482
+// LINT_TAG EC5772E651CB9D193000CB84DFFB0EB3673EA63AF97E4A662A9536D38D1E9420
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.dto.QIFCriteriaDataDTO;
-import com.tiptech.tipqadatamodel.dto.QIFStatisticalDataDTO;
 import com.tiptech.tipqaservices.dto.SerialDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +17,10 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
+import com.tiptech.tipqaservices.dto.QIFStatisticalDataDTO;
+import java.util.HashMap;
 
 /**
  *
@@ -291,6 +293,214 @@ public class QIFService {
         return qifCriteriaDataDTOList;
     }
     
-    
-    
+    public List<QIFMeasurementDataDTO> getQIFMeasurementData(Document doc) {
+        List<QIFMeasurementDataDTO> qifMeasurementDataDTOList = new ArrayList<>();
+        
+        String itemID = null;
+        String criteriaName = null;
+        HashMap<String, String> criteriaNames = new HashMap<>();
+        HashMap<String, String> serialNumbers = new HashMap<>();
+        
+        NodeList characteristicsNodeList = doc.getElementsByTagName("Characteristics");
+        for (int temp = 0; temp < characteristicsNodeList.getLength(); temp++) {
+            Node characteristicsNode = characteristicsNodeList.item(temp);
+            
+            NodeList characteristicsChildNodeList = characteristicsNode.getChildNodes();
+            for (int characteristicChild = 0; characteristicChild < characteristicsChildNodeList.getLength(); characteristicChild++) {
+                Node characteristicsChildNode = characteristicsChildNodeList.item(characteristicChild);
+                if ("CharacteristicItems".equals(characteristicsChildNode.getNodeName())) {
+                    NodeList characteristicItemNodeList = characteristicsChildNode.getChildNodes();
+                    for (int itemChild = 0; itemChild < characteristicItemNodeList.getLength(); itemChild++) {
+                        Node itemChildNode = characteristicItemNodeList.item(itemChild);
+                        if ("LinearCoordinateCharacteristicItem".equals(itemChildNode.getNodeName()) && itemChildNode.getNodeType() == Node.ELEMENT_NODE) {
+                            Element itemChildNodeData = (Element) itemChildNode;
+                            if (itemChildNodeData.hasAttribute("id")) {
+                                itemID = itemChildNodeData.getAttribute("id");
+                                if ( itemChildNodeData.getElementsByTagName("Name").getLength() > 0 &&
+                                        itemChildNodeData.getElementsByTagName("Name").item(0).getTextContent() != null ) {
+                                    criteriaName = itemChildNodeData.getElementsByTagName("Name").item(0).getTextContent();                                    
+                                }
+                            }
+                            if ( !isNullorEmpty(itemID) && !isNullorEmpty(criteriaName)) {
+                                criteriaNames.put(itemID, criteriaName);
+                            }
+                            itemID = null;
+                            criteriaName = null;
+                        }
+                    }
+                }
+            }
+        }
+        
+        if (criteriaNames.size() > 0) {
+            QIFMeasurementDataDTO qifMeasurementDataDTO = null;
+        
+            NodeList measurementResultsParentNodeList = doc.getElementsByTagName("MeasurementsResults");
+            Node measurementResultsSetNode = null;
+            Node actualComponentSetsNode = null;
+            String actualComponentID = null;
+            String serialNumber = null;
+            //Long passQty = 0L;
+            //Long failQty = 0L;
+                
+            for (int temp = 0; temp < measurementResultsParentNodeList.getLength(); temp++) {
+                Node measurementResultsParentNode = measurementResultsParentNodeList.item(temp);
+            
+                NodeList measurementResultsChildNodeList = measurementResultsParentNode.getChildNodes();
+                for (int measurementResultsChild = 0; measurementResultsChild < measurementResultsChildNodeList.getLength(); measurementResultsChild++) {
+                    Node measurementResultsChildNode = measurementResultsChildNodeList.item(measurementResultsChild);
+                    if ("MeasurementResultsSet".equals(measurementResultsChildNode.getNodeName())) {
+                        measurementResultsSetNode = measurementResultsChildNode;                
+                    }
+                    if ("ActualComponentSets".equals(measurementResultsChildNode.getNodeName())) {
+                        actualComponentSetsNode = measurementResultsChildNode;
+                    }
+                }
+            
+            
+                if ( measurementResultsSetNode != null && actualComponentSetsNode != null ) {
+                    NodeList actualComponentSetNodeList = actualComponentSetsNode.getChildNodes();
+                    for (int actualComponentSetChild = 0; actualComponentSetChild < actualComponentSetNodeList.getLength(); actualComponentSetChild++) {
+                        Node actualComponentSetChildNode = actualComponentSetNodeList.item(actualComponentSetChild);
+                        if ("ActualComponentSet".equals(actualComponentSetChildNode.getNodeName())) {
+                            NodeList componentSetNodeList = actualComponentSetChildNode.getChildNodes();
+                            for (int componentSetChild = 0; componentSetChild < componentSetNodeList.getLength(); componentSetChild++) {
+                                Node componentSetChildNode = componentSetNodeList.item(componentSetChild);
+                                if ("ActualComponent".equals(componentSetChildNode.getNodeName())) {
+                                    Node actualComponentNode = actualComponentSetChildNode;
+                                    if (actualComponentNode.getNodeType() == Node.ELEMENT_NODE) {
+                                        Element actualComponentData = (Element) actualComponentNode;
+
+                                        if (actualComponentData.hasAttribute("id")) {
+                                            actualComponentID = actualComponentData.getAttribute("id");
+                                            if ( actualComponentData.getElementsByTagName("SerialNumber").getLength() > 0 &&
+                                                    actualComponentData.getElementsByTagName("SerialNumber").item(0).getTextContent() != null ) {
+                                                serialNumber = actualComponentData.getElementsByTagName("SerialNumber").item(0).getTextContent();
+                                            }
+                                        }
+
+                                        if ( !isNullorEmpty(actualComponentID) && !isNullorEmpty(serialNumber)) {
+                                            serialNumbers.put(actualComponentID, serialNumber);
+                                        }
+                                        actualComponentID = null;
+                                        serialNumber = null;
+                                    }
+                                }
+                            }
+                        }
+                    }                
+                }
+                
+                if ( measurementResultsSetNode != null ) {
+                    Node measuredCharacteristicsNode = null;
+                    NodeList measurementResultsSetNodeList = measurementResultsSetNode.getChildNodes();
+                    for (int measurementResultsSetChild = 0; measurementResultsSetChild < measurementResultsSetNodeList.getLength(); measurementResultsSetChild++ ) {
+                        Node measurementResultsSetChildNode = measurementResultsSetNodeList.item(measurementResultsSetChild);
+                        if ("MeasurementResults".equals(measurementResultsSetChildNode.getNodeName())) {
+                            NodeList measurementResultsNodeList = measurementResultsSetChildNode.getChildNodes();
+                            for (int measurementResultsChild = 0; measurementResultsChild < measurementResultsNodeList.getLength(); measurementResultsChild++ ) {
+                                Node measurementResultsChildNode =  measurementResultsNodeList.item(measurementResultsChild);
+                                if ("MeasuredCharacteristics".equals(measurementResultsChildNode.getNodeName())) {
+                                    measuredCharacteristicsNode = measurementResultsChildNode;                                
+                                }
+                                if ("ActualComponentIds".equals(measurementResultsChildNode.getNodeName())) {
+                                    Node actualComponentIdsNode = measurementResultsChildNode;
+                                    if (actualComponentIdsNode.getNodeType() == Node.ELEMENT_NODE) {
+                                        Element actualComponentIdsData = (Element) actualComponentIdsNode;
+                                        if ( actualComponentIdsData.getElementsByTagName("Id").getLength() > 0 &&
+                                                actualComponentIdsData.getElementsByTagName("Id").item(0).getTextContent() != null && 
+                                                serialNumbers.containsKey(actualComponentIdsData.getElementsByTagName("Id").item(0).getTextContent())) {
+                                            serialNumber = serialNumbers.get(actualComponentIdsData.getElementsByTagName("Id").item(0).getTextContent());
+                                        }
+                                    }
+                                }
+                                if ("InspectionStatus".equals(measurementResultsChildNode.getNodeName())) {
+                                    Node inspectionStatusNode = measurementResultsChildNode;
+                                    if (inspectionStatusNode.getNodeType() == Node.ELEMENT_NODE) {
+                                        Element inspectionStatusData = (Element) inspectionStatusNode;
+                                        if ( inspectionStatusData.getElementsByTagName("InspectionStatusEnum").getLength() > 0 &&
+                                                inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent() != null ) {
+                                            //if ("PASS".equals(inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent()) ) {
+                                            //    passQty++;                                                
+                                            //}
+                                            //if ("FAIL".equals(inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent()) ) {
+                                            //    failQty++;                                                
+                                            //}                                            
+                                        }
+                                    }
+                                }
+                            }
+
+                            if ( measuredCharacteristicsNode != null ) {
+                                NodeList measuredCharacteristicsNodeList = measuredCharacteristicsNode.getChildNodes();
+                                for (int measuredCharacteristicChild = 0; measuredCharacteristicChild < measuredCharacteristicsNodeList.getLength(); measuredCharacteristicChild++) {
+                                    Node measuredCharacteristicChildNode = measuredCharacteristicsNodeList.item(measuredCharacteristicChild);
+                                    if ("CharacteristicActuals".equals(measuredCharacteristicChildNode.getNodeName())) {
+                                        NodeList characteristicActualsNodeList = measuredCharacteristicChildNode.getChildNodes();
+                                        for ( int characteristicActualChild = 0; characteristicActualChild < characteristicActualsNodeList.getLength(); characteristicActualChild++) {
+                                            Node characteristicActualChildNode = characteristicActualsNodeList.item(characteristicActualChild);
+                                            if ("LinearCoordinateCharacteristicActual".equals(characteristicActualChildNode.getNodeName())) {
+                                                Node linearCoordinateCharacteristicActualNode = characteristicActualChildNode;
+                                                if (linearCoordinateCharacteristicActualNode.getNodeType() == Node.ELEMENT_NODE) {
+                                                    qifMeasurementDataDTO = new QIFMeasurementDataDTO();
+                                                    Element linearCoordinateCharacteristicData = (Element) linearCoordinateCharacteristicActualNode;
+                                                    if (linearCoordinateCharacteristicData.getElementsByTagName("CharacteristicItemId").getLength() > 0 &&
+                                                            linearCoordinateCharacteristicData.getElementsByTagName("CharacteristicItemId").item(0).getTextContent() != null &&
+                                                            criteriaNames.containsKey(linearCoordinateCharacteristicData.getElementsByTagName("CharacteristicItemId").item(0).getTextContent())) {
+                                                        criteriaName = criteriaNames.get(linearCoordinateCharacteristicData.getElementsByTagName("CharacteristicItemId").item(0).getTextContent());
+                                                    }
+                                                    if (linearCoordinateCharacteristicData.getElementsByTagName("Value").getLength() > 0 &&
+                                                            linearCoordinateCharacteristicData.getElementsByTagName("Value").item(0).getTextContent() != null) {
+                                                        qifMeasurementDataDTO.setMeasure(linearCoordinateCharacteristicData.getElementsByTagName("Value").item(0).getTextContent());                                                     
+                                                    }
+                                                    if (linearCoordinateCharacteristicData.getElementsByTagName("Status").getLength() > 0) {
+                                                        NodeList statusChildNodeList = linearCoordinateCharacteristicData.getChildNodes();
+                                                        for ( int statusChild = 0; statusChild < statusChildNodeList.getLength(); statusChild++) {
+                                                            Node statusChildNode = statusChildNodeList.item(statusChild);
+                                                            if ("Status".equals(statusChildNode.getNodeName()) &&
+                                                                    statusChildNode.getNodeType() == Node.ELEMENT_NODE) {
+                                                                Element characteristicStatusData = (Element) statusChildNode;
+                                                                if (characteristicStatusData.getElementsByTagName("CharacteristicStatusEnum").getLength() > 0 &&
+                                                                        characteristicStatusData.getElementsByTagName("CharacteristicStatusEnum").item(0).getTextContent() != null) {
+                                                                    qifMeasurementDataDTO.setAttribute(characteristicStatusData.getElementsByTagName("CharacteristicStatusEnum").item(0).getTextContent());
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if ( !isNullorEmpty(serialNumber) ) {
+                                                qifMeasurementDataDTO.setSerialNumber(serialNumber);
+                                                if ("PASS".equals(qifMeasurementDataDTO.getAttribute())) {
+                                                    //qifMeasurementDataDTO.setPassQty(1L);
+                                                }
+                                                if ("FAIL".equals(qifMeasurementDataDTO.getAttribute())) {
+                                                    //qifMeasurementDataDTO.setFailQty(1L);
+                                                }
+                                            } else {
+                                                //qifMeasurementDataDTO.setPassQty(passQty);
+                                                //qifMeasurementDataDTO.setFailQty(failQty);
+                                            }
+                                            if ( !isNullorEmpty(criteriaName) ) {
+                                                qifMeasurementDataDTO.setCritCode(criteriaName);
+                                                qifMeasurementDataDTOList.add(qifMeasurementDataDTO);
+                                            }
+                                            criteriaName = null;
+                                            qifMeasurementDataDTO = null;
+                                        }                                        
+                                    }
+                                }                                
+                            }
+                            serialNumber = null;
+                            measuredCharacteristicsNode = null;
+                        }
+                    }
+                    measurementResultsSetNode = null;
+                    actualComponentSetsNode = null;
+                }
+            }
+        }
+        
+        return qifMeasurementDataDTOList;
+    }    
 }

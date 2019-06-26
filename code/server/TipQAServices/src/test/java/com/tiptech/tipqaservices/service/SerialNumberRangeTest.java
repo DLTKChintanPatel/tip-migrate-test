@@ -1,4 +1,4 @@
-// LINT_TAG 6016157149328C591E63DC9225EF10E59CF08E347896EDF194606D10A0B42390
+// LINT_TAG D00846E350A6D9F685A48F5009C9743C694D3C5595D095B2BAD990309B9CF6A0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -144,7 +144,8 @@ public class SerialNumberRangeTest {
         this.localTestRanges( "ABCAA", "ABCBB", 28, "ABC^^", "ATS #25338" );
         // rjw 07/23/13 #26392 : Orbital - Support underscores
         this.localTestRanges( "AA_0100", "AA_0101", 2, "AA_####", "ATS #26392" );
-
+        // njp 06/24/19 #37184 : Support for integer if they are in incremental range
+        this.localTestRanges( "7", "11", 5, "", "ONTIME #37184" );
 // ToDo: these legacy test fails, need to implement support
 //        this.localTestRanges("A01", "A010", 10, "", "ATS #11048");
 //        this.localTestRanges("001", "0100", 100, "", "ATS #11363");

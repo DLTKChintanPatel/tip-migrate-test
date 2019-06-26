@@ -1,4 +1,4 @@
-// LINT_TAG 2114FBCA42642151EEBFCE33C5CAE4C771EFCEAEA66C0696C9DBA8D3D22738EF
+// LINT_TAG 36F5AACCD81D3F2B43BAD8610F0E3504F84D22B3442D7D4B2501940D655C992A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,7 @@ public class NcSQMListDTO {
     private String workCenter;
     private String ncFailChain;
     private Long ncFailChainLvl;
+    private String splitFromNc;
 
     public void setNcFailChain(String ncFailChain) {
         this.ncFailChain = ncFailChain;
@@ -638,4 +639,11 @@ public class NcSQMListDTO {
         this.workCenter = workCenter;
     }
 
+    public String getSplitFromNc() {
+        return splitFromNc;
+    }
+
+    public void setSplitFromNc(String splitFromNc) {
+        this.splitFromNc = splitFromNc;
+    }
 }

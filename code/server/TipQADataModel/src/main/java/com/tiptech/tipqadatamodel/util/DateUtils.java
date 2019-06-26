@@ -1,4 +1,4 @@
-// LINT_TAG 60BD6BA6CE175717E913F21C40F232064CCF018984FFA6777C24B331F4213444
+// LINT_TAG 2682C96756DE0500A9F402C3A739AED9F2C25D488CBCAA4AC32398D97B1F2510
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -310,7 +310,7 @@ public class DateUtils {
         cal.set(Calendar.MILLISECOND, 0);
         long msFrom = cal.getTimeInMillis();
 
-        cal.setTime(fromDate);
+        cal.setTime(toDate);
         cal.set(Calendar.HOUR_OF_DAY, 0);
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);

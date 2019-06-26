@@ -1,4 +1,4 @@
-// LINT_TAG B8A03792C9F163DE1947910900100F86EF938530B08A25A14435E3486D45E63F
+// LINT_TAG A3345FE2AB5C71B54C9FCC8401E13C3D949C690CF250892F286F56D2BB8846A5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -293,6 +293,15 @@ public class ToolDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
         List<GtTstStation> gtTstStations = cr.list();
+        return gtTstStations;     
+    }
+    
+    public GtTstStation getGtTstStationRec(String subToolNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTstStation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("subToolNum", subToolNum));
+        GtTstStation gtTstStations = (GtTstStation) cr.uniqueResult();
         return gtTstStations;     
     }
 
