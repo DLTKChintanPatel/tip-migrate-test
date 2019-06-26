@@ -1,4 +1,4 @@
-// LINT_TAG FE20DD8EC5184D8653148B775D6F14ADA871B8FD73C52B710095BBB3FC93513B
+// LINT_TAG FF0C4ADA1E9D1496F107F178FB6B44955D924674A7FBDA3B36677A1A79D4407D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -58,6 +58,7 @@ class CaClosureController extends CorrectiveActionController {
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+            self.domain.clearMemoText();
             self.activate();
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
@@ -422,6 +423,7 @@ class CaClosureController extends CorrectiveActionController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+        this.domain.clearMemoText();
         this.updateViews();
     }
 
@@ -457,7 +459,7 @@ class CaClosureController extends CorrectiveActionController {
             let closeMemoText = this.domain.getMemoText( closureMemoReqDto.mtsn );
 
             if ( closeMemoText != null ) {
-                this.caLineItem.descriptionText = closeMemoText;
+                this.caLineItem.closureComment = closeMemoText;
             } else {
                 this.caClosureService.getMemoText( closureMemoReqDto )
                     .then( data => {

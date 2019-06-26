@@ -1,4 +1,4 @@
-// LINT_TAG 8BC37F974FA2E772D75D3064BCECA66E5931F7AF4F63B4A1EEFC074D6B03CEEB
+// LINT_TAG 603726AC72B8905571EF03F9EB1BBB44BE7A592AC7FAE74FAE8ACAD9702D7030
 
 'use strict';
 import $log from 'hlog';
@@ -1012,6 +1012,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     clickCancel () {
         $log.info( 'clickCancel' );
+        this.domain.clearMemoText();
         this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.updateViews();
     }
