@@ -1,4 +1,4 @@
-// LINT_TAG 3B3C270A4575F5B49FFAB5029FB28343C9FA9D2EC425D2F7B5FC4EE51742B07A
+// LINT_TAG BD4408C52E7B4D04D1570F7372FD0EB99EBBBC4D41DA456F36A45756E556FC45
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -153,6 +153,7 @@ class GtProcessController extends ComponentController {
                     self.domain.selectedGtProcessData = data.data;
                     self.domain.gtCalRecord = data.data.gtCalRecord;
                     self.domain.setToolCriteria(data.data.toolCriteria);
+                    self.domain.gtCritRequiredTools = data.data.requiredTools == null ? [] : data.data.requiredTools;
                     this.domain.gtSelectRow.inspStatus = "S";
                     //this.navigateToState('app.gtprocess.gtprocessident');
                     this.navigateToState('app.gtprocess.gtprocesstoolcriteria', null, true);
@@ -477,7 +478,7 @@ class GtProcessController extends ComponentController {
                 } else {
                     self.domain.selectedGtProcessData = data.data;
                     self.domain.gtCalRecord = data.data.gtCalRecord;
-
+                    self.domain.gtCritRequiredTools = data.data.requiredTools == null ? [] : data.data.requiredTools;
                     //self.domain.toolCriteria = data.data.toolCriteria;
                     self.domain.setToolCriteria(data.data.toolCriteria);
                     // super.setHeaderInfo(data.data.ncRecord, this.parentScope);

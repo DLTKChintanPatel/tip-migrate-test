@@ -1,4 +1,4 @@
-// LINT_TAG 9200D9C9B15ED13F8CCFAEAF6747DDC127790668F7372BB53B378BF63B7913B8
+// LINT_TAG 26E8AC77E84649C2405F3C12965AF92D75A2EBBFB0A92465A1694F9D1B71785C
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -26,16 +26,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.gtToolUsageGridContainer = 'gtProcessToolGridContainer';
         this.gtCriteriaGridContainer = 'gtCriteriaGridContainer';
         this.gtToolListingGridContainer = this.enums.GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER;
-        this.reqToolListingData = [
-            {
-                "assetName":     "ASDF",
-                "req_satisfied": true
-            },
-            {
-                "assetName":     "QWER",
-                "req_satisfied": false
-            }
-        ];
+        this.reqToolListingData = [];
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.$state = $state;
@@ -729,6 +720,53 @@ class GtProcessToolCriteriaController extends GtProcessController {
         //modal is already launched by button click.
     }
 
+    loadRequiredToolsGrid() {
+        let toolCrit = this.selectedGtToolCriteria;
+        this.reqToolListingData = this.domain.gtCritRequiredTools.filter(row => {
+            return (row.critCode === toolCrit.critCode) && (row.critSn === toolCrit.critSn)
+                && (row.critRev === toolCrit.critRev) && (row.businessUnit === toolCrit.businessUnit);
+        });
+        this.reqToolSatisfied();
+    }
+
+    reqToolSatisfied() {
+        this.normalizeAllReqAsset();
+        if (this.criteriaToolUsageData.length > 0 && this.reqToolListingData.length > 0) {
+            this.compareToolNumAndAssetNum();
+        }
+    }
+
+    normalizeAllReqAsset() {
+        this.reqToolListingData.forEach(item => {
+            item.req_satisfied = false;
+        });
+    }
+
+    compareToolNumAndAssetNum() {
+        for (let item of this.criteriaToolUsageData) {
+            let flag = false;
+            for (let item2 of this.reqToolListingData) {
+                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamily(item);
+            }
+        }
+    }
+
+    compareToolFamilyAndAssetFamily(element) {
+        for (let item of this.reqToolListingData) {
+            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
+                item.req_satisfied = true;
+                break;
+            }
+        }
+    }
+
     getGtRecordToolsGridSettings () {
         this.gtToolUsageGridConfiguration = this.getGtToolUsageGridConfig( this.vari[0] );
         //mwi 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
@@ -842,6 +880,12 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     angular.element('#gToolCriteriatWarn').modal('show');
                 } else {
                     this.gtCritToolData = data.gtResultToolUsageList;
+                    this.criteriaToolUsageData = data.gtResultToolUsageList.filter(toolUsage => {
+                        return (toolUsage.critCode === this.selectedGtToolCriteria.critCode)
+                            && (toolUsage.critSn === this.selectedGtToolCriteria.critSn)
+                            && (toolUsage.critType === this.selectedGtToolCriteria.critType);
+                    });
+                    this.loadRequiredToolsGrid();
                 }
             });
     }
@@ -891,7 +935,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     saveToolNumEntered () {
         for (let criteria of this.selectedGtCrits) {
-            this.gtProcessToolCriteriaService.saveToolNumEntered( this.toolNumEntry, criteria, this.selectedGtToolCriteria.gtsn, this.selectedGtToolCriteria.businessUnit, this.userData.loginId, this.gtCritToolData, this.criteriaToolUsageData ).then( () => {
+            this.gtProcessToolCriteriaService.saveToolNumEntered( this.toolNumEntry, criteria, this.selectedGtToolCriteria.gtsn, this.selectedGtToolCriteria.businessUnit, this.userData.loginId, this.gtCritToolData, this.criteriaToolUsageData ).then( res  => {
+                this.gtCritToolData.push( res );
+                this.criteriaToolUsageData.push(res);
                 let dataGrid = getGridInstance( this.gtToolUsageGridContainer );
                 dataGrid.refresh();
                 this.toolNumEntry.toolBeingValidated = false;
