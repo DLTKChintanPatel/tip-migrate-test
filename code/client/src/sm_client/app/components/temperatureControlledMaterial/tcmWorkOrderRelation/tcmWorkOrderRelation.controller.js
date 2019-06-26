@@ -1,4 +1,4 @@
-// LINT_TAG AF9565A3D313750889F65B14DCBAD4518B648448D04D277280D0EE81C1F00D70
+// LINT_TAG 817D06078A03BF24DFC2EBCB8C167A608B139A935BF9348932292AA27BFB286B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -165,6 +165,7 @@ class TcmWorkOrderRelationController extends ComponentController {
         } else if (this.domain.currentRecordIndex == this.domain.currentTcmWorkOrderGridResults.length) {
             this.domain.currentRecordIndex--;
         }
+        this.domain.canSubmit = true;
         this.setRecord(this.domain.currentTcmWorkOrderGridResults[this.domain.currentRecordIndex]);
     }
 
@@ -173,6 +174,11 @@ class TcmWorkOrderRelationController extends ComponentController {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
         if (this.domain.mode == this.enums.FROM_MODE_EDIT) {
             datagrid.cancelEditData();
+            this.updateInputField();
+        }
+
+        if (this.domain.mode == this.enums.FROM_MODE_NEW) {
+            this.updateInputField();
         }
 
         this.domain.mode = this.enums.FROM_MODE_BROWSE;
@@ -196,6 +202,7 @@ class TcmWorkOrderRelationController extends ComponentController {
             this.dataService.validateTcmWorkOrderRelationData(params).then(result => {
                 let data = result.data;
                 if (data.message === null) {
+                    this.domain.canSubmit = true;
                     // valid update. only uncommited change can be cancelled
                     let oldChildWorkOrder = that.domain.currentSelectedRecord.childWorkOrder;
                     let currentMeta = {
@@ -270,6 +277,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                 let data = result.data;
                 if (data.message === null) {
                     // save to domain buffer. get other datas from DS and push the other datas into the buffer
+                    this.domain.canSubmit = true;
                     let createObject = {
                         ...data.data,
                         "meta": {
@@ -307,19 +315,22 @@ class TcmWorkOrderRelationController extends ComponentController {
     submitData() {
         let that = this;
         let params = this.domain.currentBuffer;
+        let workOrder = this.domain.currentBuffer && this.domain.currentBuffer.length ? this.domain.currentBuffer[0].parentWorkOrder : '';
         this.dataService.patchTcmWorkOrderRelationList(params).then(result => {
             let data = result.data;
             if (data.message === null) {
                 that.domain.currentBuffer = [];
-                that.queryData();
+                this.domain.canSubmit = false;
                 // print label
-                that.printSheet();
+                that.printSheet(workOrder);
+                this.cancelAllChanges();
             } else {
                 let warningMessage = data.message;
                 that.messageDialogBoxService.show(warningMessage, that.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(response => {
                         if (response === that.enums.MESSAGE_DIALOG_BOX.OK) {
                             that.domain.currentBuffer = [];
+                            this.domain.currentSelectedRecord = {};
                             that.queryData();
                         }
                     });
@@ -333,6 +344,9 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.isCreatingNew = false;
         this.domain.setBrowseModeButtonState();
         this.domain.currentBuffer = [];
+        this.domain.canSubmit = false;
+        this.domain.currentInputField.parentWorkOrder = '';
+        this.domain.currentInputField.childWorkOrder = '';
         this.queryData();
     }
 
@@ -344,7 +358,7 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.currentInputField.parentWorkOrder = "";
         this.domain.currentInputField.childWorkOrder = "";
         // To-Do: Clear datagrid without making new query
-        this.queryData();
+        // this.queryData();
     }
 
     parentWorkOrderFindForm() {
@@ -372,6 +386,9 @@ class TcmWorkOrderRelationController extends ComponentController {
     }
 
     handleKeypressOnParentWorkOrder(keypressEvent) {
+        if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
+            return;
+        }
         if (keypressEvent.keyCode == 13 || keypressEvent.keyCode == 9) {
             keypressEvent.preventDefault();
             this.queryData();
@@ -380,16 +397,16 @@ class TcmWorkOrderRelationController extends ComponentController {
 
     // when childWorkOrder input box is changed
     childWorkOrderChanged() {
-        if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
+        if (this.domain.mode == this.enums.FROM_MODE_BROWSE && !this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.domain.mode = this.enums.FROM_MODE_EDIT;
             this.domain.setEditModeButtonState();
         }
     }
 
-    printSheet() {
-        if (!this.domain.currentInputField.parentWorkOrder) return;
+    printSheet(workOrder) {
+        if (!workOrder && !this.domain.currentInputField.parentWorkOrder) return;
         let params = {
-            "parentWorkOrder": this.domain.currentInputField.parentWorkOrder,
+            "parentWorkOrder": workOrder ? workOrder : this.domain.currentInputField.parentWorkOrder,
             "rStatus":         "A"
         };
         let that = this;

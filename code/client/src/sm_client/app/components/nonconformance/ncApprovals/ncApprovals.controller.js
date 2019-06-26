@@ -1,4 +1,4 @@
-// LINT_TAG 595E69308C82D7213BCE5FE7FE941075F19C647AD6B8A7E6B80A63A3B7BD3BBD
+// LINT_TAG 8A0CF8F46529AC98544E771516925B591C5C5EF09C781AD6C07B4A866A95FC42
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -25,6 +25,8 @@ class NcApprovalsController extends NonconformanceController {
         this.ncApprovalsgridCanEdit = false;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.forceLoginChange = null;
         this.setIsStatusViewOnly( false );
         this.loadData( this );
 
@@ -675,6 +677,17 @@ class NcApprovalsController extends NonconformanceController {
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
+                        } else if ( data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL" ) {
+                            let warningMessage = this.vari[0][data.message];
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                        this.forceLoginChange = () => {
+                                            this.markAsApprove(true);
+                                        };
+                                        angular.element( '#changeLoginModel' ).modal( 'show' );
+                                    }
+                                });
                         } else {
                             this.warningMessage = data.message;
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
@@ -685,6 +698,44 @@ class NcApprovalsController extends NonconformanceController {
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
                         super.navigateToPage( 'ncapprovals', {}, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
+                    }
+                } );
+        }
+    }
+
+    changeLogin() {
+        angular.element( '#changeLoginModel' ).modal( 'hide' );
+        if ( !this.ApprUserName && !this.ApprPassword ) {
+            this.warningMessage = "Please enter a valid login and Password combination before continuing.";
+            angular.element( '#changeLoginModel' ).modal( 'show' );
+        } else {
+            let params = {
+                "loginid":            this.ApprUserName,
+                "passwd":             this.ApprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "userChanged":        true,
+                "moduleName":         "NC"
+            };
+            this.validateApprovedGrp = this.ncApprovalsService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        angular.element( '#changeLoginModel' ).modal( 'hide' );
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                        this.apprModelClear();
+                    } else {
+                        if ( data.isValid == true ) {
+                            let action = this.forceLoginChange;
+                            this.forceLoginChange = null;
+                            if (action) {
+                                action();
+                            }
+                        } else {
+                            this.apprModelClear();
+                            angular.element( '#changeLoginModel' ).modal( 'show' );
+                        }
                     }
                 } );
         }
@@ -810,6 +861,17 @@ class NcApprovalsController extends NonconformanceController {
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(this.selectedRowData.presp, "REJ");
+                        } else if ( data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL" ) {
+                            let warningMessage = this.vari[0][data.message];
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                        this.forceLoginChange = () => {
+                                            this.markAsReject(true);
+                                        };
+                                        angular.element( '#changeLoginModel' ).modal( 'show' );
+                                    }
+                                });
                         } else {
                             this.warningMessage = data.message;
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );

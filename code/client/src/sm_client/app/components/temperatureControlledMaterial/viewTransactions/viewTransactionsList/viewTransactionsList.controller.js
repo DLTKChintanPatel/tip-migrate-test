@@ -1,4 +1,4 @@
-// LINT_TAG 29106ABAD146DC82DD4EA6136F2BCE5A6A8BA34D3C85944AF8FF9AAF73D356B9
+// LINT_TAG 245CCF3ACD22C3A46E82AF03969C6769C9A8F0278504DFC2BDC269218B9B85ED
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -6,6 +6,7 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import JsBarcode from 'jsbarcode';
 import { setupConditionFormat, openConditionFormat } from "../../../common/conditionFormat/conditionFormat.controller";
+import moment from 'moment';
 class ViewTransactionsListController extends ViewTransactionsController {
     constructor ( viewTransactionsListService, dataService, $state, viewtransactionsdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super( 'viewTransactionsList', dataService, viewtransactionsdomain, viewTransactionsListService, $state, $stateParams, $q, $scope, $timeout, $location );
@@ -17,6 +18,7 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.domain = viewtransactionsdomain;
         let self = this;
         this.domain.clear();
+        this.formattingConditions = [];
         this.gridListContainer = this.enums.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
@@ -46,8 +48,144 @@ class ViewTransactionsListController extends ViewTransactionsController {
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
             setupConditionFormat(self, "SN");
         });
+        this.getCurrentDate();
     }
 
+    getCurrentDate() {
+        this.dataService.getCurrentDBTime().then(data => {
+            if (data.message) {
+                this.currentDate = new Date();
+            } else {
+                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+            }
+        });
+    }
+
+    refreshGrid() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.repaint();
+    }
+
+    formatRows(e) {
+        $log.info("formatRows", e);
+        if (e.rowType == 'data') {
+            for (let i = 0; i < this.formattingConditions.length; i++) {
+                let cf = this.formattingConditions[i];
+                if (cf.enabled == 'T') {
+                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
+                    //If condition conflicts with each other than later condition will override previous condition
+                    if (appliesToRow && cf.fillColor) {
+                        e.rowElement.css('background', cf.fillColor);
+                        e.rowElement.removeClass("dx-row-alt");
+                    }
+                    if (appliesToRow && cf.textColor) {
+                        e.rowElement.css('color', cf.textColor);
+                    }
+                }
+            }
+        }
+    }
+
+    processFormatGroup(group, data) {
+        $log.info("processFormatGroup", group);
+        let relation = group.relation;
+        let conditions = group.conditions;
+        if (relation == 'AND') {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (!res) {
+                    return false;
+                }
+            }
+            return true;
+        } else {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (res) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    processFormatCriteria(crit, data) {
+        $log.info("processFormatCriteria: ", crit, data);
+        let arr = crit.criteriaValue;
+        switch (crit.columnValue) {
+            case "shelfLifeExpirationDate":
+                if (data.shelfLifeExpirationDate) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            let updatedDate = moment(this.currentDate);
+                            if (updatedDate.add(val, 'days').isSame(data.shelfLifeExpirationDate, 'day')) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case "roomTemperatureExpirationDate":
+                if (data.roomTemperatureExpirationDate) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN") {
+                            let updatedDate = moment(this.currentDate);
+                            if (updatedDate.add(val, 'days').isSame(data.roomTemperatureExpirationDate, 'day')) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case "partNumber":
+                if (data.partNumber) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        switch (crit.operationValue) {
+                            case "START":
+                                if (data.partNumber.startsWith(val)) {
+                                    return true;
+                                }
+                                break;
+                            case "END":
+                                if (data.partNumber.endsWith(val)) {
+                                    return true;
+                                }
+                                break;
+                            case "CONTAIN":
+                                if (data.partNumber.indexOf(val) > -1) {
+                                    return true;
+                                }
+                                break;
+                            case "NOTCONTAIN":
+                                if (data.partNumber.indexOf(val) == -1) {
+                                    return true;
+                                }
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return false;
+        }
+    }
     updateGridRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
@@ -58,11 +196,10 @@ class ViewTransactionsListController extends ViewTransactionsController {
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
+        let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            $log.info('onContentReady', e);
+            superContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.viewTransactionsListGridData.length > 0) {
                 if (keys.length == 0 && angular.equals(self.domain.currentSelectedRecord, {})) {
@@ -100,6 +237,10 @@ class ViewTransactionsListController extends ViewTransactionsController {
                 }
             };
             e.toolbarOptions.items.unshift(settings);
+        };
+
+        gridConfig.onRowPrepared = (e) => {
+            self.formatRows(e);
         };
 
         return gridConfig;

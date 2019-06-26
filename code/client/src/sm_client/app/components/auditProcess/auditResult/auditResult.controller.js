@@ -1,4 +1,4 @@
-// LINT_TAG 3AAB2B6CE520ACE97AA4328E8DA5C5733CA5E755CA9490E090F90F02C956F709
+// LINT_TAG DA1FDEFDD7030E89B8E3B0EDC5272FA74A31E98A7ACB9971E89DEDA981AD0439
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -225,7 +225,15 @@ class AuditResultController extends AuditProcessController {
     setGridConfigForCriteriaGrid() {
         let self1 = this;
         this.gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        this.gridConfig.columns = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile);
+        this.gridConfig.columns = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile, this);
+        this.gridConfig.columnAutoWidth = true;
+        this.gridConfig.wordWrapEnabled = true;
+        this.gridConfig.export = {
+            "enabled": true
+        };
+        this.gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
         this.gridConfig.editing = {
             "mode": 'cell'
         };
@@ -511,6 +519,7 @@ class AuditResultController extends AuditProcessController {
                 "critCode":            rowData.critCode,
                 "critType":            rowData.critType,
                 "passFailCode":        modifiedData.pfCode ? modifiedData.pfCode : rowData.pfCode,
+                "score":               rowData.score,
                 "operationStatus":     modifiedData.operationStatus ? modifiedData.operationStatus : rowData.operationStatus,
                 "caRequired":          rowData.caRequired,
                 "caNumber":            rowData.caNumber,
@@ -945,7 +954,7 @@ class AuditResultController extends AuditProcessController {
         if (this.auditCriteriaAndDetails.amType.pventClsWOpnCa == 'T') {
             for (let caRecord of this.auditToCaListGridData) {
                 if (caRecord.caStatus != 'CLS') {
-                    offendingRecords.push(caRecord.caNumber);
+                    offendingRecords.push(caRecord.canumber);
                 }
             }
             if (offendingRecords.length > 0) {
@@ -1078,16 +1087,10 @@ class AuditResultController extends AuditProcessController {
                 let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
                 let weight = row.weight || row.weight == 0 ? row.weight : 1;
                 let score = row.amResult.score ? row.amResult.score : 0;
-                let weightedScore;
-                if (maxScore != minScore) {
-                    weightedScore = ((score - minScore) / (maxScore - minScore)) * weight;
-                } else {
-                    weightedScore = 0;
-                }
                 totalPossible += maxScore;
                 totalScore += score;
-                totalPosWeighted += weight;
-                totalWeighted += weightedScore;
+                totalPosWeighted += maxScore * weight;
+                totalWeighted += score * weight;
                 if (row.amResult.pfCode == 'PASS') {
                     totalPassed++;
                 } else if (row.amResult.pfCode == 'FAIL') {

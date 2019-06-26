@@ -1,8 +1,8 @@
-// LINT_TAG 5B1A0140AA79A975D22B986D38323F4D37574AB8F0A94558805FCE3627C83E2E
+// LINT_TAG 91EA9E02F11DAC8B2C9E04212E9B7CB5383B7B9111B64438A0CC0D4F0A76352C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
-import GridController, { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
+import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
@@ -23,6 +23,8 @@ class ncDiscrepancyController extends NonconformanceController {
         }
 
         this.lookUp = {};
+        this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
+        this.llBomListGenericName = this.enums.LL_BOM_LIST_GENERIC_NAME;
         this.ncTypeListGridContainerFailChain = "ncTypeListGridContainerFailChain";
         this.standardDispoGridContainer = 'standardDispoGridContainer';
         this.serialAssignGridContainer = 'serialAssignGridContainer';
@@ -36,6 +38,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncLineItem = {};
         this.scope.currentNumber = -1;
         this.scope.letterHighest = '';
+        this.selectLlBom = () => {};
         this.taskPlanEnable = true;
         this.taskPlanHide = false;
         this.processClick = false;
@@ -506,16 +509,17 @@ class ncDiscrepancyController extends NonconformanceController {
                 "drawRedBorder":           false
             },
             {
-                "id":                "canumber",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "CANUMBER",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSourceName":    "ncLineItem",
-                "bindValue":         "canumber",
-                "ngChangeEventName": "handleCaChange",
-                "ngClickEventName":  "handleCaSearch",
-                "showSearch":        false,
+                "id":                    "canumber",
+                "elementType":           "searchableinput",
+                "displayLabelID":        "CANUMBER",
+                "isVisible":             true,
+                "isReadOnly":            true,
+                "dataSourceName":        "ncLineItem",
+                "bindValue":             "canumber",
+                "ngChangeEventName":     "handleCaChange",
+                "ngClickEventName":      "handleCaSearch",
+                "externalLinkEventName": "navigateToCorrectiveAction",
+                "showSearch":            false,
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -561,6 +565,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ngBlurEventName":         "validatePartNum",
                 "bindValue":               "dispPn",
                 "ngClickEventName":        "insertPartNumber",
+                "ngChangeEventName":       "dataModified",
                 "ngEnterEventName":        "handleNcLineItemPartNumberBarcode",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1302,11 +1307,11 @@ class ncDiscrepancyController extends NonconformanceController {
                         deferred.reject( "nclines validation failed" );
                         return;
                     } else {
-                        this.validateNclinesRequired( index + 1, deferred );
+                        this.validateComponent(index, deferred);
                     }
                 } );
             } else {
-                this.validateNclinesRequired( index + 1, deferred );
+                this.validateComponent(index, deferred);
             }
         } else {
             // let previousLetter = angular.copy(this.ncLineItem.ncLetter);
@@ -1318,6 +1323,57 @@ class ncDiscrepancyController extends NonconformanceController {
             this.checkModifyNcline();
             this.updateViews();
             deferred.resolve( [] );
+        }
+    }
+
+    validateComponent (index, deferred) {
+        if ((this.ncRecord.workOrder || this.ncRecord.ncPn) && this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.useRefdesigCompFromBom === 'T' && (this.ncLineItem.dispPn || this.ncLineItem.referenceDesignator)) {
+            let params = {
+                "workOrder":           this.ncRecord.workOrder,
+                "partNumber":          this.ncRecord.ncPn,
+                "partRev":             this.ncRecord.ncPnRev,
+                "compPartNumber":      this.ncLineItem.dispPn,
+                "referenceDesignator": this.ncLineItem.referenceDesignator,
+                "businessUnit":        this.ncRecord.businessUnit
+            };
+            this.dataService.getTraceableBOMDrilldown(params).then(result => {
+                let data = result.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.focusId = null;
+                    angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                    deferred.reject( "nclines validation failed" );
+                } else if ((params.compPartNumber || params.referenceDesignator) && data.snBOMLowerList.length == 0) {
+                    let message = this.vari[0].COMPONENT_PART_NUMBER_REFERENCE_DESIGNATOR_SELECTED_DOES_NOT_APPEAR_IN_THE_LOWER_BOM_HIERARCHY;
+                    if (params.compPartNumber && !params.referenceDesignator) {
+                        message = message.replace('%1%', params.compPartNumber);
+                    } else if (params.referenceDesignator && !params.compPartNumber) {
+                        message = message.replace('%1%', params.referenceDesignator);
+                    } else {
+                        message = message.replace('%1%', params.compPartNumber + ' / ' + params.referenceDesignator);
+                    }
+                    this.warningMessage = message;
+                    this.focusId = null;
+                    angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                    deferred.reject('component part number/reference designator validation failed');
+                } else {
+                    if (data.snBOMLowerList.length > 1) {
+                        this.openLlBomModal(data.snBOMLowerList).then((rowsData) => {
+                            if (rowsData.length > 0) {
+                                this.ncLineItem.dispPn = rowsData[0].llPartNumber;
+                                this.ncLineItem.referenceDesignator = rowsData[0].llRefDesignator;
+                                this.validateNclinesRequired( index + 1, deferred );
+                            }
+                        });
+                    } else {
+                        this.ncLineItem.dispPn = data.snBOMLowerList[0].llPartNumber;
+                        this.ncLineItem.referenceDesignator = data.snBOMLowerList[0].llRefDesignator;
+                        this.validateNclinesRequired( index + 1, deferred );
+                    }
+                }
+            });
+        } else {
+            this.validateNclinesRequired( index + 1, deferred );
         }
     }
 
@@ -1490,6 +1546,64 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.openNcTypeModal();
         }
+    }
+
+    getLlBomGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.ncDiscrepancyService.getLlBomGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
+                this.selectLlBom();
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            e.component.selectRows(e.key, false);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            this.llBomModalOkEnabled = (e.selectedRowKeys.length > 0);
+        };
+        gridConfig.stateStoring = initGridStateStoring(this, this.llBomListGridContainer, this.llBomListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.llBomListGridContainer, this.llBomListGenericName, gridConfig, this.vari[0], this.qyeryButton);
+        };
+        return gridConfig;
+    }
+
+    openLlBomModal (llBoms) {
+        return this.$q((resolve, reject) => {
+            this.selectLlBom = () => {
+                angular.element('#LlBomList').modal('hide');
+                resolve(getGridInstance(this.llBomListGridContainer).getSelectedRowKeys());
+            };
+            this.llBomModalOkEnabled = false;
+            if (!this.llBomListGridConfig) {
+                this.llBomListGridConfig = this.getLlBomGridConfig(this);
+            }
+            this.llBomListGridData = angular.copy(llBoms);
+            angular.element('#LlBomList').modal('show');
+        });
     }
 
     openNcTypeModal() {
@@ -2889,6 +3003,11 @@ class ncDiscrepancyController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+    }
+
+    navigateToCorrectiveAction() {
+        let casn = this.getSnFromNumber(this.ncLineItem.canumber);
+        this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name });
     }
 }
 

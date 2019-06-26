@@ -43,6 +43,9 @@
         </div>
     </div>
     <div class="row pull-right">
+        <div class="div-display-inline" ng-if="vm.canClickDone()">
+            <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
+        </div>
         <div class="div-display-inline" ng-show="vm.viewInitializeButton()">
             <button class="btn btn-primary btn-md" type="button" name="button"  ng-click="vm.clickInitiate()">{{vm.vari[0].INITIATE}}</button>
         </div>

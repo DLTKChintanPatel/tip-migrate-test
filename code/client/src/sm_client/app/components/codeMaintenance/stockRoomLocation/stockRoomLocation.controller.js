@@ -1,4 +1,4 @@
-// LINT_TAG C249243EF986C9E9600D7795FAE53EE141EF7A83986E14CCC6CE4A2649544812
+// LINT_TAG 76B36FD2B2DBB8EA14C18FF368FBE4345DF05F20E583B10D89748287710989F8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -60,10 +60,10 @@ class StockRoomLocationController extends CodeMaintenanceController {
             "secondaryGtLocationContact": record.secondaryGtLocationContact ? record.secondaryGtLocationContact : null,
             "alternateGtLocationContact": record.alternateGtLocationContact ? record.alternateGtLocationContact : null,
         };
-        params.isNew = true;
-        if (this.domain.currentSelectedRecord) {
-            params.isNew = false;
-        }
+        // params.isNew = true;
+        // if (this.domain.currentSelectedRecord) {
+        //     params.isNew = false;
+        // }
 
         this.saveUpdateStockRoomLocation( params )
             .then( data => {

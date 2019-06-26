@@ -1,4 +1,4 @@
-// LINT_TAG 119611D0830B1244353C1160D282B0DE024432BA705B51CBC77D2C9E60C34D86
+// LINT_TAG 32B7AEDF45A15E901D0A82D595BFB1CB5A3287B037593C9AEFE0C0EA470D7B32
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -31,6 +31,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.auditIdentificationService = auditIdentificationService;
         this.params = this.domain.getAuditIdentificationParams();
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
         this.defaultContacts = [];
         this.processCodeListData = [];
         this.partGroupListData = [];
@@ -181,6 +182,7 @@ class AuditIdentificationController extends AuditProcessController {
                 $log.info("goingtostate=", super.getGoingToState());
                 if (super.getGoingToState() != "app.auditprocess.auditresult") {
                     this.unlockAudit();
+                    this.domain.stateToReturn = null;
                 }
                 doLogout = false;
                 break;

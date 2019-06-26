@@ -1,4 +1,4 @@
-// LINT_TAG 5B5597BCDEAA3FE7D09A20A38FBEC4B5C1E3DECF8371FE33BED3F71C1F24BFAE
+// LINT_TAG 9FF549C7BDD4A7233D8F2C76220881E159E0E4640B8E7047B4A36E97A7F65A78
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -34,6 +34,10 @@ class ViewTransactionsController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.screenIsViewOnly = true;
+        if (this.userData.menuAccessMap.TCMfrmViewTransactions998 && this.userData.menuAccessMap.TCMfrmViewTransactions998.accessType == 'E') {
+            this.screenIsViewOnly = false;
+        }
     }
 
     prevRecord() {
@@ -77,8 +81,7 @@ class ViewTransactionsController extends ComponentController {
         return ( this.domain.viewTransactionsListGridData && this.domain.currentRecordIndex < ( this.domain.viewTransactionsListGridData.length - 1 ) ) ? true : false;
     }
 
-    printMaterialLabel()
-    {
+    printMaterialLabel() {
         if (this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             return;
         }
@@ -88,36 +91,36 @@ class ViewTransactionsController extends ComponentController {
         }
         var params = {
             "transactionId": this.domain.currentSelectedRecord.tcmTransactionPk,
-            "rStatus": this.domain.addCol.showLine.val ? 'A' : 'I'
-        }
+            "rStatus":       this.domain.addCol.showLine.val ? 'A' : 'I'
+        };
         this.dataService.getCurrentDBTime().then(result => {
             //Create dto to save
             let currentDate = this.dateToFrmtDate(result.data.currentDate);
-            this.viewTransactionsService.getMaterialInfo(params).
-            then(data => {
-                if (data.message) {
-                    console.log("error");
-                    this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element("#warningMessViewTransactions").modal("show");
-                } else {
-                    let concatenatedText = data.data.supplier;
-                    if (!!data.data.siteCode && data.data.siteCode != 'N/A') {
-                        concatenatedText = concatenatedText + " - " + data.data.siteCode;
+            this.viewTransactionsService.getMaterialInfo(params)
+                .then(data => {
+                    if (data.message) {
+                        console.log("error");
+                        this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element("#warningMessViewTransactions").modal("show");
+                    } else {
+                        let concatenatedText = data.data.supplier;
+                        if (!!data.data.siteCode && data.data.siteCode != 'N/A') {
+                            concatenatedText = concatenatedText + " - " + data.data.siteCode;
+                        }
+                        this.domain.materialLabelPdf = {
+                            'materialDescription':    data.data.desc,
+                            'partNumber':             data.data.partNumber,
+                            'supplierOrSiteCode':     concatenatedText,
+                            'dateOfInventory':        this.dateToFrmtDate(data.data.dateOfInventory),
+                            'supplierLotCode':        data.data.lotCode,
+                            'container':              data.data.containerCode,
+                            'materialExpirationDate': this.dateToFrmtDate(data.data.dateOfExpiration),
+                            'inventoryItemNumber':    data.data.inventoryItemNumber,
+                            'currentDate':            currentDate,
+                        };
+                        this.segmentScope.$broadcast('PRINT_LABEL');
                     }
-                    this.domain.materialLabelPdf = {
-                        'materialDescription': data.data.desc,
-                        'partNumber': data.data.partNumber,
-                        'supplierOrSiteCode': concatenatedText,
-                        'dateOfInventory': this.dateToFrmtDate(data.data.dateOfInventory),
-                        'supplierLotCode': data.data.lotCode,
-                        'container': data.data.containerCode,
-                        'materialExpirationDate': this.dateToFrmtDate(data.data.dateOfExpiration),
-                        'inventoryItemNumber': data.data.inventoryItemNumber,
-                        'currentDate': currentDate,
-                    };
-                    this.segmentScope.$broadcast('PRINT_LABEL');
-                }
-            });
+                });
         });
     }
 }

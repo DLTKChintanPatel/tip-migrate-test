@@ -1,4 +1,4 @@
-// LINT_TAG CC528D11420EC4D3D3187BBDC1E35579F7ADE198F6A0E11721ECFA00C213C91F
+// LINT_TAG BD1D7493DA3F97BF190F8F857D58E65BB6EAA1B707244C0C9DF3A88C87EC0D9C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2431,6 +2431,23 @@ class ComplaintHandlingController extends ComponentController {
             };
             openLinkedNcCreationPrompt( self, params);
         } );
+    }
+
+    canClickDone() {
+        if (this.domain.stateToReturn) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    onDoneClick() {
+        if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.$state.go(stateToGo, params);
+            this.domain.stateToReturn = null;
+        }
     }
 }
 

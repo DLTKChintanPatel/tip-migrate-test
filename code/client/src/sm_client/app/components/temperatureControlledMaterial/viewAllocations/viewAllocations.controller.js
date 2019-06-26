@@ -1,6 +1,7 @@
-// LINT_TAG 642DD28074427D255A418DEA5510BB8CF59E4F3BF87261432EAB17D0A1F8971F
+// LINT_TAG 3BAC7DC6C0B211A71C7FF4AAA526C73C491FC751C555A07CD94D2FE7FCE520C2
 'use strict';
 import $log from 'hlog';
+import JsBarcode from 'jsbarcode';
 import ComponentController from './../../components.controller';
 
 class ViewAllocationsController extends ComponentController {
@@ -35,6 +36,10 @@ class ViewAllocationsController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.screenIsViewOnly = true;
+        if (this.userData.menuAccessMap.TCMfrmViewAllocations998 && this.userData.menuAccessMap.TCMfrmViewAllocations998.accessType == 'E') {
+            this.screenIsViewOnly = false;
+        }
     }
 
     prevRecord() {
@@ -98,6 +103,93 @@ class ViewAllocationsController extends ComponentController {
                     }, 0);
                 }
             });
+    }
+
+    printMultipleLabel() {
+        if (this.domain.currentSelectedRecordList && this.domain.currentSelectedRecordList.length) {
+            this.recursivePrintLabel();
+        }
+    }
+
+    recursivePrintLabel(index = 0) {
+        if (index == this.domain.currentSelectedRecordList.length) return;
+        this.printLabel(this.domain.currentSelectedRecordList[index]).then(() => {
+            this.recursivePrintLabel(index + 1);
+        });
+    }
+
+    printLabel(currentSelectedRecord) {
+        return new Promise((resolve) => {
+            if (!currentSelectedRecord.workOrder) {
+                resolve();
+            } else {
+                let params = {
+                    "parentWorkOrder": currentSelectedRecord.workOrder,
+                    "rStatus":         "A"
+                };
+                let that = this;
+                this.dataService.getWOYellowSheetMaterialInfo(params)
+                    .then(result => {
+                        let data = result.data;
+                        if (data.message === null) {
+                            that.labelData = data.data;
+                            let formattedDate = new Date(that.labelData.utc);
+                            formattedDate = formattedDate.toLocaleDateString('en-US');
+                            that.labelData.printDate = formattedDate;
+                            if (that.labelData['earliestNonCuredAt']) {
+                                that.labelData['earliestNonCuredAt'] = new Date(that.labelData['earliestNonCuredAt']).toLocaleString("en-US", {
+                                    "hour12": false
+                                });
+                            }
+                            that.labelData.children = that.labelData.children.map((item) => {
+                                if (item['shelfExpiresAt']) {
+                                    item['shelfExpiresAt'] = new Date(item['shelfExpiresAt']).toLocaleString("en-US", {
+                                        "hour12": false
+                                    });
+                                }
+                                if (item['roomExpiresAt']) {
+                                    item['roomExpiresAt'] = new Date(item['roomExpiresAt']).toLocaleString("en-US", {
+                                        "hour12": false
+                                    });
+                                }
+                                return item;
+                            });
+
+                            let labelElement = angular.element('#wo-allocation-label1')[0];
+                            let opt = {
+                                "margin":   0,
+                                "filename": that.labelData.workOrder + '.pdf',
+                                "image":    {
+                                    "type":    'jpeg',
+                                    "quality": 1.0
+                                },
+                                "html2canvas": {
+                                    "scale": 2
+                                },
+                                "jsPDF": {
+                                    "unit":        'in',
+                                    "format":      [ 8.0, 11.0 ],
+                                    "orientation": 'portrait'
+                                }
+                            };
+
+                            // Build PDF and output to new window
+                            that.timeout(() => {
+                                html2pdf().set(opt).from(labelElement).toPdf()
+                                    .get('pdf').then(function (pdf) {
+                                        pdf.autoPrint();
+                                        window.open(pdf.output('bloburl'), '_blank');
+                                        that.labelData = {};
+                                        resolve();
+                                    });
+                            });
+                        } else {
+                            console.error(data.message);
+                            resolve();
+                        }
+                    });
+            }
+        });
     }
 }
 

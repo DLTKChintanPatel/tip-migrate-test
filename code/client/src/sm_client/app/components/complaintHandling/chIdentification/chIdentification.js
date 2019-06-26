@@ -1,4 +1,4 @@
-// LINT_TAG 8A3EF571F100A501BD838E1A7362FABC1B3D6C1AEFD28495A49DD67356832AD9
+// LINT_TAG 9E0BEDB9D0BE7BF1DBB6CB5EBD9EF87EC19B5982EE85C66F73551123EE7EC941
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -33,12 +33,11 @@ import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm'
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
-
 let chIdentification = angular.module('chIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'supplierfindform', 'partnumberfindform',
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
-    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform',WorkCenterFindForm.name,
+    'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform', 'datasegmentfindform', 'twopaneform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -46,15 +45,16 @@ let chIdentification = angular.module('chIdentification', [
 
         $stateProvider
             .state('app.complainthandling.chidentification', {
-                url: '/chidentification',
-                template: '<chidentification></chidentification>',
-                params: {
-                    chType : null,   //Used on create of new CH
-                    chsn: null,
+                "url":      '/chidentification',
+                "template": '<chidentification></chidentification>',
+                "params":   {
+                    "chType":        null,   //Used on create of new CH
+                    "chsn":          null,
+                    "stateToReturn": null
                 },
             });
     })
-.directive('chidentification', chIdentificationComponent)
-.factory('chIdentificationService', chIdentificationService.factory);
+    .directive('chidentification', chIdentificationComponent)
+    .factory('chIdentificationService', chIdentificationService.factory);
 
 export default chIdentification;

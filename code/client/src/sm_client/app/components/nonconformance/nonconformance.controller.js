@@ -1,4 +1,4 @@
-// LINT_TAG A7E299D1DFC4339047D81E92BFA6A7558F535A41B1B3A2A38079C730CEAF1A8
+// LINT_TAG 62572B3E4FAAC9F45DB0A89DB1D38E855643C8FA98B886A65114E88C30430595
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -544,11 +544,11 @@ class NonconformanceController extends ComponentController {
     }
 
     saveData() {
-        this.scope.$broadcast('NC_RECORD_SAVE');
+        this.ncscope.$broadcast('NC_RECORD_SAVE');
     }
 
     process() {
-        this.scope.$broadcast('NC_RECORD_PROCESS');
+        this.ncscope.$broadcast('NC_RECORD_PROCESS');
     }
 
     childNcCreationDone() {
@@ -1165,21 +1165,65 @@ class NonconformanceController extends ComponentController {
     ncSplitBySerial(selected) {
         $log.info("ncSplitBySerial ", this.splitToSingle);
         $log.info("selected: ", selected);
+        this.ncTraceableSplit(selected);
     }
 
     ncSplitByLot(selected) {
         $log.info("ncSplitByLot ", this.splitToSingle);
         $log.info("selected: ", selected);
+        this.ncTraceableSplit(selected);
+    }
+
+    ncTraceableSplit(selected) {
+        let params = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        params.splitToSingle = this.splitToSingle;
+        params.splitList = selected;
+        let self = this;
+        this.splitNcTraceable(params).then(data => {
+            $log.info("splitNcTraceable result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.setNcData(data);
+                self.setHeaderInfo(data.ncRecord, ncscope);
+                self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                self.splitByChoices();
+                self.letterLists = null;
+            }
+        });
     }
 
     ncLetterSplitClickOK() {
         let grid = getGridInstance(this.splitLetterContainer);
         let selected = grid.getSelectedRowsData();
         $log.info("ncLetterSplitClickOK: ", selected);
-        // validate
 
-        // validations passed
         angular.element("#splitLetterChoose").modal('hide');
+        // show NEW message
+        let warningMessage = this.vari[0].SPLIT_NC_REVERSED_TO_NEW;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // params
+        let params = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        params.splitList = selected;
+        let self = this;
+        this.splitNcLetter(params).then(data => {
+            $log.info("splitNcLetter result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.setNcData(data);
+                self.setHeaderInfo(data.ncRecord, self.Scope);
+                self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                self.splitByChoices();
+                self.letterLists = null;
+            }
+        });
     }
 
     ncDataWasSaved() {
@@ -1547,7 +1591,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult")))) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
@@ -1559,6 +1603,11 @@ class NonconformanceController extends ComponentController {
             let params = {};
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
+        } else if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.$state.go(stateToGo, params);
+            this.domain.stateToReturn = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
@@ -2086,7 +2135,7 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessNc').modal('show');
             } else {
-                this.scope.$broadcast('NC_MODIFY_KEY_DATA_UPDATED');
+                this.ncscope.$broadcast('NC_MODIFY_KEY_DATA_UPDATED');
                 angular.element('#modifyKeyDataModal').modal('hide');
             }
         });
@@ -2940,9 +2989,7 @@ class NonconformanceController extends ComponentController {
     emptyLetterCheck(selected) {
         let message = null;
         //
-        if (!this.letterLists) {
-            this.getLetterLists();
-        }
+        this.getLetterLists();
         let tsn = null;
         let letter = null;
         let reduceLists = angular.copy(this.letterLists);
@@ -2989,6 +3036,14 @@ class NonconformanceController extends ComponentController {
             message = message.replace("%2%", letter);
         }
         return message;
+    }
+
+    splitNcTraceable(request) {
+        return this.dataService.splitNcTraceable( request ).then( result => result.data );
+    }
+
+    splitNcLetter(request) {
+        return this.dataService.splitNcLetter( request ).then( result => result.data );
     }
 }
 

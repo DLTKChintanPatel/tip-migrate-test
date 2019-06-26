@@ -1,4 +1,4 @@
-// LINT_TAG 7E8F8BF4E4D6D68C60F87BE95028A3408044FEFE1618734912B0507A53CF4B6A
+// LINT_TAG 5E3EDD71EF5EC9E2C48D86A86EDBB4E918D386217ACE3220FDF58135D022DAF
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -33,9 +33,18 @@ class agentLogController extends configurationInterface {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = self.agentLogService.getAgentLogGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'none'
         };
         gridConfig.height = 500;
+        gridConfig.paging = {
+            "enabled":  true,
+            "pageSize": 10
+        };
+        gridConfig.pager = {
+            "showPageSizeSelector": true,
+            "allowedPageSizes":     [ 20, 50, 100 ],
+            "showInfo":             true
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');

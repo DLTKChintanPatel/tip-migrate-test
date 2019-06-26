@@ -1,4 +1,4 @@
-// LINT_TAG 27644EE9566A05367A242B464A2FB44769B217916DE7BBE6975D2F357D450F16
+// LINT_TAG 49092F712F38864B250DDB220DA809A98B6933C750D6639D212763B29539EF1D
 'use strict';
 
 class Enums {
@@ -600,7 +600,8 @@ class Enums {
             "CANCEL":      "CANCEL",
             "OK":          "Ok",
             "YESNO":       "YesNo",
-            "YESNOCANCEL": "YesNoCancel"
+            "YESNOCANCEL": "YesNoCancel",
+            "OKCANCEL":    "OkCancel"
         };
 
         //Ca Type List
@@ -1103,6 +1104,12 @@ class Enums {
         this.REPAIR_ORDER_LIST_GENERIC_NAME = 'repairOrderListGenericName';
         this.REPAIR_ORDER_WORK_ORDERS_LIST_GRID_CONTAINER = 'repairOrderWorkOrdersListGridContainer';
         this.REPAIR_ORDER_WORK_ORDERS_LIST_GENERIC_NAME = 'repairOrderWorkOrdersListGenericName';
+
+        // Lower Level BOM constants
+        this.LL_BOM_LIST_GRID_CONTAINER = 'llBomListGridContainer';
+        this.LL_BOM_LIST_GENERIC_NAME = 'llBomListGenericName';
+        this.LL_BOM_DISP_LIST_GRID_CONTAINER = 'llBomDispListGridContainer';
+        this.LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName';
     }
 }
 
