@@ -1,4 +1,4 @@
-// LINT_TAG A49A6F039111124D426A83D2E5245F045830D318B7CB169BCD6806CF03CA956
+// LINT_TAG D531635A05643E79F8FF4402C9F3AFC40CC72ADAD009B0C0FCD43F19ED9F8404
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -524,17 +524,17 @@ public class TraceableConfigurationListService {
         if (!isNullorEmpty(request.getWorkOrder())) {
             bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, null, null, request.getWorkOrder(), request.getBusinessUnit());
         } else if (!isNullorEmpty(request.getPartRev())) {
-            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), request.getPartRev(), "N/A", request.getBusinessUnit());
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), request.getPartRev(), null, request.getBusinessUnit());
         } else {
-            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), "N/A", "N/A", request.getBusinessUnit());
+            bomUpperLevelList = itemDAO.getBomUpperLevelListSpecific(session, request.getPartNumber(), "N/A", null, request.getBusinessUnit());
         }
         for (SnBomUpper upper : bomUpperLevelList) {
             getTraceableBOMLowerAtDepth(session, upper.getUlsn(), upper.getUlRev(), request.getBusinessUnit(), bomUnfilteredLowerLevelList, 0);
         }
         for (SnBomLower lower : bomUnfilteredLowerLevelList) {
-            if((!isNull(request.getCompPartNumber()) && request.getCompPartNumber().equals(lower.getLlPartNumber()) && isNull(request.getReferenceDesignator())) ||
-                    (!isNull(request.getReferenceDesignator()) && request.getReferenceDesignator().equals(lower.getLlRefDesignator()) && isNull(request.getCompPartNumber())) ||
-                    (!isNull(request.getCompPartNumber()) && !isNull(request.getReferenceDesignator()) && request.getCompPartNumber().equals(lower.getLlPartNumber()) && request.getReferenceDesignator().equals(lower.getLlRefDesignator()))) {
+            if((!isNullorEmpty(request.getCompPartNumber()) && request.getCompPartNumber().equals(lower.getLlPartNumber()) && isNullorEmpty(request.getReferenceDesignator())) ||
+                    (!isNullorEmpty(request.getReferenceDesignator()) && request.getReferenceDesignator().equals(lower.getLlRefDesignator()) && isNullorEmpty(request.getCompPartNumber())) ||
+                    (!isNullorEmpty(request.getCompPartNumber()) && !isNullorEmpty(request.getReferenceDesignator()) && request.getCompPartNumber().equals(lower.getLlPartNumber()) && request.getReferenceDesignator().equals(lower.getLlRefDesignator()))) {
                 if (!isNull(workOrder) && "T".equals(snSetup.getUseEffDateToCreateConfig())) {
                     if( "R".equals(snSetup.getWoConfigEffDate())) {
                         if ((isNull(lower.getLlEffectStartDate()) || (lower.getLlEffectStartDate().compareTo(workOrder.getJobdate()) <= 0)) &&
@@ -558,8 +558,29 @@ public class TraceableConfigurationListService {
         return response;
     }
     
+    public boolean getBOMLowerMember(SnBomLower lower, List<SnBomLower> lowers) {
+        String llPartNumber = !isNullorEmpty(lower.getLlPartNumber()) ? lower.getLlPartNumber() : "";
+        String llPnRev = !isNullorEmpty(lower.getLlPnRev()) ? lower.getLlPnRev() : "";
+        String llRefDesignator = !isNullorEmpty(lower.getLlRefDesignator()) ? lower.getLlRefDesignator() : "";
+        for(SnBomLower currentLower : lowers) {
+            String currentLlPartNumber = !isNullorEmpty(currentLower.getLlPartNumber()) ? currentLower.getLlPartNumber() : "";
+            String currentLlPnRev = !isNullorEmpty(currentLower.getLlPnRev()) ? currentLower.getLlPnRev() : "";
+            String currentLlRefDesignator = !isNullorEmpty(currentLower.getLlRefDesignator()) ? currentLower.getLlRefDesignator() : "";
+            if(llPartNumber.equals(currentLlPartNumber) && llPnRev.equals(currentLlPnRev) && llRefDesignator.equals(currentLlRefDesignator)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
     public void getTraceableBOMLowerAtDepth(Session session, long ulsn, BigDecimal ulRev, String businessUnit, List<SnBomLower> bomLowerLevelList, long depth) {
-        List<SnBomLower> lowers = itemDAO.getsnBomLowerList(session, businessUnit, ulsn, ulRev);
+        List<SnBomLower> lowersOrig = itemDAO.getsnBomLowerList(session, businessUnit, ulsn, ulRev);
+        List<SnBomLower> lowers = new ArrayList<>();
+        for(SnBomLower lower : lowersOrig) {
+            if(!isNullorEmpty(lower.getLlPartNumber()) && !getBOMLowerMember(lower, bomLowerLevelList) && !getBOMLowerMember(lower, lowers)) {
+                lowers.add(lower);
+            }
+        }
         bomLowerLevelList.addAll(lowers);
         if(depth < 4) {
             for(SnBomLower lower : lowers) {

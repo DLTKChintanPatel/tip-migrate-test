@@ -1,4 +1,4 @@
-// LINT_TAG C8C15C78E6F8733A37108950F9A6638C9F6318B740F7D51856C2E5538AF8B6C7
+// LINT_TAG 76A18929EE6DD580B11CA0D78B73EE0AA6A8A435849E24A8AB494EAA0056A091
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1306,10 +1306,14 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         if(!isNullorEmpty(partNumber)) {
-            if(partNumber.contains("%") || partNumber.contains("_")) {
-                cr.add(Restrictions.like("ulPartNumber", partNumber));                
+            if("N/A".equals(partNumber)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", "N/A"), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
             } else {
-                cr.add(Restrictions.eq("ulPartNumber", partNumber));
+                if(partNumber.contains("%") || partNumber.contains("_")) {
+                    cr.add(Restrictions.like("ulPartNumber", partNumber));                
+                } else {
+                    cr.add(Restrictions.eq("ulPartNumber", partNumber));
+                }
             }
         }
         if(!isNullorEmpty(workOrder)) {
@@ -1320,10 +1324,14 @@ public class ItemDAO extends BaseDAO {
             }
         }
         if(!isNullorEmpty(partRev)) {
-            if(partRev.contains("%") || partRev.contains("_")) {
-                cr.add(Restrictions.like("ulPartRev", partRev));                
+            if("N/A".equals(partRev)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", "N/A"), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
             } else {
-                cr.add(Restrictions.eq("ulPartRev", partRev));
+                if(partRev.contains("%") || partRev.contains("_")) {
+                    cr.add(Restrictions.like("ulPartRev", partRev));                
+                } else {
+                    cr.add(Restrictions.eq("ulPartRev", partRev));
+                }
             }
         }
         cr.add(Restrictions.eq("RStatus", "A"));
