@@ -1,4 +1,4 @@
-// LINT_TAG CA391C5808CE65AF98E51A7FB4F284F06D19733D2FDF045527CD05E60808E4AF
+// LINT_TAG 8CDDB6DD32603B856103410FBD1C19C243E8401ED9F9B391269FCDA87F064D85
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -559,9 +559,12 @@ public class TcmInventoryDAO extends BaseDAO{
             return null;
         }
     }
-    
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
+        return getMaterialAllocationListWithBlankDataSegment(workOrder, businessUnit, businessUnitList, null);
+    }
+    @Transactional
+    public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList, Long elementId) throws SQLException {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
@@ -581,7 +584,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
+        if(elementId == null) {
+            sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
+        } else {
+            sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID = :elementId");
+            sql.append("       AND ((IM_MATERIAL_ALLOCATION.IS_CURED = 'F') OR (IM_MATERIAL_ALLOCATION.IS_CURED IS NULL)) ");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -589,6 +597,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("businessUnitList", businessUnitList);
+        if(elementId != null) {
+            query.setParameter("elementId", elementId);
+        }
         List<Object[]> queryResponse = query.list();
         List<MaterialAllocationDTO> response = new ArrayList<>();
         for(Object[] element: queryResponse){
@@ -739,9 +750,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
         sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
+        sql.append("        ELEMENTS.OPERATION_CODE, ");
+        sql.append("        ELEMENTS.STEP_ORDER, ");
+        sql.append("        ELEMENTS.STEP_ORDER_SUB, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
         sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
         sql.append("        G_ITEM_MASTER.PART_BUYER, ");
@@ -778,17 +789,59 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
-        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN (SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n"
+                + "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, \n"
+                + "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n"
+                + "                         G_UI_ELEMENTS.ELEMENT_ID,\n"
+                + "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n"
+                + "                  FROM   G_WORK_ORDER_OPERATION_STEPS \n"
+                + "                         JOIN G_WORK_ORDERS \n"
+                + "                           ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n"
+                + "                              AND G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n"
+                + "                                  (SELECT Max(STEP_SN) \n"
+                + "                                   FROM \n"
+                + "                                      G_WORK_ORDER_OPERATION_STEPS gwos \n"
+                + "                                   WHERE WORK_ORDER =  G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n"
+                + "                                      AND ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n"
+                + "                                      AND BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n"
+                + "                                  GROUP  BY GROUP_ID) \n"
+                + "                         JOIN G_OPERATION \n"
+                + "                           ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n"
+                + "                              G_OPERATION.OPERATION_CODE \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = \n"
+                + "                                  G_OPERATION.BUSINESS_UNIT \n"
+                + "                         JOIN G_UI_CUSTOM_RECORDS \n"
+                + "                           ON G_UI_CUSTOM_RECORDS.MODULE_FK = \n"
+                + "                              G_OPERATION.G_OPERATION_PK \n"
+                + "                              AND G_UI_CUSTOM_RECORDS.MODULE_NAME = 'SN' \n"
+                + "                              AND G_UI_CUSTOM_RECORDS.MODULE_REV IN \n"
+                + "                                  (SELECT Max(MODULE_REV) \n"
+                + "                                   FROM   G_UI_CUSTOM_RECORDS A \n"
+                + "                                   WHERE  A.MODULE_FK = \n"
+                + "                 G_OPERATION.G_OPERATION_PK) \n"
+                + "                 JOIN G_UI_RECORDS_TO_ELEMENTS \n"
+                + "                 ON G_UI_CUSTOM_RECORDS.G_UI_CUSTOM_RECORDS_PK = \n"
+                + "                 G_UI_RECORDS_TO_ELEMENTS.G_UI_CUSTOM_RECORDS_PK \n"
+                + "                 JOIN G_UI_ELEMENTS \n"
+                + "                 ON G_UI_ELEMENTS.G_UI_ELEMENTS_PK = \n"
+                + "                    G_UI_RECORDS_TO_ELEMENTS.G_UI_ELEMENTS_PK \n"
+                + "                 AND G_UI_ELEMENTS.REVISION = (SELECT Max(REVISION) \n"
+                + "                 FROM   G_UI_ELEMENTS A \n"
+                + "                 WHERE  A.ELEMENT_ID = \n"
+                + "                 G_UI_ELEMENTS.ELEMENT_ID) ) ELEMENTS \n"
+                + "              ON ELEMENTS.ELEMENT_ID = IM_MATERIAL_ALLOCATION.ELEMENT_ID \n"
+                + "              AND ELEMENTS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        LEFT JOIN G_WORK_ORDERS ");
         sql.append("        ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
-        
-        for(String join : qOptions.getJoins()) {
+
+        for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
         }

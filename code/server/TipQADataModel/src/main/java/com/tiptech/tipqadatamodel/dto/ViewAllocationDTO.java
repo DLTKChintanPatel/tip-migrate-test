@@ -1,4 +1,4 @@
-// LINT_TAG 3C099E099D505C88BAD29E1FF5A189645878D9AAA144ACDEC858E63C96E9DCB5
+// LINT_TAG EF97033F57395A5D48E60A01FFC17F1B84AC18686098804A7BA870A57D08F5B3
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -48,8 +48,8 @@ public class ViewAllocationDTO {
     
     //G_WORK_ORDER_OPERATION_STEPS
     private String operationCode;
-    private long stepOrder;
-    private long stepOrderSub;
+    private Long stepOrder;
+    private Long stepOrderSub;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -107,9 +107,9 @@ public class ViewAllocationDTO {
         this.partNumber = (String)element[i++];
         this.vName = (String)element[i++];
         this.operationCode = (String)element[i++];
-        this.stepOrder = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        this.stepOrder = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
-        this.stepOrderSub = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        this.stepOrderSub = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.partDesc = (String)element[i++];
         this.partPlanner = (String)element[i++];

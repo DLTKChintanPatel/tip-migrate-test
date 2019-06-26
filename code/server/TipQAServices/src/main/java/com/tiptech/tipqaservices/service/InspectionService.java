@@ -1,4 +1,4 @@
-// LINT_TAG A753F593540314089D902CF60BA5C632F8CE77C1C70CD07D80E700F50DAAE074
+// LINT_TAG 6D6BCD680893AAF13110FA2C59C06BD44415EAD03113BFD15627915C880E8387
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -172,6 +172,7 @@ import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
+import com.tiptech.tipqaservices.dto.SpecificCriteriaDataDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -616,7 +617,7 @@ public class InspectionService {
             ipTypeDBObj = inspectionDAO.retrieveLatestIpTypeRevision(
                     inspectionListingRequestDTO.getIpType(), inspectionListingRequestDTO.getBusinessUnit() );
             
-            performInitialSaveAndUpdateResponse( inspectionResponseDTO, inspectionListingRequestDTO, ipTypeDBObj );
+            performInitialSaveAndUpdateResponse( inspectionResponseDTO, inspectionListingRequestDTO, ipTypeDBObj, ipSetup );
         } else {
             //don't try to lock completed inspection.  
             IpRecord ipRecord = inspectionDAO.getIpRecord(
@@ -783,6 +784,7 @@ public class InspectionService {
         }
         
         // Do Defaults for IpRecord
+        IpSetup ipSetup = inspectionDAO.getIpSetup( reqRec.getBusinessUnit() );
         
         if ( reqRec.getAttachmentGrp() == null ) {
             reqRec.setAttachmentGrp( Long.valueOf( 0 ) );
@@ -820,10 +822,10 @@ public class InspectionService {
             }
         }
         if ( isNullorEmpty(reqRec.getOperationCode())) {
-            reqRec.setOperationCode( "N/A" );
+            reqRec.setOperationCode( ipSetup.getDfltKeyValue() );
         }
         if ( isNullorEmpty(reqRec.getPartNumber())) {
-            reqRec.setPartNumber( "N/A" );
+            reqRec.setPartNumber( ipSetup.getDfltKeyValue() );
         }
         if ( isNullorEmpty(reqRec.getReinspect()) ) {
             reqRec.setReinspect( "F" );
@@ -887,13 +889,12 @@ public class InspectionService {
         
         copyProperties( reqRec, ipRec, ignoreArray );
         
-        
         List<String> procList = req.getProcessCodeList();
         String[] procCodes = new String[0];
         if ( procList != null ) {
             procCodes = procList.toArray( procCodes );
         }
-        IpSetup ipSetup = inspectionDAO.getIpSetup( ipRec.getBusinessUnit() );
+        
         IpType ipType = inspectionDAO.getIpType( ipRec.getTypeCode(), ipRec.getTypeRev(), ipRec.getBusinessUnit() );
         
         List<InspectionCriteriaDTO> criteriaDTOList = getCriteria( ipRec, buList, userInfo.getLoginId(), procCodes, ipSetup, ipType );
@@ -1235,7 +1236,7 @@ public class InspectionService {
     private void performInitialSaveAndUpdateResponse (
             InspectionResponseDTO inspectionResponseDTO,
             InspectionListingRequestDTO inspectionListingRequestDTO,
-            IpType ipType ) throws Exception, Throwable {
+            IpType ipType, IpSetup ipSetup ) throws Throwable {
         
         displayNum = 1;
         
@@ -1261,7 +1262,7 @@ public class InspectionService {
             BeanUtils.copyProperties( ipRecord, inspectionResponseDTO );
             ipRecord.setWorkOrder( inspectionResponseDTO.getOrderNum() );
             ipRecord.setStepOrderSub( inspectionResponseDTO.getSubStepOrder() );
-            ipRecord.setOperationCode( inspectionResponseDTO.getOperation() == null ? "N/A" : inspectionResponseDTO.getOperation() );
+            ipRecord.setOperationCode( inspectionResponseDTO.getOperation() == null ? ipSetup.getDfltKeyValue() : inspectionResponseDTO.getOperation() );
             ipRecord.setRStatus( "A" );
             ipRecord.setQtyRejected( BigDecimal.ZERO );
             ipRecord.setQtyScrap( BigDecimal.ZERO );
@@ -3504,13 +3505,14 @@ public class InspectionService {
         return response;
     }
     
-    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted ) throws Exception {
+    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted, IpSetup ipSetup ) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         String businessUnit = rec.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
         
         ValidationType validationType = ValidationType.Validation;
+        String defVal = ipSetup.getDfltKeyValue();
         
         // validate required
         resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
@@ -3528,7 +3530,7 @@ public class InspectionService {
             resultPair.setMessage( "PARTTYPE_REQUIRED" );
             addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
         }
-        if ( StringUtils.isEmpty( rec.getOperationCode() ) || "N/A".equals( rec.getOperationCode() )  ) {
+        if ( StringUtils.isEmpty( rec.getOperationCode() ) || defVal.equals( rec.getOperationCode() )  ) {
             List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
             // WARNING_ENTER_VALID_OPERATION_CODE
             int cntO = 0;
@@ -3554,15 +3556,11 @@ public class InspectionService {
                 }
             }
         }
-        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
-            IpSetup ipSetup = inspectionDAO.getIpSetup( rec.getBusinessUnit() );
-            // PARTREV_REQUIRED
-            if ( !"T".equals( ipSetup.getIgnorePartRev() ) ) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful( false );
-                resultPair.setMessage( "PARTREV_REQUIRED" );
-                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
-            }
+        if(StringUtils.isEmpty(rec.getPartRevision()) && !"T".equals(ipSetup.getIgnorePartRev())) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful(false);
+            resultPair.setMessage("PARTREV_REQUIRED");
+            addThisFailure(fails, resultPair, validationType, "partRevision", warningsAccepted);
         }
         
         // check for duplicate
@@ -3598,7 +3596,7 @@ public class InspectionService {
         rec.setWhoModified( loginId );
     }
     
-    private FaiDTO createFirstReceipt( FaiDTO req ) throws Exception {
+    private FaiDTO createFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         FaiDTO response = new FaiDTO();
         
@@ -3646,7 +3644,7 @@ public class InspectionService {
             req.setNaturalManMadeEvent( "F" );
         }
         if ( StringUtils.isEmpty( req.getOperationCode() ) ) {
-            req.setOperationCode( "N/A" );
+            req.setOperationCode( ipSetup.getDfltKeyValue() );
         }
         if ( StringUtils.isEmpty( req.getProductionLapse() ) ) {
             req.setProductionLapse( "F" );
@@ -3684,7 +3682,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -3706,7 +3704,7 @@ public class InspectionService {
         return response;
     }
     
-    private FaiDTO updateFirstReceipt( FaiDTO req ) throws Exception {
+    private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
@@ -3720,7 +3718,7 @@ public class InspectionService {
         copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, warningsAccepted );
+        String errors = validateFirstReceipt( rec, warningsAccepted, ipSetup );
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -3762,11 +3760,12 @@ public class InspectionService {
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
-        
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+                
         if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
-            response = createFirstReceipt( req );
+            response = createFirstReceipt( req, ipSetup );
         } else {
-            response = updateFirstReceipt( req );
+            response = updateFirstReceipt( req, ipSetup );
         }
         
         return response;
@@ -4711,8 +4710,8 @@ public class InspectionService {
         return response;
     }
     
-    public QIFUploadDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
-        QIFUploadDTO response = new QIFUploadDTO();
+    public SaveIpCriteriaRequestDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
+        SaveIpCriteriaRequestDTO response = new SaveIpCriteriaRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
         //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
@@ -4879,13 +4878,13 @@ public class InspectionService {
             saveIpCriteriaRequest.setIsCreating(true);
             saveIpCriteriaRequest.setIsUpdating(false);
         
-            saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
+            response = saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
         }
         return response;
     }
     
-    public QIFUploadDTO uploadIpCriteriaResults(QIFUploadDTO request) throws Exception, Throwable {
-        QIFUploadDTO response = new QIFUploadDTO();
+    public SaveInspectionRowRequestDTO uploadIpCriteriaResults(QIFUploadDTO request) throws Exception, Throwable {
+        SaveInspectionRowRequestDTO response = new SaveInspectionRowRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
         //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
@@ -4916,10 +4915,12 @@ public class InspectionService {
         
         StringBuilder missingCriteria = new StringBuilder();
         
-        HashMap<String, String> measurementTypes = new HashMap();
-        String measurementTypeValue = "";
-        
+        Map<String, SpecificCriteriaDataDTO> specificCriteriaDataMap = new HashMap();
+        SpecificCriteriaDataDTO specificCriteriaData;
+        Long critSn;
+                
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
+        
         
         for ( int i = 0; i < measurementDataList.size(); i++ ) {
             //first check to make sure all the measurement have matching Specific Criteria
@@ -4957,10 +4958,12 @@ public class InspectionService {
             
             if(!isNull(critList.getIpCriteriaList()) &&  critList.getIpCriteriaList().size() > 0){
                 if (critList.getIpCriteriaList().size() == 1) {
-                    measurementTypeValue = critList.getIpCriteriaList().get(0).getMeasurementType();
-                    measurementTypes.put(measurementData.getCritCode(), measurementTypeValue);
+                    specificCriteriaData = new SpecificCriteriaDataDTO();
+                    specificCriteriaData.setCritSn(critList.getIpCriteriaList().get(0).getCritSn());
+                    specificCriteriaData.setMeasurementType(critList.getIpCriteriaList().get(0).getMeasurementType());
+                    
+                    specificCriteriaDataMap.put(measurementData.getCritCode(), specificCriteriaData);
                 }
-                measurementTypeValue = "";
             } else {
                 if (missingCriteria.length() == 0) {
                     missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
@@ -4982,6 +4985,20 @@ public class InspectionService {
                     
             InspectionSaveCritDTO ipCriteriaData = new InspectionSaveCritDTO();
             
+            IpResult ipResult = null;
+            
+            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
+                critSn = specificCriteriaDataMap.get(measurementData.getCritCode()).getCritSn();
+                ipResult = inspectionDAO.getIpResult(request.getBusinessUnit(), ipRecord.getIpsn(), measurementData.getCritCode(), critSn);
+            }
+            
+            if (ipResult != null) {
+                ipCriteriaData.setIsNewCriteriaRow(false);
+            } else {
+                ipCriteriaData.setIsNewCriteriaRow(true);
+                ipCriteriaData.setIsNewMeasurement(true);
+            }      
+            
             ipCriteriaData.setLoginID(request.getLoginId());
             ipCriteriaData.setBusinessUnit(request.getBusinessUnit());
             ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
@@ -4996,24 +5013,34 @@ public class InspectionService {
             ipCriteriaData.setPassQty(measurementData.getPassQty());
             ipCriteriaData.setFailQty(measurementData.getFailQty());
             
-            if (measurementTypes.containsKey(measurementData.getCritCode())){
-                ipCriteriaData.setMeasurementType(measurementTypes.get(measurementData.getCritCode()));
+            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
+                ipCriteriaData.setMeasurementType(specificCriteriaDataMap.get(measurementData.getCritCode()).getMeasurementType());
             }
             
-            if ("PASS".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
+            if ("PASS".equals(measurementData.getAttribute())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnPass());
-                ipCriteriaData.setAttribute(measurementData.getAttribute());
             }
             
-            if ("FAIL".equals(measurementData.getAttribute()) && "A".equals(ipCriteriaData.getMeasurementType())) {
+            if ("FAIL".equals(measurementData.getAttribute())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnFail());
+            }
+                
+            if ("A".equals(ipCriteriaData.getMeasurementType()) &&
+                    ("PASS".equals(measurementData.getAttribute()) ||
+                    "FAIL".equals(measurementData.getAttribute()))) {
                 ipCriteriaData.setAttribute(measurementData.getAttribute());
+            } 
+            
+            if ("V".equals(ipCriteriaData.getMeasurementType())){
+                ipCriteriaData.setMeasure(new BigDecimal(measurementData.getMeasure()));
             }
             
             inspectionCriteriaList.add(ipCriteriaData);
         }
         
         inspectionData.setIpCrit(inspectionCriteriaList);
+        
+        inspectionData.setIsCriteriaRowSaving(true);
         
         
                

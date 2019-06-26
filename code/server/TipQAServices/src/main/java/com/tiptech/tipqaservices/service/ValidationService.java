@@ -1,4 +1,4 @@
-// LINT_TAG 91EE4C8BA37550C9564C4151BC41BAAA9B2ACB3EB49616392F8F426DDC04CDC6
+// LINT_TAG 5767A1194634B020DD95F412735C2296841341B375A6126EF67A9AB6F3CBB351
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2591,6 +2591,7 @@ public class ValidationService {
             failedToolInfo.setToolNum(gtMaster.getToolNum());
             failedToolInfo.setFailureType(validClibType);
             failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+            failedToolInfo.setCalibDueDate(gtMaster.getCalDueDate());
             failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
             listOfFailedTools.add(failedToolInfo);
             isValid = false;
@@ -2608,6 +2609,7 @@ public class ValidationService {
                     failedToolInfo.setToolNum(gtMaster.getToolNum());
                     failedToolInfo.setFailureType(validPmType);
                     failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                    failedToolInfo.setPmDueDate(invalidcalDueList.get(0).getPmDueDate());
                     failedToolInfo.setFailureInfo("CALIB_DUE_DATE_IS_PASS");
                     listOfFailedTools.add(failedToolInfo);
                     isValid = false;
@@ -2672,12 +2674,13 @@ public class ValidationService {
     }
     
     private boolean validPreventTransactionCheckOut(GtMaster gtMaster , List<GtCheckoutPreventValidInfo> listOfFailedTools){
-        Boolean preventCheckout = toolDAO.getPreventTransCheckOut(gtMaster.getToolNum(), gtMaster.getGtype(), gtMaster.getStockRoom(), gtMaster.getBusinessUnit());
+        Boolean preventCheckout = toolDAO.getPreventTransCheckOut(gtMaster.getToolNum(), gtMaster.getGtStatusCode(), gtMaster.getStockRoom(), gtMaster.getBusinessUnit());
         if(!isNull(preventCheckout) && preventCheckout){
             GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
             failedToolInfo.setToolNum(gtMaster.getToolNum());
             failedToolInfo.setFailureType("P");
             failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+            failedToolInfo.setAssetStatus(gtMaster.getGtStatusCode());
             failedToolInfo.setFailureInfo("TOOL_STATUS_PREVENT_CHECK_OUT");
             listOfFailedTools.add(failedToolInfo);
             return false;
@@ -2752,6 +2755,7 @@ public class ValidationService {
                         failedToolInfo.setFailureType(gtType.getAlwPartialTstStationTrans());
                         failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
                         failedToolInfo.setSubToolNum(tstStation.getToolNum());
+                        failedToolInfo.setSubToolNumDesc(subToolmap.get(tstStation.getToolNum()).getToolNumDesc());
                         failedToolInfo.setSubToolStatus(subToolmap.get(tstStation.getToolNum()).getGtStatusCode());
                         failedToolInfo.setFailureInfo("SUB_TOOLS_NOT_AT_SAME_STATUS");
                         listOfFailedTools.add(failedToolInfo);
