@@ -1,4 +1,4 @@
-// LINT_TAG 8F18CF51F42F6C9FF38BC64B0F414E7C1267F17EE7BA7204CFB7E58617CD0C79
+// LINT_TAG 8084E80D7EEC2CAA4D80BB2AA75713F88A4D3C61D5B7075024068EAF61A2DB5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -339,12 +339,13 @@ class RiFaiController extends ComponentController {
         }
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type) {
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownValue": fieldData,
-                "businessUnit":   this.domain.currentRecord.businessUnit,
-                "drilldownType":  type
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.domain.currentRecord.businessUnit,
+                "drilldownType":   type
             };
             showInfoDrilldown(this, caption, params);
         }
