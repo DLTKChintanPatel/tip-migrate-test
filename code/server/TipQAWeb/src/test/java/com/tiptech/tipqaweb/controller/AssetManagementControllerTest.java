@@ -1,4 +1,4 @@
-// LINT_TAG FD5786F2394ABA05144C057E96E39B0D3A3237F2320EE5021756D181E775B244
+// LINT_TAG D443F9474F0861A8A2F32F4E00A018B23A03556F41B91FD50D862939A0251F5E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
@@ -19,6 +19,9 @@ import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
 

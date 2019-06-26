@@ -1,4 +1,4 @@
-// LINT_TAG 2F12828D10ECDD06494E4AF215BBF09594F56A2C5C1A7299561E5683EDD976F7
+// LINT_TAG 6D3E47292C8E64081E8A3B7BBDF69A05CBA6B7C97C1DCF219569FA769BCDB474
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
@@ -9,6 +9,9 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.Ignore;
