@@ -1,4 +1,4 @@
-// LINT_TAG 32EA342D81E113FD14691A68B4ADBBC7192A5D7C952BB6126085F25D161744B0
+// LINT_TAG 5F520ACF058630CFA654161B7374C4049724D2AB4EAA54D20FA6D429A0FA0EF2
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -8,6 +8,7 @@ import java.util.List;
 public class CureMaterialAllocationRecordRequestDTO extends BaseRequestDTO {
 
     private List<MaterialAllocationDTO> materialAllocationList;
+    private List<MaterialAllocationDTO> deletedList;
     private String ovenAutoclave;
     private Long elementId;
 
@@ -33,5 +34,13 @@ public class CureMaterialAllocationRecordRequestDTO extends BaseRequestDTO {
 
     public void setElementId(Long elementId) {
         this.elementId = elementId;
+    }
+
+    public List<MaterialAllocationDTO> getDeletedList() {
+        return deletedList;
+    }
+
+    public void setDeletedList(List<MaterialAllocationDTO> deletedList) {
+        this.deletedList = deletedList;
     }
 }

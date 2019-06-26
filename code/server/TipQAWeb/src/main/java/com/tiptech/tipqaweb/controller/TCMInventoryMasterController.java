@@ -1,4 +1,4 @@
-// LINT_TAG ADF4FDC7403E74CADFF624BE09D074D07E1560CEA8D9FCEC1ECF73231774B8D0
+// LINT_TAG 62DDE1E1A52C99E50AFB3FA52FA19A332BB4697DB54A831C3493D84F2CFC767D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -208,6 +208,22 @@ public class TCMInventoryMasterController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetMaterialAllocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    @RequestMapping(value = "im/saveMaterialAllocationListForDataSegment", method = RequestMethod.PUT)
+    public BaseDTO saveMaterialAllocationListForDataSegment(@RequestBody CureMaterialAllocationRecordRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.saveMaterialAllocationListForDataSegment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

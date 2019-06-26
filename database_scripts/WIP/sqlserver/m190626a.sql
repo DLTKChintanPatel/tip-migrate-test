@@ -1,0 +1,40 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 06/26/2019
+   versions: WEB
+      issue: TQ-101
+       desc: Stage table for Repire order agent
+*/
+CREATE TABLE STG_REPAIR_ORDER (
+	REPAIR_ORDER_ID numeric(10,0) NOT NULL IDENTITY(1,1),
+	REPAIR_NUMBER nvarchar(30) NOT NULL,
+	WORK_ORDER nvarchar(50) not null,
+	PART_NUMBER nvarchar(50) NOT NULL,
+	PART_REVISION nvarchar(10),
+	SERIAL_NUMBER nvarchar(40),
+	PROBLEM_DESCRIPTION nvarchar(80),
+	CUSTOMER_NUMBER nvarchar(30),
+	SERVICE_REQUEST_NUMBER nvarchar(64),
+	REQUEST_TYPE nvarchar(90),
+	DATE_CREATED datetime NOT NULL,
+	DATE_CLOSED datetime,
+	RESOLVE_BY_DATE datetime,
+	PROMISE_DATE datetime,
+	QUANTITY numeric(14,4),
+	UNIT_OF_MEASURE nvarchar(3),
+	QUANTITY_RCVD numeric(14,4),
+	QUANTITY_SHIPPED numeric(14,4),
+	QUANTITY_IN_WIP numeric(14,4),
+	BUSINESS_UNIT nvarchar(3) not null,
+	R_STATUS nvarchar(1) DEFAULT ('A') NOT NULL,
+	TRANS_TYPE nvarchar(1) NOT NULL,
+	ERROR_CODE numeric(1,0),
+	ERROR_MSG nvarchar(MAX),
+	HOST_LAST_IMPORT_DATE datetime,
+	HOST_MRP_TYPE nvarchar(12),
+	HOST_ORGANIZATION nvarchar(10),
+	HOST_LAST_MODIFIED_DATE datetime,
+	CONSTRAINT STG_REPAIR_ORDER_PK PRIMARY KEY (REPAIR_ORDER_ID)
+) go;

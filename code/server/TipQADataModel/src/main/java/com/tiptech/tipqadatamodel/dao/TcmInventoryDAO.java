@@ -1,4 +1,4 @@
-// LINT_TAG 714F3B3134CBE5EBE25D735CB3D6A75F83B2FB7D6D885A8A79F2E0024C63D66A
+// LINT_TAG 79C528976FE58C0CDFC1F992E31FC63CEB3FEBE4847AAD07C70C0C12387006D6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -559,9 +559,12 @@ public class TcmInventoryDAO extends BaseDAO{
             return null;
         }
     }
-    
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
+        return getMaterialAllocationListWithBlankDataSegment(workOrder, businessUnit, businessUnitList, null);
+    }
+    @Transactional
+    public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList, Long elementId) throws SQLException {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
@@ -581,7 +584,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
+        if(elementId == null) {
+            sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
+        } else {
+            sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID = :elementId");
+            sql.append("       AND ((IM_MATERIAL_ALLOCATION.IS_CURED = 'F') OR (IM_MATERIAL_ALLOCATION.IS_CURED IS NULL)) ");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -589,6 +597,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("businessUnitList", businessUnitList);
+        if(elementId != null) {
+            query.setParameter("elementId", elementId);
+        }
         List<Object[]> queryResponse = query.list();
         List<MaterialAllocationDTO> response = new ArrayList<>();
         for(Object[] element: queryResponse){
