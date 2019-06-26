@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -71,7 +72,8 @@ public class InterfaceOracleToTipQaDAO {
     private InterfaceDAO interfaceDAO;
 
     @Autowired
-    private StgBomUpperDAO stgBomUpperDAO;
+    private StgBomDAO stgBomDAO;
+
 
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
@@ -153,18 +155,6 @@ public class InterfaceOracleToTipQaDAO {
         }
         return sql;
     }
-
-    public Long convertBigDecimalToLong(Object value) {
-
-        if (value == null) {
-            return null;
-        }
-
-        BigDecimal convertedValue = (BigDecimal) value;
-        return convertedValue.longValue();
-    }
-
-
 
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
         if (!isNull(organizationIds)) {
@@ -272,7 +262,7 @@ public class InterfaceOracleToTipQaDAO {
                     }
 
                     StringBuilder sql = new StringBuilder(1024);
-                    sql.append(" SELECT * from TIPQA_MBOM_V ");
+                    sql.append("( SELECT * from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql = appendLastRun(sql, lastRan);
 
@@ -280,6 +270,7 @@ public class InterfaceOracleToTipQaDAO {
                         sql.append(" UNION SELECT * from TIPQA_MBOM_DV ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                         sql = appendLastRun(sql, lastRan);
+
                     }
 
                     if (agentOptions.explodeBOM) {
@@ -293,6 +284,7 @@ public class InterfaceOracleToTipQaDAO {
                             sql = appendLastRun(sql, lastRan);
                         }
                     }
+                    sql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
 
                     Date hostRecordDate = null;
 
@@ -313,39 +305,24 @@ public class InterfaceOracleToTipQaDAO {
                     List<Object[]> hostBomList = query.list();
                     for (Object[] queryResult : hostBomList) {
 
-                        StgBomUpper stgBomUpper = new StgBomUpper();
-                        stgBomUpper.setUlPartNumber((String) queryResult[8]);
+                        hostRecordDate = (Date) queryResult[0];
+                        String transType = queryResult[1] == null ? null: queryResult[1].toString();
+
+                        StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo);
+                        stgBomUpper.setTransType(transType);
+                        stgBomUpper.setHostLastModifiedDate(hostRecordDate);
+
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber());
 
-                        StgBomLower stgBomLower = new StgBomLower();
+                        response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo);
 
-                        int fieldNo = 0;
-                        hostRecordDate = (Date) queryResult[0];
-                        stgBomUpper.setHostLastModifiedDate(hostRecordDate);
-                        stgBomUpper.setTransType(queryResult[1].toString());
 
-                        //todo set field no 2
-                        fieldNo = 3;
-                        stgBomUpper.setBomConfigId(convertBigDecimalToLong(queryResult[3]));
-                        stgBomUpper.setWorkOrder((String) queryResult[4]);
-                        stgBomUpper.setHostOrganization(queryResult[5].toString());
-                        stgBomUpper.setAlternate((String) queryResult[7]);
+                        StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo);
 
-                        stgBomUpper.setAttachmentGrp(0);
+                        stgBomLower.setBomUpperId(stgBomUpper.getBomUpperId());
+                        stgBomLower.setTransType(transType);
 
-                        String ulPartRev = (String) queryResult[10];
-
-                        if (ulPartRev == null) {
-                            ulPartRev = "N/A";
-                        }
-                        stgBomUpper.setUlPartRev(ulPartRev);
-                        stgBomUpper.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
-                        stgBomUpper.setHostMrpType(agentInfo.getMrpType());
-                        stgBomUpper.setrStatus("A");
-
-                        response = stgBomUpperDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo);
-
+                        response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo);
 
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;

@@ -3,7 +3,7 @@ package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
 
-public class StgBomLower extends DomainBase {
+public class StgBomLower extends StgBase {
     private long bomLowerId;
     private long bomUpperId;
     private long llOrder;
