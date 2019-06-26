@@ -3555,7 +3555,6 @@ DUPLICATE_CAUSE_CODE=Existe un registro de c\u00ef\u00bf\u00bddigo de causa acti
 LOCK_VALUE=Valor de bloqueo
 SESSION_DEFAULTS=Valores predeterminados de sesi\u00ef\u00bf\u00bdn
 NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN=Asignar autom\u00ef\u00bf\u00bdticamente NC al autor cuando todos los c\u00ef\u00bf\u00bddigos de tarea est\u00ef\u00bf\u00bdn marcados como Tarea completada
-REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED=Requerir al menos un archivo adjunto en Remorak del inspector antes de que se pueda completar la inspecci\u00ef\u00bf\u00bdn
 DELAY_HOURS=Horas de retraso
 NC_EMAIL=NC Mail
 WAITING=Esperando

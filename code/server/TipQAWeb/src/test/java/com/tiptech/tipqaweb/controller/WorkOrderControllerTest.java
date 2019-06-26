@@ -1,16 +1,19 @@
+// LINT_TAG 6D3E47292C8E64081E8A3B7BBDF69A05CBA6B7C97C1DCF219569FA769BCDB474
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
 import org.junit.Ignore;
 import org.springframework.mock.web.MockHttpServletRequest;
 
@@ -29,7 +32,7 @@ public class WorkOrderControllerTest {
     private final String testGetWorkOrderSerials_WorkOrderSerialsAndStatusRequestDTO_HttpServletRequest = "testGetWorkOrderSerials_WorkOrderSerialsAndStatusRequestDTO_HttpServletRequest";
     private final String testGetWorkOrderOperationsList = "testGetWorkOrderOperationsList";
 
-    private final String nullRequest = "_NullRequest";
+    //private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";
