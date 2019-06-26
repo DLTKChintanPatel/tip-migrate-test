@@ -1,4 +1,4 @@
-// LINT_TAG C8EBEF3D81A6CB96EF808B723BB6A69E722CB18ABD57203C9A8408AFB7AA73A0
+// LINT_TAG 437AC6A0E9D075C267674C482B85464631F503072EAECF2E59F0D308243A2333
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1702,7 +1702,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     supplierDrillDownOpen() {
         // TODO: replace UNKNOWN with the correct value
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.modifiedRiIdentRec.riRecord.siteCode);
     }
 
     commRefNumDrillDownOpen() {
@@ -1728,12 +1728,13 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber, this.vari[0].CUSTOMER, this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER);
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type) {
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownValue": fieldData,
-                "businessUnit":   this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "drilldownType":  type
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "drilldownType":   type
             };
             showInfoDrilldown(this, caption, params);
         }
