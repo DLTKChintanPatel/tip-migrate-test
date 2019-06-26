@@ -1,4 +1,4 @@
-// LINT_TAG 5FF79CD7F1938A8ECF7A7EEDC4474DF8B008A227B1FB31ABC3B6839181D21158
+// LINT_TAG ABF3B65E9EECEBECB40088E8F3A919C255B1D7C6B42E13E51439547AA100C1C4
 'use strict';
 import $log from 'hlog';
 
@@ -282,7 +282,7 @@ class ncDiscrepancyService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'refDesignator',
+                "dataField": 'llRefDesignator',
                 "caption":   lang.REFERENCE_NUMBER
             }
         ];

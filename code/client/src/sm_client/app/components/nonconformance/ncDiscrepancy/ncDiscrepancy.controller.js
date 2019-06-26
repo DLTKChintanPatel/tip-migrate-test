@@ -1,4 +1,4 @@
-// LINT_TAG 2560823D74A812977085E463712510A728D0DC4B91F9C05AFDB8392E44CA519E
+// LINT_TAG 58ECFC0CDFEF28DC30EDD63715CE759B2CBB3C6FA3D3A9158DD006115D9C70B2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -565,6 +565,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ngBlurEventName":         "validatePartNum",
                 "bindValue":               "dispPn",
                 "ngClickEventName":        "insertPartNumber",
+                "ngChangeEventName":       "dataModified",
                 "ngEnterEventName":        "handleNcLineItemPartNumberBarcode",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
