@@ -1,4 +1,4 @@
-// LINT_TAG 356D9154F1EFDEE72ECB79C10391019435A4BC587962CC59A293B69EA954DDB5
+// LINT_TAG BC096C8C71AB40F28711FD8C0F4EB08A6B83C5867BD516B90ECCAE31C406E4A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -948,7 +948,7 @@ public class WorkOrderService {
         return workOrderCompleteResponse;
     }
 
-    public WorkOrderOperationResponseDTO getWorkOrderOperationStepsRecord(GetGWorkOrderOperationStepsListRequestDTO request) {
+    public WorkOrderOperationResponseDTO getWorkOrderOperationStepsRecord(GetGWorkOrderOperationStepsListRequestDTO request) throws Exception  {
         
         return woOperationStepsDAO.getWorkOrderOperationStepsRecord(
                 request.getWorkOrder(), 
