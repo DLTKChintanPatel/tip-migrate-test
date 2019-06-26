@@ -7993,3 +7993,9 @@ ASSET_ASSET_STATUS_IS_SET_TO_PREVENT_CHECKOUT = The Asset's Asset/Consumable Sta
 ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECKOUT_ARE_PART_OF_A_TEST_STATION = One or more Assets that you are attempting to check out are Part of a Test Station (Asset Number: %1%, Description: %2%)
 YOU_ARE_ATTEMPTING_TO_PROCESS_A_TRANSACTION_FOR_A_TEST_STATION_WHERE_ONE_OR_MORE_OF_TE_SUB_ASSETS_WILL_NOT_BE_INCLUDED_AS_THEY_ARE_NOT_AT_SAME_ASSET_STATUS = You are attempting to process a transaction for a Test Station (Parent Asset: %1%, Description: %2%, Parent Asset Status: %3%, Sub Tool Asset Number: %4%, Description: %5%, Sub Tool Asset Status: %6% ) where one or more of the Sub Assets(s) will not be included as they are not at the same Asset Status
 
+DAYS_REMAINING = Days Remaining
+COMPONENT_PART_NUMBER_REFERENCE_DESIGNATOR_SELECTED_DOES_NOT_APPEAR_IN_THE_LOWER_BOM_HIERARCHY = The Component Part Number / Reference Designator selected (%1%) does not appear in the Lower BOM hierarchy.
+PLEASE_SELECT_A_LOWER_LEVEL_BOM = Please Select a Lower Level BOM
+DAYS_REMAINING = Days Remaining
+TI_MODULE = TI
+SQM_MODULE = SQM
