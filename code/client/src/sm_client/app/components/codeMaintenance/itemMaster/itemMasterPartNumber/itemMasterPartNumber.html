@@ -95,16 +95,96 @@
                             <label>{{vm.vari[0].PART_STANDARD_COST }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partStdCost"></span>
                         </div>
                     </div>
+                    <div class="row margin-btn-rows" style="margin-top: 30px">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text"
+                                    class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                    ng-model="vm.itemMasterRecord.modelNumber" name="none" autocomplete="off"></span>
+                        </div>
+                    </div>
                     <div class="row margin-btn-rows">
-                        <div class="col-md-12">
-                            <label>{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</label>
-                            <span><input type="checkbox" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <div class="col-md-12 col-sm-12">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12">
+                                    <label>{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text"
+                                            class="form-control" ng-disabled="vm.isScreenReadOnly"
+                                            ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.classCode"
+                                            capitalize="true" name="none" autocomplete="off"></span>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12">
+                                    <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text"
+                                            class="form-control"
+                                            ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled"
+                                            ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.invCode"
+                                            capitalize="true" name="none" autocomplete="off"></span>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12 has-feedback">
+                                    <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text"
+                                            class="form-control"
+                                            ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled"
+                                            ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partGroup"
+                                            capitalize="true" name="none" autocomplete="off"><span
+                                            ng-click="vm.openPartGroupForm()" ng-disabled="vm.isScreenReadOnly"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12 has-feedback">
+                                    <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text"
+                                            class="form-control" ng-disabled="vm.isScreenReadOnly"
+                                            ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.factoryCode"
+                                            capitalize="true" name="none" autocomplete="off"><span
+                                            ng-click="vm.openFactoryForm()" ng-disabled="vm.isScreenReadOnly"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input id="routeCode" type="text"
+                                    ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                                    ng-model="vm.itemMasterRecord.routeCodeSn" capitalize="true" name="routeCode"
+                                    autocomplete="off"><span ng-click="vm.openRouteFindForm()"
+                                    ng-disabled="vm.isScreenReadOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number"
+                                    ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                                    ng-model="vm.itemMasterRecord.routeNumber"></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text"
+                                    ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                                    ng-model="vm.itemMasterRecord.nationalStockNumber" capitalize="true" name="none"
+                                    autocomplete="off"></span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="margin-betn-divs">
                         <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <label>{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</label>
+                                <span><input type="checkbox" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly"
+                                        ng-true-value="'T'" ng-false-value="'F'"></span>
+                            </div>
+                        </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
                                 <label>{{vm.vari[0].TIME_CONTROLLED_ITEM}}</label>
@@ -291,115 +371,104 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.modelNumber" name="none" autocomplete="off"></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-7 col-sm-12">
+            <div >
+                <div class="margin-betn-divs">
+                    <span style="padding:0 !important">{{vm.vari[0].ITEM_TYPE }}</span>
                     <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.classCode" capitalize="true" name="none" autocomplete="off"></span>
+                        <div class="col-md-6 col-sm-6">
+                            <label><input type="radio" value="E"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].ENGINEERING}}</label>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.invCode" capitalize="true" name="none" autocomplete="off"></span>
+                        <div class="col-md-6 col-sm-6">
+                            <label><input type="radio" value="M"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].MANUFACTURING}}</label>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly && !vm.syncFieldEnabled" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartGroupForm()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        <div class="col-md-6 col-sm-6">
+                            <label><input type="radio" value="P"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].PHANTOM}}</label>
                         </div>
-                    </div>
-                    <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.factoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openFactoryForm()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        <div class="col-md-6 col-sm-6">
+                            <label><input type="radio" value="R"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.itemType">{{vm.vari[0].REPAIR}}</label>
                         </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12 has-feedback">
-                    <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input id="routeCode" type="text" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.routeCodeSn" capitalize="true" name="routeCode" autocomplete="off"><span ng-click="vm.openRouteFindForm()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.routeNumber" ></span>
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"  ng-model="vm.itemMasterRecord.nationalStockNumber" capitalize="true" name="none" autocomplete="off"></span>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-sm-12">
-            <div class="margin-betn-divs">
-                <span style="padding:0 !important">{{vm.vari[0].ITEM_TYPE }}</span>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].ENGINEERING}} <span><input type="radio" value="E" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.itemType" ></span></label>
+                <div class="margin-betn-divs">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label> <span><input type="checkbox"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.appliesToFracas" ng-true-value="'T'"
+                                        ng-false-value="'F'"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}}</label> <span><input type="checkbox"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.configurationRequired" ng-true-value="'T'"
+                                        ng-false-value="'F'"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].LINE_REPLACEABLE_UNIT}}</label> <span><input type="checkbox"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.lineReplaceableUnit" ng-true-value="'T'"
+                                        ng-false-value="'F'"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].HAZMAT_CONTROLLED}}</label> <span><input type="checkbox"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.hazmatControlled" ng-true-value="'T'"
+                                        ng-false-value="'F'"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].MSDS_NUMBER}}</label> <span><input type="text"
+                                    ng-disabled="vm.isScreenReadOnly"
+                                        ng-change="vm.dataChanged()" class="form-control"
+                                        ng-model="vm.itemMasterRecord.msdsNumber" capitalize="true" name="none"
+                                        autocomplete="off"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].COTS_ITEM}}</label> <span><input type="checkbox"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.cotsItem" ng-true-value="'T'"
+                                        ng-false-value="'F'"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].CUSTOMER_REPORTABLE}}</label> <span><input type="checkbox"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.customerReportable" ng-true-value="'T'"
+                                        ng-false-value="'F'"></span>
+                        </div>
                     </div>
-                    <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].MANUFACTURING}} <span><input type="radio" value="M" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.itemType" ></span></label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].PHANTOM}} <span><input type="radio" value="P" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.itemType" ></span></label>
-                    </div>
-                    <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].REPAIR}} <span><input type="radio" value="R" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.itemType" ></span></label>
-                    </div>
-                </div>
-            </div>
-            <div class="margin-betn-divs">
-                <div class="row margin-btn-rows">
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].APPLIES_TO_FRACAS}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.appliesToFracas" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.configurationRequired" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].LINE_REPLACEABLE_UNIT}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lineReplaceableUnit" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].HAZMAT_CONTROLLED}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.hazmatControlled" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].MSDS_NUMBER}} <span><input type="text" ng-disabled="vm.isScreenReadOnly"ng-change="vm.dataChanged()"  class="form-control"  ng-model="vm.itemMasterRecord.msdsNumber" capitalize="true" name="none" autocomplete="off"></span></label>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].COTS_ITEM}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.cotsItem" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
-                    </div>
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].CUSTOMER_REPORTABLE}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.customerReportable" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-3 col-sm-6">
-                        <label>{{vm.vari[0].SOFTWARE_REQUIRED}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.softwareRequired" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <div class="margin-betn-divs">
-                            <span style="padding:0 !important">{{vm.vari[0].SOFTWARE_TYPE}}</span>
-                            <div class="row margin-btn-rows">
-                                <div class="col-md-3 col-sm-3">
-                                    <label>{{vm.vari[0].N_A}} <span><input type="radio" value="N" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.softwareType" ></span></label>
-                                </div>
-                                <div class="col-md-3 col-sm-3">
-                                    <label>{{vm.vari[0].CSC}} <span><input type="radio" value="C" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.softwareType" ></span></label>
-                                </div>
-                                <div class="col-md-3 col-sm-3">
-                                    <label>{{vm.vari[0].CSCI}} <span><input type="radio" value="I" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.softwareType" ></span></label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <label>{{vm.vari[0].SOFTWARE_REQUIRED}}</label> <span><input type="checkbox"
+                                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                        ng-model="vm.itemMasterRecord.softwareRequired" ng-true-value="'T'"
+                                        ng-false-value="'F'"></span>
+                        </div>
+                        <div class="col-md-12 col-sm-12 margin-btn-rows">
+                            <div class="margin-betn-divs">
+                                <span style="padding:0 !important">{{vm.vari[0].SOFTWARE_TYPE}}</span>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-4">
+                                        <label>{{vm.vari[0].N_A}} <span><input type="radio" value="N"
+                                                    ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                                    ng-model="vm.itemMasterRecord.softwareType"></span></label>
+                                    </div>
+                                    <div class="col-md-4 col-sm-4">
+                                        <label>{{vm.vari[0].CSC}} <span><input type="radio" value="C"
+                                                    ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                                    ng-model="vm.itemMasterRecord.softwareType"></span></label>
+                                    </div>
+                                    <div class="col-md-4 col-sm-4">
+                                        <label>{{vm.vari[0].CSCI}} <span><input type="radio" value="I"
+                                                    ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
+                                                    ng-model="vm.itemMasterRecord.softwareType"></span></label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
