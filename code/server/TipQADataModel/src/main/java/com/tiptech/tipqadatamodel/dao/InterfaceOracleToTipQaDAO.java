@@ -1,4 +1,4 @@
-// LINT_TAG 6742E8C1D522818456F5D2388B48077EA5199A81C1E086BDFCE1A1761FFE7423
+// LINT_TAG 878AEC8456B411B23C670809A2265A652369BCB08925B6610A7B9F61B1128A2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -109,6 +110,9 @@ public class InterfaceOracleToTipQaDAO {
     
     @Autowired
     private StgOperationDAO stgOperationDAO;
+    
+    @Autowired
+    private StgWoPickListDAO stgWoPickListDAO;
     
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
@@ -502,7 +506,7 @@ public class InterfaceOracleToTipQaDAO {
 
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
                         
-                        stgWorkOrder.setHostLastImportDate((Date) queryResult[0]);
+                        stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
                         stgWorkOrder.setHostOrganization((String) queryResult[1]);
                         stgWorkOrder.setHostLastModifiedDate(hostRecordDate);
                         
@@ -531,8 +535,88 @@ public class InterfaceOracleToTipQaDAO {
                     session.close();
                 }
             }
-
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
+            
+            
+            // WO Pick List
+            if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true) {
+                lastRan = null;
+                hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST");
+                lastRan = hostDateObj.getDateModified();
+
+                sql = new StringBuilder(1024);
+                sql.append("select * from TIPQA_WO_PICK_LIST_V ");
+                sql.append("WHERE 1=1 ");
+
+                if (!agentOptions.organizationID.isEmpty()) {
+                    sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
+                }
+                if (!isNull(lastRan)) {
+                    sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                }
+
+                hostRecordDate = null;
+                currentDate = null;
+
+                if (!isNull(sessionFactoryORA)) {
+                    Session session = sessionFactoryORA.openSession();
+                    try {
+                        SQLQuery query = session.createSQLQuery(sql.toString());
+
+                        if (!agentOptions.organizationID.isEmpty()) {
+                            query.setParameterList("orgIds", orgIds);
+                        }
+                        if (!isNull(lastRan)) {
+                            query.setParameter("lastRan", lastRan);
+                        } else {
+                            lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        }
+                        currentDate = lastRan;
+
+                        List<Object[]> hostWoPickLists = query.list();
+                        for (Object[] queryResult : hostWoPickLists) {
+                            hostRecordDate = (Date) queryResult[0];
+
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3]);
+
+                            StgWoPickList stgWoPickList = new StgWoPickList();
+
+                            stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
+                            stgWoPickList.setHostOrganization((String) queryResult[3]);
+                            stgWoPickList.setHostLastModifiedDate(hostRecordDate);
+
+                            stgWoPickList.setWorkOrder((String) queryResult[1]);
+                            stgWoPickList.setComponent((String) queryResult[6]);
+                            stgWoPickList.setComponentDesc((String) queryResult[7]);
+                            stgWoPickList.setComponentRev((String) queryResult[8]);
+                            stgWoPickList.setOperation((String) queryResult[9]);
+                            stgWoPickList.setQtyRequired((queryResult[10] != null)? ((BigDecimal) queryResult[10]).longValue() : 0L);
+                            stgWoPickList.setQtyIssued((queryResult[11] != null)? ((BigDecimal) queryResult[11]).longValue() : 0L);
+                            stgWoPickList.setBatchLotCode((String) queryResult[14]);
+                            stgWoPickList.setSerialNumber((String) queryResult[15]);
+                            stgWoPickList.setLlComponentBomConfigId((String) queryResult[16]);
+
+                            Long transQty = (queryResult[12] != null )? ((BigDecimal) queryResult[12]).longValue() : null;
+
+                            if (transQty != null && transQty < 0 ) {
+                                stgWoPickList.setrStatus("P");
+                            } else {
+                                stgWoPickList.setrStatus(("I"));
+                            }
+
+                            response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo);
+                            if (hostRecordDate.after(currentDate)) {
+                                currentDate = hostRecordDate;
+                            }
+                        }
+                    } finally {
+                        interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                        session.close();
+                    }
+                }
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
+            }
+            
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());

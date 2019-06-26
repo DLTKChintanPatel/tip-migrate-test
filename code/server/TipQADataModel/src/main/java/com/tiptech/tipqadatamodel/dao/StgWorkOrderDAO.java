@@ -1,4 +1,4 @@
-// LINT_TAG 8D62EC80931B69BCDB3754CFB7889AD308D201A1DC87ED611455E20E56F0DF84
+// LINT_TAG 182ED693C0472BBF15140EDC80BC48CADF9EF21F595AAE3B3EBA719E70C17FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -74,9 +76,9 @@ public class StgWorkOrderDAO extends BaseDAO{
         Boolean response = false;
         Transaction tx = null;
         
-        
         Session session = sessionFactory.openSession();
         try {
+            validateWorkOrder(workOrder, logId, agentInfo);
             if (workOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -157,5 +159,29 @@ public class StgWorkOrderDAO extends BaseDAO{
         } else {
             return false;
         }
+    }
+    
+    private void validateWorkOrder (StgWorkOrder stgWorkOrder, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        stgWorkOrder.setWorkOrder(stgWorkOrder.validate("WORK_ORDER", stgWorkOrder.getWorkOrder(), 50, true, logId, agentInfo, agentLog));
+        stgWorkOrder.setBusinessUnit(stgWorkOrder.validate("BUSINESS_UNIT", stgWorkOrder.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        stgWorkOrder.setPartNumber(stgWorkOrder.validate("PART_NUMBER", stgWorkOrder.getPartNumber(), 50, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setProject(stgWorkOrder.validate("PROJECT", stgWorkOrder.getProject(), 50, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setPlanner(stgWorkOrder.validate("PLANNER", stgWorkOrder.getPlanner(), 12, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setPartRevision(stgWorkOrder.validate("PART_REVISION", stgWorkOrder.getPartRevision(), 10, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setTransType(stgWorkOrder.validate("TRANS_TYPE", stgWorkOrder.getTransType(), 1, true, logId, agentInfo, agentLog));
+        stgWorkOrder.setrStatus(stgWorkOrder.validate("R_STATUS", stgWorkOrder.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        stgWorkOrder.setBomConfigId(stgWorkOrder.validate("BOM_CONFIG_ID", stgWorkOrder.getBomConfigId(), 20, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setProductGroup(stgWorkOrder.validate("PRODUCT_GROUP", stgWorkOrder.getProductGroup(), 10, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setProductSubgroup(stgWorkOrder.validate("PRODUCT_SUBGROUP", stgWorkOrder.getProductSubgroup(), 10, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setFracasIdentifier(stgWorkOrder.validate("FRACAS_IDENTIFIER", stgWorkOrder.getFracasIdentifier(), 15, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setWorkSupervisor(stgWorkOrder.validate("WORK_SUPERVISOR", stgWorkOrder.getWorkSupervisor(), 8, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setWorkOrderType(stgWorkOrder.validate("WORK_ORDER_TYPE", stgWorkOrder.getWorkOrderType(), 10, true, logId, agentInfo, agentLog));
+        stgWorkOrder.setAcctClassCode(stgWorkOrder.validate("ACCT_CLASS_CODE", stgWorkOrder.getAcctClassCode(), 20, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setRepairNumber(stgWorkOrder.validate("REPAIR_NUMBER", stgWorkOrder.getRepairNumber(), 30, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setWorkOrderStatus(stgWorkOrder.validate("WORK_ORDER_STATUS", stgWorkOrder.getWorkOrderStatus(), 3, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setWarehouse(stgWorkOrder.validate("WAREHOUSE", stgWorkOrder.getWarehouse(), 8, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setContract(stgWorkOrder.validate("CONTRACT", stgWorkOrder.getContract(), 130, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setHostMrpType(stgWorkOrder.validate("HOST_MRP_TYPE", stgWorkOrder.getHostMrpType(), 20, false, logId, agentInfo, agentLog));
+        stgWorkOrder.setHostOrganization(stgWorkOrder.validate("HOST_ORGANIZATION", stgWorkOrder.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
 }

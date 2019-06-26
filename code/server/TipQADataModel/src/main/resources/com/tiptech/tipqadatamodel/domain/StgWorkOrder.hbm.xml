@@ -76,7 +76,7 @@
         <property name="totalIncurredCost" type="java.lang.Long">
             <column name="TOTAL_INCURRED_COST" precision="15" scale="4"/>
         </property>
-        <property name="contract" type="java.lang.Long">
+        <property name="contract" type="string">
             <column name="CONTRACT" length="130"/>
         </property>
         <property name="jobDate" type="timestamp">
