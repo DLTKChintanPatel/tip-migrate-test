@@ -1,4 +1,4 @@
-// LINT_TAG 5643561084A1AB5D85B5511BEF515A7172C0E95AD39825931742F633172E6B14
+// LINT_TAG 2EA2AEA7EAB4D70AEF5D81B541D1054EC1157F2590B82B754B14EDB0B082E548
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -452,6 +452,7 @@ class ShopFloorExecutionController extends ComponentController {
     qeQueryBegin() {
         $log.info("qeQueryBegin");
         this.setQuickQueryEntry(true);
+        this.domain.selectedWorkOrderData = {};
         this.QEValue = this.QEValue.toUpperCase().trim();
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
@@ -5173,6 +5174,192 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             });
+    }
+
+    printTraveler() {
+        this.domain.opGridContainer = 'sfeOperationsGridContainer';
+        this.domain.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
+        this.loadOperationsList();
+        this.domain.travelerReportGridConfig = this.getTravelerReportGridConfig();
+        angular.element('#travelerReportModal').modal('show');
+    }
+
+    loadOperationsList() {
+        if (this.domain.originalOperationGridData) {
+            this.workOrderOperationsList = this.domain.originalOperationGridData;
+            this.sfeOperationsGridData = this.workOrderOperationsList;
+        }
+
+        this.domain.originalOperationGridData = this.workOrderOperationsList;
+    }
+
+    getTravelerReportGridConfig(self) {
+        let travelerReportGridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        travelerReportGridConfig['columns'] =  [
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      this.vari[0].OPERATION_STATUS,
+                "cellTemplate": function (container, options) {
+                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
+                        container.addClass('tip-purple-background');
+                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
+                        container.addClass('tip-red-background');
+                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-light-blue-background');
+                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-green-background');
+                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
+                        container.addClass('tip-yellow-background');
+                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
+                        container.addClass('tip-orange-background');
+                    }
+                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   this.vari[0].SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   this.vari[0].STEP_ORDER_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   this.vari[0].OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "caption":   this.vari[0].OPERATION_METHOD
+            }
+        ];
+        travelerReportGridConfig['columnAutoWidth'] = true;
+        travelerReportGridConfig['wordWrapEnabled'] = true;
+        travelerReportGridConfig['export'] = {
+            "enabled": true
+        };
+        travelerReportGridConfig['paging'] = {
+            "pageSize": 10
+        };
+        travelerReportGridConfig['height'] = 400;
+        travelerReportGridConfig['width'] = 600;
+        travelerReportGridConfig['bindingOptions'] = {
+            "dataSource": 'vm.results',
+        };
+        travelerReportGridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            var i;
+            var indices = [];
+            for (i = 0; i < this.domain.originalOperationGridData.length; i++) {
+                indices.push(i);
+            }
+            e.component.selectRowsByIndexes(indices);
+        };
+        travelerReportGridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.domain.travelerReportSelectedSteps = e.selectedRowsData;
+        };
+        travelerReportGridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+        };
+        travelerReportGridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);
+        };
+        travelerReportGridConfig['onInitNewRow'] = (e) => {
+            $log.info('onInitNewRow', e);
+        };
+        travelerReportGridConfig.selection = {
+            "mode": 'multiple'
+        };
+        travelerReportGridConfig['stateStoring'] = initGridStateStoring(this, this.domain.opGridContainer, this.domain.sfeOperationsGenericName);
+
+        return travelerReportGridConfig;
+    }
+
+    processTravelerReport() {
+        if (!this.domain.travelerReportSelectedSteps || this.domain.travelerReportSelectedSteps.length <= 0) {
+            let warningMessage = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP;
+            this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                angular.element('#travelerReportModal').modal('hide');
+            });
+            return;
+        }
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+        return;
+    }
+
+    cancelTravelerReport() {
+        angular.element('#travelerReportModal').modal('hide');
+    }
+
+    constructDownloadForm () {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "workOrderTravelerReport";
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+    addFieldsToDownloadForm ( form ) {
+        let params = this.prepParamsForReport();
+
+        Object.keys( params ).forEach( function ( key ) {
+            var value = params[key];
+
+            var hiddenField = document.createElement( "input" );
+            hiddenField.setAttribute( "type", "hidden" );
+            hiddenField.setAttribute( "name", key );
+            hiddenField.setAttribute( "value", value );
+
+            form.appendChild( hiddenField );
+        } );
+    }
+
+    prepParamsForReport () {
+        let params = {};
+        params.workOrder = this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : "";
+        params.businessUnit = this.domain.selectedWorkOrderData.businessUnit;
+        params.partNumber = this.domain.selectedWorkOrderData.partNumber ? this.domain.selectedWorkOrderData.partNumber : "";
+        params.schCompleteDate = this.domain.selectedWorkOrderData.schCompleteDate ? this.domain.selectedWorkOrderData.schCompleteDate : "";
+        params.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : "";
+        params.project = this.domain.selectedWorkOrderData.project ? this.domain.selectedWorkOrderData.project : "";
+        params.jobdate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : "";
+        params.workCenter = this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "";
+        params.serialNmber = this.domain.selectedWorkOrderData.serialNmber ? this.domain.selectedWorkOrderData.serialNmber : "";
+        params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
+        params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
+        return params;
+    }
+
+    getSelectedWorkOrderSteps() {
+        let workOrderStepsString = "";
+        var i;
+        for (i = 0; i < this.domain.travelerReportSelectedSteps.length; i++) {
+            workOrderStepsString += this.domain.travelerReportSelectedSteps[i].stepOrder + " ";
+        }
+        return workOrderStepsString;
+    }
+
+    isRecordSelected() {
+        return this.domain.selectedWorkOrderData.workOrder ? true : false;
     }
 }
 

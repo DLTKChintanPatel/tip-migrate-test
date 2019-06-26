@@ -26,6 +26,9 @@
                 </div>
             </div>
             <div class="col-sm-4 pull-right">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected()">
+                    {{vm.vari[0].PRINT}}
+                </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -1184,8 +1187,102 @@
         </div>
     </div>
 </div>
+
+<!-- Traveler Report model -->
+<div class="modal" id="travelerReportModal" tabindex="-1" role="dialog">
+    <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>{{vm.vari[0].TRAVELER_REPORT}}</h5>
+                <div class="pull-right">
+                        <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelTravelerReport()">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.processTravelerReport()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-4">
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.serialNumber" ng-readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.partNumber" ng-readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label>{{vm.vari[0].PART_REVISION}}</label>
+                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.partRevision" ng-readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.workOrder" ng-readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label>{{vm.vari[0].WORK_CENTER}}</label>
+                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.workCenter" ng-readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label>{{vm.vari[0].PROJECT}}</label>
+                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.project" ng-readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label>{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
+                                <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.selectedWorkOrderData.woRoutingTemplate" ng-readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-8">
+                        <label>{{vm.vari[0].SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT}}</label>
+                        <div class="col-sm-12">
+                                <tipgrid 
+                                gridcontainer="vm.domain.opGridContainer" 
+                                gridconfig="vm.domain.travelerReportGridConfig" 
+                                results="vm.domain.originalOperationGridData" 
+                                gridcanedit="vm.domain.sfeOperationsgridCanEdit"
+                                stategenericname="vm.domain.sfeOperationsGenericName"
+                                lang="vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid> 
+                        </div>
+                </div>  
+            </div>    
+        </div>
+    </div>
+</div>
+
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>
 <tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
+

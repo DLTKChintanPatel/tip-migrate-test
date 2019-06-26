@@ -1,3 +1,4 @@
+// LINT_TAG BD09BC37B574FFC8312130DB67B286EB688FA54378231C107C4CB43219F2BBF0
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -74,6 +75,11 @@ class ShopFloorExecutionDomain {
         this.QEChoices = [];
 
         this.quickQueryEntry = false;
+        this.opGridContainer;
+        this.travelerReportGridConfig;
+        this.sfeOperationsgridCanEdit = false;
+        this.sfeOperationsGenericName;
+        this.travelerReportSelectedSteps = [];
     }
 
     clear () {
@@ -115,9 +121,6 @@ class ShopFloorExecutionDomain {
 
     dumpToLog () {
         $log.info( 'testInspectCreate', TIC.get( this ) );
-    }
-    static factory () {
-        return new SfeTestInspectCreateDomain();
     }
 
     clearDomain () {
