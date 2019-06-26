@@ -1,4 +1,4 @@
-// LINT_TAG 76A18929EE6DD580B11CA0D78B73EE0AA6A8A435849E24A8AB494EAA0056A091
+// LINT_TAG EC5BA6B363318622C1E8AB0AEE27D538C92DF492C460BE2A79CD4A9A65E10653
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1302,46 +1302,6 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit) {
-        Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!isNullorEmpty(partNumber)) {
-            if("N/A".equals(partNumber)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", "N/A"), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
-            } else {
-                if(partNumber.contains("%") || partNumber.contains("_")) {
-                    cr.add(Restrictions.like("ulPartNumber", partNumber));                
-                } else {
-                    cr.add(Restrictions.eq("ulPartNumber", partNumber));
-                }
-            }
-        }
-        if(!isNullorEmpty(workOrder)) {
-            if(workOrder.contains("%") || workOrder.contains("_")) {
-                cr.add(Restrictions.like("workOrder", workOrder));                
-            } else {
-                cr.add(Restrictions.eq("workOrder", workOrder));
-            }
-        }
-        if(!isNullorEmpty(partRev)) {
-            if("N/A".equals(partRev)) {
-                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", "N/A"), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
-            } else {
-                if(partRev.contains("%") || partRev.contains("_")) {
-                    cr.add(Restrictions.like("ulPartRev", partRev));                
-                } else {
-                    cr.add(Restrictions.eq("ulPartRev", partRev));
-                }
-            }
-        }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("ulPartRev"));
-        
-        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
-        return snBomUpper;
-    }
-    
-    @Transactional
     public List<SnBomUpper> getBomUpperLevelList(String partNumber,String workOrder, String partRev, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -2099,7 +2059,7 @@ public class ItemDAO extends BaseDAO {
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " ) WHERE ROWNUM <= 1000 ");
+            sql.append( " ) WHERE ROWNUM <= :maxRecordCount ");
         }
         
         
@@ -2913,4 +2873,42 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
  
+    public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit) {
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!isNullorEmpty(partNumber)) {
+            if("N/A".equals(partNumber)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", "N/A"), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
+            } else {
+                if(partNumber.contains("%") || partNumber.contains("_")) {
+                    cr.add(Restrictions.like("ulPartNumber", partNumber));                
+                } else {
+                    cr.add(Restrictions.eq("ulPartNumber", partNumber));
+                }
+            }
+        }
+        if(!isNullorEmpty(workOrder)) {
+            if(workOrder.contains("%") || workOrder.contains("_")) {
+                cr.add(Restrictions.like("workOrder", workOrder));                
+            } else {
+                cr.add(Restrictions.eq("workOrder", workOrder));
+            }
+        }
+        if(!isNullorEmpty(partRev)) {
+            if("N/A".equals(partRev)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", "N/A"), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
+            } else {
+                if(partRev.contains("%") || partRev.contains("_")) {
+                    cr.add(Restrictions.like("ulPartRev", partRev));                
+                } else {
+                    cr.add(Restrictions.eq("ulPartRev", partRev));
+                }
+            }
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("ulPartRev"));
+        
+        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
+        return snBomUpper;
+    }
 }

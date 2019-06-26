@@ -7984,3 +7984,6 @@ SPLIT_FROM_NC_NUMBER = Split From NC Number
 DAYS_REMAINING = Days Remaining
 COMPONENT_PART_NUMBER_REFERENCE_DESIGNATOR_SELECTED_DOES_NOT_APPEAR_IN_THE_LOWER_BOM_HIERARCHY = The Component Part Number / Reference Designator selected (%1%) does not appear in the Lower BOM hierarchy.
 PLEASE_SELECT_A_LOWER_LEVEL_BOM = Please Select a Lower Level BOM
+DAYS_REMAINING = Days Remaining
+TI_MODULE = TI
+SQM_MODULE = SQM
