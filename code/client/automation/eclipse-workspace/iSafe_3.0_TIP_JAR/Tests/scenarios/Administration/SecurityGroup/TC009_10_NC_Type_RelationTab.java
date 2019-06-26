@@ -43,7 +43,8 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
-		administration.enterDatainInputBox("Description",securityGroupDescription);
+		//administration.enterDatainInputBox("Description",securityGroupDescription);
+		waitTime(2);
 		clickOnButton("Ok");
 		clickOnTab("NC Type Relation");
 
@@ -72,7 +73,7 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		administration.verifySecurityGroupColumnHeader("Description");
 
 		//WR-V-35484-0180.10
-		testStepInfo("WR-V-35484-0180.10");
+	  	testStepInfo("WR-V-35484-0180.10");
 		administration.verifyDataIsAlreadyExist("Description", ncDescription, "tab_secGrpToNcType", "Delete", "Delete Record","Yes");
 		clickOnConfigurationButton("New","tab_secGrpToNcType" );
 		administration.verifyNewRowMayInserted("NC Type");

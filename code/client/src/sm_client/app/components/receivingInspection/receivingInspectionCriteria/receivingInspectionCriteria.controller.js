@@ -1,4 +1,4 @@
-// LINT_TAG 2DFE41E6D6C8CF88CA5AB4671FBC2C53239B569002F797E4735E91589C56EEC2
+// LINT_TAG BD4F3FE5E016EB9079EC589072982063BA4ACBB5A2907EEE609B0C0962297A31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -605,6 +605,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             self.checkSkillValidation(params);
                         }
                     }
+                    e.component.selectRows([ e.row.data ], false);
                 };
                 //had issues with focus after grid was updating
                 // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
@@ -634,9 +635,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel = true;
                 }
             }
-            this.$timeout(() => {
+            if (e.column.dataField != 'faiComplete') {
                 e.component.selectRows([ e.data ], false);
-            }, 100);
+            }
             if (e.cancel != true) {
                 if (e.component.hasEditData()) {
                     e.component.saveEditData();
@@ -798,6 +799,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
         this.validationMap.set(key, mapEntry);
         if (validation) {
+            getGridInstance(this.RICriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
                 this.validationData.overrideComments = overrideComments;

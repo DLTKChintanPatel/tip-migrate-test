@@ -1,4 +1,4 @@
-// LINT_TAG E021C27550E88517DAAA7888B7BBEA715C7C05A9B492DA28E82D43D185E8651D
+// LINT_TAG 19CDFA6B9E4D9A0F5FD2619D2683B0486A45D90FDB838B870CACFE5BDC409A28
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -666,7 +666,7 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     cancelChanges() {
-        if (this.copyDmData && this.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.copyDmData.dmRecord.dmsn) {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.domain.copyDmData.dmRecord.dmsn) {
             this.domain.saveDataDisable = true;
             this.domain.resetDmData();
             this.dmDocumentToKeywordList = this.domain.dmData ? this.domain.dmData.keyword : [];

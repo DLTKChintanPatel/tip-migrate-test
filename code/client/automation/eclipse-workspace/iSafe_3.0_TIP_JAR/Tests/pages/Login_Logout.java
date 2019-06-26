@@ -1,12 +1,19 @@
 package pages;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import DataCreation.pages.LoginID_Tabs;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class Login_Logout extends ApplicationKeywords{
-
+ BaseClass obj;
+	
 	public Login_Logout(BaseClass obj){
 		super(obj);
+		this.obj = obj;
 	}
 	
 	private static final String txt_username = "This is the username for LoginPage#id=loginid";
@@ -16,6 +23,7 @@ public class Login_Logout extends ApplicationKeywords{
 	private static final String login_logo="This is the home Page#xpath=//img[@alt='logo']";
 	
 	public void enterUsername(String username){
+
 		typeIn(txt_username, username);
 	}
 	
@@ -29,6 +37,7 @@ public class Login_Logout extends ApplicationKeywords{
 	
 	public void Login(String username, String password) {
 		try {
+			testStepInfo("Login");
 			typeIn(txt_username, username);
 			typeIn(txt_password, password);
 			clickOn(btn_login);
@@ -46,8 +55,54 @@ public class Login_Logout extends ApplicationKeywords{
 	
 	}
 	
+	
+	public void UpdatedLogin(String username, String password,int numberofLogintoCreate) {
+		try {
+			LoginID_Tabs loginID_Tabs = new LoginID_Tabs(obj);
+		typeIn(txt_username, username);
+		typeIn(txt_password, password);
+		clickOn(btn_login);
+		if(isElementPresent(login_logo)) {
+		testStepPassed("Login Sucessful");
+		loginID_Tabs.autoLogin_MultiGenerationv2(numberofLogintoCreate,"NewLogin");
+		}
+		else {
+		testStepInfo("Login Failed , Creating a new User Login");
+		loginID_Tabs.autoLogin_MultiGeneration(numberofLogintoCreate,"NewLogin");
+		}
+		}
+		catch(Exception e) {
+		testStepFailed("Login functionality failed.ERRROR :"+e.getMessage());
+
+		}
+
+		}
+	
+	public void UpdatedwithoutemailLogin(String username, String password,int numberofLogintoCreate) {
+		try {
+		LoginID_Tabs loginID_Tabs = new LoginID_Tabs(obj);
+		typeIn(txt_username, username);
+		typeIn(txt_password, password);
+		clickOn(btn_login);
+		if(isElementPresent(login_logo)) {
+		testStepPassed("Login Sucessful");
+		loginID_Tabs.autoLogin_MultiGenerationwithoutEmailv2(numberofLogintoCreate,"NewLoginwithoutMailID");
+		}
+		else {
+		testStepInfo("Login Failed , Creating a new User Login");
+		loginID_Tabs.autoLogin_MultiGenerationwithoutEmail(numberofLogintoCreate,"NewLoginwithoutMailID");
+		}
+		}
+		catch(Exception e) {
+		testStepFailed("Login functionality failed.ERRROR :"+e.getMessage());
+
+		}
+
+		}
+	
 	public void logout() {
 		try {
+			testStepInfo("Logout");
 			selectFromSettingsDropDown("Logout");
 		} catch (Exception e) {
 			testStepFailed("Logout functionality failed. ERROR :"+e.getMessage());
