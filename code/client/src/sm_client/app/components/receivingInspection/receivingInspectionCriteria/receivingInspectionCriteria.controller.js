@@ -508,6 +508,45 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         }
                     };
                 }
+                e.editorOptions.onKeyDown = (args) => {
+                    $log.info('Got keypress', args);
+                    if (args.event.keyCode == 38) {
+                        // ArrowUp
+                        args.event.preventDefault();
+                        args.event.stopPropagation();
+                        args.event.stopImmediatePropagation();
+                        this.$timeout(() => {
+                            e.component.saveEditData().then(() => {
+                                this.$timeout(() => {
+                                    if ((e.row.rowIndex != undefined) && (e.row.rowIndex != null) && (e.row.rowIndex > 0)) {
+                                        e.component.selectRowsByIndexes([ e.row.rowIndex - 1 ]);
+                                        e.component.focus(e.component.getCellElement(e.row.rowIndex - 1, e.dataField));
+                                        this.$timeout(() => {
+                                            e.component.editCell(e.row.rowIndex - 1, e.dataField);
+                                        }, 0);
+                                    }
+                                }, 0);
+                            });
+                        }, 0);
+                    } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                        // ArrowDown or Enter
+                        args.event.preventDefault();
+                        args.event.stopPropagation();
+                        this.$timeout(() => {
+                            e.component.saveEditData().then(() => {
+                                this.$timeout(() => {
+                                    if ((e.row.rowIndex != undefined) && (e.row.rowIndex != null) && (e.row.rowIndex < (e.component.totalCount() - 1))) {
+                                        e.component.selectRowsByIndexes([ e.row.rowIndex + 1 ]);
+                                        e.component.focus(e.component.getCellElement(e.row.rowIndex + 1, e.dataField));
+                                        this.$timeout(() => {
+                                            e.component.editCell(e.row.rowIndex + 1, e.dataField);
+                                        }, 0);
+                                    }
+                                }, 0);
+                            });
+                        }, 0);
+                    }
+                };
                 e.editorOptions.onValueChanged = function (args) {
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                         if (e.dataField == "serialNum") {

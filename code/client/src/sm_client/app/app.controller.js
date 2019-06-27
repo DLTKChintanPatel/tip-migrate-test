@@ -1,4 +1,4 @@
-// LINT_TAG E31B2D052B9715CECE04145DF5E6CC635AC3605A57DC267F6D8EB9E5A1EEA52F
+// LINT_TAG 56E112C1D9B6624AD1388DDDB5185178C2BA02E34173EBC2E697A40AB781C258
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -216,6 +216,7 @@ class AppController extends ComponentController {
                 self.isSNEnabled = self.isModuleEnabled('SN');
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
+                self.isTMEnabled = self.isModuleEnabled('TM');
 
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());

@@ -1,4 +1,4 @@
-// LINT_TAG DD7935BE9DC4223032839A8F7D1B67B06A9B0206A9E1CBBC398F4ACE3A9CCAEA
+// LINT_TAG 8858AFEAE3073A283CC058A40D4D09558E21626F2C7CDD656D7318B965AE3085
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -41,7 +41,7 @@ class GtProcessPmResultsController extends GtResultController {
         this.historyListGenericName = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
         this.userData = this.dataService.getUser().getUserData();
-        
+
         let self = this;
         this.loadPmSchedulingGridData();
         // this.getAttachmentSettings();
