@@ -1,4 +1,4 @@
-// LINT_TAG DE4CEF9FFB683D281911784C4A15B3D0A8B6FD234DE42AB43EF07433AD040A5
+// LINT_TAG C8BCA3E07746636475AEA06DEE436DC530D1110617D35D4F7CFA275EB0B23521
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -413,6 +413,40 @@ class inventoryController extends InventoryMasterController {
         this.record.poLine = data[0].poLine;
         this.record.poReleaseNum = data[0].releaseNum;
         this.getAdditionalPartData();
+    }
+
+    getDataByPoNumber() {
+        if (!this.record.poNumber) {
+            this.record.poNumber = '';
+            this.record.partNumber = '';
+            this.record.siteCode = '';
+            this.record.supplier = '';
+            return;
+        }
+        let params = {
+            "poNumber":      this.record.poNumber,
+            "releaseNumber": this.record.poReleaseNum,
+            "poLineNumber":  this.record.poLine,
+            "businessUnit":  this.userData.businessUnit,
+        };
+        this.dataService.getPoNumberList(params)
+            .then(result =>  result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.poLineItemList && data.poLineItemList.length) {
+                    this.record.poNumber = data.poLineItemList[0].poNumber;
+                    this.record.partNumber = data.poLineItemList[0].partNumber;
+                    this.record.siteCode = data.poLineItemList[0].siteCode;
+                    this.record.supplier = data.poLineItemList[0].supplier;
+                    this.record.poLine = data.poLineItemList[0].poLine;
+                    this.record.poReleaseNum = data.poLineItemList[0].releaseNum;
+                } else {
+                    this.record.partNumber = '';
+                    this.record.siteCode = '';
+                    this.record.supplier = '';
+                }
+            });
     }
 
     clearFlags() {
