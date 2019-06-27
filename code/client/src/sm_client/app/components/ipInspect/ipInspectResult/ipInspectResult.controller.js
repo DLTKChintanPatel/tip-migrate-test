@@ -1,4 +1,4 @@
-// LINT_TAG A6D418327150A44E794592D62455F53D6B17A0E82D5B1C0F90B1597AC1CBD524
+// LINT_TAG A519C15973F2D6D26727C88D5ED21EE144A4832E73382BC9859845BEFED59037
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -858,7 +858,8 @@ class IpInspectResultController extends IpInspectController {
         let isValid = true;
         let ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
         let critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
-        this.reqToolSatisfied(ipToolUsageData, critRequiredTools);
+        let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
+        this.reqToolSatisfied(ipToolUsageData, critRequiredTools, specificCriteriaList);
         let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
         if (unSatisfiedRequiredTools.length > 0) {
             let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
@@ -881,10 +882,18 @@ class IpInspectResultController extends IpInspectController {
         return isValid;
     }
 
-    reqToolSatisfied(toolUsageData, critRequiredToolsData) {
+    reqToolSatisfied(toolUsageData, critRequiredToolsData, specificCriteriaList) {
         this.normalizeAllReqAsset(critRequiredToolsData);
-        if (toolUsageData.length > 0 && critRequiredToolsData.length > 0) {
-            this.compareToolNumAndAssetNum(toolUsageData, critRequiredToolsData);
+        if (specificCriteriaList.length > 0 && toolUsageData.length > 0 && critRequiredToolsData.length > 0) {
+            specificCriteriaList.forEach(item => {
+                let filteredToolUsageData = toolUsageData.filter(item2 => {
+                    return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSN ) && ( item.critType === item2.critType );
+                });
+                let filteredCritRequiredToolsData = critRequiredToolsData.filter(item2 => {
+                    return (item.critCode === item2.critCode) && (item.critSn === item2.critSN) && (item.critRev === item2.critRev) && (item.businessUnit === item2.businessUnit);
+                });
+                this.compareToolNumAndAssetNum(filteredToolUsageData, filteredCritRequiredToolsData);
+            });
         }
     }
 
@@ -918,9 +927,9 @@ class IpInspectResultController extends IpInspectController {
     compareToolFamilyAndAssetFamily(element, critRequiredToolsData) {
         for (let item of critRequiredToolsData) {
             if (element.toolFamily != null
-                && item.critSn == item2.critSn
-                && item.critCode == item2.critCode
-                && item.businessUnit == item2.businessUnit
+                && element.critSn == item.critSn
+                && element.critCode == item.critCode
+                && element.businessUnit == item.businessUnit
                 && element.toolFamily == item.assetName
                 && item.assetType === 'F'
                 && item.req_satisfied == false) {
