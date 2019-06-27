@@ -1,4 +1,4 @@
-// LINT_TAG EDBE6C7F3FE62DFD05C67B9F00741C6F61C27B65AE125DEFFC716AF15372E410
+// LINT_TAG 82E6AA2D07FEE69ED9142BA2ACE0FFE8A8D8A8201EC15C5FD3E5B9B0D8C6DA0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,6 +198,7 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
@@ -666,9 +667,14 @@ public class LookupService {
 
     public GetProcessCodesResponseDTO getProcessCodesBasedOnModule(GetProcessCodesRequestDTO request) {
         GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesBasedOnModule(request.getProcessCode(), request.getDescription(), businessUnitList, request.getScreen(), request.getSpecification(), request.getSpecificationRevision(), request.getCategoryCode(), request.getInternalSpecification(), request.getInternalSpecificationRevision());
-        response.setProcessCodeList(processCodesList);
+        if("T".equals(this.userInfo.getConsolidatedSecurityGroup().getItarAllowFindProcessForm())) {
+            List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesBasedOnModule(request.getProcessCode(), request.getDescription(), businessUnitList, request.getScreen(), request.getSpecification(), request.getSpecificationRevision(), request.getCategoryCode(), request.getInternalSpecification(), request.getInternalSpecificationRevision());
+            response.setProcessCodeList(processCodesList);
+        } else {
+            response.setMessage("SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 
