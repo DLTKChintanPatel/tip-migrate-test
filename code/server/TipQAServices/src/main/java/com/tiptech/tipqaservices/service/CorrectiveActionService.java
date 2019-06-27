@@ -2759,14 +2759,15 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     public CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(CaTaskPlanCaCodeTemplateSaveRequestDTO request) {
-        CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
+        CaTaskPlanTemplateNameResponseDTO response = null;
 
-        for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
+        for (int i = 0; i < request.getTaskPlanTemplateLowerData().size() && isNull(response); i++) {
             GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(caCodeData)) {
                 List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
                 List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
                 if(existingRecs.size() > 0 && (request.getTaskPlanTemplateLowerData().get(i).getTextEdited() == null || !request.getTaskPlanTemplateLowerData().get(i).getTextEdited())){
+                    response = new CaTaskPlanTemplateNameResponseDTO();
                     response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
                     return response;
                 }
@@ -2780,13 +2781,16 @@ public class CorrectiveActionService extends BaseDAO {
 //                }
 
                 correctiveActionDAO.saveUpdateCaTaskPlanCaCodeData(caTaskPlanTemplateLower);
-                CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
-                caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
-                caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
-                response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
             } else {
-                response.setMessage("ENTER_VALID_CORRECTIVE_ACTION_CODE");
+                response = new CaTaskPlanTemplateNameResponseDTO();
+                response.setMessage("ENTER_VALID_CORRECTIVE_ACTION_CODE"); 
             }
+        }
+        if(isNull(response)){
+            CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
+            caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
+            caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getBusinessUnit());
+            response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
         }
         return response;
     }
