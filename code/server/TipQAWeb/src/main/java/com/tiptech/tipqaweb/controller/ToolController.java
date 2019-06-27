@@ -1,8 +1,11 @@
-// LINT_TAG B6CB8A7F759A750DED9F0F922882316F47CFD9729A970CE5371747F03C9C4825
+// LINT_TAG 3ECA43961A9EE8F6C796DE2F95D35B9E387B90D1110E99CC0F71918405D1C57B
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormAssetNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
+import com.tiptech.tipqaservices.service.LookupService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -19,6 +22,9 @@ public class ToolController {
     @Autowired
     ValidationService validationService;
     
+    @Autowired
+    LookupService lookupService;
+    
     @RequestMapping(value = "/tools/validateToolNumberEntered", method = RequestMethod.PUT)
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(@RequestBody ToolNumberEnteredValidateRequestDTO requestDTO) throws Exception {
         ToolNumberEnteredValidateResponseDTO responseDTO = null;
@@ -29,6 +35,21 @@ public class ToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new ToolNumberEnteredValidateResponseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+    
+    @RequestMapping(value = "/tools/validateToolNumberWithStatus", method = RequestMethod.PUT)
+    public FindFormAssetNumberResponseDTO validateToolNumberWithStatus(@RequestBody FindFormAssetNumberRequestDTO requestDTO) throws Exception {
+        FindFormAssetNumberResponseDTO responseDTO = null;
+        try {
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = lookupService.validateToolNumber(requestDTO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new FindFormAssetNumberResponseDTO();
             responseDTO.setMessage(e.getMessage());
         }
         return responseDTO;

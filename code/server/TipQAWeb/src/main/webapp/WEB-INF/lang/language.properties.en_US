@@ -8004,3 +8004,4 @@ FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS = Following are the messages fo
 INVALID_ROUTING_MESSAGE = The routing [WorkOrder, Operation Code, Step Order and Sub Step Order] information  provided is invalid.
 REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED=Require at least one Attachment in Inspector's Remarks Before Inspection can be Completed
 
+PLEASE_ENTER_VALID_TOOL_NUMBER = Please enter valid Asset Number
