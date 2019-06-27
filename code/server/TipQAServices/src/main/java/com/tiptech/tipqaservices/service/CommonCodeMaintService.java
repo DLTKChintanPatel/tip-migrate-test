@@ -1,4 +1,4 @@
-// LINT_TAG 6D383C09E96D68766C3648FF7CEAA5369D89731400882E920EF5A1DF178CB434
+// LINT_TAG 79763263C4AB49C4F4284B61D9DC6F9B28DDC3CD6E482E93858B927D9989ECE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -605,6 +605,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 
 /**
  *
@@ -916,6 +917,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private GtResultToolUsageDAO gtResultToolUsageDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -3590,6 +3594,8 @@ public class CommonCodeMaintService {
         }
         //get existing tool criteria
         if(req.getGtsn() != null) {
+            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            response.setGtToolUsage(gtResultToolUsageDAO.getGtResultToolUsageList(req.getGtsn(), buList));
             List<gtToolCriteriaDTO> critList = transformToolCriteriaResults(businessUnits, req.getGtsn());
             response.setToolCriteria(critList);
             
