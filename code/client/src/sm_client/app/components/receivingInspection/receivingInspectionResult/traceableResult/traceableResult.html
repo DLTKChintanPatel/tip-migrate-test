@@ -386,3 +386,30 @@
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 <ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>
 <riaudittrailmodal lang="vm.vari[0]" parentscope="vm"></riaudittrailmodal>
+
+<div class="modal" id="failedInventory" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:50%;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-md-12" style="margin-top: 20px; margin-bottom: 20px;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class='col-sm-12'>
+                    <tipgrid gridcontainer="vm.inventoryGridContainer"
+                        gridconfig="vm.inventoryGridConfig" results="vm.inventoryGridData"></tipgrid>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

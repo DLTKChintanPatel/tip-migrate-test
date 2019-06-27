@@ -1,4 +1,4 @@
-// LINT_TAG 4A775122FF986C548343D9D4EAD75107E2273422891F14CC0A27654376065C7B
+// LINT_TAG 2772F4A70D68AA58862EE4DBD52A10D29A882AD203A065F9CE329C26BA9D4D58
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,6 +35,7 @@ class RIResultController extends ReceivingInspectionController {
         this.failedCriteriaListGridData = [];
         this.quantities = {};
         this.previousQuantity = {};
+        this.inventoryGridContainer = this.enums.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
         this.faiPartTypes = [ {
             "id":   'D',
             "name": this.vari[0].DETAIL
@@ -171,7 +172,7 @@ class RIResultController extends ReceivingInspectionController {
         });
     }
 
-    getMemoText(mtsn) {
+    getMemoText(mtsn, useHistory) {
         if (!mtsn) {
             return new Promise((resolve, reject) => {
                 resolve('');
@@ -186,13 +187,25 @@ class RIResultController extends ReceivingInspectionController {
                     "businessUnit": this.userData.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
-                    this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
-                        if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                        } else {
-                            res(data.text);
-                        }
-                    });
+                    if (useHistory) {
+                        this.dataService.getMemoHistText(riMemoTextRequestDTO).then(data => {
+                            data = data.data;
+                            if (data.message) {
+                                rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            } else {
+                                res(data.text);
+                            }
+                        });
+                    } else {
+                        this.dataService.getMemo(riMemoTextRequestDTO).then(data => {
+                            data = data.data;
+                            if (data.message) {
+                                rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            } else {
+                                res(data.text);
+                            }
+                        });
+                    }
                 } else {
                     res('');
                 }
@@ -590,14 +603,48 @@ class RIResultController extends ReceivingInspectionController {
             }
             params.faTransList = this.riFaTrans;
         }
-        this.receivingInspectionService.saveRiResult(params).then(data=> {
-            if (data.message) {
-                this.handleValidationErrors(data.message, fai);
-            } else {
-                this.domain.setFlagChange(false);
-                this.scope.$broadcast('RELOAD_RI_RESULT');
-            }
+        let promiseValidation ;
+        if (params.completeInspection == true) {
+            promiseValidation = this.validateInspectionCompleteForInventoryList(params);
+        } else {
+            promiseValidation = new Promise(res => {
+                res();
+            });
+        }
+        promiseValidation.then(() => {
+            this.receivingInspectionService.saveRiResult(params).then(data => {
+                if (data.message) {
+                    this.handleValidationErrors(data.message, fai);
+                } else {
+                    this.domain.setFlagChange(false);
+                    this.scope.$broadcast('RELOAD_RI_RESULT');
+                }
+            });
+        }).catch(err => {
         });
+    }
+
+    validateInspectionCompleteForInventoryList(params) {
+        return new Promise((resolve, reject) => {
+            this.receivingInspectionService.validateInspectionCompleteForInventoryList(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.inventoryGridConfig = this.getInventoryGridConfig();
+                    this.inventoryGridData = data.inventoryList;
+                    angular.element('#failedInventory').modal('show');
+                    reject();
+                } else {
+                    resolve();
+                }
+            });
+        });
+    }
+
+    getInventoryGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.height = 300;
+        gridConfig.columns = this.receivingInspectionService.getRiInventoryGridColumns(this.vari[0]);
+        return gridConfig;
     }
 
     openRiNcHistoryModal() {
@@ -858,7 +905,9 @@ class RIResultController extends ReceivingInspectionController {
             }
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
-                    this.getMemoText(criterion.instMtsn).then(data => {
+                    let useHistory = ('S' != criterion.critType && 'X' != criterion.critType);
+
+                    this.getMemoText(criterion.instMtsn, useHistory).then(data => {
                         criterion.instructionsMemoText = data;
                         resolve([]);
                     }).catch(err => {

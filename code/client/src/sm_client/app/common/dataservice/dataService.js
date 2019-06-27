@@ -1,4 +1,4 @@
-// LINT_TAG 28A961CDCE4E3AC6D4165970086A66852F20199771DA4644E22A918543F0A8C0
+// LINT_TAG 32572042F31835C3963CB2D56E2B45AB8B104628B53E3873456CF017B6975DE4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7572,6 +7572,10 @@ class DataService {
 
     saveMaterialAllocationListForDataSegment(params) {
         return this.doPut("im/saveMaterialAllocationListForDataSegment", params);
+    }
+
+    validateInspectionCompleteForInventoryList(params) {
+        return this.doPut("ri/validateInspectionCompleteForInventoryList", params);
     }
 
     static factory($q, $http, restService) {
