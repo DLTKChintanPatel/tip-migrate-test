@@ -11,7 +11,11 @@ CREATE TABLE STG_WORK_ORDER_ROUTE_HEADER (
 	HOST_LAST_IMPORT_DATE timestamp(3) default systimestamp not null,
     HOST_LAST_MODIFIED_DATE timestamp(3),
     HOST_MRP_TYPE varchar2(20 char) default 'TIPQA' not null,
-    HOST_ORGANIZATION varchar2(10 char)
+    HOST_ORGANIZATION varchar2(10 char),
+    TEMPLATE_ROUTE_CODE_USED varchar2(32 char)  NULL,
+	TEMPLATE_ROUTE_REV_USED number(10,0) NULL,
+	TEMPLATE_ROUTE_NUMBER_USED number(10,0) default 1 NOT NULL,
+	WORK_ORDER_STATUS varchar2(3 char)  default 'REL' NOT NULL
 );
 
 -- Generate ID using sequence and trigger
@@ -54,7 +58,8 @@ CREATE TABLE STG_WORK_ORDER_OPERATION_STEPS (
 	OP_CONTROL_INSPECTION varchar2(1 char)   DEFAULT 'F' NOT NULL,
 	OP_CONTROL_MANUFACTURING varchar2(1 char)   DEFAULT 'F' NOT NULL,
 	OP_CONTROL_OSP varchar2(1 char)   DEFAULT 'F' NOT NULL,
-	HOST_LAST_IMPORT_DATE timestamp(3) NULL
+	HOST_LAST_IMPORT_DATE timestamp(3) NULL,
+    STEP_ORDER_SUB number(10,0) NULL
 );
 
 -- Generate ID using sequence and trigger
