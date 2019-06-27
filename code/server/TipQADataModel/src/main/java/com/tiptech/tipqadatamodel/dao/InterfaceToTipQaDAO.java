@@ -379,7 +379,9 @@ public class InterfaceToTipQaDAO {
                     if ("D".equals(stgRepairOrder.getTransType()) && !newRecord) {
                         repairOrder.setRStatus("I");  //Inactivate the commodity in main table
                     }
-
+                    
+                    repairOrder.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    repairOrder.setDateModified(dateUtils.getDateTime());
                     copyProperties(stgRepairOrder, repairOrder, getNullPropertyNames(stgRepairOrder));
 
                     Boolean saveResult = repairOrderDAO.updateSaveRepairOrder(repairOrder, newRecord);

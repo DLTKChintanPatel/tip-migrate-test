@@ -14,7 +14,7 @@
             <column name="REPAIR_NUMBER" length="30"/>
         </property>
         <property name="workOrder" type="string">
-            <column name="WORK_ORDER" length="50"/>
+            <column name="WORK_ORDER" length="80"/>
         </property>
         <property name="partNumber" type="string">
             <column name="PART_NUMBER" length="50" not-null="true"/>
@@ -82,7 +82,7 @@
         <property name="hostLastImportDate" type="timestamp">
             <column name="HOST_LAST_IMPORT_DATE" length="8"/>
         </property>
-        <property name="hostMrpType" type="string">
+        <property name="hostMrpType" type="string" not-null="true">
             <column name="HOST_MRP_TYPE" length="12"/>
         </property>
         <property name="hostOrganization" type="string">
