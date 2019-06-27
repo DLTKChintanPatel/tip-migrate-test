@@ -1,4 +1,4 @@
-// LINT_TAG 4CDCCFF632B6BF3E3F28213EED776E74EFA0FAB3C78BD122FC735E6E6529FB40
+// LINT_TAG 180E60CD8A4F3EDD643B9A701BAD1D06D7B0A4E769BAD199986915C9969ABDC0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -67,16 +67,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
         this.shopToolsGridData = [];
-        this.sfeReqToolListingData = [
-            {
-                "assetName":     "ASDF",
-                "req_satisfied": true
-            },
-            {
-                "assetName":     "QWER",
-                "req_satisfied": false
-            }
-        ];
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.laborType = "REG";
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
@@ -1072,7 +1062,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "workOrder":     selectedWorkOrderData.workOrder,
                 "routeRev":      selectedWorkOrderData.routeRev,
                 "businessUnit":  this.userData.businessUnit,
-                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
+                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
+                "partNumber":    selectedWorkOrderData.partNumber
             };
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
@@ -1083,6 +1074,8 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     self.domain.originalOperationGridData = data.data.workOrderOperationsList;
                     self.domain.opGridResults = data.data.workOrderOperationsList;
+                    self.allShopToolsGridData = data.data.sfeToolUsage ? data.data.sfeToolUsage : [];
+                    self.critReqToolListingData = data.data.requiredToolsList ? data.data.requiredToolsList : [];
                     let alreadySelectedOperation = self.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
                     if (alreadySelectedOperation) {
                         self.sfeOperationQuickGridData = self.domain.originalOperationGridData;
@@ -2085,12 +2078,13 @@ class ShopFloorExecutionController extends ComponentController {
 
     loadShopRecordToolsData(openShopDataModal) {
         let params = {
-            "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "partNumber":    this.domain.selectedWorkOrderData.partNumber,
-            "workOrder":     this.domain.selectedWorkOrderData.workOrder,
-            "businessUnit":  this.userData.businessUnit
+            "operationCode":  this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+            "stepOrder":      this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "stepOrderSub":   this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+            "partNumber":     this.domain.selectedWorkOrderData.partNumber,
+            "workOrder":      this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit":   this.userData.businessUnit,
+            "opcodeRevision": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision
         };
         return this.dataService.getShopRecordToolsData(params)
             .then(data => {
@@ -2109,10 +2103,50 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.shopToolsGridData = [];
                     }
+                    this.reqToolListingData = data.data.requiredToolsList ? data.data.requiredToolsList : [];
                     this.shopToolsGridConfig = this.getShopToolsGridConfig();
                     this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig(this);
+                    this.reqToolSatisfied();
                 }
             });
+    }
+
+    reqToolSatisfied() {
+        this.normalizeAllReqAsset();
+        if (this.shopToolsGridData.length > 0 && this.reqToolListingData.length > 0) {
+            this.compareToolNumAndAssetNum();
+        }
+    }
+
+    normalizeAllReqAsset() {
+        this.reqToolListingData.forEach(item => {
+            item.req_satisfied = false;
+        });
+    }
+
+    compareToolNumAndAssetNum() {
+        for (let item of this.shopToolsGridData) {
+            let flag = false;
+            for (let item2 of this.reqToolListingData) {
+                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamily(item);
+            }
+        }
+    }
+
+    compareToolFamilyAndAssetFamily(element) {
+        for (let item of this.reqToolListingData) {
+            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
+                item.req_satisfied = true;
+                break;
+            }
+        }
     }
 
     fullScreenModal() {
@@ -2240,6 +2274,7 @@ class ShopFloorExecutionController extends ComponentController {
         return this.saveTool(newTool).then(result => {
             if (result.sfeToolUsageDTO) {
                 shopToolsGridData.push(result.sfeToolUsageDTO);
+                this.reqToolSatisfied();
             }
         }).then(() => {
             //angular.element('#shopToolsGridContainer').dxDataGrid('instance').refresh();
@@ -2285,6 +2320,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.startOperationIfNotStarted();
             }); //Delete from database.
             shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            this.reqToolSatisfied();
         }
     }
 
@@ -2603,10 +2639,98 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
-    completions(completeAll) {
+    //Validate required tools usage
+    validateRequiredTools(completeAll) {
+        let isValid = true;
+        let opToolUsageData = this.allShopToolsGridData;
+        let critRequiredTools = angular.copy(this.critReqToolListingData);
+        let operationCodeList = this.domain.originalOperationGridData;
+        this.reqToolSatisfiedValid(opToolUsageData, critRequiredTools, operationCodeList);
+        let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
+        if (unSatisfiedRequiredTools.length > 0) {
+            let operationCodes = unSatisfiedRequiredTools.map(item => item.operationCode).join(", ");
+            if (this.domain.snSetup.toolNumbersEntered == 'P') {
+                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                warningMessage = warningMessage.replace("%1%", operationCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.domain.snSetup.toolNumbersEntered == 'M') {
+                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                warningMessage = warningMessage.replace("%1%", operationCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.completions(completeAll, true);
+                        }
+                    });
+            }
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    reqToolSatisfiedValid(toolUsageData, critRequiredToolsData, operationCodeList) {
+        this.normalizeAllReqAssetValid(critRequiredToolsData);
+        if (operationCodeList.length > 0 && toolUsageData.length > 0 && critRequiredToolsData.length > 0) {
+            operationCodeList.forEach(item => {
+                let filteredToolUsageData = toolUsageData.filter(item2 => {
+                    return ( item.operationCode === item2.operation )
+                    && ( item.partNumber === item2.partNumber )
+                    && ( item.stepOrder === item2.stepOrder )
+                    && ( item.stepOrderSub === item2.stepOrderSub );
+                });
+                let filteredCritRequiredToolsData = critRequiredToolsData.filter(item2 => {
+                    return (item.operationCode === item2.operationCode) && (item.opcodeRevision === item2.revision) && (item.businessUnit === item2.businessUnit);
+                });
+                this.compareToolNumAndAssetNumValid(filteredToolUsageData, filteredCritRequiredToolsData);
+            });
+        }
+    }
+
+    normalizeAllReqAssetValid(critRequiredToolsData) {
+        critRequiredToolsData.forEach(item => {
+            item.req_satisfied = false;
+        });
+    }
+
+    compareToolNumAndAssetNumValid(toolUsageData, critRequiredToolsData) {
+        for (let item of toolUsageData) {
+            let flag = false;
+            for (let item2 of critRequiredToolsData) {
+                if (item.toolNum == item2.assetName
+                    && item2.assetType === 'N'
+                    && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamilyValid(item, critRequiredToolsData);
+            }
+        }
+    }
+
+    compareToolFamilyAndAssetFamilyValid(element, critRequiredToolsData) {
+        for (let item of critRequiredToolsData) {
+            if (element.toolFamily != null
+                && element.toolFamily == item.assetName
+                && item.assetType === 'F'
+                && item.req_satisfied == false) {
+                item.req_satisfied = true;
+                break;
+            }
+        }
+    }
+
+    completions(completeAll, ignoreReqToolValidation) {
         // if(this.priorStepOrdersIncomplete()) {
         //     return;
         // }
+
+        if (!(ignoreReqToolValidation || this.validateRequiredTools(completeAll))) {
+            return;
+        }
+
         let currentOp = this.domain.currentOperationInfo;
         let self = this;
         let params = {

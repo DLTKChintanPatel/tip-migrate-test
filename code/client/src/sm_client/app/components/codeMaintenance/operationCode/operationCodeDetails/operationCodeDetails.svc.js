@@ -1,4 +1,4 @@
-// LINT_TAG EF61917097AE110ADD5381E92E9640A38FC07ADD5AB296082D4CA1FAF87B1E12
+// LINT_TAG BD984AAE76D54B8E3B93BED8ECE25F7C6FC151C7FCD0526070CAB86CBEAABBE6
 'use strict';
 import $log from 'hlog';
 
@@ -270,6 +270,9 @@ class OperationCodeDetailsService {
         return columns;
     }
 
+    getOpRequiredToolsGridList(params) {
+        return this.dataService.getOpCriteriaReqToolList(params).then(result => result.data);
+    }
     static factory (dataService) {
         return new OperationCodeDetailsService(dataService);
     }

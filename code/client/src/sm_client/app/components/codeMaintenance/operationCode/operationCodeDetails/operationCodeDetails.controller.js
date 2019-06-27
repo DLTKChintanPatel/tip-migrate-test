@@ -1,4 +1,4 @@
-// LINT_TAG E72983F1B9298DEDAD75D37A067FF0F35561E8F75EB6AFFC72302EBE0712CE44
+// LINT_TAG 5486B5390E417779FC01E03E43B6F7D62A5490208B7805172A5453BFC5DC771B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -37,10 +37,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.customEditField = {};
         this.requiredToolsEdit = false;
         this.requiredToolsList = [];
-        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
-
         this.requiredToolsGridContainer = this.enums.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = this.enums.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
+        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
 
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self1.vari = self.dataService.returnLanguage();
@@ -120,6 +119,22 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.isNew = false;
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.initializeDmTemplate();
+        this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
+    }
+
+    getOpRequiredToolsGridList(record) {
+        let params = {
+            "operationCode": record.operationCode,
+            "revision":      record.revision,
+            "businessUnit":  record.businessUnit
+        };
+        this.operationCodeDetailsService.getOpRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.requiredToolsList = res.opCritRequiredToolList ? res.opCritRequiredToolList : [];
+            }
+        });
     }
 
     createNewOperationCode () {
@@ -493,7 +508,8 @@ class OperationCodeDetailsController extends OperationCodeController {
                         "isOpCodeToDefectCodeRelUpdated": false,
                         "operationRecord":                this.operationRecord,
                         "opeartionCodeToSkillLevelList":  [],
-                        "operationCodeToDefectCodeList":  []
+                        "operationCodeToDefectCodeList":  [],
+                        "requiredToolsList":              this.requiredToolsList
                     };
                     this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).then( data =>{
                         if ( data.message == "DUPLICATE_OPERATION_CODE" ) {
@@ -508,6 +524,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.operationRecord = data.operationRecord;
                             this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();
+                            this.requiredToolsList = data.requiredToolsList;
                             this.domain.currentSelectedOperationRecord = this.operationRecord;
                             this.originalOperationRecord = angular.copy( this.operationRecord );
                             this.isDataModified = false;

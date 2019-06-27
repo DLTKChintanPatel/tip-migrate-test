@@ -538,7 +538,14 @@
                             </div>
                             <div class="col-sm-6" style="height: 300px">
                                 <label>{{vm.vari[0].REQUIRED_TOOLS_LISTING}}</label>
-                                <tipgrid gridcontainer="vm.sfeRequiredToolListingGridContainer" gridconfig="vm.sfeRequiredToolListingGridConfiguration" results="vm.sfeReqToolListingData"></tipgrid>
+                                <tipgrid 
+                                    gridcontainer="vm.sfeRequiredToolListingGridContainer" 
+                                    gridconfig="vm.sfeRequiredToolListingGridConfiguration" 
+                                    results="vm.reqToolListingData"
+                                    gridcanedit="false"
+                                    lang="vm.vari[0]"
+                                    pagescope="vm">
+                                </tipgrid>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
