@@ -9,6 +9,8 @@
  New Fields: 
 */
 
+DROP TABLE IP_CRIT_REQ_TOOLS;
+
 CREATE TABLE IP_CRIT_REQ_TOOLS (
 	IP_CRIT_REQ_TOOLS_Pk number(10,0) not null,
 	CRIT_SN number(10,0) not null,
