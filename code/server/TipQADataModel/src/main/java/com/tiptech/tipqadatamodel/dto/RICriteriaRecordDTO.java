@@ -1,4 +1,4 @@
-// LINT_TAG 9A44D7236F611B0C09AC5D00DD957198D4378230642063DE0AC061E3D3761D2A
+// LINT_TAG 577B447661176412EA5B93E99C78B89CF8D924FC1A31515127C1BCE674091CBE
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -77,6 +77,7 @@ public class RICriteriaRecordDTO {
     private String overrideComments;
     private Long overrideAttachmentGrp; 
     private String whoApprovedOverride;
+    private String businessUnit;
 
     public RICriteriaRecordDTO() {
     }
@@ -567,6 +568,14 @@ public class RICriteriaRecordDTO {
 
     public void setSpcCritSn(Long spcCritSn) {
         this.spcCritSn = spcCritSn;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     @Override

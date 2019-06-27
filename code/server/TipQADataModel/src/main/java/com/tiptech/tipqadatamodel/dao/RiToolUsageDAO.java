@@ -1,4 +1,4 @@
-// LINT_TAG 68072962978AEF001C09D7D05EC868917A12472B171F303E3C3874496042C559
+// LINT_TAG 88D33ECDDB6C88C17450CB8E5397E644383A919EB6A29FFDEA725F487AA1C781
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
@@ -43,7 +43,8 @@ public class RiToolUsageDAO extends BaseDAO {
         sql.append("SELECT RI.USAGE_SN, RI.RISN, RI.TOOL_NUM, RI.CRIT_CODE, ");
         sql.append("RI.CRIT_TYPE, RI.CRIT_SN, RI.LOGINID, RI.DATE_USED, ");
         sql.append("RI.BUSINESS_UNIT, RI.REVISION, RI.REASON_MODIFIED, ");
-        sql.append("RI.RI_RESULT_TOOL_USAGE_PK, GT.TOOL_NUM_DESC ");
+        sql.append("RI.RI_RESULT_TOOL_USAGE_PK, GT.TOOL_NUM_DESC, ");
+        sql.append("GT.TOOL_FAMILY ");
         sql.append("FROM RI_RESULT_TOOL_USAGE RI ");
         sql.append("LEFT OUTER JOIN GT_MASTER GT ");
         sql.append("  ON RI.BUSINESS_UNIT = GT.BUSINESS_UNIT ");

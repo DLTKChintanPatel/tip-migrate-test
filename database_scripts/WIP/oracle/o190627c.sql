@@ -1,0 +1,23 @@
+DECLARE 
+    v_id VARCHAR2(30);
+    v_DISPLAY_ORDER NUMBER(10, 0);
+BEGIN
+    SELECT ID INTO v_id FROM CONDITIONAL_FIELD WHERE DISPLAY_KEY ='COOLER_EXPIRATION_DATE';
+    IF v_id IS NULL THEN
+        BEGIN 
+            
+            SELECT MAX(DISPLAY_ORDER) INTO v_DISPLAY_ORDER FROM CONDITIONAL_FIELD;
+            IF  v_DISPLAY_ORDER IS NULL THEN
+                v_DISPLAY_ORDER := 0;
+            END IF;
+            
+            v_DISPLAY_ORDER := v_DISPLAY_ORDER + 1;
+    
+            INSERT INTO CONDITIONAL_FIELD VALUES('coolerExpirationDate', 'SN', 'COOLER_EXPIRATION_DATE', v_DISPLAY_ORDER, 'datetime' );
+            v_DISPLAY_ORDER := v_DISPLAY_ORDER + 1;
+			
+            INSERT INTO CONDITIONAL_FIELD VALUES('remainingCoolerMinutes', 'SN', 'REMAINING_COOLER_MINUTES', v_DISPLAY_ORDER, 'numeric' );
+            
+        END; 
+    END IF;
+END;

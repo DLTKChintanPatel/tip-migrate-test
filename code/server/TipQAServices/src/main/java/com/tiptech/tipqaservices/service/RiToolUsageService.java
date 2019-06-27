@@ -1,6 +1,7 @@
-// LINT_TAG A19046CAC9082E61BFC01E2042274D890161ED85A416F6AEAC3FF63178DB9FCF
+// LINT_TAG 34D1B41E944E4E9CB11BCDDCD17D0B12DAE18CE8CC97424F7FA0DEED03E9AB9D
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.RiResultToolUsageHist;
@@ -26,6 +27,9 @@ public class RiToolUsageService {
     @Autowired
     private DateUtils dateUtils;
 
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
+
     public RiToolUsageSaveResponseDTO saveTool(RiToolUsageDTO req) throws Exception {
         RiToolUsageSaveResponseDTO resp = new RiToolUsageSaveResponseDTO();
         RiResultToolUsage riResultToolUsage = new RiResultToolUsage();
@@ -35,7 +39,8 @@ public class RiToolUsageService {
         riResultToolUsage.setRevision(1L);
         riResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
         riResultToolUsage = riToolUsageDAO.saveTool(riResultToolUsage);
-        BeanUtils.copyProperties(req, riResultToolUsage);   //merge back modified values.     
+        BeanUtils.copyProperties(req, riResultToolUsage);   //merge back modified values.
+        req.setToolFamily(gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum()).getToolFamily());
         resp.setRiToolUsage(req);  //return new values to caller. 
         return resp;
     }

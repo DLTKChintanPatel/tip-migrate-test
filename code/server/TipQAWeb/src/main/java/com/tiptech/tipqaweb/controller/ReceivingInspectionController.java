@@ -1,4 +1,4 @@
-// LINT_TAG 97B19D726B9A51D46119CB8C0825530CF664244C6D42D83E96D31642B61B6FE9
+// LINT_TAG A2CDC0F7C7A44CF1EEB827E29649E14835B7682E022F43FB2AE6FBFF5DA568A7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -83,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -988,6 +989,22 @@ public class ReceivingInspectionController {
         } catch (Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new RiCriteriaReqToolListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getRiCritRequiredToolsValidationData", method = RequestMethod.PUT)
+    public RiCritReqToolsValidationResponseDTO getRiCritRequiredToolsValidationData(@RequestBody RICriteriaRequestDTO request) throws Throwable {
+        RiCritReqToolsValidationResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = receivingInspectionService.getRiCritRequiredToolsValidationData(request);
+            }
+        } catch (Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiCritReqToolsValidationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

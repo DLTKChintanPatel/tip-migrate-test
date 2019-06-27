@@ -1,4 +1,4 @@
-// LINT_TAG A20F4F9DFC9E632DE285FE4130B850D97821D2D8BCF808605AE79AC9F7394E2F
+// LINT_TAG 7E63D419EF1688F224EC900BE861DBA6733FEFDAB07712BBC85D0FA822295196
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 //import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dto.MaterialLabel;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmLabel;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -129,6 +131,10 @@ public class TCMInventoryMasterService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+  
+    @Autowired
+    private ItemDAO itemDAO;
+
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -229,6 +235,7 @@ public class TCMInventoryMasterService {
         
         if(workOrder != null && inventory != null) {
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
+            GItemMasterExt gItemMasterExtRecord = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
             if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT")) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
@@ -240,6 +247,12 @@ public class TCMInventoryMasterService {
                 materialAllocation.setContainer(inventory.getContainer());
                 materialAllocation.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
                 materialAllocation.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
+                materialAllocation.setCoolerExpirationDate(null);
+                if(gItemMasterExtRecord != null) {
+                    materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
+                } else {
+                    materialAllocation.setRemainingCoolerMinutes(null);
+                }
                 response.setMaterialAllocation(materialAllocation);
             } else {
                 throw new Exception("PLEASE_ENTER_OUT_STATUS_INVENTORY");

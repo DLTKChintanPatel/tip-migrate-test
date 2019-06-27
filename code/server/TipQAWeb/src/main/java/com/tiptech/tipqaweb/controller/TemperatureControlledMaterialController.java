@@ -1,4 +1,4 @@
-// LINT_TAG B0D7A01C77C06BC6C02C75490ED2C77EC5667EDA73D98938F43FB38D0C858A4B
+// LINT_TAG A9F27F22E895B96D58211EC72854793FB815A7FA84F0FFE7CF92933B726C8C46
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestD
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.SplitInventoryItemTransactionInRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
@@ -105,7 +106,7 @@ public class TemperatureControlledMaterialController {
     }
 
     @RequestMapping(value = "tcm/saveTcmTransactionInRecord", method = RequestMethod.PUT)
-    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(@RequestBody SaveTcmTransactionInRecordRequestDTO req) {
         TcmTransactionSnListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {

@@ -1,4 +1,4 @@
-// LINT_TAG E0F0BD92CC2BB84AE85936BEEA603964A7B8CD72B1EDB745E0ADCBCF023E5B31
+// LINT_TAG 97D057E18EF142EF559959D4F935CCAFB41DDB1CEF3B0A6600D8CE1C9E61438E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
@@ -535,7 +534,8 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WEAR_TOLERRANCE, \n");
         sql.append("GT_MASTER.WEIGHT, \n");
         sql.append("GT_MASTER.WHO_CONFIRMED, \n");                              // 115
-        sql.append("GT_MASTER.WHO_MODIFIED");
+        sql.append("GT_MASTER.WHO_MODIFIED, \n");
+        sql.append("GT_MASTER.STORAGE_TYPE");
     }
     
     public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
@@ -774,6 +774,8 @@ public class GtMasterDAO extends BaseDAO {
         obj.setWhoConfirmed((String)item[idx]);
         idx++;
         obj.setWhoModified((String)item[idx]);
+        idx++;
+        obj.setStorageType((String)item[idx]);
         
         return idx;
     }

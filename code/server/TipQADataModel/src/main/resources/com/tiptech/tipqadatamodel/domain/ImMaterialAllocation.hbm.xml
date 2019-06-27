@@ -43,5 +43,11 @@
         <property name="ovenAutoclave" type="string">
             <column name="OVEN_AUTOCLAVE" length="100"/>
         </property>
+        <property name="coolerExpirationDate" type="timestamp">
+            <column name="COOLER_EXPIRATION_DATE" length="8"/>
+        </property>
+        <property name="remainingCoolerMinutes" type="java.lang.Long">
+          <column name="REMAINING_COOLER_MINUTES" precision="10" scale="0"/>
+        </property>
     </class>
 </hibernate-mapping>
