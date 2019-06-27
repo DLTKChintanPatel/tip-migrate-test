@@ -1,4 +1,4 @@
-// LINT_TAG FA627F7CC7797D3925FBD4726FFF3A256F3C52B7067257D812924D86EBA379F3
+// LINT_TAG 63A0880CC4B93195758318D63C39118B962126BF53E3FF59C9611D281D22C13C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5339,22 +5339,35 @@ public class CommonCodeMaintService {
         response.setRepairOrderList(gRepairOrdersDAO.getRepairOrderList(request.getRepairOrder(), request.getrStatus(), businessUnits));
         return response;
     }
-
+    
+    @Transactional
     public RepairOrderUpdateResponseDTO updateSaveRepairOrder(RepairOrderUpdateRequestDTO request) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
         RepairOrderUpdateResponseDTO response = new RepairOrderUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits);
+        List<GItemMaster> itemMasters = itemDAO.getItemMasterList(session, businessUnits, request.getRepairOrderRecord().getPartNumber(), "A");
+        if(itemMasters.isEmpty()) {
+            response.setMessage("ENTER_VALID_PART_NUMBER");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(session, request.getRepairOrderRecord().getRepairNumber(), businessUnits);
         if(repairOrder != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_REPAIR_ORDER");
         } else {
-            if(request.isIsNew()) {
-                request.getRepairOrderRecord().setRStatus("A");
-                request.getRepairOrderRecord().setDateCreated(dateUtils.getCurrentDBDate());
+            if(repairOrder != null) {
+                copyProperties(request.getRepairOrderRecord(), repairOrder);
+            } else {
+                repairOrder = request.getRepairOrderRecord();
             }
-            request.getRepairOrderRecord().setDateModified(dateUtils.getCurrentDBDate());
-            request.getRepairOrderRecord().setWhoModified(userInfo.getLoginId());
-            gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
-            response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
+            if(request.isIsNew()) {
+                repairOrder.setRStatus("A");
+                repairOrder.setDateCreated(dateUtils.getCurrentDBDate());
+            }
+            repairOrder.setDateModified(dateUtils.getCurrentDBDate());
+            repairOrder.setWhoModified(userInfo.getLoginId());
+            session.saveOrUpdate(repairOrder);
+            response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(session, request.getRepairOrderRecord().getRepairNumber(), businessUnits));
         }
 
         return response;
