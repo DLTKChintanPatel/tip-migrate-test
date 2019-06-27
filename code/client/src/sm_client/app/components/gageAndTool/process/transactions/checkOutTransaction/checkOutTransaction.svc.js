@@ -1,4 +1,4 @@
-// LINT_TAG 1EA6D164A2BE2455CD4CCF59E5DD6B3D57D39CF16DCC1270BEDE1E01C6E177B
+// LINT_TAG 8EEC5D15B5AFEBB232DB794E0AA56EE05C8F813E34AD1D65BF4199CFAF5BCDC1
 'use strict';
 
 class CheckOutTransactionService {
@@ -52,6 +52,10 @@ class CheckOutTransactionService {
 
     getDateOfExpectedReturnForCheckOut(request) {
         return this.dataService.getDateOfExpectedReturnForCheckOut(request).then(result => result.data);
+    }
+
+    validateAssetNumberWithStatus(request) {
+        return this.dataService.validateAssetNumberWithStatus(request).then(result => result.data);
     }
 
     getPreventDefaultColumns(lang) {

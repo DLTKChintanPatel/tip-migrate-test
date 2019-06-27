@@ -1,13 +1,13 @@
-// LINT_TAG A89BD5E7AD6A4EC70F3A180414E043BC12D457071949E66B4FC7C807243C6D0C
+// LINT_TAG 31A41801AAF702E6C41E70935FC97DC337EC00523C3826779FC8FF1D7A50A836
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
-class SpecificInstructionController extends ComponentController{
+class SpecificInstructionController extends ComponentController {
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope) {
         super(name, dataService, $state, $q, $scope);
         this.dataService = dataService;
@@ -16,13 +16,13 @@ class SpecificInstructionController extends ComponentController{
         this.specificInstructionService = specificInstructionService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.userData.menuAccessMap.SNfrmSnSpecInstruct218){
+        if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.$state.go('error', {data: this.warningMessage });
+            this.$state.go('error', { "data": this.warningMessage });
         }
     }
 
-    setRecord(record){
+    setRecord(record) {
         this.domain.currentSelectedSpecificInstructionRecord = record;
         this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_CHANGED');
     }
@@ -48,7 +48,6 @@ class SpecificInstructionController extends ComponentController{
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
-
     }
 
     firstRecord() {
@@ -56,7 +55,6 @@ class SpecificInstructionController extends ComponentController{
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
         }
-
     }
 
     lastRecord() {
@@ -92,7 +90,7 @@ class SpecificInstructionController extends ComponentController{
 
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         angular.element("#partNumberQuery").modal("hide");
-        if(partNumberSelectedRows.length > 0) {
+        if (partNumberSelectedRows.length > 0) {
             this.domain.currentSelectedSpecificInstructionRecord.partNumber = partNumberSelectedRows[0].partNumber;
         }
     }
@@ -109,7 +107,7 @@ class SpecificInstructionController extends ComponentController{
         angular.element("#OperationFind").modal("hide");
         this.domain.currentSelectedSpecificInstructionRecord.operationCode = selectRow[0].operationCode;
     }
-    
+
     openWorkOrderFindForm () {
         angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this);
@@ -154,10 +152,9 @@ class SpecificInstructionController extends ComponentController{
     }
 
     openOperationCodeDetails() {
-        this.$state.go("app.operationcode.operationcodequery", 
-        {operationCode : (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null)});
+        this.$state.go("app.operationcode.operationcodequery",
+            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
     }
-
 }
 
 export default SpecificInstructionController;

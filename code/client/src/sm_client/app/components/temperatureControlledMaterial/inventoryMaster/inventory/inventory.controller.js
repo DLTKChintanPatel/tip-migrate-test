@@ -1,4 +1,4 @@
-// LINT_TAG ED11247B87FC3FF7A68402274EEA37E924BD6E12AFD7515EA84B7E6834B9E9F7
+// LINT_TAG 5329A35C043D4FD71DF876A8D2E0CBD93B4862BE5E7769A6E874DE8077982E40
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
