@@ -25,6 +25,7 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
     private CheckOutToSupScreenInfoObj supplierScreenInfo;
     private CheckOutToCustScreenInfoObj customerScreenInfo;
     private CheckOutToTransScreenInfoObj transferScreenInfo;
+    private boolean continueCheckOut;
 
     public List<String> getTransactionToolList() {
         return transactionToolList;
@@ -112,6 +113,14 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
 
     public void setTransferScreenInfo(CheckOutToTransScreenInfoObj transferScreenInfo) {
         this.transferScreenInfo = transferScreenInfo;
+    }
+
+    public boolean isContinueCheckOut() {
+        return continueCheckOut;
+    }
+
+    public void setContinueCheckOut(boolean continueCheckOut) {
+        this.continueCheckOut = continueCheckOut;
     }
     
     
