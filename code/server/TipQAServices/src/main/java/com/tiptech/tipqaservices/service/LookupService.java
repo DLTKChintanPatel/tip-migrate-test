@@ -1,4 +1,4 @@
-// LINT_TAG 2E276407DB816E614B8E8484A30F6FEF9F366BE4DD4C9B2A3DFAD55F2A30ECF4
+// LINT_TAG EDBE6C7F3FE62DFD05C67B9F00741C6F61C27B65AE125DEFFC716AF15372E410
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -1172,6 +1173,20 @@ public class LookupService {
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
         response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
+        return response;
+    }
+    
+    public FindFormAssetNumberResponseDTO validateToolNumber(FindFormAssetNumberRequestDTO request) {
+        FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        if(!isNull(gtMaster) && request.getStatusList().contains(gtMaster.getGtStatusCode())){
+            List<GtMaster> gtMasterList = new ArrayList<>();
+            gtMasterList.add(gtMaster);
+            response.setGtMasterList(gtMasterList);
+        }
+        else{
+            response.setMessage("PLEASE_ENTER_VALID_TOOL_NUMBER");
+        }
         return response;
     }
     
