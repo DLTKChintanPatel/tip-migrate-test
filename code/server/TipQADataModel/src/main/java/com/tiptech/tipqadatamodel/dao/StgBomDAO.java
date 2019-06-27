@@ -67,16 +67,6 @@ public class StgBomDAO {
         return response;
     }
 
-    private Long convertBigDecimalToLong(Object value) {
-
-        if (value == null) {
-            return null;
-        }
-
-        BigDecimal convertedValue = (BigDecimal) value;
-        return convertedValue.longValue();
-    }
-
     public Boolean saveBomUpper(StgBomUpper bomUpper, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
         Boolean response = false;
         Transaction tx = null;
@@ -218,7 +208,7 @@ public class StgBomDAO {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
-        stgBomUpper.setBomConfigId(convertBigDecimalToLong(queryResult[3]));
+        stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[3]));
         stgBomUpper.setWorkOrder(queryResult[4] == null ? null: queryResult[4].toString());
         stgBomUpper.setHostOrganization(queryResult[5].toString());
         stgBomUpper.setAlternate((String) queryResult[7]);
@@ -259,7 +249,7 @@ public class StgBomDAO {
         stgBomLower.setLlPartNumber((String) queryResult[13]);
         stgBomLower.setLlPartRev((String) queryResult[15]);
         stgBomLower.setLlComponentFindNumber(queryResult[16] == null ? null: queryResult[16].toString());
-        stgBomLower.setLlQuantity(convertBigDecimalToLong(queryResult[18]));
+        stgBomLower.setLlQuantity(stgBomLower.convertBigDecimalToLong(queryResult[18]));
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[20]);
         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
