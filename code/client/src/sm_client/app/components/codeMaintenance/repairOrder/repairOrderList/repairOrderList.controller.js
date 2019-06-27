@@ -1,4 +1,4 @@
-// LINT_TAG AE18F00AB1407C11E18571782AE9B9868918DC408686E7E288FFCD53F4FA075C
+// LINT_TAG C1B03383C2155050697C3C9AE9B0280C756DF49137A98224F479807B1BFFEE2F
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class RepairOrderListController extends RepairOrderController {
-    constructor(repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice) {
-        super('RepairOrderListController', repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
+    constructor(repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice, messageDialogBoxService) {
+        super('RepairOrderListController', repairOrderListService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG 3F8864553E6D234A277B6F7A8FF14DB71A9420FEAA0758F22F96A1C6CB5B0481
+// LINT_TAG 8956AC14C538BDCF9235EFF6CCFC6583D381FE71679EE4615952BF218016DD40
 'use strict';
 import $log from 'hlog';
 
@@ -10,29 +10,29 @@ class acSecurityGroupListService {
     getSecurityGroupListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'securityGroup',
-                caption: lang.SECURITY_GROUP
+                "alignment": 'center',
+                "dataField": 'securityGroup',
+                "caption":   lang.SECURITY_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'securityDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'securityDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'itarAllowFindPartForm',
-                caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION
-            },
-                        {
-                alignment: 'center',
-                dataField: '',
-                caption: lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION
+                "alignment": 'center',
+                "dataField": 'itarAllowFindPartForm',
+                "caption":   lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'itarAllowFindProcessForm',
+                "caption":   lang.ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -43,5 +43,5 @@ class acSecurityGroupListService {
     }
 }
 
-acSecurityGroupListService.factory.$inject = ['dataService'];
+acSecurityGroupListService.factory.$inject = [ 'dataService' ];
 export default acSecurityGroupListService;

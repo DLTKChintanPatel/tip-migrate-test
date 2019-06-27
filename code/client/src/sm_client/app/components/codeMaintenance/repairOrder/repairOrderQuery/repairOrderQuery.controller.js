@@ -1,11 +1,11 @@
-// LINT_TAG 6131F3EE98193751C726DB2A4AF89F1D62D5CA939D13E57D2630C20C963D2161
+// LINT_TAG F648B3483E5B81AA61024A3CED011FFD17994ED4D96AF5D0C1E24D909611BD8B
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
 
 class RepairOrderQueryController extends RepairOrderController {
-    constructor(repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice) {
-        super('RepairOrderQueryController', repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
+    constructor(repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice, messageDialogBoxService) {
+        super('RepairOrderQueryController', repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

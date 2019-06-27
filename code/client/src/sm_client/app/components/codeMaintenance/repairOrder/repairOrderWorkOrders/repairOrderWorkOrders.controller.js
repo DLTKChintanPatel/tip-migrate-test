@@ -1,4 +1,4 @@
-// LINT_TAG 1AD9B53D3366D10ED10F35B87DE4F921F89E3D5AAAE12FFA5D4756E9605C35E2
+// LINT_TAG BB2E823B6FB7ADDC724852B4EC0DFB865DF65D267BBFB48407F679D44BF1CFB0
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class RepairOrderWorkOrdersController extends RepairOrderController {
-    constructor(repairOrderWorkOrdersService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice) {
-        super('RepairOrderWorkOrdersController', repairOrderWorkOrdersService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
+    constructor(repairOrderWorkOrdersService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice, messageDialogBoxService) {
+        super('RepairOrderWorkOrdersController', repairOrderWorkOrdersService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -157,10 +157,20 @@ class RepairOrderWorkOrdersController extends RepairOrderController {
                 "dataField": 'woOffset',
                 "caption":   lang.WORKORDER_OFFSET
             },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'workOrderStatus',
+            //     "caption":   lang.WORK_ORDER_STATUS
+            // },
             {
                 "alignment": 'center',
-                "dataField": 'workOrderStatus',
-                "caption":   lang.WORK_ORDER_STATUS
+                "dataField": 'configEffDate',
+                "caption":   lang.CONFIGURATION_EFFECTIVE_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'bomConfigId',
+                "caption":   lang.BOM_CONFIGURATION_ID
             },
             {
                 "alignment": 'center',
