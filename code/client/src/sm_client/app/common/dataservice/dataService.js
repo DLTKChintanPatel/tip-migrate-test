@@ -1,4 +1,4 @@
-// LINT_TAG 28A961CDCE4E3AC6D4165970086A66852F20199771DA4644E22A918543F0A8C0
+// LINT_TAG 2BCEE7AA4830853CF606D041D768B987A1A87BBD1DD07B90F92EC208F53E24CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7013,6 +7013,10 @@ class DataService {
 
     findAssetNumberList(params) {
         return this.doPut('find/getAssetNumberList', params);
+    }
+
+    validateAssetNumberWithStatus(params) {
+        return this.doPut('tools/validateToolNumberWithStatus', params);
     }
 
     getAssetStatusList(params) {
