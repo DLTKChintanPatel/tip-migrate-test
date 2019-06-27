@@ -1,4 +1,4 @@
-// LINT_TAG DB42D54CC938D73B48F36BB6845DEB323095235BD7AA167C2ACBB4A62FDBE4FE
+// LINT_TAG 97B83CED01C3D8AE2F39317D5EEE56A392EA8DA2A1CF7680CEA5CD00029CF325
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -438,16 +438,18 @@ public class TCMInventoryMasterService {
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
 //                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
+        MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
+        try (Session session = factory.openSession()) {
+            NativeQuery query = session.createNativeQuery(sql.toString());
 
-        Session session = factory.openSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("transactionId", transactionId);
+    //        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
+    //        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
-        query.setParameter("transactionId", transactionId);
-//        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
-//        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
-
-        Object[] rawQResult = (Object[]) query.getSingleResult();
-        return new MaterialInfoResponseDTO(rawQResult);
+            Object[] rawQResult = (Object[]) query.getSingleResult();
+            response = new MaterialInfoResponseDTO(rawQResult);
+        }
+        return response;
     }
 
     public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {

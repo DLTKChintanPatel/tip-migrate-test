@@ -8003,4 +8003,4 @@ NEXT_DUE_DATE_RECALCULATED_MESSAGE = The following assets (Asset Number: %1%, De
 FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS = Following are the messages for checked out tools
 INVALID_ROUTING_MESSAGE = The routing [WorkOrder, Operation Code, Step Order and Sub Step Order] information  provided is invalid.
 REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED=Require at least one Attachment in Inspector's Remarks Before Inspection can be Completed
-
+THE_SHELF_LIFE_EXPIRATION_DATES_BETWEEN_THE_ASSOCIATED_INVENTORY_ITEM_RECORDS_AND_THE_RECEIVER_DO_NOT_MATCH = The Shelf Life Expiration Dates between the Associated Inventory Item Records and the Receiver do not match.

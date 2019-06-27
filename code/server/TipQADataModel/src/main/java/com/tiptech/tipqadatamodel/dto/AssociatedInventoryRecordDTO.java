@@ -1,4 +1,4 @@
-// LINT_TAG 5B6405C3716CDA6EF5DD97CD281E5C7826CEFAF8C2F12782BA7ED464D11F47C6
+// LINT_TAG B8D25E1E7B231181580C1E8D92B8D9C2AD32AF25F55749083900809EC6935541
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,10 @@ public class AssociatedInventoryRecordDTO extends BaseDTO{
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
     private String businessUnit;
+    private String receiverNum;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date receiverShelfLife;
     private long tcmInventoryPk;
 
     public AssociatedInventoryRecordDTO(String inventoryItemNumber, String partNumber, String lotCode, String container, Date dateOfInventory, String receivedBy, String supplier, String siteCode, String poNumber, long poLine, Date shelfLifeExpirationDate) {
@@ -154,5 +158,21 @@ public class AssociatedInventoryRecordDTO extends BaseDTO{
 
     public void setTcmInventoryPk(long tcmInventoryPk) {
         this.tcmInventoryPk = tcmInventoryPk;
+    }
+
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
+    }
+
+    public Date getReceiverShelfLife() {
+        return receiverShelfLife;
+    }
+
+    public void setReceiverShelfLife(Date receiverShelfLife) {
+        this.receiverShelfLife = receiverShelfLife;
     }
 }
