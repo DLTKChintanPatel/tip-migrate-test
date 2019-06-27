@@ -1,7 +1,7 @@
-// LINT_TAG BB4958B5EACBECB5D6105F153489B38B23BC69FA2EE6440C358682924815B7A
+// LINT_TAG DD7935BE9DC4223032839A8F7D1B67B06A9B0206A9E1CBBC398F4ACE3A9CCAEA
 'use strict';
 import $log from 'hlog';
-import GtResultController from '../gtResults.controller'
+import GtResultController from '../gtResults.controller';
 import GridController, { gridDoubleClick } from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -19,10 +19,9 @@ import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/ass
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openMaintenanceDetails } from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.controller';
 
-
 class GtProcessPmResultsController extends GtResultController {
     constructor(gtProcessPmResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile) {
-        super("gtProcessPmResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice)
+        super("gtProcessPmResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -41,7 +40,8 @@ class GtProcessPmResultsController extends GtResultController {
         this.historyListGridContainer = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
-
+        this.userData = this.dataService.getUser().getUserData();
+        
         let self = this;
         this.loadPmSchedulingGridData();
         // this.getAttachmentSettings();
@@ -75,9 +75,8 @@ class GtProcessPmResultsController extends GtResultController {
         });
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-           self.$state.go(self.$state.current, {}, {reload: true}); 
+            self.$state.go(self.$state.current, {}, { "reload": true });
         } );
-
     }
 
     initializeData() {
@@ -89,7 +88,9 @@ class GtProcessPmResultsController extends GtResultController {
         this.domain.recordEdited = false;
         this.getNcPwadmin();
         this.getStandardToolNumbers();
-        this.loadPmSchedulingGridData().then(data => { this.loadData(); })
+        this.loadPmSchedulingGridData().then(data => {
+            this.loadData();
+        });
         this.getAttachmentSettings();
     }
 
@@ -135,8 +136,7 @@ class GtProcessPmResultsController extends GtResultController {
                     this.loadResultRemarks();
                 }
             });
-        }
-        else {
+        } else {
             this.currentPrevMaintRec = {};
             this.orignalPrevMaintRec = {};
             this.loadUILayout();
@@ -146,41 +146,38 @@ class GtProcessPmResultsController extends GtResultController {
     getStandardToolNumbers() {
         if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params = {
-                gtsn: this.domain.gtSelectRow.gtsn,
-                businessUnit: this.domain.gtSelectRow.businessUnit
-            }
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit
+            };
             this.gtProcessPmResultsService.getGtStdToolsUsed(params).then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-                }
-                else {
+                } else {
                     this.stdToolNumGridData = data.standardToolUsedList || [];
                     this.origStdToolNumGridData = angular.copy(this.stdToolNumGridData);
                     this.gridDataModified = false;
                 }
-            })
+            });
         }
     }
 
     loadPmSchedulingGridData() {
         if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params = {
-                gtsn: this.domain.gtSelectRow.gtsn,
-                businessUnit: this.domain.gtSelectRow.businessUnit,
-                toolNum: this.domain.gtSelectRow.toolNum
-            }
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+                "toolNum":      this.domain.gtSelectRow.toolNum
+            };
             return this.gtProcessPmResultsService.getGtPmSchedulingList(params).then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-                }
-                else {
+                } else {
                     this.maintSchedulingGridData = data.gtPreventMaintenanceList || [];
                 }
-            })
-        }
-        else {
+            });
+        } else {
             return new Promise((resolve, reject) => {
                 resolve('');
             });
@@ -191,15 +188,14 @@ class GtProcessPmResultsController extends GtResultController {
         if (this.domain.gtSelectRow.gtsn > 0) {
             let bu = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
             let params = {
-                gtsn: this.domain.gtSelectRow.gtsn,
-                businessUnit: bu
-            }
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": bu
+            };
             this.gtProcessPmResultsService.getGtCalResultList(params).then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-                }
-                else {
+                } else {
                     this.gtCalResultList = data.calResults || [];
                 }
             });
@@ -207,7 +203,6 @@ class GtProcessPmResultsController extends GtResultController {
             this.gtCalResultList = [];
         }
     }
-
 
     loadUILayout() {
         this.defaultUiFields();
@@ -219,22 +214,22 @@ class GtProcessPmResultsController extends GtResultController {
         }
         this.lookUpUIElementById = super.createAndLoadLookUpMap(uiView);
         if (!this.currentPrevMaintRec.gtMasterRec) {
-            this.currentPrevMaintRec.gtMasterRec = {}
+            this.currentPrevMaintRec.gtMasterRec = {};
         }
         this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData);
     }
 
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly": this.screenIsReadOnly(),
-            "moduleType": "GT",
+            "isViewOnly":          this.screenIsReadOnly(),
+            "moduleType":          "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
     }
@@ -251,9 +246,9 @@ class GtProcessPmResultsController extends GtResultController {
             });
         }).catch(err => {
             // self.showWarningMessages(err);
-            this.warningMessage = err
+            this.warningMessage = err;
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-        })
+        });
     }
 
     getMemoText(mtsn) {
@@ -265,9 +260,9 @@ class GtProcessPmResultsController extends GtResultController {
         return new Promise((res, rej) => {
             if (this.userData) {
                 let gtMemoTextRequestDTO = {
-                    "moduleType": "GT",
-                    "rStatus": "A",
-                    "mtsn": mtsn,
+                    "moduleType":   "GT",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 if (gtMemoTextRequestDTO.mtsn != null && gtMemoTextRequestDTO.mtsn != 0) {
@@ -298,18 +293,18 @@ class GtProcessPmResultsController extends GtResultController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -349,10 +344,8 @@ class GtProcessPmResultsController extends GtResultController {
             } else {
                 e.component.columnOption("toolNum", "allowEditing", true);
             }
-            e.component.selectRows([e.data], false);
-
-
-        }
+            e.component.selectRows([ e.data ], false);
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.stdToolNumGridContainer, self.stdToolNumGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.stdToolNumGridContainer, self.stdToolNumGenericName, self.gridConfigList, self.vari[0]);
@@ -376,79 +369,78 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     getUILayoutView() {
-        return [this.generalFields];
+        return [ this.generalFields ];
     }
 
-
     defaultUiFields() {
-        this.generalFields = [{
-            "id": "startDate",
-            "elementType": "date",
-            "displayLabelID": "DATE_STARTED",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "startDate",
+        this.generalFields = [ {
+            "id":                "startDate",
+            "elementType":       "date",
+            "displayLabelID":    "DATE_STARTED",
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "currentPrevMaintRec",
+            "bindValue":         "startDate",
             "ngChangeEventName": "screenDataModified",
         },
         {
-            "id": "supplier",
-            "elementType": "searchableinput",
-            "displayLabelID": "SUPPLIER",
-            "isVisible": true,
-            "isReadOnly": true,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "supplier",
-            "ngClickEventName": "handleSupplierFindForm",
+            "id":                    "supplier",
+            "elementType":           "searchableinput",
+            "displayLabelID":        "SUPPLIER",
+            "isVisible":             true,
+            "isReadOnly":            true,
+            "dataSourceName":        "currentPrevMaintRec",
+            "bindValue":             "supplier",
+            "ngClickEventName":      "handleSupplierFindForm",
             "isRequiredIconVisible": false,
-            "ngChangeEventName": "screenDataModified",
-            "ngBlurEventName": "checkSupplier"
+            "ngChangeEventName":     "screenDataModified",
+            "ngBlurEventName":       "checkSupplier"
 
         },
         {
-            "id": "siteCode",
-            "elementType": "dropdown",
-            "displayLabelID": "SITE_CODE",
-            "isVisible": true,
-            "isReadOnly": true,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "siteCode",
+            "id":                    "siteCode",
+            "elementType":           "dropdown",
+            "displayLabelID":        "SITE_CODE",
+            "isVisible":             true,
+            "isReadOnly":            true,
+            "dataSourceName":        "currentPrevMaintRec",
+            "bindValue":             "siteCode",
             "isRequiredIconVisible": false,
-            "ngChangeEventName": "screenDataModified",
-            "dropdownselection": "siteCodeList"
+            "ngChangeEventName":     "screenDataModified",
+            "dropdownselection":     "siteCodeList"
 
         },
         {
-            "id": "cirtificateNumber",
-            "elementType": "input",
-            "displayLabelID": "CIRTIFICATE_NUMBER",
-            "isVisible": true,
-            "isReadOnly": true,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "cirtificateNumber",
-            "ngChangeEventName": "screenDataModified",
-
-        },
-        {
-            "id": "completeDate",
-            "elementType": "date",
-            "displayLabelID": "DATE_PM_COMPLETED",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "completeDate",
-            "ngBlurEventName": "",
+            "id":                "cirtificateNumber",
+            "elementType":       "input",
+            "displayLabelID":    "CIRTIFICATE_NUMBER",
+            "isVisible":         true,
+            "isReadOnly":        true,
+            "dataSourceName":    "currentPrevMaintRec",
+            "bindValue":         "cirtificateNumber",
             "ngChangeEventName": "screenDataModified",
 
         },
         {
-            "id": "endLogin",
-            "elementType": "input",
-            "displayLabelID": "COMPLETED_BY",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "endLogin",
+            "id":                "completeDate",
+            "elementType":       "date",
+            "displayLabelID":    "DATE_PM_COMPLETED",
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "currentPrevMaintRec",
+            "bindValue":         "completeDate",
+            "ngBlurEventName":   "",
+            "ngChangeEventName": "screenDataModified",
+
+        },
+        {
+            "id":                "endLogin",
+            "elementType":       "input",
+            "displayLabelID":    "COMPLETED_BY",
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "currentPrevMaintRec",
+            "bindValue":         "endLogin",
             "ngChangeEventName": "screenDataModified",
 
         },
@@ -494,35 +486,35 @@ class GtProcessPmResultsController extends GtResultController {
 
         // },
         {
-            "id": "passOrFail",
-            "elementType": "dropdown",
-            "displayLabelID": "PASS_OR_FAIL",
-            "isVisible": true,
-            "isReadOnly": false,
-            "dataSourceName": "currentPrevMaintRec",
-            "dropdownselection": ['P', 'F'],
-            "bindValue": "passOrFail",
-            "ngBlurEventName": "",
+            "id":                "passOrFail",
+            "elementType":       "dropdown",
+            "displayLabelID":    "PASS_OR_FAIL",
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "currentPrevMaintRec",
+            "dropdownselection": [ 'P', 'F' ],
+            "bindValue":         "passOrFail",
+            "ngBlurEventName":   "",
             "ngChangeEventName": "screenDataModified",
 
         },
         {
-            "id": "ncNumber",
-            "elementType": "input",
+            "id":             "ncNumber",
+            "elementType":    "input",
             "displayLabelID": "NC_NUMBER",
-            "isVisible": true,
-            "isReadOnly": true,
+            "isVisible":      true,
+            "isReadOnly":     true,
             "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "ncNumber",
+            "bindValue":      "ncNumber",
         },
         {
-            "id": "ncStatus",
-            "elementType": "input",
+            "id":             "ncStatus",
+            "elementType":    "input",
             "displayLabelID": "NC_STATUS",
-            "isVisible": true,
-            "isReadOnly": true,
+            "isVisible":      true,
+            "isReadOnly":     true,
             "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "ncStatus",
+            "bindValue":      "ncStatus",
         },
         // {
         //     "id": "calibWithAdj",
@@ -538,32 +530,32 @@ class GtProcessPmResultsController extends GtResultController {
 
         // },
         {
-            "id": "startedBy",
-            "elementType": "input",
-            "displayLabelID": "STARTED_BY",
-            "isVisible": true,
-            "isReadOnly": true,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "startedBy",
+            "id":              "startedBy",
+            "elementType":     "input",
+            "displayLabelID":  "STARTED_BY",
+            "isVisible":       true,
+            "isReadOnly":      true,
+            "dataSourceName":  "currentPrevMaintRec",
+            "bindValue":       "startedBy",
             "ngBlurEventName": "",
         },
         {
-            "id": "whoModified",
-            "elementType": "input",
+            "id":             "whoModified",
+            "elementType":    "input",
             "displayLabelID": "REVISED_BY",
-            "isVisible": true,
-            "isReadOnly": true,
+            "isVisible":      true,
+            "isReadOnly":     true,
             "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "whoModified",
+            "bindValue":      "whoModified",
         },
         {
-            "id": "dateModifiedString",
-            "elementType": "input",
+            "id":             "dateModifiedString",
+            "elementType":    "input",
             "displayLabelID": "DATE_REVISED",
-            "isVisible": true,
-            "isReadOnly": true,
+            "isVisible":      true,
+            "isReadOnly":     true,
             "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "dateModifiedString",
+            "bindValue":      "dateModifiedString",
         },
         // {
         //     "id": "calibrationCost",
@@ -578,31 +570,31 @@ class GtProcessPmResultsController extends GtResultController {
 
         // },
         {
-            "id": "toolStatus",
-            "elementType": "codeWithDescription",
-            "displayLabelID": "TOOL_STATUS",
-            "isVisible": true,
-            "isReadOnly": true,
-            "dataSourceName": "currentPrevMaintRec",
-            "dropdownselection": "statusList",
-            "bindValue": "toolStatus",
-            "codePropertyName": "gtStatusCode",
+            "id":                      "toolStatus",
+            "elementType":             "codeWithDescription",
+            "displayLabelID":          "TOOL_STATUS",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "dataSourceName":          "currentPrevMaintRec",
+            "dropdownselection":       "statusList",
+            "bindValue":               "toolStatus",
+            "codePropertyName":        "gtStatusCode",
             "descriptionPropertyName": "statusDesc",
 
         },
         {
-            "id": "locationCode",
-            "elementType": "searchableinput",
-            "displayLabelID": "LOCATION_CODE",
-            "isVisible": true,
-            "isReadOnly": true,
-            "dataSourceName": "currentPrevMaintRec",
-            "bindValue": "locationCode",
+            "id":                    "locationCode",
+            "elementType":           "searchableinput",
+            "displayLabelID":        "LOCATION_CODE",
+            "isVisible":             true,
+            "isReadOnly":            true,
+            "dataSourceName":        "currentPrevMaintRec",
+            "bindValue":             "locationCode",
             //"ngChangeEventName": "screenDataModified",
-            "ngClickEventName": "openLocationFind",
+            "ngClickEventName":      "openLocationFind",
             // "showSearch":        false,
             "isRequiredIconVisible": false,
-            "ngChangeEventName": "calibDataModified",
+            "ngChangeEventName":     "calibDataModified",
 
         },
         ];
@@ -616,8 +608,8 @@ class GtProcessPmResultsController extends GtResultController {
 
     handleSupplierFindForm() {
         let params = {
-            mfgOnly: this.domain.gtType.toolMfgOnly == 'T'
-        }
+            "mfgOnly": this.domain.gtType.toolMfgOnly == 'T'
+        };
         angular.element("#supplierQuery").modal("show");
         openSupplierFindForm(this, params);
     }
@@ -637,8 +629,8 @@ class GtProcessPmResultsController extends GtResultController {
     openLocationFind() {
         angular.element('#locationQuery').modal('show');
         let lookupParams = {
-            moduleType: "GT"
-        }
+            "moduleType": "GT"
+        };
         openLocationFindForm(this, lookupParams, false);
     }
 
@@ -652,11 +644,11 @@ class GtProcessPmResultsController extends GtResultController {
 
     openStandardRemarks() {
         let copyToAttachmentDTO = {
-            moduleType: this.inspectorsRemarksSettings.moduleType,
-            rStatus: "A",
-            businessUnit: this.inspectorsRemarksSettings.businessUnit,
-            attachmentGrp: this.inspectorsRemarksSettings.attachmentGrp
-        }
+            "moduleType":    this.inspectorsRemarksSettings.moduleType,
+            "rStatus":       "A",
+            "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
+            "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
+        };
         angular.element('#standardTextQuery').modal('show');
         openStandardTextFindForm(this, this.userData.businessUnit, "appliesToGtResult", copyToAttachmentDTO);
     }
@@ -665,10 +657,10 @@ class GtProcessPmResultsController extends GtResultController {
         angular.element('#standardTextQuery').modal('hide');
         if (this.currentPrevMaintRec.remarkText) {
             this.remarkText = this.currentPrevMaintRec.remarkText + "\n" + memo;
-            this.currentPrevMaintRec.remarkText = this.remarkText
+            this.currentPrevMaintRec.remarkText = this.remarkText;
         } else {
             this.remarkText = memo;
-            this.currentPrevMaintRec.remarkText = this.remarkText
+            this.currentPrevMaintRec.remarkText = this.remarkText;
         }
         if (attachmentGrpUpdated) {
             this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
@@ -681,20 +673,19 @@ class GtProcessPmResultsController extends GtResultController {
     openStdToolNumAuditTrail() {
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum) {
             let params = {
-                gtsn: this.domain.gtSelectRow.gtsn,
-                businessUnit: this.domain.gtSelectRow.businessUnit
-            }
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit
+            };
             this.gtProcessPmResultsService.getGtStdToolsUsedHistoryList(params).then(data => {
                 if (data.message) {
-                    this.warningMessage = data.message
+                    this.warningMessage = data.message;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-                }
-                else {
+                } else {
                     this.historyList = data.standardToolUsedHistoryList || [];
                     angular.element("#stdToolUsageAuditModal").modal("show");
                     this.stdToolNumHistoryListGridConfig = this.getAuditListGridConfig(this);
                 }
-            })
+            });
         }
     }
 
@@ -705,10 +696,9 @@ class GtProcessPmResultsController extends GtResultController {
         this.saveOrCompleteCalibration(false);
     }
 
-
     validateBeforeSave() {
         if (this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier) {
-            this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER
+            this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER;
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return false;
         }
@@ -718,26 +708,24 @@ class GtProcessPmResultsController extends GtResultController {
     validateBeforeCompletion() {
         if (!this.validateBeforeSave()) {
             return;
-        }
-        else if (!this.currentPrevMaintRec.passOrFail) {
+        } else if (!this.currentPrevMaintRec.passOrFail) {
             if (this.domain.gtType.reqPassFail == "P") {
-                this.warningMessage = this.vari[0].ENTER_PASS_FAIL_VALUE_ON_REUSLTS_TAB
+                this.warningMessage = this.vari[0].ENTER_PASS_FAIL_VALUE_ON_REUSLTS_TAB;
                 angular.element("#gtPrevMaintResultsWarningModal").modal("show");
                 return;
-            }
-            else if (this.domain.gtType.reqPassFail == "M" && !this.skipPassFailValidation) {
-                this.warningYesNoMessage = this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB
+            } else if (this.domain.gtType.reqPassFail == "M" && !this.skipPassFailValidation) {
+                this.warningYesNoMessage = this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB;
                 angular.element("#gtPmResultsYesNoWarningModal").modal("show");
                 return;
             }
         }
         if (this.domain.gtType.reqNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentPrevMaintRec.ncNumber) {
-            this.warningMessage = this.vari[0].FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC
+            this.warningMessage = this.vari[0].FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC;
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return;
         }
         if (this.domain.gtType.reqNcClsCalComplete == 'T' && this.currentPrevMaintRec.ncStatus != 'CLS' && this.currentPrevMaintRec.ncNumber && this.currentPrevMaintRec.ncStatus) {
-            this.warningMessage = this.vari[0].INSPECTION_CANNOT_BE_COMPLETED_WITH_AN_OPEN_LINKED_NC
+            this.warningMessage = this.vari[0].INSPECTION_CANNOT_BE_COMPLETED_WITH_AN_OPEN_LINKED_NC;
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return;
         }
@@ -751,28 +739,25 @@ class GtProcessPmResultsController extends GtResultController {
             this.covertDateFieldsForDB();
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
             let params = {
-                isCompleting: isComplete ? true : false,
-                isUpdating: !isComplete,
-                gtCalRecordDTO: this.currentPrevMaintRec,
+                "isCompleting":   isComplete ? true : false,
+                "isUpdating":     !isComplete,
+                "gtCalRecordDTO": this.currentPrevMaintRec,
 
-                userAcceptedAllWarnings: this.userAcceptedAllWarnings,
-                gtType: this.userData.gtData.gtype,
-                businessUnit: this.domain.gtSelectRow.businessUnit,
-                gtsn: this.domain.gtSelectRow.gtsn,
-                toolValidWarningAccepted: this.toolValidWarningAccepted ? true : false,
-                recordType: "PREVENTIVE_MAINTENANCE"
-            }
+                "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
+                "gtType":                   this.userData.gtData.gtype,
+                "businessUnit":             this.domain.gtSelectRow.businessUnit,
+                "gtsn":                     this.domain.gtSelectRow.gtsn,
+                "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,
+                "recordType":               "PREVENTIVE_MAINTENANCE"
+            };
             this.gtProcessPmResultsService.updateGtCalibResultRecord(params).then(data => {
                 if (data.message && !data.message.includes("TOOL_VALID_FAILED=") && !data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
                     this.handleValidationErrors(data.message);
-                }
-                else if (data.message && data.message.includes("TOOL_VALID_FAILED=")) {
+                } else if (data.message && data.message.includes("TOOL_VALID_FAILED=")) {
                     this.handleFailedToolValidation(data.message);
-                }
-                else if (data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
-                    this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
-                }
-                else {
+                } else if (data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
+                    this.handleFailedToolValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
+                } else {
                     this.userAcceptedAllWarnings = false;
                     this.skipPassFailValidation = false;
                     this.toolValidWarningAccepted = false;
@@ -790,28 +775,37 @@ class GtProcessPmResultsController extends GtResultController {
     handleFailedToolValidation(message) {
         this.critCodeString = message.split("=")[1];
         let errorMessage = "";
-        if (this.domain.gtType.toolNumbersEntered == 'P') {
-            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
+        if (message.includes("TOOL_VALID_FAILED=")) {
+            if (this.domain.gtType.toolNumbersEntered == 'P') {
+                errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
+                errorMessage = errorMessage.replace("%1%", this.critCodeString);
+                this.warningMessage = errorMessage;
+                angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            } else if (this.domain.gtType.toolNumbersEntered == 'M') {
+                errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
+                errorMessage = errorMessage.replace("%1%", this.critCodeString);
+                this.warningYesNoMessage = errorMessage;
+                angular.element("#gtPmResultsYesNoWarningModal").modal("show");
+            }
+        } else if (message.includes("CRIT_STATUS_VALID_FAILED=")) {
+            errorMessage = this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED;
             errorMessage = errorMessage.replace("%1%", this.critCodeString);
             this.warningMessage = errorMessage;
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-        }
-        else if (this.domain.gtType.toolNumbersEntered == 'M') {
-            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
-            errorMessage = errorMessage.replace("%1%", this.critCodeString);
-            this.warningYesNoMessage = errorMessage;
-            angular.element("#gtPmResultsYesNoWarningModal").modal("show");
+        } else {
+            this.warningMessage = message;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
         }
     }
 
-    handleFailedValidation(message, warningLangValue) {
-        let failedValueString = message.split("=")[1];
-        let errorMessage = "";
-        errorMessage = warningLangValue;
-        errorMessage = errorMessage.replace("%1%", failedValueString);
-        this.warningMessage = errorMessage;
-        angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-    }
+    // handleFailedValidation(message, warningLangValue) {
+    //     let failedValueString = message.split("=")[1];
+    //     let errorMessage = "";
+    //     errorMessage = warningLangValue;
+    //     errorMessage = errorMessage.replace("%1%", failedValueString);
+    //     this.warningMessage = errorMessage;
+    //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+    // }
 
     warningYesNoClickYes() {
         switch (this.warningYesNoMessage) {
@@ -841,7 +835,6 @@ class GtProcessPmResultsController extends GtResultController {
                 break;
         }
     }
-
 
     warningYesNoClickYes2() {
         // if (this.addingAssociatedWO) {
@@ -912,7 +905,6 @@ class GtProcessPmResultsController extends GtResultController {
                     if (this.focusId == "") {
                         this.focusId = key;
                     }
-
                 } else {
                     this.savedDataWarningMsgs.push(key);
                 }
@@ -942,20 +934,20 @@ class GtProcessPmResultsController extends GtResultController {
     allowGenerateNc() {
         let allowNcCreate = true;
         let haveFail = false;
-        if(this.gtCalResultList) {
-            for(let i = 0; i < this.gtCalResultList.length; i++) {
+        if (this.gtCalResultList) {
+            for (let i = 0; i < this.gtCalResultList.length; i++) {
                 let item = this.gtCalResultList[i];
-                if(item.passFail == 'F') {
+                if (item.passFail == 'F') {
                     haveFail = true;
                 }
             }
         }
-        
+
         if (!this.currentPrevMaintRec || this.currentPrevMaintRec.passOrFail != 'F' || !this.currentPrevMaintRec.passOrFail || !this.domain.gtSelectRow ||
             !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail) {
             allowNcCreate = false;
         }
-        
+
         return allowNcCreate;
     }
 
@@ -974,11 +966,11 @@ class GtProcessPmResultsController extends GtResultController {
 
     getResultsText(calResult) {
         let params = {
-            moduleType: 'GT',
-            businessUnit: calResult.businessUnit,
-            rStatus: 'A',
-            mtsn: calResult.calResultMtsn
-        }
+            "moduleType":   'GT',
+            "businessUnit": calResult.businessUnit,
+            "rStatus":      'A',
+            "mtsn":         calResult.calResultMtsn
+        };
         return this.gtProcessPmResultsService.getMemoText(params).then(data => {
             $log.info("getMemoText result: ", data);
             if (data.message) {
@@ -1007,86 +999,85 @@ class GtProcessPmResultsController extends GtResultController {
 
     generateNcInfo(record) {
         let propertyMap = {
-            ncRecNum: "toolNum",
-            ncPn: "partNumber",
-            ncPnRev: "partRevision",
-            ncSupplier: "vNumber",
-            siteCode: "siteCode",
-            ncContract: "owningContract",
-            ncModelNumber: "modelNum",
-            ncLocation: "location",
-            ncPo: "poNumber",
-            ncLn: "lineNumber",
-            modLinkSn: "gtsn",
-            ncLotQty: "1",
-            ncQtyNc: "1",
-            ncQtyInsp: "1"
-        }
+            "ncRecNum":      "toolNum",
+            "ncPn":          "partNumber",
+            "ncPnRev":       "partRevision",
+            "ncSupplier":    "vNumber",
+            "siteCode":      "siteCode",
+            "ncContract":    "owningContract",
+            "ncModelNumber": "modelNum",
+            "ncLocation":    "location",
+            "ncPo":          "poNumber",
+            "ncLn":          "lineNumber",
+            "modLinkSn":     "gtsn",
+            "ncLotQty":      "1",
+            "ncQtyNc":       "1",
+            "ncQtyInsp":     "1"
+        };
 
         let evaluations = [];
         let promises = [];
-        for(let i = 0; i < this.gtCalResultList.length; i++) {
+        for (let i = 0; i < this.gtCalResultList.length; i++) {
             if (this.gtCalResultList[i].passFail == 'F') {
                 promises.push(this.getResultsText(this.gtCalResultList[i]));
             }
         }
         Promise.all(promises).then( () => {
-            for(let i = 0; i < this.gtCalResultList.length; i++) {
+            for (let i = 0; i < this.gtCalResultList.length; i++) {
                 if (this.gtCalResultList[i].passFail == 'F') {
                     evaluations.push({
-                        letter: this.getLetterFromNumber(i),
-                        defectCode: "",
-                        ncDesc: this.gtCalResultList[i].memoText
+                        "letter":     this.getLetterFromNumber(i),
+                        "defectCode": "",
+                        "ncDesc":     this.gtCalResultList[i].memoText
                     });
                 }
             }
-            if(evaluations.length == 0) {
+            if (evaluations.length == 0) {
                 evaluations.push({
-                    letter: 'A',
-                    defectCode: "",
-                    ncDesc: ""
+                    "letter":     'A',
+                    "defectCode": "",
+                    "ncDesc":     ""
                 });
             }
-            if(evaluations.length == 1) {
+            if (evaluations.length == 1) {
                 evaluations[0].letter = 'A';
             }
 
             let params = {
-                parentRecord: record, //Object from where you want to copy data to NC identification
-                parentLines: evaluations, //Object(s) from where you want to copy data to NC Discrepancy
-                propertyMap: propertyMap, //Map which map properties of two module
-                currentModule: 'GT', //Module in which you are currently in
+                "parentRecord":                record, //Object from where you want to copy data to NC identification
+                "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
+                "propertyMap":                 propertyMap, //Map which map properties of two module
+                "currentModule":               'GT', //Module in which you are currently in
                 //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
-                allowLetterSelect: false, //If you want to create CA using multiple letter then true, else false
-                defaultLine: evaluations[0], //allowLetterSelect is false than set the current line as default line
-                serialList: null,
-                ncDataField: 'ncsn', //ncsn or ncnumber in defaultLine/serialList
-                isSerialized: false,
-                selectLinesNotSerialNumbers: true
-            }
+                "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
+                "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default line
+                "serialList":                  null,
+                "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
+                "isSerialized":                false,
+                "selectLinesNotSerialNumbers": true
+            };
             openLinkedNcCreationPrompt(this, params);
-        });     
+        });
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {
         this.currentPrevMaintRec.ncsn = ncRecord.ncsn;
         this.currentPrevMaintRec.ncnumer = ncRecord.ncnumber;
         this.currentPrevMaintRec.ncStatus = ncRecord.ncStatus;
-        
+
         this.saveOrCompleteCalibration(false);
         this.loadData();
     }
-
 
     openAssetNumberFindFormModal(index) {
         let datagrid = getGridInstance(this.stdToolNumGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
         angular.element('#assetNumberQuery').modal('show');
         let gtData = {
-            gtype: this.userData.gtData.gtype,
-            stockRoom: this.userData.gtData.stockRoom,
-            calStandard: true,
-            readOnly: false
+            "gtype":       this.userData.gtData.gtype,
+            "stockRoom":   this.userData.gtData.stockRoom,
+            "calStandard": true,
+            "readOnly":    false
         };
         openAssetNumberFindForm(this, false, gtData, null);
     }
@@ -1094,14 +1085,13 @@ class GtProcessPmResultsController extends GtResultController {
     openAssetNumberFindFormModalMutiple() {
         angular.element('#assetNumberQuery').modal('show');
         let gtData = {
-            gtype: this.userData.gtData.gtype,
-            stockRoom: this.userData.gtData.stockRoom,
-            calStandard: true,
-            readOnly: false
+            "gtype":       this.userData.gtData.gtype,
+            "stockRoom":   this.userData.gtData.stockRoom,
+            "calStandard": true,
+            "readOnly":    false
         };
         openAssetNumberFindForm(this, true, gtData, null);
     }
-
 
     assetNumberFindFormGridClickOK(dataList, multiSelect) {
         angular.element('#assetNumberQuery').modal('hide');
@@ -1112,12 +1102,11 @@ class GtProcessPmResultsController extends GtResultController {
                     this.warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER_EXIST;
                     this.warningMessage = this.warningMessage.replace("%1%", dataList[i].toolNum);
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-                    break
+                    break;
                 }
                 this.addToolToGridDataSource(dataList[i]);
             }
-        }
-        else if (!multiSelect && dataList) {
+        } else if (!multiSelect && dataList) {
             let existingTools = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
             if (existingTools.includes(dataList[0].toolNum)) {
                 this.warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER_EXIST;
@@ -1134,17 +1123,17 @@ class GtProcessPmResultsController extends GtResultController {
 
     addToolToGridDataSource(record) {
         let row = {
-            gtCalStdUsedPk: 0,
-            gtsn: this.domain.gtSelectRow.gtsn,
-            toolNum: record ? record.toolNum : "",
-            businessUnit: record ? record.businessUnit : this.userData.businessUnit,
-            dateUsed: null,
-            autoLoad: 'F',
-            appliesToInspection: 'F',
-            whoModified: this.userData.loginId,
-            dateModified: null,
-            toolDesc: record ? record.toolNumDesc : ""
-        }
+            "gtCalStdUsedPk":      0,
+            "gtsn":                this.domain.gtSelectRow.gtsn,
+            "toolNum":             record ? record.toolNum : "",
+            "businessUnit":        record ? record.businessUnit : this.userData.businessUnit,
+            "dateUsed":            null,
+            "autoLoad":            'F',
+            "appliesToInspection": 'F',
+            "whoModified":         this.userData.loginId,
+            "dateModified":        null,
+            "toolDesc":            record ? record.toolNumDesc : ""
+        };
         this.stdToolNumGridData.push(row);
         this.toolGridDataModified();
     }
@@ -1180,26 +1169,23 @@ class GtProcessPmResultsController extends GtResultController {
     saveToolGridData() {
         if (this.validateSavingToolData()) {
             let params = {
-                stdToolUsedList: this.stdToolNumGridData,
-                gtsn: this.domain.gtSelectRow.gtsn,
-                businessUnit: this.domain.gtSelectRow.businessUnit,
-                inspType: "PREVENTIVE_MAINTENANCE"
-            }
+                "stdToolUsedList": this.stdToolNumGridData,
+                "gtsn":            this.domain.gtSelectRow.gtsn,
+                "businessUnit":    this.domain.gtSelectRow.businessUnit,
+                "inspType":        "PREVENTIVE_MAINTENANCE"
+            };
             this.gtProcessPmResultsService.saveUpdateDeleteCalibStdTools(params).then(data => {
                 if (data.message && !data.message.includes("STD_TOOL_INVALID_FAILED=") && !data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
                     this.warningMessage = data.message;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-                }
-                else if (data.message && data.message.includes("STD_TOOL_INVALID_FAILED=")) {
+                } else if (data.message && data.message.includes("STD_TOOL_INVALID_FAILED=")) {
                     this.handleFailedValidation(data.message, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM);
-                }
-                else if (data.message && data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
+                } else if (data.message && data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
                     this.handleFailedValidation(data.message, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE);
-                }
-                else {
+                } else {
                     this.getStandardToolNumbers();
                 }
-            })
+            });
         }
     }
 
@@ -1207,7 +1193,7 @@ class GtProcessPmResultsController extends GtResultController {
         if (this.stdToolNumGridData) {
             for (let i = 0; i < this.stdToolNumGridData.length; i++) {
                 if (!this.stdToolNumGridData[i].toolNum) {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI;
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
                     return false;
                 }
@@ -1216,7 +1202,6 @@ class GtProcessPmResultsController extends GtResultController {
         return true;
     }
 
-
     //Maint Scheduling grid
     getMaintScheGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -1224,14 +1209,14 @@ class GtProcessPmResultsController extends GtResultController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -1251,7 +1236,7 @@ class GtProcessPmResultsController extends GtResultController {
         let dataGrid = getGridInstance(this.maintSchedulingContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval") {
-            openMaintenanceDetails(this, selectedRows[0])
+            openMaintenanceDetails(this, selectedRows[0]);
         }
     }
 
@@ -1260,7 +1245,6 @@ class GtProcessPmResultsController extends GtResultController {
         this.currentPrevMaintRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
-
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
@@ -1287,7 +1271,6 @@ class GtProcessPmResultsController extends GtResultController {
         }
         return doLogout;
     }
-
 }
 
 export default GtProcessPmResultsController;

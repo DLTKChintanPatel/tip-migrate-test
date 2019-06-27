@@ -1,4 +1,4 @@
-// LINT_TAG FFC6C0E7FD707C5410357B7E13769659F5A8259C2C8CD2B851A4F7BBBC39C9A2
+// LINT_TAG 20F170A9D5AA04780A451B16DD1DFE55CF24E2C5B4A129224D52A15FC38A20A8
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -54,6 +54,7 @@ class GtProcessListController extends GtProcessController {
         });
 
         this.gtProcessGridConfig = this.getGridConfig(this);
+        this.userData = this.dataService.getUser().getUserData();
 
         $log.info("gtProcessListController userData: ", this.userData);
 
