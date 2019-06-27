@@ -3,9 +3,8 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 /**
  *
@@ -15,6 +14,7 @@ public class WorkOrderOperationResponseDTO extends BaseDTO {
     
     private String workOrder;
     private String operationCode;
+    private String businessUnit;
     private long stepOrder;
     private long stepOrderSub;
 
@@ -48,6 +48,14 @@ public class WorkOrderOperationResponseDTO extends BaseDTO {
 
     public void setStepOrderSub(long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     

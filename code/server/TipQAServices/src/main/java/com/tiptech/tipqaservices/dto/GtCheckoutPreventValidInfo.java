@@ -1,4 +1,4 @@
-// LINT_TAG 26BCDBB7AB79FBC288DF6F6CCA74F2F449C237BC53E6C0E703D4E76AEE082CCC
+// LINT_TAG 696BC2D864DEA0E9A51113341BBD9F26AD3094053D8ABB864249613F75FCB37F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,9 @@ public class GtCheckoutPreventValidInfo {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date pmDueDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newCalibDueDate;
 
     public String getFailureType() {
         return failureType;
@@ -128,6 +131,14 @@ public class GtCheckoutPreventValidInfo {
 
     public void setPmDueDate(Date pmDueDate) {
         this.pmDueDate = pmDueDate;
+    }
+
+    public Date getNewCalibDueDate() {
+        return newCalibDueDate;
+    }
+
+    public void setNewCalibDueDate(Date newCalibDueDate) {
+        this.newCalibDueDate = newCalibDueDate;
     }
     
     

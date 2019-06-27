@@ -1,4 +1,4 @@
-// LINT_TAG 7B53988FB48F2E952943471BB3223A9F34E5C618D1C900CA932A02CA4BF3E185
+// LINT_TAG 5767A1194634B020DD95F412735C2296841341B375A6126EF67A9AB6F3CBB351
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
+import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
@@ -280,6 +281,12 @@ public class ValidationService {
     
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
+    
+    @Autowired
+    private GageAndToolService gageAndToolService;
+    
+    @Autowired
+    private GtStatusDAO gtStatusDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -799,7 +806,7 @@ public class ValidationService {
 
     public String validateSkillLevel(List<GSkillsToEmp> userSkills, String expectedSkill) {
         String response = "";
-        if(StringUtils.isNotEmpty(expectedSkill)) {
+        if(!isNullorEmpty(expectedSkill)) {
             Optional<GSkillsToEmp> optional = userSkills.stream()
                     .filter(x -> expectedSkill.equalsIgnoreCase(x.getSkillLevel())).findFirst();
             if(!optional.isPresent()) {
@@ -2545,8 +2552,56 @@ public class ValidationService {
         
         isToolValid = this.validPartialTestStationCheck(gtMaster, gtType, listOfFailedTools) && isToolValid;
         
+        isToolValid = !this.isDisplayMessageOnDateNextDueRecal(gtMaster, gtType, trasnactionType, listOfFailedTools, buList, currentDate) && isToolValid;
+        
         return isToolValid;
            
+    }
+    
+    private boolean isDisplayMessageOnDateNextDueRecal(GtMaster gtMaster, GtType gtType, Enum transactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools, List<String> businessUnits, Date currentDate){
+        boolean isDisplayMessage = false;
+        boolean reCalcCalibDueDateFromGtMaster = "T".equals(gtMaster.getRecalcCalDue());
+        GtStatus gtStatusCode= null;
+        String statusCode = "";
+        if(reCalcCalibDueDateFromGtMaster && "T".equals(gtType.getCalDueOnRecalcStatus())){
+            switch(transactionType.toString()){
+                case "CHECK_OUT_EMPLOYEE":
+                    gtStatusCode = gtStatusDAO.getAssetStatus("OE", "A", businessUnits);
+                    isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp());
+                    statusCode = "OE";
+                    break;
+                case "CHECK_OUT_SUPPLIER":
+                    gtStatusCode = gtStatusDAO.getAssetStatus("OS", "A", businessUnits);
+                    isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueChkOutSup());
+                    statusCode = "OS";
+                    break;
+                case "CHECK_OUT_TRANSFER":
+                    gtStatusCode = gtStatusDAO.getAssetStatus("TO", "A", businessUnits);
+                    isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueTransOut());
+                    statusCode = "TO";
+                    break;
+                case "CHECK_OUT_CUSTOMER":
+                    isDisplayMessage = false;
+                    break;
+                default:
+                    break;
+            }
+            
+            if(isDisplayMessage){
+                GtCheckoutPreventValidInfo failedToolInfo =  new GtCheckoutPreventValidInfo();
+                failedToolInfo.setToolNum(gtMaster.getToolNum());
+                failedToolInfo.setFailureType("M");
+                failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                failedToolInfo.setAssetStatus(statusCode);
+                failedToolInfo.setCalibDueDate(gtMaster.getCalDueDate());
+                failedToolInfo.setNewCalibDueDate(gageAndToolService.reCalculateCalibDueDate(currentDate, gtMaster));
+                failedToolInfo.setFailureInfo("NEXT_DUE_DATE_RECALCULATED_MESSAGE");
+                listOfFailedTools.add(failedToolInfo);
+            }
+        }
+
+        return isDisplayMessage;
+        
     }
     
     private boolean validCalibratonDueDate(GtMaster gtMaster, GtType gtType, Enum trasnactionType, Date currentDate, List<String> buList , List<GtCheckoutPreventValidInfo> listOfFailedTools){
@@ -2655,26 +2710,29 @@ public class ValidationService {
     }
     
     private boolean validSkillLevel(GtMaster gtMaster, String reqEmp, List<GtCheckoutPreventValidInfo> listOfFailedTools ){
-        String response = validateSkillLevel(
-                    userDAO.getGSkillsToEmpList(reqEmp,
-                            gtMaster.getBusinessUnit()),
-                    gtMaster.getSkillLevel());
-        
-        if(!response.isEmpty()){
-            GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
-            failedToolInfo.setToolNum(gtMaster.getToolNum());
-            failedToolInfo.setFailureType("P");
-            failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
-            failedToolInfo.setFailureInfo("DOES_NOT_HAVE_SKILL");
-            failedToolInfo.setSkillLevel(response);
-            listOfFailedTools.add(failedToolInfo);
+        String response = "";
+        if(!isNullorEmpty(reqEmp)){
+            response = validateSkillLevel(
+                        userDAO.getGSkillsToEmpList(reqEmp,
+                                gtMaster.getBusinessUnit()),
+                        gtMaster.getSkillLevel());
+
+            if(!response.isEmpty()){
+                GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+                failedToolInfo.setToolNum(gtMaster.getToolNum());
+                failedToolInfo.setFailureType("P");
+                failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                failedToolInfo.setFailureInfo("DOES_NOT_HAVE_SKILL");
+                failedToolInfo.setSkillLevel(response);
+                listOfFailedTools.add(failedToolInfo);
+            }
         }
         
        return response.isEmpty();
     }
     
     private boolean validPreventTransactionCheckOut(GtMaster gtMaster , List<GtCheckoutPreventValidInfo> listOfFailedTools){
-        Boolean preventCheckout = toolDAO.getPreventTransCheckOut(gtMaster.getToolNum(), gtMaster.getGtStatusCode(), gtMaster.getStockRoom(), gtMaster.getBusinessUnit());
+        Boolean preventCheckout = toolDAO.getPreventTransCheckOut(gtMaster.getToolNum(), gtMaster.getGtype(), gtMaster.getStockRoom(), gtMaster.getBusinessUnit());
         if(!isNull(preventCheckout) && preventCheckout){
             GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
             failedToolInfo.setToolNum(gtMaster.getToolNum());
@@ -2721,9 +2779,11 @@ public class ValidationService {
                 }
                 if(!failureType.isEmpty()){
                     GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
-                    failedToolInfo.setToolNum(gtMasterParent.getToolNum());
+                    failedToolInfo.setToolNum(gtMaster.getToolNum());
+                    failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+                    failedToolInfo.setSubToolNum(gtMasterParent.getToolNum());
                     failedToolInfo.setFailureType(failureType);
-                    failedToolInfo.setToolDesc(gtMasterParent.getToolNumDesc());
+                    failedToolInfo.setSubToolNumDesc(gtMasterParent.getToolNumDesc());
                     failedToolInfo.setFailureInfo("PART_OF_TEST_STATION");
                     listOfFailedTools.add(failedToolInfo);
                     return false;
@@ -2744,7 +2804,7 @@ public class ValidationService {
                for(GtTstStation tstStation: getGtTstStations){
                    GtMaster subToolGtMaster = toolDAO.getToolNumber(tstStation.getSubToolNum(), tstStation.getBusinessUnit());
                    statusSet.add(subToolGtMaster.getGtStatusCode());
-                   subToolmap.put(tstStation.getToolNum(), subToolGtMaster);
+                   subToolmap.put(tstStation.getSubToolNum(), subToolGtMaster);
                }
                if(statusSet.size() > 1){
                    validPartialTrans = false;
@@ -2754,9 +2814,9 @@ public class ValidationService {
                         failedToolInfo.setAssetStatus(gtMaster.getGtStatusCode());
                         failedToolInfo.setFailureType(gtType.getAlwPartialTstStationTrans());
                         failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
-                        failedToolInfo.setSubToolNum(tstStation.getToolNum());
-                        failedToolInfo.setSubToolNumDesc(subToolmap.get(tstStation.getToolNum()).getToolNumDesc());
-                        failedToolInfo.setSubToolStatus(subToolmap.get(tstStation.getToolNum()).getGtStatusCode());
+                        failedToolInfo.setSubToolNum(tstStation.getSubToolNum());
+                        failedToolInfo.setSubToolNumDesc(subToolmap.get(tstStation.getSubToolNum()).getToolNumDesc());
+                        failedToolInfo.setSubToolStatus(subToolmap.get(tstStation.getSubToolNum()).getGtStatusCode());
                         failedToolInfo.setFailureInfo("SUB_TOOLS_NOT_AT_SAME_STATUS");
                         listOfFailedTools.add(failedToolInfo);
                    }

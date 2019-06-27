@@ -1,4 +1,4 @@
-// LINT_TAG 95DD1641F2F2F2C02CDC197543FFAFC9737DB2E9A89C8453A46507CF6C51840E
+// LINT_TAG 5E93D92832754507C50CCC20B4BC56B99458E350BF1288FCBBDC0EBC2CCA66EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,10 @@ public class AgentProcessRequestDTO extends BaseDTO {
     @Override
     public String toString() {
         return "AgentProcessRequestDTO{" + "businessUnit=" + businessUnit + ", mrpType=" + mrpType + ", agentType=" + agentType + '}';
+    }
+
+    public String getKey() {
+        return getBusinessUnit() + getMrpType() + getAgentType();
     }
 
 }

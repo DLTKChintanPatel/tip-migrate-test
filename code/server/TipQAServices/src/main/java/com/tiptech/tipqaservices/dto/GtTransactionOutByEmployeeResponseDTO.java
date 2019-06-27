@@ -1,4 +1,4 @@
-// LINT_TAG 7F4A7BF4236484B7AD6DBC48F091693486CE3771A485F5F4CAC76DD81DFF0639
+// LINT_TAG FE800E4DCDA9D40C94593CEC3E678761BB7A90BBBAD19510C6F83754FA12AC54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import java.util.Map;
 public class GtTransactionOutByEmployeeResponseDTO extends BaseRequestDTO{
     Map<String, String>  failsList;
     private List<GtCheckoutPreventValidInfo> failedToolListForPreventValid;
+    private List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList;
 
     public Map<String, String> getFailsList() {
         return failsList;
@@ -33,6 +34,16 @@ public class GtTransactionOutByEmployeeResponseDTO extends BaseRequestDTO{
     public void setFailedToolListForPreventValid(List<GtCheckoutPreventValidInfo> failedToolListForPreventValid) {
         this.failedToolListForPreventValid = failedToolListForPreventValid;
     }
+
+    public List<CheckOutToolDisplayMessageDTO> getCheckedOutToolMessageList() {
+        return checkedOutToolMessageList;
+    }
+
+    public void setCheckedOutToolMessageList(List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList) {
+        this.checkedOutToolMessageList = checkedOutToolMessageList;
+    }
+
+  
     
 }
 
