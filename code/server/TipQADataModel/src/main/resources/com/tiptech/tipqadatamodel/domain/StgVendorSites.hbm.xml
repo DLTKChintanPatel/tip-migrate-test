@@ -100,6 +100,9 @@
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
     </property>
+    <property name="hostSiteId" type="java.lang.String">
+      <column name="HOST_SITE_ID" length="8"/>
+    </property>
 
   </class>
 </hibernate-mapping>

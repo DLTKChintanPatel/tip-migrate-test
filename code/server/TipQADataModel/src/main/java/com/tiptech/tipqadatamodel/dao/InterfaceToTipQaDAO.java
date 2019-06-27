@@ -517,11 +517,35 @@ public class InterfaceToTipQaDAO {
         return response;
     }
 
+    private GVendorSites getDefaultVendorSite() {
+        GVendorSites gVendorSites = new GVendorSites();
+        gVendorSites.setSiteCode("N/A");
+        gVendorSites.setRStatus("A");
+        gVendorSites.setUseForReports("F");
+        gVendorSites.setCodeUsedForUid("C");
+        gVendorSites.setIacDCageCode("F");
+        gVendorSites.setIacLbAnsiTi220("F");
+        gVendorSites.setIacLdDoDaac("F");
+        gVendorSites.setIacLhEhibcc("F");
+        gVendorSites.setIacUnDuns("F");
+        gVendorSites.setIacEanUcc0("F");
+        gVendorSites.setIacEanUcc1("F");
+        gVendorSites.setIacEanUcc2("F");
+        gVendorSites.setIacEanUcc3("F");
+        gVendorSites.setIacEanUcc4("F");
+        gVendorSites.setIacEanUcc5("F");
+        gVendorSites.setIacEanUcc6("F");
+        gVendorSites.setIacEanUcc7("F");
+        gVendorSites.setIacEanUcc8("F");
+        gVendorSites.setIacEanUcc9("F");
+        return gVendorSites;
+    }
+
     public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(businessUnit);
-
+        String ASBSC = gBusinessUnit.getActivateSupplierBySiteCode();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
@@ -546,9 +570,11 @@ public class InterfaceToTipQaDAO {
                         gVendor.setAttachmentGrp(0);
                         gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
                         gVendor.setAppliesToFracas("F");
-                        gVendor.setFromHost("T");
+                        gVendor.setFromHost("F");
                         gVendor.setToolMfgOnly("F");
                         gVendor.setSupplierStatus("U");
+                        gVendor.setSubtierType("P");
+
 
                     } else {
                         String[] defaultProperties = {"subtierType", "supplierStatus"};
@@ -565,6 +591,19 @@ public class InterfaceToTipQaDAO {
                     copyProperties(stgVendor, gVendor, propertiesToSkip);
 
                     Boolean saveResult = gVendorDAO.updateSmRecord(gVendor);
+
+                    if(saveResult && newRecord  && "F".equals(ASBSC) ) {
+                        GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), "N/A");
+                        if(Objects.isNull(gVendorSites)) {
+                            gVendorSites = getDefaultVendorSite();
+                            gVendorSitesDAO.updateSmRecord(gVendorSites);
+                        }
+
+                        /*
+                                @TODO SUPPLIER?
+                         */
+
+                    }
 
                     stgVendor.setrStatus(saveResult ? "C" : "E");
                     stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo);
@@ -627,12 +666,13 @@ public class InterfaceToTipQaDAO {
                             srStatChange.setCReason("Vendor Address Change");
                             supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange);
                         }
-
                     }
 
                     copyProperties(sites, vendorSites, propertiesToSkip);
 
+
                     Boolean saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
+
 
                     sites.setrStatus(saveResult ? "C" : "E");
                     stgVendorDAO.saveVendorSites(sites, false, logId, agentInfo);
