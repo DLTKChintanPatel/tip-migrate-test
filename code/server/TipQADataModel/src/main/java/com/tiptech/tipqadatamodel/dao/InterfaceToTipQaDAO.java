@@ -1,4 +1,4 @@
-// LINT_TAG 53D9CDC99F9749914ACAF7CDF0CF71BF66665291284D78ADE3797186AC47C290
+// LINT_TAG 82FBA484ED9FF29C2EFB93275D4CCFA069A7D58228A2D550D0D89A18AEC84BEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -639,7 +639,7 @@ public class InterfaceToTipQaDAO {
                             
                             if (!Objects.isNull(stgWoPickList.getSerialNumber()) && !Objects.isNull(stgWoPickList.getComponent())) {
                                 // get single heatcode
-                                GWorkOrdersPickList serializedResult = stgWoPickListDAO.getSerializedHeatCode("", stgWoPickList.getSerialNumber(), businessUnit);
+                                GWorkOrdersPickList serializedResult = stgWoPickListDAO.getSerializedHeatCode(stgWoPickList.getComponent(), stgWoPickList.getSerialNumber(), businessUnit);
                                 if (!Objects.isNull(serializedResult)) {
                                     gWoPickList.setHeatCode(serializedResult.getHeatCode());
                                 }
@@ -647,7 +647,7 @@ public class InterfaceToTipQaDAO {
                                 saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo);
                             } else if (!Objects.isNull(stgWoPickList.getBatchLotCode()) ) {
                                 // get Lot Controlled headCodes
-                                List<GWorkOrdersPickList> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode("", stgWoPickList.getBatchLotCode(), businessUnit);
+                                List<GWorkOrdersPickList> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
                                 
                                 BigDecimal seqNo =  gWoPickList.getPicklistSeqNo();
                                 BigDecimal increment = new BigDecimal("0.001");

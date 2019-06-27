@@ -1,4 +1,4 @@
-// LINT_TAG 878AEC8456B411B23C670809A2265A652369BCB08925B6610A7B9F61B1128A2C
+// LINT_TAG 1C339CC761FDB964708E2F7872B7B47A76A7677115FC2A35E18105E74A2E1DE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -422,7 +422,7 @@ public class InterfaceOracleToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
-            String organizationID = agentOptions.organizationID;
+            String organizationID = agentOptions.attachmentOrganization;
             String[] orgIds = organizationID.split(";");
 
             Date lastRan = null;
@@ -433,7 +433,7 @@ public class InterfaceOracleToTipQaDAO {
             sql.append("select * from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
 
-            if (!agentOptions.organizationID.isEmpty()) {
+            if (!agentOptions.attachmentOrganization.isEmpty()) {
                 sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
             }
 
@@ -449,7 +449,7 @@ public class InterfaceOracleToTipQaDAO {
             StringBuilder projectSql = new StringBuilder(1024);
             sql.append("select PROJECT from TIPQA_CONTRACT_V ");
             sql.append("where PROJECT_ID = :projectId ");
-            if (!agentOptions.organizationID.isEmpty()) {
+            if (!agentOptions.attachmentOrganization.isEmpty()) {
                 sql.append("and ORGANIZATION_ID in (:orgIds) ");
             }
             
@@ -464,7 +464,7 @@ public class InterfaceOracleToTipQaDAO {
                     SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
                     SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
 
-                    if (!agentOptions.organizationID.isEmpty()) {
+                    if (!agentOptions.attachmentOrganization.isEmpty()) {
                         query.setParameterList("orgIds", orgIds);
                     }
 
@@ -548,7 +548,7 @@ public class InterfaceOracleToTipQaDAO {
                 sql.append("select * from TIPQA_WO_PICK_LIST_V ");
                 sql.append("WHERE 1=1 ");
 
-                if (!agentOptions.organizationID.isEmpty()) {
+                if (!agentOptions.attachmentOrganization.isEmpty()) {
                     sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
                 }
                 if (!isNull(lastRan)) {
@@ -563,7 +563,7 @@ public class InterfaceOracleToTipQaDAO {
                     try {
                         SQLQuery query = session.createSQLQuery(sql.toString());
 
-                        if (!agentOptions.organizationID.isEmpty()) {
+                        if (!agentOptions.attachmentOrganization.isEmpty()) {
                             query.setParameterList("orgIds", orgIds);
                         }
                         if (!isNull(lastRan)) {
