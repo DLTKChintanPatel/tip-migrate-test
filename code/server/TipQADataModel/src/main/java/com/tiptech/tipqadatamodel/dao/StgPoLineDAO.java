@@ -197,7 +197,7 @@ public class StgPoLineDAO {
             throw e;
         }
         finally {
-            session.clear();
+            session.close();
         }
         return  response;
     }

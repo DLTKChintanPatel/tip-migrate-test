@@ -1182,6 +1182,25 @@ public class InterfaceOracleToTipQaDAO {
         return  text1.toString() + " " + text2.toString();
     }
 
+    private String getPoLineAttachmentSql(String viewName,  OracleToQAOptions agentOptions, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select * from ");
+        sql.append(viewName);
+        sql.append(" where upper(USAGE_TYPE) in ( :categorySetName ) ");
+        sql.append("and ( upper(ORG_ID) in ( :orgIds ) or upper(ORG_ID) in ( :operatingUnits ) ) ");
+        if (!isNull(lastRan)) {
+            sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+        }
+        if (!agentOptions.attachmentCategories.isEmpty()) {
+            sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
+        }
+        if (!agentOptions.attachmentTitleFilter.isEmpty()) {
+            sql.append("and upper(ATTACHMENT_TITLE) like %:attachmentTitle% ");
+        }
+        return  sql.toString();
+
+    }
+
     public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
             throws Exception {
 
@@ -1424,22 +1443,6 @@ public class InterfaceOracleToTipQaDAO {
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PO_LINE_CLAUSE");
             lastRan = hostDateObj.getDateModified();
-
-            sql = new StringBuilder(1024);
-            sql.append("select * from TIPQA_PO_ATTACHMENTS_V ");
-            sql.append("where upper(USAGE_TYPE) in ( :categorySetName ) ");
-            sql.append("and ( upper(ORG_ID) in ( :orgIds ) or upper(ORG_ID) in ( :operatingUnits ) ) ");
-            if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
-            }
-            if (!agentOptions.attachmentCategories.isEmpty()) {
-                sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
-            }
-            if (!agentOptions.attachmentTitleFilter.isEmpty()) {
-                sql.append("and upper(ATTACHMENT_TITLE) like %:attachmentTitle%");
-            }
-
-
             hostRecordDate = null;
             currentDate = null;
 
@@ -1451,11 +1454,14 @@ public class InterfaceOracleToTipQaDAO {
                     SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
                     BigDecimal totalViews = (BigDecimal) deletionCheckQuery.uniqueResult();
 
+                    String attachmentSql = getPoLineAttachmentSql("TIPQA_PO_ATTACHMENTS_V", agentOptions, lastRan);
+
                     if (totalViews.longValue() > 0) {
-                        sql.append(" union select * from TIPQA_PO_ATTACHMENTS_DV");
+                        attachmentSql += " union all "+ getPoLineAttachmentSql("TIPQA_PO_ATTACHMENTS_DV", agentOptions, lastRan);
+
                     }
 
-                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    SQLQuery query = session.createSQLQuery(attachmentSql);
                     if(!isNull(agentOptions.activateAttachments) &&  !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                         query.setParameter("categorySetName", agentOptions.attachmentUsageType);
                     } else {
@@ -1500,7 +1506,7 @@ public class InterfaceOracleToTipQaDAO {
                         }
 
 
-                        String clauseDes = (String) queryResults[23] + (String) queryResults[22];
+                        String clauseDes = concatObject (  queryResults[23] , queryResults[22]);
                         String transType = queryResults[1].toString();
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line Item Clause record: " + clauseCode);
 
@@ -1547,6 +1553,7 @@ public class InterfaceOracleToTipQaDAO {
         }
         return response;
     }
+
     public Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId)
             throws  Exception {
         Boolean response = false;
@@ -1585,7 +1592,7 @@ public class InterfaceOracleToTipQaDAO {
                     BigDecimal totalViews = (BigDecimal) deletionCheckQuery.uniqueResult();
 
                     if(totalViews.longValue() > 0) {
-                        sql.append(" union select * from TIPQA_ROUTING_DV");
+                        sql.append(" union all select * from TIPQA_ROUTING_DV");
                     }
                     
                     SQLQuery query = session.createSQLQuery(sql.toString());
