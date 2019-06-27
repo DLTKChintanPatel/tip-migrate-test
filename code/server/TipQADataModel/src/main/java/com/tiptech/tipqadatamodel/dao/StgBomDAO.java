@@ -255,7 +255,7 @@ public class StgBomDAO {
         }
 
         stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgBomLower.setLlOrder(llOrder.longValue());
+        stgBomLower.setLlOrder(llOrder);
         stgBomLower.setLlPartNumber((String) queryResult[13]);
         stgBomLower.setLlPartRev((String) queryResult[15]);
         stgBomLower.setLlComponentFindNumber(queryResult[16] == null ? null: queryResult[16].toString());

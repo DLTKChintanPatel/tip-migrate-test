@@ -13,7 +13,7 @@
     <property name="bomUpperId" type="long">
       <column name="BOM_UPPER_ID" precision="10" scale="0" not-null="true"/>
     </property>
-    <property name="llOrder" type="long">
+    <property name="llOrder" type="big_decimal">
       <column name="LL_ORDER" precision="13" scale="6" not-null="true"/>
     </property>
     <property name="businessUnit" type="string">

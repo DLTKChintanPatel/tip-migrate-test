@@ -1,12 +1,13 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class StgBomLower extends StgBase {
     private long bomLowerId;
     private long bomUpperId;
-    private long llOrder;
+    private BigDecimal llOrder;
     private String businessUnit;
     private String rStatus;
     private String transType;
@@ -59,11 +60,11 @@ public class StgBomLower extends StgBase {
         this.bomUpperId = bomUpperId;
     }
 
-    public long getLlOrder() {
+    public BigDecimal getLlOrder() {
         return llOrder;
     }
 
-    public void setLlOrder(long llOrder) {
+    public void setLlOrder(BigDecimal llOrder) {
         this.llOrder = llOrder;
     }
 
