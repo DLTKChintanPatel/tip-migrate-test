@@ -1,11 +1,11 @@
-// LINT_TAG 9AA38C8926551B1C443F93F1C13631D4F1ED0CA5D704C46526C214D3B147CADC
+// LINT_TAG A63F1AD0B3BC5CA7C019EC3C683374CD93969DE76695E4F1E26D524A3F0B8EF
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
-import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller'
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class LoginIdDetailsController extends LoginIdController {
     constructor(loginIdDetailsService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -19,13 +19,12 @@ class LoginIdDetailsController extends LoginIdController {
         this.loginIdCountryCodeListGenericName = this.enums.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
         this.isScreenReadOnly = false;
         this.setMenuItemAccess("ACtsFormView319");
-        if(!this.domain.isScreenReadOnly){
-            if(this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0){
+        if (!this.domain.isScreenReadOnly) {
+            if (this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0) {
                 this.isScreenReadOnly = false;
                 this.domain.isScreenReadOnly = true;
             }
-        }
-        else{
+        } else {
             this.isScreenReadOnly = true;
         }
         this.initAttachmentBars();
@@ -33,7 +32,7 @@ class LoginIdDetailsController extends LoginIdController {
         if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
-        this.refreshData()
+        this.refreshData();
         var self = this;
         this.loginIdCountryCodeGridCanEdit = false;
 
@@ -64,7 +63,6 @@ class LoginIdDetailsController extends LoginIdController {
                 self.springlogout();
             }
         });
-
     }
 
     refreshDigitalSignature(self) {
@@ -74,25 +72,23 @@ class LoginIdDetailsController extends LoginIdController {
 
     initAttachmentBars() {
         this.domain.digitalSignatureAttachmentSettings = {
-            "isViewOnly": false,
-            "moduleType": "AC",
-            "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": true,
+            "isViewOnly":             false,
+            "moduleType":             "AC",
+            "canInsertAttachment":    true,
+            "maxAttachmentSize":      0,
+            "allowProprietary":       false,
+            "canShowProprietary":     false,
+            "businessUnit":           "",
+            "attachmentGrp":          0,
+            "viewingDoc":             true,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes": ["png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG"],
-            "invalidFileMessage": this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "invalidFileMessage":     this.vari[0].PLEASE_SELECT_VALID_IMAGE_FILE
         };
 
         this.setupAttachBars(this.domain.digitalSignatureAttachmentSettings);
-        if(this.domain.currentSelectedLoginIdDetail.loginid != null && this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
-            //As we are saving digital signature attachment grp id in AC_IDS table so we need to
-            //use default business unit to upload and fetch image
-            this.domain.digitalSignatureAttachmentSettings.businessUnit = this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+        if (this.domain.currentSelectedLoginIdDetail.loginid != null && this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
+            this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
             this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
         }
         this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
@@ -116,7 +112,6 @@ class LoginIdDetailsController extends LoginIdController {
 
     refreshData() {
         this.loginIdCountryCodeGridConfig = this.getCountryCodeGridConfig(this);
-
     }
 
     getCountryCodeGridConfig(self) {
@@ -126,16 +121,16 @@ class LoginIdDetailsController extends LoginIdController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        }
+            "enabled": true
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
-        gridConfig.height = 245
+            "mode": 'infinite'
+        };
+        gridConfig.height = 245;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
-        }
+        };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -148,17 +143,17 @@ class LoginIdDetailsController extends LoginIdController {
 
         gridConfig.onRowUpdated = (e) =>{
             this.countryCodeDataChanged();
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdCountryCodeListGridContainer, self.loginIdCountryCodeListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.loginIdCountryCodeListGridContainer, self.loginIdCountryCodeListGenericName, self.loginIdCountryCodeGridConfig, self.vari[0], self.qyeryButton);
-        }
+        };
 
         return gridConfig;
     }
 
-    openModifyPassword(){
+    openModifyPassword() {
         this.parentScope.modifyPasswordOpen();
     }
 
@@ -171,8 +166,8 @@ class LoginIdDetailsController extends LoginIdController {
             this.loginIdCountryCodeAuditTrailGridData = [];
             this.qyeryButton = false;
             let params = {
-                loginid: this.domain.currentSelectedLoginIdDetail.loginid
-            }
+                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+            };
             angular.element("#loginIdCountryCodeAuditTrailModal").modal("show");
             this.loginIdDetailsService.getLoginIdCountryCodeAuditTrail(params).then(data => {
                 if (data.message) {
@@ -187,7 +182,7 @@ class LoginIdDetailsController extends LoginIdController {
                         self.loginIdCountryCodeAuditTrailGridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -200,8 +195,8 @@ class LoginIdDetailsController extends LoginIdController {
             this.loginIdAuditTrailGridData = [];
             this.qyeryButton = false;
             let params = {
-                loginid: this.domain.currentSelectedLoginIdDetail.loginid
-            }
+                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+            };
             angular.element("#loginIdAuditTrailModal").modal("show");
             this.loginIdDetailsService.getLoginIdAuditTrail(params).then(data => {
                 if (data.message) {
@@ -216,7 +211,7 @@ class LoginIdDetailsController extends LoginIdController {
                         self.loginIdAuditTrailGridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -275,7 +270,7 @@ class LoginIdDetailsController extends LoginIdController {
         let message = this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION ? this.vari[0].CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION : 'CLEAR_FAILED_LOGIN_COUNT_CONFIRMATION';
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clearFailedLoginCount();
                 }
             });
@@ -283,8 +278,8 @@ class LoginIdDetailsController extends LoginIdController {
 
     clearFailedLoginCount() {
         let params = {
-            loginid: this.domain.currentSelectedLoginIdDetail.loginid
-        }
+            "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+        };
         let self = this;
         this.loginIdDetailsService.clearFailedLoginCount(params).then(data => {
             if (data.success) {
@@ -293,7 +288,7 @@ class LoginIdDetailsController extends LoginIdController {
                 let warningMessage = data.message;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
-        })
+        });
     }
 
     getCountryCodeAuditTrailGridConfig(self) {
@@ -364,10 +359,10 @@ class LoginIdDetailsController extends LoginIdController {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
-                "drilldownType": type
+                "businessUnit":   this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params)
+            showInfoDrilldown(this, caption, params);
         }
     }
 }

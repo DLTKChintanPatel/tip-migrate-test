@@ -1,4 +1,4 @@
-// LINT_TAG B6D64555F4AA0556BA85381E870C643B56F955A21540E41F920C3BBDAEC8A212
+// LINT_TAG 3AD3D820614AB0A8D17747F1F25029443EAC346B68F2ED09E236C7DB0FEBDDDF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,24 +16,25 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
+import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 
 let auditResult = angular.module('auditResult', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer', 'datasegmentfindform','tipqauicomponent', 'zoommemoform', 'infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'adminuidrawer', 'datasegmentfindform', 'tipqauicomponent', 'zoommemoform', 'infodrilldownform', MemoTextFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.auditprocess.auditresult', {
-                url: '/auditresult',
-                params:{
-                    amIdentificationParams: null,
-                    caParams : null
+                "url":    '/auditresult',
+                "params": {
+                    "amIdentificationParams": null,
+                    "caParams":               null
                 },
-                template: '<auditresult></auditresult>'
+                "template": '<auditresult></auditresult>'
             });
     })
-.directive('auditresult', auditResultComponent)
-.factory('auditResultService', auditResultService.factory);
+    .directive('auditresult', auditResultComponent)
+    .factory('auditResultService', auditResultService.factory);
 
 export default auditResult;

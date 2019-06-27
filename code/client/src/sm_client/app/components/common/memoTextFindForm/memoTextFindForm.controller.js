@@ -1,4 +1,4 @@
-// LINT_TAG 9E22286AB841ECC509DF4F96B7FD20115A05A8F771A282CA4093A2FA03F407E2
+// LINT_TAG 23D90CC3EEBBA487074609B883B692210AD322EDC34C20A44505585A30418062
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,26 +8,26 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 var parentScope = {};
 var moduleType;
 var memoFindFormAttachSettings = {
-    isViewOnly: true,
-    moduleType: "G",
-    canInsertAttachment: false,
-    maxAttachmentSize: 0,
-    allowProprietary: false,
-    canShowProprietary: false,
-    businessUnit: "",
-    attachmentGrp: 0,
-    viewingDoc: false
-}
+    "isViewOnly":          true,
+    "moduleType":          "G",
+    "canInsertAttachment": false,
+    "maxAttachmentSize":   0,
+    "allowProprietary":    false,
+    "canShowProprietary":  false,
+    "businessUnit":        "",
+    "attachmentGrp":       0,
+    "viewingDoc":          false
+};
 
 // [ APPLIES_TO_AM_CRITERIA , APPLIES_TO_AM_RESULT , APPLIES_TO_CH_CAUSE , APPLIES_TO_CH_CLOSE , APPLIES_TO_CH_COMPLAINT , APPLIES_TO_CH_EVAL ]
 // [ APPLIES_TO_CH_PRODUCT , APPLIES_TO_GT_CRITERIA , APPLIES_TO_GT_RESULT , APPLIES_TO_IP_CRITERIA , APPLIES_TO_IP_FAI_SCOPE , APPLIES_TO_IP_RESULT ]
 // [ APPLIES_TO_RI_CRITERIA , APPLIES_TO_RI_RESULT , APPLIES_TO_SN_TEST_INSP ]
 
-class MemoTextFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class MemoTextFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'memoTextFindForm';
-        this.dataService = dataService
-        this.memoTextListGridContainer = 'memoTextListGridContainer'
+        this.dataService = dataService;
+        this.memoTextListGridContainer = 'memoTextListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.memoFindFormAttachSettings = memoFindFormAttachSettings;
@@ -36,154 +36,150 @@ class MemoTextFindFormController{
         var self = this;
 
         this.memoElement = {
-            "id": "tamemo",
+            "id":         "tamemo",
             "isReadOnly": false,
             "dataSource": self,
-            "bindValue": "memoTextTextArea"
+            "bindValue":  "memoTextTextArea"
+        };
     }
-    }
-    
-    initialize(){
+
+    initialize() {
         this.memoTextListGridConfig = this.getMemoTextListGridConfig();
         this.memoTextListGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findMemoText(){
+    findMemoText() {
         this.memoTextListGridData = [];
-        let params ={
-            description:this.findForm.description,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "description":  this.findForm.description,
+            "businessUnit": this.userData.businessUnit
+        };
         //memo text related to module AM
-        if(parentScope.name == 'auditIdentification'){
+        if (parentScope.name == 'auditIdentification') {
             this.dataService.findMemoTextListAM(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessMemo').modal('show');
-                }
-                else{
+                } else {
                     this.memoTextListGridData = data.data.objectiveComments;
                     angular.element('#mtffresult').trigger('click');
                 }
             });
-        }else if(moduleType){
+        } else if (moduleType) {
             params.moduleType = moduleType;
             this.dataService.findStandardText(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessMemo').modal('show');
-                }
-                else{
+                } else {
                     this.memoTextListGridData = data.data.objectiveComments;
                     angular.element('#mtffresult').trigger('click');
                 }
             });
         }
-
     }
 
-    getMemoTextListGridConfig(){
+    getMemoTextListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getMemoTextListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 250
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 250;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.memoTextListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.memoTextRowData = e.component.getSelectedRowsData(0)[0];
-                if(this.memoTextRowData){
+                if (this.memoTextRowData) {
                     this.getMemoText();
-                }  
-            }   
-        }
+                }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.memoTextRowData = e.data;
             this.getMemoText();
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getMemoText(){
+    getMemoText() {
         let params = {
-            businessUnit: this.memoTextRowData.businessUnit,
-            rStatus: "A",
-        }
+            "businessUnit": this.memoTextRowData.businessUnit,
+            "rStatus":      "A",
+        };
         //Memo Text related to module AM
-        if(parentScope.name == 'auditIdentification'){
+        if (parentScope.name == 'auditIdentification') {
             params.moduleType = "AM";
-            params.mtsn =   this.memoTextRowData.objCommentMtsn;       
-        }else if(moduleType){
+            params.mtsn =   this.memoTextRowData.objCommentMtsn;
+        } else if (moduleType) {
             params.moduleType = "G";
             params.mtsn = this.memoTextRowData.standardTextMtsn;
         }
         this.dataService.getMemoText(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessMemo').modal('show');
-            }
-            else{
+            } else {
                 this.memoTextTextArea = data.data.text;
                 this.memoFindFormAttachSettings.attachmentGrp = this.memoTextRowData.attachmentGrp;
             }
         });
     }
 
-    getMemoTextListGridColumns(lang){
+    getMemoTextListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-        ]
+        ];
 
         return columns;
     }
 
-    memoTextGridClickOK(){
-        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea, this.memoFindFormAttachSettings.attachmentGrp);  
+    memoTextGridClickOK() {
+        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea, this.memoFindFormAttachSettings.attachmentGrp);
     }
 
-    memoTextGridClickCancel(){
+    memoTextGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.memoTextRowData = {}
-    }    
+    clearFields() {
+        this.findForm = {};
+        this.memoTextRowData = {};
+    }
 
     openZoomMemoForm(element) {
         this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show")
+        angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
     }
 }
 
-export function openMemoTextFindForm(pageScope,type){
+export function openMemoTextFindForm(pageScope, type) {
     angular.element('#mtffquery').trigger('click');
     parentScope = pageScope;
     moduleType = type;

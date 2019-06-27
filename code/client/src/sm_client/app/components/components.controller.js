@@ -1,4 +1,4 @@
-// LINT_TAG F8FADB41DF04E99D146970B453C7F7C4140F71B73261A28EADDFBC42968858BF
+// LINT_TAG 7001A7165A6A90DC4A22705E242E54592C90B01B190D605E372881FF7D3609AA
 /**
  * Base controller class
  */
@@ -982,6 +982,31 @@ class ComponentController {
             let amOrPm = hours >= 12 ? ' pm' : ' am';
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
+    //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
+    dateToFrmtDateDetailedWithoutAmPm(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes );
             return frmtDate;
         } else {
             return null;
