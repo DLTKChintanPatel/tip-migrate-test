@@ -1,4 +1,4 @@
-// LINT_TAG 78FF34EC451F887CC0DC5E6A4901E27F29F7E79439844B4E9CE910EF59BF8418
+// LINT_TAG 177B168E15A4CF37890B7FE75D02749193EE40B5E71344D2940CE6105EF3632C
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
+import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
@@ -34,6 +35,8 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
@@ -179,8 +182,11 @@ public class OperationCodeService {
                                     request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 }
                                 GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
-                                operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent);
+                                operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
                                 response.setOperationRecord(request.getOperationRecord());                                
+                                response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
+                                    request.getOperationRecord().getRevision(), 
+                                    request.getOperationRecord().getBusinessUnit()));
                             }
                         }
                         else{
@@ -198,8 +204,11 @@ public class OperationCodeService {
                             if(isNull(request.getOperationRecord().getPlanRevision())){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                             }
-                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, null);
+                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, null, request.getRequiredToolsList());
                             response.setOperationRecord(request.getOperationRecord());
+                            response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
+                                    request.getOperationRecord().getRevision(), 
+                                    request.getOperationRecord().getBusinessUnit()));
                         }
                         else{
                             response.setMessage("DUPLICATE_OPERATION_CODE");
@@ -398,7 +407,7 @@ public class OperationCodeService {
             newOperationRecord.setPlanNumber(request.getNewPlanNumber());
             newOperationRecord.setPlanRevision(request.getNewPlanRevision());
             newOperationRecord.setPlanApprovalStatus(request.getNewPlanApprovalStatus());
-            operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null);
+            operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null, null);
 
             SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
             operationRelationDataRequest.setOperationRecord(newOperationRecord);
@@ -506,6 +515,14 @@ public class OperationCodeService {
     public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         criteriaDAO.deleteOperationCodeToCommonCriteria( request );
+        return response;
+    }
+    
+    public OpCriteriaReqToolListResponseDTO getOpCriteriaReqToolList(OpCriteriaReqToolListRequestDTO request){
+        OpCriteriaReqToolListResponseDTO response = new OpCriteriaReqToolListResponseDTO();
+        List<OpCritRequiredTools> results = operationDAO.getOpCriteriaReqToolList(request.getOperationCode(), 
+                request.getRevision(), request.getBusinessUnit());
+        response.setOpCritRequiredToolList(results);
         return response;
     }
 

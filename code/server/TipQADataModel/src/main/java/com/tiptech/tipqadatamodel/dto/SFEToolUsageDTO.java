@@ -1,3 +1,4 @@
+// LINT_TAG D1E85AB4DB83C3906AE6449C146CCCCFBFDEAA3D67D4A2F5885ECA9F085A1C26
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -24,6 +25,7 @@ public class SFEToolUsageDTO {
     private Long stepOrder;
     private String deptNumber;
     private Long stepOrderSub;
+    private String toolFamily;
 
     public SFEToolUsageDTO(){
         
@@ -147,6 +149,14 @@ public class SFEToolUsageDTO {
 
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getToolFamily() {
+        return toolFamily;
+    }
+
+    public void setToolFamily(String toolFamily) {
+        this.toolFamily = toolFamily;
     }
     
     public boolean validate() throws Exception {

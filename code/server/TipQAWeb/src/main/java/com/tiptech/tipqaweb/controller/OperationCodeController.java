@@ -1,4 +1,4 @@
-// LINT_TAG 52E9C1A9AD95B1A13755C2E2B1DF1944B8AB314ECF47C8EE2FE795D793D0CC62
+// LINT_TAG 97F28D3BE375F8785430B243FC3FEF07D21B85D76D442B74FB1903DDF3DA3066
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
@@ -206,6 +208,22 @@ public class OperationCodeController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "op/getOpCriteriaReqToolList", method = RequestMethod.PUT)
+    public OpCriteriaReqToolListResponseDTO getOpCriteriaReqToolList(@RequestBody OpCriteriaReqToolListRequestDTO request){
+        OpCriteriaReqToolListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = operationCodeService.getOpCriteriaReqToolList(request);
+            }
+        } catch (Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new OpCriteriaReqToolListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 }

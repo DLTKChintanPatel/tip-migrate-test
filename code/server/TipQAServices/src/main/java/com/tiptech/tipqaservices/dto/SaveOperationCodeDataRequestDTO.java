@@ -1,3 +1,4 @@
+// LINT_TAG 449C298059D236D0D962CA60976B6429C1B81B03E175CD8448456AFF36CE2C8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import java.util.List;
@@ -21,6 +23,7 @@ public class SaveOperationCodeDataRequestDTO {
     private GOperation operationRecord;
     private List<OperationSkillRelationDTO> opeartionCodeToSkillLevelList;
     private List<OperationDefectRelationDTO> operationCodeToDefectCodeList;
+    private List<OpCritRequiredTools> requiredToolsList;
 
     public GOperation getOperationRecord() {
         return operationRecord;
@@ -71,4 +74,12 @@ public class SaveOperationCodeDataRequestDTO {
         this.operationCodeToDefectCodeList = operationCodeToDefectCodeList;
     }
 
+    public List<OpCritRequiredTools> getRequiredToolsList() {
+        return requiredToolsList;
+    }
+
+    public void setRequiredToolsList(List<OpCritRequiredTools> requiredToolsList) {
+        this.requiredToolsList = requiredToolsList;
+    }
+    
 }

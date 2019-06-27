@@ -1,4 +1,4 @@
-// LINT_TAG FAB60D9ECEE712582F9779BA0514E0F8A3E78173252E24EF174961FBFA7C3785
+// LINT_TAG C90A88E47A712FAAE22EC96A5920116DD75CB1E89CB9E1341AB18DC96C16B304
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
@@ -35,6 +37,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
@@ -167,6 +171,12 @@ public class WorkOrderService {
     
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
+    
+    @Autowired
+    private SFEToolUsageDAO sfeToolUsageDAO;
+    
+    @Autowired
+    private OperationDAO operationDAO;
 
     private static final String TRUE_FLAG = "T";
 
@@ -194,7 +204,7 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) {
+    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) throws Exception {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), request.getAllowQueryLbu().equals("T"));
@@ -318,6 +328,34 @@ public class WorkOrderService {
             }
 
             previous = item;
+        }
+        
+        response.setSfeToolUsage(new ArrayList<>());
+        response.setRequiredToolsList(new ArrayList<>());
+        for(WorkOrderOperationsResponseDTO item : resultList) {
+            SFEToolUsageRequestDTO req = new SFEToolUsageRequestDTO(item.getOperationCode(), item.getStepOrder(), item.getStepOrderSub(), item.getBusinessUnit(), request.getPartNumber(), item.getWorkOrder(), item.getOpcodeRevision());
+            response.getSfeToolUsage().addAll(sfeToolUsageDAO.getSFEToolUsage(req));
+
+            //Remove duplicate from List
+            List<SFEToolUsageDTO> toolList = new ArrayList<>();
+            boolean unique = true;
+            for(SFEToolUsageDTO tool: response.getSfeToolUsage()){
+                if(toolList.size() < 1){
+                    toolList.add(tool);
+                }
+                for(int i=0; i< toolList.size(); i++){
+                    if(!tool.getToolNum().equals(toolList.get(i).getToolNum())){
+                        unique = true;
+                    }else{
+                        unique = false;
+                    }
+                }
+                if(unique){
+                    toolList.add(tool);
+                }
+            }
+            response.setSfeToolUsage(toolList);
+            response.getRequiredToolsList().addAll(operationDAO.getOpCriteriaReqToolList(item.getOperationCode(), item.getOpcodeRevision(), item.getBusinessUnit()));
         }
 
         response.setWorkOrderOperationsList(resultList);

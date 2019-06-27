@@ -1,4 +1,4 @@
-// LINT_TAG E144C91DBF7B90E8A80C76F4A3C172CB373B648BAB85F39F5118551799DA005B
+// LINT_TAG D2DA75D1882AD3A700BF14AB695D1165E3F7A65BDDCFAC358B9D5218471E3DCF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
+import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
@@ -797,7 +798,7 @@ public class OperationDAO extends BaseDAO {
         return Boolean.TRUE;
     }
     
-    public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew, GManufacturingChangeRecord changeEvent) {
+    public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew, GManufacturingChangeRecord changeEvent, List<OpCritRequiredTools> requiredToolList) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -826,6 +827,12 @@ public class OperationDAO extends BaseDAO {
             extensionProperties.setGOperationPk(newGOperation.getGOperationPk());
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
+            for(OpCritRequiredTools item : requiredToolList){
+                item.setOperationCode(newGOperation.getOperationCode());
+                item.setRevision(newGOperation.getRevision());
+                item.setBusinessUnit(newGOperation.getBusinessUnit());
+                session.save(item);
+            }
             
             if(changeEvent != null) {
                 session.saveOrUpdate(changeEvent);
@@ -1218,6 +1225,15 @@ public class OperationDAO extends BaseDAO {
         
         operationList = query.list();
         return operationList;
+    }
+    
+    public List<OpCritRequiredTools> getOpCriteriaReqToolList(String operationCode, long revision, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<OpCritRequiredTools> response = queryList(OpCritRequiredTools.class, conditions);
+        return response;
     }
     
 }

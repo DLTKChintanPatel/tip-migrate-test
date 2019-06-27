@@ -1,4 +1,4 @@
-// LINT_TAG D05BAB9799431D91F7DA5CD3631060200FD13D6C0AE032958EF4FEBACC1EE11A
+// LINT_TAG 7A29FFAB5013D9560CF00CD2020D33A884F7D04C53CFF4BAB4F1953732BD1640
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2212,6 +2212,7 @@ public class ShopFloorService {
             }
         }
         response.setSfeToolUsage(toolList);
+        response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationCode(), request.getOpcodeRevision(), request.getBusinessUnit()));
         return response;
     }
 

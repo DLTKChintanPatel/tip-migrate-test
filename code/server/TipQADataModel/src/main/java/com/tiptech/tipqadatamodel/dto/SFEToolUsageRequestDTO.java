@@ -1,3 +1,4 @@
+// LINT_TAG B16408123ED5BF5E092175E2258FA0D4D76932A06BAE5B5DFE829BD3ED4B8F0
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -11,6 +12,20 @@ public class SFEToolUsageRequestDTO {
     private String businessUnit;
     private String partNumber;
     private String workOrder;
+    private long opcodeRevision;
+
+    public SFEToolUsageRequestDTO() {
+    }
+
+    public SFEToolUsageRequestDTO(String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit, String partNumber, String workOrder, long opcodeRevision) {
+        this.operationCode = operationCode;
+        this.stepOrder = stepOrder;
+        this.stepOrderSub = stepOrderSub;
+        this.businessUnit = businessUnit;
+        this.partNumber = partNumber;
+        this.workOrder = workOrder;
+        this.opcodeRevision = opcodeRevision;
+    }
 
     public String getOperationCode() {
         return operationCode;
@@ -59,6 +74,12 @@ public class SFEToolUsageRequestDTO {
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
     }
-    
-    
+
+    public long getOpcodeRevision() {
+        return opcodeRevision;
+    }
+
+    public void setOpcodeRevision(long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
+    }
 }

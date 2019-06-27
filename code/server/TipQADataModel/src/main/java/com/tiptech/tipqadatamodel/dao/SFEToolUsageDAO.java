@@ -1,4 +1,4 @@
-// LINT_TAG BF761F1624C72E4E254B78BA2C2E91FE65D49C21611C1D56284F0AB64D4F74F2
+// LINT_TAG D9050127ADA76847F63DFD8D8AD80E784F60C4C8E611AE8A7CF08641C711ECE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
@@ -33,7 +33,7 @@ public class SFEToolUsageDAO extends BaseDAO{
         SQLQuery query;
         List<SFEToolUsageDTO> response = new ArrayList();
         
-        sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC \n");
+        sql.append("SELECT GTU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, GTU.OPERATION, GTU.STEP_ORDER, GTU.STEP_ORDER_SUB, GTU.WORK_ORDER, GTU.PART_NUMBER \n");
         sql.append("FROM GT_MASTER_USAGE GTU \n");
         sql.append("LEFT OUTER JOIN GT_MASTER GT \n");
         sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");  
@@ -60,6 +60,14 @@ public class SFEToolUsageDAO extends BaseDAO{
             SFEToolUsageDTO dto = new SFEToolUsageDTO();
             dto.setToolNum((String)queryResponse[0]);
             dto.setToolNumDesc((String)queryResponse[1]);
+            dto.setToolFamily((String)queryResponse[2]);
+            dto.setOperation((String)queryResponse[3]);
+            Long stepOrder = queryResponse[4] == null ? null : ((Number) queryResponse[4]).longValue();
+            dto.setStepOrder(stepOrder);
+            Long stepOrderSub = queryResponse[5] == null ? null : ((Number) queryResponse[5]).longValue();
+            dto.setStepOrderSub(stepOrderSub);
+            dto.setWorkOrder((String)queryResponse[6]);
+            dto.setPartNumber((String)queryResponse[7]);
             response.add(dto);
         }            
         return response;

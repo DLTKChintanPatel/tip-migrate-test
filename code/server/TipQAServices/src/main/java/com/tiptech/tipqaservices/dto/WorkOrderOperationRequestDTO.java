@@ -1,3 +1,4 @@
+// LINT_TAG 26581C3B02FD93CD97E62C5D200FA5A0D2142027C0C78F929445A02DB5A16256
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +16,7 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
     
     private String workOrder;
     private long routeRev;
+    private String partNumber;
 
     public String getWorkOrder() {
         return workOrder;
@@ -30,6 +32,14 @@ public class WorkOrderOperationRequestDTO extends BaseRequestDTO {
 
     public void setRouteRev(long routeRev) {
         this.routeRev = routeRev;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
     }
     
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG F2857BEA6EC75468F8A5B54364C09B03EBA084A8469B8425F35775EC171CB269
+// LINT_TAG F52B8296D1F0FC11250CB8430E6CBB6B898DC6C672AC2308BBAE18B0CCEF5BAD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1107,7 +1107,7 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GOperation operation = request.getOperation();
         GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(operation);
-        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false, changeEvent);
+        operationDAO.saveOrUpdateOperationCode(request.getOperation(), false, changeEvent, null);
         response.setOperation(operationDAO.getOperation(operation.getOperationCode(), operation.getPlanNumber(), operation.getPlanRevision(), businessUnitList));
         return response;
     }
@@ -1387,7 +1387,7 @@ public class ManufacturingPlanService {
             gOperation.setDateModified(dateUtils.getCurrentDBDate());
             
             GManufacturingChangeRecord changeEvent = operationCodeService.updateChangeEventForOperationCode(gOperation);
-            operationDAO.saveOrUpdateOperationCode(gOperation, false, changeEvent);
+            operationDAO.saveOrUpdateOperationCode(gOperation, false, changeEvent, null);
             response.setgOperation(operationDAO.getOperation(gOperation.getOperationCode(),
                                                              gOperation.getPlanNumber(),
                                                              gOperation.getPlanRevision(),
