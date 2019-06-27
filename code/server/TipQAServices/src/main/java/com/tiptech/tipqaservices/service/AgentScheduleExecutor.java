@@ -1,4 +1,4 @@
-// LINT_TAG 9D71C7256E3FEB2787DFB22783491B0576A642AC219B04BFE06C5CA65A463F31
+// LINT_TAG F88BEBFBC76C64D0174DD37270D3CBC7EA55259E87A335DEB4F1F7209EE12956
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,24 +10,26 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.net.InetAddress;
 import java.sql.SQLException;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
-import static java.lang.Integer.parseInt;
-import static java.lang.Long.parseLong;
 
 /**
  * @author mob
@@ -40,14 +42,15 @@ public class AgentScheduleExecutor implements Runnable {
 
     private final InterfaceOracleToTipQaService interfaceOracleToTipQaService;
     private final InterfaceDAO interfaceDAO;
-//    private List<AgentInfoDTO> agents = null;
+    // private List<AgentInfoDTO> agents = null;
 
     // TODO reconsider static hash map usage for concurrent write
     private Map<String, Future<?>> threadMap = new HashMap<>();
-//    private Map<String, InterfaceAgentOptions> agentsMap = new HashMap<>();
+    // private Map<String, InterfaceAgentOptions> agentsMap = new HashMap<>();
 
     //private ScheduledExecutorService executorService = null;
 
+    @Autowired
     public AgentScheduleExecutor(
             InterfaceOracleToTipQaService interfaceOracleToTipQaService,
             InterfaceDAO interfaceDAO
@@ -82,7 +85,7 @@ public class AgentScheduleExecutor implements Runnable {
             }
 
         } catch (IOException | SQLException e) {
-            logger.error(AgentScheduleExecutor.class.getName() + ": " + e);
+            logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
             // TODO check if exception is needed
             return;
         }
@@ -93,12 +96,14 @@ public class AgentScheduleExecutor implements Runnable {
             return;
         }
 
-//        agents = agents.stream()
-//                .filter(a -> !Objects.isNull(a) && "Active".equals(a.getAgentStatus()))
-//                .collect(Collectors.toList());
+        /*
+        agents = agents.stream()
+                .filter(a -> !Objects.isNull(a) && "Active".equals(a.getAgentStatus()))
+                .collect(Collectors.toList());
 
-//        this.agents = agents;
-//        this.executorService = Executors.newScheduledThreadPool(agents.size());
+        this.agents = agents;
+        this.executorService = Executors.newScheduledThreadPool(agents.size());
+        */
         for (AgentInfoDTO agent : agents) {
             // dto
             AgentProcessRequestDTO c = new AgentProcessRequestDTO(
@@ -112,81 +117,46 @@ public class AgentScheduleExecutor implements Runnable {
 
             // populate agent
             InterfaceAgentOptions agentOptions;
-//            if (!this.agentsMap.containsKey(k)) {
+            // if (!this.agentsMap.containsKey(k)) {
             agentOptions = agent.getAgentOptions().interfaceAgentOptions;
-//                this.agentsMap.put(k, agentOptions);
-//            } else {
-//                agentOptions = this.agentsMap.get(k);
-//            }
+            /*
+                this.agentsMap.put(k, agentOptions);
+            } else {
+                agentOptions = this.agentsMap.get(k);
+            }
+            */
 
             AgentETLScheduler processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
 
-            // TODO move to seperate utility function
-            // time calculator
-            // returns long delay, long initial delay, TimeUnit timeUnit
-            long currentTime = new Date().getTime();
-            long nextScheduledTime = agent.getNextStartTime().getTime();
-            // schedule is updated if lapse > 0
-            long l;
-            long lapse = 0L;
-            long delay = 0L;
+            // TODO move to separate utility function
+            try {
+                AgentScheduleDTO scheduleInfo = AgentUtil.calculateSchedule(
+                        agent.getNextStartTime().getTime(),
+                        agentOptions.scheduleType,
+                        agentOptions.scheduleInterval
+                );
 
-            // calculate agent schedule
-            switch (agentOptions.scheduleType) {
-                case "Minutes":
-                    l = currentTime + parseInt(agentOptions.scheduleInterval) * 60000; // 1 * 60 * 1000
-                    lapse = Math.abs(nextScheduledTime - l);
-                    // in minutes
-                    delay = parseLong(agentOptions.scheduleInterval);
-                    break;
-                case "Daily":
-                    // 04:35:51PM
-                    // TODO throw
-                    try {
-                        Date parsedDate = new SimpleDateFormat("hh:mm:ss a")
-                                .parse(agentOptions.scheduleInterval);
-                        l = parsedDate.getTime();
-                        lapse = Math.abs(nextScheduledTime - l);
-                        // in minutes
-                        delay = 1440L;
-                    } catch (ParseException e) {
-                        e.printStackTrace();
-                    }
-                    break;
-                case "Weekly":
-                    // TODO throw
-                    // 2:04:36:09PM
-                    try {
-                        Date parsedDate = new SimpleDateFormat("u:hh:mm:ss a")
-                                .parse(agentOptions.scheduleInterval);
-                        l = parsedDate.getTime();
-                        lapse = Math.abs(nextScheduledTime - l);
-                        // in minutes
-                        delay = 10080L;
-                    } catch (ParseException e) {
-                        e.printStackTrace();
-                    }
-                    break;
-                default:
-                    break;
+
+                if (scheduleInfo.getLapse() <= 0L) {
+                    continue;
+                }
+
+                if (threadMap.containsKey(k)) {
+                    // terminate running schedule and stop running process
+                    threadMap.get(k).cancel(true);
+                    threadMap.remove(k);
+                }
+
+                threadMap.putIfAbsent(k,
+                        scheduler.scheduleWithFixedDelay(
+                                processAgent,
+                                scheduleInfo.getLapse(),
+                                scheduleInfo.getDelay(),
+                                TimeUnit.MINUTES));
+            } catch (ParseException e) {
+                logger.error(e);
+                return;
             }
-
-            if (lapse <= 0L) {
-                continue;
-            }
-
-            if (threadMap.containsKey(k)) {
-                // terminate running schedule and stop running process
-                threadMap.get(k).cancel(true);
-                threadMap.remove(k);
-            }
-
-            threadMap.putIfAbsent(k,
-                    scheduler.scheduleWithFixedDelay(
-                            processAgent,
-                            lapse,
-                            delay,
-                            TimeUnit.MINUTES));
         }
     }
 }
