@@ -1,4 +1,4 @@
-// LINT_TAG 2772F4A70D68AA58862EE4DBD52A10D29A882AD203A065F9CE329C26BA9D4D58
+// LINT_TAG 9727B205D73B4D482826DB349C5E4E541E32BE0FB7D6A3B59853818F627F8351
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -172,7 +172,7 @@ class RIResultController extends ReceivingInspectionController {
         });
     }
 
-    getMemoText(mtsn, useHistory) {
+    getMemoText(mtsn) {
         if (!mtsn) {
             return new Promise((resolve, reject) => {
                 resolve('');
@@ -187,25 +187,13 @@ class RIResultController extends ReceivingInspectionController {
                     "businessUnit": this.userData.businessUnit
                 };
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
-                    if (useHistory) {
-                        this.dataService.getMemoHistText(riMemoTextRequestDTO).then(data => {
-                            data = data.data;
-                            if (data.message) {
-                                rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                            } else {
-                                res(data.text);
-                            }
-                        });
-                    } else {
-                        this.dataService.getMemo(riMemoTextRequestDTO).then(data => {
-                            data = data.data;
-                            if (data.message) {
-                                rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                            } else {
-                                res(data.text);
-                            }
-                        });
-                    }
+                    this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.text);
+                        }
+                    });
                 } else {
                     res('');
                 }
@@ -905,9 +893,7 @@ class RIResultController extends ReceivingInspectionController {
             }
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
-                    let useHistory = ('S' != criterion.critType && 'X' != criterion.critType);
-
-                    this.getMemoText(criterion.instMtsn, useHistory).then(data => {
+                    this.getMemoText(criterion.instMtsn).then(data => {
                         criterion.instructionsMemoText = data;
                         resolve([]);
                     }).catch(err => {
