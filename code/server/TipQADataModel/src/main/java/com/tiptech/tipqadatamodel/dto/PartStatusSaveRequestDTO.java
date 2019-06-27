@@ -1,3 +1,4 @@
+// LINT_TAG 8B070EE75C7608D8203CDE82ED8DB5DCA24521DCB65D797776379FFA6F736CF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.util.Date;
-import java.util.List;
+import java.util.Date; 
 
 /**
  *
@@ -40,6 +40,7 @@ public class PartStatusSaveRequestDTO {
     private String message;
     private String isSmCreating;
     private String isSmUpdating;
+    private String usesSubTierSuppliers;
 
     public long getSrPartNumberStatusPk() {
         return srPartNumberStatusPk;
@@ -168,6 +169,15 @@ public class PartStatusSaveRequestDTO {
     public void setIsSmUpdating(String isSmUpdating) {
         this.isSmUpdating = isSmUpdating;
     }
+    
+    public String getUsesSubTierSuppliers() {
+        return usesSubTierSuppliers;
+    }
+
+    public void setUsesSubTierSuppliers(String usesSubTierSuppliers) {
+        this.usesSubTierSuppliers = usesSubTierSuppliers;
+    }
+
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

@@ -1,4 +1,4 @@
-// LINT_TAG A2CDC0F7C7A44CF1EEB827E29649E14835B7682E022F43FB2AE6FBFF5DA568A7
+// LINT_TAG 61EC3E574BD4A49556B0357FE9E90C0A2E40AD42EF9B884141B26A0AA1DB2510
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -81,6 +81,7 @@ import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
@@ -1010,4 +1011,20 @@ public class ReceivingInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ri/saveRiSubTierAssociation", method = RequestMethod.PUT)
+    public BaseDTO SaveRiSubTierAssociation(@RequestBody SaveRiSubTierAssociationRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if (request != null) {
+                receivingInspectionService.SaveRiSubTierAssociation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
+

@@ -674,5 +674,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiCritRequiredTools.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCritRequiredTools.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/OpCritRequiredTools.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RiSubTierAssociation.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

@@ -1,4 +1,4 @@
-// LINT_TAG CCA3E3E3B40658A8CD55A778F6E83899380636EB9D3591B524C74AA25914281B
+// LINT_TAG C1984D68D7C27245B753535F8014660208E33B4C4383347B81789E83BCC47511
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
@@ -105,6 +106,7 @@ import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactWithInventoriesDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -5111,4 +5113,18 @@ public class ReceivingInspectionService {
         }
         return response;
     }
+    
+    public void SaveRiSubTierAssociation(SaveRiSubTierAssociationRequestDTO request) throws Exception {
+        List <RiSubTierAssociation> riSubTierAssociations = request.getRiSubTierAssociations();
+        if(riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
+            for(RiSubTierAssociation record: riSubTierAssociations) {
+                RiSubTierAssociation riAssociation = receivingDAO.getRiSubTierAssociation(record.getRiRecordPk(), record.getBusinessUnit(), record.getSubTierName());
+                if( riAssociation != null ) {
+                    throw new Exception("DUPLICATE_RECORD");
+                }
+            }
+            receivingDAO.saveOrUpdateObjects(riSubTierAssociations);
+        }
+    }
 }
+

@@ -1,4 +1,4 @@
-// LINT_TAG 75713DDE59CBAF8030F0922CC51393D47159DF518A145EDB14485AFFE3C05192
+// LINT_TAG 913B28FC3EEF891601F1B707B468B825043E36EA8E9C197087A0E9DBC0ECCC74
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -95,6 +95,7 @@ public class ReceivingInspectionRecordDTO {
     private String certNum;
     private String businessUnit;
     private String srCategory;
+    private Long riRecordPk;
 
     public String getSrCategory() {
         return srCategory;
@@ -801,5 +802,14 @@ public class ReceivingInspectionRecordDTO {
 
     public void setCertNum(String certNum) {
         this.certNum = certNum;
-    }   
+    } 
+    
+    public Long getRiRecordPk() {
+        return riRecordPk;
+    }
+
+    public void setRiRecordPk(Long riRecordPk) {
+        this.riRecordPk = riRecordPk;
+    }
+
 }

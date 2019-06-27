@@ -1,4 +1,4 @@
-// LINT_TAG E9B3CFE45BF1333AE6547B998067700ADB9A0C6F5E75157F5934DCAD627F3CF3
+// LINT_TAG A5747DBC4453DB60235EB4B4E8C3F9EAB64A2BF2C6AFAE4231D57F9FCBF775A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
+import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
@@ -1302,7 +1303,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_VENDOR.V_NAME, \n");    // 87
         sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
         sql.append("  RI_RECORD_EXT.CERT_NUM, \n");
-        sql.append(" G_VENDOR.SR_CATEGORY");
+        sql.append(" G_VENDOR.SR_CATEGORY, \n");
+        sql.append(" RI_RECORD.RI_RECORD_PK");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1349,10 +1351,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
 
         for(String crit : qOptions.getCriteria()) {
-            if(crit.contains("G_VENDOR_SUBTIERS.V_NAME") 
-                    || crit.contains("G_VENDOR_SUBTIERS.V_NUMBER")) {
-                crit = crit.replace("G_VENDOR_SUBTIERS", "G_VENDOR");
-            }
+//            if(crit.contains("G_VENDOR_SUBTIERS.V_NAME") 
+//                    || crit.contains("G_VENDOR_SUBTIERS.V_NUMBER")) {
+//                crit = crit.replace("G_VENDOR_SUBTIERS", "G_VENDOR");
+//            }
             sql.append(crit);
             sql.append("\n");
         }
@@ -1503,6 +1505,7 @@ public class ReceivingDAO extends BaseDAO {
             Date firstDate = item[77] != null ? (Date)item[77] : null;
             Long tSkipFreq = item[78] != null ? ((BigDecimal)item[78]).longValue() : null;
             Long tQualLotsReq = item[79] != null ? ((BigDecimal)item[79]).longValue() : null;
+            Long riRecordPk = item[91]!= null ? ((BigDecimal)item[91]).longValue() : null;
             boolean skipQualified = false;
             Date d = dateUtils.getCurrentDBDate();
             LocalDateTime now = LocalDateTime.ofInstant(d.toInstant(), ZoneId.systemDefault());
@@ -1542,6 +1545,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setUseAsFirstRcpt(useAsFirstRcpt);
             dto.setFirstDate(firstDate);
             dto.setForceFOnNextR(forceFonNextR);
+            dto.setRiRecordPk(riRecordPk);
 
             dto.setPartDesc((String)item[82]);
             dto.setPartIsOnHold((String)item[83]);
@@ -2708,6 +2712,20 @@ public class ReceivingDAO extends BaseDAO {
         
         int result = query.executeUpdate();
         return result;
+    }
+    
+    @Transactional
+    public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiSubTierAssociation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("subTierName", subTierSupplierName));
+        cr.add(Restrictions.eq("riRecordPk", riRecordPk));
+        RiSubTierAssociation riSubTierAssociation = (RiSubTierAssociation) cr.uniqueResult();
+        if(isNull(riSubTierAssociation)){
+            return null;
+        }
+        return riSubTierAssociation;
     }
     
 }

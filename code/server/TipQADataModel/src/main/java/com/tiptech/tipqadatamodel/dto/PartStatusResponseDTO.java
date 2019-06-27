@@ -1,3 +1,4 @@
+// LINT_TAG 3E2FFEBD7160402BC582A6E7FFA3986727C50F205DF9ABEA7EAA1081F0CDF2EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +38,7 @@ public class PartStatusResponseDTO {
     private String commRefNum;
     private String message;
     private String siteCode;
+    private String usesSubTierSuppliers; 
 
     public PartStatusResponseDTO() {
     }
@@ -154,5 +156,13 @@ public class PartStatusResponseDTO {
         this.siteCode = siteCode;
     }
     
+    public String getUsesSubTierSuppliers() {
+        return usesSubTierSuppliers;
+    }
+
+    public void setUsesSubTierSuppliers(String usesSubTierSuppliers) {
+        this.usesSubTierSuppliers = usesSubTierSuppliers;
+    }
+
     
 }

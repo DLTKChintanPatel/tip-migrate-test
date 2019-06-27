@@ -1,4 +1,4 @@
-// LINT_TAG 1077FDBFB82D18A534751E7E025890A1D08F79E95A4DB5A589C7FF606C1C58A
+// LINT_TAG 2F6EA4A1CA9426B5F55143D750EC99BD20DE4A4CDEE0B98112E04EFEBB814C04
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -24,6 +24,7 @@ public class SrPartNumberStatus  extends DomainBase {
      private String businessUnit;
      private Date effectiveFrom;
      private Date effectiveTo;
+     private String usesSubTierSuppliers;
 
     public SrPartNumberStatus() {
     }
@@ -39,7 +40,7 @@ public class SrPartNumberStatus  extends DomainBase {
         this.dateModified = dateModified;
         this.businessUnit = businessUnit;
     }
-    public SrPartNumberStatus(long srPartNumberStatusPk, String supplierNumber, String partNumber, String supplierStatus, String siteCode, String whoModified, Date dateModified, String hostMrpType, String hostOrganization, Date hostLastImportDate, String businessUnit, Date effectiveFrom, Date effectiveTo) {
+    public SrPartNumberStatus(long srPartNumberStatusPk, String supplierNumber, String partNumber, String supplierStatus, String siteCode, String whoModified, Date dateModified, String hostMrpType, String hostOrganization, Date hostLastImportDate, String businessUnit, Date effectiveFrom, Date effectiveTo , String usesSubTierSuppliers) {
        this.srPartNumberStatusPk = srPartNumberStatusPk;
        this.supplierNumber = supplierNumber;
        this.partNumber = partNumber;
@@ -53,6 +54,7 @@ public class SrPartNumberStatus  extends DomainBase {
        this.businessUnit = businessUnit;
        this.effectiveFrom = effectiveFrom;
        this.effectiveTo = effectiveTo;
+       this.usesSubTierSuppliers = usesSubTierSuppliers;
     }
    
     public long getSrPartNumberStatusPk() {
@@ -147,6 +149,13 @@ public class SrPartNumberStatus  extends DomainBase {
         this.effectiveTo = effectiveTo;
     }
 
+    public String getUsesSubTierSuppliers() {
+        return usesSubTierSuppliers;
+    }
+
+    public void setUsesSubTierSuppliers(String usesSubTierSuppliers) {
+        this.usesSubTierSuppliers = usesSubTierSuppliers;
+    }
 
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3DDAD3321E9D3EF9312BC634A9E1D829B29CFB404A084DEF9BF99ECE28E5852A
+// LINT_TAG 1DE5C2E956283D1DB7B9075FA35F439C8A9AF446643780BB1564B08DA586FDF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -534,8 +534,7 @@ public class SupplierMasterController {
         return response;
     } */
     @RequestMapping( value = "/sm/partStatusList", method = RequestMethod.PUT )
-    public @ResponseBody
-    PartStatusListResponseDTO getPartStatusList ( @RequestBody PartStatusRequestDTO req ) {
+    public @ResponseBody PartStatusListResponseDTO getPartStatusList ( @RequestBody PartStatusRequestDTO req ) {
         PartStatusListResponseDTO response = null;
         try {
             if ( req != null && req.validate() ) {

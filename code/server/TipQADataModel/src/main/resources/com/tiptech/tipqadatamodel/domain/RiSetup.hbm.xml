@@ -1104,5 +1104,8 @@
         <comment>Prompt User To Associate Inventory Master Records with Receiving Inspection</comment>
       </column>
     </property>
+    <property name="activateSubTierSupplier" type="string">
+      <column length = "1" name="ACTIVATE_SUB_TIER_SUPPLIER" />
+    </property>
   </class>
 </hibernate-mapping>

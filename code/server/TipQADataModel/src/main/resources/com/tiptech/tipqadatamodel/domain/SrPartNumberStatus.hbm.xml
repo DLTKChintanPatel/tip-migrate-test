@@ -60,5 +60,8 @@
     <property name="effectiveTo" type="timestamp">
       <column length="7" name="EFFECTIVE_TO"/>
     </property>
+    <property name="usesSubTierSuppliers" type="string">
+      <column length="1" name="USES_SUB_TIER_SUPPLIERS"/>
+    </property>
   </class>
 </hibernate-mapping>

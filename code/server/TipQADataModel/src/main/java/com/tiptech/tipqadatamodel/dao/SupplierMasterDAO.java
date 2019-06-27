@@ -1,4 +1,4 @@
-// LINT_TAG 35988A4175DE11428A86DF0FE39208B82EB06F457EB02B0BB7D7031E54C96AAF
+// LINT_TAG 19D4182110996FEC78D4E6CD9C84DDFBB1BFE6F76F180F4D1F211E12592967D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -459,7 +459,8 @@ public class SupplierMasterDAO {
         }           
         sql.append("       S.SR_PART_NUMBER_STATUS_PK, \n");    // 12
         sql.append("       G_ITEM_MASTER.PART_DESC, \n");       // 13
-        sql.append("       G_ITEM_MASTER.COMM_REF_NUM \n");     // 14
+        sql.append("       G_ITEM_MASTER.COMM_REF_NUM, \n");     // 14
+        sql.append("       S.USES_SUB_TIER_SUPPLIERS  \n");     //15
         sql.append("FROM SR_PART_NUMBER_STATUS S \n");
         sql.append("LEFT OUTER JOIN G_ITEM_MASTER ON S.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER \n");
         sql.append("     AND S.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT  \n");
@@ -499,6 +500,7 @@ public class SupplierMasterDAO {
             partStatus.setHostOrganization((String)item[7]);
             partStatus.setBusinessUnit((String)item[9]);
             partStatus.setSrPartNumberStatusPk(((BigDecimal)item[12]).longValueExact());
+            partStatus.setUsesSubTierSuppliers((String)item[15]);
            response.add(partStatus);
         }
         
