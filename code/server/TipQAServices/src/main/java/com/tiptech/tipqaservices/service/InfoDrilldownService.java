@@ -1,4 +1,4 @@
-// LINT_TAG 2792AB2B9144942E0400BA46F09D2AD840750865FE32EDF472143C0F817FFF8E
+// LINT_TAG 582D752AD736F0D8F9B416208A65612486D1C8FD21DCB54C22EB1F48DF630868
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpcCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -74,6 +77,9 @@ public class InfoDrilldownService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired 
+    private GVendorSitesDAO gVenderSitesDAO;
     
     @Autowired
     private SpcDAO spcDAO;
@@ -271,6 +277,12 @@ public class InfoDrilldownService {
             response.put("PART_NUMBER", item.getPartNumber());
             response.put("PART_REVISION", item.getPartRevision());
             response.put("PART_CRITICALITY", item.getPartCriticalityCode());
+            response.put("COMMODITY_CODE", item.getCommRefNum());
+            response.put("ITEM_CLASS_CODE", item.getClassCode());
+            response.put("DESIGN_AUTHORITY", item.getDesignAuthority());
+            response.put("PART_GROUP", item.getPartGroup());
+            response.put("INVENTORY_CODE", item.getInvCode());
+            response.put("PART_COST", item.getPartStdCost() != null ? item.getPartStdCost().toString() : "");
             response.put("CONFIGURATION_RECORD_REQUIRED", item.getConfigurationRequired());
             response.put("SOFTWARE_REQUIRED", item.getSoftwareRequired());
             response.put("LINE_REPLACEABLE_UNIT", item.getLineReplaceableUnit());
@@ -362,18 +374,35 @@ public class InfoDrilldownService {
         if (supplier == null) {
             response.put("RECORD_NOT_FOUND", "");
         } else {
-            response.put("SUPPLIER_NUMBER", supplier.getVNumber());
-            response.put("SUPPLIER_NAME", supplier.getVName());
-            response.put("APPLIES_TO_FRACAS", supplier.getAppliesToFracas());
-            response.put("PARENT_SUPPLIER_NUMBER", supplier.getParentVNumber());
-            response.put("ISSUING_AGENCY_CODE", supplier.getIssuingAgencyCode());
-            response.put("ENTERPRISE_IDENTIFIER", supplier.getEnterpriseIdentifier());
-            response.put("FROM_HOST", supplier.getFromHost());
-            response.put("HOST_MRP_TYPE", supplier.getHostMrpType());
-            response.put("HOST_ORGANIZATION", supplier.getHostOrganization());
-            response.put("TOOL_MANUFACTURER_ONLY", supplier.getToolMfgOnly());
-            response.put("SUBTIER_TYPE", supplier.getSubtierType());
-            response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
+            if(isNullorEmpty(request.getDrilldownValue2())) {
+                response.put("SUPPLIER_NUMBER", supplier.getVNumber());
+                response.put("SUPPLIER_NAME", supplier.getVName());
+                response.put("APPLIES_TO_FRACAS", supplier.getAppliesToFracas());
+                response.put("PARENT_SUPPLIER_NUMBER", supplier.getParentVNumber());
+                response.put("ISSUING_AGENCY_CODE", supplier.getIssuingAgencyCode());
+                response.put("ENTERPRISE_IDENTIFIER", supplier.getEnterpriseIdentifier());
+                response.put("FROM_HOST", supplier.getFromHost());
+                response.put("HOST_MRP_TYPE", supplier.getHostMrpType());
+                response.put("HOST_ORGANIZATION", supplier.getHostOrganization());
+                response.put("TOOL_MANUFACTURER_ONLY", supplier.getToolMfgOnly());
+                response.put("SUBTIER_TYPE", supplier.getSubtierType());
+                response.put("BUSINESS_UNIT", supplier.getBusinessUnit());
+            } else {
+                GVendorSites venderSites = gVenderSitesDAO.getVendorDetails(request.getBusinessUnit(), request.getDrilldownValue2(), request.getDrilldownValue());
+                if(venderSites == null) {
+                    response.put("RECORD_NOT_FOUND", "");
+                } else {
+                    response.put("SUPPLIER_NUMBER", supplier.getVNumber());
+                    response.put("SUPPLIER_NAME", supplier.getVName());
+                    response.put("ADDRESS", venderSites.getAdd1());
+                    response.put("PHONE_NUMBER", venderSites.getPhone());
+                    response.put("FAX_NUMBER", venderSites.getFax());
+                    response.put("PURCHASING_CONTACT", venderSites.getContact1());
+                    response.put("PURCHASING_CONTACT_PHONE", venderSites.getContact1Phone());
+                    response.put("PURCHASING_CONTACT_EMAIL", venderSites.getContact1Email());
+                    response.put("QUALITY_CONTACT", venderSites.getDefaultInternalContact1());
+                }
+            }
         }
         return response;
     }

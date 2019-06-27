@@ -3555,7 +3555,6 @@ DUPLICATE_CAUSE_CODE=Un enregistrement de code de cause actif ou inactif en doub
 LOCK_VALUE=Valeur de verrouillage
 SESSION_DEFAULTS=Session par d\u00e9faut
 NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN=Affecter automatiquement NC \u00e0 l'auteur lorsque tous les codes de t\u00e2ches sont marqu\u00e9s T\u00e2che termin\u00e9e
-REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED=Exiger au moins une pi\u00e8ce jointe dans le Remorak de l'inspecteur avant que l'inspection ne puisse \u00eatre termin\u00e9e
 DELAY_HOURS=Heures de retard
 NC_EMAIL=NC Email
 WAITING=Attendre
