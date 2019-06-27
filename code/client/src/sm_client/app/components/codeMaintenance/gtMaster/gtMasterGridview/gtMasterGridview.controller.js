@@ -1,4 +1,4 @@
-// LINT_TAG E2DF354BA98B2E15DE0250D8CFF9329466492DBEDBA55651D2FF7116949134C3
+// LINT_TAG 8A2C2DED89FC1364C6008FD574A9A826F01496286860CF3E4C0C13446EE7D940
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -638,7 +638,13 @@ class GTMasterGridViewController extends GTMasterController {
                 "alignment": 'center',
                 "dataField": 'associatedTo',
                 "caption":   lang.USED_ON
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'storageType',
+                "caption":   lang.STORAGE_TYPE
+            },
+
         ];
         return columns;
     }

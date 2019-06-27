@@ -1,4 +1,4 @@
-// LINT_TAG F4D8DFA39D395F139F8BD45FBC77DE8C0FFC4E2DEC36F0A793B0DEB102F72394
+// LINT_TAG D7447B7B33AE7376591FC413BCA1D9D68E39004D3C2D474F6A5CE0C2463CF729
 'use strict';
 
 class MaterialAllocationService {
@@ -102,6 +102,17 @@ class MaterialAllocationService {
                 "alignment": 'center',
                 "dataField": 'preReleaseNumber',
                 "caption":   lang.PRE_RELEASE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'coolerExpirationDate',
+                "dataType":  'date',
+                "caption":   lang.COOLER_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'remainingCoolerMinutes',
+                "caption":   lang.REMAINING_COOLER_MINUTES
             }
         ];
         return columns;

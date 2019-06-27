@@ -1,4 +1,4 @@
-// LINT_TAG C6937F7A6F9B150B8EC441FAC031CFF66B39A62A77BF702DB68DFC995B3B4AA3
+// LINT_TAG 7F3B310472AD0F3ABB6DD0AE35C13C947D162316288F33ECED073129FAD8D88E
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -94,6 +94,21 @@ class GTMasterIdentificationController extends GTMasterController {
         } else if (this.domain.currentSelectedRecord && (this.domain.recordEdited == true || this.domain.newRecord == true)) {
             //Do nothing
         }
+
+        this.domain.gtMaster.storageTypeList = [
+            {
+                'storageType':     'N/A',
+                'storageTypeDesc': 'N/A'
+            },
+            {
+                'storageType':     'COOLER',
+                'storageTypeDesc': 'Cooler'
+            },
+            {
+                'storageType':     'FREEZER',
+                'storageTypeDesc': 'Freezer'
+            }
+        ];
 
         this.initAttachmentBars();
         let self = this;
@@ -1469,7 +1484,25 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
-            }
+            },
+            {
+                "id":                      "storageType",
+                "elementType":             "codeWithDescription",
+                "displayLabelID":          "STORAGE_TYPE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "dropdownselection":       "storageTypeList",
+                "bindValue":               "storageType",
+                "codePropertyName":        "storageType",
+                "descriptionPropertyName": "storageTypeDesc",
+                "ngChangeEventName":       "gtStatusCodeUpdated",
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
         ];
 
         this.poDetailView = [

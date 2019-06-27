@@ -188,6 +188,24 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].COOLER_LIFE_MINUTES}} </label><br>
+                                <input type="number"
+                                       class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.coolerLifeMinutes">
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <label>{{vm.vari[0].COOLER_LIFE_WARNING_MINUTES}} </label><br>
+                                <input type="number"
+                                       class="form-control"
+                                       ng-disabled="vm.isScreenReadOnly"
+                                       ng-change="vm.dataChanged()"
+                                       ng-model="vm.itemMasterRecord.coolerLifeWarningMinutes">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].MINIMUM_WARMUP_DAYS}}</label><br>
                                 <input type="number" class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"

@@ -1,4 +1,4 @@
-// LINT_TAG 194F9A86277265419686C0EF5293B35036B77D3877140C25AE34A084351D2B9
+// LINT_TAG A7040F606D0BB805C54060AFCDB7FA24AE34D7FCCF8FBF8462283BE274234376
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -10,6 +10,8 @@ import {
 
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
+import { openAssetNumberFindForm } from './../../common/assetNumberFindForm/assetNumberFindForm.controller';
+
 class TcmTransactionInController extends ComponentController {
     constructor(tcmTransactionInService, tcmTransactionInDomain, $timeout, messageDialogBoxService,
         dataService, $state, $q, $scope) {
@@ -112,6 +114,7 @@ class TcmTransactionInController extends ComponentController {
             "toolNum":             '',
             "workOrder":           '',
             "allocationStatus":    '',
+            "storageType":         '',
         };
         this.setFocusToMainField();
         this.currentSelectedRecord = {};
@@ -244,6 +247,8 @@ class TcmTransactionInController extends ComponentController {
                 "allocationStatus": this.currentRecord.allocationStatus,
                 "toolNum":          this.currentRecord.toolNum,
                 "businessUnit":     this.userData.businessUnit,
+                "transactionType":  this.currentRecord.transactionType,
+                "storageType":      this.currentRecord.storageType,
             };
             this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
                 if (data.message) {
@@ -528,6 +533,19 @@ class TcmTransactionInController extends ComponentController {
                     document.body.removeChild(dllink);
                 });
         });
+    }
+
+    openAssetNumberFindForm() {
+        openAssetNumberFindForm(this);
+        angular.element('#assetNumberQuery').modal('show');
+    }
+
+    assetNumberFindFormGridClickOK(rows) {
+        if (rows.length > 0) {
+            this.currentRecord.toolNum = rows[0].toolNum;
+            this.currentRecord.storageType = rows[0].storageType;
+        }
+        angular.element( '#assetNumberQuery' ).modal( 'hide' );
     }
 }
 

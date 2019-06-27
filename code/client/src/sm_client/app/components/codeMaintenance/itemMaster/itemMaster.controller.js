@@ -1,4 +1,4 @@
-// LINT_TAG 56079B914B4833924D0101BCB02C595A68B20DD093DADE1278643A32CE97C482
+// LINT_TAG DA75A4BCC534A93A448CB6231E74DC00DD0CA261D1580E931C46F4175740B228
 
 'use strict';
 import $log from 'hlog';
@@ -46,9 +46,9 @@ class ItemMasterController extends ComponentController {
         // set option values for Planning Approval Type
         if (!this.domain.headerData.planningApprovalTypeList) {
             let params = {
-                active: true,
-                businessUnit: this.userData.businessUnit
-            }
+                "active":       true,
+                "businessUnit": this.userData.businessUnit
+            };
             this.itemMasterService.getPlanningApprovalTypes(params)
                 .then(data => {
                     if (data.message === null) {
@@ -57,17 +57,16 @@ class ItemMasterController extends ComponentController {
                             this.domain.headerData.planningApprovalTypeList = approvalTypes;
                         }
                     }
-                })
+                });
         }
-        
     }
 
-    updateHeaderInfo(data){
-        this.domain.headerData.partNumber = data? data.partNumber : "";
-        this.domain.headerData.partDesc = data? data.partDesc : "";
+    updateHeaderInfo(data) {
+        this.domain.headerData.partNumber = data ? data.partNumber : "";
+        this.domain.headerData.partDesc = data ? data.partDesc : "";
 
         if (data.manufacturingPlanRequired) {
-            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T'? 'yes' : 'no';
+            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'yes' : 'no';
             this.domain.headerData.planningApprovalType = data.planningApprovalType;
         } else {
             this.domain.headerData.manufacturingPlanRequired = 'no';
@@ -214,22 +213,24 @@ class ItemMasterController extends ComponentController {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
             let params = {
-                "gItemMaster":          this.domain.modifiedItemMasterRecord,
-                "isCreating":           ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
-                "isUpdating":           this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
-                "isActivate":           false,
-                gItemMasterExt: {
-                    shelfLifeWarningDays: this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
-                    shelfLifeDaysWip: this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
-                    temperatureControlledItem: this.domain.modifiedItemMasterRecord.temperatureControlledItem,
-                    roomLifeMinutes: this.domain.modifiedItemMasterRecord.roomLifeMinutes,
-                    roomLifeWarningMinutes: this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
-                    minimumWarmupDays: this.domain.modifiedItemMasterRecord.minimumWarmupDays,
-                    requalificationLimit: this.domain.modifiedItemMasterRecord.requalificationLimit,
-                    cureType: this.domain.modifiedItemMasterRecord.cureType,
-                    manufacturingPlanRequired: this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
-                    planningApprovalType: this.domain.headerData.planningApprovalType,
-                    traceByInventoryItemNumber: this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F'
+                "gItemMaster":    this.domain.modifiedItemMasterRecord,
+                "isCreating":     ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
+                "isUpdating":     this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "isActivate":     false,
+                "gItemMasterExt": {
+                    "shelfLifeWarningDays":       this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
+                    "shelfLifeDaysWip":           this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
+                    "temperatureControlledItem":  this.domain.modifiedItemMasterRecord.temperatureControlledItem,
+                    "roomLifeMinutes":            this.domain.modifiedItemMasterRecord.roomLifeMinutes,
+                    "roomLifeWarningMinutes":     this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
+                    "minimumWarmupDays":          this.domain.modifiedItemMasterRecord.minimumWarmupDays,
+                    "requalificationLimit":       this.domain.modifiedItemMasterRecord.requalificationLimit,
+                    "cureType":                   this.domain.modifiedItemMasterRecord.cureType,
+                    "manufacturingPlanRequired":  this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
+                    "planningApprovalType":       this.domain.headerData.planningApprovalType,
+                    "traceByInventoryItemNumber": this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F',
+                    "coolerLifeMinutes":          this.domain.modifiedItemMasterRecord.coolerLifeMinutes,
+                    "coolerLifeWarningMinutes":   this.domain.modifiedItemMasterRecord.coolerLifeWarningMinutes,
                 }
                 // "userAcceptedWarnings": this.domain.userAcceptedWarnings
             };

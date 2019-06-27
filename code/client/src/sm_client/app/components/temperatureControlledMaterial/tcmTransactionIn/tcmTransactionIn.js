@@ -1,4 +1,4 @@
-// LINT_TAG 39087A6CDE2E9CEBB5BBC5ACC7E2233D56CC3C38C0A63E96B56FC714DD942161
+// LINT_TAG E6851775A10D7E563E6283515A62F503453996ACC73FED545C59A4A29C1D3DDA
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,10 +8,12 @@ import tcmTransactionInDomain from './tcmTransactionIn.domain';
 import tcmTransactionInComponent from './tcmTransactionIn.component';
 import workOrderFindForm from "../../common/workOrderFindForm/workOrderFindForm";
 import inventoryItemNumberFindForm from './../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm';
+import assetNumberFindForm from './../../common/assetNumberFindForm/assetNumberFindForm';
 
 let tcmTransactionIn = angular.module('tcmTransactionIn', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', workOrderFindForm.name,
-    inventoryItemNumberFindForm.name
+    inventoryItemNumberFindForm.name,
+    assetNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

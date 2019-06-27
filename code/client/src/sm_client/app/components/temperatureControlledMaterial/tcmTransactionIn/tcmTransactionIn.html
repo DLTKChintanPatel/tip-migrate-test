@@ -85,8 +85,17 @@
         <div class="col-md-4">
             <div class="equal-margin">
                 <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.currentRecord.toolNum"
-                    ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly" />
+                <div class="input-group">
+                    <input type="text" class="form-control" ng-model="vm.currentRecord.toolNum"
+                        ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly" />
+                    <span class="input-group-btn">
+                        <button type="button" ng-click="vm.openAssetNumberFindForm()"
+                            class="btn btn-default" style="line-height: inherit">
+                            <i class="fa fa-ellipsis-v">
+                            </i>
+                        </button>
+                    </span>
+                </div>
             </div>
         </div>
         <div class="col-md-4">
@@ -127,6 +136,16 @@
                 ng-options = "type for type in vm.allocationStatusList"
                 >
             </select>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class = "col-md-4"> 
+            <label>{{vm.vari[0].STORAGE_TYPE}} </label> 
+            <span>
+                <select class="form-control" ng-model="vm.currentRecord.storageType" >
+                    <option ng-repeat="select in ['N/A', 'COOLER', 'FREEZER']" value="{{select}}">{{select}}</option>
+                </select> 
+            </span>
         </div>
     </div>
     <div class="row" style="margin-top: 20px">
@@ -333,3 +352,4 @@
     </div>
 </div>
 <tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
