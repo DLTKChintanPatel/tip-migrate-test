@@ -1,4 +1,4 @@
-// LINT_TAG 65BACF620B4C9C3FB5123A4F0D691585B7D0FEC486A803C5DE128931D09B1F35
+// LINT_TAG 503647DD0F9897BAE26596412EE5EE1CEB22997C5C576AE153DF82D920676B74
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7681,8 +7681,8 @@ class DataService {
         return this.doPut("ri/getRiCriteriaReqToolList", params);
     }
 
-    getRiCriteriaReqToolListSet(params) {
-        return this.doPut("ri/getRiCriteriaReqToolListSet", params);
+    getRiCritRequiredToolsValidationData(params) {
+        return this.doPut("ri/getRiCritRequiredToolsValidationData", params);
     }
 
     static factory($q, $http, restService) {

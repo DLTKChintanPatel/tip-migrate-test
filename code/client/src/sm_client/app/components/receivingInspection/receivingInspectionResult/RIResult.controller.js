@@ -1,4 +1,4 @@
-// LINT_TAG 816AA9A313F4E540D21990F2BC2595248ED1AB424207C7C303BF49CC0DC1E2A9
+// LINT_TAG 3A462681241B3AACC71D3AC44BEEAE832FF2E9CD4A03586DB351FCEBDD443083
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -34,8 +34,9 @@ class RIResultController extends ReceivingInspectionController {
         this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
         this.failedCriteriaListGridData = [];
         this.riCritRequiredToolsList = [];
-        this.toolList = [];
-        this.riCriteriaRecords = [];
+        this.riCriteriaRecordList = [];
+        this.riToolUsageList = [];
+
         this.quantities = {};
         this.previousQuantity = {};
         this.faiPartTypes = [ {
@@ -100,6 +101,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.clearQuantities();
             }, 300);
         }
+        this.loadRiCritRequiredToolsValidationData();
     }
 
     loadData() {
@@ -118,8 +120,28 @@ class RIResultController extends ReceivingInspectionController {
                 this.loadResultRemarks();
                 this.getAttachmentSettings();
                 this.clearQuantities();
+                this.loadRiCritRequiredToolsValidationData();
             }
         });
+    }
+
+    loadRiCritRequiredToolsValidationData() {
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
+            let params = {
+                "risn":         this.domain.currentSelectedRI.risn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getRiCritRequiredToolsValidationData(params).then(result => {
+                let data = result.data;
+                if (data.message) {
+                    this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.riCritRequiredToolsList = data.riCritRequiredToolsList;
+                    this.riCriteriaRecordList = data.riCriteriaRecordList;
+                    this.riToolUsageList = data.riToolUsageList;
+                }
+            });
+        }
     }
 
     loadUILayout() {
@@ -241,86 +263,33 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     inspectionComplete(ignoreRequiredToolValidation) {
-        let self = this;
-        let promise1 = this.loadRiCriteriaListData();
-        let promise2 = this.loadRiCriteriaReqToolListSetData();
-        let promise3 = this.loadRiInspectAuxDataData();
-        Promise.all([ promise1, promise2, promise3 ]).then(data => {
-            console.log("Self");
-            console.log(self);
-            if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
-                let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
-                this.showWarningMessages(message);
-                return;
+        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
+            let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
+            this.showWarningMessages(message);
+            return;
+        }
+        if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
+            "T" == this.domain.riSetup.activateFirstArticle) {
+            // TODO:
+            this.openFaiCompletion();
+        } else {
+            if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
+                this.submitSpcData().then(() => {
+                    this.isInspectionComplete = true;
+                    this.saveRiResult();
+                }).catch((err) => {
+                    let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                });
             }
-            if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
-                "T" == this.domain.riSetup.activateFirstArticle) {
-                // TODO:
-                this.openFaiCompletion();
-            } else {
-                if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
-                    this.submitSpcData().then(() => {
-                        this.isInspectionComplete = true;
-                        this.saveRiResult();
-                    }).catch((err) => {
-                        let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    });
-                }
-            }
-        });
-    }
-
-    loadRiCriteriaListData() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "risn":         this.domain.currentSelectedRI.risn
-        };
-        return this.dataService.getRiCriteriaList(params).then(res => {
-            if (res.data.message) {
-                this.showWarningMessages(res.data.message);
-            } else {
-                this.riCriteriaRecords = res.data.riCriteriaRecords;
-            }
-        });
-    }
-
-    loadRiCriteriaReqToolListSetData() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "risn":         this.domain.currentSelectedRI.risn
-        };
-        return this.dataService.getRiCriteriaReqToolListSet(params).then(res => {
-            if (res.data.message) {
-                this.showWarningMessages(res.data.message);
-            } else {
-                this.riCritRequiredToolsList = res.data.riCritRequiredToolsList;
-            }
-        });
-    }
-
-    loadRiInspectAuxDataData() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "risn":         this.domain.currentSelectedRI.risn
-        };
-        return this.dataService.getRiInspectAuxData(params).then(res => {
-            if (res.data.message) {
-                this.showWarningMessages(res.data.message);
-            } else {
-                this.toolList = res.data.toolList;
-            }
-        });
+        }
     }
 
     //Validate required tools usage
     validateRequiredTools() {
         let isValid = true;
-        let riToolUsageData = this.toolList;
-        let critRequiredTools = this.riCritRequiredToolsList;
-        let specificCriteriaList = this.riCriteriaRecords;
-        this.reqToolSatisfied(riToolUsageData, critRequiredTools, specificCriteriaList);
-        let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
+        this.reqToolSatisfied(this.riToolUsageList, this.riCritRequiredToolsList, this.riCriteriaRecordList);
+        let unSatisfiedRequiredTools = this.riCritRequiredToolsList.filter(item => item.req_satisfied == false);
         if (unSatisfiedRequiredTools.length > 0) {
             let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
             if (this.domain.riSetup.toolNumbersEntered == 'P') {
@@ -347,10 +316,10 @@ class RIResultController extends ReceivingInspectionController {
         if (specificCriteriaList.length > 0 && toolUsageData.length > 0 && critRequiredToolsData.length > 0) {
             specificCriteriaList.forEach(item => {
                 let filteredToolUsageData = toolUsageData.filter(item2 => {
-                    return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSN ) && ( item.critType === item2.critType );
+                    return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
                 });
                 let filteredCritRequiredToolsData = critRequiredToolsData.filter(item2 => {
-                    return (item.critCode === item2.critCode) && (item.critSn === item2.critSN) && (item.critRev === item2.critRev) && (item.businessUnit === item2.businessUnit);
+                    return (item.critCode === item2.critCode) && (item.critSn === item2.critSn) && (item.critRev === item2.critRev) && (item.businessUnit === item2.businessUnit);
                 });
                 this.compareToolNumAndAssetNum(filteredToolUsageData, filteredCritRequiredToolsData);
             });
