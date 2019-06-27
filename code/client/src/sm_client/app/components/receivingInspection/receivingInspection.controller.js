@@ -1,4 +1,4 @@
-// LINT_TAG 44503FF57451E48FEBB98F1C584DEDE1B4961496059620776CAE9D4F891DD2B
+// LINT_TAG 8886D7248A85B014F220B4256E6EE0763A956282263B8261ED97710A0FF7FAD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -718,6 +718,10 @@ class ReceivingInspectionController extends ComponentController {
         params.businessUnit = this.userData.businessUnit;
         params.risn = this.domain.currentSelectedRI.risn;
         return params;
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }
 

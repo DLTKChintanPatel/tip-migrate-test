@@ -1,4 +1,4 @@
-// LINT_TAG 528E53F701E7F7C81FF006894087EE6FFCE023217CD0B78636A3B7EF2F69B84C
+// LINT_TAG 81A9A227FE7A6DE656A0775C7E4BC6A8510973FB2EA10A8CAB1C38D3F2C8FFDD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,12 +11,13 @@ import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsD
 import ReceivingInspectionController from '../receivingInspection.controller';
 
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
-    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
+    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, $compile, receivingInspectionService, messageDialogBoxService) {
         super("receivingInspectionCriteria", receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.$timeout = $timeout;
+        this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.receivingInspectionCriteriaService = receivingInspectionCriteriaService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -36,11 +37,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.loadingFirstArticle = false;
         this.editingField = false;
         this.validationData = null;
+        this.reqToolListingData = [];
         this.toolNumEntry = {
             "toolNum":            "",
             "toolNumDesc":        "",
             "toolBeingValidated": false
         }; //Tool entered on record tools dialog
+        this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         let self = this;
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
@@ -117,6 +120,47 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             self.changeSelectedRow();
             self.loadInspectionData();
         });
+    }
+
+    getRIToolListingGridConfig (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getRIToolGridColumns( self.vari[0] );
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'req_satisfied') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.req_satisfied) {
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-ok
+                         noMargin pull-right" style="color:green"></i>`)(self.scope));
+                        } else {
+                            container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
+                            noMargin pull-right" style="color:red"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+    getRIToolGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'req_satisfied',
+                "caption":   "Req Satisfied"
+            } ];
+        return columns;
     }
 
     setEditingStatus() {
@@ -1109,13 +1153,55 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.newToolUsageData = [];
         this.deletedToolUsageData = [];
         $log.info("criteriaToolUsageData", this.criteriaToolUsageData);
+        this.getRequiredToolsGridList(currRow);
+        $log.info( "criteriaToolUsageData", this.criteriaToolUsageData );
         //modal is already launched by button click.
+        //this.reqToolSatisfied();
+    }
+
+    reqToolSatisfied() {
+        this.normalizeAllReqAsset();
+        if (this.criteriaToolUsageData.length > 0 && this.reqToolListingData.length > 0) {
+            this.compareToolNumAndAssetNum();
+        }
+    }
+
+    normalizeAllReqAsset() {
+        this.reqToolListingData.forEach(item => {
+            item.req_satisfied = false;
+        });
+    }
+
+    compareToolNumAndAssetNum() {
+        for (let item of this.criteriaToolUsageData) {
+            let flag = false;
+            for (let item2 of this.reqToolListingData) {
+                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamily(item);
+            }
+        }
+    }
+
+    compareToolFamilyAndAssetFamily(element) {
+        for (let item of this.reqToolListingData) {
+            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
+                item.req_satisfied = true;
+                break;
+            }
+        }
     }
 
     getRIRecordToolsGridSettings() {
         $log.info('IpInspectionDetailController.getRIRecordToolsGridSettings()');
 
         this.riToolUsageGridConfiguration = this.getRiToolUsageGridConfig(this.vari[0]);
+        this.RIToolListingGridConfiguration = this.getRIToolListingGridConfig(this);
         // 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
         $('#riRecordTools').on('shown.bs.modal', function () {
@@ -1155,6 +1241,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
             this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
+            this.reqToolSatisfied();
         }
     }
 
@@ -1249,6 +1336,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         this.newToolUsageData.splice(this.newToolUsageData.indexOf(newRows[0]), 1);
                     }
+
+                    this.reqToolSatisfied();
                 }
             });
         }
@@ -2255,6 +2344,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.toolNumEntry.toolNum = dataList[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        this.dataService.getRiCriteriaReqToolList(params).then(res => {
+            if (res.data.message) {
+                this.showWarningMessage(res.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.reqToolListingData = res.data.riCritRequiredToolsList ? res.data.riCritRequiredToolsList : [];
+                this.reqToolSatisfied();
+            }
+        });
     }
 }
 

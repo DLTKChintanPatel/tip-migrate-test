@@ -301,7 +301,7 @@
 <!-- Record Tools Modal -->
 <div class="modal fade" id="riRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content">
+        <div class="modal-content" style="width: 860px;">
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-5">
@@ -314,11 +314,11 @@
                     <div class="col-sm-2">
                         <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-sm-5">
                         <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-1">
-                        <button type="button" class="btn btn-sm btn-success" ng-click="vm.addTool()">{{vm.vari[0].ADD
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()">{{vm.vari[0].ADD
                             }}</button>
                     </div>
                 </div>
@@ -331,13 +331,13 @@
                     <label>Required Tools Listing</label>
                     <div class="col-sm-5" style="height: 300px">
                         <tipgrid gridcontainer="vm.RIToolListingGridContainer" gridconfig="vm.RIToolListingGridConfiguration"
-                            results="vm.RIToolListingData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
+                            results="vm.reqToolListingData" gridcanedit="false" lang="vm.vari[0]" pagescope="vm">
                         </tipgrid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-danger" ng-click="vm.deleteTool()">{{vm.vari[0].DELETE_SELECTED_TOOLS
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()">{{vm.vari[0].DELETE_SELECTED_TOOLS
                     }}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.cancelToolUsage()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK }}</button>
