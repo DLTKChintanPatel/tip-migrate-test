@@ -1,4 +1,4 @@
-// LINT_TAG 49092F712F38864B250DDB220DA809A98B6933C750D6639D212763B29539EF1D
+// LINT_TAG BFCD9C8B1E8983CC860CA59673B6103A91FE7E86E713BEDC7DAE9C52D4FFBCBA
 'use strict';
 
 class Enums {
@@ -1110,6 +1110,7 @@ class Enums {
         this.LL_BOM_LIST_GENERIC_NAME = 'llBomListGenericName';
         this.LL_BOM_DISP_LIST_GRID_CONTAINER = 'llBomDispListGridContainer';
         this.LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName';
+        this.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER = 'failedRiCompleteInventoryGridContainer';
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG DEA88A3EA74C45D4E040260EE02A5A408E7EFCBDB89BCAD0D42B068C07085974
+// LINT_TAG 37160DB9FB9F2759A43D91156870D18B5EE67A56870F4D8365202CB34877A6B2
 'use strict';
 
 class ReceivingInspectionService {
@@ -82,6 +82,10 @@ class ReceivingInspectionService {
         return this.dataService.saveCustomElementDataForRi(params).then(result => result.data);
     }
 
+    validateInspectionCompleteForInventoryList (params) {
+        return this.dataService.validateInspectionCompleteForInventoryList(params).then(result => result.data);
+    }
+
     getPurchasingDetailsColumns(lang) {
         let columns = [ {
             "alignment": 'center',
@@ -144,6 +148,32 @@ class ReceivingInspectionService {
             "allowEditing": false
         },
         ];
+    }
+
+    getRiInventoryGridColumns(lang) {
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'inventoryItemNumber',
+            "caption":   lang.INVENTORY_ITEM_NUMBER
+        }, {
+            "alignment": 'center',
+            "dataField": 'shelfLifeExpirationDate',
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+        }, {
+            "alignment": 'center',
+            "dataField": 'lotCode',
+            "caption":   lang.LOT_CODE
+        }, {
+            "alignment": 'center',
+            "dataField": 'receiverNum',
+            "caption":   lang.RECEIVER_NUMBER
+        }, {
+            "alignment": 'center',
+            "dataField": 'receiverShelfLife',
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+        },
+        ];
+        return columns;
     }
 
     static factory ( dataService ) {

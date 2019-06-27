@@ -57,6 +57,7 @@
                 <input ng-disabled="vm.disableEditRecord()" id="poNumberInput"
                        ng-change="vm.dataChanged()" class="form-control" type="text"
                        ng-model="vm.record.poNumber"
+                       ng-blur="vm.getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"><span
                 ng-hide="vm.disableEditRecord()"
                 ng-click="vm.openPoNumberFindForm()"
@@ -72,6 +73,7 @@
             <div class="row">
                 <input ng-disabled="vm.disableEditRecord()" class="form-control"
                        ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
+                       ng-blur="vm.getDataByPoNumber()"
                        style="width:80%">
             </div>
         </div>
@@ -83,6 +85,7 @@
             <div class="row">
                 <input ng-disabled="vm.disableEditRecord()"
                        class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
+                       ng-blur="vm.getDataByPoNumber()"
                        style="width:80%">
             </div>
         </div>
