@@ -1,4 +1,4 @@
-// LINT_TAG 111EDB31EBACC7314C1B6A70BD86E284EEBCBB8031157E5956FB9FCD68D9B11C
+// LINT_TAG 62200B298DF52AE2DD41C9E9E55B274693A967A9C03AD475CD13BC24022CEC7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SpcSetup;
 import com.tiptech.tipqadatamodel.domain.SpcWecoSetup;
-import com.tiptech.tipqadatamodel.domain.SpcWecoSetupExt;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import java.util.ArrayList;
@@ -73,12 +72,6 @@ public class SpcSetupDAO extends BaseDAO {
         
         if(!isNull(spcWecoSetups)) {
             for(SpcWecoSetup spcWecoSetup : spcWecoSetups) {
-                if(spcWecoSetup.getSpcWecoSetupExt() != null) {
-                    String[] excludedProperties =  {"spcWecoSetupPk"};
-                    copyProperties(spcWecoSetup.getSpcWecoSetupExt(), spcWecoSetup, excludedProperties);
-                } else {
-                    spcWecoSetup.setWeco9SuccInZoneC("F");
-                }
                 spcWecoSetupMap.put(spcWecoSetup.getSpcsetupSn(), spcWecoSetup);
             }
         }
@@ -140,13 +133,6 @@ public class SpcSetupDAO extends BaseDAO {
         spcSetup.setRevisionDate(revisionDate);
         spcWecoSetup.setSpcsetupSn(spcsetupSn);
         spcWecoSetup.setRevisionDate(revisionDate);
-        
-        SpcWecoSetupExt spcWecoSetupExt = new SpcWecoSetupExt();
-        spcWecoSetupExt.setSpcWecoSetupPk(0);
-        spcWecoSetupExt.setWeco9SuccInZoneC(spcWecoSetup.getWeco9SuccInZoneC());
-        spcWecoSetupExt.setSpcWecoSetup(spcWecoSetup);
-        spcWecoSetup.setSpcWecoSetupExt(spcWecoSetupExt);
-        
         session.save(spcSetup);
         session.save(spcWecoSetup);
         spcSetupDTOs = listSpcSetups(businessUnits, spcsetupSn);

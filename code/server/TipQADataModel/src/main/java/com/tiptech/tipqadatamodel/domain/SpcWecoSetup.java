@@ -1,4 +1,4 @@
-// LINT_TAG E1EE7E43D16DB3985ADB7985E7FAE28767542483D205F22581687DE1BE540A75
+// LINT_TAG 20E83784FF068D029DC1B81D96ACDAAB5B7109D5E0B0FEBEA8B3B43C984675B6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Dec 4, 2018 12:29:59 PM by Hibernate Tools 4.3.1
 
@@ -21,6 +21,7 @@ public class SpcWecoSetup extends DomainBase {
      private String weco2Of3SuccInZoneA;
      private String weco4Of5SuccInZoneB;
      private String weco8SuccInZoneC;
+     private String weco9SuccInZoneC;
      private String weco6ConsTrend;
      private String weco14ConsAlt;
      private String weco8ConsNotInZoneC;
@@ -33,14 +34,12 @@ public class SpcWecoSetup extends DomainBase {
      private String shopEmailRecipient;
 
     //Non-DB field
-     private String weco9SuccInZoneC;
-     private SpcWecoSetupExt spcWecoSetupExt;
 
     public SpcWecoSetup() {
     }
 
 	
-    public SpcWecoSetup(long spcWecoSetupPk, long spcsetupSn, String businessUnit, String activateControlRules, String weco1OutsideZoneA, String weco2Of3SuccInZoneA, String weco4Of5SuccInZoneB, String weco8SuccInZoneC, String weco9SuccInZoneC, String weco6ConsTrend, String weco14ConsAlt, String weco8ConsNotInZoneC, String weco15ConsInZoneC, String sendRiViolationEmail, String sendIpViolationEmail, String sendShopViolationEmail, SpcWecoSetupExt spcWecoSetupExt) {
+    public SpcWecoSetup(long spcWecoSetupPk, long spcsetupSn, String businessUnit, String activateControlRules, String weco1OutsideZoneA, String weco2Of3SuccInZoneA, String weco4Of5SuccInZoneB, String weco8SuccInZoneC, String weco9SuccInZoneC, String weco6ConsTrend, String weco14ConsAlt, String weco8ConsNotInZoneC, String weco15ConsInZoneC, String sendRiViolationEmail, String sendIpViolationEmail, String sendShopViolationEmail) {
         this.spcWecoSetupPk = spcWecoSetupPk;
         this.spcsetupSn = spcsetupSn;
         this.businessUnit = businessUnit;
@@ -57,9 +56,8 @@ public class SpcWecoSetup extends DomainBase {
         this.sendRiViolationEmail = sendRiViolationEmail;
         this.sendIpViolationEmail = sendIpViolationEmail;
         this.sendShopViolationEmail = sendShopViolationEmail;
-        this.spcWecoSetupExt = spcWecoSetupExt;
     }
-    public SpcWecoSetup(long spcWecoSetupPk, long spcsetupSn, String businessUnit, String revisedBy, Date revisionDate, String activateControlRules, String weco1OutsideZoneA, String weco2Of3SuccInZoneA, String weco4Of5SuccInZoneB, String weco8SuccInZoneC, String weco9SuccInZoneC, String weco6ConsTrend, String weco14ConsAlt, String weco8ConsNotInZoneC, String weco15ConsInZoneC, String sendRiViolationEmail, String sendIpViolationEmail, String sendShopViolationEmail, String riEmailRecipient, String ipEmailRecipient, String shopEmailRecipient, SpcWecoSetupExt spcWecoSetupExt) {
+    public SpcWecoSetup(long spcWecoSetupPk, long spcsetupSn, String businessUnit, String revisedBy, Date revisionDate, String activateControlRules, String weco1OutsideZoneA, String weco2Of3SuccInZoneA, String weco4Of5SuccInZoneB, String weco8SuccInZoneC, String weco9SuccInZoneC, String weco6ConsTrend, String weco14ConsAlt, String weco8ConsNotInZoneC, String weco15ConsInZoneC, String sendRiViolationEmail, String sendIpViolationEmail, String sendShopViolationEmail, String riEmailRecipient, String ipEmailRecipient, String shopEmailRecipient) {
        this.spcWecoSetupPk = spcWecoSetupPk;
        this.spcsetupSn = spcsetupSn;
        this.businessUnit = businessUnit;
@@ -81,7 +79,6 @@ public class SpcWecoSetup extends DomainBase {
        this.riEmailRecipient = riEmailRecipient;
        this.ipEmailRecipient = ipEmailRecipient;
        this.shopEmailRecipient = shopEmailRecipient;
-       this.spcWecoSetupExt = spcWecoSetupExt;
     }
 
     public String getWeco9SuccInZoneC() {
@@ -90,14 +87,6 @@ public class SpcWecoSetup extends DomainBase {
 
     public void setWeco9SuccInZoneC(String weco9SuccInZoneC) {
         this.weco9SuccInZoneC = weco9SuccInZoneC;
-    }
-
-    public SpcWecoSetupExt getSpcWecoSetupExt() {
-        return spcWecoSetupExt;
-    }
-
-    public void setSpcWecoSetupExt(SpcWecoSetupExt spcWecoSetupExt) {
-        this.spcWecoSetupExt = spcWecoSetupExt;
     }
    
     public long getSpcWecoSetupPk() {
