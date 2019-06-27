@@ -1,4 +1,4 @@
-// LINT_TAG F93B92370342E79CC65DA31A698CF4E3090B97AE56FE41BC23DEC30B1A9AF48
+// LINT_TAG 9BEDDB8F221944C041B6D20CC868E2B5FDD3E2BFC227FFB335D28EE56417454B
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -649,43 +649,32 @@ class CheckOutTransactionController extends ComponentController {
 
     createRecord() {
         if (this.domain.header.toolNum != null && this.domain.header.toolNum != '') {
-            // let params = {
-            //     "toolNumList":  [ this.domain.header.toolNum ],
-            //     "gtype":        this.userData.gtData.gtype,
-            //     "stockRoom":    this.userData.gtData.stockRoom,
-            //     "businessUnit": this.userData.businessUnit
-            // };
-            // let transactionPromise = this.fetchTransactionData(params);
+            let params = {
+                "toolNum":      this.domain.header.toolNum,
+                "gtype":        this.userData.gtData.gtype,
+                "stockRoom":    this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit,
+                "statusList":   this.domain.statusList
+            };
+            let transactionPromise = this.validateAssetNumberWithStatus(params);
 
-            // if (transactionPromise) {
-            //     transactionPromise.then(data => {
-            //         if (data.message) {
-            //             this.showWarningMessage(data.message);
-            //         } else if (!data.transactionList || data.transactionList.length == 0) {
-            //             let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
-            //             message = message.replace('%1%', this.domain.header.toolNum);
-            //             this.showWarningMessage(message);
-            //         } else {
-            this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
-            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
-            //         }
-            //     });
-            // }
+            if (transactionPromise) {
+                transactionPromise.then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                    } else if (data.gtMasterList && data.gtMasterList.length > 0) {
+                        this.domain.transactionTreeData = data.gtMasterList ? data.gtMasterList[0] : [];
+                        this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+                        this.setCheckOutCommentsAccessByScreen(true);
+                    }
+                });
+            }
         }
     }
 
-    // fetchTransactionData(params) {
-    //     if (this.domain.screenName == "FromSupplier") {
-    //         return this.checkOutTransactionService.getTransactionInFromSupplierList(params);
-    //     } else if (this.domain.screenName == "TransferIn") {
-    //         return this.checkOutTransactionService.getTransactionInFromTransferList(params);
-    //     } else if (this.domain.screenName == "ByEmployee") {
-    //         return this.checkOutTransactionService.getTransactionInByEmployeeList(params);
-    //     } else if (this.domain.screenName == "FromCustomer") {
-    //         return this.checkOutTransactionService.getTransactionInFromCustomerList(params);
-    //     }
-    //     return null;
-    // }
+    validateAssetNumberWithStatus(params) {
+        return this.checkOutTransactionService.validateAssetNumberWithStatus(params);
+    }
 
     updateCommentsWithHtml() {
         let commentsText = "";

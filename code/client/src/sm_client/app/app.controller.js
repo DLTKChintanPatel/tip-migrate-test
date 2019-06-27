@@ -1,4 +1,4 @@
-// LINT_TAG 77EB2D23351F1DBD304C932A697A5501C2EAEB6ED4520F3AD7143356D6741D0E
+// LINT_TAG 56E112C1D9B6624AD1388DDDB5185178C2BA02E34173EBC2E697A40AB781C258
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -216,6 +216,7 @@ class AppController extends ComponentController {
                 self.isSNEnabled = self.isModuleEnabled('SN');
                 self.isSPCEnabled = self.isModuleEnabled('SPC');
                 self.isTCMEnabled = self.isModuleEnabled('TCM');
+                self.isTMEnabled = self.isModuleEnabled('TM');
 
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
@@ -3137,9 +3138,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
                                     {
-                                        "isVisible": true, //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
-                                        "name":      lang.TRANSACTION_OUT,
-                                        "url":       "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        "isVisible": this.userCanEditPageForGt('GTfrmCheckOutCustomer233')
+                                        || this.userCanEditPageForGt('GTfrmCheckOutEmp233')
+                                        || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
+                                        || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
+                                        "name": lang.TRANSACTION_OUT,
+                                        "url":  "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
                                         // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                                     },
                                     {

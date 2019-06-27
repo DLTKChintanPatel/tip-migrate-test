@@ -1,47 +1,48 @@
-// LINT_TAG BD4245DC4B840BB641CBA775ECEF54B577E74A49A1934EF8D3EFE129731D8D5E
+// LINT_TAG B1841324E51BAABDB7237927DD70AA0789E1C6745F5A6993BB97185FDC34AF49
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class OperationCodeQueryController extends OperationCodeController {
     constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
-        super('operationCodeQuery', dataService, operationcodedomain,operationCodeQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('operationCodeQuery', dataService, operationcodedomain, operationCodeQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
         this.dataSegmentService = datasegmentservice;
         this.domain = operationcodedomain;
-        this.warningMessage = ""
-        if(!this.$state.previousState.name.includes("app.operationcode")){
+        this.$stateParams = $stateParams;
+        this.warningMessage = "";
+        if (!this.$state.previousState.name.includes("app.operationcode")) {
             this.domain.clearDomain();
         }
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.initializeVariables();
-        
-        let self1= this;
+
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
-        
-        if($stateParams.operationCode) {
+
+        if ($stateParams.operationCode) {
             this.operationCode = $stateParams.operationCode;
             this.performQuery();
         }
     }
 
-    initializeVariables(){
+    initializeVariables() {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-        this.operationMethodList ={
-            "": this.vari[0].BLANK,
+        this.operationMethodList = {
+            "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
         };
-        this.reqSfeWitnessList =['','N','M','P'];
+        this.reqSfeWitnessList = [ '', 'N', 'M', 'P' ];
         this.launchExternalType = "";
         this.activeRecords = true;
         this.appliesToIp = undefined;
@@ -65,68 +66,70 @@ class OperationCodeQueryController extends OperationCodeController {
         this.domain.createNewDisable = true;
     }
 
-    performQuery(){
-        let params ={
-            operationCode: this.operationCode? this.operationCode.toUpperCase() : "",
-            operationDesc: this.operationDesc,
-            rStatus: this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
-            appliesToIp: this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
-            appliesToRouting: this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
-            customDataCaptureEnabled: this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
-            segmentType: this.segmentType? this.segmentType.id : "",
-            segmentName: this.segmentName,
-            appliesToNc: this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
-            appliesToSpc: this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
-            businessUnit: this.userData.businessUnit,
-            useAsDevhistRec: this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
-            routeCode: this.routeCode,
-            launchExternalType: this.launchExternalType,
-            opControlFromHost: this.opControlFromHost == true ? 'T' : (this.opControlFromHost == false ? 'F' : this.opControlFromHost),
-            opControlInspection: this.opControlInspection == true ? 'T' : (this.opControlInspection == false ? 'F' : this.opControlInspection),
-            opControlManufacturing: this.opControlManufacturing == true ? 'T' : (this.opControlManufacturing == false ? 'F' : this.opControlManufacturing),
-            opControlOsp: this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
-            reworkStep: this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
-            useForFaiProcessing: this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
-            reqSfeWitness: this.reqSfeWitness
+    performQuery() {
+        let params = {
+            "operationCode":            this.operationCode ? this.operationCode.toUpperCase() : "",
+            "operationDesc":            this.operationDesc,
+            "rStatus":                  this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
+            "appliesToIp":              this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
+            "appliesToRouting":         this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
+            "customDataCaptureEnabled": this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
+            "segmentType":              this.segmentType ? this.segmentType.id : "",
+            "segmentName":              this.segmentName,
+            "appliesToNc":              this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
+            "appliesToSpc":             this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
+            "businessUnit":             this.userData.businessUnit,
+            "useAsDevhistRec":          this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
+            "routeCode":                this.routeCode,
+            "launchExternalType":       this.launchExternalType,
+            "opControlFromHost":        this.opControlFromHost == true ? 'T' : (this.opControlFromHost == false ? 'F' : this.opControlFromHost),
+            "opControlInspection":      this.opControlInspection == true ? 'T' : (this.opControlInspection == false ? 'F' : this.opControlInspection),
+            "opControlManufacturing":   this.opControlManufacturing == true ? 'T' : (this.opControlManufacturing == false ? 'F' : this.opControlManufacturing),
+            "opControlOsp":             this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
+            "reworkStep":               this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
+            "useForFaiProcessing":      this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
+            "reqSfeWitness":            this.reqSfeWitness
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#operationCodeQueryWarningModal").modal("show");
-            }
-            else{
-                if(data.operationCodeList){
-                    this.domain.operationCodeGridData = data.operationCodeList
-                }
-                else{
-                    this.domain.operationCodeGridData = []
+            } else {
+                if (data.operationCodeList) {
+                    this.domain.operationCodeGridData = data.operationCodeList;
+                } else {
+                    this.domain.operationCodeGridData = [];
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
-                this.$state.go("app.operationcode.operationcodelist");
-
+                if (this.$stateParams.operationCode && this.domain.operationCodeGridData.length > 0) {
+                    this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
+                    this.domain.currentRecordIndex = 0;
+                    this.$state.go("app.operationcode.operationcodedetails");
+                } else {
+                    this.$state.go("app.operationcode.operationcodelist");
+                }
             }
-        })
+        });
     }
 
-    clear(){
+    clear() {
         this.initializeVariables();
     }
 
-    operationMethodSet(){
-        if(this.launchExternalType != 'N'){
+    operationMethodSet() {
+        if (this.launchExternalType != 'N') {
             this.reqSfeWitness = "";
         }
     }
-    openRouteCode(){
+    openRouteCode() {
         angular.element("#routeCodeQuery").modal("show");
         openRouteCodeFindForm(this);
     }
 
-    routeCodeFindFormGridClickOK(routeCodeSelectedRow){
-        this.routeCode = routeCodeSelectedRow.routeCode
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
+        this.routeCode = routeCodeSelectedRow.routeCode;
     }
-
 }
 
 export default OperationCodeQueryController;

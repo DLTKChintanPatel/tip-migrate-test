@@ -1,4 +1,4 @@
-// LINT_TAG 8577EE2F0694496CEAE400091E4D7DCD64E381BDA07714CA93F1EA77A953F03A
+// LINT_TAG 12D3497643D269F04EBFA349757BB5A577AD36993B70B88DB83BDB00524E106E
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -733,7 +733,7 @@ class GtProcessCaliResultsController extends GtResultController {
             } else if (data.message && data.message.includes("TOOL_VALID_FAILED=")) {
                 this.handleFailedToolValidation(data.message);
             } else if (data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
-                this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
+                this.handleFailedToolValidation(data.message);
             } else {
                 this.userAcceptedAllWarnings = false;
                 this.skipPassFailValidation = false;
@@ -764,7 +764,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 angular.element("#gtCalibResultsYesNoWarningModal").modal("show");
             }
         } else if (message.includes("CRIT_STATUS_VALID_FAILED=")) {
-            errorMessage = this.vari[0].CRIT_STATUS_VALID_FAILED;
+            errorMessage = this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED;
             errorMessage = errorMessage.replace("%1%", this.critCodeString);
             this.warningMessage = errorMessage;
             angular.element("#gtCalibResultsWarningModal").modal("show");
@@ -774,22 +774,24 @@ class GtProcessCaliResultsController extends GtResultController {
         }
     }
 
-    handleFailedValidation(message, warningLangValue) {
-        let failedValueString = message.split("=")[1];
-        let errorMessage = "";
-        errorMessage = warningLangValue;
-        errorMessage = errorMessage.replace("%1%", failedValueString);
-        this.warningMessage = errorMessage;
-        angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-    }
+    // handleFailedValidation(message, warningLangValue) {
+    //     let failedValueString = message.split("=")[1];
+    //     let errorMessage = "";
+    //     errorMessage = warningLangValue;
+    //     errorMessage = errorMessage.replace("%1%", failedValueString);
+    //     this.warningMessage = errorMessage;
+    //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+    // }
 
     warningYesNoClickYes() {
         switch (this.warningYesNoMessage) {
             case this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB:
                 this.skipPassFailValidation = true;
+                this.validateBeforeCompletion();
                 break;
             case this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO.replace("%1%", this.critCodeString):
                 this.toolValidWarningAccepted = true;
+                this.validateBeforeCompletion();
                 break;
             default:
                 break;

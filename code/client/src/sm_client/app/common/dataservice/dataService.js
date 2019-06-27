@@ -1,4 +1,4 @@
-// LINT_TAG 28A961CDCE4E3AC6D4165970086A66852F20199771DA4644E22A918543F0A8C0
+// LINT_TAG 16559BF0AB142D5B3B21A2D52FFD471B9C6A6BADD158E8E73EAC4ECB139DCAF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7015,6 +7015,10 @@ class DataService {
         return this.doPut('find/getAssetNumberList', params);
     }
 
+    validateAssetNumberWithStatus(params) {
+        return this.doPut('tools/validateToolNumberWithStatus', params);
+    }
+
     getAssetStatusList(params) {
         return this.doPut('gt/getAssetStatusList', params);
     }
@@ -7572,6 +7576,10 @@ class DataService {
 
     saveMaterialAllocationListForDataSegment(params) {
         return this.doPut("im/saveMaterialAllocationListForDataSegment", params);
+    }
+
+    validateInspectionCompleteForInventoryList(params) {
+        return this.doPut("ri/validateInspectionCompleteForInventoryList", params);
     }
 
     static factory($q, $http, restService) {
