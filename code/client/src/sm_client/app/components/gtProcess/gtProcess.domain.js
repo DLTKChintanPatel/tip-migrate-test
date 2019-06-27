@@ -1,4 +1,4 @@
-// LINT_TAG 17F47B9220C0716768C0886676760F6A21B054C77E3CCC3988D8B9D7A124DDCD
+// LINT_TAG 8A26121F4A69FBF28F44AE8BBCF5700AE83D7C1CA6B079F0ED84EF533E30A45F
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class GtProcessDomain {
         this.selectedGtProcessData = [];
         this.toolCriteria = [];
         this.gtCritRequiredTools = [];
+        this.gtToolUsageData = [];
     }
 
     createRecord() {

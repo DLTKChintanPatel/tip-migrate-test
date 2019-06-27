@@ -1,4 +1,4 @@
-// LINT_TAG 6D19033286657AEB5B8C658BF3F373871009ADB04DD0D69E8B48020F48DB8F18
+// LINT_TAG 89EE5C9E2FB8BE1303EE745514884DFF08D7ABEB27483002C25A75A8453E1A53
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -372,6 +372,8 @@ class GtProcessListController extends GtProcessController {
 
                         //self.domain.toolCriteria = data.data.toolCriteria;
                         self.domain.setToolCriteria(data.data.toolCriteria);
+                        self.domain.gtToolUsageData = data.data.gtToolUsage == null ? [] : data.data.gtToolUsage;
+                        self.domain.gtCritRequiredTools = data.data.requiredTools == null ? [] : data.data.requiredTools;
                         // super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         if (navigateToPage) {
                             //self.navigateToIdentification();

@@ -1,4 +1,4 @@
-// LINT_TAG 3E713C1A6FAA00F0E0284E138292F5E413E137BFDD577E1745679479A49D4493
+// LINT_TAG E9C0B8FE52C289D25A7CCF6E833E547B4EBBD924C64AE57D5FB6796C7CF61A88
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -19,13 +19,14 @@ import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/ass
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 class GtProcessCaliResultsController extends GtResultController {
-    constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile) {
+    constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
         super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.gtProcessCaliResultsService = gtProcessCaliResultsService;
         this.$compile = $compile;
+        this.messageDialogBoxService = messageDialogBoxService;
         // this.parentScope = $scope.$parent.$parent.vm;
         this.domain = gtprocessdomain;
         this.stdToolNumGridContainer = this.enums.GT_STD_TOOL_NUM_CONTAINER;
@@ -684,7 +685,7 @@ class GtProcessCaliResultsController extends GtResultController {
         return true;
     }
 
-    validateBeforeCompletion() {
+    validateBeforeCompletion(ignoreReqToolValidation) {
         if (!this.validateBeforeSave()) {
             return;
         } else if (!this.currentCalibRec.passOrFail) {
@@ -710,7 +711,97 @@ class GtProcessCaliResultsController extends GtResultController {
         }
         // Criteria validation  gtType.statusRequired == 'T'
 
-        this.saveOrCompleteCalibration(true);
+        if (ignoreReqToolValidation || this.validateRequiredTools()) {
+            this.saveOrCompleteCalibration(true);
+        }
+    }
+
+    // Validate required tools usage
+    validateRequiredTools() {
+        let isValid = true;
+        let gtToolUsageData = angular.copy(this.domain.gtToolUsageData);
+        let gtCritRequiredTools = angular.copy(this.domain.gtCritRequiredTools);
+        let gtCriteriaList = angular.copy(this.domain.toolCriteria);
+
+        this.reqToolSatisfied(gtToolUsageData, gtCritRequiredTools, gtCriteriaList);
+
+        let unSatisfiedRequiredTools = gtCritRequiredTools.filter(item => item.req_satisfied == false);
+        if (unSatisfiedRequiredTools.length > 0) {
+            let criteriaCodes = unSatisfiedRequiredTools.map(item => item.critCode).join(", ");
+            if (this.domain.gtType.toolNumbersEntered == 'P') {
+                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.domain.gtType.toolNumbersEntered == 'M') {
+                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
+                warningMessage = warningMessage.replace("%1%", criteriaCodes);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.validateBeforeCompletion(true);
+                        }
+                    });
+            }
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    reqToolSatisfied(toolUsageData, gtCritRequiredToolsData, gtCriteriaList) {
+        this.normalizeAllReqAsset(gtCritRequiredToolsData);
+        if (gtCriteriaList.length > 0 && toolUsageData.length > 0 && gtCritRequiredToolsData.length > 0) {
+            gtCriteriaList.forEach(item => {
+                let filteredToolUsageData = toolUsageData.filter(item2 => {
+                    return ( item.critCode === item2.critCode ) && ( item.critSn === item2.critSn ) && ( item.critType === item2.critType );
+                });
+                let filteredCritRequiredToolsData = gtCritRequiredToolsData.filter(item2 => {
+                    return (item.critCode === item2.critCode) && (item.critSn === item2.critSn) && (item.critRev === item2.critRev) && (item.businessUnit === item2.businessUnit);
+                });
+                this.compareToolNumAndAssetNum(filteredToolUsageData, filteredCritRequiredToolsData);
+            });
+        }
+    }
+
+    normalizeAllReqAsset(gtCritRequiredToolsData) {
+        gtCritRequiredToolsData.forEach(item => {
+            item.req_satisfied = false;
+        });
+    }
+
+    compareToolNumAndAssetNum(toolUsageData, gtCritRequiredToolsData) {
+        for (let item of toolUsageData) {
+            let flag = false;
+            for (let item2 of gtCritRequiredToolsData) {
+                if (item.critSn == item2.critSn
+                    && item.critCode == item2.critCode
+                    && item.businessUnit == item2.businessUnit
+                    && item.toolNum == item2.assetName
+                    && item2.assetType === 'N'
+                    && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamily(item, gtCritRequiredToolsData);
+            }
+        }
+    }
+
+    compareToolFamilyAndAssetFamily(element, gtCritRequiredToolsData) {
+        for (let item of gtCritRequiredToolsData) {
+            if (element.toolFamily != null
+                && element.critSn == item.critSn
+                && element.critCode == item.critCode
+                && element.businessUnit == item.businessUnit
+                && element.toolFamily == item.assetName
+                && item.assetType === 'F'
+                && item.req_satisfied == false) {
+                item.req_satisfied = true;
+                break;
+            }
+        }
     }
 
     saveOrCompleteCalibration(isComplete) {
@@ -721,7 +812,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isUpdating":               !isComplete,
             "gtCalRecordDTO":           this.currentCalibRec,
             "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
-            "gtType":                   this.userData.gtData.gtype,
+            "gtType":                   this.domain.gtType,
             "businessUnit":             this.domain.gtSelectRow.businessUnit,
             "gtsn":                     this.domain.gtSelectRow.gtsn,
             "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,

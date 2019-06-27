@@ -1,4 +1,4 @@
-// LINT_TAG 26E8AC77E84649C2405F3C12965AF92D75A2EBBFB0A92465A1694F9D1B71785C
+// LINT_TAG 3A386AF34577C8F6F2BACB8E61AF088B7241E774A7ACF496535FAF40F2AF803A
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -30,6 +30,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.$state = $state;
+        this.gtCritToolData = angular.copy(this.domain.gtToolUsageData);
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processToolCriteria tip:logout", event );
@@ -868,26 +869,12 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     getGtCritToolData() {
-        let params = {
-            "gtsn":         this.selectedGtToolCriteria.gtsn,
-            "businessUnit": this.selectedGtToolCriteria.businessUnit
-        };
-        return this.dataService.getGtResultToolUsage(params)
-            .then(data=>{
-                data = data.data;
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#gToolCriteriatWarn').modal('show');
-                } else {
-                    this.gtCritToolData = data.gtResultToolUsageList;
-                    this.criteriaToolUsageData = data.gtResultToolUsageList.filter(toolUsage => {
-                        return (toolUsage.critCode === this.selectedGtToolCriteria.critCode)
-                            && (toolUsage.critSn === this.selectedGtToolCriteria.critSn)
-                            && (toolUsage.critType === this.selectedGtToolCriteria.critType);
-                    });
-                    this.loadRequiredToolsGrid();
-                }
-            });
+        this.criteriaToolUsageData = this.domain.gtToolUsageData.filter(toolUsage => {
+            return (toolUsage.critCode === this.selectedGtToolCriteria.critCode)
+               // && (toolUsage.critSn === this.selectedGtToolCriteria.critSn)
+                && (toolUsage.critType === this.selectedGtToolCriteria.critType);
+        });
+        this.loadRequiredToolsGrid();
     }
 
     addTool () { //Validate entered Tool Number and save.
