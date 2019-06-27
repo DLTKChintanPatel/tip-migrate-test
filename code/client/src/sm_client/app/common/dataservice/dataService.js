@@ -1,4 +1,4 @@
-// LINT_TAG 826F0DE81A37B5BF3E99BB62A166D95B190CD71C4DBB9C86F32B9F18E743F779
+// LINT_TAG 9AD2FBD573C5C76ECF34BC77B42937F3A1AAE868E5231EAF0051DA58566D090A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7687,6 +7687,14 @@ class DataService {
 
     getOpCriteriaReqToolList(params) {
         return this.doPut('op/getOpCriteriaReqToolList', params);
+    }
+
+    saveRiSubTierAssociation(params) {
+        return this.doPut('ri/saveRiSubTierAssociation', params);
+    }
+
+    getPartStatusRecord(params) {
+        return this.doPut('/sm/getPartStatusRecord', params);
     }
 
     static factory($q, $http, restService) {
