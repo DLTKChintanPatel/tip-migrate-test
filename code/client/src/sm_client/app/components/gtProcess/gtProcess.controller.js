@@ -1,4 +1,4 @@
-// LINT_TAG 696D340874565EDEB300FAC5ADBDFDE25C43D69738E881702E83E64B71CCF129
+// LINT_TAG 925CE58211D88E8B7DAE34213B901B37E88ABB2807429ABDAD9558C53620D3DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -154,6 +154,7 @@ class GtProcessController extends ComponentController {
                     self.domain.gtCalRecord = data.data.gtCalRecord;
                     self.domain.setToolCriteria(data.data.toolCriteria);
                     this.domain.gtSelectRow.inspStatus = "S";
+                    this.domain.gtSelectRow.gtsn = crit.gtsn;
                     //this.navigateToState('app.gtprocess.gtprocessident');
                     this.navigateToState('app.gtprocess.gtprocesstoolcriteria', null, true);
                 }
