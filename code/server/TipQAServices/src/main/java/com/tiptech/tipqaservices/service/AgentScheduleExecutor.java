@@ -1,4 +1,4 @@
-// LINT_TAG 40803F5F0C2B92F66EDA779C2F802FD90BB0863CA76C67639699A69D3E6400A8
+// LINT_TAG EF25EE003B1408A22A55CC599715FC794B4A094DB3C68DF7C05EC174B4EB4D10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -97,6 +98,14 @@ public class AgentScheduleExecutor implements Runnable {
             agentOptions = agent.getAgentOptions().interfaceAgentOptions;
 
             AgentETLScheduler processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
+
+            if (Strings.isBlank(agentOptions.scheduleType) || Strings.isBlank(agentOptions.scheduleInterval)) {
+                if (!threadMap.containsKey(k)) {
+                    continue;
+                }
+                threadMap.get(k).cancel(true);
+                threadMap.remove(k);
+            }
 
             try {
                 AgentScheduleDTO scheduleInfo = AgentUtil.calculateSchedule(

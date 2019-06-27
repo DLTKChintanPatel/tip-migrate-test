@@ -1,4 +1,4 @@
-// LINT_TAG DC1D6316A7CB91E4D40C799604643968ABA464C93BFEE43E9DC1B5FC4177A9DA
+// LINT_TAG 6D58D81B83EA979BD5363D23144121B8C9A21D01914DB3BA386D9AA4F438A717
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,13 @@ import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.util.AgentUtil;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import java.io.IOException;
 import java.net.InetAddress;
 import java.sql.SQLException;
@@ -25,19 +32,12 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-import com.tiptech.tipqaservices.util.AgentUtil;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 /**
- *
  * @author mob
  * @author touhid
  */
 @Service(value = "TipQaAgentScheduleExecutor")
-public class TipQaAgentScheduleExecutor implements Runnable{
+public class TipQaAgentScheduleExecutor implements Runnable {
     private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
 
     private final InterfaceToTipQaService interfaceToTipQaService;
@@ -97,7 +97,16 @@ public class TipQaAgentScheduleExecutor implements Runnable{
             InterfaceAgentOptions agentOptions;
             agentOptions = agent.getAgentOptions().interfaceAgentOptions;
 
-            ProcessTipQaAgentThreadSchedule processAgent = new ProcessTipQaAgentThreadSchedule(interfaceToTipQaService, agent, c);
+            ProcessTipQaAgentThreadSchedule processAgent = new ProcessTipQaAgentThreadSchedule(
+                    interfaceToTipQaService, agent, c);
+
+            if (Strings.isBlank(agentOptions.scheduleType) || Strings.isBlank(agentOptions.scheduleInterval)) {
+                if (!threadMap.containsKey(k)) {
+                    continue;
+                }
+                threadMap.get(k).cancel(true);
+                threadMap.remove(k);
+            }
 
             try {
                 AgentScheduleDTO scheduleInfo = AgentUtil.calculateSchedule(
