@@ -1,4 +1,4 @@
-// LINT_TAG 4A775122FF986C548343D9D4EAD75107E2273422891F14CC0A27654376065C7B
+// LINT_TAG 1FFFD552D1A5F0A69E03145441E0DAA6DE94E1264C536D43B845D3915AF06B08
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,6 +35,7 @@ class RIResultController extends ReceivingInspectionController {
         this.failedCriteriaListGridData = [];
         this.quantities = {};
         this.previousQuantity = {};
+        this.inventoryGridContainer = this.enums.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
         this.faiPartTypes = [ {
             "id":   'D',
             "name": this.vari[0].DETAIL
@@ -590,14 +591,48 @@ class RIResultController extends ReceivingInspectionController {
             }
             params.faTransList = this.riFaTrans;
         }
-        this.receivingInspectionService.saveRiResult(params).then(data=> {
-            if (data.message) {
-                this.handleValidationErrors(data.message, fai);
-            } else {
-                this.domain.setFlagChange(false);
-                this.scope.$broadcast('RELOAD_RI_RESULT');
-            }
+        let promiseValidation ;
+        if (params.completeInspection == true) {
+            promiseValidation = this.validateInspectionCompleteForInventoryList(params);
+        } else {
+            promiseValidation = new Promise(res => {
+                res();
+            });
+        }
+        promiseValidation.then(() => {
+            this.receivingInspectionService.saveRiResult(params).then(data => {
+                if (data.message) {
+                    this.handleValidationErrors(data.message, fai);
+                } else {
+                    this.domain.setFlagChange(false);
+                    this.scope.$broadcast('RELOAD_RI_RESULT');
+                }
+            });
+        }).catch(err => {
         });
+    }
+
+    validateInspectionCompleteForInventoryList(params) {
+        return new Promise((resolve, reject) => {
+            this.receivingInspectionService.validateInspectionCompleteForInventoryList(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.inventoryGridConfig = this.getInventoryGridConfig();
+                    this.inventoryGridData = data.inventoryList;
+                    angular.element('#failedInventory').modal('show');
+                    reject();
+                } else {
+                    resolve();
+                }
+            });
+        });
+    }
+
+    getInventoryGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.height = 300;
+        gridConfig.columns = this.receivingInspectionService.getRiInventoryGridColumns(this.vari[0]);
+        return gridConfig;
     }
 
     openRiNcHistoryModal() {
