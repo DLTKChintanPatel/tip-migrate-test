@@ -1,14 +1,15 @@
-// LINT_TAG C7CA62C4B5B38E533FCEFD559813B21BC48FA9CD40C86BA702D20022FFF5BF2B
+// LINT_TAG E72983F1B9298DEDAD75D37A067FF0F35561E8F75EB6AFFC72302EBE0712CE44
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-
+import { getToolBarConfig, initGridStateStoring, gridDoubleClick, getGridInstance } from '../../../grid/grid.controller';
+import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 class OperationCodeDetailsController extends OperationCodeController {
-    constructor ( operationCodeDetailsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService  ) {
+    constructor ( operationCodeDetailsService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService, $compile ) {
         super( 'operationCodeDetails', dataService, operationcodedomain, operationCodeDetailsService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService, $timeout, $location );
         super.activate();
         this.operationCodeDetailsService = operationCodeDetailsService;
@@ -23,6 +24,23 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.qyeryButton = false;
         let self1 = this;
+
+        this.$compile = $compile;
+        this.scope = $scope;
+        this.toolNumberBtnDisable = {
+            "add":    true,
+            "delete": true,
+            "save":   true,
+            "cancel": true
+        };
+        this.searchOnAssetType = "assetNumber";
+        this.customEditField = {};
+        this.requiredToolsEdit = false;
+        this.requiredToolsList = [];
+        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+
+        this.requiredToolsGridContainer = this.enums.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER;
+        this.requiredToolsGenericName = this.enums.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
 
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self1.vari = self.dataService.returnLanguage();
@@ -177,6 +195,197 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.screenIsViewOnly = false;
         this.isNew = true;
         this.initializeDmTemplate();
+    }
+
+    requiredToolsListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.operationCodeDetailsService.getrequiredToolsGridColumns( this.vari[0] );
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'assetName') {
+                    col.editCellTemplate = (container, options) => {
+                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
+                        templtet += `class="form-control input-sm" `;
+                        templtet += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
+                        templtet += `</div><div class="col-sm-1 text-center">`;
+                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
+                        templtet += `</i></div>`;
+                        container.append(self.$compile(templtet)(self.scope));
+                    };
+                }
+            });
+        };
+
+        gridConfig['editing'] = {
+            "mode": 'column',
+        };
+
+        gridConfig.onRowInserted = (e) => {
+
+        };
+
+        gridConfig.onRowRemoved = (e) => {
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+
+        };
+        gridConfig.onRowClick = (e) => {
+            this.reToolsEditRowIndex = e.rowIndex;
+            if (this.operationRecord.toolNumbersRequired === 'F') return;
+            if (gridDoubleClick(e)) {
+                this.requiredToolsEdit = true;
+                self.customEditField.assetName = e.data.assetName;
+                e.component.editRow(e.rowIndex);
+                this.toolNumberBtnDisable.add = true;
+                this.toolNumberBtnDisable.delete = true;
+                this.toolNumberBtnDisable.save = false;
+                this.toolNumberBtnDisable.cancel = false;
+            }
+        };
+
+        //Setup the data items
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
+        gridConfig.height = 300;
+        gridConfig.pageSize = 10;
+
+        return gridConfig;
+    }
+
+    addNewRequiredTool() {
+        this.toolNumberBtnDisable.add = true;
+        this.toolNumberBtnDisable.delete = true;
+        this.toolNumberBtnDisable.save = false;
+        this.toolNumberBtnDisable.cancel = false;
+        this.customEditField.assetName = "";
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.addRow();
+    }
+
+    deleteRequiredTool() {
+        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+    }
+
+    saveRequiredToolRecord() {
+        if (!this.requiredToolsEdit) {
+            let NewRecord = {};
+            NewRecord.assetName = this.customEditField.assetName;
+            NewRecord.assetType = this.assetRecordType;
+            NewRecord.saveItem = true;
+            this.requiredToolsList.push(angular.copy(NewRecord));
+            this.customEditField.assetName = '';
+            this.assetRecordType = '';
+            if (this.operationRecord.minimumNumberToolsRequired < this.requiredToolsList.length) {
+                this.operationRecord.minimumNumberToolsRequired = this.operationRecord.minimumNumberToolsRequired + 1;
+            }
+        } else {
+            this.requiredToolsEdit = false;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+            this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
+        }
+
+        this.cancelEdit();
+    }
+
+    cancelEdit() {
+        let datagrid = getGridInstance(this.requiredToolsGridContainer);
+        datagrid.cancelEditData();
+        this.toolNumberBtnDisable.add = false;
+        this.toolNumberBtnDisable.delete = false;
+        this.toolNumberBtnDisable.save = true;
+        this.toolNumberBtnDisable.cancel = true;
+    }
+
+    requiredToolChanged () {
+        if ( this.operationRecord.toolNumbersRequired == "T" ) {
+            this.operationRecord.minimumNumberToolsRequired = 1;
+            this.isToolNumberDisable = false;
+            this.toolNumberBtnDisable.add = false;
+            this.toolNumberBtnDisable.delete = false;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
+        } else {
+            this.operationRecord.minimumNumberToolsRequired = 0;
+            this.isToolNumberDisable = true;
+            this.toolNumberBtnDisable.add = true;
+            this.toolNumberBtnDisable.delete = true;
+            this.toolNumberBtnDisable.save = true;
+            this.toolNumberBtnDisable.cancel = true;
+        }
+        this.dataModified();
+    }
+
+    openSearchOnTypeFindForm(showOrHide) {
+        if (showOrHide == "hideOkay") {
+            if (this.searchOnAssetType == "assetNumber") {
+                angular.element("#assetNumberQuery").modal("show");
+                openAssetNumberFindForm(this, false);
+            } else {
+                angular.element("#assetFamilyQuery").modal("show");
+                openAssetFamilyFindForm(this, true);
+            }
+
+            angular.element('#assetTypeModal').modal('hide');
+        } else {
+            if (showOrHide == "show") {
+                this.searchOnAssetType = "assetNumber";
+            }
+            angular.element('#assetTypeModal').modal(showOrHide);
+        }
+    }
+
+    handleAssetType() {
+        if (this.searchOnAssetType == "assetNumber") {
+            console.log('assetNumber');
+            this.searchOnAssetNumber = true;
+            this.searchOnAssetFamily = false;
+        } else if (this.searchOnAssetType == "assetFamily") {
+            console.log('assetFamily');
+            this.searchOnAssetFamily = true;
+            this.searchOnAssetNumber = false;
+        }
+    }
+
+    assetNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#assetNumberQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolNum;
+            }).length > 0) {
+                this.warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                angular.element("#operationCodeDetailsWarningModal").modal("show");
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolNum;
+            this.assetRecordType = 'N';
+        }
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRows) {
+        angular.element('#assetFamilyQuery').modal("hide");
+        console.log('selected asset family: ', selectedRows);
+        console.log('requiredToolsList: ', this.requiredToolsList);
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.requiredToolsList.filter((data)=> {
+                return data.assetName === selectedRows[0].toolFamily;
+            }).length > 0) {
+                this.warningMessage = this.vari[0].THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS;
+                angular.element("#operationCodeDetailsWarningModal").modal("show");
+                return;
+            }
+            this.customEditField.assetName = selectedRows[0].toolFamily;
+            this.assetRecordType = 'F';
+        }
     }
 
     openAuditTrailModal () {

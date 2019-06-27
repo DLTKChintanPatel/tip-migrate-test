@@ -1,4 +1,4 @@
-// LINT_TAG 2EA2AEA7EAB4D70AEF5D81B541D1054EC1157F2590B82B754B14EDB0B082E548
+// LINT_TAG 4CDCCFF632B6BF3E3F28213EED776E74EFA0FAB3C78BD122FC735E6E6529FB40
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -21,9 +21,11 @@ import { openAssetNumberFindForm } from '../common/assetNumberFindForm/assetNumb
 import { openStandaloneSpcPastResultsDetails } from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 
 class ShopFloorExecutionController extends ComponentController {
-    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService) {
+    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
         super(name, dataService, $state, $q, $scope);
         $log.info("shopFloorExecution");
+        this.$compile = $compile;
+        this.scope = $scope;
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
@@ -54,6 +56,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
         this.serialNumbersGridContainer = "serialNumbersGridContainer";
         this.shopToolsGridContainer = "shopToolsGridContainer";
+        this.sfeRequiredToolListingGridContainer = this.enums.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER;
         this.sfeOperationQuickGridContainer = this.enums.SFE_OPERATION_MIN_GRID_CONTAINER;
         this.sfeOperationQuickListGenericName = this.enums.SFE_OPERATION_MIN_GENERIC_NAME;
         this.invItemNumberGridContainer = this.enums.SFE_DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
@@ -64,6 +67,16 @@ class ShopFloorExecutionController extends ComponentController {
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
         this.shopToolsGridData = [];
+        this.sfeReqToolListingData = [
+            {
+                "assetName":     "ASDF",
+                "req_satisfied": true
+            },
+            {
+                "assetName":     "QWER",
+                "req_satisfied": false
+            }
+        ];
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.laborType = "REG";
         this.witnessAuthenticated = this.domain.witness && this.domain.witness.loginId ? true : false;
@@ -1789,6 +1802,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#mtffopnote").trigger('click');
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
+            this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig(this);
         }
         this.loadPartNumberRecord();
         //Load custom data capture elements
@@ -1826,6 +1840,48 @@ class ShopFloorExecutionController extends ComponentController {
         this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
         this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+    }
+
+    getSfeRequiredToolListingGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSfeRequiredToolListingGridColumns(self.vari[0]);
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'req_satisfied') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.req_satisfied) {
+                            container.append(self.$compile(`<i class="glyphicon glyphicon-ok
+                         noMargin " style="color:green"></i>`)(self.scope));
+                        } else {
+                            container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
+                            noMargin " style="color:red"></i>`)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+    getSfeRequiredToolListingGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'req_satisfied',
+                "caption":   lang.REQ_SATISFIED
+            } ];
+        return columns;
     }
 
     getPieceLevelElementsGridConfig(self) {
@@ -2054,6 +2110,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.shopToolsGridData = [];
                     }
                     this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                    this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig(this);
                 }
             });
     }

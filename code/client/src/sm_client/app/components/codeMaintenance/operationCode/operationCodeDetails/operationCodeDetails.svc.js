@@ -1,4 +1,4 @@
-// LINT_TAG 521E907B68E3115977982AD3899DC8154B87EE4162CAA243634C5B3B5F200ADD
+// LINT_TAG EF61917097AE110ADD5381E92E9640A38FC07ADD5AB296082D4CA1FAF87B1E12
 'use strict';
 import $log from 'hlog';
 
@@ -251,6 +251,22 @@ class OperationCodeDetailsService {
                 },
             }
         ];
+        return columns;
+    }
+
+    getrequiredToolsGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang.ASSET_NUMBER_ASSET_FAMILY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'assetType',
+                "allowEditing": false,
+                "caption":      lang.ASSET_TYPE
+            } ];
         return columns;
     }
 

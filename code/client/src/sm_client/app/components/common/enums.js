@@ -1,4 +1,4 @@
-// LINT_TAG 4DB9291FB0FFF68F1FAB713AF71A33079B39033D8BC37DBDB5D8600D3FFE5BBF
+// LINT_TAG D07F78531AB372F10A05EE10890C2453830BE833097D4886114C76519FD185C2
 'use strict';
 
 class Enums {
@@ -109,6 +109,7 @@ class Enums {
         this.TC_UPPER_LEVEL_GRID_GENERIC_NAME = 'tcUpperLevel';
 
         //SFE Grids
+        this.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER = "sfeRequiredToolListingGridContainer";
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
 
@@ -1139,6 +1140,9 @@ class Enums {
         //Associated Sub-Tier Suppliers
         this.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer';
         this.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_GENERIC_NAME = 'associaterSubTierSuppliersGridGenericName';
+
+        this.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER = "operatinRequiredToolsGridContainer";
+        this.OPERATION_REQUIRED_TOOLS_GENERIC_NAME = "operatinRequiredToolsGenericName";
     }
 }
 

@@ -533,8 +533,12 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-sm-12" style="height: 300px">
+                            <div class="col-sm-6" style="height: 300px">
                                 <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
+                            </div>
+                            <div class="col-sm-6" style="height: 300px">
+                                <label>{{vm.vari[0].REQUIRED_TOOLS_LISTING}}</label>
+                                <tipgrid gridcontainer="vm.sfeRequiredToolListingGridContainer" gridconfig="vm.sfeRequiredToolListingGridConfiguration" results="vm.sfeReqToolListingData"></tipgrid>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
