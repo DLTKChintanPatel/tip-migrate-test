@@ -1,4 +1,4 @@
-// LINT_TAG 97B19D726B9A51D46119CB8C0825530CF664244C6D42D83E96D31642B61B6FE9
+// LINT_TAG 121C6908D5820C4D238251DC11810234B0A77C905DFDE8BDC35872F66E866E4E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -984,6 +984,39 @@ public class ReceivingInspectionController {
         try{
             if(request != null && request.validate()){
                 response = receivingInspectionService.getRiCriteriaReqToolList(request);
+            }
+        } catch (Exception e){
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new RiCriteriaReqToolListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+//    @Loggable
+//    @RequestMapping(value = "ri/getRiCriteriaList", method = RequestMethod.PUT)
+//    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
+//        RICriteriaListResponseDTO response = null;
+//        try {
+//            if(req != null && req.validate()) {
+//                response = receivingInspectionService.getRiCriteriaList(req);
+//            }
+//        } catch (Throwable e) {
+//            response = new RICriteriaListResponseDTO();
+//            logger.error(e.getMessage(), e);
+//            response.setMessage(e.getMessage());
+//        }
+//        return response;
+//    }
+
+
+    @RequestMapping(value = "ri/getRiCriteriaReqToolListSet", method = RequestMethod.PUT)
+    public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolListSet(@RequestBody RICriteriaRequestDTO request) throws Throwable {
+        RiCriteriaReqToolListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()){
+                response = receivingInspectionService.getRiCriteriaReqToolSetList(request);
             }
         } catch (Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);

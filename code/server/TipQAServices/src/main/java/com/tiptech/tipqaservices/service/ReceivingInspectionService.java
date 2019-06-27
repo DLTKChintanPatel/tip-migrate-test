@@ -1,4 +1,4 @@
-// LINT_TAG 5FAA94C55E42CA1440CB737EE65F7EC79F6EC9723FC828CDB079F37C45488630
+// LINT_TAG B270842A63BF4099C9AAA782EC0FC271683ACB2C2AFF859DEAAC6B87D664B389
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5072,6 +5072,36 @@ public class ReceivingInspectionService {
         List<RiCritRequiredTools> results = riCriteriaDAO.getRiCriteriaReqToolList(request.getCritCode(),
                 request.getCritRev(), request.getCritSn(), request.getBusinessUnit());
         response.setRiCritRequiredToolsList(results);
+        return response;
+    }
+
+    public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolSetList(RICriteriaRequestDTO request) throws Throwable {
+        RiCriteriaReqToolListResponseDTO response = new RiCriteriaReqToolListResponseDTO();
+        RICriteriaListResponseDTO riCriteriaListResponse = null;
+        riCriteriaListResponse = getRiCriteriaList(request);
+
+        if(riCriteriaListResponse.getRiCriteriaRecords() != null && riCriteriaListResponse.getRiCriteriaRecords().size() > 0) {
+            List<RiCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList();
+            List<RiCritRequiredTools> critRequiredTools = new ArrayList<>();
+            for(RICriteriaRecordDTO item : riCriteriaListResponse.getRiCriteriaRecords()) {
+                if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode().equals(item2.getCritCode())
+                        && item.getCritSn() == item2.getCritSn()
+                        && item.getCritRev().equals(item2.getCritRev())
+                        && item.getBusinessUnit().equals(item2.getBusinessUnit()))
+                        .collect(Collectors.toList())
+                        .size() < 1) {
+                    criteriaRequiredTolsRequestDTO.add(new RiCritRequiredTools(item.getCritSn(), item.getCritCode(), item.getCritRev(), item.getBusinessUnit()));
+                }
+            }
+
+            for(RiCritRequiredTools item : criteriaRequiredTolsRequestDTO) {
+                List<RiCritRequiredTools> requiredTools = riCriteriaDAO.getRiCriteriaReqToolList(item.getCritCode(), item.getCritRev(), item.getCritSn(), item.getBusinessUnit());
+                if(requiredTools != null && requiredTools.size() > 0) {
+                    critRequiredTools.addAll(requiredTools);
+                }
+            }
+            response.setRiCritRequiredToolsList(critRequiredTools);
+        }
         return response;
     }
 }

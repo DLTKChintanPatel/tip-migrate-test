@@ -1,4 +1,4 @@
-// LINT_TAG B547965F1252A06CF936D7850FFD14EAB614669F3AAC461811E71199EC4474F9
+// LINT_TAG 6BBC49091D43DEAFD9A760D15019AD31D0B40CD9AD1D87DE1386D02DCFDF014B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ public class RiToolUsageDTO extends RequestDTO {
     private long revision;
     private String reasonModified;
     private String toolNumDesc;
+    private String toolFamily;
 
     public RiToolUsageDTO() {
     }
@@ -51,6 +52,7 @@ public class RiToolUsageDTO extends RequestDTO {
         this.reasonModified = (String)queryResult[10];
         this.riResultToolUsagePk = ((BigDecimal)queryResult[11]).longValueExact();
         this.toolNumDesc = (String)queryResult[12];
+        this.toolFamily = (String) queryResult[13];
     }
 
     public long getRiResultToolUsagePk() {
@@ -155,6 +157,14 @@ public class RiToolUsageDTO extends RequestDTO {
 
     public void setToolNumDesc(String toolNumDesc) {
         this.toolNumDesc = toolNumDesc;
+    }
+
+    public String getToolFamily() {
+        return toolFamily;
+    }
+
+    public void setToolFamily(String toolFamily) {
+        this.toolFamily = toolFamily;
     }
 
     @Override
