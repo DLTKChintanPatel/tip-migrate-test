@@ -1,4 +1,4 @@
-// LINT_TAG D39538D55B75A63814E9E91D67EE6A2E868A8A515270DCB99CF7DCE0EE34E21B
+// LINT_TAG AB76CE9B9924DC4CD75D075B8BBDEB13228EE1782B6D855F1627DE9FE1E03125
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,11 +9,19 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 public class RiSubTierAssociation extends DomainBase {
+    private long riSubTierAssociationPk;
     private long riRecordPk;
     private String businessUnit;
     private String subTierName;
     private String subTierNumber;
-    
+
+    public long getRiSubTierAssociationPk() {
+        return riSubTierAssociationPk;
+    }
+
+    public void setRiSubTierAssociationPk(long riSubTierAssociationPk) {
+        this.riSubTierAssociationPk = riSubTierAssociationPk;
+    }
     
     public RiSubTierAssociation() {
     }
