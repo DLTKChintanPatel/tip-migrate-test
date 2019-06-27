@@ -1,4 +1,4 @@
-// LINT_TAG 121C6908D5820C4D238251DC11810234B0A77C905DFDE8BDC35872F66E866E4E
+// LINT_TAG A2CDC0F7C7A44CF1EEB827E29649E14835B7682E022F43FB2AE6FBFF5DA568A7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -83,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -994,33 +995,16 @@ public class ReceivingInspectionController {
         return response;
     }
 
-//    @Loggable
-//    @RequestMapping(value = "ri/getRiCriteriaList", method = RequestMethod.PUT)
-//    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
-//        RICriteriaListResponseDTO response = null;
-//        try {
-//            if(req != null && req.validate()) {
-//                response = receivingInspectionService.getRiCriteriaList(req);
-//            }
-//        } catch (Throwable e) {
-//            response = new RICriteriaListResponseDTO();
-//            logger.error(e.getMessage(), e);
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
-
-
-    @RequestMapping(value = "ri/getRiCriteriaReqToolListSet", method = RequestMethod.PUT)
-    public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolListSet(@RequestBody RICriteriaRequestDTO request) throws Throwable {
-        RiCriteriaReqToolListResponseDTO response = null;
+    @RequestMapping(value = "ri/getRiCritRequiredToolsValidationData", method = RequestMethod.PUT)
+    public RiCritReqToolsValidationResponseDTO getRiCritRequiredToolsValidationData(@RequestBody RICriteriaRequestDTO request) throws Throwable {
+        RiCritReqToolsValidationResponseDTO response = null;
         try{
             if(request != null && request.validate()){
-                response = receivingInspectionService.getRiCriteriaReqToolSetList(request);
+                response = receivingInspectionService.getRiCritRequiredToolsValidationData(request);
             }
         } catch (Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new RiCriteriaReqToolListResponseDTO();
+            response = new RiCritReqToolsValidationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

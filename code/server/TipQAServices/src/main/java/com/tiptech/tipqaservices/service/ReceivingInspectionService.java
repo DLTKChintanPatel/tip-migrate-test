@@ -1,4 +1,4 @@
-// LINT_TAG B270842A63BF4099C9AAA782EC0FC271683ACB2C2AFF859DEAAC6B87D664B389
+// LINT_TAG CCA3E3E3B40658A8CD55A778F6E83899380636EB9D3591B524C74AA25914281B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -190,6 +190,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
@@ -5075,15 +5076,21 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    public RiCriteriaReqToolListResponseDTO getRiCriteriaReqToolSetList(RICriteriaRequestDTO request) throws Throwable {
-        RiCriteriaReqToolListResponseDTO response = new RiCriteriaReqToolListResponseDTO();
-        RICriteriaListResponseDTO riCriteriaListResponse = null;
-        riCriteriaListResponse = getRiCriteriaList(request);
+    public RiCritReqToolsValidationResponseDTO getRiCritRequiredToolsValidationData(RICriteriaRequestDTO request) throws Throwable {
+        RiCritReqToolsValidationResponseDTO response = new RiCritReqToolsValidationResponseDTO();
+        //RICriteriaListResponseDTO riCriteriaListResponse = null;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn());
+        //riCriteriaListResponse = getRiCriteriaList(request);
+        response.setRiCriteriaRecordList(riCriteriaRecordList);
 
-        if(riCriteriaListResponse.getRiCriteriaRecords() != null && riCriteriaListResponse.getRiCriteriaRecords().size() > 0) {
+        List<RiToolUsageDTO> tlist = riToolUsageDAO.getRiToolUsage(request.getBusinessUnit(), request.getRisn());
+        response.setRiToolUsageList(tlist);
+        
+        if(riCriteriaRecordList != null && riCriteriaRecordList.size() > 0) {
             List<RiCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList();
             List<RiCritRequiredTools> critRequiredTools = new ArrayList<>();
-            for(RICriteriaRecordDTO item : riCriteriaListResponse.getRiCriteriaRecords()) {
+            for(RICriteriaRecordDTO item : riCriteriaRecordList) {
                 if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode().equals(item2.getCritCode())
                         && item.getCritSn() == item2.getCritSn()
                         && item.getCritRev().equals(item2.getCritRev())
