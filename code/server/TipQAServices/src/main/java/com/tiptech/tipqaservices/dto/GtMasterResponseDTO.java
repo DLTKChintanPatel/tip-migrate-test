@@ -1,4 +1,4 @@
-// LINT_TAG D402D005C1D2951C9C4425EFC710F7DBD7413441A21A59EDF836E5144C296E53
+// LINT_TAG D7244BBFB8C4047B562EE13C12B2012B5603169EFB9BBCDBB01265A4A5A42A87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -177,7 +176,8 @@ public class GtMasterResponseDTO extends BaseDTO {
     private String whoConfirmed;
     private String toolCriticalityCode;
     private Long priority;
-    
+    private String storageType;
+
     private List<CustomDataDTO> additionalFields;
 
     /**
@@ -1811,5 +1811,14 @@ public class GtMasterResponseDTO extends BaseDTO {
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
     }
+    
+    public String getStorageType() {
+        return storageType;
+    }
+
+    public void setStorageType(String storageType) {
+        this.storageType = storageType;
+    }
+    
 
 }

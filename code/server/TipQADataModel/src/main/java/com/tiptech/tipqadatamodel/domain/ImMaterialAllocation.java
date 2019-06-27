@@ -1,4 +1,4 @@
-// LINT_TAG 9BCC10D214E6A9605F265FF62555AA1761D497F6352137BFCEA3CC9888B33CBA
+// LINT_TAG 54D1C422EACF254B335F0D86EEB20CF25DA86A781746FD3CD0744F6658713D05
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -17,6 +17,9 @@ public class ImMaterialAllocation {
     private String cureLoginId;
     private Date dateCured;
     private String ovenAutoclave;
+    private Date coolerExpirationDate;
+    private Long remainingCoolerMinutes;
+    
     ImMaterialAllocation() {
         
     }
@@ -115,5 +118,21 @@ public class ImMaterialAllocation {
 
     public void setOvenAutoclave(String ovenAutoclave) {
         this.ovenAutoclave = ovenAutoclave;
+    }
+    
+    public Date getCoolerExpirationDate() {
+        return coolerExpirationDate;
+    }
+
+    public void setCoolerExpirationDate(Date coolerExpirationDate) {
+        this.coolerExpirationDate = coolerExpirationDate;
+    }
+
+    public Long getRemainingCoolerMinutes() {
+        return remainingCoolerMinutes;
+    }
+
+    public void setRemainingCoolerMinutes(Long remainingCoolerMinutes) {
+        this.remainingCoolerMinutes = remainingCoolerMinutes;
     }
 }

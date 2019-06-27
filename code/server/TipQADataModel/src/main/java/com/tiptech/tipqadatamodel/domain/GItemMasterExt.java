@@ -1,4 +1,4 @@
-// LINT_TAG 8EB4ACB877F00C58E06298C8613CC1D5846969D5C5D5D22ECEDF1D362670856F
+// LINT_TAG CF0F0A2B6C2CBEF9D3407E69005B2677F10BEAC316877728E03C29B488E15F0D
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -17,6 +17,8 @@ public class GItemMasterExt extends DomainBase {
     private String planningApprovalType;
     private String manufacturingPlanRequired;
     private String traceByInventoryItemNumber;
+    private Long coolerLifeMinutes;
+    private Long coolerLifeWarningMinutes;
 
     public GItemMasterExt() {
         
@@ -132,5 +134,21 @@ public class GItemMasterExt extends DomainBase {
 
     public String getManufacturingPlanRequired() {
         return manufacturingPlanRequired;
+    }
+    
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
     }
 }

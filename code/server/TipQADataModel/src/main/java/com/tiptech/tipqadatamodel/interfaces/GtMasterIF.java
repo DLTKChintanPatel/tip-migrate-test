@@ -1,4 +1,4 @@
-// LINT_TAG 56B18FD4A47F74E7608725B037BE8CDE64A6A8529655BBC7D468665C2EF8DC2D
+// LINT_TAG 6F0F65D9BB5161A78A219158B2ACD474FFC69474219416E78D5940892A3DCE93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -249,5 +249,7 @@ public interface GtMasterIF {
     public void setWhoConfirmed(String whoConfirmed);
     public String getWhoModified();
     public void setWhoModified(String whoModified);
+    public String getStorageType();
+    public void setStorageType(String storageType);
 
 }

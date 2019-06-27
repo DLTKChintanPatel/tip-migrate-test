@@ -48,6 +48,12 @@
         <property name="traceByInventoryItemNumber" type="string">
             <column name="TRACE_BY_INVENTORY_ITEM_NUMBER" length="1"/>
         </property>
+        <property name="coolerLifeMinutes" type="java.lang.Long">
+            <column name="COOLER_LIFE_MINUTES" precision="10" scale="0"/>
+        </property>
+        <property name="coolerLifeWarningMinutes" type="java.lang.Long">
+            <column name="COOLER_LIFE_WARNING_MINUTES" precision="10" scale="0"/>
+        </property>
     </class>
 </hibernate-mapping>
 

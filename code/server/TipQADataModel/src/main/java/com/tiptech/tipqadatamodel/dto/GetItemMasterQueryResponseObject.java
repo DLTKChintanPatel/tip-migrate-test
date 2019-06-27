@@ -1,4 +1,4 @@
-// LINT_TAG 8D45234C4757ED1C20A348BB4A3F080DB75161A2085D28756ADE167F1E136BF
+// LINT_TAG AFF9BB6F9EBBCBFC9A28732C1AF0A23786AC0D46E66C899FC8F42E98D8CB0191
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,6 +133,8 @@ public class GetItemMasterQueryResponseObject {
      private String manufacturingPlanRequired;
      private String planningApprovalType;
      private String traceByInventoryItemNumber;
+     private Long coolerLifeMinutes;
+     private Long coolerLifeWarningMinutes;
      
 
     public String getModelLoginId() {
@@ -247,6 +249,9 @@ public class GetItemMasterQueryResponseObject {
         this.manufacturingPlanRequired = (String) queryResult[98];
         this.planningApprovalType = (String) queryResult[99];
         this.traceByInventoryItemNumber = (String) queryResult[100];
+        this.coolerLifeMinutes = (queryResult[101] != null) ? ((BigDecimal)queryResult[101]).longValue() : null;
+        this.coolerLifeWarningMinutes = (queryResult[102] != null) ? ((BigDecimal)queryResult[102]).longValue() : null;
+        
     }
 
     public String getTraceByInventoryItemNumber() {
@@ -1093,4 +1098,22 @@ public class GetItemMasterQueryResponseObject {
     public void setPlanningApprovalType(String planningApprovalType) {
         this.planningApprovalType = planningApprovalType;
     }
+    
+    public Long getCoolerLifeMinutes() {
+        return coolerLifeMinutes;
+    }
+
+    public void setCoolerLifeMinutes(Long coolerLifeMinutes) {
+        this.coolerLifeMinutes = coolerLifeMinutes;
+    }
+
+    public Long getCoolerLifeWarningMinutes() {
+        return coolerLifeWarningMinutes;
+    }
+
+    public void setCoolerLifeWarningMinutes(Long coolerLifeWarningMinutes) {
+        this.coolerLifeWarningMinutes = coolerLifeWarningMinutes;
+    }
+     
+
 }

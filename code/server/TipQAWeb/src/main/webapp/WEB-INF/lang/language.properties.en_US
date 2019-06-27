@@ -8161,3 +8161,11 @@ SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT = Select Steps to include in Traveler
 PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP = Please select at least one Operation Step record to print
 REQUIRED_TOOLS_LISTING = Required Tools Listing
 ASSET_NUMBER_ASSET_FAMILY = Asset Number/Asset Family
+COOLER_LIFE_MINUTES = Cooler Life Minutes
+COOLER_LIFE_WARNING_MINUTES = Cooler Life Warning Minutes
+STORAGE_TYPE = Storage Type
+COOLER_EXPIRATION_DATE = Cooler Expiration Date
+REMAINING_COOLER_MINUTES = Remaining Cooler Minutes
+THE_REMAINING_COOLER MINUTE_IS_LESS_THAN_THE_COOLER_LIFE_WARNING_MINUTES = The Remaining Cooler Minutes is less than the Cooler Life Warning Minutes.
+THE_REMAINING_ROOM_MINUTES_IS_LESS_THAN_THE_ROOM_LIFE_WARNING_MINUTES = The Remaining Room Minutes is less than the Room Life Warning Minutes.
+

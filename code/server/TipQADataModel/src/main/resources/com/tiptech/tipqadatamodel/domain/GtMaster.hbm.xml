@@ -544,5 +544,8 @@
     <property name="priority" type="java.lang.Long">
       <column name="PRIORITY" precision="10" scale="0"/>
     </property>
+    <property name="storageType" type="string">
+      <column length="7" name="STORAGE_TYPE"/>
+    </property>
   </class>
 </hibernate-mapping>
