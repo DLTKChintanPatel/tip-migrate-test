@@ -1,4 +1,4 @@
-// LINT_TAG 6D6BCD680893AAF13110FA2C59C06BD44415EAD03113BFD15627915C880E8387
+// LINT_TAG DC6BCBA70BA3DF9E51006F1E000CC85EBC406786F871270032C32721DFEF4E46
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3939,15 +3939,39 @@ public class InspectionService {
                 }
                 ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
             }
+            if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
+                ipCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
+                ipCriteria.setCompletedBy(userInfo.getLoginId());
+                ipCriteria.setCritStatus("W");                
+                requestData.setIsCompletedByModified("F");
+            }
+
+            if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
+                ipCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+                ipCriteria.setApprovedBy(userInfo.getLoginId());
+                ipCriteria.setCritStatus("A");                
+                requestData.setIsApprovedByModified("F");
+            }	
+            
             
             ipCriteria.setCritDate(dateUtils.getCurrentDBDate());
             ipCriteria.setWhoModified(userInfo.getLoginId());
             if(request.isIsCreating()){
-                ipCriteria.setCritRev(new Long(1));
+                if ( "F".equals(ipSetup.getReqCritApproval()) ) {
+                    ipCriteria.setApprovedBy("system");
+                    ipCriteria.setCompletedBy("system");
+                    ipCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
+                    ipCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+                    ipCriteria.setCritStatus("A");
+                    
+                    requestData.setIsCompletedByModified("F");
+                    requestData.setIsApprovedByModified("F");
+                }
+                ipCriteria.setCritRev(1L);
                 inspectionDAO.saveIpCriteriaAndHist(ipCriteria, true);
             }
             else if(request.isIsUpdating()){
-                if(!isNull(ipCriteria.getIsApprovedByModified()) && ipCriteria.getIsApprovedByModified().equals("T")){
+                /*if(!isNull(ipCriteria.getIsApprovedByModified()) && ipCriteria.getIsApprovedByModified().equals("T")){
                     ipCriteria.setDateApproved(dateUtils.getCurrentDBDate());
                     ipCriteria.setCritStatus("A");
                     ipCriteria.setIsApprovedByModified("F");
@@ -3956,7 +3980,7 @@ public class InspectionService {
                     ipCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
                     ipCriteria.setCritStatus("W");
                     ipCriteria.setIsCompletedByModified("F");
-                }
+                }*/
                 inspectionDAO.saveIpCriteriaAndHist(ipCriteria, false);
             }
             ipCriteria.setIsReviewTextRevised("F");
@@ -4135,15 +4159,17 @@ public class InspectionService {
             
             if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
                 ipCommonCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
+                ipCommonCriteria.setCompletedBy(userInfo.getLoginId());
                 ipCommonCriteria.setCritStatus("W");                
                 requestData.setIsCompletedByModified("F");
             }
 
             if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
                 ipCommonCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+                ipCommonCriteria.setApprovedBy(userInfo.getLoginId());
                 ipCommonCriteria.setCritStatus("A");                
                 requestData.setIsApprovedByModified("F");
-            }
+            } 
             
             //create spc Criteria
             if (ipCommonCriteria.getSpcCritSn() != null && ipCommonCriteria.getSpcCritSn() == -1) {
@@ -4162,6 +4188,17 @@ public class InspectionService {
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
             
             if (request.isIsCreating()) {
+                IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
+                if ( "F".equals(ipSetup.getReqCritApproval()) ) {
+                    ipCommonCriteria.setApprovedBy("system");
+                    ipCommonCriteria.setCompletedBy("system");
+                    ipCommonCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
+                    ipCommonCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+                    ipCommonCriteria.setCritStatus("A");
+                    
+                    requestData.setIsCompletedByModified("F");
+                    requestData.setIsApprovedByModified("F");
+                }
                 ipCommonCriteria.setCritRev(1L);
                 inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
             } else if(request.isIsUpdating()){
