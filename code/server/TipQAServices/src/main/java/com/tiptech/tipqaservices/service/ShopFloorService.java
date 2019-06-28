@@ -1,4 +1,4 @@
-// LINT_TAG 9E4E9E5DADDF1BD77E9FCF605283F2859E1E603595FDE2BEFAEDBBA6632A1785
+// LINT_TAG A1A5D5ABDD25CB209F78ECAE5AFFE27D83CDA308B46335F57BC29867465AEDDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -924,7 +924,7 @@ public class ShopFloorService {
                 }
                 if ( lastClock.getTransactType().equals("I") &&
                         ( !lastClock.getOperationCode().equals(newClock.getOperationCode()) ||
-                           lastClock.getStepOrder() != newClock.getStepOrder() ||
+                           (Long.compare(lastClock.getStepOrder(), newClock.getStepOrder()) != 0) ||
                         (lastClock.getStepOrderSub() != null && newClock.getStepOrderSub() != null
                         && lastClock.getStepOrderSub().compareTo(newClock.getStepOrderSub()) != 0)
                            ) ) {
