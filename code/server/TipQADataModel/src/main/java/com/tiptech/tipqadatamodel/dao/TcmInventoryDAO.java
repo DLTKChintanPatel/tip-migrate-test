@@ -1,4 +1,4 @@
-// LINT_TAG 41025F40AE6AA037247846592EA3819E1401DD57E914DB7301273E92EC7CC12A
+// LINT_TAG 820F8AF7B1BC6E7CFBB5B5A35783E1FE75823D7D4467E24B75054C0AB1886BC6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -284,18 +284,35 @@ public class TcmInventoryDAO extends BaseDAO{
         return true;
     }
     
+    public long stringToNumberConversion(String s) {
+        long result = 0;
+        for (int j = 0; j < s.length(); j++) {
+            if (s.charAt(j) >= '0' && s.charAt(j) <= '9') {
+                result *= 10;
+                result += (s.charAt(j) - '0');
+            } else {
+                break;
+            }
+        }
+        return result;
+    }
+    
     @Transactional
-    public long getNextContainerVal() {
+    public long getNextContainerVal(String lotCode, String businessUnit) {
         StringBuilder sql = new StringBuilder(200);
-        sql.append("select MAX(CONTAINER) from TCM_INVENTORY");
+        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("businessUnit", businessUnit);
         long response = -1;
         try{
             List<String> queryList = query.list();
-            String resString = queryList.get(0);
-            BigDecimal res = new BigDecimal(resString);
-            response = res.longValue();
+            long maxContainer= 0;
+            for(String container: queryList) {
+               maxContainer = Long.max(maxContainer, stringToNumberConversion(container));
+            }
+            response = maxContainer;
         } catch (Exception e) {
             throw e;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 97B83CED01C3D8AE2F39317D5EEE56A392EA8DA2A1CF7680CEA5CD00029CF325
+// LINT_TAG D5846F2C1F75042D101AD28CBD2B47D46E237311E65373340A5FE0AA696C63C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -190,8 +190,8 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public long getMaxContainerVal() {
-        long response = tcmInventoryDAO.getNextContainerVal();
+    public long getMaxContainerVal(String lotCode) {
+        long response = tcmInventoryDAO.getNextContainerVal(lotCode, userInfo.getBusinessUnit());
         return response;
     }
 

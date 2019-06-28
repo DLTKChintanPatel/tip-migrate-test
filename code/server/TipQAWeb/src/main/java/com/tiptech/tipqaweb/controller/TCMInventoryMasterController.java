@@ -1,4 +1,4 @@
-// LINT_TAG 7B20E85A9CAA8DA6CC7FC634BD4B43FC01B2574179F1B448FDE4280B7FAF581C
+// LINT_TAG 28B156AFD0AB689534FD3520AEDD03918FB5537299647F6734D5EFC8AF227059
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,10 +110,10 @@ public class TCMInventoryMasterController {
     }
     
     @RequestMapping(value = "tcm/getMaxContainerVal", method = RequestMethod.PUT)
-    public TCMInventoryGetMaxContainerDTO getMaxContainerVal() {
+    public TCMInventoryGetMaxContainerDTO getMaxContainerVal(@RequestBody TCMInventoryFindFormQueryRequestDTO request) {
         TCMInventoryGetMaxContainerDTO response = new TCMInventoryGetMaxContainerDTO();
         try {
-            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal());
+            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode()));
         } catch (Throwable e) {
             response = new TCMInventoryGetMaxContainerDTO();
             logger.error(e.getMessage(), e);
