@@ -7993,7 +7993,6 @@ SKILL_LEVEL_REQUIRED_FOR_THIS_ASSET_HAS_NOT_BEEN_OBTAINED_OR_HAVE_EXPIRED_FOR_RE
 ASSET_ASSET_STATUS_IS_SET_TO_PREVENT_CHECKOUT = The Asset's Asset/Consumable Status (Asset Number: %1%, Asset Status: %2%) is set to prevent checkout
 ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_CHECKOUT_ARE_PART_OF_A_TEST_STATION = One or more Assets that you are attempting to check out are Part of a Test Station (Asset Number: %1%, Description: %2%)
 YOU_ARE_ATTEMPTING_TO_PROCESS_A_TRANSACTION_FOR_A_TEST_STATION_WHERE_ONE_OR_MORE_OF_TE_SUB_ASSETS_WILL_NOT_BE_INCLUDED_AS_THEY_ARE_NOT_AT_SAME_ASSET_STATUS = You are attempting to process a transaction for a Test Station (Parent Asset: %1%, Description: %2%, Parent Asset Status: %3%, Sub Tool Asset Number: %4%, Description: %5%, Sub Tool Asset Status: %6% ) where one or more of the Sub Assets(s) will not be included as they are not at the same Asset Status
-
 DAYS_REMAINING = Days Remaining
 COMPONENT_PART_NUMBER_REFERENCE_DESIGNATOR_SELECTED_DOES_NOT_APPEAR_IN_THE_LOWER_BOM_HIERARCHY = The Component Part Number / Reference Designator selected (%1%) does not appear in the Lower BOM hierarchy.
 PLEASE_SELECT_A_LOWER_LEVEL_BOM = Please Select a Lower Level BOM
@@ -8004,6 +8003,7 @@ NEXT_DUE_DATE_RECALCULATED_MESSAGE = The following assets (Asset Number: %1%, De
 FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS = Following are the messages for checked out tools
 INVALID_ROUTING_MESSAGE = The routing [WorkOrder, Operation Code, Step Order and Sub Step Order] information  provided is invalid.
 REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARK_BEFORE_INSPECTION_CAN_BE_COMPLETED=Require at least one Attachment in Inspector's Remarks Before Inspection can be Completed
-
 PLEASE_ENTER_VALID_TOOL_NUMBER = Please enter valid Asset Number
 THE_SHELF_LIFE_EXPIRATION_DATES_BETWEEN_THE_ASSOCIATED_INVENTORY_ITEM_RECORDS_AND_THE_RECEIVER_DO_NOT_MATCH = The Shelf Life Expiration Dates between the Associated Inventory Item Records and the Receiver do not match.
+PASS = Pass
+FAIL = Fail
