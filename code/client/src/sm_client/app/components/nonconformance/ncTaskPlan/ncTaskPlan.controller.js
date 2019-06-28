@@ -1,4 +1,4 @@
-// LINT_TAG 4621D0DDE97677546E520D9F0114E2C903B6403BFFE3280046633B3B0711DD82
+// LINT_TAG 670004761F6EBD54DCC13B294AF661763B6BDCC8B8664BE9FCB38136B73B1E2E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -319,6 +319,7 @@ class NcTaskPlanController extends NonconformanceController {
                             d.reject();
                         }
                     } else {
+                        this.skipDateActionDueValidation = true;
                         d.resolve();
                         // e.key.assignTo = e.newData.assignTo;
                     }
