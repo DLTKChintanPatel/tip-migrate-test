@@ -1,4 +1,4 @@
-// LINT_TAG CE609305AB604C42AEA5023F460FCB93B60BA480AA3FE439BD686B6678128309
+// LINT_TAG 78D82263823165899D73F625F40E9EFB55A15730C120C5E28B18BB440D58E4A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -13,6 +13,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;
+        this.stateParams = $stateParams;
         this.fromState = $stateParams.fromState;
         this.caApprovalsService = caApprovalsService;
         this.$scope = $scope;
@@ -91,9 +92,9 @@ class CaApprovalsController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
             if (opt && opt.assignTo) {
                 console.log("child", opt.assignTo);
-                self.process(opt.assignTo);
+                self.process(opt.assignTo, true);
             } else {
-                self.process();
+                self.process(null, true);
             }
         } );
 
@@ -186,7 +187,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 }
                 if ( this.caApprovalsGridData ) {
                     if ( this.caApprovalsGridData.length > 0 && this.caRecord.caStatus == "WA" ) {
-                        this.process();
+                        this.process(null, this.stateParams.canAutoProcess);
                     }
                 }
             }
@@ -400,7 +401,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.caData.caResults = data.caRecord;
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                    this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
+                    this.$state.go( 'app.correctiveaction.caapprovals', { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
             } );
     }
@@ -658,7 +659,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     this.caData.caResults = data.caRecord;
                     this.apprModelClear();
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                    this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
+                    this.$state.go( 'app.correctiveaction.caapprovals', { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
             } );
     }
@@ -742,25 +743,24 @@ class CaApprovalsController extends CorrectiveActionController {
             } );
     }
 
-    process (reassignTo) {
-        let approvedList = [];
-        for ( let i = 0; i < this.caApprovalsGridData.length; i++ ) {
-            if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
-                approvedList.push( this.caApprovalsGridData[i].datetimeAppr );
+    process (reassignTo, canAutoProcess) {
+        if (canAutoProcess) {
+            let approvedList = [];
+            for ( let i = 0; i < this.caApprovalsGridData.length; i++ ) {
+                if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
+                    approvedList.push( this.caApprovalsGridData[i].datetimeAppr );
+                }
+            }
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
+            }
+            if ( count == 0 ) {
+                this.processToWFL(reassignTo);
             }
         }
-        let count = 0;
-        for ( let j = 0; j < approvedList.length; j++ ) {
-            if ( approvedList[j] == null ) {
-                count = count + 1;
-            }
-        }
-        if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
-            this.processToWFL(reassignTo);
-        } //else {
-        //     let warningMessage = this.vari[0].PLEASE_COMPLETE_ALL_APPROVALS;
-        //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        // }
     }
 
     processToWFL (reassignTo) {

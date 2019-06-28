@@ -1,3 +1,4 @@
+// LINT_TAG 4FCB3173CCE516F464E1AB9BAA93FD12C19103DBCC9FF8510AC5A9F93EBCED0B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -20,7 +21,10 @@ let ncApprovals = angular.module( 'ncApprovals', [
         $stateProvider
             .state( 'app.nonconformance.ncapprovals', {
                 "url":      '/ncapprovals',
-                "template": '<ncapprovals></ncapprovals>'
+                "template": '<ncapprovals></ncapprovals>',
+                "params":   {
+                    "canAutoProcess": null
+                },
             } );
     } )
     .directive( 'ncapprovals', ncApprovalsComponent )

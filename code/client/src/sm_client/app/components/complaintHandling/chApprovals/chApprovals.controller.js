@@ -1,4 +1,4 @@
-// LINT_TAG 94693FD0161E9A6CD0B5B2228134483C220D13E3CD334D9FFC97E429D3E4FEF0
+// LINT_TAG 22C226A7CBECB8DFB5196BBB8671567528DF05EC9CFCEE7AE5452CBCBAC6B3D9
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -13,6 +13,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         this.stateName = $state.current.name;
         this.location = $location;
         this.chScope = $scope;
+        this.stateParams = $stateParams;
         this.fromState = $stateParams.fromState;
         this.chApprovalsService = chApprovalsService;
         this.siState = this.domain.getSiStateData();
@@ -64,7 +65,7 @@ class ChApprovalsController extends ComplaintHandlingController {
         //            self.reverseRecord( args.newChStatus );
         //        } );
         $scope.$on( 'CH_RECORD_PROCESS', function () {
-            self.process();
+            self.process(true);
         } );
     }
 
@@ -207,7 +208,7 @@ class ChApprovalsController extends ComplaintHandlingController {
 
             if ( this.chApprovalsGridData ) {
                 if ( this.chApprovalsGridData.length > 0 && this.chRecord.chStatus == "WA" ) {
-                    this.process();
+                    this.process(this.stateParams.canAutoProcess);
                 }
             }
         };
@@ -302,21 +303,23 @@ class ChApprovalsController extends ComplaintHandlingController {
         this.chRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process () {
-        let approvedList = [];
-        for ( let i = 0; i < this.chApprovalsGridData.length; i++ ) {
-            if (this.chApprovalsGridData[i].revision == this.chRecord.chRev) {
-                approvedList.push( this.chApprovalsGridData[i].datetimeAppr );            
+    process ( canAutoProcess ) {
+        if (canAutoProcess) {
+            let approvedList = [];
+            for ( let i = 0; i < this.chApprovalsGridData.length; i++ ) {
+                if (this.chApprovalsGridData[i].revision == this.chRecord.chRev) {
+                    approvedList.push( this.chApprovalsGridData[i].datetimeAppr );            
+                }
             }
-        }
-        let count = 0;
-        for ( let j = 0; j < approvedList.length; j++ ) {
-            if ( approvedList[j] == null ) {
-                count = count + 1;
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
             }
-        }
-        if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
-            this.processToNextChStatus();
+            if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
+                this.processToNextChStatus();
+            }
         }
     }
 
@@ -567,7 +570,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                     } else {
                         this.chData.chRecord = data.chRecord;
                         super.setHeaderInfo( this.chData.chRecord, this.parentScope );
-                        super.navigateToPage( 'chapprovals', {}, true );
+                        super.navigateToPage( 'chapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.complainthandling.chapprovals', {}, {reload: 'app.complainthandling.chapprovals'});
                         angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     }
@@ -627,7 +630,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                         this.apprModelClear();
                         this.chData.chRecord = data.chRecord;
                         super.setHeaderInfo( this.chData.chRecord, this.parentScope );
-                        super.navigateToPage( 'chapprovals', {}, true );
+                        super.navigateToPage( 'chapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.complainthandling.chapprovals', {}, {reload: 'app.complainthandling.chapprovals'});
                     }
                 } );

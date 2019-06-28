@@ -1,3 +1,4 @@
+// LINT_TAG 3137F937CB51930CE47D914EAC26544EA857E0AB90A60573F73D96BCFFBB2147
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,18 +13,21 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 import caApprovalsService from './caApprovals.svc';
 
 let caApprovals = angular.module('caApprovals', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.correctiveaction.caapprovals', {
-                url: '/caapprovals',
-                template: '<caapprovals></caapprovals>'
+                "url":      '/caapprovals',
+                "template": '<caapprovals></caapprovals>',
+                "params":   {
+                    "canAutoProcess": null
+                },
             });
     })
-.directive('caapprovals', caApprovalsComponent)
-.factory('caApprovalsService', caApprovalsService.factory);
+    .directive('caapprovals', caApprovalsComponent)
+    .factory('caApprovalsService', caApprovalsService.factory);
 
 export default caApprovals;
