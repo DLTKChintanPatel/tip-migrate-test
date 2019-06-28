@@ -1,4 +1,4 @@
-// LINT_TAG FAC19B142C3930349A45ED85D36CE559DBB9C859959A80FB3E83107F93470D40
+// LINT_TAG D44158FCDC39EF8B63691BBC101BA10AA5A3DBA781968C3FCEE2632C4C5EEE53
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3777,6 +3777,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate(dataFromDb[i].startTime, true);
                                 this.customElementData[dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate(dataFromDb[i].endTime, true);
+                                this.customElementData[dataFromDb[i].elementId + 'oven'] = dataFromDb[i].textValue;
                                 if (!!dataFromDb[i].startTime && !dataFromDb[i].endTime) {
                                     this.loadAssociatedMaterialAllocationRecords(dataFromDb[i].elementId);
                                 }
@@ -3996,9 +3997,13 @@ class ShopFloorExecutionController extends ComponentController {
                     let newKey = key1.replace('ev3', '');
                     this.customElementData[newKey] = "";
                 }
+                if (key1.includes('oven') && !this.customElementData[key1.replace('oven', '')]) {
+                    let newKey = key1.replace('oven', '');
+                    this.customElementData[newKey] = "";
+                }
             }
             for (var key in this.customElementData) {
-                if (!key.includes('ev2') && !key.includes('ev3')) {
+                if (!key.includes('ev2') && !key.includes('ev3') && !key.includes('oven')) {
                     let data = {};
                     data.elementId = key;
                     let element = this.customDataCaptureView.find(o => o.elementId == key);
@@ -4048,6 +4053,7 @@ class ShopFloorExecutionController extends ComponentController {
                             data.startTime = this.customElementData[key + 'ev2'] ? this.frmtDateDetailedToDate(this.customElementData[key + 'ev2'], true) : null;
                             data.endTime = this.customElementData[key + 'ev3'] ? this.frmtDateDetailedToDate(this.customElementData[key + 'ev3'], true) : null;
                             data.elapsedTime = this.customElementData[key];
+                            data.textValue = this.customElementData[key + 'oven'];
                             break;
                         }
                         default: {
@@ -4103,7 +4109,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     setOvenAutoclave() {
-        this.timeControlledElementForOvenAutoclave.ovenAutoclave = this.ovenAutoclaveModalInput;
+        this.customElementData[this.timeControlledElementForOvenAutoclave.elementId + 'oven'] = this.ovenAutoclaveModalInput;
         this.initiateInventoryGrid(this.timeControlledElementForOvenAutoclave, true);
     }
 
@@ -4235,6 +4241,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataToSave) {
             let promises = dataToSave.map(data => {
                 if (data.elementId && customElementMaterialAllocation[data.elementId]) {
+                    data.ovenAutoclave = data.textValue;
                     if (data.startTime && !data.endTime) {
                         return this.saveMaterialAllocationListForDataSegment(data, customElementMaterialAllocation, deletedMaterialAllocationList);
                     } else if (data.startTime && data.endTime) {
