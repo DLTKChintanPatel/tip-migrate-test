@@ -1,4 +1,4 @@
-// LINT_TAG BE7F82BD47017AF095759891A36C8851A41476F0A230CD9873400B05649AA4F5
+// LINT_TAG 37FF723CC995198CBF4B06DAB7726FA367A7801C960BEE12B23A7B717FA1FE27
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1080,28 +1080,29 @@ class AuditResultController extends AuditProcessController {
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
         amRecord.dateCompleted = this.dateToFrmtDate(new Date());
-        if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
-            let totalPossible = 0;
-            let totalScore = 0;
-            let totalPosWeighted = 0;
-            let totalWeighted = 0;
-            let totalPassed = 0;
-            let totalFailed = 0;
-            for (let row of this.auditCriteriaGridData) {
-                let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
-                let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
-                let weight = row.weight || row.weight == 0 ? row.weight : 1;
-                let score = row.amResult.score ? row.amResult.score : 0;
-                totalPossible += maxScore;
-                totalScore += score;
-                totalPosWeighted += maxScore * weight;
-                totalWeighted += score * weight;
-                if (row.amResult.pfCode == 'PASS') {
-                    totalPassed++;
-                } else if (row.amResult.pfCode == 'FAIL') {
-                    totalFailed++;
-                }
+        amRecord.inspBy = this.userData.loginId;
+        let totalPossible = 0;
+        let totalScore = 0;
+        let totalPosWeighted = 0;
+        let totalWeighted = 0;
+        let totalPassed = 0;
+        let totalFailed = 0;
+        for (let row of this.auditCriteriaGridData) {
+            let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
+            let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
+            let weight = row.weight || row.weight == 0 ? row.weight : 1;
+            let score = row.amResult.score ? row.amResult.score : 0;
+            totalPossible += maxScore;
+            totalScore += score;
+            totalPosWeighted += maxScore * weight;
+            totalWeighted += score * weight;
+            if (row.amResult.pfCode == 'PASS') {
+                totalPassed++;
+            } else if (row.amResult.pfCode == 'FAIL') {
+                totalFailed++;
             }
+        }
+        if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             amRecord.pcntMaxWeighted = (totalWeighted / totalPosWeighted) * 100;
             amRecord.totalPossible = totalPossible;
             amRecord.totalScore = totalScore;
@@ -1111,6 +1112,7 @@ class AuditResultController extends AuditProcessController {
             amRecord.totalFailed = totalFailed;
             amRecord.pcntPassed = (totalPassed / this.auditCriteriaGridData.length) * 100;
         }
+        amRecord.passFail = totalPassed === this.auditCriteriaGridData.length ? "P" : "F";
     }
 
     createFutureAmRecord (amRecord, amAuditToCommCodeTabDTO, amAuditToPartNumTabDTO, amAuditToPgrpTabDTO, amAuditToProcTabDTO) {
