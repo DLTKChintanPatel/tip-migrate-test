@@ -1,4 +1,4 @@
-// LINT_TAG 15E30F4D6DAB9DD998137A2C7F8D123C882525BED65070F282B8D0DE25142513
+// LINT_TAG AD245D5B5D85DD24ACDAE42E2095F9E4F716028AF9E6D41D2A5066D98152968B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -187,6 +187,7 @@ class NcTaskPlanController extends NonconformanceController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.keyExpr = 'tpsn';
         gridConfig.onCellClick = ( clickedCell ) =>{
             $log.info( 'onCellClick ', clickedCell );
             if ( clickedCell.columnIndex != 0 ) { //Exclude multi select checkbox
@@ -258,7 +259,8 @@ class NcTaskPlanController extends NonconformanceController {
             $log.info( 'onSelectionChanged', e );
 
             if ( e.currentDeselectedRowKeys[0] ) {
-                if ( e.currentDeselectedRowKeys[0].isResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" ) {
+                let selectedRow = self.ncTaskPlanGridData.find(x => (x.tpsn == e.currentDeselectedRowKeys[0]));
+                if ( selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" ) {
                     this.saveTaskPlans( true );
                 }
             }
@@ -290,7 +292,7 @@ class NcTaskPlanController extends NonconformanceController {
             $log.info( 'onRowUpdated', e );
             let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
             dataGrid.saveEditData().then( () => {
-                this.saveTaskPlans( true );
+                this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
             } );
             // this.isRowUpdated = true;
         };
@@ -318,7 +320,7 @@ class NcTaskPlanController extends NonconformanceController {
                         }
                     } else {
                         d.resolve();
-                        e.key.assignTo = e.newData.assignTo;
+                        // e.key.assignTo = e.newData.assignTo;
                     }
                 } );
             } else {
@@ -471,7 +473,7 @@ class NcTaskPlanController extends NonconformanceController {
             if ( e.rowType != 'data' ) {
                 return;
             }
-            e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
+            e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.data );
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
@@ -546,7 +548,7 @@ class NcTaskPlanController extends NonconformanceController {
             this.updateMemoText( row );
             this.dispoTaskInsAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
             this.resultsAttachSettings.attachmentGrp = row.attachGrpResult;
-            this.selectedRowIndex = gridGetRowIndexByKey( this.ncTaskPlanGridContainer, row );
+            this.selectedRowIndex = gridGetRowIndexByKey( this.ncTaskPlanGridContainer, row.tpsn );
         }
         if ( this.isNulllOrEmpty( this.ncTaskPlanGridData ) ) {
             this.dispoTaskInsAttachSettings.isViewOnly = true;
@@ -629,7 +631,7 @@ class NcTaskPlanController extends NonconformanceController {
         //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
     }
 
-    saveTaskPlans ( hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack ) {
+    saveTaskPlans ( hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack, skipDateActionDueValidation ) {
         this.validFail = false;
         this.doNavBack = doNavBack ? true : false;
         let deferred = this.$q.defer();
@@ -677,7 +679,7 @@ class NcTaskPlanController extends NonconformanceController {
                     }
                 }
             }
-            if ( this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue ) {
+            if ( this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue && !skipDateActionDueValidation) {
                 this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                 angular.element( '#warningMessNcTask' ).modal( 'show' );
                 this.validFail = true;
@@ -741,6 +743,7 @@ class NcTaskPlanController extends NonconformanceController {
                 .then( data => {
                     $log.info( 'Received saveNcTaskPlans: ', data );
                     let message = data.message;
+                    this.skipDateActionDueValidation = false;
                     if ( message ) {
                         if ( message.indexOf( "exception" ) >= 0 ) {
                             this.warningMessage = message;
