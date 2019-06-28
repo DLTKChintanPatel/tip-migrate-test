@@ -1,4 +1,4 @@
-// LINT_TAG 37FF723CC995198CBF4B06DAB7726FA367A7801C960BEE12B23A7B717FA1FE27
+// LINT_TAG 451207AA71ACAF27E5DEE820FD2807D7AD20D3BD8ABDB4AE859291AF5A725007
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -909,7 +909,7 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.auditTypeRev = auditRecord.auditTypeRev;
         this.uiDataSource.passFail = auditRecord.passFail;
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
-        this.uiDataSource.completedByName = auditRecord.completedByName;
+        this.uiDataSource.completedByName = auditRecord.inspBy;
         this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
         this.uiDataSource.revisedBy = auditRecord.whoModified;
         this.uiDataSource.totalPossible = auditRecord.totalPossible;
