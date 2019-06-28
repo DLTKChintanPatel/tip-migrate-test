@@ -1,4 +1,4 @@
-// LINT_TAG 16559BF0AB142D5B3B21A2D52FFD471B9C6A6BADD158E8E73EAC4ECB139DCAF
+// LINT_TAG 4CC080BE862157D5ACE03096BD8D6D0A2F5E687CBD55C334063F00E5662ECDA5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7370,8 +7370,8 @@ class DataService {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
 
-    getMaxContainerVal() {
-        return this.doPut('tcm/getMaxContainerVal');
+    getMaxContainerVal(params) {
+        return this.doPut('tcm/getMaxContainerVal', params);
     }
 
     deleteOrReactivateInventory(params) {

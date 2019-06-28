@@ -1,4 +1,4 @@
-// LINT_TAG 243B17C013D0B833CE79D89740BDBB431432DCF988EE3A27DAB7A7078511D702
+// LINT_TAG 818785E23B56CAB4908A0462B5F9B6F44D19631A67BFAD8AEEF9E2B28BFB25E8
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -177,12 +177,15 @@ class inventoryController extends InventoryMasterController {
     }
 
     getNextContainerVal() {
-        this.dataService.getMaxContainerVal(this.userData.businessUnit)
+        let params = {
+            "lotCode": this.record.lotCode
+        };
+        this.dataService.getMaxContainerVal(params)
             .then(data => {
-                this.record.container = parseInt(data.data.maxContainerValue) + 1;
+                this.record.container = '' + (parseInt(data.data.maxContainerValue) + 1);
             })
             .catch(() => {
-                this.record.container = 1;
+                this.record.container = '1';
             });
     }
 
