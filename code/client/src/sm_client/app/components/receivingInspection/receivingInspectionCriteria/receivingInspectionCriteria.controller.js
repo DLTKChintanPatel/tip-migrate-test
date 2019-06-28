@@ -1,4 +1,4 @@
-// LINT_TAG 17293EF25C93BFD665CEBD604AC8676A1FDA2DD67A1B1CF293C0AE0A6617BB7C
+// LINT_TAG FD2F05665AB04823D2B629DCB1E6BEE2AF088CFAEAB0D7254239944C088E8854
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -507,29 +507,37 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
                         }
                     };
-                }
-                e.editorOptions.onKeyDown = (args) => {
-                    $log.info('Got keypress', args);
-                    if (args.event.keyCode == 40 || args.event.keyCode == 13) {
-                        // ArrowDown or Enter
-                        args.event.preventDefault();
-                        args.event.stopPropagation();
-                        //args.event.stopImmediatePropagation();
-                        this.$timeout(() => {
-                            e.component.saveEditData().then(() => {
-                                this.$timeout(() => {
-                                    if ((e.row.rowIndex) && (e.row.rowIndex < (e.component.totalCount() - 1))) {
-                                        e.component.selectRowsByIndexes([ e.row.rowIndex + 1 ]);
-                                        e.component.focus(e.component.getCellElement(e.row.rowIndex + 1, e.dataField));
-                                        this.$timeout(() => {
-                                            e.component.editCell(e.row.rowIndex + 1, e.dataField);
-                                        }, 0);
+                } else if (e.dataField == "measure") {
+                    e.editorOptions.onKeyDown = (args) => {
+                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                            var selKey = e.component.getSelectedRowKeys();
+                            e.setValue(args.event.target.value);
+                            e.component.saveEditData().done(() => {
+                                if (selKey.length) {
+                                    var currentKey = selKey[0];
+                                    var index = e.component.getRowIndexByKey(currentKey);
+                                    if (args.event.keyCode == 38) {
+                                        e.component.cancelEditData();
+                                        index--;
+                                        if (index >= 0) {
+                                            e.component.selectRowsByIndexes([ index ]);
+                                        }
+                                    } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                        index++;
+                                        if (index < (e.component.totalCount() - 1)) {
+                                            e.component.selectRowsByIndexes([ index ]);
+                                            $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                                            e.component.focus(e.component.getCellElement(index, e.dataField));
+                                            e.component.editCell(index, e.dataField);
+                                        }
                                     }
-                                }, 0);
+                                }
                             });
-                        }, 0);
-                    }
-                };
+                            args.event.preventDefault();
+                            args.event.stopPropagation();
+                        }
+                    };
+                }
                 e.editorOptions.onValueChanged = function (args) {
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                         if (e.dataField == "serialNum") {
