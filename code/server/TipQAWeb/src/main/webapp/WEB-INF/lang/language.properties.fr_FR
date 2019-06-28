@@ -4156,7 +4156,6 @@ SHOW_YEAR_MONTH_RANGE=Ann\u00e9e Mois Intervalle Si> 1 Mois
 MONTHLY_LETTER_TYPE=Type de lettre mensuel
 ENTER_VALID_AUDIT_TYPE=Veuillez entrer un type d'audit valide
 MINIMUM_PARETO_QUANTITY_TO_PRINT=Quantit\u00e9 minimale de Pareto \u00e0 imprimer
-MANUFACTURER_PART_NUMBER=R\u00e9f\u00e9rence fabricant
 TURN_OFF_USE_OF_PART_REVISION=D\u00e9sactiver l'utilisation de la r\u00e9vision de pi\u00e8ce (Inspections, Premier re\u00e7u, Ignorer le lot et Crit\u00e8res sp\u00e9cifiques)
 SOFTWARE_PROBLEM_REPORTING=Rapport d'incident logiciel
 ASSET_LIMITATION=Limitation de l'actif
