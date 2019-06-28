@@ -1,214 +1,214 @@
+// LINT_TAG 79A26AFB4FEBF10130A55BF3601CA2AB374BFD8E28E4256C122006DA1CA8FC5C
+
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class ManufacturerFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class ManufacturerFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'manufacturerFindForm';
-        this.dataService = dataService
-        this.manufacturerListGridContainer = 'manufacturerListGridContainer'
+        this.dataService = dataService;
+        this.manufacturerListGridContainer = 'manufacturerListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.manufacturerListGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findManufacturer(){
+    findManufacturer() {
         angular.element('#fmanufacResult').trigger('click');
         this.manufacturerListGridData = [];
-        let params ={
-            manufacturer:this.findForm.manufacturer? this.findForm.manufacturer.toUpperCase():"",
-            description:this.findForm.description,
-            businessUnit: this.userData.businessUnit,
-            city: this.findForm.city,
-            state: this.findForm.state,
-            country: this.findForm.country,
-            doDaac: this.findForm.doDaac,
-            cageCode: this.findForm.cageCode,
-            duns: this.findForm.duns,
-            caoAdp: this.findForm.cageCode
-        }
+        let params = {
+            "manufacturer": this.findForm.manufacturer ? this.findForm.manufacturer.toUpperCase() : "",
+            "description":  this.findForm.description,
+            "businessUnit": this.userData.businessUnit,
+            "city":         this.findForm.city,
+            "state":        this.findForm.state,
+            "country":      this.findForm.country,
+            "doDaac":       this.findForm.doDaac,
+            "cageCode":     this.findForm.cageCode,
+            "duns":         this.findForm.duns,
+            "caoAdp":       this.findForm.cageCode
+        };
         this.dataService.findManufacturerList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.manufacturerListGridConfig = this.getManufacturerListGridConfig();
                 this.manufacturerListGridData = data.data.gManufacturerList;
             }
         });
     }
 
-    getManufacturerListGridConfig(){
+    getManufacturerListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getManufacturerListGridColumns(this.vari[0]);
-        gridConfig['height'] = 320
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.manufacturerListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.manufacturerRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.manufacturerRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getManufacturerListGridColumns(lang){
+    getManufacturerListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                caption: lang.MANUFACTURER,
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "caption":   lang.MANUFACTURER,
             },
             {
-                alignment: 'center',
-                dataField: 'manufacturerDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'manufacturerDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'add1',
-                caption: lang.ADDRESS_1,
+                "alignment": 'center',
+                "dataField": 'add1',
+                "caption":   lang.ADDRESS_1,
             },
             {
-                alignment: 'center',
-                dataField: 'add2',
-                caption: lang.ADDRESS_2,
+                "alignment": 'center',
+                "dataField": 'add2',
+                "caption":   lang.ADDRESS_2,
             },
             {
-                alignment: 'center',
-                dataField: 'add3',
-                caption: lang.ADDRESS_3,
+                "alignment": 'center',
+                "dataField": 'add3',
+                "caption":   lang.ADDRESS_3,
             },
             {
-                alignment: 'center',
-                dataField: 'add4',
-                caption: lang.ADDRESS_4,
+                "alignment": 'center',
+                "dataField": 'add4',
+                "caption":   lang.ADDRESS_4,
             },
             {
-                alignment: 'center',
-                dataField: 'add5',
-                caption: lang.ADDRESS_5,
+                "alignment": 'center',
+                "dataField": 'add5',
+                "caption":   lang.ADDRESS_5,
             },
             {
-                alignment: 'center',
-                dataField: 'add6',
-                caption: lang.ADDRESS_6,
+                "alignment": 'center',
+                "dataField": 'add6',
+                "caption":   lang.ADDRESS_6,
             },
             {
-                alignment: 'center',
-                dataField: 'city',
-                caption: lang.CITY,
+                "alignment": 'center',
+                "dataField": 'city',
+                "caption":   lang.CITY,
             },
             {
-                alignment: 'center',
-                dataField: 'state',
-                caption: lang.STATE,
+                "alignment": 'center',
+                "dataField": 'state',
+                "caption":   lang.STATE,
             },
             {
-                alignment: 'center',
-                dataField: 'province',
-                caption: lang.PROVINCE,
+                "alignment": 'center',
+                "dataField": 'province',
+                "caption":   lang.PROVINCE,
             },
             {
-                alignment: 'center',
-                dataField: 'country',
-                caption: lang.COUNTRY,
+                "alignment": 'center',
+                "dataField": 'country',
+                "caption":   lang.COUNTRY,
             },
             {
-                alignment: 'center',
-                dataField: 'zip',
-                caption: lang.ZIP_CODE,
+                "alignment": 'center',
+                "dataField": 'zip',
+                "caption":   lang.ZIP_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'phone',
-                caption: lang.PHONE_NUMBER,
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.PHONE_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'fax',
-                caption: lang.FAX_NUMBER,
+                "alignment": 'center',
+                "dataField": 'fax',
+                "caption":   lang.FAX_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'www',
-                caption: lang.WWW_ADDRESS,
+                "alignment": 'center',
+                "dataField": 'www',
+                "caption":   lang.WWW_ADDRESS,
             },
             {
-                alignment: 'center',
-                dataField: 'cageCode',
-                caption: lang.CAGE_CODE,
+                "alignment": 'center',
+                "dataField": 'cageCode',
+                "caption":   lang.CAGE_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'doDaac',
-                caption: lang.DO_DAAC,
+                "alignment": 'center',
+                "dataField": 'doDaac',
+                "caption":   lang.DO_DAAC,
             },
             {
-                alignment: 'center',
-                dataField: 'duns',
-                caption: lang.DUNS,
+                "alignment": 'center',
+                "dataField": 'duns',
+                "caption":   lang.DUNS,
             },
             {
-                alignment: 'center',
-                dataField: 'caoAdp',
-                caption: lang.CAO_ADP,
+                "alignment": 'center',
+                "dataField": 'caoAdp',
+                "caption":   lang.CAO_ADP,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESSS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESSS_UNIT,
             },
-        ]
+        ];
 
         return columns;
     }
 
-    manufacturerGridClickOK(){
+    manufacturerGridClickOK() {
         let dataGrid = getGridInstance(this.manufacturerListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
 
-        parentScope.manufacturerFindFormGridClickOK(selectedRows);  
+        parentScope.manufacturerFindFormGridClickOK(selectedRows);
     }
 
-    manufacturerGridClickCancel(){
+    manufacturerGridClickCancel() {
         this.clearFields();
         if ( parentScope.manufacturerFindFormClickCancel ) {
             parentScope.manufacturerFindFormClickCancel();
         }
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.manufacturerRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.manufacturerRowData = {};
     }
-
 }
 
-export function openManufacturerFindForm(pageScope){
+export function openManufacturerFindForm(pageScope) {
     // angular.element('#manufacturerQuery').modal('show');
     angular.element('#fmanufacQuery').trigger('click');
     parentScope = pageScope;

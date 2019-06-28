@@ -1,3 +1,37 @@
+<script>
+        function openTabSpecific(evt, idName, specificTab, tablinksClass) {
+            console.log(evt, idName);
+            var i, tabcontent, tablinks;
+            if(specificTab) {
+                tabcontent = document.getElementsByClassName(specificTab);
+            } else {
+                tabcontent = document.getElementsByClassName("tabcontent");
+            }
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+                tablinks[i].className = tablinks[i].className.replace("active", "");
+                tablinks[i].style.height = "";
+            }
+            document.getElementById(idName).style.display = "block";
+    
+            // if(!evt.currentTarget){
+            $("#" + idName + "Tab").css("height", "40px");
+            $("#" + idName + "Tab").addClass("active");
+            // }
+            // else{
+            evt.target.style.height = "40px";
+            evt.currentTarget.className += " active";
+            // }
+
+
+             
+        }
+    
+    </script>
 
 <div class="white-bk">
     <div class="row margin-btn-rows">
@@ -34,7 +68,7 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SUPPLIER}}</label>
-            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="supplier" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="supplier" type="text" ng-model="vm.domain.headerData.supplier" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes('main')" name="supplier" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].SITE_CODE}}</label>
@@ -105,6 +139,7 @@
 
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipskilllevelfindform>
 
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipmanufacturerfindform>
 
 <!-- Warning Modal -->
 <div class="modal2 fade" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -144,28 +179,28 @@
             </div>
             <div class="modal-body" >
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="critQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'critQuery')">
+                    <li id="critQueryTab" role="presentation" class="copywizlinks active" onclick="openTabSpecific(event, 'critQuery', 'copywizcontent', 'copywizlinks')">
                         <a id="fndContQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="critQueryResultTab" role="presentation" class="tablinks inactive" onclick="openTab(event, 'critQueryResult')">
+                    <li id="critQueryResultTab" role="presentation" class="copywizlinks inactive" onclick="openTabSpecific(event, 'critQueryResult', 'copywizcontent', 'copywizlinks')">
                         <a id="fndContResult" ng-attr-title="{{vm.vari[0].QUERY_RESULT_COPY_FROM}}" class="inner_tab wrap-lablel " ng-click="vm.refreshQueryResultGrid()" aria-controls="">
                             {{vm.vari[0].QUERY_RESULT_COPY_FROM}}
                         </a>
                     </li>
-                    <li id="newHeaderTab" role="presentation" class="tablinks" onclick="openTab(event, 'newHeader')">
+                    <li id="newHeaderTab" role="presentation" class="copywizlinks" onclick="openTabSpecific(event, 'newHeader', 'copywizcontent', 'copywizlinks')">
                         <a id="fndContNewHeader" ng-attr-title="{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}
                         </a>
                     </li>
-                    <li id="copyCriteriaResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyCriteriaResult')">
+                    <li id="copyCriteriaResultTab" role="presentation" class="copywizlinks" onclick="openTabSpecific(event, 'copyCriteriaResult', 'copywizcontent', 'copywizlinks')">
                         <a id="fndContCopyCriteria" ng-attr-title="{{vm.vari[0].COPY_CRITERIA_RESULTS}}" class="inner_tab wrap-lablel " ng-click="vm.refreshCopyCritResultGrids()" aria-controls="">
                             {{vm.vari[0].COPY_CRITERIA_RESULTS}}
                         </a>
                     </li>
                 </ul>
-                <div id="critQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="critQuery" class="copywizcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
@@ -188,7 +223,10 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openCopyCriteriaPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                         <div class="col-sm-2">
                             <label >{{vm.vari[0].PART_REVISION}}</label>
@@ -202,7 +240,10 @@
                             <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier" capitalize="true"  name="none" autocomplete="off"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.supplier"  ng-blur="vm.validateSupplierAndGetSiteCodes('copyCriteria')" capitalize="true"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openCopyCriteriaSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -210,7 +251,7 @@
                             <label >{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.siteCode" capitalize="true" name="none" autocomplete="off"/>
+                            <select type="text" class="form-control" ng-model="vm.copyWizQuery.siteCode" ng-options="item for item in vm.copyWizSiteCodeList"></select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -218,7 +259,10 @@
                             <label >{{vm.vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.manufacturer" capitalize="true" name="none" autocomplete="off"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.manufacturer" capitalize="true"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openCopyCriteriaManufacturerFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -236,12 +280,12 @@
                         </div>
                     </div>
                 </div>
-                <div id="critQueryResult" class="tabcontent white-bk">
+                <div id="critQueryResult" class="copywizcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
                                 <button type="button" class="btn btn-default" ng-disabled="true" ng-attr-title="{{vm.vari[0].CLEAR}}" >{{vm.vari[0].CLEAR }}</button>
-                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackTab('critQueryResultTab')" onclick="openTab(event, 'critQuery')">{{vm.vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackTab('critQueryResultTab')" onclick="openTabSpecific(event, 'critQuery', 'copywizcontent', 'copywizlinks')">{{vm.vari[0].BACK_ARROW }}</button>
                                 <button type="button" class="btn btn-primary" ng-click="vm.openNewHeader()" ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
                             </div>
                     </div>
@@ -264,12 +308,12 @@
                         </div>
                     </div>
                 </div>
-                <div id="newHeader" class="tabcontent white-bk">
+                <div id="newHeader" class="copywizcontent white-bk">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearNewHeader()" >{{vm.vari[0].CLEAR }}</button>
-                            <button type="button" class="btn btn-primary" onclick="openTab(event, 'critQueryResult')" ng-click="vm.navBackTab('newHeaderTab')" ng-attr-title="{{vm.vari[0].BACK}}">{{vm.vari[0].BACK_ARROW }}</button>
+                            <button type="button" class="btn btn-primary" onclick="openTabSpecific(event, 'critQueryResult', 'copywizcontent', 'copywizlinks')" ng-click="vm.navBackTab('newHeaderTab')" ng-attr-title="{{vm.vari[0].BACK}}">{{vm.vari[0].BACK_ARROW }}</button>
                             <button type="button" class="btn btn-primary" ng-click="vm.openCopyCritResult()" ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
                         </div>
                     </div>
@@ -279,7 +323,10 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openNewHeaderPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                         <div class="col-sm-2">
                             <label >{{vm.vari[0].PART_REVISION}}</label>
@@ -293,15 +340,17 @@
                             <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"/>
-                        </div>
-                    </div>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.supplier" capitalize="true"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openNewHeaderSupplierFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback" ng-blur="vm.validateSupplierAndGetSiteCodes('newHeaderCriteria')"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label >{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.siteCode" capitalize="true" name="none" autocomplete="off"/>
+                            <select type="text" class="form-control" ng-model="vm.newHeaderObj.siteCode" ng-options="item for item in vm.newHeaderSiteCodeList"></select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -309,7 +358,10 @@
                             <label >{{vm.vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.manufacturer" capitalize="true" name="none" autocomplete="off"/>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.manufacturer" capitalize="true"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openNewHeaderManufacturerFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -327,12 +379,12 @@
                         </div>
                     </div>
                 </div>
-                <div id="copyCriteriaResult" class="tabcontent white-bk">
+                <div id="copyCriteriaResult" class="copywizcontent white-bk">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
                                 <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
                                 <!-- <button type="button" class="btn btn-default" ng-disabled="true" ng-attr-title="{{vm.vari[0].CLEAR}}" >{{vm.vari[0].CLEAR }}</button> -->
-                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackTab('copyCriteriaResultTab')" onclick="openTab(event, 'newHeader')">{{vm.vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackTab('copyCriteriaResultTab')" onclick="openTabSpecific(event, 'newHeader', 'copywizcontent', 'copywizlinks')">{{vm.vari[0].BACK_ARROW }}</button>
                                 <button type="button" class="btn btn-primary" ng-disabled="vm.isCritCreated" ng-click="vm.createCritFromWizard()" ng-attr-title="{{vm.vari[0].DONE}}">{{vm.vari[0].DONE }}</button>
                                 <button type="button" class="btn btn-primary" ng-click="vm.againFunction()" ng-attr-title="{{vm.vari[0].AGAIN}}">{{vm.vari[0].AGAIN }}</button>
                             </div>
