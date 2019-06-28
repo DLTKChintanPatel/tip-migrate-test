@@ -1,4 +1,4 @@
-// LINT_TAG 82E6AA2D07FEE69ED9142BA2ACE0FFE8A8D8A8201EC15C5FD3E5B9B0D8C6DA0C
+// LINT_TAG 5B936F259A99FFF31992D5F8CE6ADFCF7C54420DC8000D7880351DA17827369C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
@@ -71,6 +72,8 @@ import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -402,13 +405,17 @@ public class LookupService {
     private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
     
     @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
+    
+    @Autowired
     private SerialService serialService;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
         FindFormBinLocationResponseDTO response = new FindFormBinLocationResponseDTO();
-        
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         String binLocCode = "";
         String binLocDesc = "";
         if ( req != null ) {
@@ -416,8 +423,21 @@ public class LookupService {
             binLocDesc = req.getBinLocationCodeDesc();
         }
         
-        String businessUnit = userInfo.getBusinessUnit();
-        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+        if(!isNullorEmpty(req.getLocationCode())){
+            GLocationCodes locationCode = gLocationCodeDAO.getLocationCode(req.getLocationCode(), buList);
+            if(locationCode != null && "T".equals(locationCode.getUseLocToBinLocRel())){
+                List<GLocToBinLocRel> gLocToBin = gLocationCodeDAO.getLocationCodeToBinRel(req.getLocationCode(), businessUnit);
+                List<BinLocationDTO> tempBinListDTO = new ArrayList<>();
+                for(GLocToBinLocRel locBin : gLocToBin) {
+                    BinLocationDTO tempBinDTO = new BinLocationDTO();
+                    PropertyHelper.copyProperties(locBin, tempBinDTO);
+                    tempBinListDTO.add(tempBinDTO);
+                }
+                response.setList(tempBinListDTO);
+                return response;
+            }
+        }
+        
         List<BinLocationDTO> temp = binLocationDAO.getBinLocations(binLocCode, binLocDesc, buList);
         response.setList(temp);
         
