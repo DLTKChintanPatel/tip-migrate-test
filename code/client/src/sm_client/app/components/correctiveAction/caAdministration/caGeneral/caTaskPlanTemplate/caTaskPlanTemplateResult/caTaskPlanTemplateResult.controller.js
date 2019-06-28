@@ -1,4 +1,4 @@
-// LINT_TAG F65E39E72D1BF675C04E579EFF9BB2A827DF26BCBEAF0CAC621AED045EB89604
+// LINT_TAG DC6D0A7FE91A69CF996AE99BA6EF05F32F95861AEDD6680C63B7078F325073FE
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -319,36 +319,63 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     deleteCaCode() {
-        let params = {
-            "caTaskPlanTemplateLowPk": this.selectedCaCode.caTaskPlanTemplateLowPk,
-            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
-            "businessUnit":            this.selectedCaCode.businessUnit
-        };
-        this.dataService.deleteCaCodeTemplateData(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#caCodeDataWarningModal').modal('show');
-            } else {
-                this.templateCaCodeGridData.splice(this.selectedCaCodeIndex, 1);
-                if (this.templateCaCodeGridData.length > 0) {
-                    if (this.selectedCaCodeIndex == 0) {
-                        this.selectedCaCode = this.templateCaCodeGridData[this.selectedCaCodeIndex];
-                    } else {
-                        this.selectedCaCodeIndex--;
-                        this.newRec = this.selectedCaCodeIndex;
-                        this.selectedCaCode = this.templateCaCodeGridData[this.selectedCaCodeIndex];
-                    }
-                    let dataGrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
-                    dataGrid.selectRows(this.selectedCaCode, false);
+        if ( this.selectedCaCode.caTaskPlanTemplateLowPk > 0) {
+            let params = {
+                "caTaskPlanTemplateLowPk": this.selectedCaCode.caTaskPlanTemplateLowPk,
+                "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
+                "businessUnit":            this.selectedCaCode.businessUnit
+            };
+            this.dataService.deleteCaCodeTemplateData(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#caCodeDataWarningModal').modal('show');
                 } else {
-                    this.selectedCaCodeIndex = 0;
-                    this.newRec = null;
-                    this.selectedCaCode = null;
+                    this.handleDataDeletedData();
+                    // this.templateCaCodeGridData.splice(this.selectedCaCodeIndex, 1);
+                    // if (this.templateCaCodeGridData.length > 0) {
+                    //     if (this.selectedCaCodeIndex == 0) {
+                    //         this.selectedCaCode = this.templateCaCodeGridData[this.selectedCaCodeIndex];
+                    //     } else {
+                    //         this.selectedCaCodeIndex--;
+                    //         this.newRec = this.selectedCaCodeIndex;
+                    //         this.selectedCaCode = this.templateCaCodeGridData[this.selectedCaCodeIndex];
+                    //     }
+                    //     let dataGrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
+                    //     dataGrid.selectRows(this.selectedCaCode, false);
+                    // } else {
+                    //     this.selectedCaCodeIndex = 0;
+                    //     this.newRec = null;
+                    //     this.selectedCaCode = null;
+                    // }
+                    // // this.templateCaCodeGridData = data.data.taskPlanTemplateNameData;
+                    // // this.domain.taskPlanTemplateNameData = result.data.taskPlanTemplateNameData;
+                    // // this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData);
+                    // getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
                 }
-                this.templateCaCodeGridData = data.data.taskPlanTemplateNameData;
-                getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
+            });
+        } else {
+            this.handleDataDeletedData();
+        }
+    }
+
+    handleDataDeletedData() {
+        this.templateCaCodeGridData.splice(this.selectedCaCodeIndex, 1);
+        if (this.templateCaCodeGridData.length > 0) {
+            if (this.selectedCaCodeIndex == 0) {
+                this.selectedCaCode = this.templateCaCodeGridData[this.selectedCaCodeIndex];
+            } else {
+                this.selectedCaCodeIndex--;
+                this.newRec = this.selectedCaCodeIndex;
+                this.selectedCaCode = this.templateCaCodeGridData[this.selectedCaCodeIndex];
             }
-        });
+            let dataGrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
+            dataGrid.selectRows(this.selectedCaCode, false);
+        } else {
+            this.selectedCaCodeIndex = 0;
+            this.newRec = null;
+            this.selectedCaCode = null;
+        }
+        getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
     }
 
     saveCaCodeData() {
@@ -395,6 +422,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         //     this.getCaCodeNotesData(this.selectedCaCode);
         // }
         this.templateCaCodeGridData = angular.copy(this.curruntGridDataCopy);
+        this.domain.taskPlanTemplateNameData = angular.copy(this.curruntGridDataCopy);
         this.domain.caCodeDataEdited = false;
         this.templateNameNewRecord = false;
     }
@@ -635,9 +663,9 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             //     }
 
             // }
-            params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
-            params.businessUnit = this.domain.selectedTemplateName.businessUnit;
         }
+        params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
+        params.businessUnit = this.domain.selectedTemplateName.businessUnit;
         // if (!exists) {
         this.dataService.saveCaTaskPlanCaCodeTemplate(params).then(result => {
             if (result.data.message) {
@@ -653,6 +681,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 this.templateNameNewRecord = false;
                 this.templateCaCodeGridData = result.data.taskPlanTemplateNameData;
                 this.domain.taskPlanTemplateNameData = result.data.taskPlanTemplateNameData;
+                this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData);
                 getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
             }
         });
