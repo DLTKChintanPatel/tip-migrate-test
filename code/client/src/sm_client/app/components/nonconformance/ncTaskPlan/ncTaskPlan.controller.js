@@ -1,4 +1,4 @@
-// LINT_TAG AD245D5B5D85DD24ACDAE42E2095F9E4F716028AF9E6D41D2A5066D98152968B
+// LINT_TAG 4621D0DDE97677546E520D9F0114E2C903B6403BFFE3280046633B3B0711DD82
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -260,7 +260,7 @@ class NcTaskPlanController extends NonconformanceController {
 
             if ( e.currentDeselectedRowKeys[0] ) {
                 let selectedRow = self.ncTaskPlanGridData.find(x => (x.tpsn == e.currentDeselectedRowKeys[0]));
-                if ( selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T" ) {
+                if ( selectedRow && (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T")) {
                     this.saveTaskPlans( true );
                 }
             }
