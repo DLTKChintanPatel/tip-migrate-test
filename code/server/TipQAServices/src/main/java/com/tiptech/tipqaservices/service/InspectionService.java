@@ -1,4 +1,4 @@
-// LINT_TAG DC6BCBA70BA3DF9E51006F1E000CC85EBC406786F871270032C32721DFEF4E46
+// LINT_TAG 4BC971B6000B5D6E0C3057C876EFC3555B816FFDAC42267F416FDEB459E1FBB1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3941,14 +3941,18 @@ public class InspectionService {
             }
             if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
                 ipCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
-                ipCriteria.setCompletedBy(userInfo.getLoginId());
+                if (ipCriteria.getCompletedBy() == null) {
+                    ipCriteria.setCompletedBy(userInfo.getLoginId());
+                }
                 ipCriteria.setCritStatus("W");                
                 requestData.setIsCompletedByModified("F");
             }
 
             if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
                 ipCriteria.setDateApproved(dateUtils.getCurrentDBDate());
-                ipCriteria.setApprovedBy(userInfo.getLoginId());
+                if (ipCriteria.getApprovedBy() == null) {
+                    ipCriteria.setApprovedBy(userInfo.getLoginId());
+                }
                 ipCriteria.setCritStatus("A");                
                 requestData.setIsApprovedByModified("F");
             }	
@@ -4159,14 +4163,18 @@ public class InspectionService {
             
             if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
                 ipCommonCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
-                ipCommonCriteria.setCompletedBy(userInfo.getLoginId());
+                if (ipCommonCriteria.getCompletedBy() == null) {
+                    ipCommonCriteria.setCompletedBy(userInfo.getLoginId());
+                }
                 ipCommonCriteria.setCritStatus("W");                
                 requestData.setIsCompletedByModified("F");
             }
 
             if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
                 ipCommonCriteria.setDateApproved(dateUtils.getCurrentDBDate());
-                ipCommonCriteria.setApprovedBy(userInfo.getLoginId());
+                if (ipCommonCriteria.getApprovedBy() == null) {
+                    ipCommonCriteria.setApprovedBy(userInfo.getLoginId());
+                }
                 ipCommonCriteria.setCritStatus("A");                
                 requestData.setIsApprovedByModified("F");
             } 
