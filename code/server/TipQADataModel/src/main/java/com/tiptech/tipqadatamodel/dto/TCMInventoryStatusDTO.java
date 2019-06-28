@@ -1,4 +1,4 @@
-// LINT_TAG B903C1939EC38E4D8C63C27230ACC774D661D1A45D1117998073ECE2F4E939EC
+// LINT_TAG E7BC274F46418A96600338ACF0C58AB66B7C7DA89094CF62B448EA8F3DE37910
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -26,8 +26,7 @@ public class TCMInventoryStatusDTO {
     private String title;
 
     @JsonProperty(value = "desc")
-    @Size(max = 20, message = "desc exceeds max length of 20")
-    @NotBlank(message = "desc is required")
+    @Size(max = 80, message = "desc exceeds max length of 80")
     private String description;
 
     @JsonProperty(value = "businessUnit")

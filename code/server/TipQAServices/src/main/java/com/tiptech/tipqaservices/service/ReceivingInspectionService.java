@@ -1,4 +1,4 @@
-// LINT_TAG 35EAEF406260107E890CF33298A96CEBF376C783B778A84C5D574E10EFE172D9
+// LINT_TAG 2A087089D56D8260D53400C9DB93274863FBD2C6746040FE590B8E3E8BCAE82A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
+import com.tiptech.tipqadatamodel.dao.RiReceiverClauseDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
@@ -331,6 +332,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
+    
+    @Autowired
+    private RiReceiverClauseDAO riReceiverClauseDAO;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -363,16 +367,20 @@ public class ReceivingInspectionService {
     }
 
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
-        RiReceiverClause riClause = new RiReceiverClause();
-        riClause.setRisn(risn);
-        riClause.setBusinessUnit(businessUnit);
-        riClause.setOrigBusinessUnit(srcBusinessUnit);
-        riClause.setClauseCode(clauseCode);
-        long newMtsn = memosDAO.copyMemo(session, "G", srcMtsn, srcBusinessUnit, "RI", businessUnit);
-        riClause.setClauseMtsn(newMtsn);
-        long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "G", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
-        riClause.setAttachmentGrp(newAttachmentGrp);
-        session.save(riClause);
+        RiReceiverClause riClause = riReceiverClauseDAO.getClauseCode(risn, businessUnit, clauseCode);
+        if (riClause == null) {
+            /** Did not come from Interface */
+            riClause = new RiReceiverClause();
+            riClause.setRisn(risn);
+            riClause.setBusinessUnit(businessUnit);
+            riClause.setOrigBusinessUnit(srcBusinessUnit);
+            riClause.setClauseCode(clauseCode);
+            long newMtsn = memosDAO.copyMemo(session, "G", srcMtsn, srcBusinessUnit, "RI", businessUnit);
+            riClause.setClauseMtsn(newMtsn);
+            long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "G", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
+            riClause.setAttachmentGrp(newAttachmentGrp);
+            session.saveOrUpdate(riClause);
+        }
     }
 
     private RiNumResult buildNumResult(Long risn, String busUnit, String piece, String critCode, Long critSn, String critType, String measureType, String serial) throws Exception {
