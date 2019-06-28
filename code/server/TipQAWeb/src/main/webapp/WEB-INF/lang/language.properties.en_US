@@ -190,7 +190,8 @@ SKIPPABLE=Skippable
 DEFAULT_TESTING_REQUIREMENTS=Default Testing Requirements
 DM_MODULE=DM
 NEW_DATE_CONTAINMENT_COMPLETE=NEW - Date Containment Complete
-CRIT_STATUS_VALID_FAILED=Please enter criteria status for following criteria(s)\: %1%KEY_FIELD \= Key Field
+CRIT_STATUS_VALID_FAILED=Please enter criteria status for following criteria(s)\: %1%
+KEY_FIELD \= Key Field
 CLEAR_ALL=Clear All
 PLEASE_ENTER_CORRECT_INFO=Please enter correct PO Line Number, PO Number and Release Number.
 DISP_COMMENT_REL=Disposition Comments Relation
