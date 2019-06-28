@@ -1,4 +1,4 @@
-// LINT_TAG 5CB4572E14BD754D5596CA93B44606D99D1C03C309C0EA48E572D5291EC01DCA
+// LINT_TAG 1020244E63F5228F353733108512725F7C75E3828DED9301F4481436DBF942F7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -182,21 +182,33 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     openProcessCodeFindForm () {
-        this.findFormTarget = 'main';
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm == 'T') {
+            this.findFormTarget = 'main';
+            angular.element( '#processCodeQuery' ).modal( 'show' );
+            openProcessCodeFindForm( this );
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     openCopyCriteriaProcessCodeFindForm () {
-        this.findFormTarget = 'copyCriteria';
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm == 'T') {
+            this.findFormTarget = 'copyCriteria';
+            angular.element( '#processCodeQuery' ).modal( 'show' );
+            openProcessCodeFindForm( this );
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     openNewHeaderProcessCodeFindForm () {
-        this.findFormTarget = 'newHeader';
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm == 'T') {
+            this.findFormTarget = 'newHeader';
+            angular.element( '#processCodeQuery' ).modal( 'show' );
+            openProcessCodeFindForm( this );
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     processCodeFindFormGridClickOK ( selectedRow ) {

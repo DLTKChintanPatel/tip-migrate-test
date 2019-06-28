@@ -20,7 +20,7 @@
     <div class="col-sm-4">
         <div class="equal-margin">
             <label>{{ vm.vari[0].DESCRIPTION }}</label>
-            <input type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" class="form-control input-sm" ng-model="vm.record.desc" ng-change="vm.valueChanged()" name="none" autocomplete="off">
+            <input type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" class="form-control input-sm" maxlength="80" ng-model="vm.record.desc" ng-change="vm.valueChanged()" name="none" autocomplete="off">
         </div>
         <div class="equal-margin">
             <label>{{ vm.vari[0].BUSINESS_UNIT }}</label>

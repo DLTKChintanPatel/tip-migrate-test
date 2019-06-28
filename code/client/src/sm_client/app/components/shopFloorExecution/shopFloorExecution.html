@@ -564,8 +564,9 @@
                                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                     <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'timeControlled'">
                                         <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="element.ovenAutoclave"
+                                            <input type="text" ng-model="vm.customElementData[element.id+'oven']"
                                                 class="form-control col-md-6"
+                                                ng-change="vm.customeElementDataUpdated()"
                                                 ng-disabled="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off"/>
                                         </div>
                                         <div class="col-sm-6">
