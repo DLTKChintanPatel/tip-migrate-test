@@ -1,4 +1,4 @@
-// LINT_TAG 68937006C774BA601CA7C79AC9D22C0089CAFA25F3843DD6C187A45C9C929D7
+// LINT_TAG 2766F8540969958F24F4AD7EF8D8413B970FEC0F66BD84245FF86B028C6C0B23
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -285,6 +285,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "bindValue":               "subtierSupplier",
                 "width":                   'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection":       "subtierSupplierList",
+                "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
