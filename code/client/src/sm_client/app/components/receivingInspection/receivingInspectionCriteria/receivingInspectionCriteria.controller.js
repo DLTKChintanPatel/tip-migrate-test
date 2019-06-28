@@ -1,4 +1,4 @@
-// LINT_TAG D0C972396358B00DC039EC745EBFC49817DFAE2F1CA0FE3479EFACC505A579DE
+// LINT_TAG 17293EF25C93BFD665CEBD604AC8676A1FDA2DD67A1B1CF293C0AE0A6617BB7C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -510,32 +510,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
                 e.editorOptions.onKeyDown = (args) => {
                     $log.info('Got keypress', args);
-                    if (args.event.keyCode == 38) {
-                        // ArrowUp
-                        args.event.preventDefault();
-                        args.event.stopPropagation();
-                        args.event.stopImmediatePropagation();
-                        this.$timeout(() => {
-                            e.component.saveEditData().then(() => {
-                                this.$timeout(() => {
-                                    if ((e.row.rowIndex != undefined) && (e.row.rowIndex != null) && (e.row.rowIndex > 0)) {
-                                        e.component.selectRowsByIndexes([ e.row.rowIndex - 1 ]);
-                                        e.component.focus(e.component.getCellElement(e.row.rowIndex - 1, e.dataField));
-                                        this.$timeout(() => {
-                                            e.component.editCell(e.row.rowIndex - 1, e.dataField);
-                                        }, 0);
-                                    }
-                                }, 0);
-                            });
-                        }, 0);
-                    } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                    if (args.event.keyCode == 40 || args.event.keyCode == 13) {
                         // ArrowDown or Enter
                         args.event.preventDefault();
                         args.event.stopPropagation();
+                        //args.event.stopImmediatePropagation();
                         this.$timeout(() => {
                             e.component.saveEditData().then(() => {
                                 this.$timeout(() => {
-                                    if ((e.row.rowIndex != undefined) && (e.row.rowIndex != null) && (e.row.rowIndex < (e.component.totalCount() - 1))) {
+                                    if ((e.row.rowIndex) && (e.row.rowIndex < (e.component.totalCount() - 1))) {
                                         e.component.selectRowsByIndexes([ e.row.rowIndex + 1 ]);
                                         e.component.focus(e.component.getCellElement(e.row.rowIndex + 1, e.dataField));
                                         this.$timeout(() => {
@@ -653,7 +636,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             if (this.hasValidationFailed(e.data.critCode, e.data.riResultPk)) {
                 e.cancel = true;
             } else if (e.column.dataField === 'measure') {
@@ -1724,7 +1706,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
             });
         } else {
-            self.domain.currentSelectedRICriteria.inspectionImage = this.transparentImage;
+            if ( self.domain.currentSelectedRICriteria ) {
+                self.domain.currentSelectedRICriteria.inspectionImage = this.transparentImage;
+            }
         }
     }
 
