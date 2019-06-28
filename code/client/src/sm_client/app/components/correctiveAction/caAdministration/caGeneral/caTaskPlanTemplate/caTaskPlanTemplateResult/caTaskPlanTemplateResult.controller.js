@@ -1,4 +1,4 @@
-// LINT_TAG DC6D0A7FE91A69CF996AE99BA6EF05F32F95861AEDD6680C63B7078F325073FE
+// LINT_TAG 42FB2A88D8E84EC5E701306D29358C15AC375D0F688D7F2C8CB79ED0F4070151
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -375,6 +375,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             this.newRec = null;
             this.selectedCaCode = null;
         }
+        this.curruntGridDataCopy = angular.copy(this.templateCaCodeGridData);
         getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
     }
 
