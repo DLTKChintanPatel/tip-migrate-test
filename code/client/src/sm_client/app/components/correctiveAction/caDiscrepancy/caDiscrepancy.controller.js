@@ -1,4 +1,4 @@
-// LINT_TAG DDF7E0AEADAF496B5A4A6C44BB4372899802B5DA3908E1261AD7C9628F588820
+// LINT_TAG 35D620B78E2697DEEA84B0FE397934A8E2E684B7E40A838EA3B09D7DA3471AD
 
 'use strict';
 import $log from 'hlog';
@@ -745,7 +745,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
         this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
-        this.setElementState( "dateContainmentDue", "F", "O", "F" );
+        this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
         this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
         this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
         this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
@@ -755,6 +755,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( caType.useRiskAssessment === 'T' ) {
             this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
         }
+        this.setElementState( "eraText", "F", "O", "F" );
+        this.setElementState( "riskAssessmentText", "F", "O", "F" );
     }
 
     populateCodes () {
@@ -1076,10 +1078,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             return this.caDiscrepancyData.calineD[largestCALineIndex];
         }
         return {};
-    }
-
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
     }
 
     updateViews () {
@@ -1566,7 +1564,11 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( data.caRecord, this.parentScope );
-                this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {
+                    this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                } else {
+                    this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+                }
             }
         } );
     }
@@ -1630,7 +1632,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
-                    if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
                 }

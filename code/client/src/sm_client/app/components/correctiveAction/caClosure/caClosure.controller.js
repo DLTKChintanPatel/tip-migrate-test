@@ -1,4 +1,4 @@
-// LINT_TAG FF0C4ADA1E9D1496F107F178FB6B44955D924674A7FBDA3B36677A1A79D4407D
+// LINT_TAG 5DCF06A06FC11F8F057AEBCD27B7455DF9CB19B037BBD0A17EC63206EBA531ED
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -425,10 +425,6 @@ class CaClosureController extends CorrectiveActionController {
         this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.domain.clearMemoText();
         this.updateViews();
-    }
-
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
     }
 
     updateViews () {

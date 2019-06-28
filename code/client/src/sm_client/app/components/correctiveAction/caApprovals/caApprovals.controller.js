@@ -1,4 +1,4 @@
-// LINT_TAG 78D82263823165899D73F625F40E9EFB55A15730C120C5E28B18BB440D58E4A
+// LINT_TAG 180F3CD30F6B86B0D1DEA13907E675B4FCF995824591DEA5C3681629928F2BCD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -792,7 +792,11 @@ class CaApprovalsController extends CorrectiveActionController {
                 this.caData.caResults = data.caRecord;
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
-                this.$state.go( 'app.correctiveaction.cafollowup', params );
+                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsFollowup336) || this.userData.menuAccessMap.CAtsFollowup336 == 'N') {
+                    this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                } else {
+                    this.$state.go( 'app.correctiveaction.cafollowup', params );
+                }
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
             }
         } );

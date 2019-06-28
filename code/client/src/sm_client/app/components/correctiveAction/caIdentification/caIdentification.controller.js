@@ -1,4 +1,4 @@
-// LINT_TAG 94BE7D04B706A48C060FA1E52CB3592DD7D59C49C0CEA72EA51C0D7CF3AE48E8
+// LINT_TAG 6167295F2703922F46091F07C2DCA7DDE842F5DE14F3590F3F12CD59D94FE66E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1587,7 +1587,11 @@ class CaIdentificationController extends CorrectiveActionController {
                                     this.saveCustomElementsData();
 
                                     if (coRecordParams.isCaCreating) {
-                                        this.$state.go('app.correctiveaction.cadiscrepancy');
+                                        if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
+                                            this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                                        } else {
+                                            this.$state.go('app.correctiveaction.cadiscrepancy');
+                                        }
                                     }
                                     // this.drawRedBorders();
                                 }
@@ -1885,7 +1889,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
-                    if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -1980,7 +1984,10 @@ class CaIdentificationController extends CorrectiveActionController {
         this.setElementState("workCenter", this.caType.lockWorkCntrFld, this.caType.wcValidate, "F");
         this.setElementState("workOrder", "F", this.caType.woValidate, "F");
         this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
-
+        this.setElementState("dateResponseReceived", "F", "F", "F");
+        this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F");
+        this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F");
+        this.setElementState("dateIdentified", "F", "F", "F");
         let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? caType.costValidate : "D";
         this.setElementState("partStdCost", "T", canViewCost, "F");
         this.setElementState("workOrderCost", "T", canViewCost, "F");

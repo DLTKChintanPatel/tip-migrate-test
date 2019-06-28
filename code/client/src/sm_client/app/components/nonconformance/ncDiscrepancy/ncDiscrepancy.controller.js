@@ -1,4 +1,4 @@
-// LINT_TAG 5CCADA42842F225C3EBFF9CC5A8043F972003374D0E1348B1D2B147955AC1D46
+// LINT_TAG 408647BC305C68F1E45060415A0E0E542F1EFA673AC60392F7BFC99483ED0198
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1709,7 +1709,7 @@ class ncDiscrepancyController extends NonconformanceController {
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
             super.navigateToPage( 'nccausecorrectiveaction' );
         } else if ( this.ncRecord.ncStatus == 'WD' && this.ncPwAdmin.allowViewWdPriorToWcl == 'F' ) {
-            this.$state.go( 'app.nonconformance.ncidentification' );
+            super.navigateToPage( 'ncidentification' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             // this.$state.go('app.nonconformance.ncdisposition');
             super.navigateToPage( 'ncdisposition' );
@@ -2011,10 +2011,6 @@ class ncDiscrepancyController extends NonconformanceController {
             return this.ncData.nclines[largestNCLineIndex];
         }
         return {};
-    }
-
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
     }
 
     updateViews () {
@@ -2873,7 +2869,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.ncData.ncRecord = data.ncRecord;
                     this.ncRecord = data.ncRecord;
                     super.setHeaderInfo( this.ncRecord, this.parentScope );
-                    this.$state.go( 'app.nonconformance.ncapprovals', {}, { "reload": 'app.nonconformance.ncapprovals' } );
+                    super.navigateToPage('ncapprovals', {}, true );
                 }
             } );
         }

@@ -1,4 +1,4 @@
-// LINT_TAG E834C6CF5128FFFE7B26424FD36C77BDE658DD38F2578F421C1FEC031809999C
+// LINT_TAG 327981D46F978E5BE22280AB6ED7CCFADE0BFDC4683B9AD65D6C54B98AD99BB5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -909,6 +909,24 @@ class NonconformanceController extends ComponentController {
         } else {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
+        //If menu item access is 'N' for goingTo state then keep the user in same screen
+        if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCauseCorrect349) || this.userData.menuAccessMap.NCtsCauseCorrect349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsDisposition349) || this.userData.menuAccessMap.NCtsDisposition349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsApprovals349) || this.userData.menuAccessMap.NCtsApprovals349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsClosure349) || this.userData.menuAccessMap.NCtsClosure349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        //If menu item access is not 'N' then take user to next screen
         if (reloadPage) {
             this.$state.go(pagePath, params, { "reload": pagePath });
         } else {
