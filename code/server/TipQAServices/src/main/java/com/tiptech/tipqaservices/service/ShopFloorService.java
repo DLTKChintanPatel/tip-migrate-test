@@ -1,4 +1,4 @@
-// LINT_TAG 6F4E9FF6E2F4B29E7AD56F5CBFF895801CE89F26AEF1E866E9548CE576DE6738
+// LINT_TAG 9E4E9E5DADDF1BD77E9FCF605283F2859E1E603595FDE2BEFAEDBBA6632A1785
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -925,7 +925,9 @@ public class ShopFloorService {
                 if ( lastClock.getTransactType().equals("I") &&
                         ( !lastClock.getOperationCode().equals(newClock.getOperationCode()) ||
                            lastClock.getStepOrder() != newClock.getStepOrder() ||
-                           lastClock.getStepOrderSub() != newClock.getStepOrderSub() ) ) {
+                        (lastClock.getStepOrderSub() != null && newClock.getStepOrderSub() != null
+                        && lastClock.getStepOrderSub().compareTo(newClock.getStepOrderSub()) != 0)
+                           ) ) {
                     response.setMessage("CLOCKED_ON_TO_OTHER");
                     return response;
                 }
