@@ -1,4 +1,4 @@
-// LINT_TAG 94E5041D4AD229089099302499DDE4FCEBED7D3D08B2F53FF174E909E32A4C9D
+// LINT_TAG 593749D736F6CD89A06057DE5B992853A0C458176905631A553466E50F742C5C
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -6,6 +6,7 @@ import { openContractFindForm } from '../../common/contractFindForm/contractFind
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -2981,7 +2982,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "binLocationCode",
-            "elementType":             "input",
+            "elementType":             "searchableinput",
             "displayLabelID":          "BIN_LOC_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -2989,6 +2990,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "binLocationCode",
             "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openBinLocationFindForm",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -4076,6 +4078,19 @@ class NcIdentificationController extends NonconformanceController {
             this.currentPhysAccountability.ncLocation = selectedRow[0].locateCode;
         }
         this.locationFormFrom = "";
+    }
+
+    openBinLocationFindForm() {
+        angular.element('#binLocationQuery').modal('show');
+        openBinLocationFindForm(this, this.ncRecord.ncLocation);
+    }
+
+    binLocFindFormGridClickOK(selectedRows) {
+        if (selectedRows && selectedRows[0]) {
+            this.ncRecord.binLocationCode = selectedRows[0].binLocationCode;
+            this.dataModified();
+        }
+        angular.element('#binLocationQuery').modal('hide');
     }
 
     openProcessCodeFindForm() {
