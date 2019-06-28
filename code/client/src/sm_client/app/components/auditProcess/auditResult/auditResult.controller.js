@@ -1,4 +1,4 @@
-// LINT_TAG 6DDE1144F857567A8B723F5E2AD22A8F3DE51188A4CDC4C306EBFC3CE48CDB36
+// LINT_TAG BE7F82BD47017AF095759891A36C8851A41476F0A230CD9873400B05649AA4F5
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -7,7 +7,8 @@ import AdminUIDrawerController from '../../common/adminUiDrawer/adminUiDrawer.co
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridSaveEditData, gridDoubleClick } from '../../grid/grid.controller';
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+//import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class AuditResultController extends AuditProcessController {
     constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
@@ -2081,20 +2082,41 @@ class AuditResultController extends AuditProcessController {
 
     //Audit Objective/ memo Text
     insertMemoText() {
-        openMemoTextFindForm(this, "appliesToAmResult");
-        angular.element("#memoTextQuery").modal("show");
+        angular.element( '#standardTextQuery' ).modal( 'show' );
+        let copyToAttachmentDTO = {
+            "moduleType":    this.auditorsRemarksAttachSettings.moduleType,
+            "rStatus":       "A",
+            "businessUnit":  this.auditorsRemarksAttachSettings.businessUnit,
+            "attachmentGrp": this.auditorsRemarksAttachSettings.attachmentGrp
+        };
+        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToAmResult", copyToAttachmentDTO );
+        //openMemoTextFindForm(this, "appliesToAmResult");
+        //angular.element("#memoTextQuery").modal("show");
     }
 
-    memoTextFindFormGridClickOK(data) {
-        angular.element("#memoTextQuery").modal("hide");
-
-        if (this.uiDataSource.auditorsRemarks) {
-            this.uiDataSource.auditorsRemarks = data + "\n" + this.uiDataSource.auditorsRemarks;
+    standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
+        angular.element( '#standardTextQuery' ).modal( 'hide' );
+        if ( this.uiDataSource.auditorsRemarks ) {
+            this.uiDataSource.auditorsRemarks = this.uiDataSource.auditorsRemarks + "\n" + memo;
         } else {
-            this.uiDataSource.auditorsRemarks = data;
+            this.uiDataSource.auditorsRemarks = memo;
+        }
+        if (attachmentGrpUpdated) {
+            this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
         }
         this.recChanged();
     }
+
+    // memoTextFindFormGridClickOK(data) {
+    //     angular.element("#memoTextQuery").modal("hide");
+
+    //     if (this.uiDataSource.auditorsRemarks) {
+    //         this.uiDataSource.auditorsRemarks = data + "\n" + this.uiDataSource.auditorsRemarks;
+    //     } else {
+    //         this.uiDataSource.auditorsRemarks = data;
+    //     }
+    //     this.recChanged();
+    // }
 }
 
 export default AuditResultController;
