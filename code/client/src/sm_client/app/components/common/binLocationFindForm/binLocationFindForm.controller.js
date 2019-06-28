@@ -1,10 +1,11 @@
-// LINT_TAG 999D7A8B6E02DF3FB1C8342D421EB02BE791F92F65D1AB3749D2463162746132
+// LINT_TAG 97F6BCBD0277E363BA278DC945BCAF8249EA79CE82A59A9BDE6D3A2167F4C1B6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
+var location = "";
 
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
@@ -36,8 +37,9 @@ class BinLocationFindFormController {
     findBinLocs () {
         this.binLocListGridData = [];
         let params = {
-            "binLocationCode": this.findForm.binLocationCode,
-            "binLocationCodeDesc": this.findForm.binLocationCodeDesc
+            "binLocationCode":     this.findForm.binLocationCode,
+            "binLocationCodeDesc": this.findForm.binLocationCodeDesc,
+            "locationCode":        location
         };
         this.dataService.findBinLocList( params ).then( data =>{
             if ( data.data.message ) {
@@ -48,8 +50,7 @@ class BinLocationFindFormController {
                 this.binLocListGridData = data.data.list;
                 if ( !this.binLocListGridData || !( this.binLocListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
-                }
-                else if(this.binLocListGridData.length > 0){
+                } else if (this.binLocListGridData.length > 0) {
                     this.isOKDisabled = false;
                 }
             }
@@ -71,7 +72,7 @@ class BinLocationFindFormController {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
             var dataGrid = getGridInstance( this.binLocListGridContainer );
-            if( dataGrid ) {
+            if ( dataGrid ) {
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes( 0 );
@@ -111,7 +112,7 @@ class BinLocationFindFormController {
 
     customerGridClickCancel () {
         this.clearFields();
-        if(parentScope.binLocFindFormClickCancel) {
+        if (parentScope.binLocFindFormClickCancel) {
             parentScope.binLocFindFormClickCancel();
         }
     }
@@ -122,9 +123,10 @@ class BinLocationFindFormController {
     }
 }
 
-export function openBinLocationFindForm ( pageScope ) {
+export function openBinLocationFindForm ( pageScope, locationCode ) {
     angular.element( '#bLocationQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
+    location = locationCode;
 }
 
 export default BinLocationFindFormController;
