@@ -1,4 +1,4 @@
-// LINT_TAG 7A32387E96A8315AA07975CD28330FE7CD0FF84C0600F4EE524799FF1F69CA7B
+// LINT_TAG CE609305AB604C42AEA5023F460FCB93B60BA480AA3FE439BD686B6678128309
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -745,7 +745,9 @@ class CaApprovalsController extends CorrectiveActionController {
     process (reassignTo) {
         let approvedList = [];
         for ( let i = 0; i < this.caApprovalsGridData.length; i++ ) {
-            approvedList.push( this.caApprovalsGridData[i].datetimeAppr );
+            if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
+                approvedList.push( this.caApprovalsGridData[i].datetimeAppr );
+            }
         }
         let count = 0;
         for ( let j = 0; j < approvedList.length; j++ ) {
@@ -753,7 +755,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 count = count + 1;
             }
         }
-        if ( count == 0 ) {
+        if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
             this.processToWFL(reassignTo);
         } //else {
         //     let warningMessage = this.vari[0].PLEASE_COMPLETE_ALL_APPROVALS;

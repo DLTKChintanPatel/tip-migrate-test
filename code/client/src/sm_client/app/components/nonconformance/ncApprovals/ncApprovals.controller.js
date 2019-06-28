@@ -1,4 +1,4 @@
-// LINT_TAG D8ED2AF640B2A8F0222249CFFFD2A7FD09D1A449CDA43BF66FE3D1D77772D9A0
+// LINT_TAG 7511511DA8FA76619CCE5086DA9FB724967DDD8C289EC58FB7AD0E97698CE6F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -317,7 +317,7 @@ class NcApprovalsController extends NonconformanceController {
                 count = count + 1;
             }
         }
-        if ( count == 0 ) {
+        if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
             this.processToNextNcStatus();
         }
     }

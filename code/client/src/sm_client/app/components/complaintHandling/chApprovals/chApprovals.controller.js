@@ -1,4 +1,4 @@
-// LINT_TAG FEC5735933A6C3D07D72BBDF607DE3346BE40C3CC30E4D42569D250946D0230A
+// LINT_TAG 94693FD0161E9A6CD0B5B2228134483C220D13E3CD334D9FFC97E429D3E4FEF0
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -305,7 +305,9 @@ class ChApprovalsController extends ComplaintHandlingController {
     process () {
         let approvedList = [];
         for ( let i = 0; i < this.chApprovalsGridData.length; i++ ) {
-            approvedList.push( this.chApprovalsGridData[i].datetimeAppr );
+            if (this.chApprovalsGridData[i].revision == this.chRecord.chRev) {
+                approvedList.push( this.chApprovalsGridData[i].datetimeAppr );            
+            }
         }
         let count = 0;
         for ( let j = 0; j < approvedList.length; j++ ) {
@@ -313,7 +315,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                 count = count + 1;
             }
         }
-        if ( count == 0 ) {
+        if ( count == 0 && approvedList.length > 0) { //approvedList should have atleast one item
             this.processToNextChStatus();
         }
     }
