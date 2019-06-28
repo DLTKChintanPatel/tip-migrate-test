@@ -1,4 +1,4 @@
-// LINT_TAG 4BC971B6000B5D6E0C3057C876EFC3555B816FFDAC42267F416FDEB459E1FBB1
+// LINT_TAG 977003674F9EE7ACEDB460080E6F8640FC1D6D18F4D14C88114DA391BC7532EB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -172,7 +172,6 @@ import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
-import com.tiptech.tipqaservices.dto.SpecificCriteriaDataDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -4960,8 +4959,8 @@ public class InspectionService {
         
         StringBuilder missingCriteria = new StringBuilder();
         
-        Map<String, SpecificCriteriaDataDTO> specificCriteriaDataMap = new HashMap();
-        SpecificCriteriaDataDTO specificCriteriaData;
+        Map<String, IpCriteria> specificCriteriaDataMap = new HashMap();
+        IpCriteria specificCriteriaData;
         Long critSn;
                 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
@@ -5003,10 +5002,7 @@ public class InspectionService {
             
             if(!isNull(critList.getIpCriteriaList()) &&  critList.getIpCriteriaList().size() > 0){
                 if (critList.getIpCriteriaList().size() == 1) {
-                    specificCriteriaData = new SpecificCriteriaDataDTO();
-                    specificCriteriaData.setCritSn(critList.getIpCriteriaList().get(0).getCritSn());
-                    specificCriteriaData.setMeasurementType(critList.getIpCriteriaList().get(0).getMeasurementType());
-                    
+                    specificCriteriaData = critList.getIpCriteriaList().get(0);
                     specificCriteriaDataMap.put(measurementData.getCritCode(), specificCriteriaData);
                 }
             } else {
@@ -5032,18 +5028,43 @@ public class InspectionService {
             
             IpResult ipResult = null;
             
-            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
                 critSn = specificCriteriaDataMap.get(measurementData.getCritCode()).getCritSn();
                 ipResult = inspectionDAO.getIpResult(request.getBusinessUnit(), ipRecord.getIpsn(), measurementData.getCritCode(), critSn);
-            }
             
             if (ipResult != null) {
                 ipCriteriaData.setIsNewCriteriaRow(false);
             } else {
-                ipCriteriaData.setIsNewCriteriaRow(true);
-                ipCriteriaData.setIsNewMeasurement(true);
+                //we need to add the criteria to the inspection
+                specificCriteriaData = specificCriteriaDataMap.get(measurementData.getCritCode());
+                InsertCommonCriteriaRequestDTO insertCriteriaRequest = new InsertCommonCriteriaRequestDTO();
+                InspectionSaveCritDTO insertCriteriaData = new InspectionSaveCritDTO();
+                
+                insertCriteriaRequest.setIpsn(ipRecord.getIpsn());
+                insertCriteriaRequest.setLotQty(ipRecord.getLotQty());
+                insertCriteriaRequest.setSerialNumbers(inspectionData.getSerialNumbers());
+                
+                BeanUtils.copyProperties(insertCriteriaData, specificCriteriaData);
+                
+                IpMaster ipMaster = inspectionDAO.getIpMasterRecord(ipRecord.getPartNumber(), ipRecord.getOperationCode(), ipRecord.getBusinessUnit());
+                String currentLevel = this.getCurrentLevel(null, specificCriteriaData.getPlanCode(), request.getBusinessUnit(), ipMaster, ipSetup);
+                String inspectLevel = this.getInspectionLevel(null, specificCriteriaData.getPlanCode(), currentLevel, request.getBusinessUnit(), specificCriteriaData.getInspectionLevel());                
+                
+                BigDecimal sampleSize = this.getSampleSizeByCalulation(null, specificCriteriaData.getPlanCode(), currentLevel, inspectLevel, 
+                        specificCriteriaData.getAql(), request.getBusinessUnit(), specificCriteriaData.getPercentQty(), 
+                        specificCriteriaData.getMeasurementType(), ipRecord.getLotQty());
+                insertCriteriaData.setSampleSize(sampleSize.longValue());
+                insertCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
+                insertCriteriaData.setCritType("S");
+                insertCriteriaData.setCritSN(critSn);
+                
+                insertCriteriaRequest.setIpCrit(insertCriteriaData);
+                
+                this.insertCommonCriteria(insertCriteriaRequest);
+                                
             }      
             
+            ipCriteriaData.setCritSN(critSn);
+            ipCriteriaData.setCritType("S");
             ipCriteriaData.setLoginID(request.getLoginId());
             ipCriteriaData.setBusinessUnit(request.getBusinessUnit());
             ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
@@ -5087,8 +5108,9 @@ public class InspectionService {
         
         inspectionData.setIsCriteriaRowSaving(true);
         
-        
-               
+        this.saveInspectionRow(inspectionData);
+
         return response;
+        
     }
 }
