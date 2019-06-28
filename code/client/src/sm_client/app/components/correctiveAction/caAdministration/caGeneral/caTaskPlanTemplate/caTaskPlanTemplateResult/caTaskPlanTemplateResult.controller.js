@@ -1,4 +1,4 @@
-// LINT_TAG CAC5FFBF4FDF16F5A11E204DB7877FFB4D421894F8E6CFC39B49AD05F8E99037
+// LINT_TAG F65E39E72D1BF675C04E579EFF9BB2A827DF26BCBEAF0CAC621AED045EB89604
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -636,6 +636,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
 
             // }
             params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
+            params.businessUnit = this.domain.selectedTemplateName.businessUnit;
         }
         // if (!exists) {
         this.dataService.saveCaTaskPlanCaCodeTemplate(params).then(result => {
@@ -651,6 +652,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 this.domain.caCodeDataEdited = false;
                 this.templateNameNewRecord = false;
                 this.templateCaCodeGridData = result.data.taskPlanTemplateNameData;
+                this.domain.taskPlanTemplateNameData = result.data.taskPlanTemplateNameData;
                 getGridInstance(this.caTaskPlanTemplateResultListGridContainer).refresh();
             }
         });

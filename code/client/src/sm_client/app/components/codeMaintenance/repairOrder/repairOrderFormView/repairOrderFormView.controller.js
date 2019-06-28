@@ -1,10 +1,10 @@
-// LINT_TAG AE95C0A175699F5B87F48B2B2380919EC97F079F2BFBA3C31A2E4A4643A1814A
+// LINT_TAG AE04DAC54AB7F3C88731E96C45737AAFD0400B053934BF65C83633AB17E23935
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 
 class RepairOrderFormViewController extends RepairOrderController {
     constructor(repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice, messageDialogBoxService) {
-        super('RepairOrderFormViewController', repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
+        super('RepairOrderFormViewController', repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -51,7 +51,7 @@ class RepairOrderFormViewController extends RepairOrderController {
                         });
                     }
                 } else {
-                    self.messageDialogBoxService.show(self.vari[0].ENTER_PART_NUMBER, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    self.messageDialogBoxService.show(self.vari[0].ENTER_VALID_PART_NUMBER, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#partNumber').focus();
                     });
                 }
