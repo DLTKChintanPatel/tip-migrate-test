@@ -1,4 +1,4 @@
-// LINT_TAG A405714D09F7C0061AD7A73483A9176DD2AC66D34E909137CE9E8A9FD4410A77
+// LINT_TAG 42FCF78169B79DB2BFD1DC4C15B65716315E86E1FB0F1F625E3BA5398311C1C2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -736,6 +736,7 @@ public class NonconformSplitService {
 
         nonconformanceDAO.removeSerialItems(session, "NC_SERIAL_CREATE", ncOrig.getNcsn(), busUnit, removeTransSnList);
         nonconformanceDAO.removeSerialItems(session, "NC_SERIAL_DISP", ncOrig.getNcsn(), busUnit, removeTransSnList);
+        nonconformanceDAO.removeSerialItems(session, "NC_SERIAL_MASTER", ncOrig.getNcsn(), busUnit, removeTransSnList);
         session.flush();
 
         // fix up numbering in the Old NclineD's 
