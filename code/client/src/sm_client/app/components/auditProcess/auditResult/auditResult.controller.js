@@ -1,4 +1,4 @@
-// LINT_TAG 451207AA71ACAF27E5DEE820FD2807D7AD20D3BD8ABDB4AE859291AF5A725007
+// LINT_TAG B55517260879168954905C160DF4F7A74A2B8ED20F67ADE025E6059A271FBBE0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2028,11 +2028,11 @@ class AuditResultController extends AuditProcessController {
     }
 
     canMarkApproved() {
-        if (!this.auditCriteriaAndDetails || !this.auditCriteriaAndDetails.amType || !this.domain.amPwadmin || !this.params) {
+        if (!this.auditCriteriaAndDetails || !this.auditCriteriaAndDetails.amType || !this.domain.amPwadmin || !this.domain.amRecord) {
             return false;
         }
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
+        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.domain.amRecord.auditApproved == 'T') {
             return false;
         }
         return true;
