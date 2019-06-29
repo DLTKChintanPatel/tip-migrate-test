@@ -1,4 +1,4 @@
-// LINT_TAG 62572B3E4FAAC9F45DB0A89DB1D38E855643C8FA98B886A65114E88C30430595
+// LINT_TAG AF48F2FA81822803A8EB11F07EF39A5CCAD0E18CF7D418815D06827F810129B3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1188,7 +1188,7 @@ class NonconformanceController extends ComponentController {
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.setNcData(data);
-                self.setHeaderInfo(data.ncRecord, ncscope);
+                self.setHeaderInfo(data.ncRecord, this.ncscope);
                 self.ncscope.$broadcast('NC_RECORD_CHANGED');
                 self.splitByChoices();
                 self.letterLists = null;
