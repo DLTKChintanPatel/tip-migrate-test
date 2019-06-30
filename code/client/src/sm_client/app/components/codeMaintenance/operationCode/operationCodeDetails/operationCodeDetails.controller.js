@@ -1,4 +1,4 @@
-// LINT_TAG 5486B5390E417779FC01E03E43B6F7D62A5490208B7805172A5453BFC5DC771B
+// LINT_TAG 17C4B42ABDBB063024FCE6EEB9BB06ECF3F7FCFFBBC21025AB90EE5E67506028
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -465,7 +465,10 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.createNewDisable = true;
 
         //WR-2019-MFG-PLAN-0025.07
-        this.operationRecord.planApprovalStatus = "NEW";
+        this.operationRecord.planApprovalStatus = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null && !this.isNew ? "NEW" : "APPROVED";
     }
 
     operationMethodChanged () {
