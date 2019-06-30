@@ -1,4 +1,4 @@
-// LINT_TAG 1F4CDC45894C7331F7FCC9A7EA123E67092DCEB981FF9EB1502BF08345153531
+// LINT_TAG B64671BBB5FD5C8B03677D7C020AD34E683A0DCE3689587F3287CB777B526E78
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -8,6 +8,8 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -16,6 +18,8 @@ import javax.persistence.criteria.Root;
 /**
  * @author touhid
  */
+@Repository(value = "AgentStatusDAO")
+@Transactional
 public class AgentStatusDAO {
     private final Logger logger = LogManager.getLogger(AgentStatusDAO.class);
 
@@ -44,8 +48,7 @@ public class AgentStatusDAO {
     }
 
     public void update(GAgentStatus status) {
-        Session s = sessionFactory.openSession();
+        Session s = sessionFactory.getCurrentSession();
         s.update(status);
-        s.close();
     }
 }
