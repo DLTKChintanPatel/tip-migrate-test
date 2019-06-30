@@ -114,7 +114,7 @@
         </li>
         <li id="approval" role="presentation" ui-sref-active="active"  style="max-width:19em">
             <a id="tab_5" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.approvalStateUrl}}"
-                aria-controls="" role="tab">
+                aria-controls="" ng-hide="!vm.isFromMfgPlan" role="tab">
                     {{vm.vari[0].APPROVALS}}
                 </a>
         </li>
