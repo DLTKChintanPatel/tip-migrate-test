@@ -31,7 +31,6 @@ import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -321,7 +320,7 @@ public class InterfaceOracleToTipQaDAO {
                         stgBomUpper.setTransType(transType);
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber());
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber());
 
                         Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord) && "A".equals(transType));
 

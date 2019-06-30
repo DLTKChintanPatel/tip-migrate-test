@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -121,11 +122,12 @@ public class StgBomDAO {
 
     }
 
-    public List<StgBomLower> getBomLowers(String businessUnit){
+    public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId){
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgBomLower.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("bomUpperId", bomUpperId));
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
@@ -274,7 +276,7 @@ public class StgBomDAO {
 
 
         if (llComments != null) {
-            ZNextIdResultDTO zNextIdForMemoText = zNextIdDAO.getZNextId("SN_MEMO_TEXT","MTSN", agentInfo.getBusinessUnit());
+            ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
             long mtsn = zNextIdForMemoText.getNextId();
             mtsn = memosDAO.updateMemo("SN", llComments, agentInfo.getBusinessUnit() , mtsn);
             stgBomLower.setLlCustMtsn(mtsn);

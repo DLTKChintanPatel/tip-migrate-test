@@ -56,6 +56,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         Boolean response = false;
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+            case BOM:
+                response = processAgentBom(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             case COMMODITY:
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
@@ -97,6 +100,23 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         return response;
     }
 
+    private Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentBom(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface staging to TipQa");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
     private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
@@ -114,7 +134,8 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
 
         return response;
     }
-private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+    private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;
