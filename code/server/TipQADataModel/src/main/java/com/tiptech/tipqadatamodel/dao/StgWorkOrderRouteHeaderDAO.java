@@ -1,0 +1,86 @@
+// LINT_TAG 84081A78DD5736AFFD5D78DD22F587C32CA835C0D1E361DA2D71C0C362149907
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository(value = "StgWorkOrderRouteHeaderDAO")
+@Transactional
+public class StgWorkOrderRouteHeaderDAO {
+    final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private AgentLog agentLog;
+    
+    public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeader(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgWorkOrderRouteHeader.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgWorkOrderRouteHeader> response = (List<StgWorkOrderRouteHeader>) cr.list();
+        return response;
+    }
+    
+    public Boolean saveWorkOrderRouteHeader(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        try {
+            //validateWoPickList(stgWorkOrderRouteHeader, logId, agentInfo);
+            if (stgWorkOrderRouteHeader.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                if (isNewRecord) {
+                    session.save(stgWorkOrderRouteHeader);
+                }
+                else{
+                    session.update(stgWorkOrderRouteHeader);
+                }
+
+                tx.commit();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                        "Saved work order: " + stgWorkOrderRouteHeader.getWorkOrder());
+            }
+            response = true;
+        } 
+        catch (Exception e) {
+            stgWorkOrderRouteHeader.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "Saved Work order: " + stgWorkOrderRouteHeader.getWorkOrder()+ "; Exception: " + e.getMessage());
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
+        return response;
+    }
+    
+}

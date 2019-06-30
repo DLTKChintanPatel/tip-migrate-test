@@ -25,6 +25,8 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -52,6 +54,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.StringJoiner;
 import static java.util.Objects.isNull;
+import java.util.Arrays;
 
 
 /**
@@ -113,6 +116,12 @@ public class InterfaceOracleToTipQaDAO {
     
     @Autowired
     private StgWoPickListDAO stgWoPickListDAO;
+    
+    @Autowired
+    private StgWorkOrderRouteHeaderDAO stgWorkOrderRouteHeaderDAO;
+    
+    @Autowired
+    private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
     
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
@@ -605,6 +614,107 @@ public class InterfaceOracleToTipQaDAO {
                             }
 
                             response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo);
+                            if (hostRecordDate.after(currentDate)) {
+                                currentDate = hostRecordDate;
+                            }
+                        }
+                    } finally {
+                        interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                        session.close();
+                    }
+                }
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
+            }
+            
+            // WO Routing
+            if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true) {
+                lastRan = null;
+                hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
+                lastRan = hostDateObj.getDateModified();
+
+                sql = new StringBuilder(1024);
+                sql.append("select * from TIPQA_WO_ROUTING_V ");
+                sql.append("WHERE 1=1 ");
+
+                if (!agentOptions.attachmentOrganization.isEmpty()) {
+                    sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
+                }
+                if (!isNull(lastRan)) {
+                    sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                }
+
+                hostRecordDate = null;
+                currentDate = null;
+
+                if (!isNull(sessionFactoryORA)) {
+                    Session session = sessionFactoryORA.openSession();
+                    try {
+                        StringBuilder deletionCheckSql = new StringBuilder(1024);
+                        deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = TIPQA_WO_ROUTING_DV");
+                        SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
+                        long totalViews = (long) deletionCheckQuery.uniqueResult();
+
+                        if (totalViews > 0) {
+                            sql.append(" union select * from TIPQA_WO_ROUTING_DV ");
+                        }
+                        SQLQuery query = session.createSQLQuery(sql.toString());
+
+                        if (!agentOptions.attachmentOrganization.isEmpty()) {
+                            query.setParameterList("orgIds", orgIds);
+                        }
+                        if (!isNull(lastRan)) {
+                            query.setParameter("lastRan", lastRan);
+                        } else {
+                            lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        }
+                        currentDate = lastRan;
+                        
+                        Object[] prevHeader = {null, null, null};
+                        Object[] curHeader = new Object[3];
+
+                        List<Object[]> hostWoRouting = query.list();
+                        for (Object[] queryResult : hostWoRouting) {
+                            hostRecordDate = (Date) queryResult[0];
+                            
+                            BigDecimal organizationId = (BigDecimal) queryResult[2];
+                            String routeCode = (String) queryResult[4];
+                            String workOrder = (String) queryResult[5];
+                            curHeader[0] = organizationID;
+                            curHeader[1] = routeCode;
+                            curHeader[2] = workOrder;
+
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + (String) queryResult[3]);
+
+                            StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
+                            
+                            if (! Arrays.equals(prevHeader, curHeader)) {
+                                stgWoRouteHeader.setHostLastImportDate(dateUtils.getDateTime());
+                                stgWoRouteHeader.setHostOrganization((String) organizationID);
+                                stgWoRouteHeader.setHostLastModifiedDate(hostRecordDate);
+                                stgWoRouteHeader.setrStatus("A");
+                                stgWoRouteHeader.setTransType("A");
+
+                                stgWoRouteHeader.setWorkOrder((String) queryResult[5]);
+                                
+                                response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo);
+                                
+                                prevHeader = Arrays.copyOf(curHeader, curHeader.length);
+                            }
+                            
+                            StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
+                            
+                            stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getDateTime());
+                            stgWorkOrderOperationSteps.setrStatus("A");
+                            stgWorkOrderOperationSteps.setTransType("A");
+                            
+                            stgWorkOrderOperationSteps.setStepOrder((queryResult[6] != null)? ((BigDecimal)queryResult[6]).longValue() : 0L);
+                            stgWorkOrderOperationSteps.setStepOrderDesc((String) queryResult[7]);
+                            stgWorkOrderOperationSteps.setOperationCode((String) queryResult[8]);
+                            stgWorkOrderOperationSteps.setDeptCode((String) queryResult[11]);
+
+                             
+                            response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo);
+                            
                             if (hostRecordDate.after(currentDate)) {
                                 currentDate = hostRecordDate;
                             }
