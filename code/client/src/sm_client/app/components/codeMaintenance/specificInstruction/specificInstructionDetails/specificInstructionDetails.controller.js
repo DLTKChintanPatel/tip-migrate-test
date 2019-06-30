@@ -1,4 +1,4 @@
-// LINT_TAG 7B62DE5B91C9C85D5789F1D124563F574B12B2999C39CFB69F5627815B239E33
+// LINT_TAG C9BAB55C9B18CBE9FEC1F2C06030AAFBAAA7331C7120AC320D6CB3BB10ED3E44
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -104,6 +104,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     createNewSpecificInstruction ( isForCopyHeader, initialValues ) {
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
+        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         if (this.isNullOrEmpty(this.mdManufacturingPlanDomain)
             && this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber) {
@@ -111,7 +112,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             this.specificInstructionRecord.planApprovalStatus = "APPROVED";
         }
-        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
         this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : ((initialValues && initialValues.partNumber) ? initialValues.partNumber : "");
         this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : ((initialValues && initialValues.operationCode) ? initialValues.operationCode : "");
