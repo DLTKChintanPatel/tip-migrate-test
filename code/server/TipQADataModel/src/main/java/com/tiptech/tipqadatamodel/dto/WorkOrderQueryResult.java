@@ -1,4 +1,4 @@
-// LINT_TAG C9D0026EA55D394A4255B6CC46C6F257C384ED76AEC7A74BFC8C32EB4D209C75
+// LINT_TAG 39BE7DF17D86F67C44772A90C6EFEC8BD468CCF0DE950D325E881FB28858273E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,10 +90,10 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     @Getter
     @Setter
-    private long planNumber;
+    private Long planNumber;
     @Getter
     @Setter
-    private long planRevision;
+    private Long planRevision;
     @Getter
     @Setter
     private String alternate;

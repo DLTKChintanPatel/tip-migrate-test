@@ -1,4 +1,4 @@
-// LINT_TAG EB9F3B4A78D330F336BCB3B47E7FBEB9B40A2920C38D4C2423AF5EFA25928AA9
+// LINT_TAG ADE12CC0834206247851D2833BCE90ED74488431648AB548729E6D19E04B711
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1485,8 +1485,8 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPartDesc((String) element[52]);
             record.setPriority((String) element[53]);
             record.setGWorkOrdersPk((element[54] != null) ? ((BigDecimal) element[54]).longValue() : 0);
-            record.setPlanNumber((element[55] != null) ? ((BigDecimal) element[55]).longValue() : 0);
-            record.setPlanRevision((element[56] != null) ? ((BigDecimal) element[56]).longValue() : 0);
+            record.setPlanNumber(element[55] == null ? null : ((Number) element[55]).longValue()); 
+            record.setPlanRevision(element[56] == null ? null : ((Number) element[56]).longValue());
             record.setAlternate((String)element[57]);
             record.setManufacturingPlanRequired((String)element[58]);
             record.setPlanApprovalStatus((String)element[59]);
