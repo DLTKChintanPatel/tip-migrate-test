@@ -1,4 +1,4 @@
-// LINT_TAG D2DA75D1882AD3A700BF14AB695D1165E3F7A65BDDCFAC358B9D5218471E3DCF
+// LINT_TAG 7DD147F5B6E5B85BC70C39F175B360021BDF2D099E6AA906E98BB9366FF447C1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -484,7 +484,8 @@ public class OperationDAO extends BaseDAO {
                 + "FROM G_OPERATION_EXT B\n"
                 + "GROUP BY B.OPERATION_CODE, B.BUSINESS_UNIT, B.PLAN_NUMBER, B.PLAN_REVISION) C\n"
                 + "ON A.OPERATION_CODE = C.OPERATION_CODE AND A.BUSINESS_UNIT = C.BUSINESS_UNIT and A.REVISION = C.REVISION "
-                + " AND A.PLAN_NUMBER = C.PLAN_NUMBER  "
+                + " AND (A.PLAN_NUMBER = C.PLAN_NUMBER OR "
+                +" (A.PLAN_NUMBER IS NULL AND C.PLAN_NUMBER IS NULL))"
                 + " AND A.PLAN_REVISION = C.PLAN_REVISION "
                 + " AND A.BUSINESS_UNIT IN (:businessUnitList)");
         
@@ -532,8 +533,9 @@ public class OperationDAO extends BaseDAO {
                 if(ext != null
                         && ext.getOperationCode().equals(gOp.getOperationCode())
                         && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
-                        && ext.getPlanNumber() != null && ext.getPlanNumber().equals(gOp.getPlanNumber())
-                        && ext.getPlanRevision()!= null && ext.getPlanRevision().equals(gOp.getPlanRevision())){
+                        && (gOp.getPlanNumber() == null || ext.getPlanNumber() != null && ext.getPlanNumber().equals(gOp.getPlanNumber()))
+                        && (gOp.getPlanRevision() == null || ext.getPlanRevision()!= null && ext.getPlanRevision().equals(gOp.getPlanRevision())) 
+                        && ext.getRevision() != 0 && ext.getRevision() == gOp.getRevision()){
                    //set extension parameters
                    gOp.setReqSfeWitness(ext.getReqSfeWitness());
                    gOp.setPlanApprovalStatus(ext.getPlanApprovalStatus());
@@ -827,12 +829,15 @@ public class OperationDAO extends BaseDAO {
             extensionProperties.setGOperationPk(newGOperation.getGOperationPk());
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
-            for(OpCritRequiredTools item : requiredToolList){
-                item.setOperationCode(newGOperation.getOperationCode());
-                item.setRevision(newGOperation.getRevision());
-                item.setBusinessUnit(newGOperation.getBusinessUnit());
-                session.save(item);
+            if(requiredToolList != null && requiredToolList.size() > 0) {
+                for(OpCritRequiredTools item : requiredToolList){
+                    item.setOperationCode(newGOperation.getOperationCode());
+                    item.setRevision(newGOperation.getRevision());
+                    item.setBusinessUnit(newGOperation.getBusinessUnit());
+                    session.save(item);
+                }
             }
+            
             
             if(changeEvent != null) {
                 session.saveOrUpdate(changeEvent);
