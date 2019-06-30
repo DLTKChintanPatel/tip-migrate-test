@@ -1,4 +1,4 @@
-// LINT_TAG 7B62DE5B91C9C85D5789F1D124563F574B12B2999C39CFB69F5627815B239E33
+// LINT_TAG C0936AB14B61CF3E5A484400A879C1EC4E86AAA4F3D78B324432EE9739320FEC
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -104,6 +104,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     createNewSpecificInstruction ( isForCopyHeader, initialValues ) {
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
+        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         if (this.isNullOrEmpty(this.mdManufacturingPlanDomain)
             && this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber) {
@@ -111,7 +112,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             this.specificInstructionRecord.planApprovalStatus = "APPROVED";
         }
-        this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
         this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : ((initialValues && initialValues.partNumber) ? initialValues.partNumber : "");
         this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : ((initialValues && initialValues.operationCode) ? initialValues.operationCode : "");
@@ -190,12 +190,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else {
-            this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
+            this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || this.domain.currentSelectedSpecificInstructionRecord.planNumber != null;
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
-            this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
-            this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
-            this.domain.isCopyHeaderDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || !this.specificInstructionRecord.operationCode;
+            this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || this.screenIsViewOnly;
+            this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || this.screenIsViewOnly;
+            this.domain.isCopyHeaderDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || !this.specificInstructionRecord.operationCode || this.screenIsViewOnly;
         }
         if (this.isInMfgPlanSpecificInstruction()) {
             let planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
