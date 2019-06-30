@@ -1,4 +1,4 @@
-// LINT_TAG 6D58D81B83EA979BD5363D23144121B8C9A21D01914DB3BA386D9AA4F438A717
+// LINT_TAG F3B4BAC3A1C9FB7CE0671183958E4C12A08CAD2364F1CD12F35A4A4A76D8DC29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,13 @@ public class TipQaAgentScheduleExecutor implements Runnable {
         }
 
         for (AgentInfoDTO agent : agents) {
+            InterfaceAgentOptions agentOptions;
+            agentOptions = agent.getAgentOptions().interfaceAgentOptions;
+
+            if (!"Active".equals(agent.getAgentStatus())){
+                continue;
+            }
+
             AgentProcessRequestDTO c = new AgentProcessRequestDTO(
                     agent.getBusinessUnit(),
                     agent.getMrpType(),
@@ -93,9 +100,6 @@ public class TipQaAgentScheduleExecutor implements Runnable {
             );
 
             String k = c.getKey();
-
-            InterfaceAgentOptions agentOptions;
-            agentOptions = agent.getAgentOptions().interfaceAgentOptions;
 
             ProcessTipQaAgentThreadSchedule processAgent = new ProcessTipQaAgentThreadSchedule(
                     interfaceToTipQaService, agent, c);
@@ -114,7 +118,6 @@ public class TipQaAgentScheduleExecutor implements Runnable {
                         agentOptions.scheduleType,
                         agentOptions.scheduleInterval
                 );
-
 
                 if (scheduleInfo.getLapse() <= 0L) {
                     continue;

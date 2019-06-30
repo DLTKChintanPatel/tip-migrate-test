@@ -1,4 +1,4 @@
-// LINT_TAG EF25EE003B1408A22A55CC599715FC794B4A094DB3C68DF7C05EC174B4EB4D10
+// LINT_TAG 225FD6F658A45A0B2381B6DE21314EA3A916A57F61F7BD10874FD03E67CE052C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,7 @@ public class AgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getDelay(),
                                 TimeUnit.MINUTES));
             } catch (ParseException e) {
-                logger.error(e);
+                logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
                 return;
             }
         }
