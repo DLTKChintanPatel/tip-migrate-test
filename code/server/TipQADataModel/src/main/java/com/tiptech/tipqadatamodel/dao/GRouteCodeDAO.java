@@ -515,7 +515,7 @@ public class GRouteCodeDAO {
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routeNumber", routeNumber));
-//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         List<GRouteOperationSteps> RouteStepList = cr.list();   
         return RouteStepList;
     }

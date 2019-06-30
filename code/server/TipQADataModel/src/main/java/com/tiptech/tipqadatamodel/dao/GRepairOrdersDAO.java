@@ -1,4 +1,4 @@
-// LINT_TAG 995E43D188DE31E9D6C56CBE5694BA0341E729C140E6463D022F91D784DF57DD
+// LINT_TAG FAA084BAF556C2A5D28E47575DBB9EA76B65E934C617AE472C15789D0619707F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
@@ -102,8 +102,13 @@ public class GRepairOrdersDAO extends BaseDAO {
         return response;
     }
     
+    @Transactional
     public List<GRepairOrders> getRepairOrderList(GRepairOrders req, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
+        return getRepairOrderList(session, req, RStatus, businessUnitList);
+    }
+
+    public List<GRepairOrders> getRepairOrderList(Session session, GRepairOrders req, String RStatus, List<String> businessUnitList){
         Criteria cr = session.createCriteria(GRepairOrders.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         
@@ -222,8 +227,13 @@ public class GRepairOrdersDAO extends BaseDAO {
         return repairOrders;
     }
     
+    @Transactional
     public GRepairOrders getRepairOrders (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
+        return getRepairOrders(session, value, businessUnitList);
+    }
+    
+    public GRepairOrders getRepairOrders (Session session, String value, List<String> businessUnitList){
         Criteria cr = session.createCriteria(GRepairOrders.class);
         cr.add(Restrictions.eq("repairNumber", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));

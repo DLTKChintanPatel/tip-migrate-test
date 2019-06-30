@@ -83,6 +83,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case PO_LINE:
                 response = processAgentPoLine(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
+            case REPAIR_ORDER:
+                response = processAgentRepairOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
 
             //and so on...add the rest....
 
@@ -204,6 +207,25 @@ private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentIn
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaService.processAgentProject Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+    
+    private Boolean processAgentRepairOrder(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /** @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started RepairOrder interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentRepairOrder(businessUnit, agentInfo, logId);
+            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed RepairOrder interface staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentRepairOrder Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 
