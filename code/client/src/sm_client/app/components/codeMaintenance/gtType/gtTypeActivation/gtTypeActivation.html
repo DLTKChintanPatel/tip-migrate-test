@@ -14,7 +14,7 @@
                                 </div>
                                 <div class="col-md-8 cp-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                            <input type="text" maxlength="4" id="gtype" ng-disabled="vm.domain.viewOnly || vm.domain.gtType.isNew != true"
+                                            <input type="text" maxlength="4" id="gtype" ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.gtType.isNew != true"
                                             class="form-control" ng-model="vm.domain.gtType.gtype" ng-change="vm.domain.setRecordEdited()"
                                             capitalize="true" name="gtype" autocomplete="off">
                                     </div>
@@ -36,7 +36,7 @@
                                 </div>
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.gtypeDesc"
+                                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.gtypeDesc" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                             ng-change="vm.domain.setRecordEdited()" id="gtypeDesc" name="gtypeDesc" autocomplete="off">
                                     </div>
                                 </div>
@@ -56,7 +56,7 @@
                                 </div>
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                            <input type="number" class="form-control" ng-model="vm.domain.gtType.typeOrder"
+                                            <input type="number" class="form-control" ng-model="vm.domain.gtType.typeOrder" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                             ng-change="vm.domain.setRecordEdited()" id="typeOrder">
                                     </div>
                                 </div>
@@ -154,7 +154,7 @@
                                     <!-- <input type="number" maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
                                     class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()"
                                     capitalize="true"> -->
-                                <select class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
+                                <select class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.currentSelecteddomain.gtType.status == 'I'"
                                     ng-options="item for item in vm.alwChkoutLtZeroList">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
@@ -168,9 +168,9 @@
                                     <label ng-attr-title="{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}">{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}}</label>     
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-                                    <input type="number" maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
+                                    <input type="number" maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.currentSelecteddomain.gtType.status == 'I'"
                                     class="form-control" ng-model="vm.domain.gtType.dfltNumDysCkO" ng-change="vm.domain.setRecordEdited()"
-                                    capitalize="true">
+                                    >
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
@@ -189,8 +189,8 @@
                                 </div>
                                 <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                                     <input type="checkbox" id="sendProgramNotification" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendProgramNotification"
-                                        ng-change="vm.sendProgramNotificationEdit(vm.domain.gtType.sendProgramNotification);" />
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendProgramNotification" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                        ng-change="vm.domain.setRecordEdited()" />
                                 </div>
                                 <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                                 <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
@@ -213,7 +213,7 @@
                                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
                                     <input type="checkbox" id="autoSequenceToolnumbers" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.autoSequenceToolnumbers"
-                                        ng-change="vm.autoSequenceToolnumbersEdit(vm.domain.gtType.autoSequenceToolnumbers);" />
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()" />
                                 </div>
                             </div>
                             <div class="row equal-margin">
@@ -224,8 +224,8 @@
                                 <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
                                     <input type="checkbox" id="forceAutoSequenceUse" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.forceAutoSequenceUse"
-                                        ng-change="vm.forceAutoSequenceUseEdit(vm.domain.gtType.forceAutoSequenceUse);" 
-                                        ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F'" />
+                                        ng-change="vm.domain.setRecordEdited()" 
+                                        ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F' || vm.isGTTypeModuleViewOnly()" />
                                 </div>
                             </div>
                         </div>
@@ -236,7 +236,7 @@
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                     <input type="text" maxlength="5" id="toolNumPrefix" class="form-control" ng-model="vm.domain.gtType.toolNumPrefix"
-                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F'" capitalize="true" name="toolNumPrefix" autocomplete="off">
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.autoSequenceToolnumbers == 'F' || vm.isGTTypeModuleViewOnly()" capitalize="true" name="toolNumPrefix" autocomplete="off">
                                 </div>
                                 <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_PREFIX}"> 
@@ -250,7 +250,7 @@
                                 </div>
                                 <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
                                         <input type="text" maxlength="5" id="category" class="form-control" ng-model="vm.domain.gtType.category"
-                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.forceAutoSequenceUse == 'F'" capitalize="true" name="category" autocomplete="off">
+                                        ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.gtType.forceAutoSequenceUse == 'F' || vm.isGTTypeModuleViewOnly()" capitalize="true" name="category" autocomplete="off">
                                 </div>
                                 <!-- <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
                                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}"> 
@@ -270,12 +270,12 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SCRN_LAYOUT_PREF}}">{{vm.vari[0].SCRN_LAYOUT_PREF}}</legend>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                             <label class="radio-inline">
-                                    <input type="radio" ng-model="vm.domain.gtType.maintScreen" id="maintScreen0"  value="0"  ng-change="vm.domain.setRecordEdited()">{{vm.vari[0].DEFAULT}}
+                                    <input type="radio" ng-model="vm.domain.gtType.maintScreen" id="maintScreen0"  value="0"  ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()">{{vm.vari[0].DEFAULT}}
                             </label>
                         </div>
                         <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
                             <label class="radio-inline">
-                                    <input type="radio"  ng-model="vm.domain.gtType.maintScreen" id="maintScreen5" value="5" ng-change="vm.domain.setRecordEdited()">{{vm.vari[0].GOVT_PROPERTY_CTRL}}
+                                    <input type="radio"  ng-model="vm.domain.gtType.maintScreen" id="maintScreen5" value="5" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()">{{vm.vari[0].GOVT_PROPERTY_CTRL}}
                             </label>
                         </div>
                             <!-- <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
