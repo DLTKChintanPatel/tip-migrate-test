@@ -1,4 +1,4 @@
-// LINT_TAG 335A8DAA15C5FFDD143B8CD6784C9F26A3607CA268144C704EDA2465A3FCB46B
+// LINT_TAG 52AFDBC27110C42A602CECEAFB65F77F37418D2EB15ECC1233495A55BC321D1D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,10 +14,10 @@ class configurationInterfaceController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
         let self = this;
-        this.activate();
-        if (!this.$state.previousState.name.includes("app.configurationinterface")) {
+        if (!this.$state.previousState.name.includes("app.configurationinterface") && this.name == 'configurationInterfaceController') {
             this.domain.clear();
         }
+        this.domain.currentScreenName = this.name;
         if ($stateParams) {
             this.domain.originalGridDataFromInterface = $stateParams.listData;
         }
@@ -42,6 +42,7 @@ class configurationInterfaceController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.activate();
     }
 
     activate() {
@@ -85,6 +86,24 @@ class configurationInterfaceController extends ComponentController {
 
     showWarningMessage(message) {
         return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    clickAgent(agent) {
+        let params = agent;
+        this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
+        let nameToUrl = {
+            "agentLog":          'app.configurationinterface.agentlog',
+            "schedule":          'app.configurationinterface.schedule',
+            "options":           'app.configurationinterface.options',
+            "maintainence":      'app.configurationinterface.maintainence',
+            "overwriteSettings": 'app.configurationinterface.overwritesettings',
+            "hostMapping":       'app.configurationinterface.hostmapping',
+        };
+        const url = nameToUrl[this.domain.currentScreenName];
+        this.$state.go(url, {
+            'listData':  this.domain.originalGridDataFromInterface,
+            'agentData': params
+        });
     }
 
     redirectToSchedule(agent) {

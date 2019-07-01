@@ -1,4 +1,4 @@
-// LINT_TAG 5E3EDD71EF5EC9E2C48D86A86EDBB4E918D386217ACE3220FDF58135D022DAF
+// LINT_TAG EEAD5157081FC327AFB6A9FA825B6EF6077DFF03D6FFF90024492E41A8614B43
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -19,7 +19,6 @@ class agentLogController extends configurationInterface {
         this.gridAgentLogConfig = this.getGridConfigs(this);
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
-            this.domain.runOnceButtonEnabled = this.queryData && this.queryData.agentStatus != 'Active';
             // this.domain.originalGridDataFromInterface = $stateParams.listData;
             //console.log(JSON.stringify(this.stateList));
         }

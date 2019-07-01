@@ -1,4 +1,4 @@
-// LINT_TAG 778DE1E130624F8CE3E7FB30FF6D40B77CEF2C4A365E3736420E095CEF1C275
+// LINT_TAG EB616CAC1A4E9AD66EC71812235878CFF7448AC6E3824605C6624F8633771DFD
 'use strict';
 import $log from 'hlog';
 
@@ -123,7 +123,14 @@ class AuditResultService {
                 "dataField":          'weightedScore',
                 "caption":            lang.WEIGHTED_SCORE,
                 // "visible":            false,
-                "calculateCellValue": (row) => row.amResult.score * (row.weight || row.weight == 0 ? row.weight : 1)
+                "calculateCellValue": (row) => {
+                    let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
+                    let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
+                    let weight = row.weight || row.weight == 0 ? row.weight : 1;
+                    let score = row.amResult.score ? row.amResult.score : 0;
+                    return score * weight;
+                    // return ((score - minScore) / (maxScore - minScore)) * weight;
+                }
             },
             {
                 "alignment":    'center',

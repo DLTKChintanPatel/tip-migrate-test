@@ -1,5 +1,5 @@
 <div class="white-bk">
-    <div class="sidenav" style="padding: 5px">
+    <div class="sidenav agent-sidenav" style="padding: 5px">
         <div class="row">
             <div class="col-md-12 text-right">
                 <i ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION_MAPPING}}" ng-disabled="vm.domain.recordEdited"
@@ -13,15 +13,16 @@
                     class="glyphicon glyphicon-random" ng-click="vm.openHostOrganizationMapping()"></i>
             </div>
         </div>
-        <fieldset> 
-           <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INBOUND_AGENTS}}">{{vm.vari[0].INBOUND_AGENTS}}</legend> 
+        <fieldset style="padding: 0 !important"> 
+           <legend class="scheduler-border" style="margin-left:10px" ng-attr-title="{{vm.vari[0].INBOUND_AGENTS}}">{{vm.vari[0].INBOUND_AGENTS}}</legend> 
             <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
                 <li ng-repeat="agents in vm.domain.originalGridData | filter: { interfaceType: 'TOQA' }">
                 <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                     <div class="col-md-12">
-                        <div class="row">
+                        <div ng-click="vm.clickAgent(agents)"
+                            class="row {{vm.domain.currentSelectedAgent.agentType == agents.agentType ? 'selectedAgent':''}}">
                             <div class="col-md-8">
-                                <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                                <a >{{agents.agentType}}</a>
                             </div> 
                             <div class="col-md-4" style="padding-top:10px">   
                                 <label class="switch">
@@ -35,15 +36,16 @@
                 </li>
             </ul>
         </fieldset> 
-        <fieldset> 
-            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OUTBOUND_AGENTS}}">{{vm.vari[0].OUTBOUND_AGENTS}}</legend> 
+        <fieldset style="padding: 0 !important; margin-top:10px !important;">
+            <legend class="scheduler-border" style="margin-left:10px" ng-attr-title="{{vm.vari[0].OUTBOUND_AGENTS}}">{{vm.vari[0].OUTBOUND_AGENTS}}</legend> 
              <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">
                  <li ng-repeat="agents in vm.domain.originalGridData | filter: { interfaceType: 'QATO' }">
                  <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                      <div class="col-md-12">
-                         <div class="row">
+                         <div ng-click="vm.clickAgent(agents)"
+                            class="row {{vm.domain.currentSelectedAgent.agentType == agents.agentType ? 'selectedAgent':''}}">
                              <div class="col-md-8">
-                                 <a ng-click="vm.redirectToSchedule(agents)">{{agents.agentType}}</a>
+                                 <a >{{agents.agentType}}</a>
                              </div> 
                              <div class="col-md-4" style="padding-top:10px">   
                                  <label class="switch">
@@ -61,8 +63,17 @@
     <div class="main">
         <div class="Header-drawable-wrapper">
             <div class="row">
-                <div class="col-md-12 text-right">
-                    <button class="btn btn-default" style="padding-left: 30px; padding-right: 30px;" ng-disabled="vm.domain.recordEdited" ng-click="vm.goBackToBusinessScreen()">{{vm.vari[0].UPPER_OK}}</button>
+                <div class="col-md-6">
+                    {{vm.vari[0].INTERFACE_PROFILE}}: 
+                    <label
+                        style="line-height: 30px;"
+                        ng-attr-title="{{vm.domain.originalGridDataFromInterface.profileName}}">{{vm.domain.originalGridDataFromInterface.profileName}}</label>
+                </div>
+                <div class="col-md-6 text-right">
+                    <label
+                        style="padding-right: 30px; line-height: 30px;"
+                        ng-attr-title="{{vm.domain.currentSelectedAgent.agentType}}">{{vm.domain.currentSelectedAgent.agentType}}</label>
+                    <button class="btn btn-default pull-right" style="padding-left: 30px; padding-right: 30px;" ng-disabled="vm.domain.recordEdited" ng-click="vm.goBackToBusinessScreen()">{{vm.vari[0].UPPER_OK}}</button>
                 </div>
             </div>
             <div class="row">
@@ -114,8 +125,7 @@
                 <div class="col-md-12 text-right">
                     <button class="btn btn-default"
                         ng-show="vm.domain.runOnceEnabled"
-                        ng-disabled="!vm.domain.currentSelectedAgent || vm.domain.currentSelectedAgent.agentStatus ==
-                        'Active'"
+                        ng-disabled="vm.objectIsEmpty(vm.domain.currentSelectedAgent) || vm.domain.currentSelectedAgent.agentStatus == 'Active'"
                         ng-click="vm.runOnce()">{{vm.vari[0].RUN_ONCE}}</button>
                     <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.saveChanges()">{{vm.vari[0].SAVE}}</button>
                     <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}</button>

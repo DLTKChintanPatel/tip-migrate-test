@@ -14,7 +14,12 @@
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
-                            <input type="text" maxlength="50" id="partNumber" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber" capitalize="true" name="partNumber" autocomplete="off">
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" maxlength="50" id="partNumber" class="form-control input" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber" capitalize="true" name="partNumber" autocomplete="off">
+                                <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -46,7 +51,12 @@
                     <div class="col-lg-8 col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
-                            <input type="text" maxlength="30" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off">
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" maxlength="30" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off">
+                                <span ng-click="vm.openCustomerFind()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -146,6 +156,6 @@
     </div>
 </div>
 
-
-
-
+<!-- Find Form -->
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 8C17EA76C4A5CB2D2AD1F156C924F25321B40B9DE5350F82CAE19A2FAAFD45AF
+// LINT_TAG 686B0310716806FE1839B1F84FC942C363EBF9A3C5621AF9EB2C16E86BC6250F
 'use strict';
 const AP = new WeakMap();
 class configurationInterfaceDomain {
@@ -16,6 +16,10 @@ class configurationInterfaceDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.originalGridDataFromInterface = {};
+        this.currentSelectedAgent = {};
+        this.currentSelectedRecord = {};
+        this.currentScreenName = '';
+        this.runOnceEnabled = false;
         this.hostOrganizationMapOpen = false;
     }
 
