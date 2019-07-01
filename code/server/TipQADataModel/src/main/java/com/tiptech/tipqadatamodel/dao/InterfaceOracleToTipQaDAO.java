@@ -1,4 +1,4 @@
-// LINT_TAG 6742E8C1D522818456F5D2388B48077EA5199A81C1E086BDFCE1A1761FFE7423
+// LINT_TAG EC5DDC7A3F8AD7457BCEFAA9E4C2FD346D66EE870F077EC7408EBC2E97D6CABF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import java.io.IOException;
+
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
@@ -109,6 +109,8 @@ public class InterfaceOracleToTipQaDAO {
     
     @Autowired
     private StgOperationDAO stgOperationDAO;
+
+
 
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
@@ -707,8 +709,6 @@ public class InterfaceOracleToTipQaDAO {
         Boolean response = false;
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
 
-
-
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
@@ -719,7 +719,6 @@ public class InterfaceOracleToTipQaDAO {
             Date currentDate = null;
 
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -870,7 +869,7 @@ public class InterfaceOracleToTipQaDAO {
                         String siteCode = (String) queryResult[3];
 
                         StgVendorSites vendorSites = stgVendorDAO.getVendorSite(vNumber, siteCode, vendorSiteId.toString());
-                        if(isNull(vendorSiteId)) {
+                        if(isNull(vendorSites)) {
                             continue;
                         }
                         String contactName = isNull(queryResult[4]) ? null : queryResult[4].toString();

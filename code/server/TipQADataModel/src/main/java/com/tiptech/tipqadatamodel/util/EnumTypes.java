@@ -1,4 +1,4 @@
-// LINT_TAG 15C77FBE095A829B9F4CE42AFACA7A07A13D7F300C541DCAE1873DD8DFF1E404
+// LINT_TAG E89CC9233B479D20A8AED605A73CF320D24F2232E6937D9258430F5A92C4D0BC
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -468,5 +468,4 @@ public final class EnumTypes {
             return value;
         }
     };
-    
 }

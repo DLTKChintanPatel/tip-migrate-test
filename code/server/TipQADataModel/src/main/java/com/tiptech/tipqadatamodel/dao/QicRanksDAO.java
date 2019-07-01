@@ -1,3 +1,4 @@
+// LINT_TAG C142D275E1D323502E23BB9C13E50C51D8ECECD0DC404D38F45094E90CF2F49E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +51,24 @@ public class QicRanksDAO extends BaseDAO{
             } 
             session.close(); 
             throw e; 
+        }
+    }
+
+    public void saveSrQICRanksRecord(SrQicRanks rrQicRanksRecord) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.save(rrQicRanksRecord);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
         }
     }
     
