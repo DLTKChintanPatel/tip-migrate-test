@@ -7370,7 +7370,6 @@ WCL_DATE_TEAM_RECOGNIZED=WCL - Fecha de reconocimiento del equipo
 NC_DISP_DESC_REQ=Se requiere la descripci\u00ef\u00bf\u00bdn de la disposici\u00ef\u00bf\u00bdn para la l\u00ef\u00bf\u00bdnea
 INETGRATION=Integraci\u00ef\u00bf\u00bdn
 NC_TYPE_RELATION=Relaci\u00ef\u00bf\u00bdn de Tipo NC
-PERCENT_MAX_WEIGHTED_SCORE=% del puntaje m\u00ef\u00bf\u00bdximo ponderado
 INTERNAL_CONTACT=Contacto interno primario
 TRACEABLE_SPLIT_ERR=La cantidad dividida debe ser menor que la cantidad de art\u00ef\u00bf\u00bdculo trazable actual (% 1%)
 ACTIVATE_ITEM_MASTER_MOISTURE_SENSITIVITY_LEVEL=Activar el nivel de sensibilidad de humedad maestro de art\u00ef\u00bf\u00bdculo
