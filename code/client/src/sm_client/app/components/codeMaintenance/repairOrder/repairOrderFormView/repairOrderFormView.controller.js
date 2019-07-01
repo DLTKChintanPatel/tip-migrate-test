@@ -1,6 +1,8 @@
-// LINT_TAG AE04DAC54AB7F3C88731E96C45737AAFD0400B053934BF65C83633AB17E23935
+// LINT_TAG 67B897E9702BB3CF1A414B0133653A32A911CD7A02B8E26ED4B742BC86DF18CD
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class RepairOrderFormViewController extends RepairOrderController {
     constructor(repairOrderFormViewService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice, messageDialogBoxService) {
@@ -113,6 +115,35 @@ class RepairOrderFormViewController extends RepairOrderController {
                     angular.element('#warningMess').modal('show');
                 }
             } );
+    }
+
+    openPartNumberFind() {
+        if (!this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
+            openPartNumberFindForm(this, true);
+        }
+    }
+
+    partNumberFindFormGridClickOK ( row ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (row && row[0].partNumber) {
+            this.record.partNumber = row[0].partNumber;
+            this.domain.recordIsEdited();
+        }
+    }
+
+    openCustomerFind() {
+        if (!this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }
+    }
+
+    customerFindFormGridClickOK(rows) {
+        angular.element('#customerQuery').modal('hide');
+        if (rows && rows.length > 0 && rows[0] && rows[0].customer) {
+            this.record.customerNumber = rows[0].customer;
+            this.domain.recordIsEdited();
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D996782374AC4B16B51A03E51D8E56D03DF200F9208A78ECF63E2E63604241F5
+// LINT_TAG 180B22B2085CE55812F5F7F41D47886F79BADA9CEA689BF9685B6D4C6F3D6C58
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1803,6 +1803,14 @@ class ncDispositionController extends NonconformanceController {
         return {};
     }
 
+    getNcLineCaCoForInsertingLine ( letter ) {
+        if (this.ncData.nclinesCaCo) {
+            let caCoLine = this.ncData.nclinesCaCo.filter(row => row.ncLetter == letter);
+            return caCoLine.length > 0 ? caCoLine[0] : {};
+        }
+        return {};
+    }
+
     getCauseCodeForInsertingLine ( letter ) {
         let causeCode = null;
         if ( this.ncData.nclinesCaCo ) {
@@ -1975,7 +1983,7 @@ class ncDispositionController extends NonconformanceController {
                 "revision":                   1,
                 "routeCode":                  null,
                 "splitToNumber":              null,
-                "subtierSupplier":            this.getNcLineForInsertingLine(this.selectedLetter).subtierSupplier,
+                "subtierSupplier":            this.getNcLineCaCoForInsertingLine(this.selectedLetter).subtierSupplier,
                 "letterAndLine":              this.selectedLetter + lineNum.toString(),
                 "dispDescription":            '',
                 "ncInvestigation":            ''

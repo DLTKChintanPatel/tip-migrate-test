@@ -1,4 +1,4 @@
-// LINT_TAG 95D2333AEE89EE92C0F9A2F9B83810FFE414D5BC4C70A80554AC8455BB38849E
+// LINT_TAG 396FFB5E58D7DF279B4208502E1E44762B6BD1A449A643D917F38C9CAD7479ED
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,6 +12,6 @@ import binLocationFindFormComponent from './binLocationFindForm.component';
 let binLocationFindFormModule = angular.module('binlocationfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipbinlocationfindform', binLocationFindFormComponent);
+    .directive('tipbinlocationfindform', binLocationFindFormComponent);
 
 export default binLocationFindFormModule;

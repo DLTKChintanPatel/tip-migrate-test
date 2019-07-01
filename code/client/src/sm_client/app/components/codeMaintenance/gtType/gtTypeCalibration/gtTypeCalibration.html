@@ -11,7 +11,7 @@
                         <div class=" col-sm-2 col-md-2 col-lg-2">
 
                             <select class="form-control" ng-model="vm.domain.gtType.calDueConfig"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.validationTypes">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.validationTypes" ng-disabled="vm.isGTTypeModuleViewOnly()">
                                 <option value="{{item}}">{{item}}</option>
                             </select>
                             <!-- <select class="form-control" ng-model="vm.domain.gtType.ncdComplete" ng-change="vm.domain.setRecordEdited()"
@@ -26,7 +26,7 @@
                         <label ng-attr-title="{{vm.vari[0].CALCULATE_CALIBRATION_MONTH_FREQUENCY}}">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 ng-true-value="'T'" ng-false-value="'F'"
-                                ng-model="vm.domain.gtType.calcCalibFreqEndOfMonth"
+                                ng-model="vm.domain.gtType.calcCalibFreqEndOfMonth" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" />
                             {{vm.vari[0].CALCULATE_CALIBRATION_MONTH_FREQUENCY}}</label>
                     </div>
@@ -35,7 +35,7 @@
                     <div class="col-sm-12 col-md-12 col-lg-12">
                         <label ng-attr-title="{{vm.vari[0].ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED}}">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCalEmployee"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCalEmployee" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" />
                             {{vm.vari[0].ALLOW_EDIT_OF_CALIBRATION_PM_COMPLETED}}</label>
                     </div>
@@ -44,7 +44,7 @@
                     <div class="col-sm-12 col-md-12 col-lg-12">
                         <label ng-attr-title="{{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION}}">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calDueOnCkIn"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calDueOnCkIn" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" />
                             {{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_CALIBRATION}}</label>
                     </div>
@@ -53,7 +53,7 @@
                     <div class="col-sm-12 col-md-12 col-lg-12">
                         <label ng-attr-title="{{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE}}">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.pmDueOnCkIn"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.pmDueOnCkIn" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" />
                             {{vm.vari[0].DISLPAY_ADVISORY_MESSAGE_IF_PREVENTIVE}}</label>
                     </div>
@@ -63,7 +63,7 @@
                     <div class="col-sm-12 col-md-12 col-lg-12">
                         <label ng-attr-title="{{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED}}">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.statusRequired"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.statusRequired" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" />
                             {{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED}}</label>
                     </div>
@@ -75,7 +75,7 @@
                     </div>
                     <div class="col-sm-2 col-md-2 col-lg-2">
                         <input type="text" maxlength="16" id="activateSpr" class="form-control"
-                            ng-model="vm.domain.gtType.calScreenDesc" ng-change="vm.domain.setRecordEdited()"  name="activateSpr" autocomplete="off"/>
+                            ng-model="vm.domain.gtType.calScreenDesc" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"  name="activateSpr" autocomplete="off"/>
                     </div>
 
                 </div>
@@ -86,7 +86,7 @@
                     <div class="col-sm-2 col-md-2 col-lg-2">
                         <!-- toolFamily -->
                         <select class="form-control" ng-model="vm.domain.gtType.toolFamily"
-                            ng-change="vm.domain.setRecordEdited()"
+                            ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
                             ng-options="item for item in vm.domain.toolFamilyList">
                             <option value="{{item}}">{{item}}</option>
                         </select>
@@ -100,7 +100,7 @@
                         </label></label></div>
                     <div class="col-sm-2 col-md-2 col-lg-2">
                         <select class="form-control" ng-model="vm.domain.gtType.calculateToolUsage"
-                            ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.cdbOptions">
+                            ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()" ng-options="item for item in vm.cdbOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
                     </div>
@@ -110,7 +110,7 @@
                     <div class="col-sm-12 col-md-12 col-lg-12">
                         <label ng-attr-title="{{vm.vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}">
                             <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.alwRecToolIfCalFail"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.alwRecToolIfCalFail" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" />
                             {{vm.vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}</label>
                     </div>
@@ -166,19 +166,19 @@
                             </div>
                             <div class="col-md-12"> <input type="checkbox" id="chkOutIfCalFail"
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutIfCalFail"
+                                    ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutIfCalFail" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                     ng-change="vm.domain.setRecordEdited()" /></div>
                             <div class="col-md-12"><input type="checkbox" id="chkOutVIfCalFail"
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutVIfCalFail"
+                                    ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutVIfCalFail" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                     ng-change="vm.domain.setRecordEdited()" /></div>
                             <div class="col-md-12"><input type="checkbox" id="transOutIfCalFail"
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.gtType.transOutIfCalFail"
+                                    ng-false-value="'F'" ng-model="vm.domain.gtType.transOutIfCalFail" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                     ng-change="vm.domain.setRecordEdited()" /></div>
                             <div class="col-md-12"><input type="checkbox" id="chkOutCustIfCalFail"
                                     class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutCustIfCalFail"
+                                    ng-false-value="'F'" ng-model="vm.domain.gtType.chkOutCustIfCalFail" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                     ng-change="vm.domain.setRecordEdited()" /></div>
                         </center>
                     </div>
@@ -187,20 +187,20 @@
                         <div class="col-md-12"><label
                                 ng-attr-title="{{vm.vari[0].CALIBRATION_IS_DUE}}">{{vm.vari[0].CALIBRATION_IS_DUE}}</label>
                         </div>
-                        <div class="col-md-12"> <select class="form-control" ng-model="vm.domain.gtType.calDueBfCkOut"
+                        <div class="col-md-12"> <select class="form-control" ng-model="vm.domain.gtType.calDueBfCkOut" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
-                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutVCaldue"
+                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutVCaldue" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
-                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.transOutCaldue"
+                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.transOutCaldue" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control"
-                                ng-model="vm.domain.gtType.chkOutCustomerCalDue" ng-change="vm.domain.setRecordEdited()"
+                                ng-model="vm.domain.gtType.chkOutCustomerCalDue" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
@@ -210,20 +210,20 @@
                         <div class="col-md-12"><label
                                 ng-attr-title="{{vm.vari[0].PM_IS_DUE}}">{{vm.vari[0].PM_IS_DUE}}</label>
                             <br></div>
-                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.pmDueBfCkOut"
+                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.pmDueBfCkOut" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
-                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutVPmdue"
+                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutVPmdue" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
-                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.transOutPmdue"
+                        <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.transOutPmdue" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control"
-                                ng-model="vm.domain.gtType.chkOutCustomerPmDue" ng-change="vm.domain.setRecordEdited()"
+                                ng-model="vm.domain.gtType.chkOutCustomerPmDue" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
@@ -232,7 +232,7 @@
                 <div class="row">
                     <label
                         ng-attr-title="{{vm.vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED}}">
-                        <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty"
+                        <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isGTTypeModuleViewOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.calDueOnRecalcStatus"
                             ng-change="vm.domain.setRecordEdited()" />
                         {{vm.vari[0].DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED}}</label>
@@ -255,7 +255,7 @@
                             <label class="pull-right"
                                 ng-attr-title="{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}">{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}</label>
                         </div>
-                        <div class="col-md-4"> <select class="form-control" ng-model="vm.domain.gtType.reqResultText"
+                        <div class="col-md-4"> <select class="form-control" ng-model="vm.domain.gtType.reqResultText" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
@@ -265,7 +265,7 @@
                             <label class="pull-right"
                                 ng-attr-title="{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}">{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
                         </div>
-                        <div class="col-md-4"><select class="form-control" ng-model="vm.domain.gtType.reqPassFail"
+                        <div class="col-md-4"><select class="form-control" ng-model="vm.domain.gtType.reqPassFail" ng-disabled="vm.isGTTypeModuleViewOnly()"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>

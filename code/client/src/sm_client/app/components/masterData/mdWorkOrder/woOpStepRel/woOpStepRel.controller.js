@@ -1,4 +1,4 @@
-// LINT_TAG BA60557AAB0EB4D803026CFCF51FB4F2FBD5AABC8FC0DEBC5EF7CF7DA49C1598
+// LINT_TAG 378C3A48B85CFE4BF813A181708974CBE3A6698B28A3BA35940C35B2B90DB384
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -210,7 +210,7 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     updateSaveStepsList(selectedStep) {
-        if (this.newRec == true) {
+        if (this.opNewRecord) {
             this.updatedOpSteps.push(angular.copy(selectedStep));
         } else {
             let recordAdded = false;
