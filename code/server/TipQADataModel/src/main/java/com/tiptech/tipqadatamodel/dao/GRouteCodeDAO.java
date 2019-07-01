@@ -1,4 +1,4 @@
-// LINT_TAG 42B2E3CE9640632C65771342D467CD2C86C39E1C3BD1B55938437C09162D9709
+// LINT_TAG 909A60E78125ABC8CB01FB7491D7CFB4973C3C702342D6DFD5ED0EA179421781
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -475,8 +475,19 @@ public class GRouteCodeDAO {
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("routeNumber", routeNumber)); 
-        GRouteCode response = (GRouteCode) cr.uniqueResult();   
-        return response;
+        List<GRouteCode> response = cr.list();
+        if(response.size() == 1) {
+            return response.get(0);
+        } else if(response.isEmpty()) {
+            return null;
+        } else {
+            for(GRouteCode code : response) {
+                if(code.getBusinessUnit().equals(businessUnitList.get(0))) {
+                    return code;
+                }
+            }
+            return response.get(0);
+        }
     }
     
     public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, String rStatus){
