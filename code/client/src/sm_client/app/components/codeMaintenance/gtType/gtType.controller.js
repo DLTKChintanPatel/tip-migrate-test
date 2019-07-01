@@ -1,4 +1,4 @@
-// LINT_TAG D688B4C3B36CD3C0705E0A9F2FD62431E3D4A112EEDB0BA92CBC8FB94273CC97
+// LINT_TAG 8BBD9CAE57FD6A317E3E103D542F250DF77C381E50E97F2193FF8F4618ECC495
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -144,7 +144,7 @@ class GTTypeController extends ComponentController {
                     this.domain.createNewDisable = false;
                 }
             }
-            this.dmscope.$broadcast('SAVE_DATA');
+            this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
         });
     }
 
