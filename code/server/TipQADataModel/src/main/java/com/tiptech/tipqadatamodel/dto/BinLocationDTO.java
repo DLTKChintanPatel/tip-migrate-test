@@ -1,4 +1,4 @@
-// LINT_TAG D575C150499783B2FF174E69F886C8B6D5C171AAA082BF5B8718F64E85A14B40
+// LINT_TAG 40FF7E7A3104F8D97831CFD732FF55C1420D201B3D02885BF48E207171C34C91
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -9,8 +9,17 @@ public class BinLocationDTO {
 
     private String binLocationCode;
     private String binLocationCodeDesc;
+    private String locationCode;
 
     public BinLocationDTO() {
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
     }
 
     public String getBinLocationCode() {

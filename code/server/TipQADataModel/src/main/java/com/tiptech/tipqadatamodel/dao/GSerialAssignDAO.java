@@ -1,4 +1,4 @@
-// LINT_TAG 5E15FE8019AA4926CAF70A5D64B396F84E00900178F96C42554F79D6CA47FB17
+// LINT_TAG D59C60D85215F136E80D86FA3F7D961448593A0CB83265C2EFAB024476B95A43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1421,7 +1421,7 @@ public class GSerialAssignDAO {
             sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME >= :dateOfOperationFrom) \n");
         }
         if(!isNull(dateOfOperationTo)){
-            sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME <= :dateOfOperationTo) \n");
+            sql.append(" AND (G_SERIAL_ASSIGN.OPDATETIME < :dateOfOperationTo) \n");
         }
    
         if("T".equals(checkProjectAccess)){
@@ -1430,6 +1430,8 @@ public class GSerialAssignDAO {
 
        
         sql.append(" AND (G_SERIAL_ASSIGN.BUSINESS_UNIT = :businessUnit) \n");
+        
+        logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);

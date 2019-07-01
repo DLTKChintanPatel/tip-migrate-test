@@ -1,4 +1,4 @@
-// LINT_TAG F88BEBFBC76C64D0174DD37270D3CBC7EA55259E87A335DEB4F1F7209EE12956
+// LINT_TAG 225FD6F658A45A0B2381B6DE21314EA3A916A57F61F7BD10874FD03E67CE052C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -37,18 +38,12 @@ import java.util.concurrent.TimeUnit;
  */
 @Service(value = "AgentScheduleExecutor")
 public class AgentScheduleExecutor implements Runnable {
-
     private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
 
     private final InterfaceOracleToTipQaService interfaceOracleToTipQaService;
     private final InterfaceDAO interfaceDAO;
-    // private List<AgentInfoDTO> agents = null;
 
-    // TODO reconsider static hash map usage for concurrent write
     private Map<String, Future<?>> threadMap = new HashMap<>();
-    // private Map<String, InterfaceAgentOptions> agentsMap = new HashMap<>();
-
-    //private ScheduledExecutorService executorService = null;
 
     @Autowired
     public AgentScheduleExecutor(
@@ -71,13 +66,10 @@ public class AgentScheduleExecutor implements Runnable {
             return;
         }
 
-        // pre
         try {
-            // initialize serverName throws UnknownHostException : IOException
             serverName = InetAddress.getLocalHost().getHostName();
 
             if (!StringHelper.isNullorEmpty(serverName)) {
-                // initialize localAgentsInfo throws SQLException, IOException
                 agents = interfaceDAO.getAgentsInfoByServer(
                         EnumTypes.MRP_TYPE.ORACLE,
                         serverName
@@ -86,49 +78,35 @@ public class AgentScheduleExecutor implements Runnable {
 
         } catch (IOException | SQLException e) {
             logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
-            // TODO check if exception is needed
             return;
         }
 
-        // pre
         if (Objects.isNull(agents) || agents.isEmpty()) {
-            // TODO check if exception is needed
             return;
         }
 
-        /*
-        agents = agents.stream()
-                .filter(a -> !Objects.isNull(a) && "Active".equals(a.getAgentStatus()))
-                .collect(Collectors.toList());
-
-        this.agents = agents;
-        this.executorService = Executors.newScheduledThreadPool(agents.size());
-        */
         for (AgentInfoDTO agent : agents) {
-            // dto
             AgentProcessRequestDTO c = new AgentProcessRequestDTO(
                     agent.getBusinessUnit(),
                     agent.getMrpType(),
                     agent.getAgentType()
             );
 
-            // agent key
             String k = c.getKey();
 
-            // populate agent
             InterfaceAgentOptions agentOptions;
-            // if (!this.agentsMap.containsKey(k)) {
             agentOptions = agent.getAgentOptions().interfaceAgentOptions;
-            /*
-                this.agentsMap.put(k, agentOptions);
-            } else {
-                agentOptions = this.agentsMap.get(k);
-            }
-            */
 
             AgentETLScheduler processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
 
-            // TODO move to separate utility function
+            if (Strings.isBlank(agentOptions.scheduleType) || Strings.isBlank(agentOptions.scheduleInterval)) {
+                if (!threadMap.containsKey(k)) {
+                    continue;
+                }
+                threadMap.get(k).cancel(true);
+                threadMap.remove(k);
+            }
+
             try {
                 AgentScheduleDTO scheduleInfo = AgentUtil.calculateSchedule(
                         agent.getNextStartTime().getTime(),
@@ -142,7 +120,6 @@ public class AgentScheduleExecutor implements Runnable {
                 }
 
                 if (threadMap.containsKey(k)) {
-                    // terminate running schedule and stop running process
                     threadMap.get(k).cancel(true);
                     threadMap.remove(k);
                 }
@@ -154,7 +131,7 @@ public class AgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getDelay(),
                                 TimeUnit.MINUTES));
             } catch (ParseException e) {
-                logger.error(e);
+                logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
                 return;
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG D75AF5EFC3866AA694B6E1B3155A6B3D9689E1569FB5BC3BB9800DC8493AA99
+// LINT_TAG 815188B0A017179D7DF9A9E24AAACE91014D3886C58202A931678DAB268D259B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -467,10 +467,13 @@ public class AuditService {
                         amRecord.setAmRecordPk(amRecordPk);
                     }
                     amRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    amRecord.setWhoModified(userInfo.getLoginId());
+                    if(isNull(amRecord.getWhoModified()) || !request.isIsAuditCreating() || !"system".equals(amRecord.getWhoModified())) {
+                        amRecord.setWhoModified(userInfo.getLoginId());
+                    }
                     if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
                         amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
                     }
+                    amRecord.setIsTextRevised("F");
                     if(request.isIsAuditCreating()){
                         this.initializeAuditRecord(req, amRecord);
                         auditDAO.updateAmRecord(amRecord, true);

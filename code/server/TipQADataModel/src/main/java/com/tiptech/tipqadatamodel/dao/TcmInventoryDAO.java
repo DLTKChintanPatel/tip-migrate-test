@@ -1,7 +1,9 @@
-// LINT_TAG 8CDDB6DD32603B856103410FBD1C19C243E8401ED9F9B391269FCDA87F064D85
+// LINT_TAG 9DE12AAFBF6CAE929103077A825A67E79AF8DE358D6512803BEA9DAAC2C30188
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.RiRecordExt;
+import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -282,18 +284,35 @@ public class TcmInventoryDAO extends BaseDAO{
         return true;
     }
     
+    public long stringToNumberConversion(String s) {
+        long result = 0;
+        for (int j = 0; j < s.length(); j++) {
+            if (s.charAt(j) >= '0' && s.charAt(j) <= '9') {
+                result *= 10;
+                result += (s.charAt(j) - '0');
+            } else {
+                break;
+            }
+        }
+        return result;
+    }
+    
     @Transactional
-    public long getNextContainerVal() {
+    public long getNextContainerVal(String lotCode, String businessUnit) {
         StringBuilder sql = new StringBuilder(200);
-        sql.append("select MAX(CONTAINER) from TCM_INVENTORY");
+        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("businessUnit", businessUnit);
         long response = -1;
         try{
             List<String> queryList = query.list();
-            String resString = queryList.get(0);
-            BigDecimal res = new BigDecimal(resString);
-            response = res.longValue();
+            long maxContainer= 0;
+            for(String container: queryList) {
+               maxContainer = Long.max(maxContainer, stringToNumberConversion(container));
+            }
+            response = maxContainer;
         } catch (Exception e) {
             throw e;
         }
@@ -826,7 +845,7 @@ public class TcmInventoryDAO extends BaseDAO{
                 + "                 ON G_UI_CUSTOM_RECORDS.G_UI_CUSTOM_RECORDS_PK = \n"
                 + "                 G_UI_RECORDS_TO_ELEMENTS.G_UI_CUSTOM_RECORDS_PK \n"
                 + "                 JOIN G_UI_ELEMENTS \n"
-                + "                 ON G_UI_ELEMENTS.G_UI_ELEMENTS_PK = \n"
+                + "                 ON G_UI_ELEMENTS.ELEMENT_ID = \n"
                 + "                    G_UI_RECORDS_TO_ELEMENTS.G_UI_ELEMENTS_PK \n"
                 + "                 AND G_UI_ELEMENTS.REVISION = (SELECT Max(REVISION) \n"
                 + "                 FROM   G_UI_ELEMENTS A \n"
@@ -953,6 +972,77 @@ public class TcmInventoryDAO extends BaseDAO{
 
     boolean isNullOrEmpty(Object s) {
         return (isNull(s) || s == "");
+    }
+    
+    @Transactional
+    public List<TcmInventory> getAllAssociatedInventoryForReceiverNumber(String receiverNum, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("receiverNumber"), receiverNum));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TcmInventory> queryResult = null;
+        queryResult = session.createQuery(criteria).getResultList();
+        return queryResult;
+    }
+    
+    @Transactional
+    public TcmInventory getAssociatedInventoryForTransact(long riTransactPk, List<String> businessUnitList) {
+        TcmInventory response = null;
+        List<RiTransactExt> riTransact = getRiTransactExt(riTransactPk);
+        if(riTransact!=null && !riTransact.isEmpty()) {
+            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.get(0).getInventoryItemNumber(), businessUnitList);
+            if(inventoryList != null && !inventoryList.isEmpty()) {
+                response = inventoryList.get(0);
+            }
+        }
+        return response;
+    }
+    
+    @Transactional
+    public List<RiTransactExt> getRiTransactExt(long riTransactPk) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransactExt> criteria = builder.createQuery(RiTransactExt.class);
+        Root<RiTransactExt> root = criteria.from(RiTransactExt.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("riTransactPk"), riTransactPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiTransactExt> queryResult = null;
+        queryResult = session.createQuery(criteria).getResultList();
+        return queryResult;
+    }
+    
+    @Transactional
+    public RiRecordExt getRiRecordExt(long riRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecordExt> criteria = builder.createQuery(RiRecordExt.class);
+        Root<RiRecordExt> root = criteria.from(RiRecordExt.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("riRecordPk"), riRecordPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        RiRecordExt queryResult = null;
+        queryResult = session.createQuery(criteria).uniqueResult();
+        return queryResult;
+    }
+    
+    @Transactional
+    public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("inventoryItemNumber"), inventoryNumber));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TcmInventory> queryResult = null;
+        queryResult = session.createQuery(criteria).getResultList();
+        return queryResult;
     }
 
     @Transactional

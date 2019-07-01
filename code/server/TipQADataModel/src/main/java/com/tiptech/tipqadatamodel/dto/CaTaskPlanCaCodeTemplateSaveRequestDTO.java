@@ -12,6 +12,7 @@ public class CaTaskPlanCaCodeTemplateSaveRequestDTO {
     private List<CaTaskPlanTemplateLowerDTO> taskPlanTemplateLowerData;
     private long templateUlsn;
     private long oldRecordKey;
+    private String businessUnit;
 
     public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLowerData() {
         return taskPlanTemplateLowerData;
@@ -36,5 +37,15 @@ public class CaTaskPlanCaCodeTemplateSaveRequestDTO {
     public void setOldRecordKey(long oldRecordKey) {
         this.oldRecordKey = oldRecordKey;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
 
 }
