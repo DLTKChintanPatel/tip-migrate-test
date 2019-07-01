@@ -1,4 +1,4 @@
-// LINT_TAG 84081A78DD5736AFFD5D78DD22F587C32CA835C0D1E361DA2D71C0C362149907
+// LINT_TAG CD5584E8160E2A15C3B5F92504CA5384C0BF864EF4991B6D769499960B104791
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,4 +83,16 @@ public class StgWorkOrderRouteHeaderDAO {
         return response;
     }
     
+    public StgWorkOrderRouteHeader getStgRouteHeader(String hostOrganization, String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgWorkOrderRouteHeader.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        StgWorkOrderRouteHeader response = (StgWorkOrderRouteHeader) cr.uniqueResult();
+        return response;
+    }   
 }

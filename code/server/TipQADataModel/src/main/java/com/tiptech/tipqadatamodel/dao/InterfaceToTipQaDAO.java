@@ -1,4 +1,4 @@
-// LINT_TAG 82FBA484ED9FF29C2EFB93275D4CCFA069A7D58228A2D550D0D89A18AEC84BEF
+// LINT_TAG 2B78C45C7561EC3C3F226689C56259BF4F6555C9483E8A6D2EBB33DB3DD2F49C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
@@ -51,6 +52,8 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -201,6 +204,31 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private StgWoPickListDAO stgWoPickListDAO;
+    
+    @Autowired
+    private StgWorkOrderRouteHeaderDAO stgWorkOrderRouteHeaderDAO;
+    
+    @Autowired
+    private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
+    
+    @Autowired
+    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
+    
+    public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
+        if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
+            return false;
+        }
+        if (!stgOp.getStepOrderDesc().equals(gOp.getStepOrderDesc())) {
+            return true;
+        }
+        if (!stgOp.getOperationCode().equals(gOp.getOperationCode())) {
+            return true;
+        }
+        if (!stgOp.getDeptCode().equals(gOp.getDeptCode())) {
+            return true;
+        }
+        return false;
+    }
 
     public  Boolean checkVendorFieldChange(GVendor gVendor, StgVendor stgVendor) {
         if(!gVendor.getBusinessUnit().equals(stgVendor.getBusinessUnit()) ) {
@@ -671,6 +699,73 @@ public class InterfaceToTipQaDAO {
                             // WIP
                         }
                     }
+                }
+                response = true;
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders");
+            }
+            
+            // WO Routing
+            if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true) {
+                
+                List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
+                for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId());
+
+                    String[] propertiesToSkip = null;
+                    Boolean saveResult = true;
+                    GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
+                    
+                    Boolean newRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
+                    
+                    if ("A".equals(gWorkOrder.getRStatus())) {
+                        
+                        if ("D".equals(stgWorkOrderRouteHeader.getTransType()) && !newRecord) {
+                            gWorkOrder.setRStatus("I");  //Inactivate the Work Order in main table
+                        }
+
+                        String[] nullPropertyNames = getNullPropertyNames(stgWorkOrderRouteHeader);
+
+                        if (newRecord) {
+                            gWorkOrder.setRoutingFromHost("F");
+                            gWorkOrder.setWorkOrderType("P");
+                            gWorkOrder.setWorkOrderStatus("REL");
+                            gWorkOrder.setRouteType("S");
+                            gWorkOrder.setRouteReleased("T");
+                            gWorkOrder.setTemplateRouteNumberUsed(1L);
+                        } else {
+//                            gWorkOrders.setPicklistSeqNo(gWorkOrders.getPicklistSeqNo().add(BigDecimal.ONE));
+                        }
+                        
+                        copyProperties(stgWorkOrderRouteHeader, gWorkOrder, nullPropertyNames);
+                        
+                        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo);
+                        
+                        List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
+                        
+                        for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
+                            GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
+                            newRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
+                            
+                            nullPropertyNames = getNullPropertyNames(stgWorkOrderRouteHeader);
+                            
+                            if (newRecord) {
+                                gWoOpSteps.setHostItemid(0L);
+                                gWoOpSteps.setStepOrderSub(1L);
+                            }
+                            else if (woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps)) {
+                                String[] defaultProperties = {};
+
+                                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                    .toArray(String[]::new);
+                            }
+                            copyProperties(stgWoOpStep, gWoOpSteps, nullPropertyNames);
+                            
+                            saveResult = workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWoOpSteps, newRecord);
+                            stgWoOpStep.setrStatus(saveResult ? "C" : "E");
+                            stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo);
+                        }
+                    }
+                    
                 }
                 response = true;
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders");

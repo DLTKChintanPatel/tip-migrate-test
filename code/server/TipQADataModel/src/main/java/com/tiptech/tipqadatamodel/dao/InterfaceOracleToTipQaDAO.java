@@ -1,4 +1,4 @@
-// LINT_TAG 1C339CC761FDB964708E2F7872B7B47A76A7677115FC2A35E18105E74A2E1DE4
+// LINT_TAG E2F0F71052B9D9688E2EFD920C54C975F2639EC384777CF796DBCA1D323EC542
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -671,12 +671,14 @@ public class InterfaceOracleToTipQaDAO {
                         
                         Object[] prevHeader = {null, null, null};
                         Object[] curHeader = new Object[3];
+                        
+                        long routeHeaderId = 0;
 
                         List<Object[]> hostWoRouting = query.list();
                         for (Object[] queryResult : hostWoRouting) {
                             hostRecordDate = (Date) queryResult[0];
                             
-                            BigDecimal organizationId = (BigDecimal) queryResult[2];
+                            String organizationId = (String) queryResult[2];
                             String routeCode = (String) queryResult[4];
                             String workOrder = (String) queryResult[5];
                             curHeader[0] = organizationID;
@@ -699,6 +701,11 @@ public class InterfaceOracleToTipQaDAO {
                                 response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo);
                                 
                                 prevHeader = Arrays.copyOf(curHeader, curHeader.length);
+                                
+                                StgWorkOrderRouteHeader savedStgRouteHeader = stgWorkOrderRouteHeaderDAO.getStgRouteHeader(organizationId, workOrder, agentInfo.getBusinessUnit());
+                                if (savedStgRouteHeader != null) {
+                                    routeHeaderId = savedStgRouteHeader.getWorkOrderRouteHeaderId();
+                                }
                             }
                             
                             StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
@@ -711,7 +718,9 @@ public class InterfaceOracleToTipQaDAO {
                             stgWorkOrderOperationSteps.setStepOrderDesc((String) queryResult[7]);
                             stgWorkOrderOperationSteps.setOperationCode((String) queryResult[8]);
                             stgWorkOrderOperationSteps.setDeptCode((String) queryResult[11]);
-
+                            
+                            // set the header id
+                            stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
                              
                             response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo);
                             
