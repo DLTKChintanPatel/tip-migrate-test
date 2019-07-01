@@ -1,4 +1,4 @@
-// LINT_TAG 6742E8C1D522818456F5D2388B48077EA5199A81C1E086BDFCE1A1761FFE7423
+// LINT_TAG EC5DDC7A3F8AD7457BCEFAA9E4C2FD346D66EE870F077EC7408EBC2E97D6CABF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import java.io.IOException;
+
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
@@ -113,6 +113,8 @@ public class InterfaceOracleToTipQaDAO {
     
     @Autowired
     private StgOperationDAO stgOperationDAO;
+
+
 
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
@@ -693,7 +695,7 @@ public class InterfaceOracleToTipQaDAO {
         sql.append(viewName);
         sql.append(" where ( upper(ORG_ID) in :operatingUnits or  upper(ORG_ID) is NULL ) ");
         if(!isNull(lastRan)) {
-            sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan) ");
+            sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
         }
         if(flag) {
             if ("T".equals(gBusinessUnit.getOraPurchaseSupplierOnly())) {
@@ -713,19 +715,14 @@ public class InterfaceOracleToTipQaDAO {
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-
-            if (agentOptions.attachmentOrganization.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'attachmentOrganization' is empty");
-                return false;
-            }
-
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;
             Date currentDate = null;
+
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -777,9 +774,6 @@ public class InterfaceOracleToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        //if (hostRecordDateSets.after(currentDate)) {
-                        //    currentDate = hostRecordDateSets;
-                        //}
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -790,10 +784,8 @@ public class InterfaceOracleToTipQaDAO {
 
 
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITES");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
             lastRan = hostDateObj.getDateModified();
-
-
             hostRecordDate = null;
             currentDate = null;
 
@@ -801,6 +793,9 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    query.setParameterList("operatingUnits" ,operatingUnits);
+
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -812,6 +807,7 @@ public class InterfaceOracleToTipQaDAO {
                         hostRecordDate = (Date) queryResult[2];
                         Date endDateActive= (Date) queryResult[20];
                         StgVendorSites vendorSites = new StgVendorSites();
+                        BigDecimal vendorSiteId = (BigDecimal) queryResult[5];
                         vendorSites.setTransType("A");
                         vendorSites.setvNumber((String) queryResult[3]);
                         vendorSites.setSiteCode((String) queryResult[6]);
@@ -828,6 +824,8 @@ public class InterfaceOracleToTipQaDAO {
                         vendorSites.setFax((String) queryResult[17]);
                         vendorSites.setWww((String) queryResult[18]);
                         vendorSites.setUseForReports("F");
+                        vendorSites.setHostSiteId(vendorSiteId.toString());
+
                         vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
                         vendorSites.setTransType("A");
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
@@ -848,12 +846,56 @@ public class InterfaceOracleToTipQaDAO {
             }
 
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITES");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE_CONTACT");
             lastRan = hostDateObj.getDateModified();
 
-            /*
-                @TODO vendor_contact
-             */
+            hostRecordDate = null;
+            currentDate = null;
+
+            if(!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    query.setParameterList("operatingUnits" ,operatingUnits);
+
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    currentDate = lastRan;
+                    List<Object[]> hostVendorSitesContacts = query.list();
+                    for(Object[] queryResult : hostVendorSitesContacts) {
+                        hostRecordDate = (Date) queryResult[8];
+                        BigDecimal vendorSiteId = (BigDecimal) queryResult[0];
+                        String vNumber = (String) queryResult[2];
+                        String siteCode = (String) queryResult[3];
+
+                        StgVendorSites vendorSites = stgVendorDAO.getVendorSite(vNumber, siteCode, vendorSiteId.toString());
+                        if(isNull(vendorSites)) {
+                            continue;
+                        }
+                        String contactName = isNull(queryResult[4]) ? null : queryResult[4].toString();
+                        String contactPhone = isNull(queryResult[5]) ? null : queryResult[5].toString();
+                        String contactEmail = isNull(queryResult[6]) ? null : queryResult[6].toString();
+                        vendorSites.setContact1(contactName);
+                        vendorSites.setContact2(contactName);
+                        vendorSites.setContact1Phone(contactPhone);
+                        vendorSites.setContact2Phone(contactPhone);
+                        vendorSites.setContact1Email(contactEmail);
+                        vendorSites.setContact2Email(contactEmail);
+
+                        response = stgVendorDAO.saveVendorSites(vendorSites, false,logId, agentInfo);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
 
 
         } catch (Exception e) {
