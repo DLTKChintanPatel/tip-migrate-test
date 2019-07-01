@@ -1,4 +1,4 @@
-// LINT_TAG 32B7AEDF45A15E901D0A82D595BFB1CB5A3287B037593C9AEFE0C0EA470D7B32
+// LINT_TAG 2CAE49E680702CCF047CCB1D28F6F9FACABE6B7BC6A49AE941D242C02B50B7DB
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -367,7 +367,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateSiteCode() {
         if (!this.domain.isAuditReadOnly) {
-            this.dataChanged = true;
+            this.dataUpdated();
             this.markRecordChanged();
             if (this.userData.restrictSupplier) {
                 this.auditIdentificationData.amRecord.siteCodeList = [];
@@ -1988,7 +1988,7 @@ class AuditIdentificationController extends AuditProcessController {
     updatedObjComment() {
         if (!this.domain.isAuditReadOnly) {
             this.auditIdentificationData.amRecord.isTextRevised = "T";
-            this.dataChanged = true;
+            this.dataUpdated();
         }
     }
 

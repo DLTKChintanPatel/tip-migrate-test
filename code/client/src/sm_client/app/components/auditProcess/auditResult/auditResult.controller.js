@@ -1,4 +1,4 @@
-// LINT_TAG B55517260879168954905C160DF4F7A74A2B8ED20F67ADE025E6059A271FBBE0
+// LINT_TAG B353E1C5AC5F8AC24B4C3008AFD24701C786680ED8A628655A22B9B4D02DE290
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -539,35 +539,37 @@ class AuditResultController extends AuditProcessController {
         return result;
     }
     validateRowSave(modifiedData, rowData, key, rowDataToSave) {
-        let contin = false;
-        if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'P') {
-            if (rowData.pfCode) {
-                this.doSave(rowDataToSave, key, true);
-                contin = true;
-            } else {
-                this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;
-                angular.element('#warningMess').modal('show');
-                let gridInstance = getGridInstance(this.gridContainer);
-                gridInstance.selectRowsByIndexes([ gridInstance.getRowIndexByKey(key) ]);
-            }
-        } else if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'M') {
-            if (rowData.pfCode) {
-                this.doSave(rowDataToSave, key, true);
-                contin = true;
-            } else {
-                this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED_CONTINUE;
-                this.clickNo = () => {
-                    this.passFailWarnNo();
-                };
-                this.clickYes = () => {
-                    this.passFailWarnYes();
-                };
-                angular.element('#OKCancelWarn').modal('show');
-            }
-        } else { //If 'N';
-            this.doSave(rowDataToSave, key, true);
-            contin = true;
-        }
+        this.doSave(rowDataToSave, key, true);
+        let contin = true;
+        // let contin = false;
+        // if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'P') {
+        //     if (rowData.pfCode) {
+        //         this.doSave(rowDataToSave, key, true);
+        //         contin = true;
+        //     } else {
+        //         this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED;
+        //         angular.element('#warningMess').modal('show');
+        //         let gridInstance = getGridInstance(this.gridContainer);
+        //         gridInstance.selectRowsByIndexes([ gridInstance.getRowIndexByKey(key) ]);
+        //     }
+        // } else if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'M') {
+        //     if (rowData.pfCode) {
+        //         this.doSave(rowDataToSave, key, true);
+        //         contin = true;
+        //     } else {
+        //         this.warningMessage = this.vari[0].PASS_FAIL_IS_REQUIRED_CONTINUE;
+        //         this.clickNo = () => {
+        //             this.passFailWarnNo();
+        //         };
+        //         this.clickYes = () => {
+        //             this.passFailWarnYes();
+        //         };
+        //         angular.element('#OKCancelWarn').modal('show');
+        //     }
+        // } else { //If 'N';
+        //     this.doSave(rowDataToSave, key, true);
+        //     contin = true;
+        // }
         return contin;
     }
 
@@ -583,23 +585,39 @@ class AuditResultController extends AuditProcessController {
     }
 
     doSave(rowDataToSave, key, hideLoadPanel) {
-        this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    if (data.isSuccess) {
-                        angular.merge(key.amResult, data.amResult);
-                        key.amResult.isTextRevised = 'F';
-                        this.dataChanged = false;
-                        this.resultText = this.uiDataSource.resultText;
-                        this.uiDataSource.attachmentUpdated = false;
+        let params1 = {
+            "amRecord":        angular.copy(this.domain.amRecord),
+            "isAuditCreating": false,
+            "isAuditUpdating": true
+        };
+        this.updateAmRecordOnSave(params1.amRecord);
+        this.dataService.createOrUpdateAudit(params1).then(response1 => {
+            let data1 = response1.data;
+            if (data1.message) {
+                this.warningMessage = this.getVariMessage(data1.message);
+                angular.element('#warningMess').modal('show');
+            }
+            this.domain.amRecord = data1.auditIdentificationData.amRecord;
+            this.auditCriteriaAndDetails.auditRecord = this.domain.auditRecord;
+            this.setHeaderInfo(this.domain.amRecord, this.parentScope);
+            this.updateResultSection(this.domain.amRecord);
+            this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
+                .then(data => {
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        if (data.isSuccess) {
+                            angular.merge(key.amResult, data.amResult);
+                            key.amResult.isTextRevised = 'F';
+                            this.dataChanged = false;
+                            this.resultText = this.uiDataSource.resultText;
+                            this.uiDataSource.attachmentUpdated = false;
+                        }
                     }
-                }
-            });
+                });
+        });
     }
-
     loadUILayout(auditType, revision) {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
@@ -925,7 +943,7 @@ class AuditResultController extends AuditProcessController {
     getCriteriaSectionMemoText(rowData) {
         let instMemoReqDto = {
             "mtsn":         rowData.instMtsn,
-            "businessUnit": rowData.amResult.origBusinessUnit
+            "businessUnit": rowData.amResult.doSave
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto)
@@ -1051,7 +1069,8 @@ class AuditResultController extends AuditProcessController {
                         "amAuditToPartGrp":     data.amAuditToPgrpTabDTO,
                         "amAuditToProcessCode": data.amAuditToProcTabDTO
                     };
-                    this.updateAmRecord(params1.amRecord);
+                    this.updateAmRecordOnSave(params1.amRecord);
+                    this.updateAmRecordOnComplete(params1.amRecord);
                     this.dataService.createOrUpdateAudit(params1).then(response1 => {
                         let data1 = response1.data;
                         if (data1.message) {
@@ -1075,12 +1094,15 @@ class AuditResultController extends AuditProcessController {
         }
     }
 
-    updateAmRecord (amRecord) {
+    updateAmRecordOnComplete (amRecord) {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
         amRecord.dateCompleted = this.dateToFrmtDate(new Date());
         amRecord.inspBy = this.userData.loginId;
+    }
+
+    updateAmRecordOnSave (amRecord) {
         let totalPossible = 0;
         let totalScore = 0;
         let totalPosWeighted = 0;
@@ -1172,22 +1194,23 @@ class AuditResultController extends AuditProcessController {
             nextEscDate.setDate(nextEscDate.getDate() + delay);
         }
         let newAmRecord = {
-            "auditType":     amRecord.auditType,
-            "auditTypeRev":  amRecord.auditTypeRev,
-            "revision":      1,
-            "whoModified":   'system',
-            "dateModified":  this.dateToFrmtDate(new Date(currentDate)),
-            "auditStatus":   'W',
-            "toBeAudited":   amRecord.toBeAudited,
-            "assignedTo":    amRecord.assignedTo,
-            "supplier":      supplier,
-            "project":       project,
-            "siteCode":      siteCode,
-            "location":      location,
-            "factoryCode":   factoryCode,
-            "scheduledDate": this.dateToFrmtDate(scheduledDate),
-            "nextEscDate":   this.dateToFrmtDate(nextEscDate),
-            "businessUnit":  this.userData.businessUnit
+            "auditType":      amRecord.auditType,
+            "auditTypeRev":   amRecord.auditTypeRev,
+            "revision":       1,
+            "whoModified":    'system',
+            "dateModified":   this.dateToFrmtDate(new Date(currentDate)),
+            "auditStatus":    'W',
+            "toBeAudited":    amRecord.toBeAudited,
+            "assignedTo":     amRecord.assignedTo,
+            "supplier":       supplier,
+            "project":        project,
+            "siteCode":       siteCode,
+            "location":       location,
+            "factoryCode":    factoryCode,
+            "scheduledDate":  this.dateToFrmtDate(scheduledDate),
+            "nextEscDate":    this.dateToFrmtDate(nextEscDate),
+            "objCommentMtsn": amRecord.objCommentMtsn,
+            "businessUnit":   this.userData.businessUnit
         };
         for (let row of amAuditToCommCodeTabDTO) {
             row.whoModified = 'system';
@@ -2064,7 +2087,7 @@ class AuditResultController extends AuditProcessController {
 
     canMarkUnapproved() {
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.domain.amRecord.auditApproved != 'T') {
             return false;
         }
         return true;
