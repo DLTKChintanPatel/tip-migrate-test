@@ -1,4 +1,4 @@
-// LINT_TAG C6937F7A6F9B150B8EC441FAC031CFF66B39A62A77BF702DB68DFC995B3B4AA3
+// LINT_TAG C1A26059AADA443BC7087DAE8FFBCCE6FB5269CB8B5AD99A5E6EFEF624F48BC8
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1837,6 +1837,7 @@ class GTMasterIdentificationController extends GTMasterController {
             self.domain.gtMaster.totalNumUses = 0;
             self.domain.gtMaster.useAsFreqAdj = 'F';
             self.domain.gtMaster.gtStatusCode = 'NEW';
+            self.domain.gtMaster.useAsTstStation = 'F';
             self.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
             // self.setHeaderInfo( self.domain.gtMaster, self.parentScope );
