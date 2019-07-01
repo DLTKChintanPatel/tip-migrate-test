@@ -4570,3 +4570,20 @@ div.camera-modal > div.modal-dialog {
   max-height: calc(100vh - 210px);
   overflow-y: auto;
 }
+
+.agent-sidenav li .row {
+    /* border-top: 2px solid #ebebe0; */
+    cursor: pointer;
+}
+
+.agent-sidenav li:first-of-type .row {
+    /* border-top: 0px;  */
+}
+
+.selectedAgent {
+    background: #61baff;
+}
+
+.selectedAgent a {
+    color: black !important;
+}
