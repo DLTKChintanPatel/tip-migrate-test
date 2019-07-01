@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <div dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-disabled="vm.isUseAsTestStation" ng-model="vm.useAsTestStation"></div><label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation"  ng-change="vm.dataModified()"><label>
                 {{vm.vari[0].USE_AS_A_TEST_STATION}}</label>
                 
         </div>

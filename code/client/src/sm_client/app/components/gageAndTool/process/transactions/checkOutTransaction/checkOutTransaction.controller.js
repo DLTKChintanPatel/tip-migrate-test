@@ -1,4 +1,4 @@
-// LINT_TAG 9BEDDB8F221944C041B6D20CC868E2B5FDD3E2BFC227FFB335D28EE56417454B
+// LINT_TAG B486733E602A52CE42EAF50BDBB0B6ED28263CA5A57F2F4E4A4E81752F50547F
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -811,7 +811,7 @@ class CheckOutTransactionController extends ComponentController {
     validateCustomerScreenInfo() {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
-        } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
+        } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToCustomerInfo.siteCode) {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
             return false;
         }
