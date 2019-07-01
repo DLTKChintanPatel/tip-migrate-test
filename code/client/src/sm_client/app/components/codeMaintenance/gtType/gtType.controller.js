@@ -1,4 +1,4 @@
-// LINT_TAG 3ED075FD58DCE222103A757CB6555E295F5AA36AE172373D16BE85CD5999FC09
+// LINT_TAG 6D8096822FA67A33977D94D4C0E329A9D4C2828081A3773E11CFEC22869E1FEE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -141,6 +141,7 @@ class GTTypeController extends ComponentController {
                     }
                     this.domain.currentSelectedRecord = data.data.gtType;
                     this.domain.saveDataDisable = true;
+                    this.domain.createNewDisable = false;
                 }
             }
             this.dmscope.$broadcast('SAVE_DATA');
@@ -269,7 +270,9 @@ class GTTypeController extends ComponentController {
         if (this.domain.gtType.gtTypePk != 0 && this.domain.saveDataDisable == true) {
             if (this.domain.accessType != "E" || this.domain.gtType.businessUnit != this.userData.businessUnit) {
                 this.domain.screenIsViewOnly = true;
-                this.domain.createNewDisable = true;
+                if (this.domain.accessType != "E") {
+                    this.domain.createNewDisable = true;
+                }
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
                 return true;

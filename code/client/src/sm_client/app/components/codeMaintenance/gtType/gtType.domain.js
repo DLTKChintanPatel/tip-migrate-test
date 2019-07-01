@@ -1,4 +1,4 @@
-// LINT_TAG F0B6712F25DF66200DDD928639C67D82B79E2A8D86D13438FF0BC074C259D4D
+// LINT_TAG DDF8AF66F963E480D8B974BFB1085FDE820F5A274F441CC96B49BDF0FA52C00D
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -508,6 +508,7 @@ class gtTypeDomain {
 
     setRecordEdited() {
         this.saveDataDisable = false;
+        this.createNewDisable = true;
     }
 
     setGTTypeAndEditedType(param, value) {
