@@ -1,4 +1,4 @@
-// LINT_TAG 31F353D369F3CF25D220B9BFA6AE97110C3319B2DF78492255BE4B2DFE7AC142
+// LINT_TAG 3ED075FD58DCE222103A757CB6555E295F5AA36AE172373D16BE85CD5999FC09
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,7 +22,7 @@ class GTTypeController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        if(!this.domain.toolFamilyList || this.domain.toolFamilyList.length == 0) {
+        if (!this.domain.toolFamilyList || this.domain.toolFamilyList.length == 0) {
             this.getToolFamilyList();
         }
 
@@ -39,7 +39,7 @@ class GTTypeController extends ComponentController {
                 this.springlogout();
             }
         } );
-        
+
         this.getNcProcessReportTypeList();
     }
 
@@ -47,11 +47,11 @@ class GTTypeController extends ComponentController {
         let self = this;
         let params = {
             "businessUnit": this.userData.businessUnit
-        }
+        };
         this.dataService.getToolFamilyList(params).then( result => {
             $log.info("getToolFamilyList result: ", result);
             let data = result.data;
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -61,15 +61,16 @@ class GTTypeController extends ComponentController {
     }
 
     // save data
-    saveData(){        
-        if( !this.domain.gtType.gtTypePk){
-            if(!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2){
+    saveData() {
+        if ( !this.domain.gtType.gtTypePk) {
+            if (!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_GT_TYPE;
-                angular.element("#parentWarningMess").modal("show")
-                this.preventWarningMessageClickOk = function(){ 
+                angular.element("#parentWarningMess").modal("show");
+                this.preventWarningMessageClickOk = function() {
                     setTimeout( function () {
                         $("#gtTypeFld").focus();
-                }, 300 );}
+                    }, 300 );
+                };
                 return;
             }
             // else if(!this.validateDispositionForce()){
@@ -77,14 +78,14 @@ class GTTypeController extends ComponentController {
             // }
         }
         // else{
-            // if(!this.validateDispositionForce()){
-            //     return;
-            // }
-            // for(var prop in this.domain.gtType){
-            //     if(this.domain.gtType[prop] != this.domain.originalGTType[prop] ){
-            //         gtTypeReq[prop] = this.domain.gtType[prop];
-            //     }
-            // }
+        // if(!this.validateDispositionForce()){
+        //     return;
+        // }
+        // for(var prop in this.domain.gtType){
+        //     if(this.domain.gtType[prop] != this.domain.originalGTType[prop] ){
+        //         gtTypeReq[prop] = this.domain.gtType[prop];
+        //     }
+        // }
         // }
 
         // let params = {
@@ -95,22 +96,22 @@ class GTTypeController extends ComponentController {
         // }
 
         let params = this.domain.gtType;
-        params.gtTypePk = this.domain.gtType.gtTypePk? this.domain.gtType.gtTypePk : 0;
+        params.gtTypePk = this.domain.gtType.gtTypePk ? this.domain.gtType.gtTypePk : 0;
 
         //set comments text
         params.commentsTextEdited = this.domain.gtType.commentsTextEdited;
-        if(this.domain.gtType && this.domain.gtType.commentsTextEdited){
+        if (this.domain.gtType && this.domain.gtType.commentsTextEdited) {
             params.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.commentText);
         }
         params.certReportTextEdited = this.domain.gtType.certReportTextEdited;
-        if(this.domain.gtType && this.domain.gtType.certReportTextEdited){
+        if (this.domain.gtType && this.domain.gtType.certReportTextEdited) {
             params.certReportText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.certReportText);
         }
         params.useHistory = this.useHistory;
         params.isNew = this.domain.gtType.gtTypePk == 0 ? true : false;
 
         this.dataService.saveOrUpdateGTType(params).then(data =>{
-            if(data.data.message == "DUPLICATE_GT_TYPE_USE_HISTORY"){
+            if (data.data.message == "DUPLICATE_GT_TYPE_USE_HISTORY") {
                 let warningMessage = this.vari[0].DUPLICATE_GT_TYPE_USE_HISTORY;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
@@ -119,14 +120,14 @@ class GTTypeController extends ComponentController {
                             this.saveData();
                         }
                     });
-            } else if(data.data.message == "DUPLICATE_GT_TYPE"){
+            } else if (data.data.message == "DUPLICATE_GT_TYPE") {
                 let warningMessage = this.vari[0].DUPLICATE_GT_TYPE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if(data.data.message){
+            } else if (data.data.message) {
                 let warningMessage = data.data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.data.gtType){
+                if (data.data.gtType) {
                     this.useHistory = false;
                     this.domain.gtType = angular.copy(data.data.gtType);
                     this.domain.gtType.commentsTextEdited = false;
@@ -143,52 +144,49 @@ class GTTypeController extends ComponentController {
                 }
             }
             this.dmscope.$broadcast('SAVE_DATA');
-        })
+        });
     }
-    
-    cancelData(){
+
+    cancelData() {
         this.domain.resetGTType();
         this.dmscope.$broadcast('CANCEL_DATA');
     }
 
-    createNewGTType(){
+    createNewGTType() {
         this.domain.setDefaults(this.userData);
         this.dataModified();
         this.$state.go( 'app.gttype.gttypeactivation', { "focus": "gtTypeFld" }, { "reload": 'app.gttype.gttypeactivation' });
     }
 
-    deleteRecord(){
-        if(this.domain.gtType && this.domain.gtType.gtTypePk > 0){
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD
+    deleteRecord() {
+        if (this.domain.gtType && this.domain.gtType.gtTypePk > 0) {
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
             angular.element( "#warningMessYesNo" ).modal( "show" );
-            this.clickWarningYes = this.deleteGTType
-            this.clickWarningNo = null
+            this.clickWarningYes = this.deleteGTType;
+            this.clickWarningNo = null;
         }
     }
 
-    deleteGTType(){
+    deleteGTType() {
         // this.dmscope.$broadcast('DELETE_NC_TYPE');
-        let params ={
-            businessUnit:   this.domain.gtType.businessUnit,
-            typeCode:       this.domain.gtType.typeCode,
-        }
+        let params = {
+            "businessUnit": this.domain.gtType.businessUnit,
+            "typeCode":     this.domain.gtType.typeCode,
+        };
         this.dataService.deleteGTType(params).then(data =>{
-            if(data.data.message){
-                if(data.data.message == "NC_TYPE_NOT_FOUND"){
-                    this.warningMessage = this.vari[0][data.data.message]
-                }
-                else if(data.data.message.includes("NC_TYPE:")){
-                    this.warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE
+            if (data.data.message) {
+                if (data.data.message == "NC_TYPE_NOT_FOUND") {
+                    this.warningMessage = this.vari[0][data.data.message];
+                } else if (data.data.message.includes("NC_TYPE:")) {
+                    this.warningMessage = this.vari[0].NC_TYPE_IS_CHILD_DOC_TYPE;
                     this.warningMessage = this.warningMessage.replace( "%1%", data.data.message );
                     this.warningMessage = this.warningMessage.replace( "NC_TYPE:", "" );
-                }
-                else{
+                } else {
                     this.warningMessage = data.data.message;
                 }
                 angular.element("#parentWarningMess").modal("show");
-                this.preventWarningMessageClickOk = null
-            }
-            else{
+                this.preventWarningMessageClickOk = null;
+            } else {
                 if ( this.domain.gtTypeListGridData && this.domain.gtTypeListGridData.length > 0 ) {
                     let rowIndex = this.domain.gtTypeListGridData.indexOf( this.domain.gtType );
                     if ( rowIndex > -1 ) {
@@ -198,7 +196,7 @@ class GTTypeController extends ComponentController {
                     this.$state.go( 'app.gttype.gttypelist', {}, { "reload": 'app.gttype.gttypelist' });
                 }
             }
-        })
+        });
     }
 
     prevRecord() {
@@ -234,6 +232,7 @@ class GTTypeController extends ComponentController {
         this.domain.setGTType(record);
         this.domain.gtTypeOriginal = angular.copy(this.domain.gtType);
         this.domain.originalGTType = angular.copy(this.domain.gtType);
+        this.isGTTypeModuleViewOnly();
         this.dmscope.$broadcast('RECORD_CHANGED');
     }
 
@@ -249,49 +248,46 @@ class GTTypeController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
 
-    getNcProcessReportTypeList(){
-        if(this.domain.gtType && this.domain.gtType.typeCode){
+    getNcProcessReportTypeList() {
+        if (this.domain.gtType && this.domain.gtType.typeCode) {
             let params = {
-                businessUnit: this.domain.gtType.businessUnit
-            }
+                "businessUnit": this.domain.gtType.businessUnit
+            };
             this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element( "#parentWarningMess" ).modal( "show" );
-                    this.preventWarningMessageClickOk = null
-                }
-                else{
+                    this.preventWarningMessageClickOk = null;
+                } else {
                     this.domain.processReportList = data.data.processReportList ? data.data.processReportList :  [];
                 }
             });
         }
     }
 
-    isGTTypeModuleViewOnly(){
-        if(this.domain.gtType.gtTypePk != 0 && this.domain.saveDataDisable == true){
-            if(this.domain.accessType != "E" || this.domain.gtType.businessUnit != this.userData.businessUnit){
+    isGTTypeModuleViewOnly() {
+        if (this.domain.gtType.gtTypePk != 0 && this.domain.saveDataDisable == true) {
+            if (this.domain.accessType != "E" || this.domain.gtType.businessUnit != this.userData.businessUnit) {
                 this.domain.screenIsViewOnly = true;
                 this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
                 return true;
-            }
-            else{
+            } else {
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
                 this.domain.saveDataDisable = true;
                 this.domain.screenIsViewOnly = false;
                 return false;
             }
-        }
-        else{
+        } else {
             this.domain.screenIsViewOnly = false;
             return false;
         }
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
-        if(memoText){
+        if (memoText) {
             let htmlText = memoText;
             $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
@@ -300,8 +296,7 @@ class GTTypeController extends ComponentController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
-        }
-        else{
+        } else {
             return memoText;
         }
     }
@@ -314,17 +309,17 @@ class GTTypeController extends ComponentController {
         return false;
     }
 
-    validateDispositionForce(){
-        if(this.domain.gtType.fillDisNew == "T" || this.domain.gtType.fillDisWpd == "T" || 
-            this.domain.gtType.fillDisSpr == "T" || this.domain.gtType.fillDisWd == "T"){
-                return true;
+    validateDispositionForce() {
+        if (this.domain.gtType.fillDisNew == "T" || this.domain.gtType.fillDisWpd == "T" ||
+            this.domain.gtType.fillDisSpr == "T" || this.domain.gtType.fillDisWd == "T") {
+            return true;
         }
         this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
-        angular.element("#parentWarningMess").modal("show")
-        this.preventWarningMessageClickOk = function(){ 
+        angular.element("#parentWarningMess").modal("show");
+        this.preventWarningMessageClickOk = function() {
             this.$state.go( 'app.gttype.gttypecodeusage.force');
-        }
-        return false
+        };
+        return false;
     }
 }
 

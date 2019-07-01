@@ -15,7 +15,7 @@
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
+                                            ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.gtType.activateApp == 'F'"
                                                 ng-model="vm.domain.gtType.escNotifyCalib" ng-change="vm.dataModified()" />
                                         </div>
                                   <!--  </div>
@@ -29,7 +29,7 @@
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
+                                            ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.gtType.activateNca == 'F'"
                                                 ng-model="vm.domain.gtType.escNotifyTran" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
@@ -43,7 +43,7 @@
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
+                                            ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.gtType.activateCls == 'F'"
                                                 ng-model="vm.domain.gtType.escNotifyPm" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
@@ -63,7 +63,7 @@
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
+                                            ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.gtType.activateApp == 'F'"
                                                 ng-model="vm.domain.gtType.escOverdueCalib" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
@@ -77,7 +77,7 @@
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
+                                            ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.gtType.activateNca == 'F'"
                                                 ng-model="vm.domain.gtType.escOverdueTran" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
@@ -91,7 +91,7 @@
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="number" class="form-control" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
-                                                ng-disabled="vm.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
+                                            ng-disabled="vm.isGTTypeModuleViewOnly() || vm.domain.gtType.activateCls == 'F'"
                                                 ng-model="vm.domain.gtType.escOverduePm" ng-change="vm.dataModified()" />
                                         </div>
                                     <!-- </div>
@@ -110,7 +110,7 @@
                             <label>
                                 <div class="active-box" style="display: inline-block;">
                                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendWarnDirectToEscid"
+                                    ng-disabled="vm.isGTTypeModuleViewOnly()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.sendWarnDirectToEscid"
                                         ng-change="vm.domain.setEditedGTType('sendWarnDirectToEscid', vm.domain.gtType.sendWarnDirectToEscid);" />
                                 </div>{{vm.vari[0].SEND_WARNING_EMAIL_DIRECTLY_TO_ESC_ID}}
                             </label>
@@ -130,7 +130,7 @@
                                     <label>
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                                ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.ccPrimaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
                                         </div> {{vm.vari[0].CC_PRIMARY_LOCATION_CONTACT}}
                                     </label>
@@ -145,7 +145,7 @@
                                 <div class="col-md-6 col-sm-6"> <label>
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                                ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.ccSecondaryLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
                                         </div>
                                         {{vm.vari[0].CC_SECONDARY_LOCATION_CONTACT}}
@@ -162,7 +162,7 @@
                                     <label>
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                                ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.ccAlternateLocationContact" ng-change="vm.domain.setEditedGTType('applyWclComntToEntireNc', vm.domain.gtType.applyWclComntToEntireNc);" />
                                         </div> {{vm.vari[0].CC_ALTER_LOCATION_CONTACT}}
                                     </label>
@@ -188,7 +188,7 @@
                                     <label>
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                                ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.clearCalEscDue" ng-change="vm.domain.setEditedGTType('clearCalEscDue', vm.domain.gtType.clearCalEscDue);" />
                                         </div>
                                         {{vm.vari[0].CLEAR_DATE_NEST_CAL_OM_CAL_DUE_TO_INACTIVE}}
@@ -205,7 +205,7 @@
                                     <label>
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                                                ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                                 ng-model="vm.domain.gtType.clearTransEscDue" ng-change="vm.domain.setEditedGTType('clearTransEscDue', vm.domain.gtType.clearTransEscDue);" />
                                         </div> {{vm.vari[0].CLEAR_NEXT_TRANSACT_ESC_DUE_TO_INACTIVE}}
                                     </label>
