@@ -1,4 +1,4 @@
-// LINT_TAG B486733E602A52CE42EAF50BDBB0B6ED28263CA5A57F2F4E4A4E81752F50547F
+// LINT_TAG 5579CAB84819B2A5151EA5CFED1848F3FE355EE49C80EF61C726AFEAEB00159C
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -264,7 +264,7 @@ class CheckOutTransactionController extends ComponentController {
             this.domain.invalidHeader = false;
         } else {
             if (this.objectIsEmpty(this.domain.requestingEmployee)) {
-                if (this.domain.gtSetup.employeeValidate != this.enums.VALIDATION_TYPE.VALIDATION) {
+                if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.VALIDATION) {
                     this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
                         this.invalidHeader();
                     }).catch(err => {
@@ -811,10 +811,7 @@ class CheckOutTransactionController extends ComponentController {
     validateCustomerScreenInfo() {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
-        } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToCustomerInfo.siteCode) {
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
-            return false;
-        }
+        } 
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
         this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateSentForUI);
         this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDate(this.domain.outToCustomerInfo.shipperAuthDateForUI);

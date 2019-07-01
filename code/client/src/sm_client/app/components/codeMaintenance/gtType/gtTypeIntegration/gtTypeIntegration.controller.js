@@ -1,19 +1,19 @@
-// LINT_TAG 63D09160ECF7CC4F78396E7319B20E321F6885F11ED3C3E04869EE636F16EF32
+// LINT_TAG 9522BD74A4D485A34F5CFDFDCA63CF789AC8C105BE7616CC906DA4BAC60AF172
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
 
 class GtTypeIntegrationController extends GtTypeController {
-	// constructor(dataService, $state, gttypedomain, $stateParams, $q, $scope, $location, $timeout) {
+    // constructor(dataService, $state, gttypedomain, $stateParams, $q, $scope, $location, $timeout) {
     //     super("gtTypeIntegration", dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout);
-	// 	let self = this;
+    // 	let self = this;
     //     this.scope = $scope;
     //     this.location = $location;
     //     this.$state = $state;
     //     this.domain = gttypedomain;
     //     this.parentScope = $scope.$parent.$parent;
-		//this.gtTypeService = gtTypeService;
-    constructor(gtTypeIntegrationModuleService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+    //this.gtTypeService = gtTypeService;
+    constructor(gtTypeIntegrationModuleService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('gtTypeIntegrationModule', dataService, gttypedomain, gtTypeIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
@@ -22,8 +22,8 @@ class GtTypeIntegrationController extends GtTypeController {
         this.gtTypeIntegrationModuleService = gtTypeIntegrationModuleService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.nmpOptions = ['N','M','P'];
-        this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
+        this.nmpOptions = [ 'N', 'M', 'P' ];
+        this.statusOptions = [ 'NEW', 'SPR', 'WCA', 'WPD', 'WD', 'WA', 'WCL' ];
         //this.manageScreenAccess();
 
         let self = this;
@@ -45,12 +45,12 @@ class GtTypeIntegrationController extends GtTypeController {
             self.manageScreenAccess();
         } );
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( event, arg ) {
             self.manageScreenAccess();
         } );
     }
 
-    manageScreenAccess(){
+    manageScreenAccess() {
         // this.screenIsViewOnly= false;
         // if(this.isNcTypeModuleViewOnly()){
         //     this.screenIsViewOnly = true;

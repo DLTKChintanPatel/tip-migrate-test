@@ -1,20 +1,20 @@
-// LINT_TAG 3868AEB5D50A726CF534ECA75E4658CFEEDE44D678CB0C603FA3B262616ACEAF
+// LINT_TAG 4C2219329FB6FABBBE2A096366347A471D32A51ED66C98E6F492298B9CA3E2C5
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeValidationController extends gtTypeController {
-    constructor(gtTypeValidationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+    constructor(gtTypeValidationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('gtTypeValidation', dataService, gttypedomain, gtTypeValidationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = gttypedomain;
         this.gtTypeValidationService = gtTypeValidationService;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
-        this.validationTypes2 = ['O', 'L', 'V', 'N'];
-        this.nmpOptions = ['N','M','P'];
-        this.cdbOptions = ['C','D','B'];
+        this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
+        this.validationTypes2 = [ 'O', 'L', 'V', 'N' ];
+        this.nmpOptions = [ 'N', 'M', 'P' ];
+        this.cdbOptions = [ 'C', 'D', 'B' ];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
@@ -35,14 +35,14 @@ class gtTypeValidationController extends gtTypeController {
             self.manageScreenAccess();
         } );
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( event, arg ) {
             self.manageScreenAccess();
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isGTTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isGTTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }

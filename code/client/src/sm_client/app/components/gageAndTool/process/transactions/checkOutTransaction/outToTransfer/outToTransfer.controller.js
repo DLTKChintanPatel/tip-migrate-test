@@ -1,4 +1,4 @@
-// LINT_TAG 9F6F4569E96E5E181A27F4A968ADF4E64F75AEC2B317F039E3FEC768F4163482
+// LINT_TAG 50263FAFD1892448B8B760492D75E5EFCE23624FDE654456AE2909DF4768B500
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -24,6 +24,7 @@ class OutToTransferController extends CheckOutTransactionController {
         this.childList = {};
         this.visited = {};
         this.domain.header = {};
+        this.domain.header.loginId = this.userData.loginId;
         this.domain.requestingEmployee = {};
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';

@@ -1,4 +1,4 @@
-// LINT_TAG 5F6FC4EC81F88CD81D23995C376EDD14399B70BC5480403FEA7DFA8895B6170
+// LINT_TAG 7CDBFAD96382BC1EA8DE5A4690669F8C38A7285295E089E97276C90BC20DBF45
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -86,7 +86,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
     }
 
     factoryFindFormGridClickOK(data) {
-        if (row && row[0].locateCode) {
+        if (data && data[0].factoryCode) {
             this.domain.outByEmployeeInfo.factoryCode = data[0].factoryCode;
             // this.recordIsEdited();
         }

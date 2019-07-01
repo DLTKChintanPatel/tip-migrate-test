@@ -1,10 +1,10 @@
-// LINT_TAG F310A3E00FCBE1CC98EB0E87A29D4BC03138644C6E9F247B8C8B5CFD1100A066
+// LINT_TAG 65A8D477A300624CE2D3B8B9A32031D6A2B600AC49413037CE4CD68E1C204A81
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeCommentsController extends gtTypeController {
-    constructor(gtTypeCommentsService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+    constructor(gtTypeCommentsService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('gtTypeComments', dataService, gttypedomain, gtTypeCommentsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
@@ -15,9 +15,9 @@ class gtTypeCommentsController extends gtTypeController {
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
         this.initAttachmentBars();
-        this.loadCommentData(this.domain.gtType)
+        this.loadCommentData(this.domain.gtType);
         let self = this;
-                
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -36,7 +36,7 @@ class gtTypeCommentsController extends gtTypeController {
             self.loadCommentData(self.domain.gtType);
         } );
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( event, arg ) {
             self.commentAttachmentSetting.attachmentGrp = 0;
             self.domain.gtType.isAttachmentModified = "F";
             self.domain.gtType.isCommentRevised = "F";
@@ -44,16 +44,15 @@ class gtTypeCommentsController extends gtTypeController {
         } );
     }
 
-    
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isGTTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isGTTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
 
     initAttachmentBars () {
-        this.commentAttachmentSetting ={
+        this.commentAttachmentSetting = {
             "isViewOnly":          this.screenIsViewOnly,
             "moduleType":          "NC",
             "canInsertAttachment": false,
@@ -63,15 +62,15 @@ class gtTypeCommentsController extends gtTypeController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        }
+        };
 
         this.setupAttachBars( this.commentAttachmentSetting );
     }
 
     loadCommentData (gtType) {
-        $('#commentsText').attr('contenteditable',!this.screenIsViewOnly);
+        $('#commentsText').attr('contenteditable', !this.screenIsViewOnly);
         this.commentAttachmentSetting.attachmentGrp = gtType.attachmentGrp;
-        if(gtType && gtType.commentsMtsn > 0){
+        if (gtType && gtType.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "NC",
                 "rStatus":      "A",
@@ -86,22 +85,21 @@ class gtTypeCommentsController extends gtTypeController {
             } else {
                 $("#commentsText").html("");
             }
-        }
-        else{
+        } else {
             $("#commentsText").html("");
         }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp){
+    commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.gtType.attachmentGrp = attachmentGrp;
         this.domain.gtType.isAttachmentModified = "T";
         this.dataModified();
     }
 
-    commentChanged(){
+    commentChanged() {
         this.domain.gtType.commentText = this.commentsForType;
-        this.domain.gtType.isCommentRevised = "T"
-        this.dataModified()
+        this.domain.gtType.isCommentRevised = "T";
+        this.dataModified();
     }
 
     cleanup ( eventType, event ) {
@@ -130,7 +128,6 @@ class gtTypeCommentsController extends gtTypeController {
         }
         return doLogout;
     }
-
 }
 
 export default gtTypeCommentsController;

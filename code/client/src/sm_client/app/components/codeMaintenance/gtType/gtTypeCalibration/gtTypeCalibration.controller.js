@@ -1,10 +1,10 @@
-// LINT_TAG E59827BE1D688AAE000709F42C7A743B4C11FA751337B5F61BF413AE96419E0C
+// LINT_TAG 708A07FEFC89813A6D885F46A3FE309ABC877CC8C5B29BA3C9DD29985201DA3B
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeCalibrationController extends gtTypeController {
-    constructor(gtTypeCalibrationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+    constructor(gtTypeCalibrationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('gtTypeCalibration', dataService, gttypedomain, gtTypeCalibrationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
@@ -12,17 +12,17 @@ class gtTypeCalibrationController extends gtTypeController {
         this.domain = gttypedomain;
         this.gtTypeCalibrationService = gtTypeCalibrationService;
         //this.validationTypes = ['O','L','V', 'N', 'D'];
-        this.validationTypes = ['T','C','D'];
-        this.nmpOptions = ['N','M','P'];
+        this.validationTypes = [ 'T', 'C', 'D' ];
+        this.nmpOptions = [ 'N', 'M', 'P' ];
         //this.cdbOptions = ['C','D','B'];
-        this.cdbOptions = ['I','T','B'];
+        this.cdbOptions = [ 'I', 'T', 'B' ];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
         this.loadCommentData();
-        
+
         let self = this;
-        if (this.domain.currentSelectedRecord){
+        if (this.domain.currentSelectedRecord) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -39,23 +39,23 @@ class gtTypeCalibrationController extends gtTypeController {
             self.loadCommentData();
         } );
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( event, arg ) {
             self.manageScreenAccess();
             self.loadCommentData();
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isGTTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isGTTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
 
     loadCommentData () {
-        $('#certRepMemo').attr('contenteditable',!this.screenIsViewOnly);
+        $('#certRepMemo').attr('contenteditable', !this.screenIsViewOnly);
         let gtType = this.domain.gtType;
-        if(gtType && gtType.certReportMtsn > 0){
+        if (gtType && gtType.certReportMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
                 "rStatus":      "A",
@@ -72,8 +72,7 @@ class gtTypeCalibrationController extends gtTypeController {
                 gtType.certReportText = "";
                 gtType.certReportTextEdited = false;
             }
-        }
-        else{
+        } else {
             gtType.certReportText = "";
             gtType.certReportTextEdited = false;
         }

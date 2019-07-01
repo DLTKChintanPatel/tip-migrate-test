@@ -231,35 +231,35 @@
                         <div class="form-group">
                             <label> {{vm.vari[0].WARM_IF_TOOL_IS_PART}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.validationTypes">
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].TO_SUPPLIER}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitSupplier" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.validationTypes">
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].TRANSFER_OUT}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitTransfer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.validationTypes">
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].CUSTOMER_OUT}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitCustomer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.validationTypes">
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <br>
                         <div class="form-group">
                             <select class="form-control" ng-model="vm.domain.gtType.warnDeletingCheckedOut" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.validationTypes">
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                             <label> {{vm.vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT}}</label>
@@ -297,22 +297,22 @@
                     </div>
                         <!-- over 5 -->
                         <!-- The following are not in requirements. -->
-                        <!-- <div class="form-group">
-                            <label> {{vm.vari[0].ALLOW_EDIT_OF_PROJECT}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="editProject" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editProject"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                            </div>
+                    <div class="row">
+                        <label> {{vm.vari[0].ALLOW_EDIT_OF_PROJECT}}</label>
+                        <div class="col-xs-1">
+                            <input type="checkbox" id="editProject" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editProject"
+                                ng-change="vm.domain.setRecordEdited()" />
                         </div>
-                        <div class="form-group">
-                            <label> {{vm.vari[0].ALLOW_EDIT_OF_CONTACT}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="editContract" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editContract"
-                                    ng-change="vm.allowEdiOfContact(vm.domain.gttype.allowEdiOfContact);" />
-                            </div>
-                        </div> -->
+                    </div>
+                    <div class="row">
+                        <label> {{vm.vari[0].ALLOW_EDIT_OF_CONTACT}}</label>
+                        <div class="col-xs-1">
+                            <input type="checkbox" id="editContract" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editContract"
+                                ng-change="vm.domain.setRecordEdited()" />
+                        </div>
+                    </div>
                         
                         <!-- over2 form-group-->
                     <div class="row">
