@@ -1,4 +1,4 @@
-// LINT_TAG 62572B3E4FAAC9F45DB0A89DB1D38E855643C8FA98B886A65114E88C30430595
+// LINT_TAG 46B94A95C0D32696D304807676C203CFDB63A6248BB8B6FB6F164823B90F05F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -768,20 +768,33 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "ncsn":          ncRecord.ncsn,
                 "businessUnit":  ncRecord.businessUnit,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "siteCode":      ncRecord.siteCode,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncType":        ncRecord.ncType,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "manufacturer":  ncRecord.manufacturer,
+                "ncContract":    ncRecord.ncContract,
                 "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncPo":          ncRecord.ncPo,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode": ncRecord.ncFactoryCode,
                 "ncLn":          ncRecord.ncLn,
+                "ncLocation":    ncRecord.ncLocation,
+                "ncLotQty":      ncRecord.ncLotQty,
+                "ncNumber":      ncRecord.ncnumber,
+                "ncPartNumber":  ncRecord.ncPn,
+                "ncPnRev":       ncRecord.ncPnRev,
+                "ncPo":          ncRecord.ncPo,
+                "ncProject":     ncRecord.ncProject,
+                "ncQtyNc":       ncRecord.ncQtyNc,
+                "ncRev":         ncRecord.ncRev,
+                "ncStatus":      ncRecord.ncStatus,
+                "ncSummary":     ncRecord.ncSummary,
+                "ncSupplier":    ncRecord.ncSupplier,
+                "ncType":        ncRecord.ncType,
+                "ncTypeRev":     ncRecord.ncTypeRev,
+                "ncWhoResp":     ncRecord.ncWhoResp,
+                "workCenter":    ncRecord.workCenter,
+                "workOrder":     ncRecord.workOrder,
+                "ncsn":          ncRecord.ncsn,
                 "releaseNum":    ncRecord.releaseNum,
+                "siteCode":      ncRecord.siteCode,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
@@ -1188,7 +1201,7 @@ class NonconformanceController extends ComponentController {
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.setNcData(data);
-                self.setHeaderInfo(data.ncRecord, ncscope);
+                self.setHeaderInfo(data.ncRecord, this.ncscope);
                 self.ncscope.$broadcast('NC_RECORD_CHANGED');
                 self.splitByChoices();
                 self.letterLists = null;

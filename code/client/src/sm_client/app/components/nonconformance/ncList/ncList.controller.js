@@ -1,4 +1,4 @@
-// LINT_TAG F3F30D093405C06BE20B130F74A3FA3F38257ECD18D45F778BBFFE787A63D0D5
+// LINT_TAG 76A7ED18879A4F9FCCD05D8A6874B48101345D331C3B424DF22954DBAF663B93
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -312,7 +312,7 @@ class NcListController extends NonconformanceController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info('ncList onContentReady', e);
             superOnContentReady(e);
 
             if (this.domain.getNcList().length > 0 && this.firstLoad) {
@@ -370,6 +370,7 @@ class NcListController extends NonconformanceController {
                 }
 
                 if (self.repaintGrid) { // grid isn't always loading showing all data
+                    $log.info("repaint grid");
                     self.repaintGrid = false;
                     dataGrid.repaint();
                 }
@@ -439,12 +440,13 @@ class NcListController extends NonconformanceController {
             },
             "customSave": (e) => {
                 // remove custom fields from save.
-                for (let i = 0; i < e.columns.length; i++) {
-                    if ( e.columns[i].name && e.columns[i].name.startsWith("AD-")) {
-                        e.columns.splice(i, 1);
+                let f = angular.copy(e);
+                for (let i = f.columns.length - 1; i >= 0; i--) {
+                    if ( f.columns[i].name && f.columns[i].name.startsWith("AD-")) {
+                        f.columns.splice(i, 1);
                     }
                 }
-                return this.dataService.setGridLayout(this.getUser(), genericConfigName, null, e);
+                return this.dataService.setGridLayout(this.getUser(), genericConfigName, null, f);
             }
         };
         return config;
@@ -550,6 +552,7 @@ class NcListController extends NonconformanceController {
 
     loadSelectedListRow(selectedListRow) {
         // self.ncsn = nonconformancedomain.selectedListRow.ncsn;
+        $log.info("loadSeletedListRow");
         if (selectedListRow) {
             let request = {
                 "loginId":        this.userData.loginId,
