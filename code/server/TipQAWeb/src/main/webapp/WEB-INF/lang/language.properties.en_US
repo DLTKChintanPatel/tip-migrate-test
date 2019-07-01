@@ -3134,7 +3134,6 @@ THE_COMPONENT_HAS_MULTIPLE_BOM_REFERENCE=The Component Part Number selected has 
 PASSWORD_SUCCESSFULLY_CHANGED=Password successfully changed
 USE_STANDARD_TOOL_ON_INSPECTION=Use / Standard Tool on Inspections
 WE_MFG_LOT_CODE=WE - Manufacturing Lot Code
-PERCENT_OF_MAX_WEIGHTED_SCORE=% of Max Weighted Score
 INITIAL_SAMPLE_LEVEL_FOR_Z14_SAMPLING=Initial Sample Level for Z1.4 Sampling
 CH_ESCALATION=Ch Escalation
 AUTO_SAVE_THE_EVALUATION_TAB_AFTER_INSERT=Auto-Save the "Evaluation Tab" after selecting a Document to insert
@@ -8007,3 +8006,5 @@ THE_SHELF_LIFE_EXPIRATION_DATES_BETWEEN_THE_ASSOCIATED_INVENTORY_ITEM_RECORDS_AN
 PASS = Pass
 FAIL = Fail
 MANUFACTURER_PART_NUMBER=Manufacturer Part Number
+PERCENT_OF_WEIGHTED_SCORE=% of Weighted Score
+AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION = Audit must be approved prior to completion
