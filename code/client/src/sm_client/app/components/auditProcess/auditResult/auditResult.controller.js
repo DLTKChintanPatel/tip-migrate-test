@@ -1,4 +1,4 @@
-// LINT_TAG B353E1C5AC5F8AC24B4C3008AFD24701C786680ED8A628655A22B9B4D02DE290
+// LINT_TAG 6AE785F6B9D0E4F39C572B9022FB44E667E49E560D131D83F9022B36A8B10388
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -973,6 +973,11 @@ class AuditResultController extends AuditProcessController {
     }
 
     complete () {
+        if (this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete == 'T' && this.domain.amPwadmin.allowAuditApprove == 'T' && this.params.auditApproved != 'T') {
+            this.warningMessage = this.getVariMessage('AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION');
+            angular.element('#warningMess').modal('show');
+            return;
+        }
         let offendingRecords = [];
         if (this.auditCriteriaAndDetails.amType.pventClsWOpnCa == 'T') {
             for (let caRecord of this.auditToCaListGridData) {
@@ -2055,7 +2060,7 @@ class AuditResultController extends AuditProcessController {
             return false;
         }
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.domain.amRecord.auditApproved == 'T') {
+        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
             return false;
         }
         return true;
@@ -2072,6 +2077,11 @@ class AuditResultController extends AuditProcessController {
                 this.params.dateApproved = data.dateApproved;
                 this.params.whoModified = data.whoModified;
                 this.params.dateModified = data.dateModified;
+                // this.domain.amRecord.auditApproved = data.auditApproved;
+                // this.domain.amRecord.whoApproved = data.whoApproved;
+                // this.domain.amRecord.dateApproved = data.dateApproved;
+                // this.domain.amRecord.whoModified = data.whoModified;
+                // this.domain.amRecord.dateModified = data.dateModified;
             }
         });
     }
@@ -2087,7 +2097,7 @@ class AuditResultController extends AuditProcessController {
 
     canMarkUnapproved() {
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.domain.amRecord.auditApproved != 'T') {
+        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
             return false;
         }
         return true;
