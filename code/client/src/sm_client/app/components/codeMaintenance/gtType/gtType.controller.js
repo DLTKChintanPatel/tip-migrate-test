@@ -1,4 +1,4 @@
-// LINT_TAG 6D8096822FA67A33977D94D4C0E329A9D4C2828081A3773E11CFEC22869E1FEE
+// LINT_TAG D688B4C3B36CD3C0705E0A9F2FD62431E3D4A112EEDB0BA92CBC8FB94273CC97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -150,12 +150,14 @@ class GTTypeController extends ComponentController {
 
     cancelData() {
         this.domain.resetGTType();
+        this.isGTTypeModuleViewOnly();
         this.dmscope.$broadcast('CANCEL_DATA');
     }
 
     createNewGTType() {
         this.domain.setDefaults(this.userData);
         this.dataModified();
+        this.isGTTypeModuleViewOnly();
         this.$state.go( 'app.gttype.gttypeactivation', { "focus": "gtTypeFld" }, { "reload": 'app.gttype.gttypeactivation' });
     }
 

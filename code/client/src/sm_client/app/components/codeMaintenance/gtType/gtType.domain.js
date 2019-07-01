@@ -1,4 +1,4 @@
-// LINT_TAG 8EFE003D9D8EA9A41BA2407DAB217006F82BCDC1F07C19B90FCFD3D473870762
+// LINT_TAG C9AECCBCF468C290FEB80B8C4908755B280F085261360BE867C3F9A4CE288526
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -416,7 +416,7 @@ class gtTypeDomain {
             "calculateToolUsage":         "F",
             "calDueOnRecalcStatus":       "F",
             "promptPasswd":               "F",
-            "toolNumPrefix":              "F",
+            "toolNumPrefix":              "",
             "toolNumbersEntered":         "F",
             "traceCodeValidate":          "O",
             "transOutCaldue":             "N",
