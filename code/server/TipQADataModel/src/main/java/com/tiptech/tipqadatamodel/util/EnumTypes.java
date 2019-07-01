@@ -1,4 +1,4 @@
-// LINT_TAG E89CC9233B479D20A8AED605A73CF320D24F2232E6937D9258430F5A92C4D0BC
+// LINT_TAG 4329B4583F3F5C8871279319BC08D35D4E128C90C8469AE820B2D173E682678F
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -468,4 +468,20 @@ public final class EnumTypes {
             return value;
         }
     };
+    
+    public static enum BACKGROUND_AGENT_STATUS {
+        ACTIVE ("Active"),
+        RUNNING ("Running"),
+        STOPPED ("Stopped"),
+        RUNONCE ("RunOnce");
+
+        private final String value;
+        private BACKGROUND_AGENT_STATUS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };    
 }
