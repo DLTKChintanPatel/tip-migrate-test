@@ -1,3 +1,4 @@
+// LINT_TAG FD48CC6BC1EF39888A1557A24106335F198D99232A8809EF283114F7AFE5D309
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
-import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -70,6 +69,15 @@ public class GVendorReportSetupDAO extends BaseDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public GVendorReportSetup getGVendorReportSetup(String businessUnit,String supplier, String siteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendorReportSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        return (GVendorReportSetup) cr.uniqueResult();
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 30196B5D78502DC4F5ECD586528A95017C5700CBD4D2D918E93FFEC3CCFCD2A4
+// LINT_TAG 745E8E2BD7ADF8B288C802E9D1A355369DFF26DAF5C3E1D559923363A221233F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 request.getMrpType(), request.getAgentType());
 
 
-        if (!("Active".equals(agentInfo.getAgentStatus()))) {
+        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
             response = processAgent(request, agentInfo);
         }
 

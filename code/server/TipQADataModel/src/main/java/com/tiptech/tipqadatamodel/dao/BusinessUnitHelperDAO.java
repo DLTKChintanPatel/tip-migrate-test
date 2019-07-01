@@ -1,4 +1,4 @@
-// LINT_TAG F2FE785072C41F97257B7A2A48203C4E6A2DEBE564D2581E0D649851F0F148A0
+// LINT_TAG 5823095DF0AD20F47AB421A0F9DD7CD9B39D1A1D738B5E64A4300AF6B80A85F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.nio.charset.Charset;
@@ -2160,7 +2161,7 @@ public class BusinessUnitHelperDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("AGENT_SERVERS_PK", agentServerPk);
         query.setParameter("AGENT_PK", agentPk);
-        query.setParameter("AGENT_STATUS", "Stopped");
+        query.setParameter("AGENT_STATUS", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
         if(!isNull(interfaceOptionsPk)){
             query.setParameter("INTERFACE_OPTIONS_PK", interfaceOptionsPk);
         }

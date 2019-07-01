@@ -1,4 +1,4 @@
-// LINT_TAG 789BBA1B1C9B779F915463333DDD531CC652BF4161C0A1082291DC728100BA12
+// LINT_TAG FFF79AAF990FF33375F178EBA7841568B91E8F01B0AC65FCD1869590C74E1BF4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -296,7 +296,7 @@ public class BusinessUnitDAO extends BaseDAO {
         MasterBUDTO mstrBUDTO = null;
         for(Object[] record : queryResult){
             MasterBUDTO masterBUDTO = new MasterBUDTO();
-            if(isNullorEmpty((String)record[2]) || ((String)record[1]).equals("T")){
+            if(isNullorEmpty((String)record[2]) || record[1].equals("T")){
                 masterBUDTO.setBusinessUnit((String)record[0]);
                 if(isNullorEmpty((String)record[2])){
                     masterBUDTO.setParentBu("");
@@ -315,7 +315,7 @@ public class BusinessUnitDAO extends BaseDAO {
         String parentBU = null;
         for(Object[] record : queryResult){
             ChildBUDTO childBUDTO = new ChildBUDTO();
-            if (((String) record[1]).equals("F") && !isNullorEmpty((String) record[2]) && !((String) record[2]).equals((String) record[0])) {
+            if (record[1].equals("F") && !isNullorEmpty((String) record[2]) && !record[2].equals(record[0])) {
                 childBUDTO.setBuIsMasterBu("F");
                 childBUDTO.setBusinessUnitDesc((String) record[3]);
                 parentBU = (String) record[2];

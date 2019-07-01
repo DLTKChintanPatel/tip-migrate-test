@@ -1,4 +1,4 @@
-// LINT_TAG EF25EE003B1408A22A55CC599715FC794B4A094DB3C68DF7C05EC174B4EB4D10
+// LINT_TAG 72D83BA634A4FF7475740A34A44603DB9A6E402942D57A935B7E114EF46F252
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,13 @@ public class AgentScheduleExecutor implements Runnable {
         }
 
         for (AgentInfoDTO agent : agents) {
+            InterfaceAgentOptions agentOptions;
+            agentOptions = agent.getAgentOptions().interfaceAgentOptions;
+
+            if (!EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agent.getAgentStatus())){
+                continue;
+            }
+
             AgentProcessRequestDTO c = new AgentProcessRequestDTO(
                     agent.getBusinessUnit(),
                     agent.getMrpType(),
@@ -93,9 +100,6 @@ public class AgentScheduleExecutor implements Runnable {
             );
 
             String k = c.getKey();
-
-            InterfaceAgentOptions agentOptions;
-            agentOptions = agent.getAgentOptions().interfaceAgentOptions;
 
             AgentETLScheduler processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
 
@@ -131,7 +135,7 @@ public class AgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getDelay(),
                                 TimeUnit.MINUTES));
             } catch (ParseException e) {
-                logger.error(e);
+                logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
                 return;
             }
         }

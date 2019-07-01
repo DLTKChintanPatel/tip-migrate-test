@@ -1,4 +1,4 @@
-// LINT_TAG 977003674F9EE7ACEDB460080E6F8640FC1D6D18F4D14C88114DA391BC7532EB
+// LINT_TAG F08F93C06C7121C786E7EBF2AEBE20E43CFB05E02C81FF034F09D9798BAF30BB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4959,8 +4959,8 @@ public class InspectionService {
         
         StringBuilder missingCriteria = new StringBuilder();
         
-        Map<String, IpCriteria> specificCriteriaDataMap = new HashMap();
-        IpCriteria specificCriteriaData;
+        Map<String, IpCriteriaHist> specificCriteriaDataMap = new HashMap();
+        IpCriteriaHist specificCriteriaData;
         Long critSn;
                 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
@@ -4998,11 +4998,11 @@ public class InspectionService {
             }
             critRequest.setBusinessUnit(request.getBusinessUnit());
             
-            critList = inspectionDAO.getSpecificCriteriaList(critRequest, businessUnits, false);
+            critList = inspectionDAO.getSpecificCriteriaForImport(critRequest, businessUnits);
             
-            if(!isNull(critList.getIpCriteriaList()) &&  critList.getIpCriteriaList().size() > 0){
-                if (critList.getIpCriteriaList().size() == 1) {
-                    specificCriteriaData = critList.getIpCriteriaList().get(0);
+            if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
+                if (critList.getIpCriteriaHistList().size() == 1) {
+                    specificCriteriaData = critList.getIpCriteriaHistList().get(0);
                     specificCriteriaDataMap.put(measurementData.getCritCode(), specificCriteriaData);
                 }
             } else {
@@ -5028,22 +5028,21 @@ public class InspectionService {
             
             IpResult ipResult = null;
             
-                critSn = specificCriteriaDataMap.get(measurementData.getCritCode()).getCritSn();
-                ipResult = inspectionDAO.getIpResult(request.getBusinessUnit(), ipRecord.getIpsn(), measurementData.getCritCode(), critSn);
+            critSn = specificCriteriaDataMap.get(measurementData.getCritCode()).getCritSn();
+            ipResult = inspectionDAO.getIpResult(request.getBusinessUnit(), ipRecord.getIpsn(), measurementData.getCritCode(), critSn, "S");
             
             if (ipResult != null) {
-                ipCriteriaData.setIsNewCriteriaRow(false);
+                BeanUtils.copyProperties(ipCriteriaData, ipResult);
             } else {
                 //we need to add the criteria to the inspection
                 specificCriteriaData = specificCriteriaDataMap.get(measurementData.getCritCode());
                 InsertCommonCriteriaRequestDTO insertCriteriaRequest = new InsertCommonCriteriaRequestDTO();
-                InspectionSaveCritDTO insertCriteriaData = new InspectionSaveCritDTO();
-                
+                                
                 insertCriteriaRequest.setIpsn(ipRecord.getIpsn());
                 insertCriteriaRequest.setLotQty(ipRecord.getLotQty());
                 insertCriteriaRequest.setSerialNumbers(inspectionData.getSerialNumbers());
                 
-                BeanUtils.copyProperties(insertCriteriaData, specificCriteriaData);
+                BeanUtils.copyProperties(ipCriteriaData, specificCriteriaData);
                 
                 IpMaster ipMaster = inspectionDAO.getIpMasterRecord(ipRecord.getPartNumber(), ipRecord.getOperationCode(), ipRecord.getBusinessUnit());
                 String currentLevel = this.getCurrentLevel(null, specificCriteriaData.getPlanCode(), request.getBusinessUnit(), ipMaster, ipSetup);
@@ -5052,25 +5051,45 @@ public class InspectionService {
                 BigDecimal sampleSize = this.getSampleSizeByCalulation(null, specificCriteriaData.getPlanCode(), currentLevel, inspectLevel, 
                         specificCriteriaData.getAql(), request.getBusinessUnit(), specificCriteriaData.getPercentQty(), 
                         specificCriteriaData.getMeasurementType(), ipRecord.getLotQty());
-                insertCriteriaData.setSampleSize(sampleSize.longValue());
-                insertCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
-                insertCriteriaData.setCritType("S");
-                insertCriteriaData.setCritSN(critSn);
+                ipCriteriaData.setSampleSize(sampleSize.longValue());
+                ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
+                ipCriteriaData.setCritType("S");
+                ipCriteriaData.setCritSN(critSn);
+                ipCriteriaData.setResultAttachmentGrp(0L);
+                ipCriteriaData.setFaiComplete("F");
+                ipCriteriaData.setBusinessUnit(request.getBusinessUnit());
+                ipCriteriaData.setRevision(1L);
                 
-                insertCriteriaRequest.setIpCrit(insertCriteriaData);
+                insertCriteriaRequest.setIpCrit(ipCriteriaData);
                 
                 this.insertCommonCriteria(insertCriteriaRequest);
                                 
-            }      
+            } 
             
-            ipCriteriaData.setCritSN(critSn);
-            ipCriteriaData.setCritType("S");
+            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
+                ipCriteriaData.setMeasurementType(specificCriteriaDataMap.get(measurementData.getCritCode()).getMeasurementType());
+            }
+            
+            IpNumResult ipNumResultRequest = new IpNumResult();
+            IpNumResult ipNumResultData = new IpNumResult();
+            
+            ipNumResultRequest.setIpsn(ipRecord.getIpsn());
+            ipNumResultRequest.setCritCode(measurementData.getCritCode());
+            ipNumResultRequest.setCritSn(critSn);
+            if ( !isNullorEmpty(measurementData.getSerialNumber())) {
+                ipNumResultRequest.setSerialNum(measurementData.getSerialNumber());
+            }
+            if ( !isNullorEmpty(ipCriteriaData.getMeasurementType())) {
+                ipNumResultRequest.setMeasurementType(ipCriteriaData.getMeasurementType());
+            }
+            ipNumResultRequest.setBusinessUnit(request.getBusinessUnit());
+            
+            ipNumResultData = inspectionDAO.getIpNumResultForImport(ipNumResultRequest);
+            
+            BeanUtils.copyProperties(ipCriteriaData, ipNumResultData);            
+            
             ipCriteriaData.setLoginID(request.getLoginId());
-            ipCriteriaData.setBusinessUnit(request.getBusinessUnit());
-            ipCriteriaData.setOriginatingBusinessUnit(request.getBusinessUnit());
             ipCriteriaData.setWhoModified(request.getLoginId());
-            
-            ipCriteriaData.setCritCode(measurementData.getCritCode());
             
             if ( !isNullorEmpty(measurementData.getSerialNumber())) {
                 ipCriteriaData.setSerialNumber(measurementData.getSerialNumber());
@@ -5078,10 +5097,6 @@ public class InspectionService {
             
             ipCriteriaData.setPassQty(measurementData.getPassQty());
             ipCriteriaData.setFailQty(measurementData.getFailQty());
-            
-            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
-                ipCriteriaData.setMeasurementType(specificCriteriaDataMap.get(measurementData.getCritCode()).getMeasurementType());
-            }
             
             if ("PASS".equals(measurementData.getAttribute())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnPass());
