@@ -2959,10 +2959,17 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("llOrder", llOrder));
         cr.add(Restrictions.eq("llPartNumber", llPartNumber));
         cr.add(Restrictions.eq("llPnRev", llPnRev));
-        cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
+
+        if (llRefDesignator == null) {
+            cr.add(Restrictions.isNull("llRefDesignator"));
+        } else {
+            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
+        }
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         if (hostItemId != null) {
-            cr.add(Restrictions.eq("hostItemId", hostItemId));
+            cr.add(Restrictions.eq("hostItemid", hostItemId));
         }
 
         SnBomLower snBomLower = (SnBomLower) cr.uniqueResult();
