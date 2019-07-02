@@ -13,7 +13,7 @@ public class StgBomLower extends StgBase {
     private String transType;
     private String llPartNumber;
     private String llPartRev;
-    private Long llQuantity;
+    private BigDecimal llQuantity;
     private String llCustCode;
     private String llRefDesignator;
     private String traceBySerialNumber;
@@ -108,11 +108,11 @@ public class StgBomLower extends StgBase {
         this.llPartRev = llPartRev;
     }
 
-    public Long getLlQuantity() {
+    public BigDecimal getLlQuantity() {
         return llQuantity;
     }
 
-    public void setLlQuantity(Long llQuantity) {
+    public void setLlQuantity(BigDecimal llQuantity) {
         this.llQuantity = llQuantity;
     }
 

@@ -31,7 +31,7 @@
     <property name="llPartRev" type="string">
       <column name="LL_PART_REV" length="6"/>
     </property>
-    <property name="llQuantity" type="java.lang.Long">
+    <property name="llQuantity" type="big_decimal">
       <column name="LL_QUANTITY" precision="14" scale="4"/>
     </property>
     <property name="llCustCode" type="string">

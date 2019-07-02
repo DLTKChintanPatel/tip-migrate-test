@@ -252,7 +252,7 @@ public class StgBomDAO {
         stgBomLower.setLlPartNumber((String) queryResult[13]);
         stgBomLower.setLlPartRev((String) queryResult[15]);
         stgBomLower.setLlComponentFindNumber(queryResult[16] == null ? null: queryResult[16].toString());
-        stgBomLower.setLlQuantity(stgBomLower.convertBigDecimalToLong(queryResult[18]));
+        stgBomLower.setLlQuantity(queryResult[18] == null ? null: (BigDecimal) queryResult[16]);
         String llComments = (String) queryResult[19];
         stgBomLower.setLlComponentReleaseDate((Date) queryResult[20]);
         stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
