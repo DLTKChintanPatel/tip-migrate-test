@@ -6,9 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -49,6 +47,9 @@ public class StgBomDAO {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private ItemDAO itemDAO;
 
     @Autowired
     private MemosDAO memosDAO;
@@ -283,5 +284,22 @@ public class StgBomDAO {
         }
 
         return stgBomLower;
+    }
+
+    public SnBomLower setLowerBomValueFromItemMaster(SnBomLower snBomLower, String partNumber, String businessUnit) {
+        GItemMaster itemMasterForBom = itemDAO.getItemMaster(partNumber, businessUnit);
+
+        snBomLower.setCustomerReportable(itemMasterForBom.getCustomerReportable());
+        snBomLower.setLineReplaceableUnit(itemMasterForBom.getLineReplaceableUnit());
+        snBomLower.setTraceBySerialNumber(itemMasterForBom.getTraceBySerialNumber());
+        snBomLower.setTraceByLotCode(itemMasterForBom.getTraceByLotCode());
+        snBomLower.setTraceByDateCode(itemMasterForBom.getTraceByDateCode());
+        snBomLower.setTraceByReceiverNumber(itemMasterForBom.getTraceByReceiverNumber());
+        snBomLower.setTraceByHeatCode(itemMasterForBom.getTraceByHeatCode());
+        snBomLower.setTraceByTraceCode(itemMasterForBom.getTraceByTraceCode());
+        snBomLower.setTraceByWorkOrder(itemMasterForBom.getTraceByWorkOrder());
+        snBomLower.setTraceByUid(itemMasterForBom.getTraceByUid());
+
+        return snBomLower;
     }
 }

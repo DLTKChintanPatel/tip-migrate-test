@@ -444,19 +444,7 @@ public class InterfaceToTipQaDAO {
 
                         if (shouldUpdateSnLower) {
 
-                            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), stgBomlower.getBusinessUnit());
-
-
-                            snBomLower.setCustomerReportable(itemMasterForBom.getCustomerReportable());
-                            snBomLower.setLineReplaceableUnit(itemMasterForBom.getLineReplaceableUnit());
-                            snBomLower.setTraceBySerialNumber(itemMasterForBom.getTraceBySerialNumber());
-                            snBomLower.setTraceByLotCode(itemMasterForBom.getTraceByLotCode());
-                            snBomLower.setTraceByDateCode(itemMasterForBom.getTraceByDateCode());
-                            snBomLower.setTraceByReceiverNumber(itemMasterForBom.getTraceByReceiverNumber());
-                            snBomLower.setTraceByHeatCode(itemMasterForBom.getTraceByHeatCode());
-                            snBomLower.setTraceByTraceCode(itemMasterForBom.getTraceByTraceCode());
-                            snBomLower.setTraceByWorkOrder(itemMasterForBom.getTraceByWorkOrder());
-                            snBomLower.setTraceByUid(itemMasterForBom.getTraceByUid());
+                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, stgBomlower.getLlPartNumber(), businessUnit);
                             snBomLower.setLlUlsn(snBomUpper.getUlsn());
                             snBomLower.setUlRev(snBomUpper.getUlRev());
                             snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
