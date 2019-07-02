@@ -1,4 +1,4 @@
-// LINT_TAG 30196B5D78502DC4F5ECD586528A95017C5700CBD4D2D918E93FFEC3CCFCD2A4
+// LINT_TAG 745E8E2BD7ADF8B288C802E9D1A355369DFF26DAF5C3E1D559923363A221233F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 request.getMrpType(), request.getAgentType());
 
 
-        if (!("Active".equals(agentInfo.getAgentStatus()))) {
+        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
             response = processAgent(request, agentInfo);
         }
 
@@ -56,6 +56,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         Boolean response = false;
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+            case BOM:
+                response = processAgentBom(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             case COMMODITY:
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
@@ -97,6 +100,23 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         return response;
     }
 
+    private Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentBom(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface staging to TipQa");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
     private Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
@@ -114,7 +134,8 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
 
         return response;
     }
-private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+
+    private Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;

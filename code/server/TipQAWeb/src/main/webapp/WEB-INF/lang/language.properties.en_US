@@ -7249,7 +7249,6 @@ CUSTOMER_DUE_DATE=Customer Due Date
 SHOW_TREE_VIEW=Show Tree View
 NCTYPE_APPLIES_TO_MASS_PROCESS=Allow Mass Process from Status NEW or WCL
 DATE_IS_BEFORE=Is before
-ERROR_ENCOUNTERED=Error encountered.
 SPECIFICATION_REVISION=Specification Revision
 IP_TYPE_PARAMETERS=IP Type Parameters
 INVOKE_LL_TRACEABILITY_CONTROL_IN_CM=Invoke Lower Level Traceability Control in Configuration Management
@@ -8008,3 +8007,5 @@ FAIL = Fail
 MANUFACTURER_PART_NUMBER=Manufacturer Part Number
 PERCENT_OF_WEIGHTED_SCORE=% of Weighted Score
 AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION = Audit must be approved prior to completion
+
+ERROR_ENCOUNTERED= Error encountered on the server side. Please contact your TIPQA administrator.

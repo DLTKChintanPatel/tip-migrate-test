@@ -1865,7 +1865,7 @@ public class GageAndToolService {
                     String stockRoom = gtMaster.getStockRoom();
 
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
-                    Date newDueDate =  isNull(request.getSupplierScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getSupplierScreenInfo().getDateOfExpectedReturn();
+                    Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnitList, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){

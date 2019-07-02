@@ -322,9 +322,10 @@ public class ToolDAO extends BaseDAO {
         query.setParameter("GTYPE", toolType);
         query.setParameter("STOCK_ROOM", stockRoom);
         query.setParameter("BU", businessUnit);
-        BigDecimal count = (BigDecimal) query.uniqueResult();
+//        BigDecimal count = (BigDecimal) query.uniqueResult();
+        long result = ((Number) query.uniqueResult()).longValue();
         
-        return (count.intValue() > 0);
+        return (result > 0);
     }
     
     public List<GtPreventMaintenance> getGtPMs(String toolNum, String businessUnit, String intervalType, String pmType) {

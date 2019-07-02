@@ -1,3 +1,4 @@
+// LINT_TAG 5505C6E941749F2C4868C06DB21A51C65E3E0E3DCBBC2A50E6BD53D2C41A4CDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,7 +101,6 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     }
     
     public List<SupplierStatusDTO> getStatusBySupplier(String supplier, String siteCode, String businessUnit, List<String> businessUnits){
-        
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT SC.V_NUMBER, ");
         sql.append(" SC.C_DATETIME, ");

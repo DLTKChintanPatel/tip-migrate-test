@@ -1,4 +1,4 @@
-// LINT_TAG 3A595E04B2C75D95F4376FD29B83C201EC9072ACAD350AFBBC82E6B79735EEA1
+// LINT_TAG A310DFB38A61865D76408A13DD3495663B52906F83E405299834FB67BAA99B5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,18 +53,18 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
 
         // TODO check if this condition is still valid
-        if (!("Active".equals(agentInfo.getAgentStatus()))) {
+        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
             //processAgentService.processAgentSchedule(request, agentInfo);
             //response = true;
 
 //            response = processAgentService.processAgentRunOnce(request, agentInfo);
             GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            status.setAgentStatus("RunOnce"); // TODO create enum for agent status types
+            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
             agentStatusDAO.update(status);
             response = processAgent(request, agentInfo);
 
             if (response) {
-                status.setAgentStatus("Stopped"); // TODO create enum for agent status types
+                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
                 agentStatusDAO.update(status);
             }
         }
@@ -75,11 +75,12 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     @Override
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-        status.setAgentStatus("Running"); // TODO create enum for agent status types
+        status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
         InterfaceAgentOptions agentOptions;
         agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
-        long l = agentInfo.getNextStartTime().getTime();
+        //todo fix null pointer exception
+        /*long l = agentInfo.getNextStartTime().getTime();
         switch (agentOptions.scheduleType) {
             case "Minutes":
                 status.setNextStartTime(
@@ -100,11 +101,14 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
         }
 
-        agentStatusDAO.update(status);
+        agentStatusDAO.update(status);*/
         Boolean response = false;
         //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+            case BOM:
+                response = processAgentBom(agentInfo);
+                break;
             case COMMODITY:
                 response = processAgentCommodity(agentInfo);
                 break;
@@ -150,6 +154,22 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
 
+    private Boolean processAgentBom(AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface to staging");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentBom Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+    
     private Boolean processAgentCommodity(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;

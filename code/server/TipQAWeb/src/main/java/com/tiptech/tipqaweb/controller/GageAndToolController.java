@@ -694,7 +694,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutByEmployeeResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -710,7 +710,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutToSupResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -726,7 +726,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutToCustResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -742,7 +742,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutToTransResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

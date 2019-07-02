@@ -1,4 +1,4 @@
-// LINT_TAG F3B4BAC3A1C9FB7CE0671183958E4C12A08CAD2364F1CD12F35A4A4A76D8DC29
+// LINT_TAG 5163DAA9CF18719E359587BFDEBA2F7A148FDAA8828E4DBAB6FCCDC5CF8354EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,7 @@ public class TipQaAgentScheduleExecutor implements Runnable {
             InterfaceAgentOptions agentOptions;
             agentOptions = agent.getAgentOptions().interfaceAgentOptions;
 
-            if (!"Active".equals(agent.getAgentStatus())){
+            if (!EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agent.getAgentStatus())){
                 continue;
             }
 

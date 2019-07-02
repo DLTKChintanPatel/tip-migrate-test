@@ -1,4 +1,4 @@
-// LINT_TAG 6742E8C1D522818456F5D2388B48077EA5199A81C1E086BDFCE1A1761FFE7423
+// LINT_TAG EC5DDC7A3F8AD7457BCEFAA9E4C2FD346D66EE870F077EC7408EBC2E97D6CABF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.sun.org.apache.xpath.internal.operations.Bool;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
@@ -44,7 +47,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import java.io.IOException;
+
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.Clob;
@@ -68,6 +71,10 @@ public class InterfaceOracleToTipQaDAO {
 
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private StgBomDAO stgBomDAO;
+
 
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
@@ -114,6 +121,8 @@ public class InterfaceOracleToTipQaDAO {
     @Autowired
     private StgOperationDAO stgOperationDAO;
 
+
+
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
 
@@ -124,6 +133,33 @@ public class InterfaceOracleToTipQaDAO {
                 logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
             }
         }
+    }
+
+    public Boolean isViewPresent(SessionFactory sessionFactoryORA, String viewName) {
+        Session session = sessionFactoryORA.openSession();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * FROM user_views ");
+        sql.append("WHERE view_name = :viewName ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("viewName", viewName);
+        
+        List<Object[]> viewList = query.list();
+
+        Boolean isPresent = true;
+        if (viewList.size() == 0) {
+            isPresent = false;
+        }
+        session.close();
+        return isPresent;
+    }
+
+    public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
+        if (!isNull(lastRan)) {
+            sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");  
+        }
+        return sql;
     }
 
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
@@ -180,6 +216,154 @@ public class InterfaceOracleToTipQaDAO {
     @PreDestroy
     public void destroy() {
         HostConnectionUtils.destroyConnectionFactories();
+    }
+
+    public Boolean processAgentBom(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        StgBomUpper lastStgUpperProcessed = new StgBomUpper();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
+            lastRan = hostDateObj.getDateModified();
+
+
+            if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Attachment Organization Codes' is empty");
+                return false;
+            }
+
+            Date currentDate = null;
+
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_V");
+                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_DV");
+
+                    Boolean isRedesViewPresent = false;
+                    Boolean isRedesDeletionViewPresent = false;
+
+                    if (agentOptions.explodeBOM) {
+                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_V");
+                        isRedesDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_DV");
+                    }
+
+                    if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
+                        String viewName = !isMainViewPresent ? "TIPQA_MBOM_V" : "TIPQA_MBOM_RDES_V";
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing");
+                        session.close();
+                        return false;
+                    }
+
+                    if (!isDeletionViewPresent || (agentOptions.explodeBOM && !isRedesDeletionViewPresent)) {
+                        String viewName = isDeletionViewPresent ? "TIPQA_MBOM_DV" : "TIPQA_MBOM_RDES_DV";
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "BOM Deletion View: " + viewName + " is missing");
+                    }
+
+                    StringBuilder sql = new StringBuilder(1024);
+                    sql.append("SELECT * FROM ( ");
+
+                    sql.append(" SELECT * from TIPQA_MBOM_V ");
+                    sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                    sql = appendLastRun(sql, lastRan);
+
+                    if (isDeletionViewPresent) {
+                        sql.append(" UNION SELECT * from TIPQA_MBOM_DV ");
+                        sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                        sql = appendLastRun(sql, lastRan);
+
+                    }
+
+                    if (agentOptions.explodeBOM) {
+                        sql.append(" UNION SELECT * from TIPQA_MBOM_RDES_V ");
+                        sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                        sql = appendLastRun(sql, lastRan);
+
+                        if (isRedesDeletionViewPresent) {
+                            sql.append(" UNION SELECT * from TIPQA_MBOM_RDES_DV ");
+                            sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                            sql = appendLastRun(sql, lastRan);
+                        }
+                    }
+                    sql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
+
+                    Date hostRecordDate = null;
+
+                    List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+
+                    query.setParameterList("orgIds", orgIds);
+
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostBomList = query.list();
+                    for (Object[] queryResult : hostBomList) {
+
+                        hostRecordDate = (Date) queryResult[0];
+                        String transType = queryResult[1] == null ? null: queryResult[1].toString();
+                        String typeRecord = queryResult[2].toString();
+
+                        StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo);
+                        stgBomUpper.setTransType(transType);
+                        stgBomUpper.setHostLastModifiedDate(hostRecordDate);
+
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber());
+
+                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord) && "A".equals(transType));
+
+                        Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
+                                && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
+                                && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
+                                && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
+
+
+                        if (shouldInsertUpper && !isAlreadyInserted) {
+                            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo);
+                            lastStgUpperProcessed = stgBomUpper;
+                        }
+
+
+                        StgBomLower stgBomLower = stgBomDAO.getStgBomLower(queryResult, agentInfo);
+                        stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
+                        stgBomLower.setTransType(transType);
+
+                        Boolean shouldSkipLower = "BILL".equals(typeRecord);
+
+                        if (!shouldSkipLower) {
+                            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo);
+                        }
+
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage());
+        }
+        return response;
     }
 
     public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId)
@@ -693,7 +877,7 @@ public class InterfaceOracleToTipQaDAO {
         sql.append(viewName);
         sql.append(" where ( upper(ORG_ID) in :operatingUnits or  upper(ORG_ID) is NULL ) ");
         if(!isNull(lastRan)) {
-            sql.append("and (LAST_UPDATE_DATE > :lastRan or LAST_UPDATE_DATE_SETS > :lastRan) ");
+            sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
         }
         if(flag) {
             if ("T".equals(gBusinessUnit.getOraPurchaseSupplierOnly())) {
@@ -713,19 +897,14 @@ public class InterfaceOracleToTipQaDAO {
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-
-            if (agentOptions.attachmentOrganization.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor filter 'attachmentOrganization' is empty");
-                return false;
-            }
-
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
             lastRan = hostDateObj.getDateModified();
 
             Date hostRecordDate = null;
             Date currentDate = null;
+
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -777,9 +956,6 @@ public class InterfaceOracleToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
-                        //if (hostRecordDateSets.after(currentDate)) {
-                        //    currentDate = hostRecordDateSets;
-                        //}
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -790,10 +966,8 @@ public class InterfaceOracleToTipQaDAO {
 
 
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITES");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
             lastRan = hostDateObj.getDateModified();
-
-
             hostRecordDate = null;
             currentDate = null;
 
@@ -801,6 +975,9 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    query.setParameterList("operatingUnits" ,operatingUnits);
+
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -812,6 +989,7 @@ public class InterfaceOracleToTipQaDAO {
                         hostRecordDate = (Date) queryResult[2];
                         Date endDateActive= (Date) queryResult[20];
                         StgVendorSites vendorSites = new StgVendorSites();
+                        BigDecimal vendorSiteId = (BigDecimal) queryResult[5];
                         vendorSites.setTransType("A");
                         vendorSites.setvNumber((String) queryResult[3]);
                         vendorSites.setSiteCode((String) queryResult[6]);
@@ -828,6 +1006,8 @@ public class InterfaceOracleToTipQaDAO {
                         vendorSites.setFax((String) queryResult[17]);
                         vendorSites.setWww((String) queryResult[18]);
                         vendorSites.setUseForReports("F");
+                        vendorSites.setHostSiteId(vendorSiteId.toString());
+
                         vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
                         vendorSites.setTransType("A");
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
@@ -848,12 +1028,56 @@ public class InterfaceOracleToTipQaDAO {
             }
 
             lastRan = null;
-            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITES");
+            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE_CONTACT");
             lastRan = hostDateObj.getDateModified();
 
-            /*
-                @TODO vendor_contact
-             */
+            hostRecordDate = null;
+            currentDate = null;
+
+            if(!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
+                    operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
+                    query.setParameterList("operatingUnits" ,operatingUnits);
+
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    currentDate = lastRan;
+                    List<Object[]> hostVendorSitesContacts = query.list();
+                    for(Object[] queryResult : hostVendorSitesContacts) {
+                        hostRecordDate = (Date) queryResult[8];
+                        BigDecimal vendorSiteId = (BigDecimal) queryResult[0];
+                        String vNumber = (String) queryResult[2];
+                        String siteCode = (String) queryResult[3];
+
+                        StgVendorSites vendorSites = stgVendorDAO.getVendorSite(vNumber, siteCode, vendorSiteId.toString());
+                        if(isNull(vendorSites)) {
+                            continue;
+                        }
+                        String contactName = isNull(queryResult[4]) ? null : queryResult[4].toString();
+                        String contactPhone = isNull(queryResult[5]) ? null : queryResult[5].toString();
+                        String contactEmail = isNull(queryResult[6]) ? null : queryResult[6].toString();
+                        vendorSites.setContact1(contactName);
+                        vendorSites.setContact2(contactName);
+                        vendorSites.setContact1Phone(contactPhone);
+                        vendorSites.setContact2Phone(contactPhone);
+                        vendorSites.setContact1Email(contactEmail);
+                        vendorSites.setContact2Email(contactEmail);
+
+                        response = stgVendorDAO.saveVendorSites(vendorSites, false,logId, agentInfo);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
 
 
         } catch (Exception e) {

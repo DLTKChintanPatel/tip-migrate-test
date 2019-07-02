@@ -1729,7 +1729,9 @@ public class DMDocumentService {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }
         
-        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(userInfo.getBusinessUnit(), dmTypesToView, qOptions);
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        
+        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions);
         
         // Get set of those which are ONLY view
         Set<String> dmTypesAvailableToViewOnly = new HashSet<>();
