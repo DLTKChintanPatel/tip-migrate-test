@@ -25,6 +25,8 @@ class DataService {
         this.childIndex = 0;
         this.woListState = {};
         this.ncData = {};
+        this.uiLayoutCache = {};
+        this.customElementIdCache = {};
         this.caReturning = false;
         this.hasLangObj = false;
 
@@ -113,6 +115,7 @@ class DataService {
                 }
                 this.mruMapLoaded = true;
             } else {
+                this.mruMapLoaded = true;
                 return new Map();
             }
         });
@@ -4197,7 +4200,19 @@ class DataService {
     }
 
     getAllCustomElements(params) {
-        return this.doPut('dataCapture/getAllElements', params);
+        let key = JSON.stringify(params);
+        if (this.customElementIdCache[key]) {
+            return new Promise((resolve, reject) => {
+                resolve(this.customElementIdCache[key]);
+            });
+        } else {
+            return this.doPut('dataCapture/getAllElements', params).then(result => {
+                if (!result.data.message) {
+                    this.customElementIdCache[key] = result;
+                }
+                return result;
+            });
+        }
     }
 
     updateRecordsToElementsRelation(params) {
