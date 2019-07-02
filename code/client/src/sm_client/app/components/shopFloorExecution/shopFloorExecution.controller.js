@@ -1,4 +1,4 @@
-// LINT_TAG 180E60CD8A4F3EDD643B9A701BAD1D06D7B0A4E769BAD199986915C9969ABDC0
+// LINT_TAG BE085B86BB4A18E8BA6FBF4E581D08438DD0B838A71D9F505B48F2B247662C8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -524,7 +524,7 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case 'PLN':
                     params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = '811';
+                    tempCondition.columnValue = '832';
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
                     if ('SFE_WO' !== curType) {
@@ -534,7 +534,7 @@ class ShopFloorExecutionController extends ComponentController {
 
                 case 'PLR':
                     params.queryType = 'SFE_WO';
-                    tempCondition.columnValue = '812';
+                    tempCondition.columnValue = '833';
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
                     if ('SFE_WO' !== curType) {
@@ -2370,7 +2370,7 @@ class ShopFloorExecutionController extends ComponentController {
         //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         showFirstPane('ShopFloorSplitter');
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
-        if (dataGrid) {
+        if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
             dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
             dataGrid.refresh();
         }
