@@ -1,4 +1,4 @@
-// LINT_TAG F0B6712F25DF66200DDD928639C67D82B79E2A8D86D13438FF0BC074C259D4D
+// LINT_TAG C9AECCBCF468C290FEB80B8C4908755B280F085261360BE867C3F9A4CE288526
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -416,7 +416,7 @@ class gtTypeDomain {
             "calculateToolUsage":         "F",
             "calDueOnRecalcStatus":       "F",
             "promptPasswd":               "F",
-            "toolNumPrefix":              "F",
+            "toolNumPrefix":              "",
             "toolNumbersEntered":         "F",
             "traceCodeValidate":          "O",
             "transOutCaldue":             "N",
@@ -498,6 +498,7 @@ class gtTypeDomain {
         this.editedGTType = {};
         this.edited = false;
         this.saveDataDisable = true;
+        this.createNewDisable = false;
     }
     //used to set message on save
     setEditedGTType(param, value) {
@@ -508,6 +509,7 @@ class gtTypeDomain {
 
     setRecordEdited() {
         this.saveDataDisable = false;
+        this.createNewDisable = true;
     }
 
     setGTTypeAndEditedType(param, value) {

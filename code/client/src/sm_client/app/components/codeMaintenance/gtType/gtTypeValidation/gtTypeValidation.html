@@ -33,7 +33,7 @@
                                 <label>{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-xs-3">
-                                <select class="form-control" ng-model="vm.domain.gtType.woValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                <select class="form-control" ng-model="vm.domain.gtType.woValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-options="item for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
@@ -44,7 +44,7 @@
                                 <label>{{vm.vari[0].ISSUED_TO_LOCATION}}</label>
                             </div>
                             <div class="col-xs-3">
-                                <select class="form-control" ng-model="vm.domain.gtType.categoryValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                <select class="form-control" ng-model="vm.domain.gtType.categoryValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-options="item for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
@@ -55,7 +55,7 @@
                                 <label>{{vm.vari[0].CONTRACT}}</label>
                             </div>
                             <div class="col-xs-3">
-                                <select class="form-control" ng-model="vm.domain.gtType.contractValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                <select class="form-control" ng-model="vm.domain.gtType.contractValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-options="item for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
@@ -66,7 +66,7 @@
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}} </label>
                             </div>
                             <div class="col-xs-3">
-                                <select class="form-control" ng-model="vm.domain.gtType.defaultStockRoom" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                <select class="form-control" ng-model="vm.domain.gtType.defaultStockRoom" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-options="item for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
@@ -83,7 +83,7 @@
                                 <label>{{vm.vari[0].PO_NUMBER}} </label>
                             </div>
                             <div class="col-xs-3">
-                                <select class="form-control" ng-model="vm.domain.gtType.poValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                <select class="form-control" ng-model="vm.domain.gtType.poValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-options="item for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
@@ -94,7 +94,7 @@
                                 <label>{{vm.vari[0].EMPLOYEE}}</label>
                             </div>
                             <div class="col-xs-3">
-                                <select class="form-control" ng-model="vm.domain.gtType.employeeValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                <select class="form-control" ng-model="vm.domain.gtType.employeeValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-options="item for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
@@ -137,7 +137,7 @@
                         <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_INSPECTION_DUE}}</label>
                         <div class="col-xs-1">
                             <input type="checkbox" id="inpectiosDue" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueMaint" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueMaint" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" />
                         </div>
                     </fieldset>
@@ -152,7 +152,7 @@
                                 <div class="col-xs-1">
 
                                     <input type="checkbox" id="calibrationStarted" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalStartdate" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalStartdate" ng-disabled="vm.domain.screenIsViewOnly"
                                         ng-change="vm.domain.setRecordEdited()" />
                                 </div>
                             </div>
@@ -160,7 +160,7 @@
                                 <label>{{vm.vari[0].DATE_CALIBRATION_DUE}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockCalDueRslt" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueRslt" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueRslt" ng-disabled="vm.domain.screenIsViewOnly"
                                         ng-change="vm.domain.setRecordEdited()" />
                                 </div>
                             </div>
@@ -168,7 +168,7 @@
                                 <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockNextCalDate" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockNextCalDate" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockNextCalDate" ng-disabled="vm.domain.screenIsViewOnly"
                                         ng-change="vm.domain.setRecordEdited()" />
                                 </div>
                             </div>
@@ -183,7 +183,7 @@
                                 <label>{{vm.vari[0].DATE_CALIBRATION_COMPLETED}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockInDateCompleted" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockInDateCompleted" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockInDateCompleted" ng-disabled="vm.domain.screenIsViewOnly"
                                         ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
                                 </div>
                             </div>
@@ -191,7 +191,7 @@
                                 <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockCalDueInSup" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueInSup" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueInSup" ng-disabled="vm.domain.screenIsViewOnly"
                                         ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
                                 </div>
                             </div>
@@ -207,14 +207,14 @@
             <form class="form-inline" style="margin-top: 5px" >
                 <fieldset class="scheduler-border">
                     <div class="row">
-                        <select class="form-control" ng-model="vm.domain.gtType.calDueReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                        <select class="form-control" ng-model="vm.domain.gtType.calDueReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
                         <label>{{vm.vari[0].REQUIRED_DATE_NEXT_CALIBRATION_DUE}}</label>
                     </div>
                     <div class="row">
-                        <select class="form-control" ng-model="vm.domain.gtType.certificateReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                        <select class="form-control" ng-model="vm.domain.gtType.certificateReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
@@ -222,7 +222,7 @@
                     </div>
                     <div class="row">
                         <input type="checkbox" id="rrEmployeeField" class="ng-pristine ng-untouched ng-valid ng-empty"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.employeeValidateTrans" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.employeeValidateTrans" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-change="vm.domain.setRecordEdited()" />
 
                         <label>{{vm.vari[0].REQUIRE_REQUESTING_EMPLOYEE_FIELD}} </label>
@@ -230,36 +230,36 @@
                     <div class="row">
                         <div class="form-group">
                             <label> {{vm.vari[0].WARM_IF_TOOL_IS_PART}}</label>
-                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
-                                ng-options="item for item in vm.validationTypes">
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].TO_SUPPLIER}}</label>
-                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitSupplier" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
-                                ng-options="item for item in vm.validationTypes">
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitSupplier" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].TRANSFER_OUT}}</label>
-                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitTransfer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
-                                ng-options="item for item in vm.validationTypes">
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitTransfer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].CUSTOMER_OUT}}</label>
-                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitCustomer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
-                                ng-options="item for item in vm.validationTypes">
+                            <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitCustomer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <br>
                         <div class="form-group">
-                            <select class="form-control" ng-model="vm.domain.gtType.warnDeletingCheckedOut" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
-                                ng-options="item for item in vm.validationTypes">
+                            <select class="form-control" ng-model="vm.domain.gtType.warnDeletingCheckedOut" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
+                                ng-options="item for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                             <label> {{vm.vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT}}</label>
@@ -267,58 +267,58 @@
                     </div>
                     <div class="row">
                         <input type="checkbox" id="allowModDtTaken" class="ng-pristine ng-untouched ng-valid ng-empty"
-                        ng-disabled="vm.isGTTypeModuleViewOnly()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowModDtTaken" 
+                        ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowModDtTaken" 
                             ng-change="vm.domain.setRecordEdited()" />
                         <label> {{vm.vari[0].ALLOW_MODIFICATION_OF_DATE_TAKEN_ON_CHECK}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="allowNullDateOfReturn" class="ng-pristine ng-untouched ng-valid ng-empty"
-                        ng-disabled="vm.isGTTypeModuleViewOnly()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowNullDateOfReturn"
+                        ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowNullDateOfReturn"
                             ng-change="vm.domain.setRecordEdited()" />
                         <label> {{vm.vari[0].ALLOW_DATE_OF_RETURN_SCREENS}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
-                        ng-disabled="vm.isGTTypeModuleViewOnly()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCompleteDate"
+                        ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCompleteDate"
                             ng-change="vm.domain.setRecordEdited()" />
                         <label> {{vm.vari[0].ALLOW_EDIT_OF_DATE_CALIBRATION_COMPLETED}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="promptPasswd" class="ng-pristine ng-untouched ng-valid ng-empty"
-                        ng-disabled="vm.isGTTypeModuleViewOnly()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.promptPasswd"
+                        ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.promptPasswd"
                             ng-change="vm.domain.setRecordEdited()" />
                         <label> {{vm.vari[0].PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER}}</label> 
                     </div>
                     <div class="row">
                         <input type="checkbox" id="toolMfgOnly" class="ng-pristine ng-untouched ng-valid ng-empty"
-                        ng-disabled="vm.isGTTypeModuleViewOnly()" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.toolMfgOnly"
+                        ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.toolMfgOnly"
                             ng-change="vm.domain.setRecordEdited()" />
                         <label> {{vm.vari[0].LIMIT_THE_SUPPLIER_TO_TOOL_MANUFACTURING_SUPPLIERS_ONLY}}</label> 
                     </div>
                         <!-- over 5 -->
                         <!-- The following are not in requirements. -->
-                        <!-- <div class="form-group">
-                            <label> {{vm.vari[0].ALLOW_EDIT_OF_PROJECT}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="editProject" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editProject"
-                                    ng-change="vm.activateSprEdit(vm.domain.gttype.activateSpr);" />
-                            </div>
+                    <div class="row">
+                        <label> {{vm.vari[0].ALLOW_EDIT_OF_PROJECT}}</label>
+                        <div class="col-xs-1">
+                            <input type="checkbox" id="editProject" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editProject"
+                                ng-change="vm.domain.setRecordEdited()" />
                         </div>
-                        <div class="form-group">
-                            <label> {{vm.vari[0].ALLOW_EDIT_OF_CONTACT}}</label>
-                            <div class="col-xs-1">
-                                <input type="checkbox" id="editContract" class="ng-pristine ng-untouched ng-valid ng-empty"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editContract"
-                                    ng-change="vm.allowEdiOfContact(vm.domain.gttype.allowEdiOfContact);" />
-                            </div>
-                        </div> -->
+                    </div>
+                    <div class="row">
+                        <label> {{vm.vari[0].ALLOW_EDIT_OF_CONTACT}}</label>
+                        <div class="col-xs-1">
+                            <input type="checkbox" id="editContract" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editContract"
+                                ng-change="vm.domain.setRecordEdited()" />
+                        </div>
+                    </div>
                         
                         <!-- over2 form-group-->
                     <div class="row">
                         <input type="checkbox" id="useProjectToProgram" class="ng-pristine ng-untouched ng-valid ng-empty"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.useProjectToProgram" ng-disabled="vm.isGTTypeModuleViewOnly()"
-                            ng-change="vm.programCodeRelation(vm.domain.gttype.programCodeRelation);" />
+                            ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.useProjectToProgram" ng-disabled="vm.domain.screenIsViewOnly"
+                            ng-change="vm.domain.setRecordEdited()" />
                         <label> {{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
                     </div>
                 </fieldset>
@@ -333,7 +333,7 @@
                 <form class="form-inline" action="">
                     <div class="form-group">
                         <label> {{vm.vari[0].ASSET_NUMBER}}</label>
-                        <select class="form-control" ng-model="vm.domain.gtType.gageValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                        <select class="form-control" ng-model="vm.domain.gtType.gageValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item for item in vm.validationTypes2">
                             <option value="{{select}}">{{select}}</option>
                         </select>
@@ -341,7 +341,7 @@
                     <br>
                     <div class="form-group">
                         <label> {{vm.vari[0].VALIDATE_NUMBER_OF_TOOL_ENTERED}}</label>
-                        <select class="form-control" ng-model="vm.domain.gtType.toolNumbersEntered" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                        <select class="form-control" ng-model="vm.domain.gtType.toolNumbersEntered" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item for item in vm.nmpOptions">
                             <option value="{{select}}">{{select}}</option>
                         </select>
@@ -349,7 +349,7 @@
                     <br>
                     <div class="form-group">
                         <label> {{vm.vari[0].ALLOW_PARTIAL_TEST_STATION_TRANSACTION}} </label>
-                        <select class="form-control" ng-model="vm.domain.gtType.alwPartialTstStationTrans" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.isGTTypeModuleViewOnly()"
+                        <select class="form-control" ng-model="vm.domain.gtType.alwPartialTstStationTrans" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item for item in vm.nmpOptions">
                             <option value="{{select}}">{{select}}</option>
                         </select>

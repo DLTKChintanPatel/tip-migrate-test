@@ -1,4 +1,4 @@
-// LINT_TAG 9BEDDB8F221944C041B6D20CC868E2B5FDD3E2BFC227FFB335D28EE56417454B
+// LINT_TAG 972967A342A8CC8CB51CC0734FE07522C66F2AB05ED6A3043908A76AEB75AE17
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -264,7 +264,7 @@ class CheckOutTransactionController extends ComponentController {
             this.domain.invalidHeader = false;
         } else {
             if (this.objectIsEmpty(this.domain.requestingEmployee)) {
-                if (this.domain.gtSetup.employeeValidate != this.enums.VALIDATION_TYPE.VALIDATION) {
+                if (this.domain.gtSetup.employeeValidate == this.enums.VALIDATION_TYPE.VALIDATION) {
                     this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
                         this.invalidHeader();
                     }).catch(err => {
@@ -811,10 +811,7 @@ class CheckOutTransactionController extends ComponentController {
     validateCustomerScreenInfo() {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
             return false;
-        } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.outToSupplierInfo.siteCode) {
-            this.showWarningMessage(this.vari[0].PLEASE_ENTER_SITE_CODE);
-            return false;
-        }
+        } 
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
         this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateSentForUI);
         this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDate(this.domain.outToCustomerInfo.shipperAuthDateForUI);
@@ -827,7 +824,7 @@ class CheckOutTransactionController extends ComponentController {
         } else if (!this.domain.outToTransferInfo.newToolType || !this.domain.outToTransferInfo.newStockRoom) {
             this.showWarningMessage(this.vari[0].PLEASE_SELECT_TOOL_TYPE_STOCK_ROOM);
             return false;
-        } else if (this.domain.outToTransferInfo.newStockRoom == this.userData.gtData.stockRoom) {
+        } else if (this.domain.outToTransferInfo.newStockRoom == this.userData.gtData.stockRoom && this.domain.outToTransferInfo.newToolType == this.userData.gtData.gtype ) {
             this.showWarningMessage(this.vari[0].PLEASE_SELECT_DIFFERENT_STOCK_ROOM);
             return false;
         }

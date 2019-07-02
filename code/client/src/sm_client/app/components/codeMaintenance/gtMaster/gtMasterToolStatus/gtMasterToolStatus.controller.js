@@ -1,4 +1,4 @@
-// LINT_TAG 957BE2EB49B58659DDF9CA3D44E142F0CF4F6292E1E0AEB3C1AE11B80AFA49F5
+// LINT_TAG CEA6BCE2A6AA0B60B57FAD9E374BC44A8C91B6F4CA084FD2B31C5EAE6097FC3C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -453,8 +453,9 @@ class GTMasterToolStatusController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
+        self.gttypedomain.gtType.statusValidate = self.lookUpUIElementById.gtStatusCode.validationType;
         //does not seem to have any validations
-        //self.gttypedomain.setRecordEdited();
+        self.gttypedomain.setRecordEdited();
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -503,9 +504,9 @@ class GTMasterToolStatusController extends GTMasterController {
                 "ngChangeEventName":       "gtStatusCodeUpdated",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "statusCodeLogin",

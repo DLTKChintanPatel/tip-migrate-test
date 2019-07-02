@@ -50,6 +50,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                        <span class="required" ng-if="vm.domain.gtSetup.issuedToValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="" name="none" autocomplete="off">
@@ -94,6 +95,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label>{{vm.vari[0].CONTRACT}}</label>
+                        <span class="required" ng-if="vm.domain.gtSetup.contractValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" ng-disabled="vm.domain.gtSetup.editContract == 'F'" name="none" autocomplete="off">
