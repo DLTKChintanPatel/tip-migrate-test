@@ -1,4 +1,4 @@
-// LINT_TAG 46B94A95C0D32696D304807676C203CFDB63A6248BB8B6FB6F164823B90F05F3
+// LINT_TAG D57C2F0E4893AE29C35DFF4739A9F23E3D4B07AA1EB6AAC9116D65057204C7C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -790,6 +790,9 @@ class NonconformanceController extends ComponentController {
                 "ncType":        ncRecord.ncType,
                 "ncTypeRev":     ncRecord.ncTypeRev,
                 "ncWhoResp":     ncRecord.ncWhoResp,
+                //                "operationCode": ncRecord.operationCode,
+                //                "stepOrder":     ncRecord.stepOrder,
+                //                "stepOrderSub":  ncRecord.stepOrderSub,
                 "workCenter":    ncRecord.workCenter,
                 "workOrder":     ncRecord.workOrder,
                 "ncsn":          ncRecord.ncsn,

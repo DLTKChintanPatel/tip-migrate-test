@@ -1,4 +1,4 @@
-// LINT_TAG 593749D736F6CD89A06057DE5B992853A0C458176905631A553466E50F742C5C
+// LINT_TAG 5C2956109FD1ABEF7811BB6743603AF854BF464E73B3C4B327BBE72B2D4D2957
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -308,6 +308,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
                 this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
                 this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
+                //                this.ncRecord.ncCommodity = this.domain.sfeWorkOrder.commodityCode;
+                //                this.ncRecord.ncPartCriticality = this.domain.sfeWorkOrder.partCriticalityCode;
+                //                this.ncRecord.partFamily = this.domain.sfeWorkOrder.partFamily;
+                //                this.ncRecord.mslLevel = this.domain.sfeWorkOrder.moistureSensitivityLevel;
+                //                this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
 
                 this.getWorkOrder();
                 if (this.isSfeLinkedSerializedNc()) {
