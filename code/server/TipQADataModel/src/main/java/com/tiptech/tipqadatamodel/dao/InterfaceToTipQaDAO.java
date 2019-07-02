@@ -387,8 +387,16 @@ public class InterfaceToTipQaDAO {
                             .toArray(String[]::new);
 
                     GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
-                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
-                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
+
+                    if (itemMaster != null) {
+                        snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                        snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
+                    } else {
+                        snBomUpper.setLineReplaceableUnit("F");
+                        snBomUpper.setCustomerReportable("F");
+                    }
+
+
                     BigDecimal previousUlRev = new BigDecimal("1");
 
                     if (newRecord) {

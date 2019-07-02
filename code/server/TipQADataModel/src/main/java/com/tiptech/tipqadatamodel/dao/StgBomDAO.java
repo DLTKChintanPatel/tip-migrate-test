@@ -289,16 +289,30 @@ public class StgBomDAO {
     public SnBomLower setLowerBomValueFromItemMaster(SnBomLower snBomLower, String partNumber, String businessUnit) {
         GItemMaster itemMasterForBom = itemDAO.getItemMaster(partNumber, businessUnit);
 
-        snBomLower.setCustomerReportable(itemMasterForBom.getCustomerReportable());
-        snBomLower.setLineReplaceableUnit(itemMasterForBom.getLineReplaceableUnit());
-        snBomLower.setTraceBySerialNumber(itemMasterForBom.getTraceBySerialNumber());
-        snBomLower.setTraceByLotCode(itemMasterForBom.getTraceByLotCode());
-        snBomLower.setTraceByDateCode(itemMasterForBom.getTraceByDateCode());
-        snBomLower.setTraceByReceiverNumber(itemMasterForBom.getTraceByReceiverNumber());
-        snBomLower.setTraceByHeatCode(itemMasterForBom.getTraceByHeatCode());
-        snBomLower.setTraceByTraceCode(itemMasterForBom.getTraceByTraceCode());
-        snBomLower.setTraceByWorkOrder(itemMasterForBom.getTraceByWorkOrder());
-        snBomLower.setTraceByUid(itemMasterForBom.getTraceByUid());
+        if (itemMasterForBom != null) {
+            snBomLower.setCustomerReportable(itemMasterForBom.getCustomerReportable());
+            snBomLower.setLineReplaceableUnit(itemMasterForBom.getLineReplaceableUnit());
+            snBomLower.setTraceBySerialNumber(itemMasterForBom.getTraceBySerialNumber());
+            snBomLower.setTraceByLotCode(itemMasterForBom.getTraceByLotCode());
+            snBomLower.setTraceByDateCode(itemMasterForBom.getTraceByDateCode());
+            snBomLower.setTraceByReceiverNumber(itemMasterForBom.getTraceByReceiverNumber());
+            snBomLower.setTraceByHeatCode(itemMasterForBom.getTraceByHeatCode());
+            snBomLower.setTraceByTraceCode(itemMasterForBom.getTraceByTraceCode());
+            snBomLower.setTraceByWorkOrder(itemMasterForBom.getTraceByWorkOrder());
+            snBomLower.setTraceByUid(itemMasterForBom.getTraceByUid());
+        } else {
+            String defaultValue = "F";
+            snBomLower.setCustomerReportable(defaultValue);
+            snBomLower.setLineReplaceableUnit(defaultValue);
+            snBomLower.setTraceBySerialNumber(defaultValue);
+            snBomLower.setTraceByLotCode(defaultValue);
+            snBomLower.setTraceByDateCode(defaultValue);
+            snBomLower.setTraceByReceiverNumber(defaultValue);
+            snBomLower.setTraceByHeatCode(defaultValue);
+            snBomLower.setTraceByTraceCode(defaultValue);
+            snBomLower.setTraceByWorkOrder(defaultValue);
+            snBomLower.setTraceByUid(defaultValue);
+        }
 
         return snBomLower;
     }
