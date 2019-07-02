@@ -1,4 +1,4 @@
-// LINT_TAG 2A087089D56D8260D53400C9DB93274863FBD2C6746040FE590B8E3E8BCAE82A
+// LINT_TAG 5C4D76347DB9E9AD2660191DB3ABF97BCF7D1ADB2AD25EF8325F01FA8FA318B5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5016,38 +5016,34 @@ public class ReceivingInspectionService {
     public AssociatedInventoryResponseDTO validateInspectionCompleteForInventoryList(RiResultSaveRequestDTO req) {
         AssociatedInventoryResponseDTO response = new AssociatedInventoryResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<RiTransact> transactList = req.getTransactList();
         List<AssociatedInventoryRecordDTO> affectedList = new ArrayList<>();
-        RiRecord ri = req.getRiRecord();
-        if(ri!=null) {
-            List<TcmInventory> inventoryList = tcmInventoryDAO.getAllAssociatedInventoryForReceiverNumber(ri.getReceiverNum(), businessUnitList);
-            if(inventoryList != null && !inventoryList.isEmpty()) {
+        for(RiTransact transact: transactList) {
+            TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
+            if (inventory != null) {
                 boolean valid = true;
-                for(TcmInventory inventory: inventoryList) {
-                    if((ri.getShelfLifeExpire() == null && inventory.getShelfLifeExpirationDate() != null)
-                            || (ri.getShelfLifeExpire() != null && inventory.getShelfLifeExpirationDate() == null)) {
-                        valid = false;
-                    } else if((ri.getShelfLifeExpire() != null && inventory.getShelfLifeExpirationDate() != null)
-                            && ( (ri.getShelfLifeExpire().getDate() != inventory.getShelfLifeExpirationDate().getDate())
-                             || (ri.getShelfLifeExpire().getMonth()!= inventory.getShelfLifeExpirationDate().getMonth())
-                             || (ri.getShelfLifeExpire().getYear()!= inventory.getShelfLifeExpirationDate().getYear()))) {
-                        valid = false;
-                    }
-                    if(valid == false) {
-                        AssociatedInventoryRecordDTO row = new AssociatedInventoryRecordDTO();
-                        row.setInventoryItemNumber(inventory.getInventoryItemNumber());
-                        row.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
-                        row.setLotCode(inventory.getLotCode());
-                        row.setReceiverNum(inventory.getReceiverNumber());
-                        row.setReceiverShelfLife(ri.getShelfLifeExpire());
-                        affectedList.add(row);
-                    }
+                if ((transact.getShelfLifeExpire() == null && inventory.getShelfLifeExpirationDate() != null)
+                        || (transact.getShelfLifeExpire() != null && inventory.getShelfLifeExpirationDate() == null)) {
+                    valid = false;
+                } else if ((transact.getShelfLifeExpire() != null && inventory.getShelfLifeExpirationDate() != null)
+                        && ((transact.getShelfLifeExpire().getDate() != inventory.getShelfLifeExpirationDate().getDate())
+                        || (transact.getShelfLifeExpire().getMonth() != inventory.getShelfLifeExpirationDate().getMonth())
+                        || (transact.getShelfLifeExpire().getYear() != inventory.getShelfLifeExpirationDate().getYear()))) {
+                    valid = false;
                 }
-                if(valid == false) {
+                if (valid == false) {
+                    AssociatedInventoryRecordDTO row = new AssociatedInventoryRecordDTO();
+                    row.setInventoryItemNumber(inventory.getInventoryItemNumber());
+                    row.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+                    row.setLotCode(inventory.getLotCode());
+                    row.setReceiverNum(inventory.getReceiverNumber());
+                    row.setReceiverShelfLife(transact.getShelfLifeExpire());
+                    affectedList.add(row);
                     response.setMessage("THE_SHELF_LIFE_EXPIRATION_DATES_BETWEEN_THE_ASSOCIATED_INVENTORY_ITEM_RECORDS_AND_THE_RECEIVER_DO_NOT_MATCH");
-                    response.setInventoryList(affectedList);
                 }
             }
         }
+        response.setInventoryList(affectedList);
         return response;
     }
     
