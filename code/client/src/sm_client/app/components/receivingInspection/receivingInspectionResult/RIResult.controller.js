@@ -1,4 +1,4 @@
-// LINT_TAG 25728663C18BFEEC95633C12D83D182A950E555E15673910FDCDAC5EDD29A8A2
+// LINT_TAG DF8CF7961AE4E41EE5AE6E63428042B8C81269C31387D625E34AE3B34BA775DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,6 +15,7 @@ import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/R
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import moment from 'moment';
 
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
@@ -620,6 +621,8 @@ class RIResultController extends ReceivingInspectionController {
                     this.inventoryGridConfig = this.getInventoryGridConfig();
                     this.inventoryGridData = data.inventoryList;
                     angular.element('#failedInventory').modal('show');
+                    params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
+                    params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
                     reject();
                 } else {
                     resolve();
