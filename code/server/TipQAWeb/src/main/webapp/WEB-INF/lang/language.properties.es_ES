@@ -6906,7 +6906,6 @@ CUSTOMER_DUE_DATE=Fecha de vencimiento del cliente
 SHOW_TREE_VIEW=Mostrar vista de \u00ef\u00bf\u00bdrbol
 NCTYPE_APPLIES_TO_MASS_PROCESS=Permitir el proceso en masa del estado NUEVO o WCL
 DATE_IS_BEFORE=Es antes
-ERROR_ENCOUNTERED=Error encontrado.
 SPECIFICATION_REVISION=Revisi\u00ef\u00bf\u00bdn de la especificaci\u00ef\u00bf\u00bdn
 IP_TYPE_PARAMETERS=Par\u00ef\u00bf\u00bdmetros de tipo de IP
 INVOKE_LL_TRACEABILITY_CONTROL_IN_CM=Invocar el control de trazabilidad de nivel inferior en la gesti\u00ef\u00bf\u00bdn de la configuraci\u00ef\u00bf\u00bdn
