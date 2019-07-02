@@ -1,4 +1,4 @@
-// LINT_TAG 5B6B0DE2177D49BAFEA5660E400ECCCE2C157AFD76564260B478A5332F75E7D6
+// LINT_TAG 16EA0706F05BC5C34FA619834C190D67CBDCC992E6192401CB2AFC757B1EB242
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -55,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -385,6 +387,9 @@ public class NonconformanceService {
     
     @Autowired
     private ProgramDAO programDAO;
+    
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2858,6 +2863,13 @@ public class NonconformanceService {
             nonconformance.setNcPnDesc("");
             nonconformance.setUnitOfMeasure("");
             nonconformance.setMslLevel("");
+        }
+        
+        if(!isNullorEmpty(nonconformance.getWorkCenter())){
+            GWorkCenter wcRec = workCenterDAO.getWorkCenter(nonconformance.getWorkCenter(), businessUnits);
+            if(nonNull(wcRec)){
+                nonconformance.setWorkCenterDesc(wcRec.getWcDesc());
+            }
         }
 
 //        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));

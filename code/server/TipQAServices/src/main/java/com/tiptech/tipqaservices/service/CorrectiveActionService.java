@@ -1,4 +1,4 @@
-// LINT_TAG 2A9CD9AA852B2EDB91A91BFC5742E0276C0C7CA7427AB4AEC171D64348F48BA3
+// LINT_TAG 931A39CF9CF3577CA1004D49A9A772FBED40B11A61E100108CC1E4FF9706324D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -65,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -341,6 +343,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private CustomElementDAO customElementDao;
+    
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -729,6 +734,13 @@ public class CorrectiveActionService extends BaseDAO {
                 GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
                 if (!isNull(gWorkOrder)) {
                     caRecords.setWorkOrderCost(gWorkOrder.getActualCost());
+                }
+            }
+            
+            if (!isNull(caRecords.getWorkCenter())) {
+                GWorkCenter gWorkCenter = workCenterDAO.getWorkCenter(caRecords.getWorkCenter(), businessUnitList);
+                if (!isNull(gWorkCenter)) {
+                    caRecords.setWorkCenterDesc(gWorkCenter.getWcDesc());
                 }
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5A1C74CC148FCA7BAF13A7F5806595FD420F23FC5D16C1CFCC5847FA9F61744B
+// LINT_TAG 60B82F2E41856CDBB02FD16343851E83017AB09832DAA88D395419E26EB3BAEF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -163,6 +163,7 @@ public class Nonconform  extends DomainBase {
      private String ncPnDesc;
      private String unitOfMeasure;   // WR-II-35481-0155
      private String mslLevel;        // WR-II-35481-0154
+     private String workCenterDesc;
      
     public Nonconform() {
         super();
@@ -1019,6 +1020,14 @@ public class Nonconform  extends DomainBase {
 
     public void setMslLevel(String mslLevel) {
         this.mslLevel = mslLevel;
+    }
+
+    public String getWorkCenterDesc() {
+        return workCenterDesc;
+    }
+
+    public void setWorkCenterDesc(String workCenterDesc) {
+        this.workCenterDesc = workCenterDesc;
     }
 
     @Override

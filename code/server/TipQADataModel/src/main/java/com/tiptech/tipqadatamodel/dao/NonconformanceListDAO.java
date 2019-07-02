@@ -1,4 +1,4 @@
-// LINT_TAG 7BDE49B477A1399CEA742C4682E642E1B13BE925A91DF6A2013603F7EF6B3C57
+// LINT_TAG 9953085C4BF83898A2812E7E7ED6F7AAFA2F882A3745BA70449267B9F1FC679D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -558,7 +558,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
             sql.append("NONCONFORM.WORK_CENTER, \n");
             sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL \n");
+            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL, \n");
+            sql.append("G_WORK_CENTER.WC_DESC \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -573,6 +574,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
+            sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
@@ -705,11 +707,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcFailChain((String) item[64]);
                 Long ncFailChainLvl = (item[65] != null ? ((BigDecimal) item[65]).longValue() : null);
                 ncRecord.setNcFailChainLvl(ncFailChainLvl);
+                ncRecord.setWorkCenterDesc((String) item[66]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 65;
+                    int i = 66;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

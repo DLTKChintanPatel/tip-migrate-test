@@ -7981,3 +7981,5 @@ USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL = The Currently Logged in user is not assi
 USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL = The Currently Logged in user is not assigned to the Program to Approval Relation for the Program entered on the Identification Tab
 USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL = The Currently Logged in user is not assigned to the Program or Project to Approval Relation for the Program or Project entered on the Identification TabORACLE_INTERFACE = Oracle Interface
 IMPORT_CRITERIA_RESULTS=Import Criteria Results
+WORK_CENTER_DESCRIPTION = Work Center Description
+SPLIT_FROM_NC_NUMBER = Split from NC number

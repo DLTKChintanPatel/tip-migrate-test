@@ -1,4 +1,4 @@
-// LINT_TAG 1DA22C388FEE73CDD4053C7B61F86B6C0417EA60EE9DDC8DA0F4AB225393AF14
+// LINT_TAG 4A7C2DEE59A8791A31083BC5554192E16703339C5CAED2E2195D5118D0FB879F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,6 +88,16 @@ public class CAListResultDTO extends Correct{
     private BigDecimal totalCostIncurred;
     private BigDecimal totalCostRecovered;
     private BigDecimal recoveryPct;
+    
+    private String workCenterDesc;
+
+    public String getWorkCenterDesc() {
+        return workCenterDesc;
+    }
+
+    public void setWorkCenterDesc(String workCenterDesc) {
+        this.workCenterDesc = workCenterDesc;
+    }
     
 //    private String caDeptResp;
 //    private String caModelNumber;
