@@ -2950,7 +2950,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId) {
+    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llPnRev) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SnBomLower.class);
@@ -2958,15 +2958,13 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulRev", ulRev));
         cr.add(Restrictions.eq("llOrder", llOrder));
         cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-
+        cr.add(Restrictions.eq("llPnRev", llPnRev));
+        cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
 
         if (hostItemId != null) {
             cr.add(Restrictions.eq("hostItemId", hostItemId));
         }
 
-        if (llRefDesignator != null) {
-            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
-        }
         SnBomLower snBomLower = (SnBomLower) cr.uniqueResult();
 
         if (Objects.isNull(snBomLower)) {
