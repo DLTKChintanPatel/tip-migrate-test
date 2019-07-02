@@ -1,4 +1,4 @@
-// LINT_TAG 966C2E29351895EB756F811A27F7E8938388D84E52A510C80F5D20EFE2204BDC
+// LINT_TAG FB7E4650F6ECF7511F3BF8A0F4DB52BC8445F66762203A39F9D8C8927B855102
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,10 +95,10 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String priorityRating;
     @Getter
     @Setter
-    private long planNumber;
+    private Long planNumber;
     @Getter
     @Setter
-    private long planRevision;
+    private Long planRevision;
     private long attachmentGrp;
     
     private String planApprovalStatus;

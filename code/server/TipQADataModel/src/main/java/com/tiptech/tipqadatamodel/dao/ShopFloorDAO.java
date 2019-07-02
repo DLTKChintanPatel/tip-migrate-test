@@ -1,4 +1,4 @@
-// LINT_TAG FF6AA7D60902366C8DBA76A9EBDB7BA93A4321E29615AC6B45DA342891878A33
+// LINT_TAG DB48BDEABB53F0FABD5F1A2D194DF89C4FE48A4D991EF83BBC02F78BF7A8A5A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -280,8 +280,8 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setWarehouse( (String) item[48] );
             dto.setFactoryCode( (String) item[49] );
-            dto.setPlanNumber(Objects.isNull(item[50]) ? 0L : ((BigDecimal) item[50]).longValue());
-            dto.setPlanRevision(Objects.isNull(item[51]) ? 0L : ((BigDecimal) item[51]).longValue());
+            dto.setPlanNumber(Objects.isNull(item[50]) ? null : ((BigDecimal) item[50]).longValue());
+            dto.setPlanRevision(Objects.isNull(item[51]) ? null : ((BigDecimal) item[51]).longValue());
             dto.setAttachmentGrp(( (BigDecimal) item[52] ).longValue());
             
             if(item[53]!=null){
