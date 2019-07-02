@@ -79,7 +79,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         InterfaceAgentOptions agentOptions;
         agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
-        long l = agentInfo.getNextStartTime().getTime();
+        //todo fix null pointer exception
+        /*long l = agentInfo.getNextStartTime().getTime();
         switch (agentOptions.scheduleType) {
             case "Minutes":
                 status.setNextStartTime(
@@ -100,11 +101,14 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
         }
 
-        agentStatusDAO.update(status);
+        agentStatusDAO.update(status);*/
         Boolean response = false;
         //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+            case BOM:
+                response = processAgentBom(agentInfo);
+                break;
             case COMMODITY:
                 response = processAgentCommodity(agentInfo);
                 break;
@@ -150,6 +154,22 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         return response;
     }
 
+    private Boolean processAgentBom(AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface to staging");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentBom Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+    
     private Boolean processAgentCommodity(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;

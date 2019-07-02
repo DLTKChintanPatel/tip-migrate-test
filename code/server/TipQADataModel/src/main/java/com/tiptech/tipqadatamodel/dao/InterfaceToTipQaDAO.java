@@ -32,6 +32,8 @@ import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
@@ -39,6 +41,8 @@ import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommon;
@@ -55,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -100,8 +105,12 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
+
     @Autowired
     private GCommCodeDAO gCommCodeDAO;
+
+    @Autowired
+    private StgBomDAO stgBomDAO;
 
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
@@ -346,6 +355,166 @@ public class InterfaceToTipQaDAO {
 
             qicRanksDAO.saveSrQICRanksRecord(qicRanks);
         }
+    }
+
+    public Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        Boolean lowerBomResponse = false;
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+
+            List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            for (StgBomUpper stgBomUpper : stgBomUppers) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber());
+
+                String[] propertiesToSkip = null;
+
+                SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
+
+                Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
+                if ("A".equals(snBomUpper.getRStatus())) {
+
+                    if ("D".equals(stgBomUpper.getTransType()) && !newRecord) {
+                        snBomUpper.setRStatus("I");
+                    }
+                    String[] nullPropertyNames = getNullPropertyNames(stgBomUpper);
+                    String[] defaultProperties = {"attachmentGrp", "RStatus"};
+
+                    propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                            .toArray(String[]::new);
+
+                    GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
+
+                    if (itemMaster != null) {
+                        snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                        snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
+                    } else {
+                        snBomUpper.setLineReplaceableUnit("F");
+                        snBomUpper.setCustomerReportable("F");
+                    }
+
+
+                    BigDecimal previousUlRev = new BigDecimal("1");
+
+                    if (newRecord) {
+                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
+                        snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
+                        snBomUpper.setUlRev(new BigDecimal("1"));
+                        snBomUpper.setAttachmentGrp(0);
+
+                    } else {
+                        previousUlRev = snBomUpper.getUlRev();
+                        snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
+                    }
+
+                    copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
+
+                    response = itemDAO.saveOrUpdate(snBomUpper);
+                    int numberOfAddedLower = 0;
+                    SnBomLower snBomLower = null;
+
+                    //process lower
+                    List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+                    for (StgBomLower stgBomlower: stgBomLowers) {
+                        Long hostItemId = null;
+                        if ("ORACLE".equals(agentInfo.getMrpType())) {
+                            hostItemId = 0L;
+                        }
+
+                        snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                                stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+
+                        Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
+
+                        if (agentOptions.explodeBOM && stgBomlower.getLlRefDesignator() != null) {
+                            if (newRecord) {
+                                snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                        "N/A", hostItemId, stgBomlower.getLlPartRev());
+                                snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
+                            }
+
+                            if ("D".equals(stgBomlower.getTransType()) && !newRecord) {
+                                stgBomlower.setLlRefDesignator("N/A");
+
+                            }
+                        }
+
+                        String [] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
+                        "traceBySerialNumber", "traceByUid", "traceByWorkOrder", "traceByTraceCode"};
+
+                        Boolean shouldUpdateSnLower = "A".equals(stgBomlower.getrStatus())
+                                && (!"D".equals(stgBomlower.getTransType()) || stgBomlower.getLlRefDesignator() != null);
+
+                        if (shouldUpdateSnLower) {
+
+                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, stgBomlower.getLlPartNumber(), businessUnit);
+                            snBomLower.setLlUlsn(snBomUpper.getUlsn());
+                            snBomLower.setUlRev(snBomUpper.getUlRev());
+                            snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
+                            snBomLower.setLlPnRev(stgBomlower.getLlPartRev());
+
+
+                            if (newLowerRecord) {
+                                if ("ORACLE".equals(agentInfo.getMrpType())) {
+                                    snBomLower.setHostItemid(hostItemId);
+                                }
+
+                                ZNextId zNextIdSnLowerLevel = itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN");
+                                snBomLower.setLlsn(zNextIdSnLowerLevel.getNextId());
+                            } else {
+                                String[] lowerNullPropertyNames = getNullPropertyNames(stgBomlower);
+                                String[] defaultLowerProperties= {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp"};
+                                lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerNullPropertyNames), Arrays.stream(defaultLowerProperties))
+                                        .toArray(String[]::new);
+                            }
+
+                            copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
+
+
+                            lowerBomResponse = itemDAO.saveOrUpdate(snBomLower);
+
+                            if (lowerBomResponse) {
+                                numberOfAddedLower++;
+                            }
+                        }
+
+                        stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");
+                        stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo);
+                    }
+
+                    if (snBomLower != null && snBomLower.getLlQuantity() != null && (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()))) {
+                        String llRefDesignator = agentOptions.explodeBOM ? "N/A": null;
+                        snBomLower.setLlRefDesignator(llRefDesignator);
+
+                        int llQuantity = snBomLower.getLlQuantity().intValue();
+
+                        if (llQuantity > 1) {
+                            if (llQuantity > numberOfAddedLower) {
+                                int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
+                                for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                    itemDAO.saveOrUpdate(snBomLower);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                stgBomUpper.setrStatus(response ? "C" : "E");
+                stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo);
+
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage());
+        }
+        return response;
     }
 
 

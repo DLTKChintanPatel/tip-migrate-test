@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 
@@ -104,5 +105,13 @@ public class StgBase extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
-    
+    public Long convertBigDecimalToLong(Object value) {
+
+        if (value == null) {
+            return null;
+        }
+
+        BigDecimal convertedValue = (BigDecimal) value;
+        return convertedValue.longValue();
+    }
 }
