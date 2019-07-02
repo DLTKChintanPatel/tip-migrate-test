@@ -1,4 +1,4 @@
-// LINT_TAG 870DD25C41F94A4FF2A7017EC7830F6F6DF870242CF7BF1325FF1584052324BC
+// LINT_TAG D52E1912C75C0BFB11D2BB13C266FC15AB85151AE11DBE3C21558EA217F890C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -152,6 +152,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.WAREHOUSE, \n" );
         sb.append( "G_ITEM_MASTER.FACTORY_CODE, \n" );
         sb.append( "G_WORK_ORDERS.ATTACHMENT_GRP \n" );
+        //sb.append( "G_ITEM_MASTER.PART_FAMILY, \n" );
+        //sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
+        //sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
+        //sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
+        //sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE \n" );
+        
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -272,6 +278,12 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setWarehouse( (String) item[48] );
             dto.setFactoryCode( (String) item[49] );
             dto.setAttachmentGrp(( (BigDecimal) item[50] ).longValue());
+            //dto.setPartFamily( (String) item[51] );
+            //dto.setCommodityCode((String) item[52] );
+            //dto.setPartCriticalityCode((String) item[53] );
+            //dto.setMoistureSensitivityLevel((String) item[54]);
+            //dto.setUnitOfMeasure((String) item[55]);
+
             response.add( dto );
         }
         return response;
@@ -333,6 +345,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
         sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
         sb.append( ") WO_SERIAL_COUNT \n" );
+        //sb.append( "G_ITEM_MASTER.PART_FAMILY, \n" );
+        //sb.append( "G_ITEM_MASTER.COMM_REF_NUM, \n" );
+        //sb.append( "G_ITEM_MASTER.PART_CRITICALITY_CODE, \n" );
+        //sb.append( "G_ITEM_MASTER.MSL_LEVEL, \n" );
+        //sb.append( "G_ITEM_MASTER.UNIT_OF_MEASURE \n" );
+        
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
@@ -457,7 +475,12 @@ public class ShopFloorDAO extends BaseDAO {
             if ( item[44] != null ) {
                 dto.setWoSerialCount( ( (Number) item[44] ).longValue() );
             }
-
+            //dto.setPartFamily( (String) item[45] );
+            //dto.setCommodityCode((String) item[46] );
+            //dto.setPartCriticalityCode((String) item[47] );
+            //dto.setMoistureSensitivityLevel((String) item[48]);
+            //dto.setUnitOfMeasure((String) item[49]);
+            
             response.add( dto );
         }
 
