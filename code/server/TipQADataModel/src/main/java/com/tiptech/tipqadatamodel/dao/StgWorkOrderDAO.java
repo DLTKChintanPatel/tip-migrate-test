@@ -1,4 +1,4 @@
-// LINT_TAG 182ED693C0472BBF15140EDC80BC48CADF9EF21F595AAE3B3EBA719E70C17FE
+// LINT_TAG 905A78BBE94EE640C11F316FB1D484E52EC5A7C4F09DE02F81D4E4DA9EADA160
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -159,6 +161,56 @@ public class StgWorkOrderDAO extends BaseDAO{
         } else {
             return false;
         }
+    }
+    
+    public SnSetup getSnSetup(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxSetupSn = DetachedCriteria.forClass(SnSetup.class);
+        maxSetupSn.setProjection(Projections.max("snsetupSn"));
+        
+        Criteria cr = session.createCriteria(SnSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Property.forName("snsetupSn").eq(maxSetupSn));
+        
+        SnSetup snSetup = (SnSetup) cr.uniqueResult();
+        
+        return snSetup;
+    }
+    
+    public Boolean saveIntSnTransTmp(IntSnTransTmp intSnTransTmp, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if (isNewRecord) {
+                session.save(intSnTransTmp);
+            }
+            else{
+                session.update(intSnTransTmp);
+            }
+
+            tx.commit();
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                    "Saved Work Order as LotCode subagent : " + intSnTransTmp.getWorkOrder());
+            response = true;
+        } 
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "Saved Work as LotCode subagent: " + intSnTransTmp.getWorkOrder()+ "; Exception: " + e.getMessage());
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
+        
+        return response;
     }
     
     private void validateWorkOrder (StgWorkOrder stgWorkOrder, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {

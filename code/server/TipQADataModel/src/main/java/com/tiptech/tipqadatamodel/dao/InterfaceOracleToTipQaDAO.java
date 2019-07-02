@@ -1,4 +1,4 @@
-// LINT_TAG E2F0F71052B9D9688E2EFD920C54C975F2639EC384777CF796DBCA1D323EC542
+// LINT_TAG 1E0711B33504BC3635286CC974423D06E506535D5D58EDEAFC2BA10ABD07BA9F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
@@ -487,6 +490,8 @@ public class InterfaceOracleToTipQaDAO {
                     
                     String project = null;
                     String contract = null;
+                    
+                    SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
 
                     List<Object[]> hostItemMasters = query.list();
                     for (Object[] queryResult : hostItemMasters) {
@@ -535,6 +540,9 @@ public class InterfaceOracleToTipQaDAO {
                         stgWorkOrder.setContract(contract);
 
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo);
+                        
+                        processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder);
+                        
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -741,6 +749,43 @@ public class InterfaceOracleToTipQaDAO {
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
         }
         return response;
+    }
+    
+    public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder) throws Exception {
+        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
+        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        
+        if ("T".equals(buObject.getAutoCreateLotConfiguration()) && 
+                "T".equals(buObject.getWorkOrderAsLotCode()) &&
+                "T".equals(snSetup.getActivateTraceItemConfig()) &&
+                "T".equals(itemMaster.getConfigurationRequired()) && 
+                "T".equals(itemMaster.getTraceByLotCode()) &&
+                "F".equals(itemMaster.getTraceBySerialNumber())) {
+            IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
+            
+            intSnTransTmp.setPartNumber(workOrder.getPartNumber());
+            intSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
+            intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
+            intSnTransTmp.setComponent(workOrder.getPartNumber());
+            intSnTransTmp.setPartRev(workOrder.getPartRevision());
+            intSnTransTmp.setLotCode(workOrder.getWorkOrder());
+            
+            intSnTransTmp.setRStatus("P");
+            intSnTransTmp.setSerialnum(null);
+            intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
+            intSnTransTmp.setOperator("system");
+            intSnTransTmp.setFromHost("T");
+            intSnTransTmp.setCreateConfiguration("T");
+            if (snSetup.getDfltLabelOpCode() != null) {
+                intSnTransTmp.setOperation(snSetup.getDfltLabelOpCode());
+            } else {
+                intSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
+            }
+            
+            stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, true, logId, agentInfo);
+        }
+        
+        return true;
     }
 
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
