@@ -79,7 +79,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         InterfaceAgentOptions agentOptions;
         agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
-        long l = agentInfo.getNextStartTime().getTime();
+        //todo fix null pointer exception
+        /*long l = agentInfo.getNextStartTime().getTime();
         switch (agentOptions.scheduleType) {
             case "Minutes":
                 status.setNextStartTime(
@@ -100,7 +101,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
         }
 
-        agentStatusDAO.update(status);
+        agentStatusDAO.update(status);*/
         Boolean response = false;
         //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
 
