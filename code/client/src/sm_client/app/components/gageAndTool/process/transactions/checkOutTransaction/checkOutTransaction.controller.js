@@ -1,4 +1,4 @@
-// LINT_TAG 5579CAB84819B2A5151EA5CFED1848F3FE355EE49C80EF61C726AFEAEB00159C
+// LINT_TAG 972967A342A8CC8CB51CC0734FE07522C66F2AB05ED6A3043908A76AEB75AE17
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -824,7 +824,7 @@ class CheckOutTransactionController extends ComponentController {
         } else if (!this.domain.outToTransferInfo.newToolType || !this.domain.outToTransferInfo.newStockRoom) {
             this.showWarningMessage(this.vari[0].PLEASE_SELECT_TOOL_TYPE_STOCK_ROOM);
             return false;
-        } else if (this.domain.outToTransferInfo.newStockRoom == this.userData.gtData.stockRoom) {
+        } else if (this.domain.outToTransferInfo.newStockRoom == this.userData.gtData.stockRoom && this.domain.outToTransferInfo.newToolType == this.userData.gtData.gtype ) {
             this.showWarningMessage(this.vari[0].PLEASE_SELECT_DIFFERENT_STOCK_ROOM);
             return false;
         }
