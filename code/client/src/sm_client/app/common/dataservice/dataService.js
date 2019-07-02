@@ -1,4 +1,4 @@
-// LINT_TAG AC17FD6649571D6D5912C01B008346AE73746ED029A222635FF5915F4C9E2477
+// LINT_TAG FC134344021C127CE80ACD315FB56E3129FF8374A83D598E3CEBA5F29EDD4FE7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -95,6 +95,7 @@ class DataService {
             "loginId": this.getUser().getUserData().loginId,
             "lData":   JSON.stringify([])
         };
+        this.mruMapLoaded = true;
         this.doPut("web/getMRUItems", req).then(resp => {
             if (resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
                 let pairArray = JSON.parse(resp.data.ldata);
@@ -113,9 +114,7 @@ class DataService {
                         this.addToArray(rmap, entry, 10);
                     }
                 }
-                this.mruMapLoaded = true;
             } else {
-                this.mruMapLoaded = true;
                 return new Map();
             }
         });

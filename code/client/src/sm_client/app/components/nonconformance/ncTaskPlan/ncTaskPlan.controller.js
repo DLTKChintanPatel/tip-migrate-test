@@ -1,4 +1,4 @@
-// LINT_TAG 670004761F6EBD54DCC13B294AF661763B6BDCC8B8664BE9FCB38136B73B1E2E
+// LINT_TAG 810648E0592920D06BDA1CDE5A9A27D2714D619D53408A6ED72796EAA573E49C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -633,6 +633,7 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     saveTaskPlans ( hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack, skipDateActionDueValidation ) {
+        let self = this;
         this.validFail = false;
         this.doNavBack = doNavBack ? true : false;
         let deferred = this.$q.defer();
@@ -661,6 +662,9 @@ class NcTaskPlanController extends NonconformanceController {
                 this.validFail = true;
                 this.ncTaskPlanGridData[i].taskComplete = 'F';
                 this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
                 return deferred.promise;
             }
             if ( !continueWithoutResultComment && ( this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultMtsn ) && this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultsText ) ) && this.ncType.mustEnterTaskResults != "N" ) {
@@ -668,11 +672,17 @@ class NcTaskPlanController extends NonconformanceController {
                     if ( this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment ) {
                         this.warningMessage = this.vari[0].RESULT_COMMENT_BLANK;
                         angular.element( '#warnOnEmptyComment' ).modal( 'show' );
+                        setTimeout(function() {
+                            self.ncscope.$apply();
+                        });
                         this.validFail = true;
                         return deferred.promise;
                     } else if ( this.ncType.mustEnterTaskResults == "P" ) {
                         this.warningMessage = this.vari[0].ENTER_TASK_CODE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
                         angular.element( '#warningMessNcTask' ).modal( 'show' );
+                        setTimeout(function() {
+                            self.ncscope.$apply();
+                        });
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
                         this.ncTaskPlanGridData[i].isTaskCompleting = false;
@@ -683,6 +693,9 @@ class NcTaskPlanController extends NonconformanceController {
             if ( this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue && !skipDateActionDueValidation) {
                 this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                 angular.element( '#warningMessNcTask' ).modal( 'show' );
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
                 this.validFail = true;
                 if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
                     this.ncTaskPlanGridData[i].taskComplete = 'F';
@@ -696,6 +709,9 @@ class NcTaskPlanController extends NonconformanceController {
                 if ( dateExtended < dateActionDue ) {
                     this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                     angular.element( '#warningMessNcTask' ).modal( 'show' );
+                    setTimeout(function() {
+                        self.ncscope.$apply();
+                    });
                     this.validFail = true;
                     return deferred.promise;
                 }
