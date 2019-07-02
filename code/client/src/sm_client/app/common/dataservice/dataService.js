@@ -1,4 +1,4 @@
-// LINT_TAG 4CC080BE862157D5ACE03096BD8D6D0A2F5E687CBD55C334063F00E5662ECDA5
+// LINT_TAG 5DD517013DDC00FBAA248C208F3A88BE27818A991017A4106F6F5749A021A411
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6497,6 +6497,10 @@ class DataService {
 
     getSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getSampleMethodList', params);
+    }
+
+    getFullSampleMethodListForCodeMaintenance(params) {
+        return this.doPut('cm/getFullSampleMethodList', params);
     }
 
     saveOrUpdateSampleMethod(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG A56155614F54B011A607B09FE28F6850D67E96D326B52ADC4E82593E3CE20129
+// LINT_TAG 70AFFEBD565E4647212A585610E2317021ED6ACFE8BF5461742F9D37DCBBC652
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
@@ -48,7 +48,7 @@ class GtTypeActivationController extends GtTypeController {
             }
         } );
 
-        $scope.$on( 'SAVE_DATA', function () {
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function () {
             self.convertRadioButtonsNumberToString();
         } );
 

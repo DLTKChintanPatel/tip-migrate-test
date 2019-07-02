@@ -1,4 +1,4 @@
-// LINT_TAG 3ED075FD58DCE222103A757CB6555E295F5AA36AE172373D16BE85CD5999FC09
+// LINT_TAG 8BBD9CAE57FD6A317E3E103D542F250DF77C381E50E97F2193FF8F4618ECC495
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -141,20 +141,23 @@ class GTTypeController extends ComponentController {
                     }
                     this.domain.currentSelectedRecord = data.data.gtType;
                     this.domain.saveDataDisable = true;
+                    this.domain.createNewDisable = false;
                 }
             }
-            this.dmscope.$broadcast('SAVE_DATA');
+            this.dmscope.$broadcast('SAVE_DATA_GT_TYPE');
         });
     }
 
     cancelData() {
         this.domain.resetGTType();
+        this.isGTTypeModuleViewOnly();
         this.dmscope.$broadcast('CANCEL_DATA');
     }
 
     createNewGTType() {
         this.domain.setDefaults(this.userData);
         this.dataModified();
+        this.isGTTypeModuleViewOnly();
         this.$state.go( 'app.gttype.gttypeactivation', { "focus": "gtTypeFld" }, { "reload": 'app.gttype.gttypeactivation' });
     }
 
@@ -269,7 +272,9 @@ class GTTypeController extends ComponentController {
         if (this.domain.gtType.gtTypePk != 0 && this.domain.saveDataDisable == true) {
             if (this.domain.accessType != "E" || this.domain.gtType.businessUnit != this.userData.businessUnit) {
                 this.domain.screenIsViewOnly = true;
-                this.domain.createNewDisable = true;
+                if (this.domain.accessType != "E") {
+                    this.domain.createNewDisable = true;
+                }
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
                 return true;
