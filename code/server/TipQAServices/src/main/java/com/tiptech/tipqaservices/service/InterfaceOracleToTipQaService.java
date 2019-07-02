@@ -152,6 +152,22 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
         return response;
     }
+
+    private Boolean processAgentBom(AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface to staging");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentBom Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
     
     private Boolean processAgentCommodity(AgentInfoDTO agentInfo) throws Exception {
 
