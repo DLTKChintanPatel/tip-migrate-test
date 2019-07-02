@@ -1,4 +1,4 @@
-// LINT_TAG 6167295F2703922F46091F07C2DCA7DDE842F5DE14F3590F3F12CD59D94FE66E
+// LINT_TAG FF9502C0D6D27B678B6E0247F608E783E75C4E319F4CB3E19B22F864C123D4AA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -497,13 +497,24 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "workCenter",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "changeWorkCenter",
                 "ngClickEventName":        "openWorkCenterFindForm",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
+            },
+            {
+                "id":                "workCenterDesc",
+                "elementType":       "input",
+                "displayLabelID":    "WORK_CENTER_DESCRIPTION",
+                "isVisible":         true,
+                "drawRedBorder":     false,
+                "isReadOnly":        true,
+                "dataSourceName":    "caRecord",
+                "bindValue":         "workCenterDesc",
+                "ngChangeEventName": "dataModified",
             },
             {
                 "id":                      "workOrder",
@@ -2420,6 +2431,7 @@ class CaIdentificationController extends CorrectiveActionController {
     workCenterFindFormGridClickOK(selectedRow) {
         angular.element('#workCenterQuery').modal('hide');
         this.caRecord.workCenter = selectedRow.workCenter;
+        this.caRecord.workCenterDesc = selectedRow.wcDesc;
         this.dataModified();
     }
 
@@ -2988,6 +3000,30 @@ class CaIdentificationController extends CorrectiveActionController {
             super.setHeaderInfo(this.caRecord, this.parentScope);
             this.dataModified();
             this.loadUILayout();
+        }
+    }
+
+    changeWorkCenter() {
+        this.dataModified();
+        if (this.caRecord.workCenter && this.caRecord.workCenter != "" && this.caRecord.workCenter != null) {
+            let params = {
+                "workCenter":   this.caRecord.workCenter,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findWorkCenterList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                        this.caRecord.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                    } else {
+                        this.caRecord.workCenterDesc = "";
+                    }
+                }
+            });
+        } else {
+            this.caRecord.workCenterDesc = "";
         }
     }
 }
