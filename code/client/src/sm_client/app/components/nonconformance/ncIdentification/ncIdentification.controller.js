@@ -1,4 +1,4 @@
-// LINT_TAG 664E8268C4C2869806B03254DE9320639353A89CFB2141AA41ECDA20DEDB777E
+// LINT_TAG BAB948D1A285C292BBA8CA5C981023D7A7BE2C8AE5A0DADB45FDEEF4DB99604E
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -58,7 +58,7 @@ class NcIdentificationController extends NonconformanceController {
                 // url.searchParams.delete("state");
                 // url.searchParams.delete("businessUnit");
                 // window.location.href = url;
-                
+
                 // $location.url($location.path());
 
                 // $location.search({});
@@ -1168,7 +1168,7 @@ class NcIdentificationController extends NonconformanceController {
                     // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                     //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
                     //     angular.element('#warningMessNcIdent').modal('show');
-                    // } else 
+                    // } else
                     if (this.workOrderSerials.length >= this.ncRecord.ncQtyNc) {
                         this.assignSerial();
                     } else {
@@ -2236,13 +2236,24 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "workCenter",
-            "ngChangeEventName":       "dataModified",
+            "ngChangeEventName":       "changeWorkCenter",
             "ngClickEventName":        "openWorkCenterFindForm",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true
+        },
+        {
+            "id":                "workCenterDesc",
+            "elementType":       "input",
+            "displayLabelID":    "WORK_CENTER_DESCRIPTION",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        true,
+            "dataSourceName":    "ncRecord",
+            "bindValue":         "workCenterDesc",
+            "ngChangeEventName": "dataModified",
         },
         {
             "id":                      "ncInspector",
@@ -4117,6 +4128,7 @@ class NcIdentificationController extends NonconformanceController {
     workCenterFindFormGridClickOK(selectedRow) {
         angular.element('#workCenterQuery').modal('hide');
         this.ncRecord.workCenter = selectedRow.workCenter;
+        this.ncRecord.workCenterDesc = selectedRow.wcDesc;
         this.dataModified();
     }
 
@@ -5166,6 +5178,30 @@ class NcIdentificationController extends NonconformanceController {
                     this.saveNcDataToDb();
                 }
             });
+    }
+
+    changeWorkCenter() {
+        this.dataModified();
+        if (this.ncRecord.workCenter && this.ncRecord.workCenter != "" && this.ncRecord.workCenter != null) {
+            let params = {
+                "workCenter":   this.ncRecord.workCenter,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findWorkCenterList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                        this.ncRecord.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                    } else {
+                        this.ncRecord.workCenterDesc = "";
+                    }
+                }
+            });
+        } else {
+            this.ncRecord.workCenterDesc = "";
+        }
     }
 }
 
