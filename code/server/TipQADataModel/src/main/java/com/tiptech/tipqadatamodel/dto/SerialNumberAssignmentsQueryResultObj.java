@@ -1,3 +1,4 @@
+// LINT_TAG 151901B6A637E40EFF5FFCB0E3278A767CC58BE5AFAE1AA7442D16659469AB2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,9 +47,13 @@ public class SerialNumberAssignmentsQueryResultObj extends GSerialAssign{
         this.isCustSnTextRevised = "F";
         this.project = (String) element[27];
         this.GSerialAssignPk = element[28] != null? ((Number)element[28]).longValue() : 0;
-        this.modelNumber = (String) element[29];
-        this.itemType = (String) element[30];
-        this.lastOperation2 = (String) element[31];
+        this.fromHost = (String) element[29];
+        this.hostMrpType = (String) element[30];
+        this.hostOrganization = (String) element[31];
+        this.hostLastImportDate = (Date) element[32];
+        this.modelNumber = (String) element[33];
+        this.itemType = (String) element[34];
+        this.lastOperation2 = (String) element[35];
     }
 
     public String getLastOperation2() {

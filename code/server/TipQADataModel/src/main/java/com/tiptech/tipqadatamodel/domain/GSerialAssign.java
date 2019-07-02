@@ -1,12 +1,14 @@
-// LINT_TAG B2A83F0394C88D4BC4B9462070FEC207148510B3E6C217F6F7E7AAEFCED51BC1
+// LINT_TAG A35C76E0A5B1C445A8C1918FAC37F1D08B47420A917CE31AA70E55C20708DA14
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -20,6 +22,8 @@ public class GSerialAssign  extends DomainBase {
      protected String partNumber;
      protected String workOrder;
      protected String operator;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      protected Date opdatetime;
      protected String assignRevision;
      protected String lastOperation;
