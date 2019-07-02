@@ -1,4 +1,4 @@
-// LINT_TAG B72C0A4449121E9B2FF2F50098FFC747260549B009EE22B895B13045369496D5
+// LINT_TAG 4A53B42789FFBBD1C508D2A3D983C8FBB106BD8DEC432CFCD79A50C3A9BF8759
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -319,7 +319,7 @@ public class InterfaceDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
         query.setParameter("agentServer", agentServer);
-        query.setParameter("agentStatus", "Active");
+        query.setParameter("agentStatus", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
