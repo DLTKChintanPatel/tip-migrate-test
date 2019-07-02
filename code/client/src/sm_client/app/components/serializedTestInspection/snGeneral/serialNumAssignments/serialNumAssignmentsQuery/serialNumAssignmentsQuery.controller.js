@@ -1,4 +1,4 @@
-// LINT_TAG 98B70EDD54500344DCB7C45B774DF1047950D5C1F91A9F687549494CAE383A61
+// LINT_TAG 738E65A11991F9BCC33383AEDA4A4527449F216E4AB48727AE69F6E1D26141CD
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -12,7 +12,6 @@ import { openProjectFindForm } from '../../../../common/projectFindForm/projectF
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 
-
 class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController {
     constructor(serialNumAssignmentsQueryService, dataService, $state, serialnumassignmentsdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('serialNumAssignmentsQuery', dataService, serialnumassignmentsdomain, serialNumAssignmentsQueryService, $state, $stateParams, $q, $scope, $timeout);
@@ -22,8 +21,8 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         this.domain = serialnumassignmentsdomain;
         this.serialNumAssignmentsQueryService = serialNumAssignmentsQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
@@ -45,18 +44,17 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         }, this);
-        
+
         if (!this.$state.previousState.name.includes('internalcustserialnumrel')) {
             this.initializeVariables();
         }
 
         this.domain.setCurrentGridResults(this.domain.internalCustSerialNumRelGridData);
-
     }
 
-    initializeVariables(){
+    initializeVariables() {
         this.domain.queryObject.operator = "";
-        this.domain.queryObject.internalSerialNumber ="";
+        this.domain.queryObject.internalSerialNumber = "";
         this.domain.queryObject.assignRevision = "";
         this.domain.queryObject.partNumber = "";
         this.domain.queryObject.endUsePartModelNumber = "";
@@ -64,7 +62,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         this.domain.queryObject.customerSerialNumber = "";
         // this.domain.queryObject.salesOrderNumber = "";
         this.domain.queryObject.dateOfOperationFrom = null;
-        this.domain.queryObject.dateOfOperationTo= null;
+        this.domain.queryObject.dateOfOperationTo = null;
         this.domain.queryObject.assetIdentifier = "";
         this.domain.queryObject.assetNumber = "";
         this.domain.queryObject.project = "";
@@ -75,158 +73,159 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         this.domain.queryObject.locationCode = "";
         this.domain.queryObject.stepOrder = null;
         this.domain.queryObject.subStepOrder = null;
-        this.domain.queryObject.itemTypeE = "F"
-        this.domain.queryObject.itemTypeM = "F"
-        this.domain.queryObject.itemTypeP = "F"
+        this.domain.queryObject.itemTypeE = "F";
+        this.domain.queryObject.itemTypeM = "F";
+        this.domain.queryObject.itemTypeP = "F";
     }
 
-    performQuery(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            operator: this.domain.queryObject.operator,
-            internalSerialNumber: this.domain.queryObject.internalSerialNumber,
-            assignRevision: this.domain.queryObject.assignRevision,
-            partNumber: this.domain.queryObject.partNumber,
-            endUsePartModelNumber: this.domain.queryObject.endUsePartModelNumber,
-            workOrder: this.domain.queryObject.workOrder,
-            customerSerialNumber: this.domain.queryObject.customerSerialNumber,
+    performQuery() {
+        let params = {
+            "businessUnit":          this.userData.businessUnit,
+            "operator":              this.domain.queryObject.operator,
+            "internalSerialNumber":  this.domain.queryObject.internalSerialNumber,
+            "assignRevision":        this.domain.queryObject.assignRevision,
+            "partNumber":            this.domain.queryObject.partNumber,
+            "endUsePartModelNumber": this.domain.queryObject.endUsePartModelNumber,
+            "workOrder":             this.domain.queryObject.workOrder,
+            "customerSerialNumber":  this.domain.queryObject.customerSerialNumber,
             // salesOrderNumber: this.domain.queryObject.salesOrderNumber,
-            assetIdentifier: this.domain.queryObject.assetIdentifier,
-            assetNumber: this.domain.queryObject.assetNumber,
-            project: this.domain.queryObject.project,
-            contract: this.domain.queryObject.contract,
-            contractLine: this.domain.queryObject.contractLine,
-            customer: this.domain.queryObject.customer,
-            lastOperation: this.domain.queryObject.lastOperation,
-            locationCode: this.domain.queryObject.locationCode,
-            stepOrder: this.domain.queryObject.stepOrder,
-            subStepOrder: this.domain.queryObject.subStepOrder,
-            dateOfOperationFrom: this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
-            dateOfOperationTo: this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
-        }
+            "assetIdentifier":       this.domain.queryObject.assetIdentifier,
+            "assetNumber":           this.domain.queryObject.assetNumber,
+            "project":               this.domain.queryObject.project,
+            "contract":              this.domain.queryObject.contract,
+            "contractLine":          this.domain.queryObject.contractLine,
+            "customer":              this.domain.queryObject.customer,
+            "lastOperation":         this.domain.queryObject.lastOperation,
+            "locationCode":          this.domain.queryObject.locationCode,
+            "stepOrder":             this.domain.queryObject.stepOrder,
+            "subStepOrder":          this.domain.queryObject.subStepOrder,
+            "dateOfOperationFrom":   this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
+            "dateOfOperationTo":     this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
+        };
         this.serialNumAssignmentsQueryService.getSerialNumberAssignmentsQueryResult(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMessSerialNumAssignmentsQueryModal").modal("show")
-            }
-            else{
+                angular.element("#warningMessSerialNumAssignmentsQueryModal").modal("show");
+            } else {
                 this.domain.clear();
                 this.domain.serialNumAssignmentsGridData = data.serialNumberAssignmentList || [];
+                for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
+                    serialAssign.opdatetime = this.frmtDateToDate(serialAssign.opdatetime);
+                }
                 this.$state.go( 'app.serialnumassignments.serialnumassignmentslist' );
             }
-        })
+        });
     }
 
-    clearScreen(){
+    clearScreen() {
         this.initializeVariables();
     }
 
-    openPartNumberFindFormModal(){
+    openPartNumberFindFormModal() {
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK(selectedRows){
+    partNumberFindFormGridClickOK(selectedRows) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(selectedRows && selectedRows.length > 0){
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.partNumber = selectedRows[0].partNumber;
         }
     }
 
-    openModelNumberFindFormModal(){
+    openModelNumberFindFormModal() {
         angular.element("#modelNumberQuery").modal("show");
         openModelNumberFindForm(this);
     }
 
-    modelNumberFindFormGridClickOK(selectedListRow){
-        angular.element("#modelNumberQuery").modal("hide")
-        if(selectedListRow){
+    modelNumberFindFormGridClickOK(selectedListRow) {
+        angular.element("#modelNumberQuery").modal("hide");
+        if (selectedListRow) {
             this.domain.queryObject.endUsePartModelNumber = selectedListRow.modelNumber;
         }
     }
 
-    openWorkOrderFindFormModal(){
-        angular.element("#WorkOrderFind").modal("show")
+    openWorkOrderFindFormModal() {
+        angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this, null, null);
     }
 
-    selectWorkOrderFind(selectedListRow){
-        angular.element("#WorkOrderFind").modal("hide")
-        if(selectedListRow){
+    selectWorkOrderFind(selectedListRow) {
+        angular.element("#WorkOrderFind").modal("hide");
+        if (selectedListRow) {
             this.domain.queryObject.workOrder = selectedListRow.workOrder;
         }
     }
 
-    openOperationFindFormModal(){
-        angular.element("#OperationFind").modal("show")
-        let params ={
-            appliesTo:[]
-        }
+    openOperationFindFormModal() {
+        angular.element("#OperationFind").modal("show");
+        let params = {
+            "appliesTo": []
+        };
         openOperationFindForm(this, params, false);
     }
 
-    selectOperationFind(selectedListRows){
-        if(selectedListRows && selectedListRows.length > 0){
+    selectOperationFind(selectedListRows) {
+        if (selectedListRows && selectedListRows.length > 0) {
             this.domain.queryObject.lastOperation = selectedListRows[0].operationCode;
         }
     }
 
-    openLocationFindFormModal(){
+    openLocationFindFormModal() {
         angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+        openLocationFindForm(this, { "moduleType": "SN" }, false);
     }
 
-    locationFindFormGridClickOK(selectedRows){
-        angular.element('#locationQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.locationCode = selectedRows[0].locateCode;
         }
     }
 
-    openSerialAssignFindFormModal(){
-        angular.element("#serialAssignQuery").modal("show")
+    openSerialAssignFindFormModal() {
+        angular.element("#serialAssignQuery").modal("show");
         openSerialAssignFindForm(this, null, null);
     }
 
-    serialAssignFindFormGridClickOK(selectedListRow){
+    serialAssignFindFormGridClickOK(selectedListRow) {
         angular.element('#serialAssignQuery').modal('hide');
-        if(selectedListRow){
+        if (selectedListRow) {
             this.domain.queryObject.internalSerialNumber = selectedListRow.serialnum;
         }
-
     }
 
-    openProjectFindFormModal(){
-        angular.element("#projectQuery").modal("show")
+    openProjectFindFormModal() {
+        angular.element("#projectQuery").modal("show");
         openProjectFindForm(this, {}, false, false);
     }
 
-    projectFindFormGridClickOK(selectedRows){
-        angular.element('#projectQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    projectFindFormGridClickOK(selectedRows) {
+        angular.element('#projectQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.project = selectedRows[0].project;
         }
     }
 
-    openContractFindFormModal(){
-        angular.element("#contractQuery").modal("show")
+    openContractFindFormModal() {
+        angular.element("#contractQuery").modal("show");
         openContractFindForm(this, false);
     }
 
-    contractFindFormGridClickOK(selectedRows){
-        angular.element('#contractQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    contractFindFormGridClickOK(selectedRows) {
+        angular.element('#contractQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.contract = selectedRows[0].contract;
         }
     }
 
-    openCustomerFindFormModal(){
-        angular.element("#customerQuery").modal("show")
+    openCustomerFindFormModal() {
+        angular.element("#customerQuery").modal("show");
         openCustomerFindForm(this);
     }
 
-    customerFindFormGridClickOK(selectedRows){
-        angular.element('#customerQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    customerFindFormGridClickOK(selectedRows) {
+        angular.element('#customerQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.customer = selectedRows[0].customer;
         }
     }
@@ -255,8 +254,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SerialNumAssignmentsQueryController;
