@@ -1,4 +1,4 @@
-// LINT_TAG FC14382E7E57649C04A78D47ED00F040B420DB922C26CB5848F5C360DE86690A
+// LINT_TAG 6A53D408A2AF178758CC0A49768BBB1886DB4347171EC6F44ED2FD165FF679B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -79,17 +79,10 @@ class mdRoutingListController extends mdRoutingController {
 
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
             self.domain.selectedRouting = e.data;
-            if (this.clickTimer && this.lastRowClickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowClickedId = e.rowIndex;
+
+            if (gridDoubleClick(e)) {
                 self.getRouteCodeData(self.domain.selectedRouting, true);
             } else {
-                this.lastRowClickedId = e.rowIndex;
-                this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.getRouteCodeData(self.domain.selectedRouting, false);
-                }, 350);
                 self.getRouteCodeData(self.domain.selectedRouting, false);
             }
         };
