@@ -1,4 +1,4 @@
-// LINT_TAG 63A0880CC4B93195758318D63C39118B962126BF53E3FF59C9611D281D22C13C
+// LINT_TAG C183F0C322EC9F87BA796717AEDAC693EAEE41401B1E174E2EE8E0A5CEB7E956
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4831,6 +4831,26 @@ public class CommonCodeMaintService {
             if(ext != null) {
                 tempDTO.setDateRevised(ext.getDateRevised());
                 tempDTO.setRevisedBy(ext.getRevisedBy());
+            }
+            samplePlanDTO.add(tempDTO);
+        }
+        response.setSampleMethodList(samplePlanDTO);
+        return response;
+    }
+    
+    public SampleMethodListResponseDTO getFullSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
+        SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
+        List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
+        for(GSamplePlans tempLevel : samplePlans) {
+            GSamplePlansDTO tempDTO = new GSamplePlansDTO();
+            PropertyHelper.copyProperties(tempLevel, tempDTO);
+            if(tempDTO.getGSamplePlansPk() != 0) {
+                GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(tempDTO.getGSamplePlansPk(), tempDTO.getBusinessUnit());
+                if(ext != null) {
+                    tempDTO.setDateRevised(ext.getDateRevised());
+                    tempDTO.setRevisedBy(ext.getRevisedBy());
+                }
             }
             samplePlanDTO.add(tempDTO);
         }
