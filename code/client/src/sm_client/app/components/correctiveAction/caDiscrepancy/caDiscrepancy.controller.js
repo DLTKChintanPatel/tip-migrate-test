@@ -1,4 +1,4 @@
-// LINT_TAG 35D620B78E2697DEEA84B0FE397934A8E2E684B7E40A838EA3B09D7DA3471AD
+// LINT_TAG B60691D01D1829FC2E556770EDDA4F474DB2A20908FE2E2A47589E2ACC836241
 
 'use strict';
 import $log from 'hlog';
@@ -757,6 +757,13 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", "F", "O", "F" );
+
+        //TODO - Handle all elements in screen in proper way, not just Date Containment Due
+        if (!this.lookUpUIElementById.dateContainmentDue.isReadOnly) {
+            if (this.caRecord && (this.caRecord.caStatus != 'NEW' || this.caLineItem.containImplemented == 'T')) {
+                this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
+            }
+        }
     }
 
     populateCodes () {
@@ -1260,6 +1267,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateContainComplete = null;
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
         this.dataModified();
+        if ( this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' ) {
+            this.lookUpUIElementById.dateContainmentDue.isReadOnly = false;
+        }
     }
 
     setResetRiskAssessment () {
