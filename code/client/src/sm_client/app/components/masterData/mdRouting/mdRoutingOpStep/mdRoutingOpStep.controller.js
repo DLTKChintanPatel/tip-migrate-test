@@ -451,6 +451,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.addClass( "uppercase" );
                 } else if ( e.dataField == 'workCenter' ) {
+                    self.opRecordedEdited = true;
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.onValueChanged = function ( args ) {
                         e.row.data.workCenter = args.value;
