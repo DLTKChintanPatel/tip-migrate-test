@@ -1,4 +1,4 @@
-// LINT_TAG FF9502C0D6D27B678B6E0247F608E783E75C4E319F4CB3E19B22F864C123D4AA
+// LINT_TAG 4D4958D8C7F9E11C8DB6FD9F70FE252197E3D5B4A836F033D70793B12E663CFA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1312,6 +1312,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updateFactoryList() {
         this.caRecord.factoryList = [];
+        this.domain.factoryListCache = this.domain.factoryListCache ? this.domain.factoryListCache : {};
         if (this.caType) {
             let params = {
                 "caType":       this.caType.type,
@@ -1319,20 +1320,26 @@ class CaIdentificationController extends CorrectiveActionController {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
             };
-            this.caIdentificationService.getCaFactoryCodes(params)
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
+            let key = JSON.stringify(params);
+            if (this.domain.factoryListCache[key]) {
+                this.caRecord.factoryList = this.domain.factoryListCache[key];
+            } else {
+                this.caIdentificationService.getCaFactoryCodes(params)
+                    .then(data => {
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMessCaIdent').modal('show');
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            this.caRecord.factoryList = data.factoryCodes;
+                            this.domain.factoryListCache[key] = data.factoryCodes;
                         }
-                        angular.element('#warningMessCaIdent').modal('show');
-                    } else {
-                        this.caRecord.factoryList = data.factoryCodes;
-                    }
-                });
+                    });
+            }
         }
     }
 
@@ -1417,17 +1424,22 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     updateLocationCode() {
-        let params = {
-            "appliesToCa":  "T",
-            "businessUnit": this.userData.businessUnit
-        };
-        this.caIdentificationService.getLocationCodes(params).then(data => {
-            if (data.message) {
-                //
-            } else {
-                this.caRecord.locationCodeList = data.locationCodesStringList;
-            }
-        });
+        if ( !this.domain.locationCodeList ) {
+            let params = {
+                "appliesToCa":  "T",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getLocationCodes(params).then(data => {
+                if (data.message) {
+                    //
+                } else {
+                    this.caRecord.locationCodeList = data.locationCodesStringList;
+                    this.domain.locationCodeList = data.locationCodesStringList;
+                }
+            });
+        } else {
+            this.caRecord.locationCodeList = this.domain.locationCodeList;
+        }
     }
 
     validateSupplierAndGetSiteCodes() {
