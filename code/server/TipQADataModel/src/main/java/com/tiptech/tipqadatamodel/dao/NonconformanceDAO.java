@@ -1,4 +1,4 @@
-// LINT_TAG F4C84CCE92FAC848A99657BFEBC2941B151087FC7AB923E92A80AC7463FAFCC6
+// LINT_TAG DC0829017936A864D0114737AF49A2EEF1A35E8653FF10612CE98E15F6E44E80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2093,7 +2093,206 @@ public class NonconformanceDAO extends BaseDAO {
         List<Nonconform> ncList = cr.list();
         return ncList;
     }
+    
+    public List<Nonconform> lookUpNonconform(FindFormNCRequestDTO req, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("    SELECT NONCONFORM.NCNUMBER,");
+        sql.append("	NONCONFORM.NC_PN,");
+        sql.append("	NONCONFORM.NC_REC_NUM,");
+        sql.append("	NONCONFORM.WORK_ORDER,");
+        sql.append("	NONCONFORM.NC_SUPPLIER,");
+        sql.append("	NONCONFORM.NC_SUMMARY,");
+        sql.append("	NONCONFORM.NC_COMMODITY,");
+        sql.append("	NONCONFORM.NC_FACTORY_CODE,");
+        sql.append("	NONCONFORM.NC_LOCATION,");
+        sql.append("	NONCONFORM.CUSTOMER_NUMBER,");
+        sql.append("	NONCONFORM.PROCESS_CODE,");
+        sql.append("	NONCONFORM.WORK_CENTER,");
+        sql.append("	NONCONFORM.NC_DATE_CREAT,");
+        sql.append("	NONCONFORM.NC_DATE_CLS,");
+        sql.append("	NONCONFORM.DATE_MODIFIED,");
+        sql.append("	NONCONFORM.NC_PROJECT,");
+        sql.append("	NONCONFORM.NC_PROGRAMCODE,");
+        sql.append("	NONCONFORM.NC_PART_CRITICALITY,");
+        sql.append("	NONCONFORM.PRODUCT_GROUP,");
+        sql.append("	NONCONFORM.BUSINESS_UNIT, ");
+        sql.append("	G_WORK_CENTER.WC_DESC ");
+        sql.append("    FROM   NONCONFORM");
+        sql.append("       LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER) ");    
+        sql.append("       WHERE NONCONFORM.BUSINESS_UNIT IN (:businessUnitList) ");
 
+        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc())) {
+            if(req.getWorkCenterDesc().contains("%") || req.getWorkCenterDesc().contains("_")) {
+                sql.append("AND G_WORK_CENTER.WC_DESC like '" + req.getWorkCenterDesc() + "'");
+            } else {
+                sql.append("AND G_WORK_CENTER.WC_DESC = '" + req.getWorkCenterDesc() + "'");
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
+            if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
+                sql.append("AND NONCONFORM.NCNUMBER like '" + req.getNcNumber() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NCNUMBER = '" + req.getNcNumber() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PN like '" + req.getPartNumber() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PN = '" + req.getPartNumber() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getReceiverNumber())) {
+            if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")) {
+                sql.append("AND NONCONFORM.NC_REC_NUM like '" + req.getReceiverNumber() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_REC_NUM = '" + req.getReceiverNumber() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
+                sql.append("AND NONCONFORM.WORK_ORDER like '" + req.getWorkOrder() + "'");
+            } else {
+                sql.append("AND NONCONFORM.WORK_ORDER = '" + req.getWorkOrder() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupplier())) {
+            if(req.getSupplier().contains("%") || req.getSupplier().contains("_")) {
+                sql.append("AND NONCONFORM.NC_SUPPLIER like '" + req.getSupplier() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_SUPPLIER = '" + req.getSupplier() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSummary())) {
+            if(req.getSummary().contains("%") || req.getSummary().contains("_")) {
+                sql.append("AND NONCONFORM.NC_SUMMARY like '" + req.getSummary() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_SUMMARY = '" + req.getSummary() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCommodityCode())) {
+            if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_COMMODITY like '" + req.getCommodityCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_COMMODITY = '" + req.getCommodityCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_FACTORY_CODE like '" + req.getFactoryCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_FACTORY_CODE = '" + req.getFactoryCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+            if(req.getLocationCode().contains("%") || req.getLocationCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_LOCATION like '" + req.getLocationCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_LOCATION = '" + req.getLocationCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCustomer())) {
+            if(req.getCustomer().contains("%") || req.getCustomer().contains("_")) {
+                sql.append("AND NONCONFORM.CUSTOMER_NUMBER like '" + req.getCustomer() + "'");
+            } else {
+                sql.append("AND NONCONFORM.CUSTOMER_NUMBER = '" + req.getCustomer() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            if(req.getProcessCode().contains("%") || req.getProcessCode().contains("_")) {
+                sql.append("AND NONCONFORM.PROCESS_CODE like '" + req.getProcessCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.PROCESS_CODE = '" + req.getProcessCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+            if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
+                sql.append("AND NONCONFORM.WORK_CENTER like '" + req.getWorkCenter() + "'");
+            } else {
+                sql.append("AND NONCONFORM.WORK_CENTER = '" + req.getWorkCenter() + "'");
+            }
+        }
+        if(req.getDateCreated() != null) {
+            sql.append("AND NONCONFORM.NC_DATE_CREAT = :dateCreate" );
+        }
+        if(req.getDateClosed() != null) {
+            sql.append("AND NONCONFORM.NC_DATE_CLS = :dateCls" );
+        }
+        if(req.getDateModified() != null) {
+            sql.append("AND NONCONFORM.DATE_MODIFIED = :dateMod" );
+        }
+        if(!StringHelper.isNullorEmpty(req.getProject())) {
+            if(req.getProject().contains("%") || req.getProject().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PROJECT like '" + req.getProject() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PROJECT = '" + req.getProject() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+            if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PROGRAMCODE like '" + req.getProgramCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PROGRAMCODE = '" + req.getProgramCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartCriticalityCode())) {
+            if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PART_CRITICALITY like '" + req.getPartCriticalityCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PART_CRITICALITY = '" + req.getPartCriticalityCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProductGroup())) {
+            if(req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) {
+                sql.append("AND NONCONFORM.PRODUCT_GROUP like '" + req.getProductGroup() + "'");
+            } else {
+                sql.append("AND NONCONFORM.PRODUCT_GROUP = '" + req.getProductGroup() + "'");
+            }
+        }
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnits);
+        if(req.getDateCreated() != null) {
+            query.setParameter("dateCreate", req.getDateCreated());
+        }
+        if(req.getDateClosed() != null) {
+            query.setParameter("dateCls", req.getDateClosed());
+        }
+        if(req.getDateModified() != null) {
+            query.setParameter("dateMod", req.getDateModified());
+        }
+
+        List<Object[]> queryList = query.list();
+        List<Nonconform> ncList = new ArrayList<>();
+        for (Object[] element : queryList) {
+            Nonconform nc = new Nonconform();
+            nc.setNcnumber((String) element[0]);
+            nc.setNcPn((String) element[1]);
+            nc.setNcRecNum((String) element[2]);
+            nc.setWorkOrder((String) element[3]);
+            nc.setNcSupplier((String) element[4]);
+            nc.setNcSummary((String) element[5]);
+            nc.setNcCommodity((String) element[6]);
+            nc.setNcFactoryCode((String) element[7]);
+            nc.setNcLocation((String) element[8]);
+            nc.setCustomerNumber((String) element[9]);
+            nc.setProcessCode((String) element[10]);
+            nc.setWorkCenter((String) element[11]);
+            nc.setNcDateCreat((Date) element[12]);
+            nc.setNcDateCls((Date) element[13]);
+            nc.setDateModified((Date) element[14]);
+            nc.setNcProject((String) element[15]);
+            nc.setNcProgramcode((String) element[16]);
+            nc.setNcPartCriticality((String) element[17]);
+            nc.setProductGroup((String) element[18]);
+            nc.setBusinessUnit((String) element[19]);
+            nc.setWorkCenterDesc((String) element[20]);
+            ncList.add(nc);
+        }
+        return ncList;
+    }
     
     public List<NcMultipleReceivers> getNcMultipleReceivers(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
