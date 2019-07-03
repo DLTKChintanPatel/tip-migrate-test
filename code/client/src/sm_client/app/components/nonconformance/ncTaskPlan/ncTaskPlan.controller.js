@@ -1,4 +1,4 @@
-// LINT_TAG E0EA7EF15D8665251FA27C71EF37DD0E6A16FE91918397D97992BD90D3CB9188
+// LINT_TAG FF0FED956AB32E29F36E028555A3EDC6017CA00D1C7774E4DD38D6D15931513F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1061,7 +1061,7 @@ class NcTaskPlanController extends NonconformanceController {
             };
             this.ncTaskPlanGridData.push( taskObject );
         }
-        this.saveTaskPlans( true );
+        this.saveTaskPlans( false );
     }
 
     updateAttachmentAndMemoText( selectedRows, lastSequence ) {
