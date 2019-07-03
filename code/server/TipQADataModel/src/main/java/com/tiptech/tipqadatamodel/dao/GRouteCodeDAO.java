@@ -1,4 +1,4 @@
-// LINT_TAG A3CA36599DAC8837AA3F747D8827ACBB8DCFC0B60FF621841CA7A1C5D221C72C
+// LINT_TAG 4BED5321202CB5ED11595B6B7AA1FEA8DB5948E67D16E02791CA20AE5A6F2468
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -203,7 +203,7 @@ public class GRouteCodeDAO {
     public List<RoutingListDTO> getRouteCodeQuery (RoutingListRequestDTO req, List<String> businessUnitList){
 
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT rc.*, op.WORK_CENTER, G_WORK_CENTER.WC_DESC");
+        sql.append(" SELECT DISTINCT op.WORK_CENTER, G_WORK_CENTER.WC_DESC, rc.*");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
 //        if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
