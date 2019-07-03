@@ -70,7 +70,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -86,6 +85,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
 import java.io.IOException;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Date;
@@ -165,9 +165,6 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorDAO gVendorDAO;
-    
-    @Autowired
-    private GRepairOrdersDAO gRepairOrderDAO;
 
     @Autowired
     private StgVendorDAO stgVendorDAO;
@@ -193,8 +190,6 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private RiPoLineItemClauseDAO riPoLineItemClauseDAO;
 
-    @Autowired
-    private ZNextIdDAO zNextIdDAO;
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
@@ -434,21 +429,23 @@ public class InterfaceToTipQaDAO {
 
                     GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
 
-                    if (itemMaster != null) {
-                        snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
-                        snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
-                    } else {
-                        snBomUpper.setLineReplaceableUnit("F");
-                        snBomUpper.setCustomerReportable("F");
+                    if (itemMaster == null) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Part Number " + stgBomUpper.getUlPartNumber() + " is missing");
+                        stgBomUpper.setrStatus("E");
+                        stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo);
+                        continue;
                     }
 
+                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
 
-                    BigDecimal previousUlRev = new BigDecimal("1");
+
+                    BigDecimal previousUlRev = BigDecimal.ONE;
 
                     if (newRecord) {
                         ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
-                        snBomUpper.setUlRev(new BigDecimal("1"));
+                        snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
 
                     } else {
@@ -493,12 +490,21 @@ public class InterfaceToTipQaDAO {
                         String [] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
                         "traceBySerialNumber", "traceByUid", "traceByWorkOrder", "traceByTraceCode"};
 
-                        Boolean shouldUpdateSnLower = "A".equals(stgBomlower.getrStatus())
+                        Boolean shouldProcessSnLower = "A".equals(stgBomlower.getrStatus())
                                 && (!"D".equals(stgBomlower.getTransType()) || stgBomlower.getLlRefDesignator() != null);
 
-                        if (shouldUpdateSnLower) {
+                        if (shouldProcessSnLower) {
 
-                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, stgBomlower.getLlPartNumber(), businessUnit);
+                            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+
+                            if (itemMasterForBom == null) {
+                                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Part Number " + stgBomlower.getLlPartNumber() + " is missing");
+                                stgBomlower.setrStatus("E");
+                                stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo);
+                                continue;
+                            }
+
+                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                             snBomLower.setLlUlsn(snBomUpper.getUlsn());
                             snBomLower.setUlRev(snBomUpper.getUlRev());
                             snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
@@ -536,16 +542,17 @@ public class InterfaceToTipQaDAO {
                     if (snBomLower != null && snBomLower.getLlQuantity() != null && (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()))) {
                         String llRefDesignator = agentOptions.explodeBOM ? "N/A": null;
                         snBomLower.setLlRefDesignator(llRefDesignator);
+                        snBomLower.setSnBomLowerPk(0);
 
                         int llQuantity = snBomLower.getLlQuantity().intValue();
 
-                        if (llQuantity > 1) {
-                            if (llQuantity > numberOfAddedLower) {
-                                int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
-                                for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
-                                    itemDAO.saveOrUpdate(snBomLower);
-                                }
+                        if (llQuantity > 1 && llQuantity > numberOfAddedLower) {
+                            int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
+                            for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                snBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
+                                itemDAO.saveOrUpdate(snBomLower);
                             }
+
                         }
                     }
                 }
@@ -1584,7 +1591,7 @@ public class InterfaceToTipQaDAO {
                         gClauseCode.setRStatus("I");
                     }
 
-                    ZNextIdResultDTO zNextIdForMemoText = zNextIdDAO.getZNextId("G_MEMO_TEXT", "MTSN", businessUnit);
+                    ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                     long mtsn = zNextIdForMemoText.getNextId();
                     mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
                     gClauseCode.setClauseMtsn(mtsn);
@@ -1597,7 +1604,7 @@ public class InterfaceToTipQaDAO {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File (%s) not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,The Attachment File" + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,");
                             continue;
                         }
-                        ZNextIdResultDTO zNextIdForAttachmentGroup = zNextIdDAO.getZNextId("G_CRIT_ATTACH", "ATTACHMENT", businessUnit);
+                        ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit, "ATTACHMENT");
                         long atsn = zNextIdForAttachmentGroup.getNextId();
                         AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
                         attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
@@ -1613,7 +1620,6 @@ public class InterfaceToTipQaDAO {
                         attachmentUpdateRequestDTO.setDocViewed("F");
                         attachmentUpdateRequestDTO.setAtSn(atsn);
                         AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
-
                         gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
                     } else {
                         gClauseCode.setAttachmentGrp(0);
@@ -1643,20 +1649,29 @@ public class InterfaceToTipQaDAO {
                 RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
                 RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum());
                 Boolean newRecord = !(riPoLineItem.getRiPoLineItemPk() > 0L);
+                Boolean newShipment = Objects.isNull(riPoLineShipment);
+                if(Objects.isNull(riPoLineShipment)) {
+                    riPoLineShipment = new RiPoLineShipment();
+                }
                 if("A".equals(riPoLineItem.getRStatus())) {
                     if("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
                         riPoLineItem.setRStatus("I");
                     }
 
-                    ZNextIdResultDTO zNextIdForPurchaseHeader = zNextIdDAO.getZNextId("G_MEMO_TEXT","MTSN", businessUnit);
-                    long mtsn = zNextIdForPurchaseHeader.getNextId();
-                    mtsn = memosDAO.updateMemo("G", "", businessUnit , mtsn);
-                    riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+                    Clob purchaseText = stgPoLineItem.getPurchaseText();
+                    Clob purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
 
-                    ZNextIdResultDTO zNextIdForPurchaseNotes = zNextIdDAO.getZNextId("G_MEMO_TEXT","MTSN", businessUnit);
+                    ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                    long mtsn = zNextIdForPurchaseHeader.getNextId();
+                    mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText.toString(), businessUnit , mtsn);
+                    riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+                    stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+
+                    ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                     mtsn = zNextIdForPurchaseNotes.getNextId();
-                    mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
+                    mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseText) ? null : purchaseText.toString() , businessUnit, mtsn);
                     riPoLineItem.setPurchNotesMtsn(mtsn);
+
 
 
                     riPoLineItem.setHostLastImportDate(stgPoLineItem.getHostLastImportDate());
@@ -1673,7 +1688,7 @@ public class InterfaceToTipQaDAO {
                     copyProperties(stgPoLineItem, riPoLineShipment, getNullPropertyNames(stgPoLineItem));
 
                     Boolean saveResultPoline = riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
-                    Boolean saveResultPoLineShipment = riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newRecord);
+                    Boolean saveResultPoLineShipment = riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
                     Boolean saveResult = saveResultPoline && saveResultPoLineShipment;
 
                     stgPoLineItem.setrStatus(saveResult ? "C" : "E");
@@ -1682,8 +1697,7 @@ public class InterfaceToTipQaDAO {
             }
 
             List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
-            for(int i=0; i< stgPoLineItemClauses.size(); i++) {
-                StgPoLineItemClause stgPoLineItemClause = stgPoLineItemClauses.get(i);
+            for(StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PoLineItemClause record: " + stgPoLineItemClause.getPoLine());
                 RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit, stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
                 Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
