@@ -1,4 +1,4 @@
-// LINT_TAG 5B7D4A44879577D3F7D8EB6EA255094C698F8F894AB69F985FF7363DCB3BA2A4
+// LINT_TAG FE8C8D98DEAB3C0A59B97C8D7F61DC5040457AC4EF51E1123BF3ACA13DE0DAE7
 
 'use strict';
 import $log from 'hlog';
@@ -1269,7 +1269,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.dataModified();
         if ( this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' ) {
             this.lookUpUIElementById.dateContainmentDue.isReadOnly = false;
-        } else {
+        } else if ( this.caRecord ) {
             this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
         }
     }
