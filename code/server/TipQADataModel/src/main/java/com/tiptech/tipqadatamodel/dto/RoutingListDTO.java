@@ -1,3 +1,4 @@
+// LINT_TAG 18E6E077AA7BB9D39E6982FE931838512548A043EF54057C7CCF22163BA58158
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +47,8 @@ public class RoutingListDTO {
      private long routeNumber;
      private long routingSequenceId;
      private String alternate;
+     private String workCenter;
+     private String workCenterDesc;
     
      public RoutingListDTO(Object[] queryResult){
         this.routeCode = (String)queryResult[0];
@@ -84,7 +87,25 @@ public class RoutingListDTO {
         if(queryResult[23] != null){
             this.GRouteCodePk = ((BigDecimal)queryResult[23]).longValue();
         }
+        this.workCenter = (String)queryResult[29];
+        this.workCenterDesc = (String)queryResult[30];
      }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getWorkCenterDesc() {
+        return workCenterDesc;
+    }
+
+    public void setWorkCenterDesc(String workCenterDesc) {
+        this.workCenterDesc = workCenterDesc;
+    }
 
     public long getGRouteCodePk() {
         return GRouteCodePk;
