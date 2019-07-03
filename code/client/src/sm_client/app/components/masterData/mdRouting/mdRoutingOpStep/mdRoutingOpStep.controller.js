@@ -1,4 +1,4 @@
-// LINT_TAG 6F3BFC1C4A3755CF533B43DA80168D15A29289BDF14F38347A4C55EFABDF7831
+// LINT_TAG 49DA11F1A2BB62AF99D8CE1F5CD30DDE3F5FC6E20FB690C05C31F8B96DEBE98
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -452,6 +452,25 @@ class mdRoutingOpStepController extends mdRoutingController {
                     e.editorElement.addClass( "uppercase" );
                 } else if ( e.dataField == 'workCenter' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        e.row.data.workCenter = args.value;
+                        let params = {
+                            "workCenter":   e.row.data.workCenter,
+                            "businessUnit": self.userData.businessUnit
+                        };
+                        self.dataService.findWorkCenterList(params).then(data =>{
+                            if (data.data.message) {
+                                self.warningMessage = data.data.message;
+                                angular.element('#generalRoutingOpWarningModal').modal('show');
+                            } else {
+                                if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                                    e.row.data.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                                } else {
+                                    e.row.data.workCenterDesc = "";
+                                }
+                            }
+                        });
+                    };
                 } else if ( e.dataField == 'reworkType' ) {
                     e.editorElement.addClass( "uppercase" );
                 } else if ( e.dataField == 'operationHours' ) {
@@ -622,6 +641,13 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "alignment": 'center',
                 "dataField": 'workCenter',
                 "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'workCenterDesc',
+                "caption":      lang.WORK_CENTER_DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":          'center',

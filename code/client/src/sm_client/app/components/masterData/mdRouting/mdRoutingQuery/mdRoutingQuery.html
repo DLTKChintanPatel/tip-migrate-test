@@ -105,12 +105,18 @@
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                             <input type="text" class="form-control uppercase" ng-model="vm.queryData.workCenter" name="none" autocomplete="off">
                             <span ng-click="vm.openWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER_DESCRIPTION}}">{{vm.vari[0].WORK_CENTER_DESCRIPTION}}</label>
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.workCenterDesc" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -160,7 +166,7 @@
 
 <tipnonconformancefindform lang="vm.lang" pagescope="vm"></tipnonconformancefindform>
 <tipoperationfindform lang="vm.lang" pagescope="vm"></tipoperationfindform>
-<tipworkcenterfindform lang="vm.lang" pagescope="vm"></tipworkcenterfindform>
+<tipworkcenterfind lang="vm.lang" pagescope="vm"></tipworkcenterfind>
 <tipdepartmentfindform lang="vm.lang" pagescope="vm"></tipdepartmentfindform>
 <tipprocesscodefindform lang="vm.lang" pagescope="vm"></tipprocesscodefindform>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
