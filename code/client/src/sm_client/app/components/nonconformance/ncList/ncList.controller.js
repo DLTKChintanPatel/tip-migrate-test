@@ -1,4 +1,4 @@
-// LINT_TAG 76A7ED18879A4F9FCCD05D8A6874B48101345D331C3B424DF22954DBAF663B93
+// LINT_TAG F1A28ED0A3488735455FD941B922A2FD8FC110C1E490B683DFA5C15144909823
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -36,7 +36,7 @@ class NcListController extends NonconformanceController {
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of NC list when we switch back to NC from SFE
         let prevState = this.$state.previousState.name;
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) || !prevState.includes("nonconformance")) {
+        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) && prevState.includes("sfenonconformance")) {
             this.domain.setNcList([]);
             this.domain.query = '';
             this.domain.sfeWorkOrder = {};
@@ -151,9 +151,9 @@ class NcListController extends NonconformanceController {
                 self.loadNcListGrid(self.domain.query);
             }
         });
-        $scope.$on( 'NC_RECORD_SAVE', () => {
-            self.saveData();
-        } );
+        // $scope.$on( 'NC_RECORD_SAVE', () => {
+        //     self.saveData();
+        // } );
     }
 
     setGridOptions() {

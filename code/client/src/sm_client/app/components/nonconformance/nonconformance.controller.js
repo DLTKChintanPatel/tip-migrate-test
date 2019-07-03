@@ -1,4 +1,4 @@
-// LINT_TAG 8BFBF137B03CA7D93A6104863DC7BE7F9EE4770A9AA0A28C5A96BE768B2D1FD5
+// LINT_TAG 260FD8D85BBE706DCC8372DD9F4CD3BC4AED510AB6A6F5E21D03DE31AE3CBB26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -737,25 +737,36 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "ncsn":          ncRecord.ncsn,
                 "businessUnit":  ncRecord.businessUnit,
-                "ncSupplier":    ncRecord.ncSupplier,
+                "manufacturer":  ncRecord.manufacturer,
                 "ncContract":    ncRecord.ncContract,
-                "ncProject":     ncRecord.ncProject,
-                "siteCode":      ncRecord.siteCode,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncType":        ncRecord.ncType,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
                 "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncPo":          ncRecord.ncPo,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode": ncRecord.ncFactoryCode,
                 "ncLn":          ncRecord.ncLn,
-                "releaseNum":    ncRecord.releaseNum,
+                "ncLocation":    ncRecord.ncLocation,
+                "ncLotQty":      ncRecord.ncLotQty,
+                "ncNumber":      ncRecord.ncnumber,
+                "ncPartNumber":  ncRecord.ncPn,
+                "ncPnRev":       ncRecord.ncPnRev,
+                "ncPo":          ncRecord.ncPo,
+                "ncProject":     ncRecord.ncProject,
+                "ncQtyNc":       ncRecord.ncQtyNc,
+                "ncRev":         ncRecord.ncRev,
+                "ncStatus":      ncRecord.ncStatus,
+                "ncSummary":     ncRecord.ncSummary,
+                "ncSupplier":    ncRecord.ncSupplier,
+                "ncType":        ncRecord.ncType,
+                "ncTypeRev":     ncRecord.ncTypeRev,
+                "ncWhoResp":     ncRecord.ncWhoResp,
                 "operationCode": ncRecord.operationCode,
                 "stepOrder":     ncRecord.stepOrder,
                 "stepOrderSub":  ncRecord.stepOrderSub,
+                "workCenter":    ncRecord.workCenter,
+                "workOrder":     ncRecord.workOrder,
+                "ncsn":          ncRecord.ncsn,
+                "releaseNum":    ncRecord.releaseNum,
+                "siteCode":      ncRecord.siteCode,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
