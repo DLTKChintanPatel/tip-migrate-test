@@ -998,7 +998,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             let causeMemoText = this.domain.getMemoText( causeMemoReqDto.mtsn );
 
             if ( causeMemoText != null ) {
-                this.caLineItem.descriptionText = causeMemoText;
+                this.caLineItem.causeDescription = causeMemoText;
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
                     .then( data => {
