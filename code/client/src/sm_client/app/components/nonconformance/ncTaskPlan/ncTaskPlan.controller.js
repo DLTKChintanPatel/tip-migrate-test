@@ -1,4 +1,4 @@
-// LINT_TAG 810648E0592920D06BDA1CDE5A9A27D2714D619D53408A6ED72796EAA573E49C
+// LINT_TAG E0EA7EF15D8665251FA27C71EF37DD0E6A16FE91918397D97992BD90D3CB9188
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1311,7 +1311,8 @@ class NcTaskPlanController extends NonconformanceController {
     }
     openLoginIdFindForm (rowIndex) {
         let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
-        this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
+        let tpsn = datagrid.getKeyByRowIndex(rowIndex);
+        this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
     }
