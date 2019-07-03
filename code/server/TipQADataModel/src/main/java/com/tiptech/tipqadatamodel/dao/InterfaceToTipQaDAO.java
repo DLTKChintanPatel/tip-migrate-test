@@ -63,7 +63,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -79,6 +78,7 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Date;
@@ -154,9 +154,6 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorDAO gVendorDAO;
-    
-    @Autowired
-    private GRepairOrdersDAO gRepairOrderDAO;
 
     @Autowired
     private StgVendorDAO stgVendorDAO;
@@ -1323,7 +1320,7 @@ public class InterfaceToTipQaDAO {
                         gClauseCode.setRStatus("I");
                     }
 
-                    ZNextIdResultDTO zNextIdForMemoText = zNextIdDAO.getZNextId("G_MEMO_TEXT", "MTSN", businessUnit);
+                    ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                     long mtsn = zNextIdForMemoText.getNextId();
                     mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
                     gClauseCode.setClauseMtsn(mtsn);
@@ -1336,7 +1333,8 @@ public class InterfaceToTipQaDAO {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File (%s) not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,The Attachment File" + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,");
                             continue;
                         }
-                        ZNextIdResultDTO zNextIdForAttachmentGroup = zNextIdDAO.getZNextId("G_CRIT_ATTACH", "ATTACHMENT", businessUnit);
+                        //ZNextIdResultDTO zNextIdForAttachmentGroup = zNextIdDAO.getZNextId("G_CRIT_ATTACH", "ATTACHMENT", businessUnit);
+                        ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit, "ATTACHMENT");
                         long atsn = zNextIdForAttachmentGroup.getNextId();
                         AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
                         attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
@@ -1352,7 +1350,6 @@ public class InterfaceToTipQaDAO {
                         attachmentUpdateRequestDTO.setDocViewed("F");
                         attachmentUpdateRequestDTO.setAtSn(atsn);
                         AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
-
                         gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
                     } else {
                         gClauseCode.setAttachmentGrp(0);
@@ -1382,20 +1379,29 @@ public class InterfaceToTipQaDAO {
                 RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
                 RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum());
                 Boolean newRecord = !(riPoLineItem.getRiPoLineItemPk() > 0L);
+                Boolean newShipment = Objects.isNull(riPoLineShipment);
+                if(Objects.isNull(riPoLineShipment)) {
+                    riPoLineShipment = new RiPoLineShipment();
+                }
                 if("A".equals(riPoLineItem.getRStatus())) {
                     if("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
                         riPoLineItem.setRStatus("I");
                     }
 
-                    ZNextIdResultDTO zNextIdForPurchaseHeader = zNextIdDAO.getZNextId("G_MEMO_TEXT","MTSN", businessUnit);
-                    long mtsn = zNextIdForPurchaseHeader.getNextId();
-                    mtsn = memosDAO.updateMemo("G", "", businessUnit , mtsn);
-                    riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+                    Clob purchaseText = stgPoLineItem.getPurchaseText();
+                    Clob purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
 
-                    ZNextIdResultDTO zNextIdForPurchaseNotes = zNextIdDAO.getZNextId("G_MEMO_TEXT","MTSN", businessUnit);
+                    ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                    long mtsn = zNextIdForPurchaseHeader.getNextId();
+                    mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText.toString(), businessUnit , mtsn);
+                    riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+                    stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+
+                    ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                     mtsn = zNextIdForPurchaseNotes.getNextId();
-                    mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
+                    mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseText) ? null : purchaseText.toString() , businessUnit, mtsn);
                     riPoLineItem.setPurchNotesMtsn(mtsn);
+
 
 
                     riPoLineItem.setHostLastImportDate(stgPoLineItem.getHostLastImportDate());
@@ -1412,7 +1418,7 @@ public class InterfaceToTipQaDAO {
                     copyProperties(stgPoLineItem, riPoLineShipment, getNullPropertyNames(stgPoLineItem));
 
                     Boolean saveResultPoline = riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
-                    Boolean saveResultPoLineShipment = riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newRecord);
+                    Boolean saveResultPoLineShipment = riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
                     Boolean saveResult = saveResultPoline && saveResultPoLineShipment;
 
                     stgPoLineItem.setrStatus(saveResult ? "C" : "E");
@@ -1421,8 +1427,7 @@ public class InterfaceToTipQaDAO {
             }
 
             List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
-            for(int i=0; i< stgPoLineItemClauses.size(); i++) {
-                StgPoLineItemClause stgPoLineItemClause = stgPoLineItemClauses.get(i);
+            for(StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PoLineItemClause record: " + stgPoLineItemClause.getPoLine());
                 RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit, stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
                 Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
