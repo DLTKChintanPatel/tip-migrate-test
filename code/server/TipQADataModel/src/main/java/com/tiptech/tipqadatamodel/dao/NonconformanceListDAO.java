@@ -1,4 +1,4 @@
-// LINT_TAG E974D6EF61D1CA03E48DBB0C7F152F9EAB0C8A13CDB98932716B6458409DEDF
+// LINT_TAG 3971C581EDF5828029C58FD5AA5218FC1586479BA7B6501AF4C861CAFE08F868
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -558,11 +558,11 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
             sql.append("NONCONFORM.WORK_CENTER, \n");
             sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL \n");
-            //sql.append("NONCONFORM.SPLIT_FROM_NC, \n");
-            //sql.append("NONCONFORM.OPERATION_CODE, \n");
-            //sql.append("NONCONFORM.STEP_ORDER, \n");
-            //sql.append("NONCONFORM.STEP_ORDER_SUB \n");
+            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL, \n");
+            sql.append("NONCONFORM.SPLIT_FROM_NC, \n");
+            sql.append("NONCONFORM.OPERATION_CODE, \n");
+            sql.append("NONCONFORM.STEP_ORDER, \n");
+            sql.append("NONCONFORM.STEP_ORDER_SUB \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -710,14 +710,14 @@ public class NonconformanceListDAO extends BaseDAO {
                 Long ncFailChainLvl = (item[65] != null ? ((BigDecimal) item[65]).longValue() : null);
                 ncRecord.setNcFailChainLvl(ncFailChainLvl);
                 ncRecord.setSplitFromNc((String) item[66]);
-                //ncRecord.setOperationCode((String) item[67]);
-                //ncRecord.setStepOrder(item[68] != null ? ((BigDecimal) item[68]).longValue() : null);
-                //ncRecord.setStepOrderSub(item[69] != null ? ((BigDecimal) item[69]).longValue() : null);
+                ncRecord.setOperationCode((String) item[67]);
+                ncRecord.setStepOrder(item[68] != null ? ((BigDecimal) item[68]).longValue() : null);
+                ncRecord.setStepOrderSub(item[69] != null ? ((BigDecimal) item[69]).longValue() : null);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 66;
+                    int i = 69;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

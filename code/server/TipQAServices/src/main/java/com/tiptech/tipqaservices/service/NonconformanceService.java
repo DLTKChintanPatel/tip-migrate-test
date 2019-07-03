@@ -1,4 +1,4 @@
-// LINT_TAG AEA331F6C4C0EBC342ABB139086469C329618C6D4A393B8C48542CC580CA327F
+// LINT_TAG 30E88A2274295831483E93CA096186EBB3CFE34F0FB32D15113FD4213B2C088D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2652,6 +2652,13 @@ public class NonconformanceService {
             ncRecord.setCheckedStatus("o");
             ncRecord.setIsApprovalTextRevised("F");
             ncRecord.setRevision(ncRecord.getRevision() + 1);
+            ncRecord.setNcProject(request.getNonconformance().getNcProject());
+            ncRecord.setNcCommodity(request.getNonconformance().getNcCommodity());
+            ncRecord.setNcContract(request.getNonconformance().getNcContract());
+            ncRecord.setStepOrder(request.getNonconformance().getStepOrder());
+            ncRecord.setStepOrderSub(request.getNonconformance().getStepOrderSub());
+            ncRecord.setMslLevel(request.getNonconformance().getMslLevel());
+            ncRecord.setOperationCode(request.getNonconformance().getOperationCode());
         }
             //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
             ncRecord.setWhoModified(request.getLoginId());
