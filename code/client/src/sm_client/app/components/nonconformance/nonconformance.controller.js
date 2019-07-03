@@ -1,4 +1,4 @@
-// LINT_TAG D57C2F0E4893AE29C35DFF4739A9F23E3D4B07AA1EB6AAC9116D65057204C7C8
+// LINT_TAG 8BFBF137B03CA7D93A6104863DC7BE7F9EE4770A9AA0A28C5A96BE768B2D1FD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -740,6 +740,8 @@ class NonconformanceController extends ComponentController {
                 "ncsn":          ncRecord.ncsn,
                 "businessUnit":  ncRecord.businessUnit,
                 "ncSupplier":    ncRecord.ncSupplier,
+                "ncContract":    ncRecord.ncContract,
+                "ncProject":     ncRecord.ncProject,
                 "siteCode":      ncRecord.siteCode,
                 "ncNumber":      ncRecord.ncnumber,
                 "ncType":        ncRecord.ncType,
@@ -751,6 +753,9 @@ class NonconformanceController extends ComponentController {
                 "ncPo":          ncRecord.ncPo,
                 "ncLn":          ncRecord.ncLn,
                 "releaseNum":    ncRecord.releaseNum,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
@@ -790,9 +795,9 @@ class NonconformanceController extends ComponentController {
                 "ncType":        ncRecord.ncType,
                 "ncTypeRev":     ncRecord.ncTypeRev,
                 "ncWhoResp":     ncRecord.ncWhoResp,
-                //                "operationCode": ncRecord.operationCode,
-                //                "stepOrder":     ncRecord.stepOrder,
-                //                "stepOrderSub":  ncRecord.stepOrderSub,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
                 "workCenter":    ncRecord.workCenter,
                 "workOrder":     ncRecord.workOrder,
                 "ncsn":          ncRecord.ncsn,
