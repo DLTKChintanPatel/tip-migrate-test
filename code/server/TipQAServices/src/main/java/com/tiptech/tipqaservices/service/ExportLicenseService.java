@@ -1,4 +1,4 @@
-// LINT_TAG 82604A6BCF12724A3C03E893BE77946DA41E6C1C9D43F0E49023C2816174F0F7
+// LINT_TAG 846370D5F4EACAB1ED132A9E29808CAC806EABE7EBEDBF1FF49AFA9556C74BFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -145,90 +145,8 @@ public class ExportLicenseService {
 
     private Boolean checkRestricted(String partNumber, String countryCode) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
-         GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits);
-        
-        Boolean restricted = false;
-        Map hm = exportLicense.getPartNumberMap();
-        if (isNull(exportLicense.getCountryCodeMap()) || isNull(exportLicense.getLoginId())) {
-            throw new IllegalArgumentException(exportLicense.toString());
-        }
-        
-        //If there is no record in ItemMaster then show part
-        if(gItemMaster == null) {
-            return restricted;
-        }
-        
-        // If ActivateExportControl is off, we already know user doesn't have Proprietary
-        //  security so just check the Part Proprietary flag.
-        //  If Part isn't proprietary then show part, othewise it's restricted.
-        if (!exportLicense.getActivateExportControl()) {
-            restricted = "T".equals(gItemMaster.getProprietary());
-            hm.put(partNumber, restricted);
-            return restricted;
-        }    
-        
-        // At this point we know that ActivateExportControl is On, so all futher
-        //  checks are done on that knowledge.
-
-        // If Part CC is blank or it's in the users list of Country codes, we only
-        //  allow acces if Part isn't proprietary, otherwise we have to check export
-        //  license(s).
-        if ("".equals(countryCode)) {
-            countryCode = gItemMaster.getCountryCode();
-        }
-        
-        countryCode = StringUtils.trimToEmpty(countryCode); // remove control characters, whitespace & convert null to ""
-        
-        if (exportLicense.getCountryCodeMap().containsKey(countryCode)) {
-            if ("F".equals(gItemMaster.getProprietary())) {//NOPMD
-                restricted = false;
-                hm.put(partNumber, restricted);
-                return restricted;
-            }
-        }
-        
-        // We've now checked for any condition that would allow us to skip the
-        //  Export License Relation check.
-        
-        restricted = true;
-        
-        List<AcExportLicenseDetail> licenses = exportLicense.getLicenseDetails();
-        for (AcExportLicenseDetail licenseDetail : licenses) {
-            if (elsn != licenseDetail.getElsn()) {
-                Boolean result = doLicenseCheck(licenseDetail.getElsn());
-                if (!result) {
-                    return result;
-                }
-            }
-            
-            String recordType = licenseDetail.getRecordType();
-            if ("C".equals(recordType)) {
-                if (countryCode.equals(licenseDetail.getCountryCode())) {
-                    foundPartCountry = true;
-                }
-                
-                if (exportLicense.getCountryCodeMap().containsKey(countryCode)) {
-                    foundUserCountry = true;
-                }
-            }
-            
-            if ("L".equals(recordType)) {
-                if (exportLicense.getLoginId().equals(licenseDetail.getLoginid())) {//NOPMD
-                    foundLogin = true;
-                    if ("T".equals(licenseDetail.getPermission())) {
-                        denyLogin = false;
-                    }
-                }
-            }
-            
-            if ("P".equals(recordType) || "U".equals(recordType)) {
-                hasParts = true;
-                if (partNumber.equals(licenseDetail.getPartNumber())) {
-                    foundPart = true;
-                }
-            }
-        }
-        return restricted;
+        GItemMaster gItemMaster = exportLicenseDAO.getPartProperties(partNumber, businessUnits);
+        return checkRestricted(gItemMaster, countryCode);
     }
     
     private Boolean checkRestricted(GItemMaster gItemMaster, String countryCode) {
@@ -262,18 +180,28 @@ public class ExportLicenseService {
         
         countryCode = StringUtils.trimToEmpty(countryCode); // remove control characters, whitespace & convert null to ""
         
-        if (exportLicense.getCountryCodeMap().containsKey(countryCode)) {
+        if(countryCode.isEmpty() || exportLicense.getCountryCodeMap().containsKey(countryCode)) {
             if ("F".equals(gItemMaster.getProprietary())) {//NOPMD
                 restricted = false;
                 hm.put(partNumber, restricted);
                 return restricted;
-            }
-        }
+            }            
+        } 
         
+        return checkExportLicense(partNumber, countryCode);
+    }
+    
+    private boolean checkExportLicense(String partNumber, String countryCode) {
         // We've now checked for any condition that would allow us to skip the
         //  Export License Relation check.
         
-        restricted = true;
+        foundPart = false;
+        foundPartCountry = false;
+        foundUserCountry = false;
+        foundLogin = false;
+        denyLogin = true;
+        hasParts = false;
+        elsn = 0;
         
         List<AcExportLicenseDetail> licenses = exportLicense.getLicenseDetails();
         for (AcExportLicenseDetail licenseDetail : licenses) {
@@ -311,9 +239,36 @@ public class ExportLicenseService {
                 }
             }
         }
-        return restricted;
+        return actuallyDoLicenseCheck();
     }
+    
+    private boolean actuallyDoLicenseCheck() {
+        boolean response = true;
 
+        if (!(foundLogin && denyLogin)) {  // We've denied access for this user to either the country or part   //NOPMD    
+            // For the license to be valid, it needs to contain either a PartNumber
+            // or a country.
+            if (foundPart && foundLogin) {
+                // Somewhere along the line they gave specific access to this part for
+                // this user, so they're allowed to see the part regardless of
+                // whether or not it's in the users allowable countries.
+                response = false;
+            }
+
+            if (response && foundPartCountry && foundLogin) {
+                if ((hasParts && foundPart) || !hasParts) {     //NOPMD
+                    response = false;  // Permission granted, user can see this part.
+                }
+            }
+
+            if (response && foundUserCountry && hasParts && foundPart) {
+                response = false;  // Permission granted, user can see this part.
+            }
+        }
+        
+        return response;
+    }
+    
     private Boolean doLicenseCheck(long newElsn) {
         Boolean response = true;
       
@@ -321,29 +276,9 @@ public class ExportLicenseService {
         // either way we should skip the checking.
         if (elsn > 0) {
             // We've completed a license, time to check and see if it allows access.
-
-            if (!(foundLogin && denyLogin)) {  // We've denied access for this user to either the country or part   //NOPMD    
-                // For the license to be valid, it needs to contain either a PartNumber
-                // or a country.
-                if (foundPart && foundLogin) {
-                    // Somewhere along the line they gave specific access to this part for
-                    // this user, so they're allowed to see the part regardless of
-                    // whether or not it's in the users allowable countries.
-                    response = false;
-                }
-                
-                if (response && foundPartCountry && foundLogin) {
-                    if ((hasParts && foundPart) || !hasParts) {     //NOPMD
-                      response = false;  // Permission granted, user can see this part.
-                    }
-                }
-                
-                if (response && foundUserCountry && hasParts && foundPart) {
-                    response = false;  // Permission granted, user can see this part.
-                }
-            }
+            response = actuallyDoLicenseCheck();
         }
-        
+
         foundPart = false;
         foundPartCountry = false;
         foundUserCountry = false;
@@ -351,7 +286,7 @@ public class ExportLicenseService {
         denyLogin = true;
         hasParts = false;
         elsn = newElsn;
-      
+        
         return response;
     }
     
