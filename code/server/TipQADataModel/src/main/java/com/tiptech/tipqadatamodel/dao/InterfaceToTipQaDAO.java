@@ -385,13 +385,15 @@ public class InterfaceToTipQaDAO {
 
                     GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
 
-                    if (itemMaster != null) {
-                        snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
-                        snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
-                    } else {
-                        snBomUpper.setLineReplaceableUnit("F");
-                        snBomUpper.setCustomerReportable("F");
+                    if (itemMaster == null) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Part Number " + stgBomUpper.getUlPartNumber() + " is missing");
+                        stgBomUpper.setrStatus("E");
+                        stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo);
+                        continue;
                     }
+
+                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
 
 
                     BigDecimal previousUlRev = new BigDecimal("1");
@@ -444,12 +446,21 @@ public class InterfaceToTipQaDAO {
                         String [] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
                         "traceBySerialNumber", "traceByUid", "traceByWorkOrder", "traceByTraceCode"};
 
-                        Boolean shouldUpdateSnLower = "A".equals(stgBomlower.getrStatus())
+                        Boolean shouldProcessSnLower = "A".equals(stgBomlower.getrStatus())
                                 && (!"D".equals(stgBomlower.getTransType()) || stgBomlower.getLlRefDesignator() != null);
 
-                        if (shouldUpdateSnLower) {
+                        if (shouldProcessSnLower) {
 
-                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, stgBomlower.getLlPartNumber(), businessUnit);
+                            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+
+                            if (itemMasterForBom == null) {
+                                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Part Number " + stgBomlower.getLlPartNumber() + " is missing");
+                                stgBomlower.setrStatus("E");
+                                stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo);
+                                continue;
+                            }
+
+                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                             snBomLower.setLlUlsn(snBomUpper.getUlsn());
                             snBomLower.setUlRev(snBomUpper.getUlRev());
                             snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
@@ -487,6 +498,7 @@ public class InterfaceToTipQaDAO {
                     if (snBomLower != null && snBomLower.getLlQuantity() != null && (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()))) {
                         String llRefDesignator = agentOptions.explodeBOM ? "N/A": null;
                         snBomLower.setLlRefDesignator(llRefDesignator);
+                        snBomLower.setSnBomLowerPk(0);
 
                         int llQuantity = snBomLower.getLlQuantity().intValue();
 
@@ -494,6 +506,7 @@ public class InterfaceToTipQaDAO {
                             if (llQuantity > numberOfAddedLower) {
                                 int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
                                 for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                    snBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
                                     itemDAO.saveOrUpdate(snBomLower);
                                 }
                             }
