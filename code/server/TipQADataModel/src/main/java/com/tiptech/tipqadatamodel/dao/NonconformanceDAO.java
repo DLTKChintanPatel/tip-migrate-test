@@ -1,4 +1,4 @@
-// LINT_TAG FD18E44773902113DEE7EC254E8C75FE8EEB64ECC2D6DD8CBFA154A5DF30F08F
+// LINT_TAG 62D566D7C53126EF4C80FD5AB18324A781CEA28BEAA0FA8AF73E9D53D3DDFF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2585,7 +2585,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + " WHERE G_CONTRACT.BUSINESS_UNIT = :businessUnit \n"
                 + " AND G_CONTRACT.USE_PROJ_MRB_APPR = 'T' \n"); 
         
-        sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE '" + project + "%' \n"
+        sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
                 + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
         if(!"A".equals(userBuInfo.getProjectAccess())){
             sb.append(" NOT ");

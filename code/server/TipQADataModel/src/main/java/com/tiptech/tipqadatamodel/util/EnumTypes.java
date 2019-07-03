@@ -1,4 +1,4 @@
-// LINT_TAG C2B0BB20BCFE85E9CB3E58C694EFB0CA15A82A48CC56660E64E6A45965FE2F49
+// LINT_TAG 4329B4583F3F5C8871279319BC08D35D4E128C90C8469AE820B2D173E682678F
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -469,6 +469,22 @@ public final class EnumTypes {
         }
     };
     
+    public static enum BACKGROUND_AGENT_STATUS {
+        ACTIVE ("Active"),
+        RUNNING ("Running"),
+        STOPPED ("Stopped"),
+        RUNONCE ("RunOnce");
+
+        private final String value;
+        private BACKGROUND_AGENT_STATUS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }; 
+
     public static enum WO_SUBAGENT_LOTCODE {
         DEFAULT_ASSIGN_OPERATION ("ASSIGN"),
         DEFAULT_REASSIGN_OPERATION ("REASSIGN"),
@@ -481,6 +497,5 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    };
-    
+    };   
 }

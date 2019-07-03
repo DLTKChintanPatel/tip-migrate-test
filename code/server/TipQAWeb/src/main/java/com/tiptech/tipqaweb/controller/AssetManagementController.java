@@ -1,4 +1,4 @@
-// LINT_TAG A66D5E98B4E9EF7B8C7CB7D224A295B9D047D99BA7FD86B3042E4BD8750967AA
+// LINT_TAG 7BAE1E78C962D298A1EBD6B7198F133389CEA958D72DE2083CC966C7C763575D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,7 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
 import com.tiptech.tipqaservices.service.AssetManagementService;
 import com.tiptech.tipqaservices.service.LocationService;

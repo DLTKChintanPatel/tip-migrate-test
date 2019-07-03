@@ -1,7 +1,9 @@
-// LINT_TAG 1E3298B21F9C92449248BCA2A0C8F75364A31163BCB5BB34D46A2B141555BDAE
+// LINT_TAG 9DE12AAFBF6CAE929103077A825A67E79AF8DE358D6512803BEA9DAAC2C30188
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.RiRecordExt;
+import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -282,18 +284,35 @@ public class TcmInventoryDAO extends BaseDAO{
         return true;
     }
     
+    public long stringToNumberConversion(String s) {
+        long result = 0;
+        for (int j = 0; j < s.length(); j++) {
+            if (s.charAt(j) >= '0' && s.charAt(j) <= '9') {
+                result *= 10;
+                result += (s.charAt(j) - '0');
+            } else {
+                break;
+            }
+        }
+        return result;
+    }
+    
     @Transactional
-    public long getNextContainerVal() {
+    public long getNextContainerVal(String lotCode, String businessUnit) {
         StringBuilder sql = new StringBuilder(200);
-        sql.append("select MAX(CONTAINER) from TCM_INVENTORY");
+        sql.append("select CONTAINER from TCM_INVENTORY where LOT_CODE = :lotCode AND BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("lotCode", lotCode);
+        query.setParameter("businessUnit", businessUnit);
         long response = -1;
         try{
             List<String> queryList = query.list();
-            String resString = queryList.get(0);
-            BigDecimal res = new BigDecimal(resString);
-            response = res.longValue();
+            long maxContainer= 0;
+            for(String container: queryList) {
+               maxContainer = Long.max(maxContainer, stringToNumberConversion(container));
+            }
+            response = maxContainer;
         } catch (Exception e) {
             throw e;
         }
@@ -559,9 +578,12 @@ public class TcmInventoryDAO extends BaseDAO{
             return null;
         }
     }
-    
     @Transactional
     public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList) throws SQLException {
+        return getMaterialAllocationListWithBlankDataSegment(workOrder, businessUnit, businessUnitList, null);
+    }
+    @Transactional
+    public List<MaterialAllocationDTO> getMaterialAllocationListWithBlankDataSegment(String workOrder, String businessUnit, List<String> businessUnitList, Long elementId) throws SQLException {
         StringBuilder sql = new StringBuilder(2056);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("       IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
@@ -581,7 +603,12 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
+        if(elementId == null) {
+            sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
+        } else {
+            sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID = :elementId");
+            sql.append("       AND ((IM_MATERIAL_ALLOCATION.IS_CURED = 'F') OR (IM_MATERIAL_ALLOCATION.IS_CURED IS NULL)) ");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -589,6 +616,9 @@ public class TcmInventoryDAO extends BaseDAO{
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("businessUnitList", businessUnitList);
+        if(elementId != null) {
+            query.setParameter("elementId", elementId);
+        }
         List<Object[]> queryResponse = query.list();
         List<MaterialAllocationDTO> response = new ArrayList<>();
         for(Object[] element: queryResponse){
@@ -714,6 +744,9 @@ public class TcmInventoryDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT IM_MATERIAL_ALLOCATION.IM_MATERIAL_ALLOCATION_PK, ");
         sql.append("        IM_MATERIAL_ALLOCATION.WORK_ORDER, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.CURE_LOGIN_ID, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.DATE_CURED, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.OVEN_AUTOCLAVE, ");
         sql.append("        TCM_INVENTORY.LOT_CODE, ");
         sql.append("        TCM_INVENTORY.CONTAINER, ");
         sql.append("        TCM_INVENTORY.INVENTORY_STATUS, ");
@@ -736,9 +769,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
         sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
-        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
+        sql.append("        ELEMENTS.OPERATION_CODE, ");
+        sql.append("        ELEMENTS.STEP_ORDER, ");
+        sql.append("        ELEMENTS.STEP_ORDER_SUB, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
         sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
         sql.append("        G_ITEM_MASTER.PART_BUYER, ");
@@ -775,17 +808,59 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
-        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append("        LEFT JOIN (SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n"
+                + "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, \n"
+                + "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n"
+                + "                         G_UI_ELEMENTS.ELEMENT_ID,\n"
+                + "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n"
+                + "                  FROM   G_WORK_ORDER_OPERATION_STEPS \n"
+                + "                         JOIN G_WORK_ORDERS \n"
+                + "                           ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n"
+                + "                              AND G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n"
+                + "                                  (SELECT Max(STEP_SN) \n"
+                + "                                   FROM \n"
+                + "                                      G_WORK_ORDER_OPERATION_STEPS gwos \n"
+                + "                                   WHERE WORK_ORDER =  G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n"
+                + "                                      AND ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n"
+                + "                                      AND BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n"
+                + "                                  GROUP  BY GROUP_ID) \n"
+                + "                         JOIN G_OPERATION \n"
+                + "                           ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n"
+                + "                              G_OPERATION.OPERATION_CODE \n"
+                + "                              AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = \n"
+                + "                                  G_OPERATION.BUSINESS_UNIT \n"
+                + "                         JOIN G_UI_CUSTOM_RECORDS \n"
+                + "                           ON G_UI_CUSTOM_RECORDS.MODULE_FK = \n"
+                + "                              G_OPERATION.G_OPERATION_PK \n"
+                + "                              AND G_UI_CUSTOM_RECORDS.MODULE_NAME = 'SN' \n"
+                + "                              AND G_UI_CUSTOM_RECORDS.MODULE_REV IN \n"
+                + "                                  (SELECT Max(MODULE_REV) \n"
+                + "                                   FROM   G_UI_CUSTOM_RECORDS A \n"
+                + "                                   WHERE  A.MODULE_FK = \n"
+                + "                 G_OPERATION.G_OPERATION_PK) \n"
+                + "                 JOIN G_UI_RECORDS_TO_ELEMENTS \n"
+                + "                 ON G_UI_CUSTOM_RECORDS.G_UI_CUSTOM_RECORDS_PK = \n"
+                + "                 G_UI_RECORDS_TO_ELEMENTS.G_UI_CUSTOM_RECORDS_PK \n"
+                + "                 JOIN G_UI_ELEMENTS \n"
+                + "                 ON G_UI_ELEMENTS.ELEMENT_ID = \n"
+                + "                    G_UI_RECORDS_TO_ELEMENTS.G_UI_ELEMENTS_PK \n"
+                + "                 AND G_UI_ELEMENTS.REVISION = (SELECT Max(REVISION) \n"
+                + "                 FROM   G_UI_ELEMENTS A \n"
+                + "                 WHERE  A.ELEMENT_ID = \n"
+                + "                 G_UI_ELEMENTS.ELEMENT_ID) ) ELEMENTS \n"
+                + "              ON ELEMENTS.ELEMENT_ID = IM_MATERIAL_ALLOCATION.ELEMENT_ID \n"
+                + "              AND ELEMENTS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        LEFT JOIN G_WORK_ORDERS ");
         sql.append("        ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append("        LEFT JOIN TCM_TRANSACTION ");
         sql.append("        ON TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("        AND TCM_TRANSACTION.BUSINESS_UNIT = TCM_INVENTORY.BUSINESS_UNIT ");
-        
-        for(String join : qOptions.getJoins()) {
+
+        for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
         }
@@ -897,6 +972,77 @@ public class TcmInventoryDAO extends BaseDAO{
 
     boolean isNullOrEmpty(Object s) {
         return (isNull(s) || s == "");
+    }
+    
+    @Transactional
+    public List<TcmInventory> getAllAssociatedInventoryForReceiverNumber(String receiverNum, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("receiverNumber"), receiverNum));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TcmInventory> queryResult = null;
+        queryResult = session.createQuery(criteria).getResultList();
+        return queryResult;
+    }
+    
+    @Transactional
+    public TcmInventory getAssociatedInventoryForTransact(long riTransactPk, List<String> businessUnitList) {
+        TcmInventory response = null;
+        List<RiTransactExt> riTransact = getRiTransactExt(riTransactPk);
+        if(riTransact!=null && !riTransact.isEmpty()) {
+            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.get(0).getInventoryItemNumber(), businessUnitList);
+            if(inventoryList != null && !inventoryList.isEmpty()) {
+                response = inventoryList.get(0);
+            }
+        }
+        return response;
+    }
+    
+    @Transactional
+    public List<RiTransactExt> getRiTransactExt(long riTransactPk) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransactExt> criteria = builder.createQuery(RiTransactExt.class);
+        Root<RiTransactExt> root = criteria.from(RiTransactExt.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("riTransactPk"), riTransactPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiTransactExt> queryResult = null;
+        queryResult = session.createQuery(criteria).getResultList();
+        return queryResult;
+    }
+    
+    @Transactional
+    public RiRecordExt getRiRecordExt(long riRecordPk) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecordExt> criteria = builder.createQuery(RiRecordExt.class);
+        Root<RiRecordExt> root = criteria.from(RiRecordExt.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("riRecordPk"), riRecordPk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        RiRecordExt queryResult = null;
+        queryResult = session.createQuery(criteria).uniqueResult();
+        return queryResult;
+    }
+    
+    @Transactional
+    public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TcmInventory> criteria = builder.createQuery(TcmInventory.class);
+        Root<TcmInventory> root = criteria.from(TcmInventory.class);
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("inventoryItemNumber"), inventoryNumber));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TcmInventory> queryResult = null;
+        queryResult = session.createQuery(criteria).getResultList();
+        return queryResult;
     }
 
     @Transactional

@@ -1,4 +1,4 @@
-// LINT_TAG 33DEF34A0B1D6BF97A82809CCF479D6B03ACB3D5B85BAEECA0ED426A72D1D22C
+// LINT_TAG 5BE055C215A19B2CCB9059314FDE2DF653585474EF5CAC2CB61B1B5192184AED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1706,8 +1706,6 @@ public class DMDocumentService {
     public DmDocumentListResultDTO queryDmDocList(QueryRequestDTO req) throws Throwable {
         DmDocumentListResultDTO response = new DmDocumentListResultDTO();
         
-        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypesToView = allowDenyMap.get("DMTypesView");
         List<String> dmTypesToEdit = allowDenyMap.get("DMTypesEdit");
@@ -1730,6 +1728,8 @@ public class DMDocumentService {
         if("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }
+        
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
         List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions);
         

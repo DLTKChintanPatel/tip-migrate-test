@@ -1,4 +1,4 @@
-// LINT_TAG D73CC000CB41D36D24504D042834E976AB7C04724A4EE682A22C9E813361992
+// LINT_TAG BFA7A9875CC846DF8B7C9009ECFBBC6AAD3948C001569AD0CE2460270C23E62A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,9 @@ public class NcSQMListDTO {
     private String ncFailChain;
     private Long ncFailChainLvl;
     private String splitFromNc;
+    private String operationCode;
+    private Long stepOrder;
+    private Long stepOrderSub;
 
     public void setNcFailChain(String ncFailChain) {
         this.ncFailChain = ncFailChain;
@@ -646,4 +649,29 @@ public class NcSQMListDTO {
     public void setSplitFromNc(String splitFromNc) {
         this.splitFromNc = splitFromNc;
     }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+    
 }

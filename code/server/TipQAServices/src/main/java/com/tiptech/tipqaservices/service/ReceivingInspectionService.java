@@ -1,4 +1,4 @@
-// LINT_TAG C63236113E0C34E2BE98952D805B049C51A7013F68635F790253AB574A071B1D
+// LINT_TAG 5C4D76347DB9E9AD2660191DB3ABF97BCF7D1ADB2AD25EF8325F01FA8FA318B5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.RiCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
+import com.tiptech.tipqadatamodel.dao.RiReceiverClauseDAO;
 import com.tiptech.tipqadatamodel.dao.RiResultDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
@@ -55,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
+import com.tiptech.tipqadatamodel.domain.RiRecordExt;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -66,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
@@ -329,6 +332,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
+    
+    @Autowired
+    private RiReceiverClauseDAO riReceiverClauseDAO;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -361,16 +367,20 @@ public class ReceivingInspectionService {
     }
 
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
-        RiReceiverClause riClause = new RiReceiverClause();
-        riClause.setRisn(risn);
-        riClause.setBusinessUnit(businessUnit);
-        riClause.setOrigBusinessUnit(srcBusinessUnit);
-        riClause.setClauseCode(clauseCode);
-        long newMtsn = memosDAO.copyMemo(session, "G", srcMtsn, srcBusinessUnit, "RI", businessUnit);
-        riClause.setClauseMtsn(newMtsn);
-        long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "G", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
-        riClause.setAttachmentGrp(newAttachmentGrp);
-        session.save(riClause);
+        RiReceiverClause riClause = riReceiverClauseDAO.getClauseCode(risn, businessUnit, clauseCode);
+        if (riClause == null) {
+            /** Did not come from Interface */
+            riClause = new RiReceiverClause();
+            riClause.setRisn(risn);
+            riClause.setBusinessUnit(businessUnit);
+            riClause.setOrigBusinessUnit(srcBusinessUnit);
+            riClause.setClauseCode(clauseCode);
+            long newMtsn = memosDAO.copyMemo(session, "G", srcMtsn, srcBusinessUnit, "RI", businessUnit);
+            riClause.setClauseMtsn(newMtsn);
+            long newAttachmentGrp = attachmentsDAO.copyAttachmentGroup(session, "G", srcAttachmentGrp, srcBusinessUnit, "RI", businessUnit);
+            riClause.setAttachmentGrp(newAttachmentGrp);
+            session.saveOrUpdate(riClause);
+        }
     }
 
     private RiNumResult buildNumResult(Long risn, String busUnit, String piece, String critCode, Long critSn, String critType, String measureType, String serial) throws Exception {
@@ -842,7 +852,7 @@ public class ReceivingInspectionService {
         RIListResponseDTO response = new RIListResponseDTO();
         String skippable = req.getSkippable();
 
-        RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
+        RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());//BAD
 
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
@@ -4247,11 +4257,11 @@ public class ReceivingInspectionService {
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
             riRecord.setDateModified(now);
+            updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
         
         session.clear();
-        
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
@@ -4983,13 +4993,68 @@ public class ReceivingInspectionService {
         return response;
     }
     
+    public void updateInventoryOnInspectionComplete(RiRecord ri, List<RiTransact> transactList, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        RiRecordExt ext = tcmInventoryDAO.getRiRecordExt(ri.getRiRecordPk());
+        List<TcmInventory> inventoryList = new ArrayList<>();
+        for(RiTransact transact: transactList) {
+            TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
+            if(inventory != null) {
+                inventory.setInspectedBy(ri.getInspBy());
+                inventory.setDateReceiverCompleted(ri.getDateCompleted());
+                inventory.setInspectedBy(ri.getInspBy());
+                inventory.setReceiverDisposition(transact.getAction());
+                if(ext!= null && ext.getCertNum() != null ) {
+                    inventory.setCertificateNumber(ext.getCertNum());
+                }
+                inventoryList.add(inventory);
+            }
+        }
+        tcmInventoryDAO.saveOrUpdateObjects(inventoryList);
+    }
+    
+    public AssociatedInventoryResponseDTO validateInspectionCompleteForInventoryList(RiResultSaveRequestDTO req) {
+        AssociatedInventoryResponseDTO response = new AssociatedInventoryResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<RiTransact> transactList = req.getTransactList();
+        List<AssociatedInventoryRecordDTO> affectedList = new ArrayList<>();
+        for(RiTransact transact: transactList) {
+            TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
+            if (inventory != null) {
+                boolean valid = true;
+                if ((transact.getShelfLifeExpire() == null && inventory.getShelfLifeExpirationDate() != null)
+                        || (transact.getShelfLifeExpire() != null && inventory.getShelfLifeExpirationDate() == null)) {
+                    valid = false;
+                } else if ((transact.getShelfLifeExpire() != null && inventory.getShelfLifeExpirationDate() != null)
+                        && ((transact.getShelfLifeExpire().getDate() != inventory.getShelfLifeExpirationDate().getDate())
+                        || (transact.getShelfLifeExpire().getMonth() != inventory.getShelfLifeExpirationDate().getMonth())
+                        || (transact.getShelfLifeExpire().getYear() != inventory.getShelfLifeExpirationDate().getYear()))) {
+                    valid = false;
+                }
+                if (valid == false) {
+                    AssociatedInventoryRecordDTO row = new AssociatedInventoryRecordDTO();
+                    row.setInventoryItemNumber(inventory.getInventoryItemNumber());
+                    row.setShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
+                    row.setLotCode(inventory.getLotCode());
+                    row.setReceiverNum(inventory.getReceiverNumber());
+                    row.setReceiverShelfLife(transact.getShelfLifeExpire());
+                    affectedList.add(row);
+                    response.setMessage("THE_SHELF_LIFE_EXPIRATION_DATES_BETWEEN_THE_ASSOCIATED_INVENTORY_ITEM_RECORDS_AND_THE_RECEIVER_DO_NOT_MATCH");
+                }
+            }
+        }
+        response.setInventoryList(affectedList);
+        return response;
+    }
+    
     public List<Object> addInventoryAndRiTransactExt(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String certNum, String inspectedBy, List<String> buList) throws SQLException {
         TcmInventory inventoryToSave = tcmInventoryDAO.getTCMInventoryRecord(buList, inventoryItemNumber, "A");
             
         inventoryToSave.setReceiverNumber(savedRiTransact.getReceiverNum());
-        inventoryToSave.setDateReceiverCompleted(dateUtils.getCurrentDBDate());
-        inventoryToSave.setInspectedBy(inspectedBy);
-        inventoryToSave.setCertificateNumber(certNum);
+//        inventoryToSave.setDateReceiverCompleted(dateUtils.getCurrentDBDate());
+//        inventoryToSave.setInspectedBy(inspectedBy);
+//        inventoryToSave.setCertificateNumber(certNum);
+        inventoryToSave.setReceiverDisposition(savedRiTransact.getAction());
 
         RiTransactExt riTransactExt = new RiTransactExt();
         riTransactExt.setBusinessUnit(savedRiTransact.getBusinessUnit());

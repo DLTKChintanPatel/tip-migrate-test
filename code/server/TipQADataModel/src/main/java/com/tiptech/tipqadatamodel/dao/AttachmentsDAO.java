@@ -1,4 +1,4 @@
-// LINT_TAG B37D12F5B1D667DC0D730F0E6377B36D66A21A2382B0686E141F06017DC7BE92
+// LINT_TAG B496478A44B055E906BE328058B40797983C39BA3CEEEDDF660DECAC1D600ECA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -126,7 +126,7 @@ public class AttachmentsDAO extends BaseDAO {
     private boolean isSupportedAttachmentModuleType(String moduleType) {
         boolean isSupported = false;
         if(moduleType != null) {
-            isSupported = EnumTypes.SUPPORTED_ATTACHMENT_MODULETYPES.isSupported(moduleType.toUpperCase());
+            isSupported = EnumTypes.SUPPORTED_ATTACHMENT_MODULETYPES.isSupported(moduleType);
         }
         return isSupported;
         
@@ -158,20 +158,17 @@ public class AttachmentsDAO extends BaseDAO {
         String critTableName = aRequest.getModuleType() + "_CRIT_ATTACH";
         String critPkFieldName = aRequest.getModuleType() + "_CRIT_ATTACH_PK";
 
-        sql.append("select att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, ");
-        sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, ");
-        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.");
-        sql.append(critPkFieldName);
-        sql.append("  from ");
-        sql.append(grpTableName);
-        sql.append(" rel, ");
-        sql.append(critTableName);
-        sql.append(" att ");
-        sql.append("  where (att.AT_SN = rel.AT_SN) and (att.AT_REV = rel.AT_REV) ");
-        sql.append("  and (rel.ATTACHMENT_GRP = :ATTACHMENT_GRP) ");
-        sql.append("  and (rel.R_STATUS = :R_STATUS) ");
-        sql.append("  and (att.BUSINESS_UNIT = :BUSINESS_UNIT) ");
-        sql.append("  and (rel.BUSINESS_UNIT = att.BUSINESS_UNIT) ");
+        sql.append("SELECT att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, \n");
+        sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, \n");
+        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(" \n");
+        sql.append("FROM ").append(grpTableName).append(" rel \n");
+        sql.append("INNER JOIN ").append(critTableName).append(" att ");
+        sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
+        sql.append("WHERE (rel.ATTACHMENT_GRP = :ATTACHMENT_GRP) \n");
+        sql.append("  AND (rel.R_STATUS = :R_STATUS) \n");
+        sql.append("  AND (rel.BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+        
+        logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

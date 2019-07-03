@@ -1,4 +1,4 @@
-// LINT_TAG 2B78C45C7561EC3C3F226689C56259BF4F6555C9483E8A6D2EBB33DB3DD2F49C
+// LINT_TAG B30B5CE98FC0A5CFB835C876D438F5D0F19D4BF245CA3673C73C0B727EFD586D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,15 +14,19 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -32,10 +36,17 @@ import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.SrQicRanks;
+import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
+import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommon;
@@ -47,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
@@ -54,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -103,8 +116,12 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
+
     @Autowired
     private GCommCodeDAO gCommCodeDAO;
+
+    @Autowired
+    private StgBomDAO stgBomDAO;
 
     @Autowired
     private StgCommCodeDAO stgCommCodeDAO;
@@ -119,6 +136,13 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private ProjectDAO projectDAO;
+    
+    @Autowired
+    private RepairOrderDAO repairOrderDAO;
+    
+    @Autowired
+    private StgRepairOrderDAO stgRepairOrderDAO;
+    
     @Autowired
     private StgItemMasterDAO stgItemMasterDAO;
 
@@ -141,6 +165,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private GRepairOrdersDAO gRepairOrderDAO;
 
     @Autowired
     private StgVendorDAO stgVendorDAO;
@@ -195,6 +222,19 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private OperationDAO gOperationDAO;
+
+    @Autowired
+    private GVendorSurveyDAO gVendorSurveyDAO;
+
+    @Autowired
+    private GVendorReportSetupDAO gVendorReportSetupDAO;
+
+    @Autowired
+    private QicRanksDAO qicRanksDAO;
+
+    @Autowired
+    private SrSetupDAO srSetupDAO;
+
     
     @Autowired
     private InterfaceDAO interfaceDAO;
@@ -230,38 +270,297 @@ public class InterfaceToTipQaDAO {
         return false;
     }
 
-    public  Boolean checkVendorFieldChange(GVendor gVendor, StgVendor stgVendor) {
-        if(!gVendor.getBusinessUnit().equals(stgVendor.getBusinessUnit()) ) {
-            return  false;
+
+
+    public  Boolean checkVendorSiteFieldChange(GVendorSites gVendorSites, StgVendorSites stgVendorSites) {
+        if(  !Objects.equals(gVendorSites.getAdd1(), stgVendorSites.getAdd1())  ) {
+            return true;
         }
-        if(!gVendor.getVName().equals(stgVendor.getvName()) ) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getAdd2(), stgVendorSites.getAdd2())  ) {
+            return true;
         }
-        if(!gVendor.getVNumber().equals(stgVendor.getvNumber()) ) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getAdd3(), stgVendorSites.getAdd3())  ) {
+            return true;
         }
-        if(!gVendor.getSubtierType().equals(stgVendor.getSubtierType()) ) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getAdd4(), stgVendorSites.getAdd4())  ) {
+            return true;
         }
-        if(!gVendor.getVType().equals(stgVendor.getvType()) ) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getAdd5(), stgVendorSites.getAdd5())  ) {
+            return true;
         }
-        if(!gVendor.getRStatus().equals(stgVendor.getrStatus()) ) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getAdd6(), stgVendorSites.getAdd6())  ) {
+            return true;
         }
-        if(!gVendor.getVNumber().equals(stgVendor.getParentVNumber()) ) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getCity(), stgVendorSites.getCity()) ) {
+            return true;
         }
-        if(gVendor.getPoYrToDateAmt().longValue() != stgVendor.getPoYrToDateAmt()) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getState(), stgVendorSites.getState())  ) {
+            return true;
         }
-        if(gVendor.getPymntYrToDateAmt().longValue() != stgVendor.getPymntYrToDateAmt()) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getZip(), stgVendorSites.getZip())  ) {
+            return true;
         }
-        if(gVendor.getPrevsYrPoTotalAmt().longValue() != stgVendor.getPrevsYrPoTotalAmt()) {
-            return  false;
+        if(  !Objects.equals(gVendorSites.getCountry(), stgVendorSites.getCountry())  ) {
+            return true;
         }
-        return  true;
+        if(  !Objects.equals(gVendorSites.getCounty(), stgVendorSites.getCounty())  ) {
+            return true;
+        }
+        if(  !Objects.equals(gVendorSites.getProvince(), stgVendorSites.getProvince())  ) {
+            return true;
+        }
+        return  false;
+    }
+
+    private void updateSrStateChange(StgVendorSites sites, Boolean newRecord, String siteCode) {
+        SrStatChange srStatChange= new SrStatChange();
+        srStatChange.setSiteCode(siteCode);
+        srStatChange.setNewStatus("U");
+        srStatChange.setSupplierStatus("U");
+        srStatChange.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        srStatChange.setSiteCode(sites.getSiteCode());
+        srStatChange.setCDatetime(new Date());
+        srStatChange.setCReason( newRecord ? "New Vendor / Site" : "'Vendor Address Change" );
+        supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange);
+    }
+
+    //private String getHostStatusDesc()
+
+    private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) {
+        GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
+        gHostVendorStatus.setSiteCode(SiteCode);
+        gHostVendorStatus.setVStatus("U");
+        gHostVendorStatus.setSupplierStatus("U");
+        gHostVendorStatus.setCReason("Vendor Address Change");
+        gHostVendorStatus.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        gHostVendorStatus.setTranstat("R");
+        gHostVendorStatus.setHostOrganization(gVendor.getHostOrganization());
+        gHostVendorStatus.setVOverall(gVendor.getVOverall());
+        gHostVendorStatus.setVOverall3(gVendor.getVOverall3());
+        gHostVendorStatus.setVOverall6(gVendor.getVOverall6());
+        gHostVendorStatus.setVOverall12(gVendor.getVOverall12());
+
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(gVendor.getBusinessUnit());
+        businessUnits.add(masterBusinessUnit);
+
+        List<SrValidStatus> statusDesc = supplierStatusCodesDAO.isSupplierStatusCodeExists("U", businessUnits);
+        if(statusDesc.size() >  0) {
+            gHostVendorStatus.setStatusDesc( statusDesc.get(0).getStatusDesc() );
+        }
+        supplierStatusCodesDAO.updateGHostVendorStatus(gHostVendorStatus);
+    }
+
+    private void updateChildVendorsSites(String businessUnit, String vNumber, String siteCode, String srCategory) throws Exception {
+        // vNumber is the supplier.
+        GVendorSurvey gVendorSurvey = gVendorSurveyDAO.getSupplierRecord(businessUnit, vNumber, siteCode);
+        if(Objects.isNull(gVendorSurvey)) {
+            gVendorSurvey = new GVendorSurvey();
+            gVendorSurvey.setSiteCode(siteCode);
+            gVendorSurvey.setCertificationFlag("F");
+            gVendorSurvey.setAttachmentGrp(0);
+            gVendorSurvey.setSkipLotUseSupplier("F");
+            gVendorSurvey.setBusinessUnit(businessUnit);
+            gVendorSurvey.setSupplier(vNumber);
+            gVendorSurveyDAO.createOrUpdateVendorSurvey(gVendorSurvey);
+        }
+
+        GVendorReportSetup gVendorReportSetup = gVendorReportSetupDAO.getGVendorReportSetup(businessUnit,vNumber,siteCode);
+        if(Objects.isNull(gVendorReportSetup)) {
+            gVendorReportSetup = new GVendorReportSetup();
+            gVendorReportSetup.setSiteCode(siteCode);
+            gVendorReportSetup.setRStatus("A");
+            gVendorReportSetup.setBusinessUnit(businessUnit);
+            gVendorReportSetup.setSupplier(vNumber);
+            gVendorReportSetup.setDestByPrinter("T");
+            gVendorReportSetup.setDestByEmail("F");
+            gVendorReportSetup.setDestByFax("F");
+            gVendorReportSetup.setUseAlertRating("F");
+            gVendorReportSetup.setAlertUseRate("Q01");
+            gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup);
+        }
+
+        List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(srCategory,businessUnit,siteCode,vNumber);
+        if(qicRanksList.size() == 0) {
+            SrQicRanks qicRanks = new SrQicRanks();
+            qicRanks.setBusinessUnit(businessUnit);
+            qicRanks.setSiteCode(siteCode);
+            qicRanks.setSrCategory(srCategory);
+            qicRanks.setSupplierNumber(vNumber);
+            qicRanks.setRank(100);
+
+            List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory,businessUnit);
+            if(qicWeights.size() == 0) {
+                qicRanks.setQicWeight(0);
+                qicRanks.setQicCode("A");
+            }
+            else {
+                qicRanks.setQicCode(qicWeights.get(0).getQicCode());
+                qicRanks.setQicWeight(qicWeights.get(0).getQicWeight());
+            }
+
+            qicRanksDAO.saveSrQICRanksRecord(qicRanks);
+        }
+    }
+
+    public Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        Boolean lowerBomResponse = false;
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+
+            List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            for (StgBomUpper stgBomUpper : stgBomUppers) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber());
+
+                String[] propertiesToSkip = null;
+
+                SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
+
+                Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
+                if ("A".equals(snBomUpper.getRStatus())) {
+
+                    if ("D".equals(stgBomUpper.getTransType()) && !newRecord) {
+                        snBomUpper.setRStatus("I");
+                    }
+                    String[] nullPropertyNames = getNullPropertyNames(stgBomUpper);
+                    String[] defaultProperties = {"attachmentGrp", "RStatus"};
+
+                    propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                            .toArray(String[]::new);
+
+                    GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
+
+                    if (itemMaster != null) {
+                        snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                        snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
+                    } else {
+                        snBomUpper.setLineReplaceableUnit("F");
+                        snBomUpper.setCustomerReportable("F");
+                    }
+
+
+                    BigDecimal previousUlRev = new BigDecimal("1");
+
+                    if (newRecord) {
+                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
+                        snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
+                        snBomUpper.setUlRev(new BigDecimal("1"));
+                        snBomUpper.setAttachmentGrp(0);
+
+                    } else {
+                        previousUlRev = snBomUpper.getUlRev();
+                        snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
+                    }
+
+                    copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
+
+                    response = itemDAO.saveOrUpdate(snBomUpper);
+                    int numberOfAddedLower = 0;
+                    SnBomLower snBomLower = null;
+
+                    //process lower
+                    List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+                    for (StgBomLower stgBomlower: stgBomLowers) {
+                        Long hostItemId = null;
+                        if ("ORACLE".equals(agentInfo.getMrpType())) {
+                            hostItemId = 0L;
+                        }
+
+                        snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                                stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+
+                        Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
+
+                        if (agentOptions.explodeBOM && stgBomlower.getLlRefDesignator() != null) {
+                            if (newRecord) {
+                                snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                        "N/A", hostItemId, stgBomlower.getLlPartRev());
+                                snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
+                            }
+
+                            if ("D".equals(stgBomlower.getTransType()) && !newRecord) {
+                                stgBomlower.setLlRefDesignator("N/A");
+
+                            }
+                        }
+
+                        String [] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
+                        "traceBySerialNumber", "traceByUid", "traceByWorkOrder", "traceByTraceCode"};
+
+                        Boolean shouldUpdateSnLower = "A".equals(stgBomlower.getrStatus())
+                                && (!"D".equals(stgBomlower.getTransType()) || stgBomlower.getLlRefDesignator() != null);
+
+                        if (shouldUpdateSnLower) {
+
+                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, stgBomlower.getLlPartNumber(), businessUnit);
+                            snBomLower.setLlUlsn(snBomUpper.getUlsn());
+                            snBomLower.setUlRev(snBomUpper.getUlRev());
+                            snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
+                            snBomLower.setLlPnRev(stgBomlower.getLlPartRev());
+
+
+                            if (newLowerRecord) {
+                                if ("ORACLE".equals(agentInfo.getMrpType())) {
+                                    snBomLower.setHostItemid(hostItemId);
+                                }
+
+                                ZNextId zNextIdSnLowerLevel = itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN");
+                                snBomLower.setLlsn(zNextIdSnLowerLevel.getNextId());
+                            } else {
+                                String[] lowerNullPropertyNames = getNullPropertyNames(stgBomlower);
+                                String[] defaultLowerProperties= {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp"};
+                                lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerNullPropertyNames), Arrays.stream(defaultLowerProperties))
+                                        .toArray(String[]::new);
+                            }
+
+                            copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
+
+
+                            lowerBomResponse = itemDAO.saveOrUpdate(snBomLower);
+
+                            if (lowerBomResponse) {
+                                numberOfAddedLower++;
+                            }
+                        }
+
+                        stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");
+                        stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo);
+                    }
+
+                    if (snBomLower != null && snBomLower.getLlQuantity() != null && (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()))) {
+                        String llRefDesignator = agentOptions.explodeBOM ? "N/A": null;
+                        snBomLower.setLlRefDesignator(llRefDesignator);
+
+                        int llQuantity = snBomLower.getLlQuantity().intValue();
+
+                        if (llQuantity > 1) {
+                            if (llQuantity > numberOfAddedLower) {
+                                int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
+                                for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                    itemDAO.saveOrUpdate(snBomLower);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                stgBomUpper.setrStatus(response ? "C" : "E");
+                stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo);
+
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage());
+        }
+        return response;
     }
 
 
@@ -391,6 +690,46 @@ public class InterfaceToTipQaDAO {
         }
         return response;
     }
+    
+     public Boolean processAgentRepairOrder(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder");
+
+            List<StgRepairOrder> stgRepairOrders = stgRepairOrderDAO.getRepairOrders(businessUnit);
+            for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "RepairOrder record: " + stgRepairOrder.getRepairNumber());
+                GRepairOrders repairOrder = stgRepairOrderDAO.getRepairOrder(businessUnit, stgRepairOrder.getRepairNumber());
+                Boolean newRecord = !(repairOrder.getGRepairOrdersPk() > 0L);
+                if ("A".equals(repairOrder.getRStatus())) {
+                    /** transType -
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
+                    if ("D".equals(stgRepairOrder.getTransType()) && !newRecord) {
+                        repairOrder.setRStatus("I");  //Inactivate the commodity in main table
+                    }
+                    
+                    repairOrder.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    repairOrder.setDateModified(dateUtils.getDateTime());
+                    copyProperties(stgRepairOrder, repairOrder, getNullPropertyNames(stgRepairOrder));
+
+                    Boolean saveResult = repairOrderDAO.updateSaveRepairOrder(repairOrder, newRecord);
+
+                    stgRepairOrder.setrStatus(saveResult ? "C" : "E");
+                    stgRepairOrderDAO.saveRepairOrder(stgRepairOrder, false, logId, agentInfo);
+                }
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage());
+        }
+        return response;
+    }
 
     public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
@@ -457,7 +796,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception e) {
                             saveResult = false;
                         }
-                        
+
                     }
                 } else {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
@@ -778,11 +1117,35 @@ public class InterfaceToTipQaDAO {
         return response;
     }
 
+    private GVendorSites getDefaultVendorSite(String siteCode) {
+        GVendorSites gVendorSites = new GVendorSites();
+        gVendorSites.setSiteCode(siteCode);
+        gVendorSites.setRStatus("A");
+        gVendorSites.setUseForReports("F");
+        gVendorSites.setCodeUsedForUid("C");
+        gVendorSites.setIacDCageCode("F");
+        gVendorSites.setIacLbAnsiTi220("F");
+        gVendorSites.setIacLdDoDaac("F");
+        gVendorSites.setIacLhEhibcc("F");
+        gVendorSites.setIacUnDuns("F");
+        gVendorSites.setIacEanUcc0("F");
+        gVendorSites.setIacEanUcc1("F");
+        gVendorSites.setIacEanUcc2("F");
+        gVendorSites.setIacEanUcc3("F");
+        gVendorSites.setIacEanUcc4("F");
+        gVendorSites.setIacEanUcc5("F");
+        gVendorSites.setIacEanUcc6("F");
+        gVendorSites.setIacEanUcc7("F");
+        gVendorSites.setIacEanUcc8("F");
+        gVendorSites.setIacEanUcc9("F");
+        return gVendorSites;
+    }
+
     public Boolean processAgentVendor(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(businessUnit);
-
+        String ASBSC = gBusinessUnit.getActivateSupplierBySiteCode();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
@@ -801,34 +1164,21 @@ public class InterfaceToTipQaDAO {
 
                     String[] nullPropertyNames = getNullPropertyNames(gVendor);
                     String[] propertiesToSkip = null;
-                    SrStatChange srStatChange = new SrStatChange();
-                    srStatChange.setSiteCode("N/A");
-                    srStatChange.setBusinessUnit(businessUnit);
-                    srStatChange.setNewStatus("U");
-                    srStatChange.setVNumber(stgVendor.getvNumber());
-                    srStatChange.setSupplierStatus("U");
-                    srStatChange.setCDatetime(stgVendor.getHostLastImportDate());
 
                     if(newRecord) {
                         gVendor.setAttachmentGrp(0);
                         gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
                         gVendor.setAppliesToFracas("F");
-                        gVendor.setFromHost("T");
+                        gVendor.setFromHost("F");
                         gVendor.setToolMfgOnly("F");
                         gVendor.setSupplierStatus("U");
-
-                        srStatChange.setCReason("New Vendor");
-                        supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange);
+                        gVendor.setSubtierType("P");
 
                     } else {
-                        String[] defaultProperties = {"setSubtierType"};
+                        String[] defaultProperties = {"subtierType", "supplierStatus"};
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                 .toArray(String[]::new);
 
-                        if( "T".equals(gBusinessUnit.getModSupStatChng()) && checkVendorFieldChange(gVendor, stgVendor) ){
-                            srStatChange.setCReason("Vendor Address Change");
-                            supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange);
-                        }
                     }
 
                     gVendor.setHostLastImportDate(stgVendor.getHostLastImportDate());
@@ -840,18 +1190,56 @@ public class InterfaceToTipQaDAO {
 
                     Boolean saveResult = gVendorDAO.updateSmRecord(gVendor);
 
+                    if(saveResult && newRecord  && "F".equals(ASBSC) ) {
+
+                        GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), "N/A");
+                        if( gVendorSites.getGVendorSitesPk() == 0  ) {
+                            gVendorSites = getDefaultVendorSite("N/A");
+                            gVendorSites.setBusinessUnit(businessUnit);
+                            gVendorSites.setVNumber(stgVendor.getvNumber());
+                            gVendorSitesDAO.updateSmRecord(gVendorSites);
+                        }
+                        updateChildVendorsSites(businessUnit,gVendor.getVNumber(), "N/A", gVendor.getSrCategory());
+                    }
                     stgVendor.setrStatus(saveResult ? "C" : "E");
                     stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo);
                 }
             }
+
             List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
-            for (StgVendorSites sites : stgVendorSites) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "VendorSites record: " + sites.getvNumber());
-                GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, sites.getvNumber(), sites.getSiteCode());
+            for (StgVendorSites stgSites : stgVendorSites) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "VendorSites record: " + stgSites.getvNumber());
+                GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getSiteCode());
+                GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
+
+                String supStatus = gVendor.getVStatus();
+                String origStatus = gVendor.getVStatus();
+
                 Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
+
+                if(newRecord && "T".equals(ASBSC)) {
+                    updateChildVendorsSites(businessUnit,vendorSites.getVNumber(),stgSites.getSiteCode(), gVendor.getSrCategory());
+                }
+
+
+                if("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites,stgSites))) {
+                    supStatus = "U";
+                }
+
+                if(!Objects.equals(supStatus, origStatus)) {
+                    if("F".equals(ASBSC) ) {
+                        gVendor.setVStatus("U");
+                        gVendorDAO.updateSmRecord(gVendor);
+                    }
+                    String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : "N/A";
+                    updateSrStateChange(stgSites,newRecord, siteCode);
+                    updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
+                }
+
+
                 if ("A".equals(vendorSites.getRStatus())) {
-                    if ("D".equals(sites.getTransType()) && !newRecord) {
-                        vendorSites.setRStatus("I");  //Inactivate the commodity in main table
+                    if ("D".equals(stgSites.getTransType()) && !newRecord) {
+                        vendorSites.setRStatus("I");
                     }
                     if(newRecord) {
                         vendorSites.setUseForReports("T");
@@ -859,10 +1247,8 @@ public class InterfaceToTipQaDAO {
                     else {
                         vendorSites.setUseForReports("F");
                     }
-
                     String[] nullPropertyNames = getNullPropertyNames(vendorSites);
                     String[] propertiesToSkip = null;
-
                     if(newRecord) {
                         vendorSites.setIacDCageCode("F");
                         vendorSites.setIacLbAnsiTi220("F");
@@ -886,13 +1272,19 @@ public class InterfaceToTipQaDAO {
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                 .toArray(String[]::new);
                     }
-
-                    copyProperties(sites, vendorSites, propertiesToSkip);
-
+                    copyProperties(stgSites, vendorSites, propertiesToSkip);
                     Boolean saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
+                    stgSites.setrStatus(saveResult ? "C" : "E");
+                    stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo);
 
-                    sites.setrStatus(saveResult ? "C" : "E");
-                    stgVendorDAO.saveVendorSites(sites, false, logId, agentInfo);
+                    List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber());
+                    for(GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
+                        if(!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
+                            String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : "N/A";
+                            updateSrStateChange(stgSites,newRecord, siteCode);
+                            updateHostVendorStatus(gVendorByParentNumber, siteCode, gBusinessUnit.getParentBu());
+                        }
+                    }
                 }
             }
             response = true;
@@ -966,7 +1358,6 @@ public class InterfaceToTipQaDAO {
 //        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
 //                "Started ASL");
         List<StgAsl> stgASL = stgAslDAO.getList(businessUnit);
-
 
         try {
             for (StgAsl asl : stgASL) {
@@ -1193,15 +1584,19 @@ public class InterfaceToTipQaDAO {
                         gClauseCode.setRStatus("I");
                     }
 
-
-                    ZNextIdResultDTO zNextIdForMemoText = zNextIdDAO.getZNextId("G_MEMO_TEXT","MTSN", businessUnit);
+                    ZNextIdResultDTO zNextIdForMemoText = zNextIdDAO.getZNextId("G_MEMO_TEXT", "MTSN", businessUnit);
                     long mtsn = zNextIdForMemoText.getNextId();
-                    mtsn = memosDAO.updateMemo("G", "", businessUnit , mtsn);
+                    mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
                     gClauseCode.setClauseMtsn(mtsn);
 
-                    //getting attachment group
                     Blob attachment = stgClauseCode.getFileAttachment();
-                    if(attachment.length() > 5000) {
+                    if( !Objects.isNull(attachment)) {
+                        //getting attachment group
+                        if (attachment.length() > 2000 * 1024 ) {
+                            //@TODO MB
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File (%s) not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,The Attachment File" + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,");
+                            continue;
+                        }
                         ZNextIdResultDTO zNextIdForAttachmentGroup = zNextIdDAO.getZNextId("G_CRIT_ATTACH", "ATTACHMENT", businessUnit);
                         long atsn = zNextIdForAttachmentGroup.getNextId();
                         AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
@@ -1217,20 +1612,15 @@ public class InterfaceToTipQaDAO {
                         attachmentUpdateRequestDTO.setDocRev("1A");
                         attachmentUpdateRequestDTO.setDocViewed("F");
                         attachmentUpdateRequestDTO.setAtSn(atsn);
-                        attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
+                        AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
 
-                        ZNextIdResultDTO zNextIdForAttachGroup = zNextIdDAO.getZNextId("G_GRP_TO_ATTACH", "ATTACHMENT_GRP", businessUnit);
-                        long attachGrp = zNextIdForAttachGroup.getNextId();
-
-                        AttachmentUpdateRequestDTO attachmentUpdateRequestDTOForAttachGrp = new AttachmentUpdateRequestDTO();
-                        attachmentUpdateRequestDTOForAttachGrp.setBusinessUnit(businessUnit);
-                        attachmentUpdateRequestDTOForAttachGrp.setAtSn(atsn);
-                        attachmentUpdateRequestDTOForAttachGrp.setAttachmentGrp(attachGrp);
-                        attachmentUpdateRequestDTOForAttachGrp.setAtRev(0);
-
-                        AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTOForAttachGrp);
                         gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
+                    } else {
+                        gClauseCode.setAttachmentGrp(0);
                     }
+
+
+
                     copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
 
                     Boolean saveResult;
@@ -1242,7 +1632,7 @@ public class InterfaceToTipQaDAO {
                             saveResult = false;
                     }
                     stgClauseCode.setrStatus(saveResult ? "C" : "E");
-                    stgPoLineDAO.saveClauseCode(stgClauseCode, newRecord,logId, agentInfo);
+                    stgPoLineDAO.saveClauseCode(stgClauseCode, false,logId, agentInfo);
                 }
             }
 
@@ -1273,13 +1663,18 @@ public class InterfaceToTipQaDAO {
                     riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
                     riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
 
+                    riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate());
+                    riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    riPoLineItem.setTranstat(stgPoLineItem.getTransType());
+
 
 
                     copyProperties(stgPoLineItem, riPoLineItem, getNullPropertyNames(stgPoLineItem));
                     copyProperties(stgPoLineItem, riPoLineShipment, getNullPropertyNames(stgPoLineItem));
 
-                    Boolean saveResult = riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
-                    saveResult = saveResult || riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newRecord);
+                    Boolean saveResultPoline = riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
+                    Boolean saveResultPoLineShipment = riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newRecord);
+                    Boolean saveResult = saveResultPoline && saveResultPoLineShipment;
 
                     stgPoLineItem.setrStatus(saveResult ? "C" : "E");
                     stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo);
@@ -1287,22 +1682,26 @@ public class InterfaceToTipQaDAO {
             }
 
             List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
-            for(StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PoLineItemClause record: " + stgPoLineItemClause.getPoLine() );
-                RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit, stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getClauseCode());
+            for(int i=0; i< stgPoLineItemClauses.size(); i++) {
+                StgPoLineItemClause stgPoLineItemClause = stgPoLineItemClauses.get(i);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PoLineItemClause record: " + stgPoLineItemClause.getPoLine());
+                RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit, stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
                 Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
 
-
-                copyProperties(stgPoLineItemClause, riPoLineItemClause, getNullPropertyNames(stgPoLineItemClause));
+                riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
+                riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
+                riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
+                riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
+                riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
+                riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
+                riPoLineItemClause.setOrigBusinessUnit(businessUnit);
                 Boolean saveResult = riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
                 stgPoLineItemClause.setrStatus(saveResult ? "C" : "E");
                 stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, false, logId, agentInfo);
 
             }
-
             response = true;
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line");
-
         }catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
@@ -1359,11 +1758,15 @@ public class InterfaceToTipQaDAO {
                             gRouting.setRouteRev(1L);
                             gRouting.setWorkOrder("N/A");
                             gRouting.setRouteNumber(1L);
+
+                            copyProperties(stgRouting, gRouting, getNullPropertyNames(stgRouting));
                         }
                         else{
                             String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
                             propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                     .toArray(String[]::new);
+
+                            copyProperties(stgRouting, gRouting, propertiesToSkip);
                         }
 
                         /*
@@ -1371,11 +1774,11 @@ public class InterfaceToTipQaDAO {
                                 ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
                             are changed
                         */
-                        if ( !stgRouting.getRouteDesc().equals(gRouting.getRouteDesc()) ||
+                        if ( newRecord ||   !stgRouting.getRouteDesc().equals(gRouting.getRouteDesc()) ||
                                     1L != gRouting.getRouteNumber() ||
-                                    !stgRouting.getAlternate().equals(gRouting.getAlternate()) ) {
-                            copyProperties(stgRouting, gRouting, propertiesToSkip);
-                            
+                                ( Objects.isNull(stgRouting.getAlternate()) ? !Objects.isNull(gRouting.getAlternate()) :
+                                    !stgRouting.getAlternate().equals(gRouting.getAlternate())) ) {
+
                             Boolean saveResult = gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
 
                             stgRouting.setrStatus(saveResult ? "C" : "E");
@@ -1387,9 +1790,9 @@ public class InterfaceToTipQaDAO {
                         for (GRouteOperationSteps op: gRouteOperationStepsList) {
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(businessUnit);
-                            if ( stgRouting.getStepOrderDesc().equals(op.getStepOrderDesc()) || 
+                            if (!newRecord && ( stgRouting.getStepOrderDesc().equals(op.getStepOrderDesc()) ||
                                     stgRouting.getOperationCode().equals(op.getOperationCode()) ||
-                                    stgRouting.getDeptCode().equals(op.getDeptCode()) ) {
+                                    stgRouting.getDeptCode().equals(op.getDeptCode()) ) ) {
                                 continue;
                             }
                             GOperation gOperation = gOperationDAO.getOperation(op.getOperationCode(), businessUnitList, "A");
@@ -1439,6 +1842,7 @@ public class InterfaceToTipQaDAO {
                     }
 
                     String[] nullPropertyNames = getNullPropertyNames(stgOperation);
+                    gOperation.setReqSfeWitness("N");
                     if (newRecord) {
                         // SET DEFAULTS FOR "G_OPERATION" TABLE
                         gOperation.setRouteCode("");
@@ -1465,9 +1869,11 @@ public class InterfaceToTipQaDAO {
                         gOperation.setOpControlOsp("F");
                         gOperation.setRevision(0L);
                         gOperation.setReworkStep("F");
+
                     }
                     else {
-                        String[] defaultProperties = {"setRouteCode","setDefectPopupSn","setAppliesToIp","setAppliesToRouting",
+
+                        String[] defaultProperties = {"reqSfeWitness" ,"setRouteCode","setDefectPopupSn","setAppliesToIp","setAppliesToRouting",
                             "setAppliesToNc","setAppliesToSpc","setSnPopupType","setAttachmentGrpTemplate","setUseAsDevhistRec",
                             "setPreventIfPriorIncomplete","setPassFail","setWarnOfOpenNc","setAllowProWOpennc","setAllowModsByUsr",
                             "setReqToolUsage","setMinToolsRequired","setLimitConfigAccess","setLaunchExternalType","setOpControlFromHost",
@@ -1483,6 +1889,8 @@ public class InterfaceToTipQaDAO {
                     stgOperation.setrStatus(saveResult ? "C" : "E");
                     stgOperationDAO.saveOperation(stgOperation, false, logId, agentInfo);
                 }
+                response = true;
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operations");
             }
 
         } catch (Exception e) {

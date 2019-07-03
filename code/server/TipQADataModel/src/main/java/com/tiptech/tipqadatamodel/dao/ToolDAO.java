@@ -1,4 +1,4 @@
-// LINT_TAG C5784A2D36BB7C68C09106CC464525D5D3526D392E892AF600846CF9C943BC85
+// LINT_TAG A67949F77D37BC41009BC87CF3D0438D24A2F7443C1AF74B325C800DD5E80F9C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -322,9 +322,10 @@ public class ToolDAO extends BaseDAO {
         query.setParameter("GTYPE", toolType);
         query.setParameter("STOCK_ROOM", stockRoom);
         query.setParameter("BU", businessUnit);
-        BigDecimal count = (BigDecimal) query.uniqueResult();
+//        BigDecimal count = (BigDecimal) query.uniqueResult();
+        long result = ((Number) query.uniqueResult()).longValue();
         
-        return (count.intValue() > 0);
+        return (result > 0);
     }
     
     public List<GtPreventMaintenance> getGtPMs(String toolNum, String businessUnit, String intervalType, String pmType) {

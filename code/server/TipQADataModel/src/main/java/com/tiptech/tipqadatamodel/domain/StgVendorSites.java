@@ -29,7 +29,15 @@ public class StgVendorSites extends StgBase {
     private String add5;
     private String add6;
     private String vName2;
+    private String hostSiteId;
 
+    public String getHostSiteId() {
+        return hostSiteId;
+    }
+
+    public void setHostSiteId(String hostSiteId) {
+        this.hostSiteId = hostSiteId;
+    }
 
     public long getVendorSitesId() {
         return vendorSitesId;

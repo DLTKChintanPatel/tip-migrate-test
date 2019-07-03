@@ -1,0 +1,319 @@
+// LINT_TAG A6AFB32928D88A27DCD242F4E425FA2762E435B9EF773E36299FE893D92C7DA
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
+
+/**
+ *
+ * @author mob
+ */
+@Repository(value = "StgBomDAO")
+@Transactional
+public class StgBomDAO {
+    
+    final static Logger logger = LogManager.getLogger(StgBomDAO.class);
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private AgentLog agentLog;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private MemosDAO memosDAO;
+
+    @Autowired
+    private ZNextIdDAO zNextIdDAO;
+    
+    public List<StgBomUpper> getBomUppers(String businessUnit){
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgBomUpper> response = (List<StgBomUpper>) cr.list();
+        return response;
+    }
+
+    public Boolean saveBomUpper(StgBomUpper bomUpper, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+        
+        
+        Session session = sessionFactory.openSession();
+        try {
+            validateBomUpper(bomUpper, logId, agentInfo);
+            if (bomUpper.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                if (isNewRecord) {
+                    session.save(bomUpper);
+                }
+                else{
+                    session.update(bomUpper);
+                }
+
+                tx.commit();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
+                        "Saved bomUpper: " + bomUpper.getUlPartNumber());
+            }
+            response = true;
+        } 
+        catch (Exception e) {
+            bomUpper.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "Saved bomUpper: " + bomUpper.getUlPartNumber() + "; Exception: " + e.getMessage());
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
+        
+        return response;
+    }
+
+    private void validateBomUpper(StgBomUpper bomUpper, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        bomUpper.setUlPartNumber(bomUpper.validate("UL_PART_NUMBER", bomUpper.getUlPartNumber(), 50, true, logId, agentInfo, agentLog));
+        bomUpper.setUlPartRev(bomUpper.validate("UL_PART_REV", bomUpper.getUlPartRev(), 6, false, logId, agentInfo, agentLog));
+        bomUpper.setBusinessUnit(bomUpper.validate("BUSINESS_UNIT", bomUpper.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        bomUpper.setrStatus(bomUpper.validate("R_STATUS", bomUpper.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        bomUpper.setTransType(bomUpper.validate("TRANS_TYPE", bomUpper.getTransType(), 1, true, logId, agentInfo, agentLog));
+        bomUpper.setWorkOrder(bomUpper.validate("WORK_ORDER", bomUpper.getWorkOrder(), 50, false, logId, agentInfo, agentLog));
+        bomUpper.setAlternate(bomUpper.validate("ALTERNATE", bomUpper.getAlternate(), 10, false, logId, agentInfo, agentLog));
+        bomUpper.setHostMrpType(bomUpper.validate("HOST_MRP_TYPE", bomUpper.getHostMrpType(), 20, false, logId, agentInfo, agentLog));
+        bomUpper.setHostOrganization(bomUpper.validate("HOST_ORGANIZATION", bomUpper.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
+
+    }
+
+    public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId){
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgBomLower.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("bomUpperId", bomUpperId));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgBomLower> response = (List<StgBomLower>) cr.list();
+        return response;
+    }
+
+    public Boolean saveBomLower(StgBomLower bomLower, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+
+
+        Session session = sessionFactory.openSession();
+        try {
+            validateBomLower(bomLower, logId, agentInfo);
+            if (bomLower.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                if (isNewRecord) {
+                    session.save(bomLower);
+                }
+                else{
+                    session.update(bomLower);
+                }
+
+                tx.commit();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved bomLower: " + bomLower.getLlPartNumber());
+            }
+            response = true;
+        }
+        catch (Exception e) {
+            bomLower.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved bomLower: " + bomLower.getLlPartNumber() + "; Exception: " + e.getMessage());
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return response;
+    }
+
+    private void validateBomLower(StgBomLower bomLower, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
+        bomLower.setBusinessUnit(bomLower.validate("BUSINESS_UNIT", bomLower.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        bomLower.setrStatus(bomLower.validate("R_STATUS", bomLower.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTransType(bomLower.validate("TRANS_TYPE", bomLower.getTransType(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setLlPartNumber(bomLower.validate("LL_PART_NUMBER", bomLower.getLlPartNumber(), 50, true, logId, agentInfo, agentLog));
+        bomLower.setLlPartRev(bomLower.validate("LL_PART_REV", bomLower.getLlPartRev(), 6, false, logId, agentInfo, agentLog));
+        bomLower.setLlCustCode(bomLower.validate("LL_CUST_CODE", bomLower.getLlCustCode(), 10, false, logId, agentInfo, agentLog));
+        bomLower.setLlRefDesignator(bomLower.validate("LL_REF_DESIGNATOR", bomLower.getLlRefDesignator(), 255, false, logId, agentInfo, agentLog));
+        bomLower.setTraceBySerialNumber(bomLower.validate("TRACE_BY_SERIAL_NUMBER", bomLower.getTraceBySerialNumber(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTraceByLotCode(bomLower.validate("TRACE_BY_LOT_CODE", bomLower.getTraceByLotCode(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTraceByDateCode(bomLower.validate("TRACE_BY_DATE_CODE", bomLower.getTraceByDateCode(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTraceByReceiverNumber(bomLower.validate("TRACE_BY_RECEIVER_NUMBER", bomLower.getTraceByReceiverNumber(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setLlQtyType(bomLower.validate("LL_QTY_TYPE", bomLower.getLlQtyType(), 1, false, logId, agentInfo, agentLog));
+        bomLower.setLlComponentFindNumber(bomLower.validate("LL_COMPONENT_FIND_NUMBER", bomLower.getLlComponentFindNumber(), 4, false, logId, agentInfo, agentLog));
+        bomLower.setLlComponentType(bomLower.validate("LL_COMPONENT_TYPE", bomLower.getLlComponentType(), 1, false, logId, agentInfo, agentLog));
+        bomLower.setLlComponentRelease(bomLower.validate("LL_COMPONENT_RELEASE", bomLower.getLlComponentRelease(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setLlComponentBomConfigId(bomLower.validate("LL_COMPONENT_BOM_CONFIG_ID", bomLower.getLlComponentBomConfigId(), 20, false, logId, agentInfo, agentLog));
+        bomLower.setLlMakeBuy(bomLower.validate("LL_MAKE_BUY", bomLower.getLlMakeBuy(), 1, false, logId, agentInfo, agentLog));
+        bomLower.setTraceByUid(bomLower.validate("TRACE_BY_UID", bomLower.getTraceByUid(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTraceByHeatCode(bomLower.validate("TRACE_BY_HEAT_CODE", bomLower.getTraceByHeatCode(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTraceByWorkOrder(bomLower.validate("TRACE_BY_WORK_ORDER", bomLower.getTraceByWorkOrder(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTraceByShelfLife(bomLower.validate("TRACE_BY_SHELF_LIFE", bomLower.getTraceByShelfLife(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setTimeControlledItem(bomLower.validate("TIME_CONTROLLED_ITEM", bomLower.getTimeControlledItem(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setSoftwareRequired(bomLower.validate("SOFTWARE_REQUIRED", bomLower.getSoftwareRequired(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setItemType(bomLower.validate("ITEM_TYPE", bomLower.getItemType(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setSoftwareType(bomLower.validate("SOFTWARE_TYPE", bomLower.getSoftwareType(), 1, true, logId, agentInfo, agentLog));
+        bomLower.setPhantomNextAssembly(bomLower.validate("PHANTOM_NEXT_ASSEMBLY", bomLower.getPhantomNextAssembly(), 50, false, logId, agentInfo, agentLog));
+        bomLower.setEcpNumber(bomLower.validate("ECP_NUMBER", bomLower.getEcpNumber(), 30, false, logId, agentInfo, agentLog));
+    }
+
+    public StgBomUpper getStgBomUpper(Object[] queryResult, AgentInfoDTO agentInfo) {
+
+        StgBomUpper stgBomUpper = new StgBomUpper();
+
+        stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[3]));
+        stgBomUpper.setWorkOrder(queryResult[4] == null ? null: queryResult[4].toString());
+        stgBomUpper.setHostOrganization(queryResult[5].toString());
+        stgBomUpper.setAlternate((String) queryResult[7]);
+        stgBomUpper.setUlPartNumber((String) queryResult[8]);
+        String ulPartRev = (String) queryResult[10];
+
+        if (ulPartRev == null) {
+            ulPartRev = "N/A";
+        }
+        stgBomUpper.setUlPartRev(ulPartRev);
+        stgBomUpper.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgBomUpper.setAttachmentGrp(0);
+        stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
+        stgBomUpper.setHostMrpType(agentInfo.getMrpType());
+        stgBomUpper.setrStatus("A");
+
+        return stgBomUpper;
+    }
+
+    public StgBomLower getStgBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
+        StgBomLower stgBomLower = new StgBomLower();
+        BigDecimal componentConfigId = (BigDecimal) queryResult[11];
+        BigDecimal llOrder = new BigDecimal(0);
+
+        if (componentConfigId != null) {
+            String llComponentBomConfigId = componentConfigId.toString();
+            stgBomLower.setLlComponentBomConfigId(llComponentBomConfigId);
+
+            if (llComponentBomConfigId.length()>7) {
+                llComponentBomConfigId = llComponentBomConfigId.substring(0, 7) + "." + llComponentBomConfigId.substring(7, Math.min(13, llComponentBomConfigId.length()));
+            }
+            llOrder = new BigDecimal(llComponentBomConfigId);
+
+        }
+
+        stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgBomLower.setLlOrder(llOrder);
+        stgBomLower.setLlPartNumber((String) queryResult[13]);
+        stgBomLower.setLlPartRev((String) queryResult[15]);
+        stgBomLower.setLlComponentFindNumber(queryResult[16] == null ? null: queryResult[16].toString());
+        stgBomLower.setLlQuantity(queryResult[18] == null ? null: (BigDecimal) queryResult[16]);
+        String llComments = (String) queryResult[19];
+        stgBomLower.setLlComponentReleaseDate((Date) queryResult[20]);
+        stgBomLower.setLlEffectStartDate((Date) queryResult[21]);
+        stgBomLower.setLlEffectEndDate((Date) queryResult[22]);
+        stgBomLower.setLlRefDesignator((String) queryResult[23]);
+        stgBomLower.setLlQtyType(queryResult[24] == null ? null: queryResult[24].toString());
+        stgBomLower.setAttachmentGrp(0);
+        stgBomLower.setItemType("F");
+        stgBomLower.setLlComponentRelease("T");
+        stgBomLower.setrStatus("A");
+        stgBomLower.setSoftwareRequired("F");
+        stgBomLower.setSoftwareType("F");
+        stgBomLower.setTimeControlledItem("F");
+        stgBomLower.setTraceByDateCode("F");
+        stgBomLower.setTraceByHeatCode("F");
+        stgBomLower.setTraceByLotCode("F");
+        stgBomLower.setTraceByReceiverNumber("F");
+        stgBomLower.setTraceBySerialNumber("F");
+        stgBomLower.setTraceByShelfLife("F");
+        stgBomLower.setTraceByUid("F");
+        stgBomLower.setTraceByWorkOrder("F");
+
+
+        if (llComments != null) {
+            ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
+            long mtsn = zNextIdForMemoText.getNextId();
+            mtsn = memosDAO.updateMemo("SN", llComments, agentInfo.getBusinessUnit() , mtsn);
+            stgBomLower.setLlCustMtsn(mtsn);
+        }
+
+        return stgBomLower;
+    }
+
+    public SnBomLower setLowerBomValueFromItemMaster(SnBomLower snBomLower, String partNumber, String businessUnit) {
+        GItemMaster itemMasterForBom = itemDAO.getItemMaster(partNumber, businessUnit);
+
+        if (itemMasterForBom != null) {
+            snBomLower.setCustomerReportable(itemMasterForBom.getCustomerReportable());
+            snBomLower.setLineReplaceableUnit(itemMasterForBom.getLineReplaceableUnit());
+            snBomLower.setTraceBySerialNumber(itemMasterForBom.getTraceBySerialNumber());
+            snBomLower.setTraceByLotCode(itemMasterForBom.getTraceByLotCode());
+            snBomLower.setTraceByDateCode(itemMasterForBom.getTraceByDateCode());
+            snBomLower.setTraceByReceiverNumber(itemMasterForBom.getTraceByReceiverNumber());
+            snBomLower.setTraceByHeatCode(itemMasterForBom.getTraceByHeatCode());
+            snBomLower.setTraceByTraceCode(itemMasterForBom.getTraceByTraceCode());
+            snBomLower.setTraceByWorkOrder(itemMasterForBom.getTraceByWorkOrder());
+            snBomLower.setTraceByUid(itemMasterForBom.getTraceByUid());
+        } else {
+            String defaultValue = "F";
+            snBomLower.setCustomerReportable(defaultValue);
+            snBomLower.setLineReplaceableUnit(defaultValue);
+            snBomLower.setTraceBySerialNumber(defaultValue);
+            snBomLower.setTraceByLotCode(defaultValue);
+            snBomLower.setTraceByDateCode(defaultValue);
+            snBomLower.setTraceByReceiverNumber(defaultValue);
+            snBomLower.setTraceByHeatCode(defaultValue);
+            snBomLower.setTraceByTraceCode(defaultValue);
+            snBomLower.setTraceByWorkOrder(defaultValue);
+            snBomLower.setTraceByUid(defaultValue);
+        }
+
+        return snBomLower;
+    }
+}

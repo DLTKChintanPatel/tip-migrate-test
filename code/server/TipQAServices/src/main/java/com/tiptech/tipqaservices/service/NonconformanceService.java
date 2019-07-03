@@ -1,4 +1,4 @@
-// LINT_TAG 545CE5D2B58F452994913844A6A3779CDD3ECA8DC13238E72EBF87BC0234B6E7
+// LINT_TAG 30E88A2274295831483E93CA096186EBB3CFE34F0FB32D15113FD4213B2C088D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2652,6 +2652,13 @@ public class NonconformanceService {
             ncRecord.setCheckedStatus("o");
             ncRecord.setIsApprovalTextRevised("F");
             ncRecord.setRevision(ncRecord.getRevision() + 1);
+            ncRecord.setNcProject(request.getNonconformance().getNcProject());
+            ncRecord.setNcCommodity(request.getNonconformance().getNcCommodity());
+            ncRecord.setNcContract(request.getNonconformance().getNcContract());
+            ncRecord.setStepOrder(request.getNonconformance().getStepOrder());
+            ncRecord.setStepOrderSub(request.getNonconformance().getStepOrderSub());
+            ncRecord.setMslLevel(request.getNonconformance().getMslLevel());
+            ncRecord.setOperationCode(request.getNonconformance().getOperationCode());
         }
             //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
             ncRecord.setWhoModified(request.getLoginId());
@@ -2744,7 +2751,8 @@ public class NonconformanceService {
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
-
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
+        
         Nonconform nonconformance = new Nonconform();
         if(aRequest.getncnumber() != null){
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
@@ -2817,10 +2825,13 @@ public class NonconformanceService {
         }
         List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), securityGroups);
         List<String> subtierSuppliers = new ArrayList<>();
+        String siteCode ="";
         if(aRequest.getSupplierNumber() != null && aRequest.getSiteCode() != null){
-           subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
+           siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? aRequest.getSiteCode() : bu.getDefaultSiteCode();
+           subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), siteCode, aRequest.getBusinessUnit());
         } else {
-            subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), nonconformance.getSiteCode(), aRequest.getBusinessUnit());
+            siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? nonconformance.getSiteCode() : bu.getDefaultSiteCode();
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, aRequest.getBusinessUnit());
         }
 
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);

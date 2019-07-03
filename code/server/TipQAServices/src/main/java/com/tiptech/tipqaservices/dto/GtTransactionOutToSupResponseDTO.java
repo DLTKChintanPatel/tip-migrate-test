@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -15,6 +16,8 @@ import java.util.Map;
  */
 public class GtTransactionOutToSupResponseDTO extends BaseDTO{
     private Map<String, String> failsList;
+    private List<GtCheckoutPreventValidInfo> failedToolListForPreventValid;
+    private List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList;
 
     public Map<String, String> getFailsList() {
         return failsList;
@@ -22,6 +25,22 @@ public class GtTransactionOutToSupResponseDTO extends BaseDTO{
 
     public void setFailsList(Map<String, String> failsList) {
         this.failsList = failsList;
+    }
+
+    public List<GtCheckoutPreventValidInfo> getFailedToolListForPreventValid() {
+        return failedToolListForPreventValid;
+    }
+
+    public void setFailedToolListForPreventValid(List<GtCheckoutPreventValidInfo> failedToolListForPreventValid) {
+        this.failedToolListForPreventValid = failedToolListForPreventValid;
+    }
+
+    public List<CheckOutToolDisplayMessageDTO> getCheckedOutToolMessageList() {
+        return checkedOutToolMessageList;
+    }
+
+    public void setCheckedOutToolMessageList(List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList) {
+        this.checkedOutToolMessageList = checkedOutToolMessageList;
     }
     
     

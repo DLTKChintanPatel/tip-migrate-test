@@ -1,4 +1,4 @@
-// LINT_TAG BAE76344156E29A73DD03C601C120E2D637D6136F27F2D616870BCF823C05651
+// LINT_TAG E54232C7964A71FF84DD38FDD1DF16AC514472BC0C3800B53F0E494A553CC3A9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -32,6 +32,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
+
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -1377,6 +1379,15 @@ public class ItemDAO extends BaseDAO {
 
         return (List<SnBomLower>)  cr.list();
     }
+    
+    public List<SnBomLower> getsnBomLowerList(Session session, String businessUnit, Long llUlsn, BigDecimal ulRev) {
+        Criteria cr = session.createCriteria(SnBomLower.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("llUlsn", llUlsn));
+        cr.add(Restrictions.eq("ulRev", ulRev));
+
+        return (List<SnBomLower>)  cr.list();
+    }
 
     @Transactional
     public List<SnBomLower> getsnBomLower(String ulPartNumber, String llPartNumber, String workOrder, String businessUnit) {
@@ -2050,7 +2061,7 @@ public class ItemDAO extends BaseDAO {
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " ) WHERE ROWNUM <= 1000 ");
+            sql.append( " ) WHERE ROWNUM <= :maxRecordCount ");
         }
         
         
@@ -2343,6 +2354,17 @@ public class ItemDAO extends BaseDAO {
         return (List<GItemMaster>)  cr.list();
     }
     
+    public List<GItemMaster> getItemMasterList(Session session, List<String> businessUnitList, String partNumber, String RStatus) {
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        if(!isNullorEmpty(RStatus)) {
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }
+        
+        return (List<GItemMaster>)  cr.list();
+    }
+
     @Transactional
     public List<GPnToOperation> getPnToOperationByPnList(String businessUnit, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
@@ -2864,4 +2886,99 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
  
+    public List<SnBomUpper> getBomUpperLevelListSpecific(Session session, String partNumber, String partRev, String workOrder, String businessUnit) {
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!isNullorEmpty(partNumber)) {
+            if("N/A".equals(partNumber)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartNumber", "N/A"), Restrictions.eq("ulPartNumber", ""), Restrictions.isNull("ulPartNumber")));
+            } else {
+                if(partNumber.contains("%") || partNumber.contains("_")) {
+                    cr.add(Restrictions.like("ulPartNumber", partNumber));                
+                } else {
+                    cr.add(Restrictions.eq("ulPartNumber", partNumber));
+                }
+            }
+        }
+        if(!isNullorEmpty(workOrder)) {
+            if(workOrder.contains("%") || workOrder.contains("_")) {
+                cr.add(Restrictions.like("workOrder", workOrder));                
+            } else {
+                cr.add(Restrictions.eq("workOrder", workOrder));
+            }
+        }
+        if(!isNullorEmpty(partRev)) {
+            if("N/A".equals(partRev)) {
+                cr.add(Restrictions.or(Restrictions.eq("ulPartRev", "N/A"), Restrictions.eq("ulPartRev", ""), Restrictions.isNull("ulPartRev")));
+            } else {
+                if(partRev.contains("%") || partRev.contains("_")) {
+                    cr.add(Restrictions.like("ulPartRev", partRev));                
+                } else {
+                    cr.add(Restrictions.eq("ulPartRev", partRev));
+                }
+            }
+        }
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("ulPartRev"));
+        
+        List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
+        return snBomUpper;
+    }
+
+    @Transactional
+    public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, Long bomConfigId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
+        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("bomConfigId", bomConfigId));
+
+        SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
+
+        if (Objects.isNull(snBomUpper)) {
+            snBomUpper = new SnBomUpper();
+            snBomUpper.setBusinessUnit(businessUnit);
+
+            //defaults for new record
+            snBomUpper.setRStatus("A");
+        }
+
+        return snBomUpper;
+    }
+
+    @Transactional
+    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llPnRev) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnBomLower.class);
+        cr.add(Restrictions.eq("llUlsn", llUlsn));
+        cr.add(Restrictions.eq("ulRev", ulRev));
+        cr.add(Restrictions.eq("llOrder", llOrder));
+        cr.add(Restrictions.eq("llPartNumber", llPartNumber));
+        cr.add(Restrictions.eq("llPnRev", llPnRev));
+
+        if (llRefDesignator == null) {
+            cr.add(Restrictions.isNull("llRefDesignator"));
+        } else {
+            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
+        }
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        if (hostItemId != null) {
+            cr.add(Restrictions.eq("hostItemid", hostItemId));
+        }
+
+        SnBomLower snBomLower = (SnBomLower) cr.uniqueResult();
+
+        if (Objects.isNull(snBomLower)) {
+            snBomLower = new SnBomLower();
+            snBomLower.setBusinessUnit(businessUnit);
+        }
+
+        return snBomLower;
+    }
 }

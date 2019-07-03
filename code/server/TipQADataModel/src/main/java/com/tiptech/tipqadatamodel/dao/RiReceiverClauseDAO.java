@@ -1,3 +1,4 @@
+// LINT_TAG E86C69BC7198C2081196B05A9A3DD6103BD8704D7E24A953848AD4E8B6161526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
+import javax.persistence.NoResultException;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -22,10 +29,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class RiReceiverClauseDAO {
     
+    final static Logger logger = LogManager.getLogger(RiReceiverClauseDAO.class);
     @Autowired
     private SessionFactory sessionFactory;
     
-      public void saveClauseCode(RiReceiverClause riReceiverClause) throws Exception {
+    public void saveClauseCode(RiReceiverClause riReceiverClause) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -40,5 +48,26 @@ public class RiReceiverClauseDAO {
             Exception exception = new Exception(e);
             throw exception;
         }
+    }
+    
+    public RiReceiverClause getClauseCode(long risn, String businessUnit, String clauseCode) {
+        RiReceiverClause objInDb = null;
+        Session session = sessionFactory.getCurrentSession();
+        try {
+                CriteriaBuilder builder = session.getCriteriaBuilder();
+                CriteriaQuery<RiReceiverClause> criteria = builder.createQuery(RiReceiverClause.class);
+                Root<RiReceiverClause> root = criteria.from(RiReceiverClause.class);
+                criteria.select(root).where(
+                        builder.equal(root.get("risn"), risn),
+                        builder.equal(root.get("businessUnit"), businessUnit),
+                        builder.equal(root.get("clauseCode"), clauseCode));
+                objInDb = session.createQuery(criteria).getSingleResult();
+            } catch (NoResultException e) {
+                return null;
+            } catch (Exception ex) {
+                logger.error("unable to fetch RiReceiverClause: " + risn);
+                logger.error("Unable to fetch RiReceiverClause by risn from the database. ", ex);
+            }
+        return objInDb;
     }
 }

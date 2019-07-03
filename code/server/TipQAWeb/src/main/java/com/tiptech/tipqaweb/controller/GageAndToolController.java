@@ -1,4 +1,4 @@
-// LINT_TAG 5C729D0F67534A2519AE2ECEC9D7C834A93BCA2A0BDE0755A353F1A2F32E438
+// LINT_TAG E7FE2275E032016C05A46E44F6DDFC7B3FA324D40FB03508DD9694DDDD6E9DC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -694,7 +694,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutByEmployeeResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -710,7 +710,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutToSupResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -726,7 +726,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutToCustResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
@@ -742,7 +742,7 @@ public class GageAndToolController {
         } catch(Exception e){
             logger.error(e.getMessage(), e);
             response = new GtTransactionOutToTransResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage("ERROR_ENCOUNTERED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

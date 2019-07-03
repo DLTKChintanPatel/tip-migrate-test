@@ -1,4 +1,4 @@
-// LINT_TAG C0FA4287C996F67788A2901B2845007463744181452C150B13805DE2CFD132D8
+// LINT_TAG BE50352E365930C11F88343744E9D272D1D6D5256CD30F3823F023890D543641
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -34,6 +34,8 @@ public class StgVendorDAO {
     @Autowired
     private AgentLog agentLog;
 
+    
+
     public List<StgVendor> getVendors(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgVendor.class);
@@ -45,6 +47,7 @@ public class StgVendorDAO {
         return response;
     }
 
+    @Transactional
     public Boolean saveVendor(StgVendor stgVendor,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
@@ -113,6 +116,7 @@ public class StgVendorDAO {
         return response;
     }
 
+    @Transactional
     public Boolean saveVendorSites(StgVendorSites stgVendorSites,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
@@ -129,12 +133,11 @@ public class StgVendorDAO {
                 else{
                     session.update(stgVendorSites);
                 }
-
-                tx.commit();
-                session.close();
+//                tx.commit();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved VendorSites: " + stgVendorSites.getvNumber());
             }
+//            session.close();
             response = true;
         }
         catch (Exception e) {
@@ -144,8 +147,9 @@ public class StgVendorDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
 
         return response;
@@ -168,6 +172,24 @@ public class StgVendorDAO {
         return vendorSites;
     }
 
+    public StgVendorSites getVendorSite(String vNumber, String siteCode, String vendorSiteId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgVendorSites.class);
+        cr.add(Restrictions.eq("vNumber", vNumber));
+        cr.add(Restrictions.eq("siteCode",siteCode));
+        cr.add(Restrictions.eq("hostSiteId",vendorSiteId));
+
+        return (StgVendorSites) cr.uniqueResult();
+    }
+
+    public List<GVendor> getVendorsByParentNumber(String vNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("parentVNumber", vNumber));
+        List<GVendor> response = (List<GVendor>) cr.list();
+        return response;
+    }
+
     private void validateVendor(StgVendor stgVendor, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
         stgVendor.setvNumber(stgVendor.validate("V_NUMBER", stgVendor.getvNumber(),30, true, logId, agentInfo, agentLog));
         stgVendor.setvName(stgVendor.validate("V_NAME",stgVendor.getvName(),80,false, logId, agentInfo, agentLog));
@@ -180,6 +202,7 @@ public class StgVendorDAO {
         stgVendor.setHostMrpType(stgVendor.validate("HOST_MRP_TYPE", stgVendor.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
         stgVendor.setHostOrganization(stgVendor.validate("HOST_ORGANIZATION", stgVendor.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
+
     private void validateVendorSites(StgVendorSites stgVendorSites, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
         stgVendorSites.setvNumber(stgVendorSites.validate("V_NUMBER", stgVendorSites.getvNumber(), 30, true, logId, agentInfo, agentLog));
         stgVendorSites.setSiteCode(stgVendorSites.validate("SITE_CODE", stgVendorSites.getSiteCode(), 15, true, logId, agentInfo, agentLog));
@@ -209,6 +232,6 @@ public class StgVendorDAO {
         stgVendorSites.setvName2(stgVendorSites.validate("V_NAME_2", stgVendorSites.getvName2(), 80, false, logId, agentInfo, agentLog));
         stgVendorSites.setTransType(stgVendorSites.validate("TRANS_TYPE", stgVendorSites.getTransType(), 1, true, logId, agentInfo, agentLog));
         stgVendorSites.setBusinessUnit(stgVendorSites.validate("BUSINESS_UNIT", stgVendorSites.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-
     }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 289EDFEB2BEA94656055DDDD35E3D77F442448ADC00D5FF6389A4632E7F4B34B
+// LINT_TAG 42FCF78169B79DB2BFD1DC4C15B65716315E86E1FB0F1F625E3BA5398311C1C2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -736,6 +736,7 @@ public class NonconformSplitService {
 
         nonconformanceDAO.removeSerialItems(session, "NC_SERIAL_CREATE", ncOrig.getNcsn(), busUnit, removeTransSnList);
         nonconformanceDAO.removeSerialItems(session, "NC_SERIAL_DISP", ncOrig.getNcsn(), busUnit, removeTransSnList);
+        nonconformanceDAO.removeSerialItems(session, "NC_SERIAL_MASTER", ncOrig.getNcsn(), busUnit, removeTransSnList);
         session.flush();
 
         // fix up numbering in the Old NclineD's 
@@ -887,26 +888,30 @@ public class NonconformSplitService {
         List<String> moveLetters = splitList.stream().map(c -> c.getNcLetter()).collect(Collectors.toList());
         Collections.sort(moveLetters);
         
-        String maxOldLetter = null;
+        BigDecimal newOldQty = BigDecimal.ZERO;
         for(String let : curLetters) {
             if (moveLetters.contains(let)) {
                 break;
             }
-            maxOldLetter = let;
+            Ncline curLine = getLetterLine(curLines, let);
+            if(curLine.getLineQty() != null && newOldQty.compareTo(curLine.getLineQty()) < 0) {
+                newOldQty = curLine.getLineQty();
+            }
         }
         
-        Ncline maxOldLine = getLetterLine(curLines, maxOldLetter);
-        ncOrig.setNcQtyNc(maxOldLine.getLineQty());
+        ncOrig.setNcQtyNc(newOldQty);
         
         //move lines
         int idx = -1;
-        Ncline lastLine = null;
+        BigDecimal newQty = BigDecimal.ZERO;
         for(String let : moveLetters) {
             idx++;
             String newLetter = getLetterFromIndex(idx);
             
             Ncline curLine = getLetterLine(curLines, let);
-            lastLine = curLine;
+            if(curLine.getLineQty() != null && newQty.compareTo(curLine.getLineQty()) < 0) {
+                newQty = curLine.getLineQty();
+            }
             
             List<NcCustomData> lineCdList = nonconformanceDAO.getNcCustomData(session, ncOrig.getNcsn(), busUnit, "ncDiscrepancy", let, 0);
 
@@ -991,7 +996,7 @@ public class NonconformSplitService {
             }
         }
         
-        nc.setNcQtyNc(lastLine.getLineQty());
+        nc.setNcQtyNc(newQty);
         
         // all done.
 

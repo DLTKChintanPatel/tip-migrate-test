@@ -1,4 +1,4 @@
-// LINT_TAG DB0B5702F30C9C53C3D14395B01B0A5093CCDE63663CBF020E831BC06B0EF9D2
+// LINT_TAG AE3A3607D708CE47E4C364AAF1573D87DEF8369D1EFFA4B9BF7C1BE9A67B3ABA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -701,7 +701,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         
         sql.append("WHERE DM_DOCUMENT.DM_TYPE_CODE IN ( :dmTypes ) \n");
-        sql.append("AND DM_DOCUMENT.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("AND DM_DOCUMENT.BUSINESS_UNIT IN (:buList) \n");
         
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);

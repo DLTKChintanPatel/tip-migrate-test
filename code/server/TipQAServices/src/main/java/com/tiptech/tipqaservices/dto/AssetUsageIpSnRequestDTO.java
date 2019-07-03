@@ -1,9 +1,12 @@
+// LINT_TAG C9528202F66F624425CC4E64758100C4CD28D091EF44878E885A7FE84FC58C18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 
 /**
  *

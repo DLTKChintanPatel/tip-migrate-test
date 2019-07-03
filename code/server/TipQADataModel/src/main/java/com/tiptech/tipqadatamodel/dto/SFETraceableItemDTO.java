@@ -1,3 +1,4 @@
+// LINT_TAG 3EE5EEACC18A9354BDE9BA4DE89A5290C61BE54469701F691E000E5D8939C89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,6 +71,11 @@ public class SFETraceableItemDTO {
     private Long templateRoutingSeqIdUsed;
     private String rStatus;
     private Long woSerialCount;
+    private String unitOfMeasure;
+    private String partCriticalityCode;
+    private String moistureSensitivityLevel;
+    private String commodityCode;
+    private String partFamily;
 
     public SFETraceableItemDTO () {
     }
@@ -419,11 +425,11 @@ public class SFETraceableItemDTO {
     }
 
     public String getRStatus () {
-        return this.rStatus;
+        return this.getrStatus();
     }
 
     public void setRStatus ( String rStatus ) {
-        this.rStatus = rStatus;
+        this.setrStatus(rStatus);
     }
 
     public Long getWoSerialCount () {
@@ -432,5 +438,53 @@ public class SFETraceableItemDTO {
 
     public void setWoSerialCount ( Long woSerialCount ) {
         this.woSerialCount = woSerialCount;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getUnitOfMeasure() {
+        return unitOfMeasure;
+    }
+
+    public void setUnitOfMeasure(String unitOfMeasure) {
+        this.unitOfMeasure = unitOfMeasure;
+    }
+
+    public String getPartCriticalityCode() {
+        return partCriticalityCode;
+    }
+
+    public void setPartCriticalityCode(String partCriticalityCode) {
+        this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getMoistureSensitivityLevel() {
+        return moistureSensitivityLevel;
+    }
+
+    public void setMoistureSensitivityLevel(String moistureSensitivityLevel) {
+        this.moistureSensitivityLevel = moistureSensitivityLevel;
+    }
+
+    public String getCommodityCode() {
+        return commodityCode;
+    }
+
+    public void setCommodityCode(String commodityCode) {
+        this.commodityCode = commodityCode;
+    }
+
+    public String getPartFamily() {
+        return partFamily;
+    }
+
+    public void setPartFamily(String partFamily) {
+        this.partFamily = partFamily;
     }
 }
