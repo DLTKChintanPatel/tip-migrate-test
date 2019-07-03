@@ -259,15 +259,25 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-3 col-sm-9" ng-hide="vm.typeCode.wcValidate == 'D'">
+                        <div class="col-md-2 col-sm-7" ng-hide="vm.typeCode.wcValidate == 'D'">
                             <label >{{vm.vari[0].WORK_CENTER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="workCenter" type="text" class="form-control input-sm " ng-model="vm.newNc.workCenter" ng-class="[{'required-field': vm.redBorder['workCenter']}]" ng-change="vm.setChanged()" name="workCenter" autocomplete="off"/>
+                                        <input id="workCenter" type="text" class="form-control input-sm " ng-model="vm.newNc.workCenter" ng-class="[{'required-field': vm.redBorder['workCenter']}]" ng-change="vm.changeWorkOrder()" name="workCenter" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
                                         <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_WORK_CNTR}}" ng-click="vm.lookupWorkCenter()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-7" ng-hide="vm.typeCode.wcValidate == 'D'">
+                            <label >{{vm.vari[0].WORK_CENTER_DESCRIPTION}}</label>
+                            <div class="row noMargin">
+                                <div class="col-sm-12 has-feedback">
+                                    <div class="col-xs-11" style="padding: 0;">
+                                        <input id="workCenterDesc" type="text" class="form-control input-sm " ng-model="vm.newNc.workCenterDesc" ng-change="vm.changeWorkOrderDesc()" name="workCenterDesc" autocomplete="off"/>
                                     </div>
                                 </div>
                             </div>

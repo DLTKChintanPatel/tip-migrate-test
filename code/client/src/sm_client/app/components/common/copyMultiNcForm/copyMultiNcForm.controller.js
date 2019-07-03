@@ -27,7 +27,7 @@ var cmnf;
 
 class CopyMultiNcFormController {
     constructor($stateParams, $state, $q, $scope, dataService) {
-        $log.info("CopyMultiNcFormController constructor")
+        $log.info("CopyMultiNcFormController constructor");
         this.name = 'copyMultiNcForm';
         this.dataService = dataService;
         this.scope = $scope;
@@ -53,7 +53,7 @@ class CopyMultiNcFormController {
         this.changed = false;
         this.userAcceptedAllWarnings = false;
         this.pheight = {
-            'height': '500px',
+            'height':   '500px',
             'overflow': 'auto'
         };
         this.ncDateCreat = null;
@@ -152,7 +152,7 @@ class CopyMultiNcFormController {
 
         let h = Math.round((this.wh - 180) * .75) + 'px';
         this.pheight = {
-            'height': h,
+            'height':   h,
             'overflow': 'auto'
         };
         $log.info("pheight", this.pheight);
@@ -214,7 +214,7 @@ class CopyMultiNcFormController {
             this.typeCode = tempType;
             $("#ncType").val(this.typeCode.typeCode);
             $("#ncTypeRev").val(this.typeCode.typeRev);
-        
+
             this.ncTypeChanged();
         }
     }
@@ -222,7 +222,7 @@ class CopyMultiNcFormController {
     setDefaultNcData() {
         this.newNc.ncsn = this.ncCounter + '-TBD';
         $("#ncsn").val(this.newNc.ncsn);
-        
+
         this.newNc.ncnumber = 'NEW';
         this.newNc.ncStatus = 'NEW';
         this.ncDateCreat = null;
@@ -243,7 +243,7 @@ class CopyMultiNcFormController {
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
-        //list 
+        //list
         // disposition
         if (this.typeCode.useDisToTypRel != this.useDisToTypRel ||
             (this.lastType != this.newNc.ncType && this.typeCode.useDisToTypRel == 'T')) {
@@ -443,7 +443,7 @@ class CopyMultiNcFormController {
             } else {
                 this.warningMessage = this.buildMessageString(key);
             }
-            // 
+            //
             this.yesnoChoice = 'message';
             angular.element('#copyMultiNcYesNoWarnMess').modal('show');
             return false;
@@ -553,7 +553,7 @@ class CopyMultiNcFormController {
             let line = angular.copy(lineArr[i]);
             line.ncsn = 0;
             line.loginId = this.userData.loginId;
-            line.businessUnit = this.userData.businessUnit
+            line.businessUnit = this.userData.businessUnit;
             params.ncline.push(line);
         }
 
@@ -571,7 +571,7 @@ class CopyMultiNcFormController {
         if (!this.localValidate()) {
             return;
         }
-        // validate 
+        // validate
         let request = this.buildTrialReq();
         this.dataService.nonconformanceCreate(request).then(data => {
             $log.info("nonconformanceCreate", data);
@@ -643,17 +643,18 @@ class CopyMultiNcFormController {
             case 'cancel':
                 this.cancelChanges();
                 break;
-            case 'message':
+            case 'message': {
                 let index = this.savedDataWarningMsgs.indexOf(this.focusId);
                 if (index > -1) {
                     this.savedDataWarningMsgs.splice(index, 1);
                 }
                 this.showNextWarningMessage();
                 break;
+            }
             case 'endSession':
-                //TODO export report to 
+                //TODO export report to
                 this.readyToExit = true;
-                if(this.cmnfMainGrid) {
+                if (this.cmnfMainGrid) {
                     this.cmnfMainGrid.exportToExcel(false);
                 }
                 break;
@@ -723,13 +724,13 @@ class CopyMultiNcFormController {
     copyNC() {
         if (this.newNcList.length == 0) {
             $log.info("copyNC from main nc list");
-            //get from main 
+            //get from main
             this.newNc.isCopy = true;
             let mainrow = this.domain.getSelectedListRow();
             if (mainrow && mainrow != null) {
                 let params = {
-                    "ncsn": mainrow.ncsn,
-                    "loginId": this.userData.loginId,
+                    "ncsn":         mainrow.ncsn,
+                    "loginId":      this.userData.loginId,
                     "businessUnit": this.userData.businessUnit,
                     "isNcViewOnly": true
                 };
@@ -750,7 +751,7 @@ class CopyMultiNcFormController {
             }
         } else {
             $log.info("copyNC from new nc list");
-            
+
             if (!this.cmnfSelectedRow || (this.cmnfSelectedRow.ncsn == this.newNc.ncsn)) {
                 this.ncCounter++;
             }
@@ -783,7 +784,7 @@ class CopyMultiNcFormController {
         let t;
         let sub;
         let message = "";
-        
+
         if (this.typeCode.woValidate === 'V' && !this.newNc.workOrder) {
             t = this.vari[0].WORK_ORDER;
             sub = base.replace("%1%", t);
@@ -904,7 +905,7 @@ class CopyMultiNcFormController {
 
         let params = {
             "ncList": createArr
-        }
+        };
 
         this.dataService.ncMultiCreate(params).then(data => {
             $log.info("ncMultiCreate results: ", data);
@@ -1013,15 +1014,15 @@ class CopyMultiNcFormController {
         this.newNc.ncPriority = selectedRow.priorityRating;
         this.newNc.ncContract = selectedRow.contract;
         this.newNc.ncDrawNum = selectedRow.drawingNumber;
-        
+
         this.setChanged();
-        
+
         angular.element('#copy_Entry').trigger('click');
     }
 
     lookupPartNumber() {
         $log.info("lookupPartNumber");
-        openPartNumberFindForm(this, true)
+        openPartNumberFindForm(this, true);
     }
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');
@@ -1055,8 +1056,8 @@ class CopyMultiNcFormController {
         }
         let params = {
             "useProgramToProject": this.typeCode.useProgramToProject,
-            "programCode": this.newNc.ncProgramcode
-        }
+            "programCode":         this.newNc.ncProgramcode
+        };
         openProjectFindForm(this, params, false);
         angular.element('#projectQuery').modal('show');
     }
@@ -1121,9 +1122,9 @@ class CopyMultiNcFormController {
         }
         let params = {
             "useContractToLocation": this.typeCode.useContractToLocation,
-            "contract": this.newNc.ncContract
-        }
-        openLocationFindForm(this, params, false)
+            "contract":              this.newNc.ncContract
+        };
+        openLocationFindForm(this, params, false);
         angular.element('#locationQuery').modal('show');
     }
     locationFindFormGridClickOK(rows) {
@@ -1159,6 +1160,7 @@ class CopyMultiNcFormController {
         angular.element('#workCenterQuery').modal('hide');
         if (this.newNc.workCenter != row.workCenter) {
             this.newNc.workCenter = row.workCenter;
+            this.newNc.workCenterDesc = row.wcDesc;
             this.setChanged();
         }
         angular.element('#copy_Entry').trigger('click');
@@ -1166,7 +1168,7 @@ class CopyMultiNcFormController {
 
     lookupFactory() {
         $log.info("lookupFactory");
-        openFactoryFindForm(this, 'NC', false)
+        openFactoryFindForm(this, 'NC', false);
         angular.element('#factoryQuery').modal('show');
     }
     factoryFindFormGridClickOK(rows) {
@@ -1186,8 +1188,8 @@ class CopyMultiNcFormController {
         }
         let params = {
             "useFactoryToOperation": this.typeCode.useFactoryToOperation,
-            "factory": this.newNc.ncFactoryCode
-        }
+            "factory":               this.newNc.ncFactoryCode
+        };
         openOperationFindForm(this, params, false);
         angular.element('#OperationFind').modal('show');
     }
@@ -1236,10 +1238,10 @@ class CopyMultiNcFormController {
         }
         let params = {
             "useContractToProgram": this.typeCode.useContractToProgram,
-            "contract": this.newNc.ncContract,
-            "useProjectToProgram": this.typeCode.useProjectToProgram,
-            "project": this.newNc.ncProject
-        }
+            "contract":             this.newNc.ncContract,
+            "useProjectToProgram":  this.typeCode.useProjectToProgram,
+            "project":              this.newNc.ncProject
+        };
         openProgramFindForm(this, params, false);
         angular.element('#programQuery').modal('show');
     }
@@ -1276,10 +1278,10 @@ class CopyMultiNcFormController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -1327,24 +1329,24 @@ class CopyMultiNcFormController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
         gridConfig.bindingOptions = {
-            'dataSource': 'vm.results',
+            'dataSource':            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
         return gridConfig;
     }
 
     refreshCmnfGrid() {
         if (!this.cmnfMainGrid) {
-            if(!this.copyMultiNcListGridConfig) {
+            if (!this.copyMultiNcListGridConfig) {
                 this.copyMultiNcListGridConfig = this.getCopyMultiNcGridConfig(this);
             }
             this.cmnfMainGrid = getGridInstance(this.copyMultiNcListGridContainer);
         }
         this.cmnfMainGrid.refresh();
         if (!this.cmnfLineGrid) {
-            if(!this.copyMultiNcListLineGridConfig) {
+            if (!this.copyMultiNcListLineGridConfig) {
                 this.copyMultiNcListLineGridConfig = this.getCopyMultiNcLineGridConfig(this);
             }
             this.cmnfLineGrid = getGridInstance(this.copyMultiNcListLineGridContainer);
@@ -1355,141 +1357,141 @@ class CopyMultiNcFormController {
     getCopyMultiNcListGridColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'ncsn',
-                "caption": lang.NCSN,
+                "alignment":      'center',
+                "dataField":      'ncsn',
+                "caption":        lang.NCSN,
                 "allowExporting": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption": lang.NC_NUMBER
+                "caption":   lang.NC_NUMBER
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncType',
-                "caption": lang.TYPE,
+                "alignment":      'center',
+                "dataField":      'ncType',
+                "caption":        lang.TYPE,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncTypeRev',
-                "caption": lang.TYPE_REV,
+                "alignment":      'center',
+                "dataField":      'ncTypeRev',
+                "caption":        lang.TYPE_REV,
                 "allowExporting": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
-                "caption": lang.STATUS
+                "caption":   lang.STATUS
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncInspector',
-                "caption": lang.AUTHOR,
+                "alignment":      'center',
+                "dataField":      'ncInspector',
+                "caption":        lang.AUTHOR,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncDateCreat',
-                "dataType": 'date',
-                "caption": lang.DATE_CREATED,
+                "alignment":      'center',
+                "dataField":      'ncDateCreat',
+                "dataType":       'date',
+                "caption":        lang.DATE_CREATED,
                 "allowExporting": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncWhoResp',
-                "caption": lang.ASSIGNED_TO
+                "caption":   lang.ASSIGNED_TO
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncPn',
-                "caption": lang.PART_NUMBER,
+                "alignment":      'center',
+                "dataField":      'ncPn',
+                "caption":        lang.PART_NUMBER,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncSupplier',
-                "caption": lang.SUPPLIER,
+                "alignment":      'center',
+                "dataField":      'ncSupplier',
+                "caption":        lang.SUPPLIER,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncSupPn',
-                "caption": lang.SUPPLIER_PART_NUMBER,
+                "alignment":      'center',
+                "dataField":      'ncSupPn',
+                "caption":        lang.SUPPLIER_PART_NUMBER,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncFactoryCode',
-                "caption": lang.FACTORY_CODE,
+                "alignment":      'center',
+                "dataField":      'ncFactoryCode',
+                "caption":        lang.FACTORY_CODE,
                 "allowExporting": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLocation',
-                "caption": lang.LOCATION_CODE
+                "caption":   lang.LOCATION_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'binLocationCode',
-                "caption": lang.BIN_LOC_CODE,
+                "alignment":      'center',
+                "dataField":      'binLocationCode',
+                "caption":        lang.BIN_LOC_CODE,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncContract',
-                "caption": lang.CONTRACT,
+                "alignment":      'center',
+                "dataField":      'ncContract',
+                "caption":        lang.CONTRACT,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncProject',
-                "caption": lang.PROJECT,
+                "alignment":      'center',
+                "dataField":      'ncProject',
+                "caption":        lang.PROJECT,
                 "allowExporting": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPriority',
-                "caption": lang.PRIORITY_RATING
+                "caption":   lang.PRIORITY_RATING
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncProgramcode',
-                "caption": lang.PROGRAM_CODE
+                "caption":   lang.PROGRAM_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncLotQty',
-                "caption": lang.LOT_QTY,
+                "alignment":      'center',
+                "dataField":      'ncLotQty',
+                "caption":        lang.LOT_QTY,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncQtyNc',
-                "caption": lang.QTY_NC,
+                "alignment":      'center',
+                "dataField":      'ncQtyNc',
+                "caption":        lang.QTY_NC,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'manufacturer',
-                "caption": lang.MANUFACTURER,
+                "alignment":      'center',
+                "dataField":      'manufacturer',
+                "caption":        lang.MANUFACTURER,
                 "allowExporting": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption": lang.PROCESS_CODE
+                "caption":   lang.PROCESS_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'workCenter',
-                "caption": lang.WORK_CENTER,
+                "alignment":      'center',
+                "dataField":      'workCenter',
+                "caption":        lang.WORK_CENTER,
                 "allowExporting": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncSummary',
-                "caption": lang.SUMMARY,
+                "alignment":      'center',
+                "dataField":      'ncSummary',
+                "caption":        lang.SUMMARY,
                 "allowExporting": false
             }
         ];
@@ -1501,37 +1503,37 @@ class CopyMultiNcFormController {
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption": lang.NCSN
+                "caption":   lang.NCSN
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption": lang.NC_LETTER
+                "caption":   lang.NC_LETTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineQty',
-                "caption": lang.LINE_QUANTITY
+                "caption":   lang.LINE_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectQty',
-                "caption": lang.DEFECT_QTY
+                "caption":   lang.DEFECT_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
-                "caption": lang.DEFECT_CODE
+                "caption":   lang.DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'disposition',
-                "caption": lang.DISPOSITION_CODE
+                "caption":   lang.DISPOSITION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'causeCode',
-                "caption": lang.CAUSE_CODE
+                "caption":   lang.CAUSE_CODE
             }
         ];
         return columns;
@@ -1557,6 +1559,48 @@ class CopyMultiNcFormController {
             warning = message;
         }
         return warning;
+    }
+
+    changeWorkOrderDesc() {
+        this.setChanged();
+        if (this.newNc.workCenterDesc && this.newNc.workCenterDesc != null && this.newNc.workCenterDesc != "") {
+            let params = {
+                "description":  this.newNc.workCenterDesc,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findWorkCenterList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                        this.newNc.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                        this.newNc.workCenter = data.data.workCenterList[0].workCenter;
+                    }
+                }
+            });
+        }
+    }
+
+    changeWorkOrder() {
+        this.setChanged();
+        if (this.newNc.workCenter && this.newNc.workCenter != null && this.newNc.workCenter != "") {
+            let params = {
+                "workCenter":   this.newNc.workCenter,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findWorkCenterList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                        this.newNc.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                        this.newNc.workCenter = data.data.workCenterList[0].workCenter;
+                    }
+                }
+            });
+        }
     }
 }
 
