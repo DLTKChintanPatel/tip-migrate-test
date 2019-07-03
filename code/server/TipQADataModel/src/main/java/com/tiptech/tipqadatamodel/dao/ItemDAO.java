@@ -1,4 +1,4 @@
-// LINT_TAG E54232C7964A71FF84DD38FDD1DF16AC514472BC0C3800B53F0E494A553CC3A9
+// LINT_TAG 911FF46687BD981DD9E5015AA1FF83088396C43CD9A702FADF8BA20AAB88A7EB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -32,7 +32,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
@@ -2938,7 +2937,7 @@ public class ItemDAO extends BaseDAO {
 
         SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
 
-        if (Objects.isNull(snBomUpper)) {
+        if (isNull(snBomUpper)) {
             snBomUpper = new SnBomUpper();
             snBomUpper.setBusinessUnit(businessUnit);
 
@@ -2974,7 +2973,7 @@ public class ItemDAO extends BaseDAO {
 
         SnBomLower snBomLower = (SnBomLower) cr.uniqueResult();
 
-        if (Objects.isNull(snBomLower)) {
+        if (isNull(snBomLower)) {
             snBomLower = new SnBomLower();
             snBomLower.setBusinessUnit(businessUnit);
         }

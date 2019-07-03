@@ -1,4 +1,4 @@
-// LINT_TAG 5B99744151E33C83138E758FE801A57D13405DD3C7B68E8F36DA0C0107E1D006
+// LINT_TAG B24D1436A33B5252CC7152C04F423E5A732206B818DDAC68EA144B9CEEB4AA31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -179,8 +179,6 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private RiPoLineItemClauseDAO riPoLineItemClauseDAO;
 
-    @Autowired
-    private ZNextIdDAO zNextIdDAO;
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
@@ -396,12 +394,12 @@ public class InterfaceToTipQaDAO {
                     snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
 
 
-                    BigDecimal previousUlRev = new BigDecimal("1");
+                    BigDecimal previousUlRev = BigDecimal.ONE;
 
                     if (newRecord) {
                         ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
-                        snBomUpper.setUlRev(new BigDecimal("1"));
+                        snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
 
                     } else {
@@ -502,14 +500,13 @@ public class InterfaceToTipQaDAO {
 
                         int llQuantity = snBomLower.getLlQuantity().intValue();
 
-                        if (llQuantity > 1) {
-                            if (llQuantity > numberOfAddedLower) {
-                                int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
-                                for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
-                                    snBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
-                                    itemDAO.saveOrUpdate(snBomLower);
-                                }
+                        if (llQuantity > 1 && llQuantity > numberOfAddedLower) {
+                            int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
+                            for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                snBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
+                                itemDAO.saveOrUpdate(snBomLower);
                             }
+
                         }
                     }
                 }
@@ -1346,7 +1343,6 @@ public class InterfaceToTipQaDAO {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File (%s) not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,The Attachment File" + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,");
                             continue;
                         }
-                        //ZNextIdResultDTO zNextIdForAttachmentGroup = zNextIdDAO.getZNextId("G_CRIT_ATTACH", "ATTACHMENT", businessUnit);
                         ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit, "ATTACHMENT");
                         long atsn = zNextIdForAttachmentGroup.getNextId();
                         AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();

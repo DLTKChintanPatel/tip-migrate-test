@@ -1,4 +1,4 @@
-// LINT_TAG A6AFB32928D88A27DCD242F4E425FA2762E435B9EF773E36299FE893D92C7DA
+// LINT_TAG 751238BA9EB4BD25193A90CECEBFD8D34CA7EE8B2E89B82134B322A48DED53BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.ZNextIdResultDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -49,13 +52,7 @@ public class StgBomDAO {
     private DateUtils dateUtils;
 
     @Autowired
-    private ItemDAO itemDAO;
-
-    @Autowired
     private MemosDAO memosDAO;
-
-    @Autowired
-    private ZNextIdDAO zNextIdDAO;
     
     public List<StgBomUpper> getBomUppers(String businessUnit){
 
@@ -234,7 +231,7 @@ public class StgBomDAO {
     public StgBomLower getStgBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
         BigDecimal componentConfigId = (BigDecimal) queryResult[11];
-        BigDecimal llOrder = new BigDecimal(0);
+        BigDecimal llOrder = BigDecimal.ZERO;
 
         if (componentConfigId != null) {
             String llComponentBomConfigId = componentConfigId.toString();

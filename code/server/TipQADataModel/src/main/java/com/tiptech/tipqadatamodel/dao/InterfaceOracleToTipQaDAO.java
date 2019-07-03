@@ -1,4 +1,4 @@
-// LINT_TAG EC5DDC7A3F8AD7457BCEFAA9E4C2FD346D66EE870F077EC7408EBC2E97D6CABF
+// LINT_TAG 2AE2E7878EB4DC6D14F784A1084C0080E12C9F41EC77FDD7D6728A6173DBBF21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.sun.org.apache.xpath.internal.operations.Bool;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
