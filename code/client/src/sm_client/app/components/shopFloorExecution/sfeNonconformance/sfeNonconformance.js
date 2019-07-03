@@ -1,4 +1,4 @@
-// LINT_TAG F26280D484A48A514EA18770AF7934238FEF11FF4330C0339F5576A85625E8EA
+// LINT_TAG 1FC2AB616CAFEC508E243B96A8AC6474B774097F49662CD74971311D3EDAC35B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,9 +7,6 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
-import InfoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
-import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import SfeClock from '../../common/sfeClock/sfeClock';
 import ncList from './sfeNcList/sfeNcList';
 import ncIdentification from './sfeNcIdentification/sfeNcIdentification';
@@ -27,14 +24,14 @@ import 'angular-ui-sortable';
 import template from './sfeNonconformance.html!text';
 import controller from '../../nonconformance/nonconformanceState.controller';
 
-let sfeNonconformanceComponent = function(){
+let sfeNonconformanceComponent = function() {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 
@@ -51,9 +48,8 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncClosure.name,
     ncTypeList.name,
     ncActionHistory.name,
+    'linkedcacreationprompt',
     'reassigneefindform',
-    'infodrilldownform',
-    'loginidfindform',
     'sfeclock'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -61,13 +57,13 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
 
         $stateProvider
             .state('app.shopfloorexecution.sfenonconformance', {
-                abstract: true,
-                url: '/sfenonconformance',
-                template: '<sfenonconformance></sfenonconformance>'
+                "abstract": true,
+                "url":      '/sfenonconformance',
+                "template": '<sfenonconformance></sfenonconformance>'
             });
     })
-.directive('sfenonconformance', sfeNonconformanceComponent)
-.factory('nonconformancedomain', nonconformanceDomain.factory)
-.factory('nonconformanceservice', nonconformanceService.factory);
+    .directive('sfenonconformance', sfeNonconformanceComponent)
+    .factory('nonconformancedomain', nonconformanceDomain.factory)
+    .factory('nonconformanceservice', nonconformanceService.factory);
 
 export default sfeNonconformance;
