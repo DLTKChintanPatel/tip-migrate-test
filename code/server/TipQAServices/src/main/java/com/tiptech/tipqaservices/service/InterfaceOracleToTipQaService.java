@@ -21,9 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
-
-import static java.lang.Integer.parseInt;
 
 /**
  * @author mob
@@ -140,7 +137,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             case REPAIR_ORDER:
                 response = processAgentRepairOrder(agentInfo);
                 break;
-
+            case RECEIVER:
+                response = processAgentReceiver(agentInfo);
+                break;
             default:
                 logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
                 break;
@@ -327,6 +326,21 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             logger.error(e.getMessage());
         }
 
+        return response;
+    }
+
+    private Boolean processAgentReceiver(AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /* @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Receiver interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentReceiver(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Receiver to staging");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentReceiver Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2AE2E7878EB4DC6D14F784A1084C0080E12C9F41EC77FDD7D6728A6173DBBF21
+// LINT_TAG 67EF67F57B32BEA4105991027A85CFB926EB464279DB11B8A2CC1D7D571A869A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,14 +11,15 @@ import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
@@ -120,6 +121,8 @@ public class InterfaceOracleToTipQaDAO {
     @Autowired
     private StgOperationDAO stgOperationDAO;
 
+    @Autowired
+    private StgLocationCodesDAO stgLocationCodesDAO;
 
 
     @PostConstruct
@@ -1960,7 +1963,7 @@ public class InterfaceOracleToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
 
-             Date lastRan = null;
+            Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "REPAIR_ORDER");
             lastRan = hostDateObj.getDateModified();
 
@@ -2053,6 +2056,93 @@ public class InterfaceOracleToTipQaDAO {
                     "InterfaceOracleToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage());
         }
         return response;
+    }
+
+
+    public Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId)
+            throws Exception{
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
+            if (agentOptions.organizationID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'organizationID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            response = processSubAgentShipmentLocation(agentInfo,sessionFactoryORA,agentOptions,logId); /// dev + testing complete
+
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentReceiver Exception: " + e.getMessage());
+
+        }
+        return  response;
+    }
+
+    private Boolean processSubAgentShipmentLocation(AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, long logId) throws Exception {
+        Boolean response = false;
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
+        lastRan = hostDateObj.getDateModified();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select * from TIPQA_LOCATION_CODE_V ");
+        sql.append("where INVENTORY_ORGANIZATION_ID  in :ORG_IDS ");
+        if (!isNull(lastRan)) {
+            sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+        }
+
+        Date hostRecordDate = null;
+        Date currentDate = null;
+
+        if(!isNull(sessionFactoryORA)) {
+            Session session = sessionFactoryORA.openSession();
+            try {
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                query.setParameterList("ORG_IDS", orgIds);
+                if (!isNull(lastRan)) {
+                    query.setParameter("lastRan", lastRan);
+                } else {
+                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                }
+
+                currentDate = lastRan;
+                List<Object[]> hostLocationCodes = query.list();
+                for(Object[] queryResult : hostLocationCodes) {
+                    StgLocationCodes stgLocationCodes = new StgLocationCodes();
+                    hostRecordDate = (Date) queryResult[0];
+                    String hostOrganization =  queryResult[1].toString();
+                    String locationCode = (String) queryResult[2];
+                    String locationDesc = (String) queryResult[3];
+                    BigDecimal locationId = (BigDecimal) queryResult[4];
+
+                    stgLocationCodes.setLocationCode(locationCode);
+                    stgLocationCodes.setLocationCodeDesc(locationDesc);
+                    stgLocationCodes.setLocationId(locationId.longValue());
+
+                    stgLocationCodes.setrStatus("A");
+                    stgLocationCodes.setTransType("A");
+                    stgLocationCodes.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgLocationCodes.setHostLastImportDate(dateUtils.getDateTime());
+                    stgLocationCodes.setHostLastModifiedDate(hostRecordDate);
+                    stgLocationCodes.setHostOrganization(hostOrganization);
+                    stgLocationCodes.setHostMrpType(agentInfo.getMrpType());
+                    stgLocationCodes.setAppliesToRi("T");
+
+                    response = stgLocationCodesDAO.saveLocationCodes(stgLocationCodes,true,logId, agentInfo);
+                    if(hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                session.close();
+            }
+        }
+        return  response;
     }
 
 }
