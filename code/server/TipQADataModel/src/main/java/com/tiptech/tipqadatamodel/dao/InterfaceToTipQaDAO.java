@@ -1,4 +1,4 @@
-// LINT_TAG B30B5CE98FC0A5CFB835C876D438F5D0F19D4BF245CA3673C73C0B727EFD586D
+// LINT_TAG 17F3E2D9BC20747C7AB9E2E31E24239AE9BCCA842C36A4411C06EB29E4502183
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -265,7 +265,51 @@ public class InterfaceToTipQaDAO {
         return false;
     }
 
+    public Boolean checkIfWoRoutingExists(AgentInfoDTO agentInfo) {
+        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+        String organizationID = agentOptions.organizationID;
+        String[] orgIds = organizationID.split(";");
 
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
+        lastRan = hostDateObj.getDateModified();
+
+        StringBuilder routingSql = new StringBuilder(1024);
+        routingSql.append("select STEP_ORDER from TIPQA_WO_ROUTING_V ");
+        routingSql.append("WHERE 1=1 ");
+
+        if (!agentOptions.organizationID.isEmpty()) {
+            routingSql.append("AND ORGANIZATION_ID IN (:orgIds) ");
+        }
+
+        if (!Objects.isNull(lastRan)) {
+            routingSql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+        }
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        
+        Boolean routingExists = false;
+        
+        if (!Objects.isNull(sessionFactoryORA)) {
+            Session session = sessionFactoryORA.openSession();
+            try {
+                SQLQuery query = session.createSQLQuery(routingSql.toString());
+
+                if (!agentOptions.organizationID.isEmpty()) {
+                    query.setParameterList("orgIds", orgIds);
+                }
+                if (!Objects.isNull(lastRan)) {
+                    query.setParameter("lastRan", lastRan);
+                } else {
+                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                }
+
+                routingExists = ((Object) query.getSingleResult()) != null;
+            } catch (Exception e) {
+                routingExists = false;
+            }
+        }
+        return routingExists;
+    }
 
     public  Boolean checkVendorSiteFieldChange(GVendorSites gVendorSites, StgVendorSites stgVendorSites) {
         if(  !Objects.equals(gVendorSites.getAdd1(), stgVendorSites.getAdd1())  ) {
@@ -846,47 +890,9 @@ public class InterfaceToTipQaDAO {
         
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
-            //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            String organizationID = agentOptions.organizationID;
-            String[] orgIds = organizationID.split(";");
             
-            Date lastRan = null;
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
-            lastRan = hostDateObj.getDateModified();
-            
-            StringBuilder routingSql = new StringBuilder(1024);
-            routingSql.append("select STEP_ORDER from TIPQA_WO_ROUTING_V ");
-            routingSql.append("WHERE 1=1 ");
-            
-            if (!agentOptions.organizationID.isEmpty()) {
-                routingSql.append("AND ORGANIZATION_ID IN (:orgIds) ");
-            }
-
-            if (!Objects.isNull(lastRan)) {
-                routingSql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            
-            if (!Objects.isNull(sessionFactoryORA)) {
-                Session session = sessionFactoryORA.openSession();
-                try {
-                    SQLQuery query = session.createSQLQuery(routingSql.toString());
-                    
-                    if (!agentOptions.organizationID.isEmpty()) {
-                        query.setParameterList("orgIds", orgIds);
-                    }
-                    if (!Objects.isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
-                    }
-                    
-                    routingExists = ((Object) query.getSingleResult()) != null;
-                } catch (Exception e) {
-                    routingExists = false;
-                }
-            }
+            routingExists = checkIfWoRoutingExists(agentInfo);
             
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
@@ -977,7 +983,7 @@ public class InterfaceToTipQaDAO {
                 
                 List<StgWoPickList> stgWoPickLists = stgWoPickListDAO.getWoPickList(businessUnit);
                 for (StgWoPickList stgWoPickList : stgWoPickLists) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWoPickList.getWoPickListId());
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + stgWoPickList.getWoPickListId());
 
                     String[] propertiesToSkip = null;
                     Boolean saveResult = true;
@@ -1047,7 +1053,7 @@ public class InterfaceToTipQaDAO {
                     }
                 }
                 response = true;
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders");
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Picklist");
             }
             
             // WO Routing
@@ -1055,7 +1061,7 @@ public class InterfaceToTipQaDAO {
                 
                 List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
                 for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId());
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId());
 
                     String[] propertiesToSkip = null;
                     Boolean saveResult = true;
@@ -1114,7 +1120,7 @@ public class InterfaceToTipQaDAO {
                     
                 }
                 response = true;
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders");
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Routing");
             }
             
         } catch (Exception e) {
