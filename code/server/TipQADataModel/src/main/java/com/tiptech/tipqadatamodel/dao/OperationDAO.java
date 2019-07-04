@@ -1,4 +1,4 @@
-// LINT_TAG 7DD147F5B6E5B85BC70C39F175B360021BDF2D099E6AA906E98BB9366FF447C1
+// LINT_TAG BB4F954F675BE4D2C834412402025CF46E51020641657697BFEDC4BEDFC802A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -533,8 +533,8 @@ public class OperationDAO extends BaseDAO {
                 if(ext != null
                         && ext.getOperationCode().equals(gOp.getOperationCode())
                         && ext.getBusinessUnit().equals(gOp.getBusinessUnit())
-                        && (gOp.getPlanNumber() == null || ext.getPlanNumber() != null && ext.getPlanNumber().equals(gOp.getPlanNumber()))
-                        && (gOp.getPlanRevision() == null || ext.getPlanRevision()!= null && ext.getPlanRevision().equals(gOp.getPlanRevision())) 
+                        && (gOp.getPlanNumber() == null || (ext.getPlanNumber() != null && ext.getPlanNumber().equals(gOp.getPlanNumber())))
+                        && (gOp.getPlanRevision() == null || (ext.getPlanRevision()!= null && ext.getPlanRevision().equals(gOp.getPlanRevision()))) 
                         && ext.getRevision() != 0 && ext.getRevision() == gOp.getRevision()){
                    //set extension parameters
                    gOp.setReqSfeWitness(ext.getReqSfeWitness());

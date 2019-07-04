@@ -1,4 +1,4 @@
-// LINT_TAG E0692EFE12AD490FB43CCB7D8F9847657E0E67B1E3B881E5D1B6B3E060AED62E
+// LINT_TAG 1ADA67BD5EE6465B8BF9059BAB340B82A8C97B7A53BE51C89C025041DC0A5E31
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -238,7 +238,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_PLAN_APPR.PLAN_NUMBER");
         sql.append("        AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_PLAN_APPR.PLAN_REVISION");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_PLAN_APPR.BUSINESS_UNIT");
-        sql.append("        WHERE G_PLAN_APPR.PLAN_APPROVAL_STATUS != 'APPROVED'");
+        sql.append("        WHERE G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS != 'APPROVED'");
         sql.append("        AND G_PLAN_APPR.PLAN_ITEM = 'PLAN HEADER'");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
         sql.append("        AND G_PLAN_APPR.APPROVEDBY IN ( :approvalGroup )");

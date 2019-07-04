@@ -1,4 +1,4 @@
-// LINT_TAG 6C79AFE0B36D4A23BADC8032D7F610DFE3C019A9BAF266FAA5880B2C814F0E84
+// LINT_TAG 57AA9075353BB2604981A0FA2BD0DD1A8E7FC9A10DAADFDA8000701F37BC1A91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.DrillDownData;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -902,11 +903,9 @@ public class DashboardService {
                     businessUnitList.add(user.getBusinessUnit());
                     
                     //For Plan
-                    List<GPlanAppr> approvalListForPlan = manufacturingPlanDAO.getGPlanApprovalList("PLAN HEADER", null, null, 
-                    businessUnitList, false, null, null, allowedApprovalGroupsList)
-                            .stream()
-                            .filter(item -> item.getPlanApprovalStatus()==null)
-                            .collect(Collectors.toList());
+                    List<ManufacturingPlanDTO> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(allowedApprovalGroupsList, user.getBusinessUnit(),
+                            businessUnitList);
+                      
                     if(approvalListForPlan.size() > 0) {
                         DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), user.getLoginid(), result);
                         dto.setManufacturingPlanCount(approvalListForPlan.size());
