@@ -1,4 +1,4 @@
-// LINT_TAG 78765CC77C19AB6DBC1405E472FD0FCB9D3B739E40AE1C07C6D6244DA745433C
+// LINT_TAG ED2E8BE975830DAAC4993D100632C565AD5F0BB7F49A0AEA1DB3CBE349E3007
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -13,8 +13,7 @@ import {
 
 import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeController {
-
-    constructor(dataService, $state, $q, $scope, planningApprovalTypeDomain, planningApprovalTypeService, $timeout,messageDialogBoxService, planningApprovalTypeFormViewService, $compile, $stateParams) {
+    constructor(dataService, $state, $q, $scope, planningApprovalTypeDomain, planningApprovalTypeService, $timeout, messageDialogBoxService, planningApprovalTypeFormViewService, $compile, $stateParams) {
         super( 'planningApprovalTypeFormView', planningApprovalTypeService, dataService, $state, planningApprovalTypeDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
 
         //Default params
@@ -28,29 +27,28 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let self = this;
 
         let accsessTypeObj = this.userData.menuAccessMap["MDfrmPlanningApprovalType953"];
-        this.accessType = accsessTypeObj ? accsessTypeObj.accessType : "N"
+        this.accessType = accsessTypeObj ? accsessTypeObj.accessType : "N";
 
-        this.readOnly = this.accessType != 'E'
+        this.readOnly = this.accessType != 'E';
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
 
         this.record = {
-            planningApprovalType: '',
-            planningApprovalDesc: '',
-            businessUnit: '',
-            appliesToDmViewer: false
-        }
+            "planningApprovalType": '',
+            "planningApprovalDesc": '',
+            "businessUnit":         '',
+            "appliesToDmViewer":    false
+        };
 
         this.disabledState = {
-            approvalType: true,
-            approvalDesc: true,
-            businessUnit: true,
-            revisedBy: true,
-            dateRevised: true
-        }
-
+            "approvalType": true,
+            "approvalDesc": true,
+            "businessUnit": true,
+            "revisedBy":    true,
+            "dateRevised":  true
+        };
 
         //BROWSE MODE
         if (this.domain.formMode != this.enums.FROM_MODE_NEW) {
@@ -68,7 +66,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             self.cancelEditChanges();
         });
 
-
         //NEW MODE
         if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
             self.setFormNewMode();
@@ -84,13 +81,11 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         this.setupApprovalGrid();
     }
-    
-    valueChanged() {
 
+    valueChanged() {
         if (this.domain.formMode == this.enums.FROM_MODE_BROWSE) {
-            this.setFormEditMode()
-        }
-        else if (this.domain.formMode == this.enums.FROM_MODE_EDIT) {
+            this.setFormEditMode();
+        } else if (this.domain.formMode == this.enums.FROM_MODE_EDIT) {
             //Not doing anyting
 
         } else if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
@@ -99,7 +94,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     setFormBrowseMode() {
-
         let record = this.domain.currentSelectedRecord;
 
         if (record == null) record = {};
@@ -141,16 +135,17 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         this.disabledState.businessUnit = true;
         this.disabledState.revisedBy = true,
         this.disabledState.dateModified = true,
-            
+
         this.timeout(() => {
             this.record = {
-                planningApprovalType: '',
-                planningApprovalDesc: '',
-                rStatus: 'A',
-                businessUnit: this.userData.businessUnit
+                "planningApprovalType": '',
+                "planningApprovalDesc": '',
+                "rStatus":              'A',
+                "businessUnit":         this.userData.businessUnit
             };
 
             //Disable/Clear the grid.
+            this.resetBtnState(true);
             this.resetApprovalsDomain(true);
         }, 0);
     }
@@ -161,15 +156,14 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     saveChanges() {
         let saveParam = {
-            approvalType: this.record,
-            businessUnit: this.userData.businessUnit,
-            isNew: this.domain.formMode == this.enums.FROM_MODE_NEW
+            "approvalType": this.record,
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.formMode == this.enums.FROM_MODE_NEW
         };
 
         if (this.domain.formMode == this.enums.FROM_MODE_EDIT
             && !this.validateEditedRecord()) {
             return;
-
         } else if (this.domain.formMode == this.enums.FROM_MODE_NEW
             && !this.validateNewRecord()) {
             return;
@@ -184,19 +178,15 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-
                     if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
-
                         this.domain.recordInserted(data.gplanningApprovalType);
-                    }
-                    else {
+                    } else {
                         this.domain.recordUpdated(data.gplanningApprovalType);
                     }
                     //Browse State
-                    this.domain.formMode == this.enums.FROM_MODE_BROWSE
+                    this.domain.formMode == this.enums.FROM_MODE_BROWSE;
                     this.domain.setBrowseModeBtnState();
                     this.setFormBrowseMode();
-
                 }
             });
     }
@@ -206,7 +196,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     validateNewRecord() {
-
         if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].ENTER_VALID_APPROVAL_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -219,26 +208,24 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         return true;
     }
 
-
     /*Start Approval Grid*/
     setupApprovalGrid() {
         this.gridListContainer = this.enums.APPROVAL_GROUP_RELATION_GRID_CONTAINER;
         this.gridParameters = {
-            containerName: this.gridListContainer,
-            stateGenericName: this.enums.APPROVAL_GROUP_RELATION_GRID_GENERIC_NAME,
-            lang: this.vari[0],
-            securityGroups: this.securityGroups,
-            savestate: this.saveGridConfigOkClick,
-            deletestate: this.onGridConfigDeleteClick,
-            selectedgridlayoutconfig:
+            "containerName":            this.gridListContainer,
+            "stateGenericName":         this.enums.APPROVAL_GROUP_RELATION_GRID_GENERIC_NAME,
+            "lang":                     this.vari[0],
+            "securityGroups":           this.securityGroups,
+            "savestate":                this.saveGridConfigOkClick,
+            "deletestate":              this.onGridConfigDeleteClick,
+            "selectedgridlayoutconfig":
                 this.selectedGridLayoutConfig[this.gridListContainer]
-        }
+        };
         this.gridParameters.gridConfig = this.getListGridConfig(this);
         this.resetApprovalsDomain(false);
     }
 
     getListGridConfig(self) {
-
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.planningApprovalTypeFormViewService.getGridColumns(this.vari[0]);
         //Add custom Columns
@@ -248,7 +235,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             if (refreshColumnOnly) {
                 return;
             }
-            //TODO change datafields accordingly 
+            //TODO change datafields accordingly
             $.each(columns, function (index, col) {
                 if (col.dataField === 'approvalGroup') {
                     col.editCellTemplate = (container, options) => {
@@ -264,18 +251,17 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             });
         };
 
-
         //***Editing Start
         gridConfig['editing'] = {
-            mode: 'row',
-        }
-        
+            "mode": 'row',
+        };
+
         //TODO
         gridConfig.onInitNewRow = (e) => {
             //Default values
             e.data.approvals = true;
             e.data.notification = true;
-        }
+        };
 
         gridConfig.onRowInserting = (e) => {
             e.cancel = self.saveAprovalRecord(e.data);
@@ -339,12 +325,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             if (self.formMode == self.enums.FROM_MODE_EDIT ||
                 self.formMode == self.enums.FROM_MODE_NEW) {
                 var selectedRows = e.selectedRowKeys;
-                e.component.deselectRows(selectedRows)
+                e.component.deselectRows(selectedRows);
             }
-
-        }
+        };
         gridConfig.onRowClick = (e) => {
-
             if (e.rowType !== "data") {
                 return;
             }
@@ -369,7 +353,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 self.oldDataForCancel = angular.copy(e.data);
                 e.component.editRow(e.rowIndex);
             }
-        }
+        };
         //**End */
 
         //Setup the data items
@@ -390,14 +374,14 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.stateStoring = initGridStateStoring(self,
@@ -409,7 +393,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 self.gridParameters.containerName,
                 self.gridParameters.stateGenericName,
                 self.gridConfigList,
-                self.vari[0])
+                self.vari[0]);
         };
     }
 
@@ -427,14 +411,13 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 if (response.message != 'RECORD_DELETED') {
                     let warningMessage = response.message;
                     this.messageDialogBoxService.show(warningMessage,
-                        this.enums.MESSAGE_DIALOG_BOX.OK)
-                }
-                else {
+                        this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
                     this.currentRecordIndex = -1;
                     this.resetBtnState();
                     this.setApprovalsBrowseModeBtnState();
                 }
-            })
+            });
     }
 
     newRecord() {
@@ -442,13 +425,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         this.customEditField.approvalGroup = '';
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
-        }, 0)
+        }, 0);
         let datagrid = getGridInstance(this.gridParameters.containerName);
         datagrid.addRow();
     }
 
     cancelChange() {
-
         if (this.formMode == this.enums.FROM_MODE_EDIT) {
             this.currentSelectedRecord.approvalGroup
                 = this.oldDataForCancel.approvalGroup;
@@ -466,7 +448,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         this.timeout(() => {
             this.setApprovalsBrowseModeBtnState();
-        }, 0)
+        }, 0);
     }
 
     acceptChange() {
@@ -484,24 +466,23 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     })
                     .fail(() => {
                         datagrid.editRow(this.currentRecordIndex);
-                    })
+                    });
             }
         });
     }
 
     saveAprovalRecord(data, e) {
-
         var d = $.Deferred();
 
-        if(!this.customEditField.approvalGroup) {
+        if (!this.customEditField.approvalGroup) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return d.promise();
         }
-        
+
         let saveParam = {
-            businessUnit: this.userData.businessUnit,
-            planApprTypeApprGrpList: []
+            "businessUnit":            this.userData.businessUnit,
+            "planApprTypeApprGrpList": []
         };
 
         if (this.formMode == this.enums.FROM_MODE_NEW) {
@@ -518,7 +499,6 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         if (this.formMode == this.enums.FROM_MODE_EDIT
             && !this.validateApprovalEditedRecord()) {
             return;
-
         } else if (this.formMode == this.enums.FROM_MODE_NEW
             && !this.validateApprovalNewRecord()) {
             return;
@@ -532,8 +512,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                         .then(response => {
                             d.reject(warningMessage);
                         });
-                }
-                else {
+                } else {
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
                     d.resolve();
@@ -545,19 +524,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     loadApprovalsList() {
         let params = {
-            planningApprovalType: this.record.planningApprovalType,
-            businessUnit: this.userData.businessUnit,
+            "planningApprovalType": this.record.planningApprovalType,
+            "businessUnit":         this.userData.businessUnit,
         };
 
         this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)
             .then(data => {
-
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-
-
                     this.gridData = [];
                     this.currentRecordIndex = -1;
                     this.currentSelectedRecord = null;
@@ -575,7 +551,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     validateApprovalEditedRecord() {
         if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             return false;
         }
@@ -585,13 +561,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     validateApprovalNewRecord() {
         if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             return false;
         }
         return true;
     }
-
 
     resetApprovalsDomain(isInNewMode) {
         this.gridData = [];
@@ -602,22 +577,21 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     resetBtnState(isInNewMode) {
-        if(isInNewMode) {
+        if (isInNewMode) {
             this.disableBtn = {
-                New: true,
-                Delete: true,
-                Accept: true,
-                Cancel: true
+                "New":    true,
+                "Delete": true,
+                "Accept": true,
+                "Cancel": true
             };
         } else {
             this.disableBtn = {
-                New: this.isReadOnly(),
-                Delete: true,
-                Accept: true,
-                Cancel: true
+                "New":    this.isReadOnly() || !this.record.planningApprovalType,
+                "Delete": true,
+                "Accept": true,
+                "Cancel": true
             };
         }
-        
     }
 
     isReadOnly(data) {
@@ -628,49 +602,41 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
     /* Button States*/
     setApprovalsBrowseModeBtnState() {
-
         this.formMode == this.enums.FROM_MODE_BROWSE;
 
         let index = this.currentRecordIndex;
 
         if (this.visibleItems.length > 1) {
-
             this.disableBtn = {
-                New: this.isReadOnly(),
+                "New": this.isReadOnly(),
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || this.isReadOnly(this.currentSelectedRecord),
 
-                Accept: true,
-                Cancel: true
-            }
-        }
-        else {
-
+                "Accept": true,
+                "Cancel": true
+            };
+        } else {
             this.disableBtn = {
-                New: this.isReadOnly(),
+                "New": this.isReadOnly(),
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || this.isReadOnly(this.currentSelectedRecord),
-                Accept: true,
-                Cancel: true
-            }
+                "Accept": true,
+                "Cancel": true
+            };
         }
-
     }
 
     setApprovalsEditModeBtnState() {
-
         this.disableBtn = {
-            New: true,
-            Delete: true,
-            Accept: false,
-            Cancel: false
+            "New":    true,
+            "Delete": true,
+            "Accept": false,
+            "Cancel": false
         };
-
-
     }
 
     /*Utils */
@@ -688,7 +654,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.formMode = this.enums.FROM_MODE_EDIT;
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
-        }, 0)
+        }, 0);
     }
 
     gridKeyDown(field, value) {
@@ -696,16 +662,16 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.formMode = this.enums.FROM_MODE_EDIT;
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
-        }, 0)
+        }, 0);
     }
 
     openFindForm(index) {
         openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE");
     }
 
-    reassignPersonGroup(data) {
+    approvalGroupClickOk(data) {
         this.customEditField.approvalGroup = data;
-        this.gridValueChanged('approvalGroup', data)
+        this.gridValueChanged('approvalGroup', data);
     }
 
     cleanup ( eventType, event ) {

@@ -1,4 +1,4 @@
-// LINT_TAG B7828D3EC7B226E0FE00D8A7DFD1AD99565DA9908C2F1D2108AA61B14829575
+// LINT_TAG 2076F50D586ABF92CEDC51E1EEAA8F2A09B0077C3C62223FAADFDC16C11E8EF4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -70,6 +70,7 @@ class ReassigneeFindFormController {
         if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
+            (fromModuleScreen == "PLANNING_APPROVAL_TYPE") ||
             (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR")) {
             angular.element('#reassignModel').modal('hide');
         } else {
@@ -550,7 +551,7 @@ class ReassigneeFindFormController {
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     }
-                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR") {
+                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE") {
                     angular.element('#findAssigneeModel').modal('hide');
                     parentScope.approvalGroupClickOk(this.newWhoResp);
                 } else if (fromModuleScreen == "APPROVAL_FIND_FORM") {
