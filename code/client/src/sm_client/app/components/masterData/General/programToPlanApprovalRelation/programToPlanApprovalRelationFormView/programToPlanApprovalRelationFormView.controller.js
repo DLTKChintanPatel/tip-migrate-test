@@ -1,7 +1,7 @@
-// LINT_TAG A075475C73E4F13E5C6D547B2867E0E6091858AAFDEAD14BE588D0BDCC0B31AE
+// LINT_TAG C65FC1D0FBCD98F2097CD56CA83EBF7DCD604EE54115925895DF7BF9A59AFB19
 'use strict';
 import $log from 'hlog';
-import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller'
+import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -9,11 +9,10 @@ import {
     initGridStateStoring,
     gridDoubleClick
 } from '../../../../grid/grid.controller';
-import {openLoginIdFindForm} from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
-class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanApprovalRelationController
-{
-    constructor(programToPlanApprovalRelationFormViewService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $location, $timeout, programToPlanApprovalRelationService, messageDialogBoxService, $compile){
+class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanApprovalRelationController {
+    constructor(programToPlanApprovalRelationFormViewService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $location, $timeout, programToPlanApprovalRelationService, messageDialogBoxService, $compile) {
         super("programToPlanApprovalRelationFormView", programToPlanApprovalRelationService, dataService, $state, programToPlanApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -29,24 +28,25 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         self.selectedRelation = {};
         self.domain.relationDataEdited = false;
         this.loginIdApprovalRelationGridConfig = this.getGridConfig(this);
+        this.disableDeleteButton = true;
         $scope.$on('PROGRAM_CODE_RECORD_CHANGED', function (event, arg) {
             self.loadGridData();
         });
         this.loadGridData();
     }
 
-    loadGridData(){
+    loadGridData() {
         let notLoad = this.originalLoginIdApprovalGridData && this.domain.currentSelectedProgramCodeRecord
         && this.originalLoginIdApprovalGridData.length > 0 && this.originalLoginIdApprovalGridData[0].programCode == this.domain.currentSelectedProgramCodeRecord.programCode;
-        if(!notLoad) {
+        if (!notLoad) {
             let params = {
-                programCode: this.domain.currentSelectedProgramCodeRecord.programCode,
-                businessUnit: this.userData.businessUnit
+                "programCode":  this.domain.currentSelectedProgramCodeRecord.programCode,
+                "businessUnit": this.userData.businessUnit
             };
             this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params).then(result => {
-                if(result.message){
+                if (result.message) {
                     this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else{
+                } else {
                     this.originalLoginIdApprovalGridData = result.gdProgrmaToLoginList;
                 }
                 this.selectedRelation = {};
@@ -59,33 +59,35 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         }
     }
 
-    getGridConfig(self){
+    getGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.programToPlanApprovalRelationFormViewService.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            if(self.originalLoginIdApprovalGridData.length > 0){
+            if (self.originalLoginIdApprovalGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;
-                if(keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))){
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelation = e.component.getSelectedRowsData()[0];
-                } else{
+                } else {
                     e.component.selectRows(self.selectedRelation, false);
                 }
-                if(self.domain.screenIsViewOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)){
+                if (self.domain.screenIsViewOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                     self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
                 }
             }
         };
@@ -96,16 +98,16 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
 
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if(self.domain.relationDataEdited == false){
-                if(e.data){
+            if (self.domain.relationDataEdited == false) {
+                if (e.data) {
                     self.selectedRelation = e.data;
                 }
             }
             e.component.selectRows(self.selectedRelation, false);
-            if(self.domain.screenIsViewOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)){
+            if (self.domain.screenIsViewOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("loginid", "allowEditing", false);
-            } else{
+            } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("loginid", "allowEditing", true);
             }
@@ -118,7 +120,7 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if(self.domain.relationDataEdited == false) {
+            if (self.domain.relationDataEdited == false) {
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             }
             if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
@@ -129,25 +131,25 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
             }
-            $.each(columns, function(index, col){
-                if(col.dataField === 'loginid'){
+            $.each(columns, function(index, col) {
+                if (col.dataField === 'loginid') {
                     col.cellTemplate = (container, options) => {
-                        if(options.data.loginid){
+                        if (options.data.loginid) {
                             container.append(`${options.data.loginid} `);
                         } else {
                             container.append(`${""} `);
                         }
-                        if(options.data.businessUnit == self.userData.businessUnit){
+                        if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
                         }
                     ];
                 }
@@ -169,55 +171,55 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         return gridConfig;
     }
 
-    openGridLoginIdFindForm(index){
+    openGridLoginIdFindForm(index) {
         let dataGrid = getGridInstance(this.loginIdApprovalRelationGridContainer);
         let record = dataGrid.getKeyByRowIndex(index);
         if (!(this.domain.relationDataEdited && record != this.selectedRelation)) {
             this.selectMultipleRelation = false;
-            if(!this.domain.relationDataEdited || this.originalLoginIdApprovalGridData[index] == this.selectedRelation) {
+            if (!this.domain.relationDataEdited || this.originalLoginIdApprovalGridData[index] == this.selectedRelation) {
                 angular.element('#loginIdQuery').modal('show');
                 openLoginIdFindForm(this, this.selectMultipleRelation);
             }
         }
     }
-    
-    openLoginIdFindForm(){
+
+    openLoginIdFindForm() {
         this.selectMultipleRelation = true;
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, this.selectMultipleRelation);
     }
 
-    loginIdFindFormGridClickOK(selectedRows){
+    loginIdFindFormGridClickOK(selectedRows) {
         angular.element('#loginIdQuery').modal('hide');
-        if(this.selectMultipleRelation){
-            if(selectedRows && selectedRows.length > 0){
-                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginid)); 
+        if (this.selectMultipleRelation) {
+            if (selectedRows && selectedRows.length > 0) {
+                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginid));
                 let relationList = [];
-                if(exist){
+                if (exist) {
                     let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_REL;
                     this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let self = this;
                     selectedRows.forEach(element => {
-                        if(element.loginId){
+                        if (element.loginId) {
                             let relationRecord = {
-                                programCode: self.domain.currentSelectedProgramCodeRecord.programCode,
-                                loginid: element.loginId,
-                                origBusinessUnit: element.businessUnit,
-                                businessUnit: element.businessUnit
-                            }
+                                "programCode":      self.domain.currentSelectedProgramCodeRecord.programCode,
+                                "loginid":          element.loginId,
+                                "origBusinessUnit": element.businessUnit,
+                                "businessUnit":     element.businessUnit
+                            };
                             relationList.push(relationRecord);
                         }
                     });
                     let params = {
-                        gdProgramToLoginList: relationList,
-                        businessUnit: this.userData.businessUnit
+                        "gdProgramToLoginList": relationList,
+                        "businessUnit":         this.userData.businessUnit
                     };
                     this.saveRelations(params);
-                }              
+                }
             }
-        } else{
-            if(selectedRows && selectedRows[0].loginId){
+        } else {
+            if (selectedRows && selectedRows[0].loginId) {
                 this.selectedRelation.loginid = selectedRows[0].loginId;
                 this.selectedRelation.firstname = selectedRows[0].firstName;
                 this.selectedRelation.lastname = selectedRows[0].lastName;
@@ -227,28 +229,30 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         }
     }
 
-    saveRelations(params){
-        
+    saveRelations(params) {
         this.programToPlanApprovalRelationFormViewService.saveUpdateGdProgramToLogin(params).then(result => {
-            if(result.message){
+            if (result.message) {
                 this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else{
+            } else {
                 this.originalLoginIdApprovalGridData = [];
                 this.domain.relationDataEdited = false;
                 this.loadGridData();
             }
         });
-
     }
 
-    saveRelationChanges(){
-        if(this.selectedRelation.loginid) {
-            if(this.originalLoginIdApprovalGridData.map(item => {return item.loginid}).indexOf(this.selectedRelation.loginid) == this.originalLoginIdApprovalGridData.map(item => {return item.loginid}).lastIndexOf(this.selectedRelation.loginid)) {
+    saveRelationChanges() {
+        if (this.selectedRelation.loginid) {
+            if (this.originalLoginIdApprovalGridData.map(item => {
+                return item.loginid;
+            }).indexOf(this.selectedRelation.loginid) == this.originalLoginIdApprovalGridData.map(item => {
+                return item.loginid;
+            }).lastIndexOf(this.selectedRelation.loginid)) {
                 let params = {
-                    gdProgramToLoginList: [this.selectedRelation],
-                    businessUnit: this.userData.businessUnit
-                }
-                this.saveRelations(params)
+                    "gdProgramToLoginList": [ this.selectedRelation ],
+                    "businessUnit":         this.userData.businessUnit
+                };
+                this.saveRelations(params);
             } else {
                 let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -258,29 +262,28 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
-    
-    addRelation(){
+
+    addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            programCode: this.domain.currentSelectedProgramCodeRecord.programCode,
-            loginid: null,
-            businessUnit: this.userData.businessUnit,
-            origBusinessUnit: this.userData.businessUnit
-        }
+            "programCode":      this.domain.currentSelectedProgramCodeRecord.programCode,
+            "loginid":          null,
+            "businessUnit":     this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit
+        };
         this.originalLoginIdApprovalGridData.push(newRelation);
         this.selectedRelation = newRelation;
         let index = this.originalLoginIdApprovalGridData.length - 1;
         let dataGrid = getGridInstance(this.loginIdApprovalRelationGridContainer);
         dataGrid.selectRowsByIndexes(index);
-        
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.originalLoginIdApprovalGridData.splice(this.originalLoginIdApprovalGridData.length - 1, 1);
-            if(this.originalLoginIdApprovalGridData.length > 0) {
-                this.selectedRelation =this.originalLoginIdApprovalGridData[0];
+            if (this.originalLoginIdApprovalGridData.length > 0) {
+                this.selectedRelation = this.originalLoginIdApprovalGridData[0];
             }
         } else {
             let index = this.originalLoginIdApprovalGridData.indexOf(this.selectedRelation);
@@ -294,35 +297,35 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            gdProgramToLogin: this.selectedRelation,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "gdProgramToLogin": this.selectedRelation,
+            "businessUnit":     this.selectedRelation.businessUnit
+        };
 
         this.programToPlanApprovalRelationFormViewService.deleteGdProgramToLogin(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.originalLoginIdApprovalGridData && this.originalLoginIdApprovalGridData.length > 0) {
+        if (this.originalLoginIdApprovalGridData && this.originalLoginIdApprovalGridData.length > 0) {
             let index = this.originalLoginIdApprovalGridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.originalLoginIdApprovalGridData.splice(index, 1);
-                if(this.originalLoginIdApprovalGridData.length > 0) {
+                if (this.originalLoginIdApprovalGridData.length > 0) {
                     this.selectedRelation = this.originalLoginIdApprovalGridData[0];
                 } else {
                     this.selectedRelation = {};
