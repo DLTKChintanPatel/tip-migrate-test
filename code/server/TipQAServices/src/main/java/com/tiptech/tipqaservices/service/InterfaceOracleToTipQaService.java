@@ -21,10 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
-
-import static java.lang.Integer.parseInt;
-
 /**
  * @author mob
  * From Oracle Views to STG_* tables
@@ -208,7 +204,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId, null);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentWorkOrder Exception: " + e.getMessage());

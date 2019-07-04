@@ -1,4 +1,4 @@
-// LINT_TAG 57BBD838197CB87FC6A56FBFDA407CED6B567F3A0C30F368BBAB98C8DEA3B07
+// LINT_TAG 6B485C839E38B0687E7BCCF3C9DE65974BF5F998DC093B019B572D7B4D64173C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -611,7 +612,7 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
-    public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId)
+    public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
         Boolean response = false;
 
@@ -632,6 +633,10 @@ public class InterfaceOracleToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
+            
+            if (!isNull(subAgentWorkOrder)) {
+                sql.append("AND WORK_ORDER = :subAgentWorkOrder ");
+            }
 
             if (!agentOptions.organizationID.isEmpty()) {
                 sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
@@ -661,6 +666,10 @@ public class InterfaceOracleToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
                     SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
+                    
+                    if (!isNull(subAgentWorkOrder)) {
+                        query.setParameter("subAgentWorkOrder", subAgentWorkOrder);
+                    }
 
                     if (!agentOptions.organizationID.isEmpty()) {
                         query.setParameterList("orgIds", orgIds);
@@ -744,81 +753,7 @@ public class InterfaceOracleToTipQaDAO {
             
             // WO Pick List
             if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true) {
-                lastRan = null;
-                hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST");
-                lastRan = hostDateObj.getDateModified();
-
-                sql = new StringBuilder(1024);
-                sql.append("select * from TIPQA_WO_PICK_LIST_V ");
-                sql.append("WHERE 1=1 ");
-
-                if (!agentOptions.organizationID.isEmpty()) {
-                    sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
-                }
-                if (!isNull(lastRan)) {
-                    sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-                }
-
-                hostRecordDate = null;
-                currentDate = null;
-
-                if (!isNull(sessionFactoryORA)) {
-                    Session session = sessionFactoryORA.openSession();
-                    try {
-                        SQLQuery query = session.createSQLQuery(sql.toString());
-
-                        if (!agentOptions.organizationID.isEmpty()) {
-                            query.setParameterList("orgIds", orgIds);
-                        }
-                        if (!isNull(lastRan)) {
-                            query.setParameter("lastRan", lastRan);
-                        } else {
-                            lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
-                        }
-                        currentDate = lastRan;
-
-                        List<Object[]> hostWoPickLists = query.list();
-                        for (Object[] queryResult : hostWoPickLists) {
-                            hostRecordDate = (Date) queryResult[0];
-
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + (String) queryResult[3]);
-
-                            StgWoPickList stgWoPickList = new StgWoPickList();
-
-                            stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
-                            stgWoPickList.setHostOrganization((String) queryResult[3]);
-                            stgWoPickList.setHostLastModifiedDate(hostRecordDate);
-
-                            stgWoPickList.setWorkOrder((String) queryResult[1]);
-                            stgWoPickList.setComponent((String) queryResult[6]);
-                            stgWoPickList.setComponentDesc((String) queryResult[7]);
-                            stgWoPickList.setComponentRev((String) queryResult[8]);
-                            stgWoPickList.setOperation((String) queryResult[9]);
-                            stgWoPickList.setQtyRequired((queryResult[10] != null)? ((BigDecimal) queryResult[10]).longValue() : 0L);
-                            stgWoPickList.setQtyIssued((queryResult[11] != null)? ((BigDecimal) queryResult[11]).longValue() : 0L);
-                            stgWoPickList.setBatchLotCode((String) queryResult[14]);
-                            stgWoPickList.setSerialNumber((String) queryResult[15]);
-                            stgWoPickList.setLlComponentBomConfigId((String) queryResult[16]);
-
-                            Long transQty = (queryResult[12] != null )? ((BigDecimal) queryResult[12]).longValue() : null;
-
-                            if (transQty != null && transQty < 0 ) {
-                                stgWoPickList.setrStatus("P");
-                            } else {
-                                stgWoPickList.setrStatus(("I"));
-                            }
-
-                            response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo);
-                            if (hostRecordDate.after(currentDate)) {
-                                currentDate = hostRecordDate;
-                            }
-                        }
-                    } finally {
-                        interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                        session.close();
-                    }
-                }
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList");
+                processSubAgentWoPicklist(agentInfo, logId);
             }
             
             // WO Routing
@@ -938,6 +873,114 @@ public class InterfaceOracleToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
         }
+        return response;
+    }
+    
+    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST");
+        lastRan = hostDateObj.getDateModified();
+        
+        OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+        String orgCode = agentOptions.organizationID;
+        String[] orgCodes = orgCode.split(";");
+        List<String> orgIds = getOrganizationIds(sessionFactoryORA, orgCodes);
+
+        StringBuilder woPicklistSql = new StringBuilder(1024);
+        woPicklistSql.append("select * from TIPQA_WO_PICK_LIST_V ");
+        woPicklistSql.append("WHERE 1=1 ");
+
+        if (!agentOptions.organizationID.isEmpty()) {
+            woPicklistSql.append("AND ORGANIZATION_ID IN (:orgIds) ");
+        }
+        if (!isNull(lastRan)) {
+            woPicklistSql.append("AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
+        }
+        woPicklistSql.append(" ORDER BY WORK_ORDER ");      // picklist should be processed on WO break;
+
+        Date hostRecordDate = null;
+        Date currentDate = null;
+
+        if (!isNull(sessionFactoryORA)) {
+            Session session = sessionFactoryORA.openSession();
+            try {
+                SQLQuery query = session.createSQLQuery(woPicklistSql.toString());
+
+                if (!agentOptions.organizationID.isEmpty()) {
+                    query.setParameterList("orgIds", orgIds);
+                }
+                if (!isNull(lastRan)) {
+                    query.setParameter("lastRan", lastRan);
+                } else {
+                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                }
+                currentDate = lastRan;
+                
+                String prevWorkOrder = null;
+                String currentWorkOrder = null;
+
+                List<Object[]> hostWoPickLists = query.list();
+                for (Object[] queryResult : hostWoPickLists) {
+                    hostRecordDate = (Date) queryResult[0];
+                    
+                    currentWorkOrder = (String) queryResult[1];
+                    
+                    if ( !Objects.equals(prevWorkOrder, currentWorkOrder) ) {
+                        // check for existense of the current work order
+                        GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), currentWorkOrder);
+                        Boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
+                        
+                        if (!workOrderExists) {
+                            // run work order agent with WorkOrder filter;
+                            processAgentWorkOrder(agentInfo, logId, currentWorkOrder);
+                        }
+                        prevWorkOrder = currentWorkOrder;
+                    }
+
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + (String) queryResult[3]);
+
+                    StgWoPickList stgWoPickList = new StgWoPickList();
+
+                    stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
+                    stgWoPickList.setHostOrganization((String) queryResult[3]);
+                    stgWoPickList.setHostLastModifiedDate(hostRecordDate);
+
+                    stgWoPickList.setWorkOrder((String) queryResult[1]);
+                    stgWoPickList.setComponent((String) queryResult[6]);
+                    stgWoPickList.setComponentDesc((String) queryResult[7]);
+                    stgWoPickList.setComponentRev((String) queryResult[8]);
+                    stgWoPickList.setOperation((String) queryResult[9]);
+                    stgWoPickList.setQtyRequired((queryResult[10] != null)? ((BigDecimal) queryResult[10]).longValue() : 0L);
+                    stgWoPickList.setQtyIssued((queryResult[11] != null)? ((BigDecimal) queryResult[11]).longValue() : 0L);
+                    stgWoPickList.setBatchLotCode((String) queryResult[14]);
+                    stgWoPickList.setSerialNumber((String) queryResult[15]);
+                    stgWoPickList.setLlComponentBomConfigId((String) queryResult[16]);
+
+                    Long transQty = (queryResult[12] != null )? ((BigDecimal) queryResult[12]).longValue() : null;
+
+                    if (transQty != null && transQty < 0 ) {
+                        stgWoPickList.setrStatus("P");
+                    } else {
+                        stgWoPickList.setrStatus(("I"));
+                    }
+
+                    response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo);
+                    if (hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                session.close();
+            }
+        }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList");
+        
         return response;
     }
     
