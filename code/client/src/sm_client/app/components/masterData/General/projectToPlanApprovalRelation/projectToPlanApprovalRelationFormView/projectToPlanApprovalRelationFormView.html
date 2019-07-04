@@ -22,7 +22,7 @@
             <div class="row">
                 <div class="col-md-3">
                     <button class="btn btn-primary btn-md"
-                        ng-disabled="vm.domain.isScreenReadOnly || vm.domain.relationDataEdited"
+                        ng-disabled="vm.domain.isScreenReadOnly || vm.domain.relationDataEdited || vm.objectIsEmpty(vm.domain.currentSelectedProjectCodeRecord)"
                         ng-click="vm.openLoginIdFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
                 </div>
             </div>
@@ -34,7 +34,7 @@
         </div>
         <div class="col-md-2">
             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
-                ng-disabled="(vm.domain.relationDataEdited == true || vm.domain.isScreenReadOnly || disableNewButton)"
+                ng-disabled="(vm.domain.relationDataEdited == true || vm.domain.isScreenReadOnly || vm.objectIsEmpty(vm.domain.currentSelectedProjectCodeRecord))"
                 ng-click="vm.addRelation()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>

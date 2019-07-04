@@ -1,3 +1,4 @@
+// LINT_TAG 77EA5D628E8353C4D8EBE040D1BB48EB92B6F92FE0EE26A8C98EC6941AD0E8BD
 'use strict';
 
 import $log from 'hlog';
@@ -5,7 +6,7 @@ import $log from 'hlog';
 import ProjectToPlanApprovalRelationController from '../projectToPlanApprovalRelation.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, initGridStateStoring, getToolBarConfig } from '../../../../grid/grid.controller';
-import {openLoginIdFindForm} from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanApprovalRelationController {
     constructor(projectToPlanApprovalRelationFormViewService, projectToPlanApprovalRelationService, dataService, $state, projectToPlanApprovalRelationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
@@ -42,8 +43,8 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
             && this.originalLoginIdApprovalGridData.length > 0 && this.originalLoginIdApprovalGridData[0].project == this.domain.currentSelectedProjectCodeRecord.project;
         if (!notLoad) {
             let params = {
-                project: this.domain.currentSelectedProjectCodeRecord.project,
-                businessUnit: this.userData.businessUnit
+                "project":      this.domain.currentSelectedProjectCodeRecord.project,
+                "businessUnit": this.userData.businessUnit
             };
             this.service.getGdProjectToLoginList(params).then(result => {
                 if (result.message) {
@@ -67,12 +68,12 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
@@ -86,8 +87,10 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                 } else {
                     e.component.selectRows(self.selectedRelation, false);
                 }
-                if(self.domain.isScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)){
+                if (self.domain.isScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                     self.disableDeleteButton = true;
+                } else {
+                    self.disableDeleteButton = false;
                 }
             } else {
                 self.disableDeleteButton = true;
@@ -150,8 +153,8 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
                         }
                     ];
                 }
@@ -173,12 +176,12 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         return gridConfig;
     }
 
-    openGridLoginIdFindForm(index){
+    openGridLoginIdFindForm(index) {
         let dataGrid = getGridInstance(this.loginIdApprovalRelationGridContainer);
         let record = dataGrid.getKeyByRowIndex(index);
         if (!(this.domain.relationDataEdited && record != this.selectedRelation)) {
             this.selectMultipleRelation = false;
-            if(!this.domain.relationDataEdited || this.originalLoginIdApprovalGridData[index] == this.selectedRelation) {
+            if (!this.domain.relationDataEdited || this.originalLoginIdApprovalGridData[index] == this.selectedRelation) {
                 angular.element('#loginIdQuery').modal('show');
                 openLoginIdFindForm(this, this.selectMultipleRelation);
             }
@@ -205,17 +208,17 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                     selectedRows.forEach(element => {
                         if (element.loginId) {
                             let relationRecord = {
-                                project: self.domain.currentSelectedProjectCodeRecord.project,
-                                loginid: element.loginId,
-                                origBusinessUnit: element.businessUnit,
-                                businessUnit: element.businessUnit
-                            }
+                                "project":          self.domain.currentSelectedProjectCodeRecord.project,
+                                "loginid":          element.loginId,
+                                "origBusinessUnit": element.businessUnit,
+                                "businessUnit":     element.businessUnit
+                            };
                             relationList.push(relationRecord);
                         }
                     });
                     let params = {
-                        gdProjectToLoginList: relationList,
-                        businessUnit: this.userData.businessUnit
+                        "gdProjectToLoginList": relationList,
+                        "businessUnit":         this.userData.businessUnit
                     };
                     this.saveRelations(params);
                 }
@@ -232,7 +235,6 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
     }
 
     saveRelations(params) {
-
         this.service.saveUpdateGdProjectToLogin(params).then(result => {
             if (result.message) {
                 this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -242,16 +244,19 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                 this.loadGridData();
             }
         });
-
     }
 
     saveRelationChanges() {
         if (this.selectedRelation.loginid) {
-            if (this.originalLoginIdApprovalGridData.map(item => { return item.loginid }).indexOf(this.selectedRelation.loginid) == this.originalLoginIdApprovalGridData.map(item => { return item.loginid }).lastIndexOf(this.selectedRelation.loginid)) {
+            if (this.originalLoginIdApprovalGridData.map(item => {
+                return item.loginid;
+            }).indexOf(this.selectedRelation.loginid) == this.originalLoginIdApprovalGridData.map(item => {
+                return item.loginid;
+            }).lastIndexOf(this.selectedRelation.loginid)) {
                 let params = {
-                    gdProjectToLoginList: [this.selectedRelation],
-                    businessUnit: this.userData.businessUnit
-                }
+                    "gdProjectToLoginList": [ this.selectedRelation ],
+                    "businessUnit":         this.userData.businessUnit
+                };
                 this.saveRelations(params);
             } else {
                 let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_RELATION;
@@ -267,17 +272,16 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            project: this.domain.currentSelectedProjectCodeRecord.project,
-            loginid: null,
-            businessUnit: this.userData.businessUnit,
-            origBusinessUnit: this.userData.businessUnit
-        }
+            "project":          this.domain.currentSelectedProjectCodeRecord.project,
+            "loginid":          null,
+            "businessUnit":     this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit
+        };
         this.originalLoginIdApprovalGridData.push(newRelation);
         this.selectedRelation = newRelation;
         let index = this.originalLoginIdApprovalGridData.length - 1;
         let dataGrid = getGridInstance(this.loginIdApprovalRelationGridContainer);
         dataGrid.selectRowsByIndexes(index);
-
     }
 
     cancelRelationChanges() {
@@ -307,9 +311,9 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
 
     deleteRelation() {
         let params = {
-            gdProjectToLogin: this.selectedRelation,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "gdProjectToLogin": this.selectedRelation,
+            "businessUnit":     this.selectedRelation.businessUnit
+        };
 
         this.service.deleteGdProjectToLogin(params).then(data => {
             if (data.message) {
@@ -318,7 +322,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
             } else {
                 this.removeFromRelationGrid();
             }
-        })
+        });
     }
 
     removeFromRelationGrid() {
