@@ -1,4 +1,4 @@
-// LINT_TAG C0936AB14B61CF3E5A484400A879C1EC4E86AAA4F3D78B324432EE9739320FEC
+// LINT_TAG 1F8288B3F00FD83FA40AB8BDADB50D722167C5028FA9092CFBE981EFCC7DF9A
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -560,7 +560,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.checkGoingToStateToSaveModifiedData() && this.domain.isDataModified ) {
+                if (this.checkGoingToStateToSaveModifiedData() && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );

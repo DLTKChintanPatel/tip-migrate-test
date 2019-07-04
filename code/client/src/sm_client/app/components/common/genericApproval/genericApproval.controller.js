@@ -1,4 +1,4 @@
-// LINT_TAG 6FF2D1CB479E7155A35387667B2E6C772597F6872E359FDC6EBA70BA3923285
+// LINT_TAG 5181EDC2ED912FF11AD93BDC6616F89368682BFAA5D6A7124CCC4AAA3F4D7DF4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -76,7 +76,7 @@ class GaApprovalsController extends ComponentController {
 
     activate () {
         super.activate();
-        if ( this.businessUnit != null ) {
+        if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
             if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS") ) {
                 let params = {
                     "planNumber":   this.planNumber,
