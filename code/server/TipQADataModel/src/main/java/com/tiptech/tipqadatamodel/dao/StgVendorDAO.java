@@ -133,11 +133,10 @@ public class StgVendorDAO {
                 else{
                     session.update(stgVendorSites);
                 }
-//                tx.commit();
+                tx.commit();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved VendorSites: " + stgVendorSites.getvNumber());
             }
-//            session.close();
             response = true;
         }
         catch (Exception e) {

@@ -483,5 +483,16 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    };    
+    };
+
+    public static enum AGENT_VENDOR {
+        DEFAULT_SITE_CODE ("N/A");
+        private final String value;
+        private AGENT_VENDOR(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }
