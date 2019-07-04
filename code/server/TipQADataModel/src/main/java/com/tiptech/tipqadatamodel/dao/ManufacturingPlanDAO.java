@@ -1,4 +1,4 @@
-// LINT_TAG 95A69A40B6F48F92FB8203E12596341D94A12AA83F643028A67BEF839E223F4B
+// LINT_TAG E0692EFE12AD490FB43CCB7D8F9847657E0E67B1E3B881E5D1B6B3E060AED62E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -568,6 +568,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 if (a.getItemValue().compareTo(b.getItemValue()) == 0) {
                     if (Objects.equals(a.getAsmntOrder(), b.getAsmntOrder())) {
                         returnVal = (int) (a.getgPlanApprPk() - b.getgPlanApprPk());
+                    } else if(a.getAsmntOrder() == null){
+                        returnVal = -b.getAsmntOrder().intValue();
+                    } else if(b.getAsmntOrder() == null){
+                        returnVal = a.getAsmntOrder().intValue();
                     } else {
                         returnVal = (int) (a.getAsmntOrder() - b.getAsmntOrder());
                     }
