@@ -1,4 +1,4 @@
-// LINT_TAG 6B485C839E38B0687E7BCCF3C9DE65974BF5F998DC093B019B572D7B4D64173C
+// LINT_TAG 2629B01B5A76C55F01B73766BD8356F110FB1804E634B41D678C28333BFC10F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,8 +11,11 @@ import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
+import com.tiptech.tipqadatamodel.domain.SNAssignTransTypeList;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
@@ -42,6 +45,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -62,6 +66,9 @@ import java.sql.SQLException;
 import java.util.*;
 
 import static java.util.Objects.isNull;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.hibernate.query.NativeQuery;
 
 
 /**
@@ -136,6 +143,9 @@ public class InterfaceOracleToTipQaDAO {
     
     @Autowired
     private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
+    
+    @Autowired
+    private GSerialAssignDAO serialAssignDAO;
     
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
@@ -738,6 +748,7 @@ public class InterfaceOracleToTipQaDAO {
                         
                         // Process WO as LotCode subagent
                         processSubAgentWoAsLotCode(agentInfo, logId, snSetup, stgWorkOrder);
+                        processSubAgentWoSNAssign(agentInfo, logId, snSetup, stgWorkOrder, orgIds);
                         
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -869,6 +880,10 @@ public class InterfaceOracleToTipQaDAO {
                 processSubAgentOperations(agentInfo, logId);
             }
             
+            if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 2) {
+                processSerialNumberForWorkOrderWipOperation(agentInfo, logId);
+            }
+            
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
@@ -876,6 +891,581 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
     
+    public Boolean processSubAgentWoSNAssign(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder, List<String> orgIds) throws Exception {
+        GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
+        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        List<String> buList = new ArrayList<>();
+        buList.add(buObject.getBusinessUnit());
+        buList.add(buObject.getParentBu());
+
+        List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(workOrder.getWorkOrderType(), buList);
+        GWorkOrderType workOrderType = null;
+        boolean autoAssignActivate = false;
+        if (typeList.isEmpty() || typeList.get(0) == null) {
+            autoAssignActivate = false;
+        } else {
+            workOrderType = typeList.get(0);
+            if ("T".equals(workOrderType.getAutoAssignSerialNumbers())
+                    && workOrder.getOrderQty() != null
+                    && workOrder.getOrderQty() > 0
+                    && !StringHelper.isNullorEmpty(workOrder.getPartNumber())) {
+                autoAssignActivate = true;
+            }
+        }
+
+        if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1) {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT \n"
+                    + " LAST_UPDATE_DATE,\n"
+                    + " INVENTORY_ITEM_ID,\n"
+                    + " WO_PART_NUMBER,\n"
+                    + " PART_NUMBER,\n"
+                    + " SERIAL_NUMBER,\n"
+                    + " ORGANIZATION_ID,\n"
+                    + " WIP_ENTITY_ID,\n"
+                    + " WORK_ORDER,\n"
+                    + " OP_DATETIME\n"
+                    + " FROM TIPQA_SN_ASSIGN_DJ_V \n"
+                    + " WHERE WORK_ORDER = :workOrder \n"
+                    + " AND ORGANIZATION_ID IN (:orgIds)");
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            Session session = sessionFactoryORA.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("workOrder", workOrder.getWorkOrder());
+            query.setParameterList("orgIds", orgIds);
+            List<Object[]> viewSnList = query.list();
+
+            List<IntSnTransTmp> oracleSnList = new ArrayList<>();
+            List<IntSnTransTmp> finalSnList = new ArrayList<>();
+
+            if ("3".equals(workOrder.getWorkOrderType())) {
+                oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, itemMaster);
+                for (IntSnTransTmp serialSn : oracleSnList) {
+                    GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
+                    if (existingSn == null) {
+                        finalSnList.add(serialSn);
+                    } else if (autoAssignActivate == true) {
+                        serialSn.setOperation("REASSIGN");
+                        finalSnList.add(serialSn);
+                    }
+                }
+                saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList);
+            } else if ("1".equals(workOrder.getWorkOrderType())) {
+                if (viewSnList != null && !viewSnList.isEmpty()) {
+                    oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, itemMaster);
+                    for (IntSnTransTmp serialSn : oracleSnList) {
+                        GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
+                        if (existingSn != null) {
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                    String.format("This Part Number/Serial Number Combination has already been assigned to an existing Work Order (%s) in TIPQA.",
+                                            existingSn.getWorkOrder()));
+                        } else if (autoAssignActivate) {
+                            autoAssignSerialToWorkOrderForSingleQty(agentInfo, workOrder, itemMaster, buObject, logId, workOrderType, finalSnList);
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                    "TIPQA has been activated to Auto-Assign Serial Numbers. The Serial Number from Oracle will be ignored.");
+                        } else {
+                            finalSnList.add(serialSn);
+                        }
+                    }
+                    saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList);
+                } else if (autoAssignActivate == true) {
+                    autoAssignSerialToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, workOrderType);
+                }
+            }
+        }
+        return true;
+    }
+
+    public boolean processSerialNumberForWorkOrderWipOperation(AgentInfoDTO agentInfo, long logId) throws SQLException, IOException, IOException {
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_SNASSIGN_OP");
+        lastRan = hostDateObj.getDateModified();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT LAST_UPDATE_DATE, \n"
+                + "       ORGANIZATION_ID, \n"
+                + "       WORK_ORDER, \n"
+                + "       WO_PART_NUMBER, \n"
+                + "       WIP_OPERATION, \n"
+                + "       WIP_TRANS_TYPE, \n"
+                + "       PART_NUMBER, \n"
+                + "       SERIAL_NUMBER, \n"
+                + "       INVENTORY_ITEM_ID, \n"
+                + "       WIP_ENTITY_ID, \n"
+                + "       OP_DATETIME \n"
+                + " FROM   TIPQA_SN_ASSIGN_OP_V\n"
+                + " WHERE LAST_UPDATE_DATE <= :lastUpdateDate ");
+
+        List<SNAssignTransTypeList> transTypeList = agentInfo.getInterfaceOptions().oracleToQAOptions.snAssignTransTypeList;
+        if (transTypeList != null && !transTypeList.isEmpty()) {
+            sql.append(" AND ( ");
+            for (int i = 0; i < transTypeList.size(); i++) {
+                if (i > 0) {
+                    sql.append("OR");
+                }
+                sql.append(" ( ")
+                        .append(" WIP_OPERATION = :wipOperation" + i)
+                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipTransType" + i)
+                        .append(" AND ORGANIZATION_ID IN :orgFilter" + i)
+                        .append(" ) ");
+            }
+            sql.append(" ) ");
+        }
+        List<String> buList = new ArrayList<>();
+        buList.add(buObject.getBusinessUnit());
+        buList.add(buObject.getParentBu());
+        Session session = sessionFactoryORA.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("lastUpdateDate", lastRan);
+        for (int i = 0; i < transTypeList.size(); i++) {
+            SNAssignTransTypeList transType = transTypeList.get(i);
+            String[] orgCodes;
+            if (StringHelper.isNullorEmpty(transType.invOrg)) {
+                transType.invOrg = "";
+            }
+            orgCodes = transType.invOrg.split(";");
+            List<String> orgFilter = getOrganizationIds(sessionFactoryORA, orgCodes);
+            query.setParameter("wipOperation" + i, transType.wipOperation);
+            query.setParameter("wipTransType" + i, transType.wipTransType);
+            query.setParameterList("orgFilter" + i, orgFilter);
+        }
+        List<Object[]> viewSnList = query.list();
+        for (Object[] element : viewSnList) {
+
+            GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo((String) element[3], agentInfo.getBusinessUnit());
+            GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), (String) element[2]);
+            StgWorkOrder workOrder = new StgWorkOrder();
+            if (gWorkOrder.getGWorkOrdersPk() <= 0) {
+                workOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), (String) element[2]);
+            } else {
+                workOrder.setWorkOrder(gWorkOrder.getWorkOrder());
+                workOrder.setOrderQty(gWorkOrder.getOrderQty() == null ? 0L : gWorkOrder.getOrderQty().longValue());
+            }
+            if (workOrder == null) {
+                workOrder.setWorkOrder(gWorkOrder.getWorkOrder());
+                workOrder.setOrderQty(0L);
+            }
+
+            List<GWorkOrderType> typeList = stgWorkOrderDAO.getWorkOrderType(workOrder.getWorkOrderType(), buList);
+            GWorkOrderType workOrderType = null;
+            if (typeList != null && !typeList.isEmpty()) {
+                workOrderType = typeList.get(0);
+            }
+
+            IntSnTransTmp newSn = new IntSnTransTmp();
+            newSn.setSerialnum((String) element[7]);
+            newSn.setPartNumber((String) element[6]);
+            newSn.setWorkOrder((String) element[2]);
+            newSn.setHostOrganization((String) element[1]);
+            newSn.setComponent((String) element[6]);
+            newSn.setRStatus("A");
+            newSn.setOperation("ASSIGN");
+            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOperator("system");
+            newSn.setFromHost("F");
+            String autoCreateConfig = "F";
+            if ("T".equals(buObject.getAutoCreateConfiguration())
+                    && "T".equals(itemMaster.getConfigurationRequired())
+                    && workOrder.getOrderQty() != null
+                    && workOrder.getOrderQty() > 0
+                    && workOrderType != null
+                    && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
+                autoCreateConfig = "T";
+            }
+            newSn.setCreateConfiguration(autoCreateConfig);
+            List<IntSnTransTmp> finalList = new ArrayList<>();
+            finalList.add(newSn);
+            saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList);
+        }
+        return true;
+    }
+
+    public boolean saveOracleSnToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, List<IntSnTransTmp> finalList) throws SQLException, IOException {
+
+        List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<IntSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getIntSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
+        int totalSn = existingSerialList.size() + existingIntSerialList.size();
+        for (IntSnTransTmp sn : finalList) {
+            if (totalSn >= orderQty) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and INT_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                                workOrder.getWorkOrder(), totalSn, orderQty));
+                break;
+            }
+            businessUnitDAO.saveOrUpdateObject(sn);
+        }
+        if (itemMaster != null) {
+            businessUnitDAO.saveOrUpdateObject(itemMaster);
+        }
+        return true;
+    }
+
+    private void oracleSnViewToIntDomainList(List<Object[]> viewSnList,
+            List<IntSnTransTmp> oracleSnList,
+            StgWorkOrder workOrder,
+            GWorkOrderType workOrderType,
+            GBusinessUnit buObject,
+            GItemMaster itemMaster) throws SQLException {
+        for (Object[] element : viewSnList) {
+            IntSnTransTmp newSn = new IntSnTransTmp();
+            newSn.setSerialnum((String) element[4]);
+            newSn.setPartNumber((String) element[3]);
+            newSn.setWorkOrder((String) element[7]);
+            newSn.setHostOrganization((String) element[5]);
+            newSn.setComponent((String) element[3]);
+            newSn.setRStatus("A");
+            newSn.setOperation("ASSIGN");
+            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOperator("system");
+            newSn.setFromHost("F");
+            String autoCreateConfig = "F";
+            if ("T".equals(buObject.getAutoCreateConfiguration())
+                    && "T".equals(itemMaster.getConfigurationRequired())
+                    && workOrder.getOrderQty() != null
+                    && workOrder.getOrderQty() > 0
+                    && workOrderType != null
+                    && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
+                autoCreateConfig = "T";
+            }
+            newSn.setCreateConfiguration(autoCreateConfig);
+            oracleSnList.add(newSn);
+        }
+    }
+
+    private boolean commonValidationForAutoAssignSnToWo(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, long logId) throws SQLException, IOException {
+        if (itemMaster == null) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The PartFamily %s from Work Order Part not found in the Item Master",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+        if (!"T".equals(itemMaster.getTraceBySerialNumber())) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Part %s is not Traced By Serial Number",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+        if (!"I".equals(itemMaster.getAutoGenSerialNumber())) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Auto Generate Serial Numbers is not set \"From Interface\" for Part %s",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+        if (StringHelper.isNullorEmpty(itemMaster.getStartingSerialNumber())) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Starting Serial Number is empty for Part %s",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+        if (StringHelper.isNullorEmpty(itemMaster.getSerialNumberUniqueness())) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is not set for Part %s",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+        if ("F".equals(itemMaster.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(itemMaster.getPartFamily())) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+        if (StringHelper.isNullorEmpty(itemMaster.getPatternNumber())) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
+            return false;
+        }
+        return true;
+    }
+
+    public boolean autoAssignSerialToWorkOrderForSingleQty(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<IntSnTransTmp> finalList) throws SQLException, IOException {
+        if (!commonValidationForAutoAssignSnToWo(agentInfo, workOrder, itemMaster, logId)) {
+            return false;
+        }
+        List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<IntSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getIntSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
+        int totalSn = existingSerialList.size() + existingIntSerialList.size();
+        if (totalSn >= orderQty) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and INT_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                            workOrder.getWorkOrder(), totalSn, orderQty));
+            return false;
+        }
+        String startingSn = null;
+        if (!StringHelper.isNullorEmpty(itemMaster.getLastSerialNumberUsed())) {
+            startingSn = itemMaster.getLastSerialNumberUsed();
+        } else {
+            startingSn = itemMaster.getStartingSerialNumber();
+        }
+
+        String endingSn = StringHelper.isNullorEmpty(itemMaster.getEndingSerialNumber()) ? "" : itemMaster.getEndingSerialNumber();
+
+        Integer quantity = 1;
+
+        List<String> autoAssignSerials = getSerialWithPattern(itemMaster.getPatternNumber(), startingSn, endingSn, quantity);
+
+        List<IntSnTransTmp> newSnList = new ArrayList<>();
+        String lastSn = itemMaster.getLastSerialNumberUsed();
+        for (String serialSn : autoAssignSerials) {
+            IntSnTransTmp newSn = new IntSnTransTmp();
+            newSn.setSerialnum(serialSn);
+            newSn.setPartNumber(itemMaster.getPartNumber());
+            newSn.setWorkOrder(workOrder.getWorkOrder());
+            newSn.setHostOrganization(workOrder.getHostOrganization());
+            newSn.setComponent(itemMaster.getPartNumber());
+            newSn.setPartRev(workOrder.getPartRevision());
+            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setRStatus("A");
+            newSn.setOperation("ASSIGN");
+            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOperator("system");
+            newSn.setFromHost("F");
+            String autoCreateConfig = "F";
+            if ("T".equals(buObject.getAutoCreateConfiguration())
+                    && "T".equals(itemMaster.getConfigurationRequired())
+                    && workOrder.getOrderQty() != null
+                    && workOrder.getOrderQty() > 0
+                    && workOrderType != null
+                    && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
+                autoCreateConfig = "T";
+            }
+            newSn.setCreateConfiguration(autoCreateConfig);
+            newSnList.add(newSn);
+            lastSn = serialSn;
+        }
+        if (!newSnList.isEmpty()) {
+            finalList.add(newSnList.get(0));
+        }
+        itemMaster.setLastSerialNumberUsed(lastSn);
+        return true;
+    }
+
+    public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType) throws SQLException, IOException {
+        if (!commonValidationForAutoAssignSnToWo(agentInfo, workOrder, itemMaster, logId)) {
+            return false;
+        }
+        List<GSerialAssign> existingSerialList = serialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        List<IntSnTransTmp> existingIntSerialList = stgWorkOrderDAO.getIntSnTransForWorkOrder(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        int orderQty = workOrder.getOrderQty() == null ? 0 : workOrder.getOrderQty().intValue();
+        int totalSn = existingSerialList.size() + existingIntSerialList.size();
+        if (totalSn >= orderQty) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The total Serial Numbers assigned in G_SERIAL_ASSIGN and INT_SN_TRANS_TMP combined %d already met or exceeds the Quantity Requested %d",
+                            workOrder.getWorkOrder(), totalSn, orderQty));
+            return false;
+        }
+
+        String startingSn = null;
+        if (!StringHelper.isNullorEmpty(itemMaster.getLastSerialNumberUsed())) {
+            startingSn = itemMaster.getLastSerialNumberUsed();
+        } else {
+            startingSn = itemMaster.getStartingSerialNumber();
+        }
+
+        String endingSn = StringHelper.isNullorEmpty(itemMaster.getEndingSerialNumber()) ? "" : itemMaster.getEndingSerialNumber();
+
+        Integer quantity = orderQty - totalSn;
+
+        List<String> autoAssignSerials = getSerialWithPattern(itemMaster.getPatternNumber(), startingSn, endingSn, quantity);
+
+        List<IntSnTransTmp> newSnList = new ArrayList<>();
+        String lastSn = itemMaster.getLastSerialNumberUsed();
+        for (String serialSn : autoAssignSerials) {
+            IntSnTransTmp newSn = new IntSnTransTmp();
+            newSn.setSerialnum(serialSn);
+            newSn.setPartNumber(itemMaster.getPartNumber());
+            newSn.setWorkOrder(workOrder.getWorkOrder());
+            newSn.setHostOrganization(workOrder.getHostOrganization());
+            newSn.setComponent(itemMaster.getPartNumber());
+            newSn.setPartRev(workOrder.getPartRevision());
+            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setRStatus("A");
+            newSn.setOperation("ASSIGN");
+            newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setOperator("system");
+            newSn.setFromHost("F");
+            String autoCreateConfig = "F";
+            if ("T".equals(buObject.getAutoCreateConfiguration())
+                    && "T".equals(itemMaster.getConfigurationRequired())
+                    && workOrder.getOrderQty() != null
+                    && workOrder.getOrderQty() > 0
+                    && workOrderType != null
+                    && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
+                autoCreateConfig = "T";
+            }
+            newSn.setCreateConfiguration(autoCreateConfig);
+            newSnList.add(newSn);
+            lastSn = serialSn;
+        }
+        businessUnitDAO.saveOrUpdateObjects(newSnList);
+
+        itemMaster.setLastSerialNumberUsed(lastSn);
+        businessUnitDAO.saveOrUpdateObject(itemMaster);
+        return true;
+    }
+
+    // Code from serialNumberRangeService, since we cannot import service into dao
+    private List<String> getSerialWithPattern(String snPattern, String startingSn, String endingSn, Integer quantity) {
+        List<String> serials = new ArrayList<>();
+        String prefix;
+        String suffix;
+        String midstr;
+        int s;
+        int e = 0;
+        boolean intRange = false;
+
+        if (!StringHelper.isNullorEmpty(startingSn) && !serialPatternMatch(snPattern, startingSn)) {
+            return serials;
+        }
+
+        if (!StringHelper.isNullorEmpty(endingSn) && !serialPatternMatch(snPattern, endingSn)) {
+            return serials;
+        }
+
+        if (!StringHelper.isNullorEmpty(startingSn) && StringHelper.isNullorEmpty(endingSn) && quantity <= 0) {
+            // Only Stargin SN and pattern passed, return the SN
+            serials.add(startingSn);
+        } else if (StringHelper.isNullorEmpty(startingSn) && !StringHelper.isNullorEmpty(endingSn)) {
+            // Only Ending SN and pattern passed, ignore qty and return the SN
+            serials.add(endingSn);
+        } else {
+            s = snPattern.indexOf("?");
+            if (s > -1) {
+                e = (startingSn.length() - snPattern.length()) + (s + 1); // SN could be longer than pattern, need the offset
+                intRange = true;
+            } else {
+                Matcher matcher = Pattern.compile("[\\^#]").matcher(snPattern);
+                while (matcher.find()) {
+                    s = (s > -1) ? Integer.min(s, matcher.start()) : matcher.start();
+                    e = Integer.max(s, matcher.end());
+                }
+            }
+
+            prefix = startingSn.substring(0, s);
+            suffix = startingSn.substring(e, startingSn.length());
+            midstr = startingSn.substring(s, e);
+            serials = getSerialNumbers(midstr, endingSn, quantity, prefix, suffix, intRange);
+
+            String lastSn = serials.get(serials.size() - 1);
+            if (!StringHelper.isNullorEmpty(endingSn) && ((quantity > 0 && serials.size() != quantity) || !lastSn.equals(endingSn))) {
+                serials.clear();
+            }
+        }
+
+        return serials;
+    }
+
+    public boolean serialPatternMatch(String snPattern, String serialNumber) {
+        boolean serialPassed = true;
+        int pos = 0;
+        char[] pattern = snPattern.toUpperCase().toCharArray();
+        char[] serial = serialNumber.toUpperCase().toCharArray();
+
+        if (serialNumber.length() != snPattern.length() && !snPattern.contains("?")) { // DDD: might need refactoring. Do not have time to do that 9/21/18
+            serialPassed = false;
+        } else {
+            OUTER:
+            for (int i = 0; i <= pattern.length - 1; i++) {
+                if (serial.length < pos) {
+                    serialPassed = false;
+                    break;
+                }
+
+                switch (pattern[i]) {
+                    case '#': // numeric character expected
+                        if (!Character.isDigit(serial[pos])) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                    case '^': // alpha character expected
+                        if (!Character.isLetter(serial[pos])) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                    case '?': // numeric range 1-n expected
+                        if (!Character.isDigit(serial[pos])) {
+                            serialPassed = false;
+                            break OUTER;
+                        } else {
+                            for (int x = pos; x <= serial.length - 1; x++) {
+                                if ((serial.length <= pos + 1) || !Character.isDigit(serial[pos + 1])) {
+                                    break;
+                                }
+                                pos++;
+                            }
+                        }
+                        break;
+                    default: // liternal match expected
+                        if (pattern[i] != serial[pos]) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                }
+                pos++;
+            }
+        }
+        return serialPassed;
+    }
+
+    private List<String> getSerialNumbers(String startingSn, String endingSn, Integer quantity, String prefix, String suffix, boolean useIntRange) {
+        List<String> response = new ArrayList<>();
+        String nextSn = startingSn;
+        int i;
+
+        if (quantity > 0) {
+            for (i = 0; i < quantity; i++) {
+                response.add(prefix + nextSn + suffix);
+                nextSn = increment(nextSn, useIntRange);
+            }
+        } else if (!"".equals(endingSn)) {
+            String thisSn = "";
+            for (i = 0; i < 1000; i++) {  // Sanity check so we don't go into an infinite loop if ending SN will never match due to a pattern issue
+                thisSn = prefix + nextSn + suffix;
+                response.add(thisSn);
+                nextSn = increment(nextSn, useIntRange);
+                if (thisSn.equals(endingSn)) {
+                    break;
+                }
+            }
+        }
+
+        return response;
+    }
+
+    private String increment(String number, boolean useIntRange) {
+        if (useIntRange) {
+            // should be safe to cast as int, we've already verified from pattern that it's a number
+            int s = Integer.parseInt(number);
+            return Integer.toString(s + 1);
+        } else {
+            char[] cars = number.toUpperCase().toCharArray();
+            OUTER:
+            for (int i = cars.length - 1; i >= 0; i--) {
+                switch (cars[i]) {
+                    case 'Z':
+                        cars[i] = 'A';
+                        break;
+                    case '9':
+                        cars[i] = '0';
+                        break;
+                    default:
+                        if (Character.isLetterOrDigit(cars[i])) {
+                            cars[i]++;
+                            break OUTER;
+                        }
+                        break;
+                }
+            }
+            return String.valueOf(cars);
+        }
+    }
+
     public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         
@@ -983,6 +1573,8 @@ public class InterfaceOracleToTipQaDAO {
         
         return response;
     }
+    
+    
     
     public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode");

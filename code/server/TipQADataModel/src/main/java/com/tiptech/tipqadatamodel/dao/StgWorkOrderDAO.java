@@ -1,4 +1,4 @@
-// LINT_TAG 905A78BBE94EE640C11F316FB1D484E52EC5A7C4F09DE02F81D4E4DA9EADA160
+// LINT_TAG 6B33891DB664877B7274CA2E2F649DE7DF414091873A7DC2973C5C3D9A751276
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -27,6 +28,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
@@ -61,6 +63,19 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
         return workOrderResult;
     }
+
+    public StgWorkOrder getStgWorkOrder(String businessUnit, String workOrder){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgWorkOrder.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("hostLastImportDate"));
+        List<StgWorkOrder> workOrderResult = cr.list();
+        if(workOrderResult != null && !workOrderResult.isEmpty()) {
+            return workOrderResult.get(0);
+        }
+        return null;
+    }
     
     public List<StgWorkOrder> getWorkOrders(String businessUnit){
 
@@ -71,6 +86,25 @@ public class StgWorkOrderDAO extends BaseDAO{
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgWorkOrder> response = (List<StgWorkOrder>) cr.list();
+        return response;
+    }
+    
+    public List<GWorkOrderType> getWorkOrderType(String type, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgWorkOrder.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("workOrderType", type));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GWorkOrderType> response = (List<GWorkOrderType>) cr.list();
+        return response;
+    }
+    
+    public List<IntSnTransTmp> getIntSnTransForWorkOrder(String workOrder, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IntSnTransTmp.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
         return response;
     }
     
