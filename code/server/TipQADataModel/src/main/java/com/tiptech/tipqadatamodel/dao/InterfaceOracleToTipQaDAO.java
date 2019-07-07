@@ -1,4 +1,4 @@
-// LINT_TAG 2629B01B5A76C55F01B73766BD8356F110FB1804E634B41D678C28333BFC10F5
+// LINT_TAG 37256F8A609A9138FE067318488C853FDB8179A217BE543183EDA292F29EA31E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1017,7 +1017,11 @@ public class InterfaceOracleToTipQaDAO {
         buList.add(buObject.getParentBu());
         Session session = sessionFactoryORA.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("lastUpdateDate", lastRan);
+        if (!isNull(lastRan)) {
+            query.setParameter("lastUpdateDate", lastRan);
+        } else {
+            lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+        }
         for (int i = 0; i < transTypeList.size(); i++) {
             SNAssignTransTypeList transType = transTypeList.get(i);
             String[] orgCodes;
@@ -1078,6 +1082,7 @@ public class InterfaceOracleToTipQaDAO {
             finalList.add(newSn);
             saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList);
         }
+        interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentDBDate(), lastRan);
         return true;
     }
 
