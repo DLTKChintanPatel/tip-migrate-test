@@ -8,7 +8,7 @@ public class StgPoLineItemClause extends StgMasterBase {
     private long poLine;
     private String clauseCode;
     private String clauseDesc;
-    private long clauseMtsn;
+    private Long clauseMtsn;
     private long releaseNum;
     private long shipmentNum;
 
@@ -52,11 +52,11 @@ public class StgPoLineItemClause extends StgMasterBase {
         this.clauseDesc = clauseDesc;
       }
 
-      public long getClauseMtsn() {
+      public Long getClauseMtsn() {
         return clauseMtsn;
       }
 
-      public void setClauseMtsn(long clauseMtsn) {
+      public void setClauseMtsn(Long clauseMtsn) {
         this.clauseMtsn = clauseMtsn;
       }
 

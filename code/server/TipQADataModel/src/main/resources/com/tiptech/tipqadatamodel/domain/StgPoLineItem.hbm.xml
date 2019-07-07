@@ -25,7 +25,7 @@
         <property name="shipmentNum" type="long">
             <column name="SHIPMENT_NUM" precision="10" scale="0" not-null="true"/>
         </property>
-        <property name="shipmentQty" type="long">
+        <property name="shipmentQty" type="java.lang.Long">
             <column name="SHIPMENT_QTY" precision="14" scale="4"/>
         </property>
         <property name="scheduleDate" type="timestamp">
@@ -61,7 +61,7 @@
         <property name="purchaseType" type="string">
             <column name="PURCHASE_TYPE" length="1"/>
         </property>
-        <property name="purchHeaderNotesMtsn" type="long">
+        <property name="purchHeaderNotesMtsn" type="java.lang.Long">
             <column name="PURCH_HEADER_NOTES_MTSN" precision="10" scale="0"/>
         </property>
         <property name="mfgPartNumber" type="string">
@@ -70,7 +70,7 @@
         <property name="contractHeader" type="string">
             <column name="CONTRACT_HEADER" length="40"/>
         </property>
-        <property name="contractLineItem" type="long">
+        <property name="contractLineItem" type="java.lang.Long">
             <column name="CONTRACT_LINE_ITEM" precision="10" scale="0"/>
         </property>
         <property name="priorityRating" type="string">

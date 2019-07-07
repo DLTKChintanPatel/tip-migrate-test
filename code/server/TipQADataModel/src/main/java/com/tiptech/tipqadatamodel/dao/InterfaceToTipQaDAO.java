@@ -908,7 +908,7 @@ public class InterfaceToTipQaDAO {
                         gVendor.setVStatus("U");
                     }
 
-                    String[] nullPropertyNames = getNullPropertyNames(gVendor);
+                    String[] nullPropertyNames = getNullPropertyNames(stgVendor);
                     String[] propertiesToSkip = null;
 
                     if(newRecord) {
