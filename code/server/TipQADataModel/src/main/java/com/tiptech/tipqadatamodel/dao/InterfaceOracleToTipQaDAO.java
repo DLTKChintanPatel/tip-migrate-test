@@ -1,4 +1,4 @@
-// LINT_TAG 67EF67F57B32BEA4105991027A85CFB926EB464279DB11B8A2CC1D7D571A869A
+// LINT_TAG 4D8F50C0EFC6052F996C0C15FBF6B99E4F405AB9007D59A6F2EA9403539D38A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2074,6 +2074,7 @@ public class InterfaceOracleToTipQaDAO {
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             response = processSubAgentShipmentLocation(agentInfo,sessionFactoryORA,agentOptions,logId); /// dev + testing complete
 
+
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentReceiver Exception: " + e.getMessage());
@@ -2144,5 +2145,4 @@ public class InterfaceOracleToTipQaDAO {
         }
         return  response;
     }
-
 }

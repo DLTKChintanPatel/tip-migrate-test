@@ -1,4 +1,4 @@
-// LINT_TAG 745E8E2BD7ADF8B288C802E9D1A355369DFF26DAF5C3E1D559923363A221233F
+// LINT_TAG E1C9A13AF9F4957A3ABEA7E87E7BB773A42276243D53BA3BCA1609512ED34DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case REPAIR_ORDER:
                 response = processAgentRepairOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
-
+            case RECEIVER:
+                response = processAgentReceiver(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             //and so on...add the rest....
 
             default:
@@ -302,6 +304,23 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             logger.error(e.getMessage());
         }
         return response;
+    }
+
+    private Boolean processAgentReceiver(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Receiver staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentReceiver(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Receiver staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+
     }
 
 }

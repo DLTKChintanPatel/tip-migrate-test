@@ -1,4 +1,4 @@
-// LINT_TAG B24D1436A33B5252CC7152C04F423E5A732206B818DDAC68EA144B9CEEB4AA31
+// LINT_TAG 418FE40200E6850375CFF988D26CE1CCA7299E72BDDD7299DAB4CA483A421AD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
@@ -32,8 +33,8 @@ import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
@@ -41,8 +42,8 @@ import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommon;
@@ -50,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
@@ -218,6 +220,12 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private SrSetupDAO srSetupDAO;
+
+    @Autowired
+    private StgLocationCodesDAO stgLocationCodesDAO;
+
+    @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
 
 
 
@@ -908,7 +916,7 @@ public class InterfaceToTipQaDAO {
                         gVendor.setVStatus("U");
                     }
 
-                    String[] nullPropertyNames = getNullPropertyNames(gVendor);
+                    String[] nullPropertyNames = getNullPropertyNames(stgVendor);
                     String[] propertiesToSkip = null;
 
                     if(newRecord) {
@@ -1651,5 +1659,78 @@ public class InterfaceToTipQaDAO {
                     "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
         }
         return response;
+    }
+
+    public Boolean processAgentReceiver(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
+             processSubAgentShipmentLocation(businessUnit,agentInfo,logId);
+            response = true;
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentReceiver Exception: " + e.getMessage());
+
+        }
+        return  response;
+    }
+
+    private void processSubAgentShipmentLocation(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception{
+        List<StgLocationCodes> stgLocationCodes = stgLocationCodesDAO.getLocationCodes(businessUnit);
+        for (StgLocationCodes stgLocationCode : stgLocationCodes) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Location record: " + stgLocationCode.getLocationCode());
+            List<String> businsessUnits = new ArrayList<>();
+            businsessUnits.add(businessUnit);
+            GLocationCodes gLocationCodes = gLocationCodeDAO.getLocationCode(stgLocationCode.getLocationCode(), businsessUnits);
+            Boolean newRecord = false;
+            if(Objects.isNull(gLocationCodes)) {
+                gLocationCodes = new GLocationCodes();
+                gLocationCodes.setRStatus("A");
+                gLocationCodes.setBusinessUnit(businessUnit);
+                newRecord = true;
+            }
+            if("A".equals(gLocationCodes.getRStatus())) {
+                if("D".equals(stgLocationCode.getTransType()) && !newRecord) {
+                    gLocationCodes.setRStatus("I");
+                }
+
+                String[] nullPropertyNames = getNullPropertyNames(stgLocationCode);
+                String[] propertiesToSkip = null;
+
+
+                if(newRecord) {
+                    gLocationCodes.setAppliesToAm("F");
+                    gLocationCodes.setAppliesToCa("F");
+                    gLocationCodes.setAppliesToCh("F");
+                    gLocationCodes.setAppliesToGt("F");
+                    gLocationCodes.setAppliesToIp("F");
+                    gLocationCodes.setAppliesToNc("F");
+                    gLocationCodes.setAppliesToTm("F");
+                    gLocationCodes.setAppliesToDm("F");
+                    gLocationCodes.setAppliesToSn("F");
+                    gLocationCodes.setFromHost("T");
+                    gLocationCodes.setUseLocToBinLocRel("F");
+                    gLocationCodes.setAppliesToIm("F");
+                } else {
+                    String[] defaultProperties = {"rStatus"};
+                    propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                            .toArray(String[]::new);
+                }
+                copyProperties(stgLocationCode, gLocationCodes, propertiesToSkip);
+                gLocationCodes.setLocateCode(stgLocationCode.getLocationCode());
+                if(!Objects.isNull(stgLocationCode.getLocationCodeDesc())) {
+                    gLocationCodes.setLocateCodeDesc(stgLocationCode.getLocationCodeDesc());
+                }
+                Boolean saveResult = true;
+                try {
+                    gLocationCodeDAO.updateSaveLocationCode(gLocationCodes, newRecord);
+                } catch (Exception e){
+                    saveResult = false;
+                }
+                stgLocationCode.setrStatus(saveResult ? "C" : "E");
+                stgLocationCodesDAO.saveLocationCodes(stgLocationCode,false,logId,agentInfo);
+             }
+        }
     }
 }
