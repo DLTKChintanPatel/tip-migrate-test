@@ -59,6 +59,7 @@ class DataSegmentFindFormController {
             }
             else{
                 self.dataSegmentListGridConfig = self.getDataSegmentListGridConfig();
+                self.dataSegmentService.updateElementType(data.data.customElements);
                 self.dataSegmentListGridData = data.data.customElements;
             }
         });

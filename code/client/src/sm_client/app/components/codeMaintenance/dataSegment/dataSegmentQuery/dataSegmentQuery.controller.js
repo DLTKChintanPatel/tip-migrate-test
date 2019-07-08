@@ -62,9 +62,16 @@ class DataSegmentQueryController extends DataSegmentController {
     }
 
     performQuery() {
+        var elementType = "";
+        if(this.segmentType)
+        {
+            // reset elementType from datetimewithstamp to datetime
+            elementType = this.segmentType.id == "datetimewithstamp" ? 'datetime' : this.segmentType.id;
+        }
+
         let params = {
             "label":              this.segmentName,
-            "elementType":        this.segmentType ? this.segmentType.id : "",
+            "elementType":        elementType,
             "businessUnit":       this.userData.businessUnit,
             "appliesToOperation": this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
             "appliesToAM":        this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
@@ -84,6 +91,9 @@ class DataSegmentQueryController extends DataSegmentController {
                 angular.element("#warningModal").modal("show");
             } else {
                 if (data.customElements) {
+                    // changing elementType from datetime to datetimewithstamp
+                    // to enable stamp functionality in tipqaui
+                    this.dataSegmentService.updateElementType(data.customElements);
                     this.domain.dataSegmentGridData = data.customElements;
                 } else {
                     this.domain.dataSegmentGridData = [];

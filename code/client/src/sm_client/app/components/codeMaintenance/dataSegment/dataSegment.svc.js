@@ -22,7 +22,7 @@ class DataSegmentService {
         let elementTypes = [
             { "id": 'checkbox', "name": lang.CHECK_BOX },
             { "id": 'date', "name": lang.DATE },
-            { "id": 'datetime', "name": lang.DATE_AND_TIME },
+            { "id": 'datetimewithstamp', "name": lang.DATE_AND_TIME },
             { "id": 'input', "name": lang.TEXT_FIELD },
             { "id": 'number', "name": lang.NUMERIC_FIELD },
             { "id": 'textarea', "name": lang.TEXT_BOX },
@@ -36,6 +36,15 @@ class DataSegmentService {
         return elementTypes;
     }
 
+    // changing elementType from datetime to datetimewithstamp to use tipqaui to enable stamp functionality
+    updateElementType(customElements){
+        customElements.forEach(element => {
+            if(element.elementType == 'datetime'){
+                element.elementType = 'datetimewithstamp';
+            }
+        });
+    }
+    
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataSegmentService( dataService );

@@ -3622,6 +3622,13 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     if (data.elements && data.elements.length > 0) {
                         this.customDataCaptureView = this.getElementsByLevel(data.elements, "O"); //Operation level elements
+                        // changing elementType from datetime to datetimewithstamp to enable stamp functionality
+                        this.customDataCaptureView.forEach(element => {
+                            if(element.elementType == 'datetime'){
+                                element.elementType = 'datetimewithstamp';
+                            }
+                        });
+                         
                         this.pieceLevelDataCaptureView = this.getElementsByLevel(data.elements, "P");    //Piece level elements
                         //For piece level
                         for (let i = 0; i < this.pieceLevelDataCaptureView.length; i++) {
@@ -3988,7 +3995,8 @@ class ShopFloorExecutionController extends ComponentController {
                                 break;
                             }
                             case 'date':
-                            case 'datetime': {
+                            case 'datetime': 
+                            case 'datetimewithstamp': {
                                 this.customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             }
@@ -4264,7 +4272,8 @@ class ShopFloorExecutionController extends ComponentController {
                             break;
                         }
                         case 'date':
-                        case 'datetime': {
+                        case 'datetime':
+                        case 'datetimewithstamp': {
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         }
@@ -4333,7 +4342,19 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     startStampClickEvent(element) {
-        if (!element.dataSource[element.bindValue2]) {
+        if(element.elementType == 'datetimewithstamp'){
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.dataService.getCurrentDBTime().then(result => {
+                    element.dataSource[element.bindValue] = this.frmtDateToDate(result.data.currentDate, true);
+                });
+            }
+            else{
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+            }
+        }
+        else if (!element.dataSource[element.bindValue2]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
                 element.dataSource[element.bindValue2] = this.frmtDateToDate(result.data.currentDate, true);

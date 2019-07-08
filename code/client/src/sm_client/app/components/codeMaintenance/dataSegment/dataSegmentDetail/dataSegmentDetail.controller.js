@@ -444,7 +444,8 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.moduleName = "SN";
         newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
         newElement.loginId = this.userData.loginId;
-        newElement.elementType = this.selectedElementType.id;
+        // reset elementType to datetime 
+        newElement.elementType = this.selectedElementType.id == 'datetimewithstamp' ? 'datetime' : this.selectedElementType.id;
         newElement.label = this.segmentRecord.label;
         newElement.isVisible = true;
         newElement.canDelete = true;
@@ -516,13 +517,16 @@ class DataSegmentDetailController extends DataSegmentController {
                 if (data.element) {
                     this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
                     this.segmentRecord.dateModified = data.element.dateModified;
-                    this.segmentRecord.dateModified = data.element.dateModified;
+                    
+                    // changing elementType from datetime to datetimewithstamp 
+                    // to enable stamp functionality in tipqaui
+                    this.segmentRecord.elementType = data.element.elementType == 'datetime' ? 'datetimewithstamp' : data.element.elementType;
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
                     let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-                    let segmentType = segmentTypeList.find( x => x.id === params.elementType );
-                    this.domain.elementType = segmentType ? segmentType.name : params.elementType;
+                    let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
+                    this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
                     //this.domain.elementType = params.elementType;
                     this.domain.label = this.segmentRecord.label;
                     if (this.newRecord) {

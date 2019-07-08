@@ -124,6 +124,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         this.customRecordRev = data.customRecordDetail.revision;
                     }
                     if (data.elements && data.elements.length > 0) {
+                        // changing elementType from datetime to datetimewithstamp to enable stamp functionality
+                        data.elements.forEach(element => {
+                            if(element.elementType == 'datetime' && element.dataCaptureLevel == 'O'){
+                                element.elementType = 'datetimewithstamp';
+                            }
+                        });
+
                         this.customDataCaptureView = data.elements;
                         for (let i = 0; i < this.customDataCaptureView.length; i++) {
                             this.prepareElementToDisplay(this.customDataCaptureView[i]);
