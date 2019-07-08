@@ -1,4 +1,4 @@
-// LINT_TAG 64F582E81F4EA51F2AA7AFAB473C6D3823FE9831B1E48452D52D5FF8F1D81709
+// LINT_TAG A5D4006D9DD65CCFC73B424B14B1C68115A87EEE3E206B1A8776F09F96589FCA
 'use strict';
 
 class caListService {
@@ -120,9 +120,9 @@ class caListService {
                 "caption":   lang.QUANTITY_INSPECTED
             },
             {
-                "alignment": 'center',
-                "dataField": 'delayDays',
-                "caption":   lang.DELAY_DAYS,
+                "alignment":          'center',
+                "dataField":          'delayDays',
+                "caption":            lang.DELAY_DAYS,
                 "calculateCellValue": (data) => {
                     let hours = (data.totalDelayMin % (24 * 60)) / 60;
                     let minutes = data.totalDelayMin % 60;
@@ -132,9 +132,9 @@ class caListService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'delayHours',
-                "caption":   lang.DELAY_HOURS,
+                "alignment":          'center',
+                "dataField":          'delayHours',
+                "caption":            lang.DELAY_HOURS,
                 "calculateCellValue": (data) => {
                     let minutes = data.totalDelayMin % 60;
                     let hours = (data.totalDelayMin - minutes) / 60;
@@ -303,10 +303,10 @@ class caListService {
                 "caption":   lang.REINSPECTION_DISCREPANT
             },
             {
-                "alignment": 'center',
-                "dataField": 'caFlwOk',
-                "caption":   lang.VERIFIED,
-                "dataType":  'boolean',
+                "alignment":          'center',
+                "dataField":          'caFlwOk',
+                "caption":            lang.VERIFIED,
+                "dataType":           'boolean',
                 "calculateCellValue": data => data.caFlwOk == 'T'
             },
             {
@@ -390,10 +390,10 @@ class caListService {
                 "caption":   lang.SITE_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'repeatDiscrepancy',
-                "caption":   lang.REPEAT_DISCREPANCY,
-                "dataType":  'boolean',
+                "alignment":          'center',
+                "dataField":          'repeatDiscrepancy',
+                "caption":            lang.REPEAT_DISCREPANCY,
+                "dataType":           'boolean',
                 "calculateCellValue": data => data.repeatDiscrepancy == 'T'
             },
             { // NEWLY ADDED
@@ -455,7 +455,7 @@ class caListService {
                 "alignment": 'center',
                 "dataField": 'mfgPartNumber',
                 "caption":   lang.MFG_PART_NUMBER
-            },          
+            },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
@@ -495,9 +495,14 @@ class caListService {
             },
             { // NEWLY ADDED
                 "alignment": 'center',
-                "dataField": 'pcaEffectivityVerified',
-                "caption":   lang.PCA_EFFECTIVITY_VERIFIED_1,
-                "dataType":  'boolean',
+                "dataField": 'workCenterDesc',
+                "caption":   lang.WORK_CENTER_DESCRIPTION
+            },
+            { // NEWLY ADDED
+                "alignment":          'center',
+                "dataField":          'pcaEffectivityVerified',
+                "caption":            lang.PCA_EFFECTIVITY_VERIFIED_1,
+                "dataType":           'boolean',
                 "calculateCellValue": data => data.pcaEffectivityVerified == 'T'
             },
             { // NEWLY ADDED
@@ -511,10 +516,10 @@ class caListService {
                 "caption":   lang.DATE_PCA_VERIFIED_1
             },
             { // NEWLY ADDED
-                "alignment": 'center',
-                "dataField": 'effectVerified',
-                "caption":   lang.EFFECTIVENESS_VERIFIED,
-                "dataType":  'boolean',
+                "alignment":          'center',
+                "dataField":          'effectVerified',
+                "caption":            lang.EFFECTIVENESS_VERIFIED,
+                "dataType":           'boolean',
                 "calculateCellValue": data => data.effectVerified == 'T'
             },
             { // NEWLY ADDED
@@ -550,238 +555,237 @@ class caListService {
         ];
     }
 
-
     getDetailedPartListGridColumns ( lang ) {
         return [
             {
-                alignment: 'center',
-                dataField: 'newCaLetter',
-                caption:   lang.NEW_CA_LETTER
+                "alignment": 'center',
+                "dataField": 'newCaLetter',
+                "caption":   lang.NEW_CA_LETTER
             },
             {
-                alignment: 'center',
-                dataField: 'caCategory',
-                caption:   lang.NEW_CATEGORY_CODE
+                "alignment": 'center',
+                "dataField": 'caCategory',
+                "caption":   lang.NEW_CATEGORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'caCategoryDesc',
-                caption:   lang.NEW_CATEGORY_CODE_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'caCategoryDesc',
+                "caption":   lang.NEW_CATEGORY_CODE_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'processCode',
-                caption:   lang.NEW_PROCESS_CODE
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.NEW_PROCESS_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'processDesc',
-                caption:   lang.NEW_PROCESS_CODE_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'processDesc',
+                "caption":   lang.NEW_PROCESS_CODE_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'defectLocation',
-                caption:   lang.NEW_DEFECT_LOCATION
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.NEW_DEFECT_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'd2ProblemDefined',
-                caption:   lang.NEW_D2_PROBLEM_DEFINED,
-                dataType:  'boolean',
-                calculateCellValue: data => data.d2ProblemDefined == 'T'
+                "alignment":          'center',
+                "dataField":          'd2ProblemDefined',
+                "caption":            lang.NEW_D2_PROBLEM_DEFINED,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.d2ProblemDefined == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'eraImplemented',
-                caption:   lang.NEW_ERA_IMPLEMENTED,
-                dataType:  'boolean',
-                calculateCellValue: data => data.eraImplemented == 'T'
+                "alignment":          'center',
+                "dataField":          'eraImplemented',
+                "caption":            lang.NEW_ERA_IMPLEMENTED,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.eraImplemented == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'eraPerformedBy',
-                caption:   lang.NEW_ERA_PERFORMED_BY
+                "alignment": 'center',
+                "dataField": 'eraPerformedBy',
+                "caption":   lang.NEW_ERA_PERFORMED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateEraComplete',
-                caption:   lang.NEW_DATE_ERA_COMPLETE
+                "alignment": 'center',
+                "dataField": 'dateEraComplete',
+                "caption":   lang.NEW_DATE_ERA_COMPLETE
             },
             {
-                alignment: 'center',
-                dataField: 'containImplemented',
-                caption:   lang.NEW_CONTAINMENT_IMPLEMENTED,
-                dataType:  'boolean',
-                calculateCellValue: data => data.containImplemented == 'T'
+                "alignment":          'center',
+                "dataField":          'containImplemented',
+                "caption":            lang.NEW_CONTAINMENT_IMPLEMENTED,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.containImplemented == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'containPerformedBy',
-                caption:   lang.NEW_CONTAINMENT_PERFORMED_BY
+                "alignment": 'center',
+                "dataField": 'containPerformedBy',
+                "caption":   lang.NEW_CONTAINMENT_PERFORMED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateContainComplete',
-                caption:   lang.NEW_DATE_CONTAINMENT_COMPLETE
+                "alignment": 'center',
+                "dataField": 'dateContainComplete',
+                "caption":   lang.NEW_DATE_CONTAINMENT_COMPLETE
             },
             {
-                alignment: 'center',
-                dataField: 'dateContainmentDue',
-                caption:   lang.NEW_DATE_CONTAINMENT_DUE
+                "alignment": 'center',
+                "dataField": 'dateContainmentDue',
+                "caption":   lang.NEW_DATE_CONTAINMENT_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'wcaCaLetter',
-                caption:   lang.WCA_CA_LETTER
+                "alignment": 'center',
+                "dataField": 'wcaCaLetter',
+                "caption":   lang.WCA_CA_LETTER
             },
             {
-                alignment: 'center',
-                dataField: 'causeCode',
-                caption:   lang.WCA_CAUSE_CODE
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.WCA_CAUSE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'causeLongDesc',
-                caption:   lang.WCA_CAUSE_CODE_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'causeLongDesc',
+                "caption":   lang.WCA_CAUSE_CODE_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'correctCode',
-                caption:   lang.WCA_CORRECT_CODE
+                "alignment": 'center',
+                "dataField": 'correctCode',
+                "caption":   lang.WCA_CORRECT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'correctLongDesc',
-                caption:   lang.WCA_CORRECT_CODE_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'correctLongDesc',
+                "caption":   lang.WCA_CORRECT_CODE_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'actionDueDate',
-                caption:   lang.WCA_ACTION_DUE_DATE
+                "alignment": 'center',
+                "dataField": 'actionDueDate',
+                "caption":   lang.WCA_ACTION_DUE_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'costOfQuality',
-                caption:   lang.WCA_COST_OF_QUALITY
+                "alignment": 'center',
+                "dataField": 'costOfQuality',
+                "caption":   lang.WCA_COST_OF_QUALITY
             },
             {
-                alignment: 'center',
-                dataField: 'detailTaskPlanReq',
-                caption:   lang.WCA_DETAIL_TASK_PLANNING_REQUIRED,
-                dataType:  'boolean',
-                calculateCellValue: data => data.detailTaskPlanReq == 'T'
+                "alignment":          'center',
+                "dataField":          'detailTaskPlanReq',
+                "caption":            lang.WCA_DETAIL_TASK_PLANNING_REQUIRED,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.detailTaskPlanReq == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'preventiveAction',
-                caption:   lang.WCA_PREVENTATIVE_ACTION,
-                dataType:  'boolean',
-                calculateCellValue: data => data.preventiveAction == 'T'
+                "alignment":          'center',
+                "dataField":          'preventiveAction',
+                "caption":            lang.WCA_PREVENTATIVE_ACTION,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.preventiveAction == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'correctiveAction',
-                caption:   lang.WCA_CORRECTIVE_ACTION,
-                dataType:  'boolean',
-                calculateCellValue: data => data.correctiveAction == 'T'
+                "alignment":          'center',
+                "dataField":          'correctiveAction',
+                "caption":            lang.WCA_CORRECTIVE_ACTION,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.correctiveAction == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'wcaFirstPassYield',
-                caption:   lang.WCA_FIRST_PASS_YIELD
+                "alignment": 'center',
+                "dataField": 'wcaFirstPassYield',
+                "caption":   lang.WCA_FIRST_PASS_YIELD
             },
             {
-                alignment: 'center',
-                dataField: 'wcaFirstPassApprovalDate',
-                caption:   lang.WCA_FIRST_PASS_YIELD_APPROVAL_DATE
+                "alignment": 'center',
+                "dataField": 'wcaFirstPassApprovalDate',
+                "caption":   lang.WCA_FIRST_PASS_YIELD_APPROVAL_DATE
             },
             {
-                alignment: 'center',
-                dataField: 'rcaDefined',
-                caption:   lang.WCA_RCA_DEFINED,
-                dataType:  'boolean',
-                calculateCellValue: data => data.rcaDefined == 'T'
+                "alignment":          'center',
+                "dataField":          'rcaDefined',
+                "caption":            lang.WCA_RCA_DEFINED,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.rcaDefined == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'rcaPerformedBy',
-                caption:   lang.WCA_RCA_PERFORMED_BY
+                "alignment": 'center',
+                "dataField": 'rcaPerformedBy',
+                "caption":   lang.WCA_RCA_PERFORMED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateRcaDefined',
-                caption:   lang.WCA_DATE_RCA_DEFINED
+                "alignment": 'center',
+                "dataField": 'dateRcaDefined',
+                "caption":   lang.WCA_DATE_RCA_DEFINED
             },
             {
-                alignment: 'center',
-                dataField: 'wcaPcaDefined',
-                caption:   lang.WCA_PCA_DEFINED,
-                dataType:  'boolean',
-                calculateCellValue: data => data.pcaDefined == 'T'
+                "alignment":          'center',
+                "dataField":          'wcaPcaDefined',
+                "caption":            lang.WCA_PCA_DEFINED,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.pcaDefined == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'wcaPcaPerformedBy',
-                caption:   lang.WCA_PCA_PERFORMED_BY
+                "alignment": 'center',
+                "dataField": 'wcaPcaPerformedBy',
+                "caption":   lang.WCA_PCA_PERFORMED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'wcaDatePcaDefined',
-                caption:   lang.WCA_DATE_PCA_DEFINED
+                "alignment": 'center',
+                "dataField": 'wcaDatePcaDefined',
+                "caption":   lang.WCA_DATE_PCA_DEFINED
             },
             {
-                alignment: 'center',
-                dataField: 'humanFactorContribution',
-                caption:   lang.WCA_HUMAN_FACTOR_CONTRIBUTION,
-                dataType:  'boolean',
-                calculateCellValue: data => data.humanFactorContribution == 'T'
+                "alignment":          'center',
+                "dataField":          'humanFactorContribution',
+                "caption":            lang.WCA_HUMAN_FACTOR_CONTRIBUTION,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.humanFactorContribution == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'humanFactorCategory',
-                caption:   lang.WCA_HUMAN_FACTOR_CATEGORY
+                "alignment": 'center',
+                "dataField": 'humanFactorCategory',
+                "caption":   lang.WCA_HUMAN_FACTOR_CATEGORY
             },
             {
-                alignment: 'center',
-                dataField: 'subtierSupplier',
-                caption:   lang.WCA_SUBTIER_SUPPLIER
+                "alignment": 'center',
+                "dataField": 'subtierSupplier',
+                "caption":   lang.WCA_SUBTIER_SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'wclCaLetter',
-                caption:   lang.WCL_CA_LETTER
+                "alignment": 'center',
+                "dataField": 'wclCaLetter',
+                "caption":   lang.WCL_CA_LETTER
             },
             {
-                alignment: 'center',
-                dataField: 'teamRecognized',
-                caption:   lang.WCL_TEAM_RECOGNIZED,
-                dataType:  'boolean',
-                calculateCellValue: data => data.teamRecognized == 'T'
+                "alignment":          'center',
+                "dataField":          'teamRecognized',
+                "caption":            lang.WCL_TEAM_RECOGNIZED,
+                "dataType":           'boolean',
+                "calculateCellValue": data => data.teamRecognized == 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'teamRecognizedBy',
-                caption:   lang.WCL_TEAM_RECOGNIZED_BY
+                "alignment": 'center',
+                "dataField": 'teamRecognizedBy',
+                "caption":   lang.WCL_TEAM_RECOGNIZED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateTeamRecognized',
-                caption:   lang.WCL_DATE_TEAM_RECOGNIZED
+                "alignment": 'center',
+                "dataField": 'dateTeamRecognized',
+                "caption":   lang.WCL_DATE_TEAM_RECOGNIZED
             },
             {
-                alignment: 'center',
-                dataField: 'totalCostIncurred',
-                caption:   lang.TOTAL_COST_INCURRED_POP_UP
+                "alignment": 'center',
+                "dataField": 'totalCostIncurred',
+                "caption":   lang.TOTAL_COST_INCURRED_POP_UP
             },
             {
-                alignment: 'center',
-                dataField: 'totalCostRecovered',
-                caption:   lang.TOTAL_COST_RECOVERED_POP_UP
+                "alignment": 'center',
+                "dataField": 'totalCostRecovered',
+                "caption":   lang.TOTAL_COST_RECOVERED_POP_UP
             },
             {
-                alignment: 'center',
-                dataField: 'recoveryPct',
-                caption:   lang.RECOVERY_PERCENTAGE_POP_UP
+                "alignment": 'center',
+                "dataField": 'recoveryPct',
+                "caption":   lang.RECOVERY_PERCENTAGE_POP_UP
             }
         ];
     }

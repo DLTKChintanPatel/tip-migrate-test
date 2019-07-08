@@ -201,6 +201,16 @@ class mdRoutingListController extends mdRoutingController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenterDesc',
+                "caption":   lang.WORK_CENTER_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             },

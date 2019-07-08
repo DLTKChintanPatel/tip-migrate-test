@@ -1,4 +1,4 @@
-// LINT_TAG 49B72D1E60F9F78FB415A3D1ACE31BD1BACA5DE22D8B84DABF1E0113CBA3B2E6
+// LINT_TAG BEA1DBEA0C5CDAF0BF8B8D704DD3B8AF078853AAD0CA7559E94B158793503724
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,9 +19,6 @@ import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';
 import template from './nonconformance.html!text';
 import controller from './nonconformanceState.controller';
-import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
-import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
-import LinkedCaCreationPrompt from '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let nonconformanceComponent = function () {
@@ -48,9 +45,6 @@ let nonconformance = angular.module( 'app.nonconformance', [
     ncClosure.name,
     ncTypeList.name,
     ncActionHistory.name,
-    'reassigneefindform',
-    'infodrilldownform',
-    'loginidfindform',
     'linkedcacreationprompt',
     'attachmentBar',
     messageDialogBox.name

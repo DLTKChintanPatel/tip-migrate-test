@@ -667,6 +667,7 @@ class ncDiscrepancyController extends NonconformanceController {
     handleCaChange () {
         if ( this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length ) {
             this.caChanged.add( this.scope.currentNumber );
+            this.dataModified();
         }
     }
 
@@ -694,6 +695,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( row && row.caNumber && this.ncLineItem ) {
             this.ncLineItem.canumber = row.caNumber;
             this.caChanged.add( this.scope.currentNumber );
+            this.dataModified();
         }
     }
 
@@ -1836,7 +1838,7 @@ class ncDiscrepancyController extends NonconformanceController {
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
             super.navigateToPage( 'nccausecorrectiveaction' );
         } else if ( this.ncRecord.ncStatus == 'WD' && this.ncPwAdmin.allowViewWdPriorToWcl == 'F' ) {
-            this.$state.go( 'app.nonconformance.ncidentification' );
+            super.navigateToPage( 'ncidentification' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             // this.$state.go('app.nonconformance.ncdisposition');
             super.navigateToPage( 'ncdisposition' );
@@ -2140,10 +2142,6 @@ class ncDiscrepancyController extends NonconformanceController {
             return this.ncData.nclines[largestNCLineIndex];
         }
         return {};
-    }
-
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
     }
 
     updateViews () {
@@ -3002,7 +3000,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.ncData.ncRecord = data.ncRecord;
                     this.ncRecord = data.ncRecord;
                     super.setHeaderInfo( this.ncRecord, this.parentScope );
-                    this.$state.go( 'app.nonconformance.ncapprovals', {}, { "reload": 'app.nonconformance.ncapprovals' } );
+                    super.navigateToPage('ncapprovals', {}, true );
                 }
             } );
         }

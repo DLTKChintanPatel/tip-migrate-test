@@ -1,8 +1,8 @@
-// LINT_TAG B7828D3EC7B226E0FE00D8A7DFD1AD99565DA9908C2F1D2108AA61B14829575
+// LINT_TAG F69DB274C9D0763FFC3002B979A2E46DFAA0B3479B8AEA7CC90CF5523894F81C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, initGridStateStoring } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -21,6 +21,7 @@ class ReassigneeFindFormController {
         this.name = 'assigneeFindForm';
         this.dataService = dataService;
         this.assigneeListGridContainer = 'assigneeListGridContainer';
+        this.assigneeListGridGenericName = 'reassignFindFormGrid';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.enums = new Enums();
@@ -150,6 +151,17 @@ class ReassigneeFindFormController {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
         };
+        gridConfig.stateStoring = {
+            "enabled":       true,
+            "savingTimeout": 5000,
+            "type":          'custom',
+            "customLoad":    () => {
+                return this.dataService.getGridLayout( this.dataService.getUser(), this.assigneeListGridGenericName, null );
+            },
+            "customSave": ( e ) => {
+                return this.dataService.setGridLayout( this.dataService.getUser(), this.assigneeListGridGenericName, null, e );
+            }
+        };
         return gridConfig;
     }
 
@@ -195,11 +207,6 @@ class ReassigneeFindFormController {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'forceLoginIdUse',
-                "caption":   lang.FORCE_LOGINID_USE,
-            },
-            {
                 "alignment":    'center',
                 "dataField":    'apprGrp',
                 "caption":      lang.APPR_GRP,
@@ -209,6 +216,41 @@ class ReassigneeFindFormController {
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupName',
+                "caption":   lang.GRP_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'forceLoginIdUse',
+                "caption":   lang.FORCE_LOGINID_USE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'telephone',
+                "caption":   lang.TELEPHONE_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'titleOccupation',
+                "caption":   lang.TITLE_OCCUPATION,
             },
             {
                 "alignment": 'center',
@@ -237,11 +279,6 @@ class ReassigneeFindFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'groupName',
-                "caption":   lang.GRP_NAME,
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'description',
                 "caption":   lang.DESCRIPTION,
             },
@@ -249,32 +286,6 @@ class ReassigneeFindFormController {
                 "alignment": 'center',
                 "dataField": 'ncEscalationEmailUser',
                 "caption":   lang.NC_ESCALATION_EMAIL_USER,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'firstName',
-                "caption":   lang.FIRST_NAME,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lastName',
-                "caption":   lang.LAST_NAME,
-            },
-
-            {
-                "alignment": 'center',
-                "dataField": 'telephone',
-                "caption":   lang.TELEPHONE_NUMBER,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'email',
-                "caption":   lang.EMAIL,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'titleOccupation',
-                "caption":   lang.TITLE_OCCUPATION,
             },
             {
                 "alignment": 'center',

@@ -451,7 +451,27 @@ class mdRoutingOpStepController extends mdRoutingController {
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.addClass( "uppercase" );
                 } else if ( e.dataField == 'workCenter' ) {
+                    self.opRecordedEdited = true;
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        e.row.data.workCenter = args.value;
+                        let params = {
+                            "workCenter":   e.row.data.workCenter,
+                            "businessUnit": self.userData.businessUnit
+                        };
+                        self.dataService.findWorkCenterList(params).then(data =>{
+                            if (data.data.message) {
+                                self.warningMessage = data.data.message;
+                                angular.element('#generalRoutingOpWarningModal').modal('show');
+                            } else {
+                                if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                                    e.row.data.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                                } else {
+                                    e.row.data.workCenterDesc = "";
+                                }
+                            }
+                        });
+                    };
                 } else if ( e.dataField == 'reworkType' ) {
                     e.editorElement.addClass( "uppercase" );
                 } else if ( e.dataField == 'operationHours' ) {
@@ -622,6 +642,13 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "alignment": 'center',
                 "dataField": 'workCenter',
                 "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment":          'center',
+                "dataField":    'workCenterDesc',
+                "caption":      lang.WORK_CENTER_DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":          'center',

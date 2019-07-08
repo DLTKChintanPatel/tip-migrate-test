@@ -1,4 +1,4 @@
-// LINT_TAG CE283099AFFE87D76AA09E0866A3B8CD799897979DCFF0BBEC9B693BB0DCE068
+// LINT_TAG 391BDBEB5784E760D5A63C88AD81174DAD73ABACD8665F3045DBACBE02813FC7
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -14,7 +14,7 @@ class SourceIdentificationController extends SourceInspectionController {
         this.state = $state;
         self = this;
         this.fromState = $stateParams.fromState;
-        this.internalUser = ( this.userData.restrictSupplier == null ? true:false );
+        this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.siIdentificationData = this.domain.getDomainData();
         this.siConfigData = this.domain.getSiConfig();
         this.siResultsData = this.domain.getDomainData();
@@ -51,9 +51,9 @@ class SourceIdentificationController extends SourceInspectionController {
 
     initUISortingOptions () {
         this.sortableOptionsCriticalView = {
-            "connectWith":   '#SIIdentificationParentId .tipitem',
+            "connectWith": '#SIIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop":          ( e, ui ) => {
+            "stop":        ( e, ui ) => {
                 var logEntry = this.criticalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -61,9 +61,9 @@ class SourceIdentificationController extends SourceInspectionController {
         };
 
         this.sortableOptionsQuantityView = {
-            "connectWith":   '#SIIdentificationParentId .tipitem',
+            "connectWith": '#SIIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop":          ( e, ui ) => {
+            "stop":        ( e, ui ) => {
                 var logEntry = this.quantityView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -107,16 +107,16 @@ class SourceIdentificationController extends SourceInspectionController {
                 "bindValue":      "partNumber",
             },
             {
-                "id":             "startedBy",
-                "elementType":    "input",
-                "displayLabelID": "STARTED_BY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "siRecord",
-                "bindValue":      "startedBy",
-                "isDrilldown":    true,
+                "id":                      "startedBy",
+                "elementType":             "input",
+                "displayLabelID":          "STARTED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "siRecord",
+                "bindValue":               "startedBy",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownStartedBy"
             },
             {
@@ -142,16 +142,16 @@ class SourceIdentificationController extends SourceInspectionController {
                 "bindValue":      "partDesc",
             },
             {
-                "id":             "whoResp",
-                "elementType":    "input",
-                "displayLabelID": "ASSIGNED_TO",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "siRecord",
-                "bindValue":      "whoResp",
-                "isDrilldown":    true,
+                "id":                      "whoResp",
+                "elementType":             "input",
+                "displayLabelID":          "ASSIGNED_TO",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "siRecord",
+                "bindValue":               "whoResp",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownAssignedTo"
             },
             {
@@ -177,16 +177,16 @@ class SourceIdentificationController extends SourceInspectionController {
                 "bindValue":      "partRevision",
             },
             {
-                "id":             "inspBy",
-                "elementType":    "input",
-                "displayLabelID": "INSPECTED_BY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "siRecord",
-                "bindValue":      "inspBy",
-                "isDrilldown":    true,
+                "id":                      "inspBy",
+                "elementType":             "input",
+                "displayLabelID":          "INSPECTED_BY",
+                "isVisible":               true,
+                "isReadOnly":              true,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "siRecord",
+                "bindValue":               "inspBy",
+                "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownInspectedBy"
             },
             {
@@ -340,7 +340,7 @@ class SourceIdentificationController extends SourceInspectionController {
                 $log.info( 'Received Selected Row Data: ', data );
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
-                }else {
+                } else {
                     this.domain.setDomainData( data );
                     this.siResultData = data;
                     this.siRecord = this.siResultData.riRecord;
@@ -373,11 +373,11 @@ class SourceIdentificationController extends SourceInspectionController {
     initiateSI () {
         if ( this.siRecord.isSerialized == "F" ) {
             angular.element( '#userInput' ).modal( 'show' );
-        } else{
+        } else {
             angular.element( '#siSerial' ).modal( 'show' );
         }
     }
-    
+
     yesInitSi () {
         angular.element( '#siSerial' ).modal( 'show' );
     }
@@ -392,7 +392,7 @@ class SourceIdentificationController extends SourceInspectionController {
         if ( this.internalUser && this.siIdentificationData.inspStatus == "C" ) {
             if ( this.siIdentificationData.riPwadmin.editClosedInsp == "T" ) {
                 this.dataResponseDue = false;
-            } else{
+            } else {
                 this.dataResponseDue = true;
             }
         }
@@ -485,10 +485,11 @@ class SourceIdentificationController extends SourceInspectionController {
             if ( data.data.message ) {
                 this.invalidSerialRange = true;
                 switch ( data.data.messageCode ) {
-                    case 1:
+                    case 1: {
                         let msg = this.vari[0].SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace( "%1%", data.data.messageText );
                         break;
+                    }
                     case 2:
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
@@ -515,7 +516,7 @@ class SourceIdentificationController extends SourceInspectionController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 this.serialsList = data.data.serialNumbers;
@@ -538,8 +539,8 @@ class SourceIdentificationController extends SourceInspectionController {
             let supplierStatus = supplierDetail.newStatus;
             if ( ( this.siConfigData.srStatusPrevent != null && this.siConfigData.srStatusPrevent == supplierStatus ) || ( this.siConfigData.srStatusPrevent2 != null && this.siConfigData.srStatusPrevent2 == supplierStatus ) || ( this.siConfigData.srStatusPrevent3 != null && this.siConfigData.srStatusPrevent3 == supplierStatus ) ) {
                 this.notifyUser();
-            } 
-        }else {
+            }
+        } else {
             this.notifyUser();
         }
     }

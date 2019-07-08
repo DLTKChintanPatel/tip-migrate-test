@@ -1,3 +1,4 @@
+// LINT_TAG 27EB20609AFAE0256F444AAB30786C12820B5F3D7500134B8B3FC0E55467C747
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,13 +7,11 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ncApprovalsService from './ncApprovals.svc';
 import ncApprovalsComponent from './ncApprovals.component';
 
 let ncApprovals = angular.module( 'ncApprovals', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -20,7 +19,10 @@ let ncApprovals = angular.module( 'ncApprovals', [
         $stateProvider
             .state( 'app.nonconformance.ncapprovals', {
                 "url":      '/ncapprovals',
-                "template": '<ncapprovals></ncapprovals>'
+                "template": '<ncapprovals></ncapprovals>',
+                "params":   {
+                    "canAutoProcess": null
+                },
             } );
     } )
     .directive( 'ncapprovals', ncApprovalsComponent )

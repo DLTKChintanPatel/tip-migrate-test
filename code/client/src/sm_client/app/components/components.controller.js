@@ -529,7 +529,19 @@ class ComponentController {
     }
 
     loadUILayout(params) {
-        return this.dataService.loadUILayout(params).then(result => result.data);
+        let key = JSON.stringify(params);
+        if (this.dataService.uiLayoutCache[key]) {
+            return new Promise((resolve, reject) => {
+                resolve(this.dataService.uiLayoutCache[key]);
+            });
+        } else {
+            return this.dataService.loadUILayout(params).then(result => {
+                if (!result.data.message) {
+                    this.dataService.uiLayoutCache[key] = result.data;
+                }
+                return result.data;
+            });
+        }
     }
 
     saveUILayout(params) {

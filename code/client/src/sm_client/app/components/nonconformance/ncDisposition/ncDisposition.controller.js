@@ -1950,21 +1950,29 @@ class ncDispositionController extends NonconformanceController {
             angular.element( '#letterSelect' ).modal( 'show' );
         } else {
             this.selectedLetter  = this.letterList[0];
+            if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
             this.saveData().then(() => {
                 this.addLetter();
             }).catch(() => {
             });
+            } else {
+                this.addLetter();
         }
+    }
     }
 
     clickAddLetter () {
         $log.info('clickAddLeter');
         angular.element('#letterSelect').modal('hide');
         let self = this;
+        if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
         this.saveData().then(() => {
             self.addLetter();
         }).catch(() => {
         });
+        } else {
+            self.addLetter();
+    }
     }
 
     addLetter() {
@@ -2011,7 +2019,7 @@ class ncDispositionController extends NonconformanceController {
                 "dispDescription":            '',
                 "ncInvestigation":            ''
             };
-        this.getAllocatedBasedOnLetter();
+        this.getAllocatedBasedOnLetter().then(() => {
         this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
         this.sortLines();
         this.customElementData = {};
@@ -2028,6 +2036,7 @@ class ncDispositionController extends NonconformanceController {
             this.enableDisableFields();
             this.isFirstLoad = false;
         }
+        });
     }
 
     getDispCodeDesc() {
@@ -3457,6 +3466,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
+        var deferred = this.$q.defer();
         if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
             let self = this;
             let params = {
@@ -3499,10 +3509,13 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         self.updateViews();
                     }
+                    deferred.resolve();
                 } );
         } else {
             this.updateViews();
+            deferred.resolve();
         }
+        return deferred.promise;
     }
 
     insertNcSerialDisp ( moveData ) {
@@ -3531,10 +3544,10 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     self.getAllocatedBasedOnLetter( true );
                     self.moveData = [];
-                    if (this.autoAssignSerial) {
-                        this.closeAllocateDeallocate ();
+                    // if (this.autoAssignSerial) {
+                    //     this.closeAllocateDeallocate ();
+                    // }
                     }
-                }
             } );
     }
 

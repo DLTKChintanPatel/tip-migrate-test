@@ -1,4 +1,4 @@
-// LINT_TAG 8BC37F974FA2E772D75D3064BCECA66E5931F7AF4F63B4A1EEFC074D6B03CEEB
+// LINT_TAG FE8C8D98DEAB3C0A59B97C8D7F61DC5040457AC4EF51E1123BF3ACA13DE0DAE7
 
 'use strict';
 import $log from 'hlog';
@@ -745,7 +745,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
         this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
         this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
-        this.setElementState( "dateContainmentDue", "T", "O", "F" );
+        this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
         this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
         this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
         this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
@@ -754,6 +754,15 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         if ( caType.useRiskAssessment === 'T' ) {
             this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+        }
+        this.setElementState( "eraText", "F", "O", "F" );
+        this.setElementState( "riskAssessmentText", "F", "O", "F" );
+
+        //TODO - Handle all elements in screen in proper way, not just Date Containment Due
+        if (!this.lookUpUIElementById.dateContainmentDue.isReadOnly) {
+            if (this.caRecord && (this.caRecord.caStatus != 'NEW' || this.caLineItem.containImplemented == 'T')) {
+                this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
+            }
         }
     }
 
@@ -977,7 +986,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     "isContainTextRevised":       'F',
                     "isContainAttachmentRevised": 'F',
                     "d2ProblemDefined":           'F',
-                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? this.getNextDateInRange() : null,
+                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? (this.caData.caTypes.defaultContainDays ? this.getNextDateInRange() : new Date()) : null,
                     "isLetterDeleted":            'F',
                     "defectLocation":             '',
                     "riskCompleted":              'F',
@@ -1012,6 +1021,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     clickCancel () {
         $log.info( 'clickCancel' );
+        this.domain.clearMemoText();
         this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.updateViews();
     }
@@ -1075,10 +1085,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             return this.caDiscrepancyData.calineD[largestCALineIndex];
         }
         return {};
-    }
-
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
     }
 
     updateViews () {
@@ -1261,6 +1267,11 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateContainComplete = null;
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
         this.dataModified();
+        if ( this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' ) {
+            this.lookUpUIElementById.dateContainmentDue.isReadOnly = false;
+        } else if ( this.caRecord ) {
+            this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
+        }
     }
 
     setResetRiskAssessment () {
@@ -1565,7 +1576,11 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( data.caRecord, this.parentScope );
-                this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {
+                    this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                } else {
+                    this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+                }
             }
         } );
     }
@@ -1629,7 +1644,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
-                    if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -1829,15 +1844,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             "indexDate":    this.caRecord.caExtension ? this.caRecord.caExtension : this.dateToFrmtDate(this.caRecord.caDateCreat),
             "offset":       this.caData.caTypes.defaultContainDays
         };
-        if ( this.caData.caTypes.defaultContainDays ) {
-            this.caDiscrepancyService.getNextDateInRange( params )
-                .then( data => {
-                    this.caLineItem.dateContainmentDue = data.nextDateInRange;
-                    this.formatDate();
-                } );
-        } else {
-            this.caLineItem.dateContainmentDue = new Date();
-        }
+        this.caDiscrepancyService.getNextDateInRange( params )
+            .then( data => {
+                this.caLineItem.dateContainmentDue = data.nextDateInRange;
+                this.formatDate();
+            } );
     }
 
     /** Convert all string date into javascript object to display in UI*/

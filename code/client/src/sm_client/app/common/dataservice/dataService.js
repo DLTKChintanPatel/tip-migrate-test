@@ -25,6 +25,8 @@ class DataService {
         this.childIndex = 0;
         this.woListState = {};
         this.ncData = {};
+        this.uiLayoutCache = {};
+        this.customElementIdCache = {};
         this.caReturning = false;
         this.hasLangObj = false;
 
@@ -93,6 +95,7 @@ class DataService {
             "loginId": this.getUser().getUserData().loginId,
             "lData":   JSON.stringify([])
         };
+        this.mruMapLoaded = true;
         this.doPut("web/getMRUItems", req).then(resp => {
             if (resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
                 let pairArray = JSON.parse(resp.data.ldata);
@@ -111,7 +114,6 @@ class DataService {
                         this.addToArray(rmap, entry, 10);
                     }
                 }
-                this.mruMapLoaded = true;
             } else {
                 return new Map();
             }
@@ -4209,7 +4211,19 @@ class DataService {
     }
 
     getAllCustomElements(params) {
-        return this.doPut('dataCapture/getAllElements', params);
+        let key = JSON.stringify(params);
+        if (this.customElementIdCache[key]) {
+            return new Promise((resolve, reject) => {
+                resolve(this.customElementIdCache[key]);
+            });
+        } else {
+            return this.doPut('dataCapture/getAllElements', params).then(result => {
+                if (!result.data.message) {
+                    this.customElementIdCache[key] = result;
+    }
+                return result;
+            });
+        }
     }
 
     updateRecordsToElementsRelation(params) {

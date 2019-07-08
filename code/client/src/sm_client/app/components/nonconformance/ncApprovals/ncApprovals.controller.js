@@ -13,6 +13,7 @@ class NcApprovalsController extends NonconformanceController {
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
+        this.stateParams = $stateParams;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
         this.siState = this.domain.getSiStateData();
@@ -66,7 +67,7 @@ class NcApprovalsController extends NonconformanceController {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
-            self.process();
+            self.process(true);
         } );
     }
 
@@ -209,7 +210,7 @@ class NcApprovalsController extends NonconformanceController {
 
             if ( this.ncApprovalsGridData ) {
                 if ( this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA" ) {
-                    this.process();
+                    this.process(this.stateParams.canAutoProcess);
                 }
             }
         };
@@ -304,7 +305,8 @@ class NcApprovalsController extends NonconformanceController {
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process () {
+    process (canAutoProcess) {
+        if (canAutoProcess) {
         let approvedList = [];
         for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
             if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
@@ -320,6 +322,7 @@ class NcApprovalsController extends NonconformanceController {
         if ( count == 0 ) {
             this.processToNextNcStatus();
         }
+    }
     }
 
     processToNextNcStatus () {
@@ -620,7 +623,7 @@ class NcApprovalsController extends NonconformanceController {
                     } else {
                         this.ncData.ncRecord = data.ncRecord;
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
-                        super.navigateToPage( 'ncapprovals', {}, true );
+                        super.navigateToPage( 'ncapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                         angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     }
@@ -696,7 +699,7 @@ class NcApprovalsController extends NonconformanceController {
                         this.apprModelClear();
                         this.ncData.ncRecord = data.ncRecord;
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
-                        super.navigateToPage( 'ncapprovals', {}, true );
+                        super.navigateToPage( 'ncapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                     }
                 } );
