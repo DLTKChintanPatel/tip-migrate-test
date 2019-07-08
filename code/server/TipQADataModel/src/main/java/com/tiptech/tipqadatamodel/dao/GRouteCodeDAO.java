@@ -1,4 +1,4 @@
-// LINT_TAG 8D67647FA6642DA757E1E076C00BF90D371BCE48DF7ACAAAC8BE8D9752CEED67
+// LINT_TAG C65CA6081EE3CA18BBAC926CD157240103BE81E12CA1D914BEEE1F19D4C0B17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -492,8 +492,19 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("routeNumber", routeNumber)); 
-        GRouteCode response = (GRouteCode) cr.uniqueResult();   
-        return response;
+        List<GRouteCode> response = cr.list();
+        if(response.size() == 1) {
+            return response.get(0);
+        } else if(response.isEmpty()) {
+            return null;
+        } else {
+            for(GRouteCode code : response) {
+                if(code.getBusinessUnit().equals(businessUnitList.get(0))) {
+                    return code;
+                }
+            }
+            return response.get(0);
+        }
     }
     
     public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, String rStatus){
@@ -506,8 +517,19 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
-        GRouteCode response = (GRouteCode) cr.uniqueResult();   
-        return response;
+        List<GRouteCode> response = cr.list();
+        if(response.size() == 1) {
+            return response.get(0);
+        } else if(response.isEmpty()) {
+            return null;
+        } else {
+            for(GRouteCode code : response) {
+                if(code.getBusinessUnit().equals(businessUnitList.get(0))) {
+                    return code;
+                }
+            }
+            return response.get(0);
+        }
     }
     
     public List<GRouteCode> getRouteCodeList (String routeCode,Long routeRev, Long routeNumber, List<String> businessUnitList){
@@ -534,7 +556,7 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeRev", routeRev));
         cr.add(Restrictions.eq("routeNumber", routeNumber));
-//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         List<GRouteOperationSteps> RouteStepList = cr.list();   
         return RouteStepList;
     }

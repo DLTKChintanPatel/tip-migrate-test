@@ -1,4 +1,4 @@
-// LINT_TAG C81CA16DAE4467C0B0906C7EF51B7360153ED3483FB1111B801D3C0E9679609C
+// LINT_TAG 1AD16BDDDCF151E36DF0BBB2CCFA01EB04BF36F0CFF97A20B5E9063896EF38A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,12 +51,13 @@ public class TIPQAInternationalization {
             /**
              * Logic to find which keys are not UPPER CASE by Standard - BEGINS
             */
-            /*FileWriter badPropertywriter = new FileWriter(english_i18N_file+".bad");
+            FileWriter badPropertywriter = new FileWriter(english_i18N_file+".bad");
             Properties badEnglishProperties = new Properties();
             
             
             Iterator englishIter = english.entrySet().iterator();
-            String key, value;
+            String key;
+            //String value;
             while (englishIter.hasNext()) {
                 Map.Entry<String, String> pair = (Map.Entry<String, String>) englishIter.next();
                 key = pair.getKey();
@@ -68,7 +69,7 @@ public class TIPQAInternationalization {
             if(!badEnglishProperties.isEmpty()) {
                 System.err.println("The property keys are not up to standard. Please review the file with .bad extension for details");
                 System.exit(-1);
-            }*/
+            }
             /**
              * Logic to find which keys are not UPPER CASE by Standard - ENDS
             */

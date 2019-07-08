@@ -1,4 +1,4 @@
-// LINT_TAG 8D4C8ACEE13A8753DFFBC314B086CBFB950E96F1071D3C32EB9EB97C897C7BD4
+// LINT_TAG 42390AC4AE33AA322F4FF77D833C80213081FCF4D418B5FAD1D5736E2E967C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,8 @@ import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
 import com.tiptech.tipqaservices.dto.HostOrganizationMappingDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
@@ -169,7 +171,7 @@ public class InterfaceService {
     
     public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) {
         BaseDTO response = new BaseDTO();
-        interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus());
+//        interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus());
         return response;
     }
     
@@ -241,6 +243,19 @@ public class InterfaceService {
         }
         UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
         response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
+        return response;
+    }
+    
+    public GetAgentOverwriteSettingsResponseDTO getAgentOverwriteSettings(GetAgentOverwriteSettingsRequestDTO req) {
+        GetAgentOverwriteSettingsResponseDTO response = new GetAgentOverwriteSettingsResponseDTO();
+        response.setOverwriteSettings(interfaceDAO.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit()));
+        return response;
+    }
+    
+    public GetAgentOverwriteSettingsResponseDTO saveAgentOverwriteSettings(GetAgentOverwriteSettingsResponseDTO req) {
+        GetAgentOverwriteSettingsResponseDTO response = new GetAgentOverwriteSettingsResponseDTO();
+        interfaceDAO.saveOrUpdateObjectList(req.getOverwriteSettings());
+        response.setOverwriteSettings(interfaceDAO.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit()));
         return response;
     }
     

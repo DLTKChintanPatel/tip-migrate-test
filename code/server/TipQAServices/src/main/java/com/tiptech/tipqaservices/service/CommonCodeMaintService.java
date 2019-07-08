@@ -1,4 +1,4 @@
-// LINT_TAG 79763263C4AB49C4F4284B61D9DC6F9B28DDC3CD6E482E93858B927D9989ECE2
+// LINT_TAG F3A76484E3C9DFCD1BCD112501B37FB94E5B38770E3FCAC3B7A987818F5FE6F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4884,6 +4884,26 @@ public class CommonCodeMaintService {
         response.setSampleMethodList(samplePlanDTO);
         return response;
     }
+    
+    public SampleMethodListResponseDTO getFullSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
+        SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
+        List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
+        for(GSamplePlans tempLevel : samplePlans) {
+            GSamplePlansDTO tempDTO = new GSamplePlansDTO();
+            PropertyHelper.copyProperties(tempLevel, tempDTO);
+            if(tempDTO.getGSamplePlansPk() != 0) {
+                GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(tempDTO.getGSamplePlansPk(), tempDTO.getBusinessUnit());
+                if(ext != null) {
+                    tempDTO.setDateRevised(ext.getDateRevised());
+                    tempDTO.setRevisedBy(ext.getRevisedBy());
+                }
+            }
+            samplePlanDTO.add(tempDTO);
+        }
+        response.setSampleMethodList(samplePlanDTO);
+        return response;
+    }
 
     public SampleMethodUpdateResponseDTO updateSaveSampleMethod(SampleMethodUpdateRequestDTO request) throws Exception {
         SampleMethodUpdateResponseDTO response = new SampleMethodUpdateResponseDTO();
@@ -5386,22 +5406,35 @@ public class CommonCodeMaintService {
         response.setRepairOrderList(gRepairOrdersDAO.getRepairOrderList(request.getRepairOrder(), request.getrStatus(), businessUnits));
         return response;
     }
-
+    
+    @Transactional
     public RepairOrderUpdateResponseDTO updateSaveRepairOrder(RepairOrderUpdateRequestDTO request) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
         RepairOrderUpdateResponseDTO response = new RepairOrderUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits);
+        List<GItemMaster> itemMasters = itemDAO.getItemMasterList(session, businessUnits, request.getRepairOrderRecord().getPartNumber(), "A");
+        if(itemMasters.isEmpty()) {
+            response.setMessage("ENTER_VALID_PART_NUMBER");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        GRepairOrders repairOrder = gRepairOrdersDAO.getRepairOrders(session, request.getRepairOrderRecord().getRepairNumber(), businessUnits);
         if(repairOrder != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_REPAIR_ORDER");
         } else {
-            if(request.isIsNew()) {
-                request.getRepairOrderRecord().setRStatus("A");
-                request.getRepairOrderRecord().setDateCreated(dateUtils.getCurrentDBDate());
+            if(repairOrder != null) {
+                copyProperties(request.getRepairOrderRecord(), repairOrder);
+            } else {
+                repairOrder = request.getRepairOrderRecord();
             }
-            request.getRepairOrderRecord().setDateModified(dateUtils.getCurrentDBDate());
-            request.getRepairOrderRecord().setWhoModified(userInfo.getLoginId());
-            gRepairOrdersDAO.saveOrUpdate(request.getRepairOrderRecord());
-            response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(request.getRepairOrderRecord().getRepairNumber(), businessUnits));
+            if(request.isIsNew()) {
+                repairOrder.setRStatus("A");
+                repairOrder.setDateCreated(dateUtils.getCurrentDBDate());
+            }
+            repairOrder.setDateModified(dateUtils.getCurrentDBDate());
+            repairOrder.setWhoModified(userInfo.getLoginId());
+            session.saveOrUpdate(repairOrder);
+            response.setRepairOrderRecord(gRepairOrdersDAO.getRepairOrders(session, request.getRepairOrderRecord().getRepairNumber(), businessUnits));
         }
 
         return response;

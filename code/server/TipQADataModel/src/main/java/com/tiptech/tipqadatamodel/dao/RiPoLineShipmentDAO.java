@@ -1,3 +1,4 @@
+// LINT_TAG C0A69ACD36AF7E9BB30309ED369CCC07B465821B45BA442F8F3714E7A0E62391
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +11,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -37,5 +39,32 @@ public class RiPoLineShipmentDAO {
        List<RiPoLineShipment> siShipments = cr.list();
        return siShipments;
     }
-    
+
+    public Boolean updateSavePoLineShipment(RiPoLineShipment poLineShipment, Boolean isNewRecord) throws Exception {
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(poLineShipment);
+            }
+            else{
+                session.update(poLineShipment);
+            }
+            tx.commit();
+            session.close();
+            response = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return response;
+    }
 }

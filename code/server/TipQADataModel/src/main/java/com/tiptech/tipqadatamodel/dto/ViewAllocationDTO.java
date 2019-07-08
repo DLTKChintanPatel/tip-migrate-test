@@ -1,4 +1,4 @@
-// LINT_TAG B676CBE9BEDE9630020E71EC425D601B412E17052DE686F4C2F906FC7D3C54A8
+// LINT_TAG CD648D97B4783D6F41B1BF2EDDC0014770B8CB57F7527303DD3F2325E69C4255
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -13,8 +13,11 @@ public class ViewAllocationDTO {
     //IM_MATERIAL_ALLOCATION
     private long imMaterialAllocationPk;
     private String workOrder;
+    private String cureLoginId;
+    private Date dateCured;
+    private String ovenAutoclave;
     
-    //TCM_INVENTORY
+    //TCM_INVENTORYTcm
     private String lotCode;
     private String container;
     private String inventoryStatus;
@@ -45,8 +48,8 @@ public class ViewAllocationDTO {
     
     //G_WORK_ORDER_OPERATION_STEPS
     private String operationCode;
-    private long stepOrder;
-    private long stepOrderSub;
+    private Long stepOrder;
+    private Long stepOrderSub;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -74,6 +77,9 @@ public class ViewAllocationDTO {
         this.imMaterialAllocationPk = ((BigDecimal)element[i]).longValue();
         i++;
         this.workOrder = (String)element[i++];
+        this.cureLoginId = (String)element[i++];
+        this.dateCured = (Date)element[i++];
+        this.ovenAutoclave = (String)element[i++];
         this.lotCode = (String)element[i++];
         this.container = (String)element[i++];
         this.inventoryStatus = (String)element[i++];
@@ -101,9 +107,9 @@ public class ViewAllocationDTO {
         this.partNumber = (String)element[i++];
         this.vName = (String)element[i++];
         this.operationCode = (String)element[i++];
-        this.stepOrder = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        this.stepOrder = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
-        this.stepOrderSub = element[i] != null ? ((BigDecimal)element[i]).longValue() : 0;
+        this.stepOrderSub = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.partDesc = (String)element[i++];
         this.partPlanner = (String)element[i++];

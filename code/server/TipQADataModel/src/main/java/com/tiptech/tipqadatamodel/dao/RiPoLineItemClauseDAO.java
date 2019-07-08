@@ -1,3 +1,4 @@
+// LINT_TAG 7F8C6BE884B8E8EA6028F615C225D07F2F26F6FF6DE35B55B091E168A761E03A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +11,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -35,6 +37,32 @@ public class RiPoLineItemClauseDAO {
        cr.add(Restrictions.eq("releaseNum", releaseNum));
        List<RiPoLineItemClause> clauseCodeList =  cr.list();
        return clauseCodeList;
+    }
+
+    public Boolean updateSavePoLineItemClause(RiPoLineItemClause riPoLineItemClause, Boolean isNewRecord ) throws Exception {
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNewRecord) {
+                session.save(riPoLineItemClause);
+            } else  {
+                session.update(riPoLineItemClause);
+            }
+            tx.commit();
+            session.close();
+            response = true;
+        }
+        catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return  response;
     }
     
 }

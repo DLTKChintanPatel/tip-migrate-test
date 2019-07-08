@@ -1,4 +1,4 @@
-// LINT_TAG 7D26FA074D10725CC3AA8E988AA320E876FD69B39CD0F210A52CD173D5E3EE48
+// LINT_TAG 21840454745B07BE411508D73DE45DDB3F8216EB9453953ECED55F68667AF6A8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -165,17 +165,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" WHERE  IM_MATERIAL_ALLOCATION.WORK_ORDER  IN (:workOrderList)   ");
         sql.append("        AND TCM_INVENTORY.BUSINESS_UNIT IN (:buList)  ");
         sql.append("        AND TCM_INVENTORY.R_STATUS = 'A'  ");
-        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
-        if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
-            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");
-        } else {
-            sql.append("        AND ( TCM_INV_STAT.PRE_RELEASE = 'F'  ");
-            sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER IS NOT NULL )  ");
-            sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER <> '' ) )  ");
-        }
-        sql.append("        AND TCM_INV_STAT.IN_ACTIVE = 'F'  ");
-        sql.append("        AND TCM_INV_STAT.R_STATUS = 'A'  ");
-        sql.append("        AND TCM_INV_STAT.STATUS = :statusType  ");
+//        sql.append("        AND TCM_INV_STAT.PREVENT_CHECK_OUT = 'F'  ");
+//        if("F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
+//            sql.append("        AND TCM_INV_STAT.PRE_RELEASE = 'F'  ");
+//        } else {
+//            sql.append("        AND ( TCM_INV_STAT.PRE_RELEASE = 'F'  ");
+//            sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER IS NOT NULL )  ");
+//            sql.append("               OR ( TCM_INVENTORY.PRE_RELEASE_NUMBER <> '' ) )  ");
+//        }
+//        sql.append("        AND TCM_INV_STAT.IN_ACTIVE = 'F'  ");
+//        sql.append("        AND TCM_INV_STAT.R_STATUS = 'A'  ");
+//        sql.append("        AND TCM_INV_STAT.STATUS = :statusType  ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -185,7 +185,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         if(statusType == null) {
             statusType = "OUT";
         }
-        query.setParameter("statusType", statusType);
+//        query.setParameter("statusType", statusType);
         List<Object[]> records = query.list();
         records.forEach((record) -> {
             response.add(new IMInventoryTransactionRecordDTO(record, true));

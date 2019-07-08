@@ -1,9 +1,12 @@
+// LINT_TAG BD3535136B8D3BD206A839A4653BD960A7A8EEA47B5A498B9BB8AD9547006EF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -23,6 +26,7 @@ public class UpdateCriteriaRequestDTO {
     private String resultMemoText;
     private long resultAttachmentGrp;
     private String caNumber;
+    private BigDecimal score;
             
     public long getAmsn() {
         return amsn;
@@ -118,6 +122,14 @@ public class UpdateCriteriaRequestDTO {
 
     public void setCaNumber(String caNumber) {
         this.caNumber = caNumber;
+    }
+
+    public BigDecimal getScore() {
+        return score;
+    }
+
+    public void setScore(BigDecimal score) {
+        this.score = score;
     }
 
     @Override

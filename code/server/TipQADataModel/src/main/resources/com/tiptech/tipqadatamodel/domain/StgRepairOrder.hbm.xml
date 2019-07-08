@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgRepairOrder" optimistic-lock="version" table="STG_REPAIR_ORDER">
+        <comment>Staging table for TIPQA Repair Order Interface</comment>
+        <id name="repairOrderId" type="long">
+            <column name="REPAIR_ORDER_ID" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">STG_REPAIR_ORDER_SEQ</param>
+            </generator>
+        </id>
+        <property name="repairNumber" type="string">
+            <column name="REPAIR_NUMBER" length="30"/>
+        </property>
+        <property name="workOrder" type="string">
+            <column name="WORK_ORDER" length="80"/>
+        </property>
+        <property name="partNumber" type="string">
+            <column name="PART_NUMBER" length="50" not-null="true"/>
+        </property>
+        <property name="partRevision" type="string">
+            <column name="PART_REVISION" length="10"/>
+        </property>
+        <property name="serialNumber" type="string">
+            <column name="SERIAL_NUMBER" length="40"/>
+        </property>
+        <property name="problemDescription" type="string">
+            <column name="PROBLEM_DESCRIPTION" length="80"/>
+        </property>
+        <property name="customerNumber" type="string">
+            <column name="CUSTOMER_NUMBER" length="30"/>
+        </property>
+        <property name="serviceRequestNumber" type="string">
+            <column name="SERVICE_REQUEST_NUMBER" length="64"/>
+        </property>
+        <property name="requestType" type="string">
+            <column name="REQUEST_TYPE" length="90"/>
+        </property>
+        <property name="dateCreated" type="timestamp">
+            <column name="DATE_CREATED" length="8" not-null="true"/>
+        </property>
+        <property name="dateClosed" type="timestamp">
+            <column name="DATE_CLOSED" length="8"/>
+        </property>
+        <property name="resolveByDate" type="timestamp">
+            <column name="RESOLVE_BY_DATE" length="8"/>
+        </property>
+        <property name="promiseDate" type="timestamp">
+            <column name="PROMISE_DATE" length="8"/>
+        </property>
+        <property name="quantity" type="java.lang.Long">
+            <column name="QUANTITY" precision="14" scale="0"/>
+        </property>
+        <property name="unitOfMeasure" type="string">
+            <column name="UNIT_OF_MEASURE" length="3"/>
+        </property>
+        <property name="quantityRcvd" type="java.lang.Long">
+            <column name="QUANTITY_RCVD" precision="14" scale="0"/>
+        </property>
+        <property name="quantityShipped" type="java.lang.Long">
+            <column name="QUANTITY_SHIPPED" precision="14" scale="0"/>
+        </property>
+        <property name="quantityInWip" type="java.lang.Long">
+            <column name="QUANTITY_IN_WIP" precision="14" scale="0"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true"/>
+        </property>
+        <property name="errorCode" type="java.lang.Boolean">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsg" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+        </property>
+        <property name="hostMrpType" type="string" not-null="true">
+            <column name="HOST_MRP_TYPE" length="12"/>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column name="HOST_ORGANIZATION" length="10"/>
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
+        </property>
+    </class>
+</hibernate-mapping>
+

@@ -1,4 +1,4 @@
-// LINT_TAG EC17A92856A2B0707807CC413FA7869BAA1C7D0B7EB74BE9149C595C31314F21
+// LINT_TAG B56EEBFDFBBB0DE4197F106BB9516122B4576BD812D39E44F73F0C75032E7FED
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -98,6 +98,7 @@ import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
@@ -978,7 +979,11 @@ public class TestInspectService {
         SerialNumberAssignmentsQueryResultListResponseDTO response = null;
         GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        response = gSerialAssignDAO.getSerialNumberAssignmentsQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getStepOrder(), request.getSubStepOrder(), request.getItemTypeE(), request.getItemTypeM(), request.getItemTypeP());
+        Date dateTo = request.getDateOfOperationTo();
+        if(dateTo != null) {
+            dateTo = dateUtils.addDay(DateUtils.truncate(dateTo), 1);
+        }
+        response = gSerialAssignDAO.getSerialNumberAssignmentsQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), dateTo, request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getStepOrder(), request.getSubStepOrder(), request.getItemTypeE(), request.getItemTypeM(), request.getItemTypeP());
         if(response != null && response.getSerialNumberAssignmentList() != null) {
             List<SerialNumberAssignmentsQueryResultObj> serialAssignListTemp = response.getSerialNumberAssignmentList();
             List<SerialNumberAssignmentsQueryResultObj> serialAssignList = new ArrayList<>();

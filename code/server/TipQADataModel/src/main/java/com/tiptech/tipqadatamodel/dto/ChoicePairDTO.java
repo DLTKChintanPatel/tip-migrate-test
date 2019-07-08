@@ -1,3 +1,4 @@
+// LINT_TAG 1C394EB782895AF2D44A64E64DA5DB9C583BE1296B4D4E5F71D16E94440823CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +32,11 @@ public class ChoicePairDTO {
 
     public void setDisplayKey(String displayKey) {
         this.displayKey = displayKey;
+    }
+
+    @Override
+    public String toString() {
+        return "ChoicePairDTO{" + "value=" + value + ", displayKey=" + displayKey + '}';
     }
 
 }

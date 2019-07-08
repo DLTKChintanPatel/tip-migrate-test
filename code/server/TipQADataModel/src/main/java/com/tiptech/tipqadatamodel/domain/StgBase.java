@@ -1,4 +1,4 @@
-// LINT_TAG 8BBE6DB376DA07D388B0DC969C865E64C2BB1CF63CD108C5952072E34FA48999
+// LINT_TAG 99906C36827446D13C6B4E7DE6D94246EA139D22B176EFD3B4AC820E8206A616
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
 
@@ -41,7 +42,7 @@ public class StgBase extends DomainBase {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
                             "NULL value not allowed for property: " + propName);
             }
-            else if (value.length() > length) {
+            else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
                 setAgentStat(EnumTypes.AGENT_STAT.WARNING);
                 response = value.substring(0, length-1);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, 
@@ -104,5 +105,13 @@ public class StgBase extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
-    
+    public Long convertBigDecimalToLong(Object value) {
+
+        if (value == null) {
+            return null;
+        }
+
+        BigDecimal convertedValue = (BigDecimal) value;
+        return convertedValue.longValue();
+    }
 }

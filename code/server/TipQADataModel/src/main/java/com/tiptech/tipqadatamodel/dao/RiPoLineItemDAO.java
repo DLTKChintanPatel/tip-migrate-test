@@ -1,4 +1,4 @@
-// LINT_TAG 73D7373895A661811FB54F5131C59BF1288BF32133B1D7375B7DF518611E8311
+// LINT_TAG 38514A21D644814916F0B016A868D6F34182B1C379C0A9A9AF2C4B82C205207B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -35,6 +36,31 @@ public class RiPoLineItemDAO {
     public RiPoLineItem getSiRecordsForPO(String businessUnit, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
         Session session = sessionFactory.getCurrentSession();
         return getSiRecordsForPO(session, businessUnit, poNumber, poLine, PoLineNumSi, releaseNum);
+    }
+    
+    @Transactional
+    public RiPoLineItem getSiRecordsForPOWithSupplier(String businessUnit, String poNumber, long poLine, String supplier) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItem.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        RiPoLineItem siRecords = (RiPoLineItem)cr.uniqueResult();
+        return siRecords;
+    }
+    
+    @Transactional
+    public List<RiPoLineItem> getSiRecordsForPoLineAndPoLineNum(String businessUnit, String poNumber, long poLine, String supplier) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiPoLineItem.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("poNumber", poNumber));
+        cr.add(Restrictions.eq("poLine", poLine));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<RiPoLineItem> siRecords = cr.list();
+        return siRecords;
     }
 
     public RiPoLineItem getSiRecordsForPO(Session session, String businessUnit, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
@@ -68,5 +94,34 @@ public class RiPoLineItemDAO {
             return null;
         }
         return list.get(0);
+    }
+
+    public Boolean updateSavePoLine(RiPoLineItem poLineItem, Boolean isNewRecord) throws Exception {
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                poLineItem.setRStatus("A");
+                session.save(poLineItem);
+            }
+            else{
+                session.update(poLineItem);
+            }
+            tx.commit();
+            session.close();
+            response = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return response;
     }
 }

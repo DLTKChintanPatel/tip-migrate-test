@@ -1,4 +1,4 @@
-// LINT_TAG C22E34E0C52541A5E6C4B715A870418C1D01EEDFBED7B248424ABC9EA352ADD9
+// LINT_TAG 66DBA6560D661F24D41540BE45D840BE904C55B5F7A378BAF7BE119153168847
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -265,6 +266,35 @@ public class ContractDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         
         List<GContract> response = queryList(GContract.class, conditions);
+        return response;
+    }
+    
+    public Boolean updateSaveContract(GContract contract, Boolean isNewRecord) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                contract.setRStatus("A");
+                session.save(contract);
+            }
+            else{
+                session.update(contract);
+            }
+
+            tx.commit();
+            session.close();
+            response = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
         return response;
     }
     

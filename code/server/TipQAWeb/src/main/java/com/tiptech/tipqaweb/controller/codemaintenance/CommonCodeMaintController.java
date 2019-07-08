@@ -1,4 +1,4 @@
-// LINT_TAG 75A520BB814918DD22414E29D68FAC7131E3D1BAECCDAE7186322C034BAE9E4E
+// LINT_TAG E08B13F6DE2BF37FFED9ADB5017041EAFC86AA872A21D578E0D9B5FA9B53AE92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3310,6 +3310,22 @@ public class CommonCodeMaintController {
         try {
             if (request != null && request.validate()) {
                 response = commonCodeMaintService.getSampleMethodList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SampleMethodListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getFullSampleMethodList", method = RequestMethod.PUT)
+    public SampleMethodListResponseDTO getFullSampleMethodList(@RequestBody SampleMethodListRequestDTO request) {
+        SampleMethodListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getFullSampleMethodList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

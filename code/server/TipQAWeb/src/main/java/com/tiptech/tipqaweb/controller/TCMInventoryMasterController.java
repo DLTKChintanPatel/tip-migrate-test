@@ -1,4 +1,4 @@
-// LINT_TAG ADF4FDC7403E74CADFF624BE09D074D07E1560CEA8D9FCEC1ECF73231774B8D0
+// LINT_TAG 44AB7DBDBC0B77FA51EE1198F014A2BF431633CFEFFFAFBC0BB033B4455E7242
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,10 +110,10 @@ public class TCMInventoryMasterController {
     }
     
     @RequestMapping(value = "tcm/getMaxContainerVal", method = RequestMethod.PUT)
-    public TCMInventoryGetMaxContainerDTO getMaxContainerVal() {
+    public TCMInventoryGetMaxContainerDTO getMaxContainerVal(@RequestBody TCMInventoryFindFormQueryRequestDTO request) {
         TCMInventoryGetMaxContainerDTO response = new TCMInventoryGetMaxContainerDTO();
         try {
-            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal());
+            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode()));
         } catch (Throwable e) {
             response = new TCMInventoryGetMaxContainerDTO();
             logger.error(e.getMessage(), e);
@@ -208,6 +208,22 @@ public class TCMInventoryMasterController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetMaterialAllocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    @RequestMapping(value = "im/saveMaterialAllocationListForDataSegment", method = RequestMethod.PUT)
+    public BaseDTO saveMaterialAllocationListForDataSegment(@RequestBody CureMaterialAllocationRecordRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.saveMaterialAllocationListForDataSegment(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

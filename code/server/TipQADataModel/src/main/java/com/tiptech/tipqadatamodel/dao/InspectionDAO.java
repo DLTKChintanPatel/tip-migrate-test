@@ -1,4 +1,4 @@
-// LINT_TAG 726F44E6D7DE6D4196A4BA07B5A15AD3345F81FEF7360D3F9BC14A0C70A11B35
+// LINT_TAG 1E7693917DF58DF95F3FB17E5CD6EE11130AA6CFA52F40807B92C8CBA4BB5F5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2932,6 +2932,114 @@ public class InspectionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<IpCritRequiredTools> response = queryList(IpCritRequiredTools.class, conditions);
+        return response;
+    }
+    
+    public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCriteriaForImport ( IpSpecificCriteriaRequestDTO request, List<String> buList) {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "SELECT * \n" );
+        sb.append( "FROM IP_CRITERIA_HIST WHERE CRIT_STATUS = 'A'\n" );
+	sb.append( "AND (CRIT_CODE = :critCode)\n" ); 
+	sb.append( "AND CRIT_REV = \n" );
+        sb.append( "(SELECT MAX(CRIT_REV) \n" );
+        sb.append( "FROM IP_CRITERIA_HIST B \n" );
+        sb.append( "WHERE B.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN \n" );
+        sb.append( "AND B.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT \n" );
+        sb.append( "AND B.CRIT_STATUS = 'A') \n" );
+        sb.append( "AND EXISTS \n" );
+        sb.append( "(SELECT CRIT_SN \n" );
+        sb.append( "FROM IP_CRITERIA C \n" );
+        sb.append( "WHERE C.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN \n" );
+        sb.append( "AND C.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ) \n" ); 
+        
+        if ( !isNullorEmpty( request.getOperationCode() ) ) {
+            sb.append( "         AND (OPERATION_CODE = :operationCode)\n" );
+        }
+        if ( !isNullorEmpty( request.getPartNumber() ) ) {
+            sb.append( "         AND (PART_NUMBER = :partNumber)\n" );
+        }
+        if ( !isNullorEmpty( request.getPartRevision() ) ) {
+            sb.append( "         AND (PART_REVISION = :partRevision)\n" );
+        }
+        if ( !isNullorEmpty( request.getProcessCode() ) ) {
+            sb.append( "         AND (PROCESS_CODE = :processCode)\n" );
+        }
+        if ( !isNullorEmpty( request.getCustomer() ) ) {
+            sb.append( "         AND (CUSTOMER_NUMBER = :customerNumber)\n" );
+        }
+        sb.append( "         AND (BUSINESS_UNIT IN (:buList))\n" );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( IpCriteriaHist.class );
+                
+        query.setParameterList( "buList", buList );
+	query.setParameter( "critCode", request.getCritCode() );
+        if ( !isNullorEmpty( request.getOperationCode() ) ) {
+            query.setParameter( "operationCode", request.getOperationCode() );
+        }
+        if ( !isNullorEmpty( request.getPartNumber() ) ) {
+            query.setParameter( "partNumber", request.getPartNumber() );
+        }
+        if ( !isNullorEmpty( request.getPartRevision() ) ) {
+            query.setParameter( "partRevision", request.getPartRevision() );
+        }
+        if ( !isNullorEmpty( request.getCustomer() ) ) {
+            query.setParameter( "customerNumber", request.getCustomer() );
+        }
+        if ( !isNullorEmpty( request.getProcessCode() ) ) {
+            query.setParameter( "processCode", request.getProcessCode() );
+        }
+        GetIpCriteriaHistAuditTrailResponseDTO response = new GetIpCriteriaHistAuditTrailResponseDTO();
+        List<IpCriteriaHist> ipCritListHist = query.list();
+        response.setIpCriteriaHistList(ipCritListHist);
+                
+        return response;
+    }
+    
+    public IpNumResult getIpNumResultForImport ( IpNumResult request) {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "SELECT * \n" );
+        sb.append( "FROM IP_NUM_RESULT WHERE R_STATUS = 'A'\n" );
+	sb.append( "AND (CRIT_CODE = :critCode)\n" ); 
+	sb.append( "AND CRIT_TYPE = 'S'\n" );
+        sb.append( "AND (IPSN = :ipsn)\n" );
+        
+        if ( request.getCritSn() != null ) {
+            sb.append( "AND (CRIT_SN = :critSn)\n" );
+        }
+        if ( !isNullorEmpty( request.getSerialNum() ) ) {
+            sb.append( "AND (SERIAL_NUM = :serialNum)\n" );
+        }
+        if ( !isNullorEmpty( request.getPiece() ) ) {
+            sb.append( "AND (PIECE = :piece)\n" );
+        }
+        if ( !isNullorEmpty( request.getMeasurementType() ) ) {
+            sb.append( "AND (MEASUREMENT_TYPE = :measurementType)\n" );
+        }
+        sb.append( "AND (BUSINESS_UNIT = :businessUnit)\n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( IpNumResult.class );
+                
+        query.setParameter( "businessUnit", request.getBusinessUnit() );
+	query.setParameter( "critCode", request.getCritCode() );
+        query.setParameter( "ipsn", request.getIpsn() );
+        if ( request.getCritSn() != null ) {
+            query.setParameter( "critSn", request.getCritSn() );
+        }
+        if ( !isNullorEmpty( request.getSerialNum() ) ) {
+            query.setParameter( "serialNum", request.getSerialNum() );
+        }
+        if ( !isNullorEmpty( request.getPiece() ) ) {
+            query.setParameter( "piece", request.getPiece() );
+        }
+        if ( !isNullorEmpty( request.getMeasurementType() ) ) {
+            query.setParameter( "measurementType", request.getMeasurementType() );
+        }
+        IpNumResult response = (IpNumResult) query.uniqueResult();
+                
         return response;
     }
 }

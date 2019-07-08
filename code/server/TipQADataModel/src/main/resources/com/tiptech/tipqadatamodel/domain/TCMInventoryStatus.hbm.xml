@@ -19,7 +19,7 @@
             <column length="3" name="STATUS" not-null="true"/>
         </property>
         <property name="description" type="string">
-            <column length="20" name="DESCRIPTION" not-null="true"/>
+            <column length="80" name="DESCRIPTION"/>
         </property>
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>

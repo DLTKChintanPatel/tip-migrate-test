@@ -1,4 +1,4 @@
-// LINT_TAG 7E63D419EF1688F224EC900BE861DBA6733FEFDAB07712BBC85D0FA822295196
+// LINT_TAG 1F306C1B37631A00E1EE959521CC5B13C9AF118FCDCAB058F1F9C4298EAD3803
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
@@ -202,8 +203,8 @@ public class TCMInventoryMasterService {
         return response;
     }
 
-    public long getMaxContainerVal() {
-        long response = tcmInventoryDAO.getNextContainerVal();
+    public long getMaxContainerVal(String lotCode) {
+        long response = tcmInventoryDAO.getNextContainerVal(lotCode, userInfo.getBusinessUnit());
         return response;
     }
 
@@ -274,7 +275,7 @@ public class TCMInventoryMasterService {
     public GetMaterialAllocationListResponseDTO getMaterialAllocationListWithBlankDataSegment(GetMaterialAllocationListRequestDTO request) throws SQLException {
         GetMaterialAllocationListResponseDTO response = new GetMaterialAllocationListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationListWithBlankDataSegment(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList));
+        response.setMaterialAllocationList(tcmInventoryDAO.getMaterialAllocationListWithBlankDataSegment(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getElementId()));
         return response;
     }
     
@@ -368,10 +369,14 @@ public class TCMInventoryMasterService {
     
     public BaseDTO sfeCureMaterialAllocationRecord(CureMaterialAllocationRecordRequestDTO request) throws SQLException {
         List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
+        saveMaterialAllocationListForDataSegment(request, true);
         List<Object> saveObjectList = new ArrayList<>();
         for(MaterialAllocationDTO record: materialAllocationList) {
             ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
             if(allocationRecord == null) {
+                continue;
+            }
+            if(allocationRecord.getIsCured() != null && !allocationRecord.getIsCured().isEmpty()) {
                 continue;
             }
             allocationRecord.setIsCured("T");
@@ -379,6 +384,35 @@ public class TCMInventoryMasterService {
             allocationRecord.setDateCured(dateUtils.getCurrentDBDate());
             allocationRecord.setElementId(request.getElementId());
             allocationRecord.setOvenAutoclave(request.getOvenAutoclave());
+            saveObjectList.add(allocationRecord);
+        }
+        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+        return new BaseDTO();
+    }
+    
+    public BaseDTO saveMaterialAllocationListForDataSegment(CureMaterialAllocationRecordRequestDTO request) throws SQLException {
+        return saveMaterialAllocationListForDataSegment(request, false);
+    }
+    public BaseDTO saveMaterialAllocationListForDataSegment(CureMaterialAllocationRecordRequestDTO request, boolean onlyDelete) throws SQLException {
+        List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
+        List<MaterialAllocationDTO> deleted = request.getDeletedList();
+        List<Object> saveObjectList = new ArrayList<>();
+        if(onlyDelete == false) {
+            for(MaterialAllocationDTO record: materialAllocationList) {
+                ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
+                if(allocationRecord == null) {
+                    continue;
+                }
+                allocationRecord.setElementId(request.getElementId());
+                saveObjectList.add(allocationRecord);
+            }
+        }
+        for(MaterialAllocationDTO record: deleted) {
+            ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
+            if(allocationRecord == null || !Objects.equals(allocationRecord.getElementId(), request.getElementId())) {
+                continue;
+            }
+            allocationRecord.setElementId(null);
             saveObjectList.add(allocationRecord);
         }
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
@@ -425,21 +459,25 @@ public class TCMInventoryMasterService {
 //                .add("AND")
 //                .add("TCM_INVENTORY.R_STATUS = :rStatus").add("AND")
 //                .add("TCM_TRANSACTION.BUSINESS_UNIT IN (:businessUnits)");
+        MaterialInfoResponseDTO response = new MaterialInfoResponseDTO();
+        try (Session session = factory.openSession()) {
+            NativeQuery query = session.createNativeQuery(sql.toString());
 
-        Session session = factory.openSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("transactionId", transactionId);
+    //        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
+    //        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
-        query.setParameter("transactionId", transactionId);
-//        query.setParameter("rStatus", String.valueOf(active ? "A" : "I"));
-//        query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
-
-        Object[] rawQResult = (Object[]) query.getSingleResult();
-        return new MaterialInfoResponseDTO(rawQResult);
+            Object[] rawQResult = (Object[]) query.getSingleResult();
+            response = new MaterialInfoResponseDTO(rawQResult);
+        }
+        return response;
     }
 
     public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
+        request.getMaterialExpirationDate().setHours(23);
+        request.getMaterialExpirationDate().setMinutes(59);
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "tcmLabelReport" + File.separator + "TCMLabelReport.jasper";
         response = this.fillTcmLabel(compiledReportFilePath, request);

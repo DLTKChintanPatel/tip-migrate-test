@@ -1,4 +1,4 @@
-// LINT_TAG 2E276407DB816E614B8E8484A30F6FEF9F366BE4DD4C9B2A3DFAD55F2A30ECF4
+// LINT_TAG A230D308AF8FA630AD3A0B9A2A10AC5F94B71E5E1F1C7AB9BD49971C9616587D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
@@ -72,6 +73,8 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
+import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -84,6 +87,7 @@ import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -198,6 +202,7 @@ import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeFindFormResponseDTO;
@@ -401,13 +406,17 @@ public class LookupService {
     private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
     
     @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
+    
+    @Autowired
     private SerialService serialService;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
         FindFormBinLocationResponseDTO response = new FindFormBinLocationResponseDTO();
-        
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
         String binLocCode = "";
         String binLocDesc = "";
         if ( req != null ) {
@@ -415,8 +424,21 @@ public class LookupService {
             binLocDesc = req.getBinLocationCodeDesc();
         }
         
-        String businessUnit = userInfo.getBusinessUnit();
-        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+        if(!isNullorEmpty(req.getLocationCode())){
+            GLocationCodes locationCode = gLocationCodeDAO.getLocationCode(req.getLocationCode(), buList);
+            if(locationCode != null && "T".equals(locationCode.getUseLocToBinLocRel())){
+                List<GLocToBinLocRel> gLocToBin = gLocationCodeDAO.getLocationCodeToBinRel(req.getLocationCode(), businessUnit);
+                List<BinLocationDTO> tempBinListDTO = new ArrayList<>();
+                for(GLocToBinLocRel locBin : gLocToBin) {
+                    BinLocationDTO tempBinDTO = new BinLocationDTO();
+                    PropertyHelper.copyProperties(locBin, tempBinDTO);
+                    tempBinListDTO.add(tempBinDTO);
+                }
+                response.setList(tempBinListDTO);
+                return response;
+            }
+        }
+        
         List<BinLocationDTO> temp = binLocationDAO.getBinLocations(binLocCode, binLocDesc, buList);
         response.setList(temp);
         
@@ -674,9 +696,14 @@ public class LookupService {
 
     public GetProcessCodesResponseDTO getProcessCodesBasedOnModule(GetProcessCodesRequestDTO request) {
         GetProcessCodesResponseDTO response = new GetProcessCodesResponseDTO();
-        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesBasedOnModule(request.getProcessCode(), request.getDescription(), businessUnitList, request.getScreen(), request.getSpecification(), request.getSpecificationRevision(), request.getCategoryCode(), request.getInternalSpecification(), request.getInternalSpecificationRevision());
-        response.setProcessCodeList(processCodesList);
+        if("T".equals(this.userInfo.getConsolidatedSecurityGroup().getItarAllowFindProcessForm())) {
+            List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+            List<GProcessCodes> processCodesList = gprocessCodesDAO.getProcessCodesBasedOnModule(request.getProcessCode(), request.getDescription(), businessUnitList, request.getScreen(), request.getSpecification(), request.getSpecificationRevision(), request.getCategoryCode(), request.getInternalSpecification(), request.getInternalSpecificationRevision());
+            response.setProcessCodeList(processCodesList);
+        } else {
+            response.setMessage("SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 
@@ -1181,6 +1208,20 @@ public class LookupService {
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
         response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
+        return response;
+    }
+    
+    public FindFormAssetNumberResponseDTO validateToolNumber(FindFormAssetNumberRequestDTO request) {
+        FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        if(!isNull(gtMaster) && request.getStatusList().contains(gtMaster.getGtStatusCode())){
+            List<GtMaster> gtMasterList = new ArrayList<>();
+            gtMasterList.add(gtMaster);
+            response.setGtMasterList(gtMasterList);
+        }
+        else{
+            response.setMessage("PLEASE_ENTER_VALID_TOOL_NUMBER");
+        }
         return response;
     }
     

@@ -1,7 +1,6 @@
-// LINT_TAG ACEF519C93242A2A903B3C4A930E6B9785F3BECC67443765477323F0BF502F1A
+// LINT_TAG F4DDB557F50EF37531A56F12E65A1086649EE23FDE6F069B48714BE26A027BA9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
-
 
 
 
@@ -73,6 +72,7 @@ public class GVendorSites  extends DomainBase {
      private String codeUsedForUid;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
+
      
     public GVendorSites() {
     }
@@ -101,6 +101,7 @@ public class GVendorSites  extends DomainBase {
         this.iacEanUcc8 = iacEanUcc8;
         this.iacEanUcc9 = iacEanUcc9;
         this.codeUsedForUid = codeUsedForUid;
+
         
     }
     public GVendorSites(long GVendorSitesPk, String VNumber, String siteCode, String businessUnit, String add1, String add2, String add3, String city, String state, String zip, String province, String county, String country, String phone, String fax, String www, String contact1, String contact1Phone, String contact1Email, String contact2, String contact2Phone, String contact2Email, String useForReports, String RStatus, String add4, String add5, String add6, String VName2, String hostSiteId, String iacDCageCode, String iacLbAnsiTi220, String iacLdDoDaac, String iacLhEhibcc, String iacUnDuns, String iacEanUcc0, String iacEanUcc1, String iacEanUcc2, String iacEanUcc3, String iacEanUcc4, String iacEanUcc5, String iacEanUcc6, String iacEanUcc7, String iacEanUcc8, String iacEanUcc9, String entidDCageCode, String entidLbAnsiTi220, String entidLdDoDaac, String entidLhEhibcc, String entidUnDuns, String entidEanUcc0, String entidEanUcc1, String entidEanUcc2, String entidEanUcc3, String entidEanUcc4, String entidEanUcc5, String entidEanUcc6, String entidEanUcc7, String entidEanUcc8, String entidEanUcc9, String codeUsedForUid) {
@@ -602,6 +603,7 @@ public class GVendorSites  extends DomainBase {
     public void setDefaultInternalContact2(String defaultInternalContact2) {
         this.defaultInternalContact2 = defaultInternalContact2;
     }
+
 
     @Override
     public String toString() {

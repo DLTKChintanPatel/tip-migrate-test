@@ -1,4 +1,4 @@
-// LINT_TAG BA2D86017EFE21E3704C938BD087FF2CB7C64A619704E1E0BACD1C42555437B6
+// LINT_TAG 342F55F7C552A2FEF2CF2F182DFC4069F5D02BDAF7BD4F950BFA31AAEEB23AD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -330,6 +330,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiSetup riSetup = riSetupDao.getSiConfig(requestData.getBusinessUnit());
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());
             riCriteria.setWhoModified(userInfo.getLoginId());
+            if(riCriteria.getInstMtsn() == null){
+                riCriteria.setInstMtsn(0L);
+            }
             if("F".equals(riSetup.getReqCritApproval()) || (!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T"))){
                 riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
                 riCriteria.setCritStatus("A");
@@ -576,7 +579,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
     }
     
-    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) {
+    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) throws SQLException {
         if (request.isIsCreating() && !isNullorEmpty(ipSetup.getSubstPartRev())) {
             String dfltKeyValue = ipSetup.getSubstPartRev();
             if (isNullorEmpty(riCriteria.getPartRevision())) {
@@ -585,6 +588,11 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         else if (request.isIsCreating() && isNullorEmpty(ipSetup.getSubstPartRev()) && isNullorEmpty(riCriteria.getPartRevision())) {
             riCriteria.setPartRevision("N/A");
+        }
+        if(request.isIsCreating() && !"T".equals(ipSetup.getReqCritApproval())) {
+            riCriteria.setCritStatus("A");
+            riCriteria.setApprovedBy(request.getCritRecord().getWhoModified());
+            riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
         }
     }
     

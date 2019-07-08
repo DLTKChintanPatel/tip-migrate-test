@@ -1,4 +1,4 @@
-// LINT_TAG 682227119F4AA0B0E6ABD37D94FA334AA7ADE00A0890304DD6701F1FB6C9B1B0
+// LINT_TAG F09F6A84ECCBC8BDE3C2527F668A5DB8BA7F9C31D0E3D4364354A3469039F78C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Iterator;
 import java.util.Map;
 
 
@@ -98,4 +99,39 @@ public class EnableCustomDataCaptureRequestDTO {
         result = true;
         return result;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder eltIdsInfo = new StringBuilder("");
+        if(elementIds != null && !elementIds.isEmpty()) {
+           Iterator<Map.Entry<Long, String>> elementIdsEntryIter = elementIds.entrySet().iterator();
+            Map.Entry<Long, String> elementIdsEntry = null;
+           while(elementIdsEntryIter.hasNext()) {
+               elementIdsEntry = elementIdsEntryIter.next();
+               eltIdsInfo.append("[" + elementIdsEntry.getKey() + ", " + elementIdsEntry.getValue() + "]");
+           }
+        }
+        StringBuilder objStrBuilder = new StringBuilder(500)
+                .append("\n EnableCustomDataCaptureRequestDTO BEGINS")
+                .append("\n moduleFk : ")
+                .append(moduleFk)
+                .append("\n moduleRev : ")
+                .append(moduleRev)
+                .append("\n moduleName : ")
+                .append(moduleName)
+                .append("\n screenName : ")
+                .append(screenName)
+                .append("\n enableDataCapture : ")
+                .append(enableDataCapture)
+                .append("\n loginId : ")
+                .append(loginId)
+                .append("\n businessUnit : ")
+                .append(businessUnit)
+                .append("\n elementIds : {")
+                .append(eltIdsInfo)
+                .append("}")
+                .append("\n EnableCustomDataCaptureRequestDTO ENDS");
+        return objStrBuilder.toString();
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 53E1D600B9E3B6FDF53D9920D1D93DB822F092D51506373FEF6865E7F1B356F1
+// LINT_TAG 9B8C288585B69B98D3916B3FBEC9BC9FD42F427D824D280F9386952EDAAA6E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,11 +14,11 @@ import java.util.Date;
  */
 public class StgMasterBase extends StgBase {
 
+
     private Date hostLastModifiedDate;
     private Date hostLastImportDate;
     private String hostMrpType;
     private String hostOrganization;
-
     public StgMasterBase() {
         super();
     }

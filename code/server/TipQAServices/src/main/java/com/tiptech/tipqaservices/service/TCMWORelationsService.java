@@ -1,4 +1,4 @@
-// LINT_TAG A53D8F8E11C2BA0061F0A568A9C2C17B969276D1377F5B50B7C77E52CD4AB3D0
+// LINT_TAG DAA78C5F3448DC0EB5334835700C7728056DF48876CE91FDBAB8E3ED5399DD8A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -88,36 +88,36 @@ public class TCMWORelationsService {
         TCMWORelationDTO result = new TCMWORelationDTO();
 
         try (Session session = factory.openSession()) {
-            transaction = session.beginTransaction();
-            transaction.setTimeout(1000);
+                transaction = session.beginTransaction();
+                transaction.setTimeout(1000);
 
-            final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(parent, true, units);
+                final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(parent, true, units);
 
-            if (Objects.isNull(parentWorkOrder)) {
-                throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+                if (Objects.isNull(parentWorkOrder)) {
+                    throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+                }
+
+                final GWorkOrdersWithPartDescription childWorkOrder = relationDAO.getGWorkOrderWithPartDetails(child, active, units);
+
+                if (Objects.isNull(childWorkOrder)) {
+                    throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+                }
+
+                final TCMWORelation relation = relationDAO.getRelation(parent, child, active, units);
+
+                if (!Objects.isNull(relation)) {
+                    throw new Conflict("THE_TARGET_COMBINATION_ALREADY_EXISTS");
+                }
+                final TCMWORelation children = relationDAO.getRelationByChildName(child);
+
+                if(!Objects.isNull(children)) {
+                    throw new Conflict("The Child Work Order entered is already associated to a Parent Work Order ( "+children.getParentName()+" )");
+                }
+
+                result.setParent(parentWorkOrder);
+                result.setChild(childWorkOrder);
+                result.setActive("A");
             }
-
-            final GWorkOrdersWithPartDescription childWorkOrder = relationDAO.getGWorkOrderWithPartDetails(child, active, units);
-
-            if (Objects.isNull(childWorkOrder)) {
-                throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
-            }
-
-            final TCMWORelation relation = relationDAO.getRelation(parent, child, active, units);
-
-            if (!Objects.isNull(relation)) {
-                throw new Conflict("THE_TARGET_COMBINATION_ALREADY_EXISTS");
-            }
-            final TCMWORelation children = relationDAO.getRelationByChildName(child);
-
-            if(!Objects.isNull(children)) {
-                throw new Conflict("The Child Work Order entered is already associated to a Parent Work Order ( "+children.getParentName()+" )");
-            }
-
-            result.setParent(parentWorkOrder);
-            result.setChild(childWorkOrder);
-            result.setActive("A");
-        }
 
         return result;
     }
@@ -260,45 +260,45 @@ public class TCMWORelationsService {
                 .add("TCM_WO_RELATION.R_STATUS = :rStatus")
                 .add("AND")
                 .add("TCM_WO_RELATION.BUSINESS_UNIT IN (:businessUnits)");
+        WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
+        try(Session session = factory.openSession()) {
+            NativeQuery query = session.createNativeQuery(sql.toString());
 
-        Session session = factory.openSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("workOrder", parentWorkOrder);
+            query.setParameter("rStatus", active ? "A" : "I");
+            query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
-        query.setParameter("workOrder", parentWorkOrder);
-        query.setParameter("rStatus", active ? "A" : "I");
-        query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
+            for (Object item : query.getResultList()) {
+                Object[] raw = (Object[]) item;
+                results.add(new MaterialInfoQueryResultDTO(raw));
+            }
 
-        List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
-        for (Object item : query.getResultList()) {
-            Object[] raw = (Object[]) item;
-            results.add(new MaterialInfoQueryResultDTO(raw));
+            result = new WOMaterialInfoResponseDTO(parentWorkOrder);
+
+            if ((long) results.size() < 1) {
+                return result;
+            }
+
+            MaterialInfoQueryResultDTO first = results.get(0);
+            result.setPartNumber(first.getParentPartNumber());
+            results.forEach(result::appendChild);
+
+            if (results.stream().filter(k -> !Objects.isNull(k.getAuthor())).noneMatch(k -> k.getAuthor().isEmpty())) {
+                result.setCured(true);
+                return result;
+            }
+
+            result.setCured(false);
+            result.setEarliestNonCuredAt(results.stream()
+                    .filter(k -> !Objects.isNull(k.getAuthor()))
+                    .filter(k -> k.getAuthor().isEmpty())
+                    .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
+                    .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
+                    .map(k -> k.getRoomExpiresAt().getTime())
+                    .orElse(0L)
+            );
         }
-
-        WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO(parentWorkOrder);
-
-        if ((long) results.size() < 1) {
-            return result;
-        }
-
-        MaterialInfoQueryResultDTO first = results.get(0);
-        result.setPartNumber(first.getParentPartNumber());
-        results.forEach(result::appendChild);
-
-        if (results.stream().filter(k -> !Objects.isNull(k.getAuthor())).noneMatch(k -> k.getAuthor().isEmpty())) {
-            result.setCured(true);
-            return result;
-        }
-
-        result.setCured(false);
-        result.setEarliestNonCuredAt(results.stream()
-                .filter(k -> !Objects.isNull(k.getAuthor()))
-                .filter(k -> k.getAuthor().isEmpty())
-                .filter(k -> !Objects.isNull(k.getRoomExpiresAt()))
-                .min(Comparator.comparing(k -> k.getRoomExpiresAt().getTime()))
-                .map(k -> k.getRoomExpiresAt().getTime())
-                .orElse(0L)
-        );
-
         return result;
     }
 }

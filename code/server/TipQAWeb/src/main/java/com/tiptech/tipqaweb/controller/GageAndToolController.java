@@ -1,4 +1,4 @@
-// LINT_TAG 7A7F3B6AAD50CF06C4DA980AC2A60D6B92773566F3F4023672FB5C6F308C42B2
+// LINT_TAG AEAB4933496A5A0C81854848BC05804166E124E6975A0B21D9B8EFB0C28C7F45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,8 @@ import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
+import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
@@ -68,10 +70,16 @@ import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutToSupResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionOutToTransResponseDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -688,6 +696,86 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtCriteriaReqToolListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutByEmployee", method = RequestMethod.PUT)
+    public GtTransactionOutByEmployeeResponseDTO checkOutByEmployee(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
+        GtTransactionOutByEmployeeResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionByEmployee(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutByEmployeeResponseDTO();
+            response.setMessage("ERROR_ENCOUNTERED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutToSupplier", method = RequestMethod.PUT)
+    public GtTransactionOutToSupResponseDTO checkOutToSupplier(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
+        GtTransactionOutToSupResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionToSupplier(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutToSupResponseDTO();
+            response.setMessage("ERROR_ENCOUNTERED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutToCustomer", method = RequestMethod.PUT)
+    public GtTransactionOutToCustResponseDTO checkOutToCustomer(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
+        GtTransactionOutToCustResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionToCustomer(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutToCustResponseDTO();
+            response.setMessage("ERROR_ENCOUNTERED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/checkOutTransactionOutToTransfer", method = RequestMethod.PUT)
+    public GtTransactionOutToTransResponseDTO checkOutToTransfer(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
+        GtTransactionOutToTransResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.checkOutTransactionToTransfer(request, req.getRemoteHost());
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new GtTransactionOutToTransResponseDTO();
+            response.setMessage("ERROR_ENCOUNTERED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getDateOfExpectedReturnForCheckOut", method = RequestMethod.PUT)
+    public DateOfExpectedReturnForGtCheckOutResponseDTO getDateOfExpectedReturnForCheckOut(@RequestBody DateOfExpectedReturnForGtCheckOutRequestDTO request){
+        DateOfExpectedReturnForGtCheckOutResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getDateOfExpectedReturnForCheckOut(request);
+            }
+        } catch(Exception e){
+            logger.error(e.getMessage(), e);
+            response = new DateOfExpectedReturnForGtCheckOutResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 61EC3E574BD4A49556B0357FE9E90C0A2E40AD42EF9B884141B26A0AA1DB2510
+// LINT_TAG 39704A9141E2ABCFBD3682B2B533AF7F38F30D539375AE195E7A421428F6F37F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -956,6 +956,21 @@ public class ReceivingInspectionController {
         try {
             if(req != null && req.validate()) {
                 response = receivingInspectionService.getAssociatedInventories(req);
+            }
+        } catch (Throwable e) {
+            response = new AssociatedInventoryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/validateInspectionCompleteForInventoryList", method = RequestMethod.PUT)
+    public AssociatedInventoryResponseDTO validateInspectionCompleteForInventoryList(@RequestBody RiResultSaveRequestDTO req) {
+        AssociatedInventoryResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.validateInspectionCompleteForInventoryList(req);
             }
         } catch (Throwable e) {
             response = new AssociatedInventoryResponseDTO();

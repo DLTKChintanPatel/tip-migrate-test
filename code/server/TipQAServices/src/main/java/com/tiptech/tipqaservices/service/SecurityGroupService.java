@@ -1,4 +1,4 @@
-// LINT_TAG 340DF0A505F5A0F518544FB356888F0AF8D0862D13D8945F1FBC0D9AB3CFA65B
+// LINT_TAG 4E35E696278567E0C035838C6E3AD825AA3B5F13DAEF2FF27B610FFEA31D2220
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,7 +211,7 @@ public class SecurityGroupService {
         sfePwadmin.update(0, securityGroup, "F", "T", businessUnit, "T", "T", "F","F", "F", "F", "F", "F");
         srPwadmin.update(0, securityGroup, "F", "T", businessUnit);
         tmPwadmin.update(0, securityGroup, "F", "T", businessUnit, 2, "F", "F", "F", "F", "F");
-        amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F");
+        amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F", "F");
         dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
 
@@ -369,6 +369,10 @@ public class SecurityGroupService {
             GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(currentRelation.getStockRoom(),"A", businessUnits);
             if( gtType == null || stockRoom == null ) {
                iterator.remove(); 
+            }
+            else{
+                currentRelation.setStockRoomDesc(!isNull(stockRoom) ? stockRoom.getStockRoomDesc() : "");
+                currentRelation.setGtTypeDesc(!isNull(gtType) ? gtType.getGtypeDesc() : "");
             }
         }
         response.setSecurityGrpToGtTypeRelList(secGrpToGtTypes);

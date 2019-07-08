@@ -40,5 +40,16 @@
         <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
       </column>
     </property>
+
+<!--    <property name="hostMrpType" type="string">-->
+<!--      <column name="HOST_MRP_TYPE" length="12"/>-->
+<!--    </property>-->
+<!--    <property name="hostOrganization" type="string">-->
+<!--      <column name="HOST_ORGANIZATION" length="10"/>-->
+<!--    </property>-->
+<!--    <property name="hostLastImportDate" type="timestamp">-->
+<!--      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>-->
+<!--    </property>-->
+
   </class>
 </hibernate-mapping>

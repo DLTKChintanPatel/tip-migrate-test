@@ -1,4 +1,4 @@
-// LINT_TAG DB9058516430B4E4E767980E8A99CEF5EF4DEBDDA2082FBA5FB0A5002BE4E4AD
+// LINT_TAG F1049855AE310CD833DEF50EC39145DDD01572AA331A1E17724FAFC3A72FF69E
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -220,4 +221,17 @@ public class GUiElements  extends DomainBase {
     public void setDataCaptureLevel(String dataCaptureLevel) {
         this.dataCaptureLevel = dataCaptureLevel;
     }
+
+    @Override
+    public String toString() {
+        String attr;
+         try {
+             attr = ((attributes !=null) ? attributes.getSubString(1, (int) attributes.length()) : "NULL");
+         } catch (SQLException ex) {
+             attr = "Exception Occured:" + ex.getMessage();
+         }
+        return "GUiElements{" + "GUiElementsPk=" + GUiElementsPk + ", elementId=" + elementId + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attr + ", revision=" + revision + ", RStatus=" + RStatus + ", mruCapable=" + mruCapable + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToNC=" + appliesToNC + ", appliesToCH=" + appliesToCH + ", appliesToRI=" + appliesToRI + ", appliesToIP=" + appliesToIP + ", appliesToCA=" + appliesToCA + ", appliesToAM=" + appliesToAM + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", dataCaptureLevel=" + dataCaptureLevel + '}';
+    }
+    
+    
 }

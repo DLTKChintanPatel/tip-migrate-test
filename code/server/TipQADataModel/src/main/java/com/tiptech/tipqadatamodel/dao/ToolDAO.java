@@ -1,6 +1,6 @@
+// LINT_TAG 15FBF33B9C569606B5E7036EA6B1D58567CCE3F86626F83CEB2AB1725DF00D1
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
@@ -15,8 +15,6 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
@@ -28,11 +26,9 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projection;
-import org.hibernate.criterion.ProjectionList;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,8 +36,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ToolDAO extends BaseDAO {
     
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+//    @Autowired
+//    private BusinessUnitDAO businessUnitDAO;
     
     final static Logger logger = LogManager.getLogger(ToolDAO.class);
     
@@ -265,6 +261,8 @@ public class ToolDAO extends BaseDAO {
             case "GtCustTrans": 
                 snFieldName = "custUseSn";
                 break;
+            default:
+                break;
         }
         if (!StringHelper.isNullorEmpty(snFieldName)) {           
             Session session = sessionFactory.getCurrentSession();
@@ -296,6 +294,15 @@ public class ToolDAO extends BaseDAO {
         List<GtTstStation> gtTstStations = cr.list();
         return gtTstStations;     
     }
+    
+    public GtTstStation getGtTstStationRec(String subToolNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtTstStation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("subToolNum", subToolNum));
+        GtTstStation gtTstStations = (GtTstStation) cr.uniqueResult();
+        return gtTstStations;     
+    }
 
     public Boolean getPreventTransCheckOut(String toolNum, String toolType, String stockRoom, String businessUnit) {
 
@@ -314,9 +321,10 @@ public class ToolDAO extends BaseDAO {
         query.setParameter("GTYPE", toolType);
         query.setParameter("STOCK_ROOM", stockRoom);
         query.setParameter("BU", businessUnit);
-        BigDecimal count = (BigDecimal) query.uniqueResult();
+//        BigDecimal count = (BigDecimal) query.uniqueResult();
+        long result = ((Number) query.uniqueResult()).longValue();
         
-        return (count.intValue() > 0);
+        return (result > 0);
     }
     
     public List<GtPreventMaintenance> getGtPMs(String toolNum, String businessUnit, String intervalType, String pmType) {

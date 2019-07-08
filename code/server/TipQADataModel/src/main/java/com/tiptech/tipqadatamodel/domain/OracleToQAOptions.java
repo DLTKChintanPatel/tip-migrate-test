@@ -1,4 +1,4 @@
-// LINT_TAG 17070207F71912959646C1AB4C18341931B6001647C0ED2F6CBB30D0B2EBB6F
+// LINT_TAG 2B77E5976785A7471357298DC87A47C5D2132723DF2525D970930A594260127C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,9 @@ import java.util.List;
 public class OracleToQAOptions {
     
     //Public properties only; don't generate getter/setters
-    
+    @JsonProperty("Contract")
+    public String contract;
+
     @JsonProperty("Project")
     public String project;
 
@@ -109,7 +111,10 @@ public class OracleToQAOptions {
     
     @JsonProperty("CommCode")
     public String commCode;
-    
+
+    @JsonProperty("ASL")
+    public String asl;
+
     @JsonProperty("OrganizationID")
     public String organizationID;
     
@@ -138,13 +143,29 @@ public class OracleToQAOptions {
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
     
-    @JsonProperty("Contract")
-    public String projectCatSet;
+
+     
 
 
     @Override
     public String toString() {
-        return "OracleToQAOptions{" + "project=" + project + ", parentBU=" + parentBU + ", startDate=" + startDate + ", projTblName=" + projTblName + ", custSitePhoneType=" + custSitePhoneType + ", custSiteFaxType=" + custSiteFaxType + ", custSiteContactPhoneType=" + custSiteContactPhoneType + ", custSiteContactFaxType=" + custSiteContactFaxType + ", prefixReceiver=" + prefixReceiver + ", attachmentCategories=" + attachmentCategories + ", attachmentTitleFilter=" + attachmentTitleFilter + ", substitutePartNumber=" + substitutePartNumber + ", repairTypes=" + repairTypes + ", repairOrderStartDate=" + repairOrderStartDate + ", explodeBOM=" + explodeBOM + ", snAssignFrom=" + snAssignFrom + ", snAssignTransTypeList=" + snAssignTransTypeList + ", activateWorkOrderPickList=" + activateWorkOrderPickList + ", activateWOBOM=" + activateWOBOM + ", activateWORouting=" + activateWORouting + ", activateAttachments=" + activateAttachments + ", attachmentUsageType=" + attachmentUsageType + ", attachmentOrganization=" + attachmentOrganization + ", activateReceiverDistributions=" + activateReceiverDistributions + ", activateRISerials=" + activateRISerials + ", activateReceiverInternal=" + activateReceiverInternal + ", embeddedSNAssign=" + embeddedSNAssign + ", activateWOCustomer=" + activateWOCustomer + ", masterItemOrganization=" + masterItemOrganization + ", hostProfileName=" + hostProfileName + ", commCode=" + commCode + ", organizationID=" + organizationID + ", CombineReceivers=" + CombineReceivers + '}';
+        return "OracleToQAOptions{" + "project=" + project + ", parentBU=" + parentBU + ", startDate=" + startDate
+                + ", projTblName=" + projTblName + ", custSitePhoneType=" + custSitePhoneType + ", custSiteFaxType="
+                + custSiteFaxType + ", custSiteContactPhoneType=" + custSiteContactPhoneType
+                + ", custSiteContactFaxType=" + custSiteContactFaxType + ", prefixReceiver="
+                + prefixReceiver + ", attachmentCategories=" + attachmentCategories + ", attachmentTitleFilter="
+                + attachmentTitleFilter + ", substitutePartNumber=" + substitutePartNumber + ", repairTypes="
+                + repairTypes + ", repairOrderStartDate=" + repairOrderStartDate + ", explodeBOM=" + explodeBOM
+                + ", snAssignFrom=" + snAssignFrom + ", snAssignTransTypeList=" + snAssignTransTypeList
+                + ", activateWorkOrderPickList=" + activateWorkOrderPickList + ", activateWOBOM=" + activateWOBOM
+                + ", activateWORouting=" + activateWORouting + ", activateAttachments=" + activateAttachments
+                + ", attachmentUsageType=" + attachmentUsageType + ", attachmentOrganization="
+                + attachmentOrganization + ", activateReceiverDistributions=" + activateReceiverDistributions
+                + ", activateRISerials=" + activateRISerials + ", activateReceiverInternal="
+                + activateReceiverInternal + ", embeddedSNAssign=" + embeddedSNAssign + ", activateWOCustomer="
+                + activateWOCustomer + ", masterItemOrganization=" + masterItemOrganization + ", hostProfileName="
+                + hostProfileName + ", commCode=" + commCode + ", organizationID=" + organizationID
+                + ", CombineReceivers=" + CombineReceivers + '}';
     }
 
 }

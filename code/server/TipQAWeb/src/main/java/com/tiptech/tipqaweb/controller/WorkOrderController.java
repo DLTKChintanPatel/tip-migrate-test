@@ -1,4 +1,4 @@
-// LINT_TAG F37CD332A951EFA3476F587EF0B9BB503480DA47FDDF003A78CC1333ACA0AA10
+// LINT_TAG D544CE8F1D6CCC610AD7114E46D405645FF981582E4CBE93FAEA3A26C6D5B6EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,7 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
@@ -34,8 +34,8 @@ import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
@@ -50,6 +50,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
@@ -462,6 +464,22 @@ public class WorkOrderController {
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new WorkOrderApprovalValidationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/wo/getMatchingWorkOrderOperationStepsRecord", method = RequestMethod.PUT)
+    public WorkOrderOperationResponseDTO getWorkOrderOperationStepsListFindForm(@RequestBody GetGWorkOrderOperationStepsListRequestDTO request) {
+        WorkOrderOperationResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = workOrderService.getWorkOrderOperationStepsRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new WorkOrderOperationResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

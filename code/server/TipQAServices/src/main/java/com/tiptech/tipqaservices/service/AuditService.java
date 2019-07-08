@@ -1,4 +1,4 @@
-// LINT_TAG 61FBEE3ADE4B196E929C5AFC9B17E1F661642836A23979ABBFBCEC18D9099FB7
+// LINT_TAG 16A600F65B785BE2FD2E9579115F37908A3EB7D28C4EEB0D81A899C3FCAD977C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -467,10 +467,13 @@ public class AuditService {
                         amRecord.setAmRecordPk(amRecordPk);
                     }
                     amRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    amRecord.setWhoModified(userInfo.getLoginId());
+                    if(isNull(amRecord.getWhoModified()) || !request.isIsAuditCreating() || !"system".equals(amRecord.getWhoModified())) {
+                        amRecord.setWhoModified(userInfo.getLoginId());
+                    }
                     if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
                         amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
                     }
+                    amRecord.setIsTextRevised("F");
                     if(request.isIsAuditCreating()){
                         this.initializeAuditRecord(req, amRecord);
                         auditDAO.updateAmRecord(amRecord, true);
@@ -1049,6 +1052,7 @@ public class AuditService {
         logger.debug("AMResult : " + amResult + ", and Request: " + request);
         amResult.setCaRequired(((request.getCaRequired() == null) ? "F" : request.getCaRequired()));        
         amResult.setPfCode(request.getPassFailCode());
+        amResult.setScore(request.getScore());
         amResult.setOperationStatus(request.getOperationStatus());
         amResult.setRevision(amResult.getRevision() + 1);
         amResult.setWhoModified(userInfo.getLoginId());

@@ -1,4 +1,4 @@
-// LINT_TAG EC3CAB21232B2A4283411856E1A6910A452D6E526BC47F16496A52CE67AF9F96
+// LINT_TAG D2A2728DDA9198C158D6C0078FCE598A26CBA7B522C930819AC07C0062CA3D5E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -72,13 +72,13 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
@@ -962,13 +962,13 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
-    public QIFUploadDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
-        QIFUploadDTO response = null;
+    public SaveIpCriteriaRequestDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
+        SaveIpCriteriaRequestDTO response = null;
         try {
             response = inspectionService.uploadIpCriteria(request);            
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
-            response = new QIFUploadDTO();
+            response = new SaveIpCriteriaRequestDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1000,6 +1000,20 @@ public class IPInspectionController {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IpCriteriaReqToolListResponseDTO();
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/uploadIpCriteriaResults", method = RequestMethod.PUT)
+    public SaveInspectionRowRequestDTO uploadIpCriteriaResults (@RequestBody QIFUploadDTO request){
+        SaveInspectionRowRequestDTO response = null;
+        try {
+            response = inspectionService.uploadIpCriteriaResults(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new SaveInspectionRowRequestDTO();
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -1,3 +1,4 @@
+// LINT_TAG 8E0433B0F8EC093289C14240BCC695F7F7068893FFC20BA615B959D3CE308C01
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
@@ -15,16 +16,15 @@ import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationResponseListDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationResponseListDTO;
-import java.util.HashSet;
-import java.util.Set;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import static org.junit.Assert.*;
-import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.rules.ExpectedException;
 

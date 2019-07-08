@@ -1,4 +1,4 @@
-// LINT_TAG C99A68227E8C48E63BDA80DD3CEB061F200A93C75B2968D317B9ACD3B3457781
+// LINT_TAG A43EC8FDA3C28B72C200B3855985755ECB3982BDA24FA18F6C811AEEF1ED8A20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,4 +52,10 @@ public class QChoice extends DomainBase {
         this.qOrder = qOrder;
     }
 
+    @Override
+    public String toString() {
+        return "QChoice{" + "opId=" + opId + ", qValue=" + qValue + ", displayKey=" + displayKey + ", qOrder=" + qOrder + '}';
+    }
+
+    
 }

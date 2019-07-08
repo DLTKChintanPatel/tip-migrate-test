@@ -1,4 +1,4 @@
-// LINT_TAG 22112F7574A2898E49CA8E2957C2E9C315753FDF353FB5984AF044AD148354F2
+// LINT_TAG 65957DB053B1D4C3C3D111B94A9A08B34E85191711C862149E04C21D355791A2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -78,8 +78,6 @@ public class GGrpToAttach  extends DomainBase implements GrpToAttach {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-
 
 
 }

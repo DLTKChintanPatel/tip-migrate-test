@@ -1,4 +1,4 @@
-// LINT_TAG 24C16C4443F3A702000EE7FA7C648D31D754D9343631BFC55E7311D6507039B
+// LINT_TAG D4E4B4AFB3B80D525037C632B9BA2D392F7CFB7D9DE8E63011E0A7C95BA56E2A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1169,9 +1169,9 @@ public class CorrectiveActionService extends BaseDAO {
             caRecord.setCaInspector(req.getLoginId());
             caRecord.setCaFlwOk("F");
             caRecord.setPopupCompleteFlw("F");
-//            if (caType.getDfltRespDays() != null) {
-//                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
-//            }
+            if (caType.getDfltRespDays() != null && caRecord.getCaDateReq() == null) {
+                caRecord.setCaDateReq(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getDfltRespDays().intValue(), req.getBusinessUnit()));
+            }
             //Set next escalation date
             if (caType.getEscNotifyNew() != null) {
                 caRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), caType.getEscNotifyNew(), req.getBusinessUnit()));
@@ -2759,14 +2759,15 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     public CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(CaTaskPlanCaCodeTemplateSaveRequestDTO request) {
-        CaTaskPlanTemplateNameResponseDTO response = new CaTaskPlanTemplateNameResponseDTO();
+        CaTaskPlanTemplateNameResponseDTO response = null;
 
-        for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
+        for (int i = 0; i < request.getTaskPlanTemplateLowerData().size() && isNull(response); i++) {
             GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(caCodeData)) {
                 List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
                 List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
                 if(existingRecs.size() > 0 && (request.getTaskPlanTemplateLowerData().get(i).getTextEdited() == null || !request.getTaskPlanTemplateLowerData().get(i).getTextEdited())){
+                    response = new CaTaskPlanTemplateNameResponseDTO();
                     response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
                     return response;
                 }
@@ -2780,13 +2781,16 @@ public class CorrectiveActionService extends BaseDAO {
 //                }
 
                 correctiveActionDAO.saveUpdateCaTaskPlanCaCodeData(caTaskPlanTemplateLower);
-                CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
-                caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
-                caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
-                response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
             } else {
-                response.setMessage("ENTER_VALID_CORRECTIVE_ACTION_CODE");
+                response = new CaTaskPlanTemplateNameResponseDTO();
+                response.setMessage("ENTER_VALID_CORRECTIVE_ACTION_CODE"); 
             }
+        }
+        if(isNull(response)){
+            CaTaskPlanTemplateNameRequestDTO caTaskPlanTemplateNameRequestDTO = new CaTaskPlanTemplateNameRequestDTO();
+            caTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
+            caTaskPlanTemplateNameRequestDTO.setBusinessUnit(request.getBusinessUnit());
+            response = getCaTaskPlanTemplateNameData(caTaskPlanTemplateNameRequestDTO);
         }
         return response;
     }

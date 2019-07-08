@@ -1,4 +1,4 @@
-// LINT_TAG A24A113666657640D05AE69F62341B4D33F3B1044C48E4F35FAB1FF18D686F11
+// LINT_TAG BEF2B040CE38053C35E0CE2243824C6FBFF0746F2CFD2C25EF74991E0BC1E28B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,10 +95,10 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getAmAuditToProcessCode() == null) {
-            String message = "Create or Update Audit request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getAmAuditToProcessCode();
-            throw new IllegalArgumentException(message);
-        } 
+//        if (this.getAmAuditToProcessCode() == null) {
+//            String message = "Create or Update Audit request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getAmAuditToProcessCode();
+//            throw new IllegalArgumentException(message);
+//        } 
         result = true;
         
         return result;

@@ -1,10 +1,10 @@
-// LINT_TAG D1785DFF7DA5F705014FB42459E18A00AF280E8A1154EC8C37990D3A42D8DBA9
+// LINT_TAG 91BC915F857171AF4FDA78D7887B8F3EBF44D3AF20F47C7E92AA0E70D595665A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-
+import java.util.Date;
 
 
 /**
@@ -21,6 +21,34 @@ public class GClauseCode  extends DomainBase {
      private String businessUnit;
      private Long clauseMtsn;
      private long attachmentGrp;
+
+    private Date hostLastImportDate;
+    private String hostMrpType;
+    private String hostOrganization;
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 
     public GClauseCode() {
     }

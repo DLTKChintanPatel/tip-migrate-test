@@ -1,4 +1,4 @@
-// LINT_TAG 6C55389C5A0CF674835B0AEBEF90984BA01EBD2D61F88C54D80A9F293DE169E9
+// LINT_TAG 5F5E32EEBF33C0142006AC62F66D3C45FA3623FE48460FD76EB905F130209F9D
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -12,6 +12,7 @@ public class CaTaskPlanCaCodeTemplateSaveRequestDTO {
     private List<CaTaskPlanTemplateLowerDTO> taskPlanTemplateLowerData;
     private long templateUlsn;
     private long oldRecordKey;
+    private String businessUnit;
 
     public List<CaTaskPlanTemplateLowerDTO> getTaskPlanTemplateLowerData() {
         return taskPlanTemplateLowerData;
@@ -36,5 +37,15 @@ public class CaTaskPlanCaCodeTemplateSaveRequestDTO {
     public void setOldRecordKey(long oldRecordKey) {
         this.oldRecordKey = oldRecordKey;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+    
+    
 
 }

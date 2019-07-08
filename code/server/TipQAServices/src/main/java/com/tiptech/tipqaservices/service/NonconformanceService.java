@@ -1,4 +1,4 @@
-// LINT_TAG 57C1123CE8F28D6EC8642600FBCB38A74D510EE4144C5A996D473DC3541DD4DB
+// LINT_TAG F0BB0A700763FE2A478D6727FC087370E467A0FCB3ADC759AD37FD347F35F274
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceLineDao;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -50,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -64,7 +66,6 @@ import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcHoldRel;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
-import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
@@ -382,6 +383,9 @@ public class NonconformanceService {
     @Autowired
     private NonconformanceLineDao nonconformanceLineDAO;
     
+    @Autowired
+    private ProgramDAO programDAO;
+        
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
     public List<PortalNonconformanceResponseDTO> getPortalNonconformances(PortalRequestDTO aPortalRequest) throws Exception{
@@ -2648,6 +2652,13 @@ public class NonconformanceService {
             ncRecord.setCheckedStatus("o");
             ncRecord.setIsApprovalTextRevised("F");
             ncRecord.setRevision(ncRecord.getRevision() + 1);
+            ncRecord.setNcProject(request.getNonconformance().getNcProject());
+            ncRecord.setNcCommodity(request.getNonconformance().getNcCommodity());
+            ncRecord.setNcContract(request.getNonconformance().getNcContract());
+            ncRecord.setStepOrder(request.getNonconformance().getStepOrder());
+            ncRecord.setStepOrderSub(request.getNonconformance().getStepOrderSub());
+            ncRecord.setMslLevel(request.getNonconformance().getMslLevel());
+            ncRecord.setOperationCode(request.getNonconformance().getOperationCode());
         }
             //TODO Set ca date required (due date) based on default response days parameter of CA Type.// need to discuss more about the parameter for the workdays count....
             ncRecord.setWhoModified(request.getLoginId());
@@ -2740,7 +2751,8 @@ public class NonconformanceService {
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {
         NonconformanceDTO ncResponse = new NonconformanceDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
-
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(aRequest.getBusinessUnit());
+        
         Nonconform nonconformance = new Nonconform();
         if(aRequest.getncnumber() != null){
             nonconformance = nonconformanceDAO.getNonconformance(aRequest.getncnumber(), aRequest.getBusinessUnit());
@@ -2813,10 +2825,13 @@ public class NonconformanceService {
         }
         List<GDispCodes> ncPreDispoCodes =  dispositionCodesDAO.getAllDispositionCodesForNc(businessUnits, aRequest.getBusinessUnit(), ncResponse.getNcTypeObject().getTypeCode(), ncResponse.getNcTypeObject().getUseDisToTypRel(), securityGroups);
         List<String> subtierSuppliers = new ArrayList<>();
+        String siteCode ="";
         if(aRequest.getSupplierNumber() != null && aRequest.getSiteCode() != null){
-           subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), aRequest.getSiteCode(), aRequest.getBusinessUnit());
+           siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? aRequest.getSiteCode() : bu.getDefaultSiteCode();
+           subtierSuppliers = gVendorDAO.getSubtierSuppliers(aRequest.getSupplierNumber(), siteCode, aRequest.getBusinessUnit());
         } else {
-            subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), nonconformance.getSiteCode(), aRequest.getBusinessUnit());
+            siteCode = "T".equals(bu.getActivateSupplierBySiteCode()) ? nonconformance.getSiteCode() : bu.getDefaultSiteCode();
+            subtierSuppliers = gVendorDAO.getSubtierSuppliers(nonconformance.getNcSupplier(), siteCode, aRequest.getBusinessUnit());
         }
 
         List<GCaCode> ncCaCodes = gCaCodeDAO.getCaCodeForNc(businessUnits);
@@ -3630,17 +3645,30 @@ public class NonconformanceService {
 
     private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, List<NcApprovals> approvalGroups, NcProcessToNextStatusRequestDTO req) throws Exception {
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
-            List<NcProgramToLogin> programLogins = nonconformanceDAO.getProgramToNCRRelation(businessUnitList, aNonconformance.getNcProgramcode());
-            List<NcProLog> projectLogins = nonconformanceDAO.getProjectToNCRRelation(businessUnitList, aNonconformance.getNcProject());
-
-            if(ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups) || approvalGroups.isEmpty())
-                    && programLogins.isEmpty() && projectLogins.isEmpty()) {
+            // per Jim these requirements where invalid and need to be removed
+//            List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
+//            List<NcProgramToLogin> programLogins = new ArrayList<>();
+//            List<NcProLog> projectLogins = new ArrayList<>();
+//            if(!isNullorEmpty(aNonconformance.getNcProgramcode())){
+//              GProgramCode programCode = programDAO.getProgramRecord(aNonconformance.getNcProgramcode(), businessUnitList);
+//              if(programCode != null && "T".equals(programCode.getUseProgramMrbAppr())){
+//                  programLogins = nonconformanceDAO.getProgramToNCRRelation(businessUnitList, aNonconformance.getNcProgramcode());
+//              }
+//            }
+//            if(!isNullorEmpty(aNonconformance.getNcProject())){
+//                GContract project = contractDAO.getProject(aNonconformance.getNcProject(), businessUnitList);
+//                if(project != null && "T".equals(project.getUseProjMrbAppr())){
+//                   projectLogins = nonconformanceDAO.getProjectToNCRRelation(businessUnitList, aNonconformance.getNcProject()); 
+//                }
+//            }
+            
+            if(ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups) || approvalGroups.isEmpty())) {
                 processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj);
             } else {
                 aNonconformance.setNcStatus("WA");
 
-                if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !programLogins.isEmpty() || !projectLogins.isEmpty() || !isNullorEmpty(req.getNcWhoResp())) {
+                if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !isNullorEmpty(req.getNcWhoResp())) {
+//                    HashMap<String, NcAppr> ncApprList = new HashMap<>();
                     boolean found = false;
                     long lastAsmntOrder = 1;
                     if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
@@ -3663,8 +3691,8 @@ public class NonconformanceService {
                         ncAppr.setPresp(req.getGroupId());
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                        ncAppr.setAsmntOrder(++lastAsmntOrder);
                         nonconformanceDAO.saveNcAppr(ncAppr);
+                        //ncApprList.put(req.getGroupId(),ncAppr);
                     }
                     if (!isNull(approvalGroups)) {
                         for (int i = 0; i < approvalGroups.size(); i++) {
@@ -3686,36 +3714,45 @@ public class NonconformanceService {
                             if(!isNull(approvalGroups.get(i).getAsmntOrder()) && approvalGroups.get(i).getAsmntOrder() > lastAsmntOrder){
                                 lastAsmntOrder = approvalGroups.get(i).getAsmntOrder();
                             }
-
                             nonconformanceDAO.saveNcAppr(ncAppr);
+                            //ncApprList.put(approvalGroups.get(i).getApprovalGroup(),ncAppr);
                         }
                     }
-                    for (NcProgramToLogin relation : programLogins) {
-                        if (!found) {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid(), null);
-                            found = true;
-                        }
-                        NcAppr ncAppr = new NcAppr();
-                        ncAppr.setNcsn(aNonconformance.getNcsn());
-                        ncAppr.setPresp(relation.getLoginid());
-                        ncAppr.setRevision(aNonconformance.getNcRev());
-                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                        ncAppr.setAsmntOrder(++lastAsmntOrder);
-                        nonconformanceDAO.saveNcAppr(ncAppr);
-                    }
-                    for (NcProLog relation : projectLogins) {
-                        if (!found) {
-                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid(), null);
-                            found = true;
-                        }
-                        NcAppr ncAppr = new NcAppr();
-                        ncAppr.setNcsn(aNonconformance.getNcsn());
-                        ncAppr.setPresp(relation.getLoginid());
-                        ncAppr.setRevision(aNonconformance.getNcRev());
-                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                        ncAppr.setAsmntOrder(++lastAsmntOrder);
-                        nonconformanceDAO.saveNcAppr(ncAppr);
-                    }
+//                    for (NcProgramToLogin relation : programLogins) {
+//                        if (!found) {
+//                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid(), null);
+//                            found = true;
+//                        }
+//                        NcAppr ncAppr = new NcAppr();
+//                        ncAppr.setNcsn(aNonconformance.getNcsn());
+//                        ncAppr.setPresp(relation.getLoginid());
+//                        ncAppr.setRevision(aNonconformance.getNcRev());
+//                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+//                        ncApprList.put(relation.getLoginid(),ncAppr);
+//                    }
+//                    for (NcProLog relation : projectLogins) {
+//                        if (!found) {
+//                            reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid(), null);
+//                            found = true;
+//                        }
+//                        NcAppr ncAppr = new NcAppr();
+//                        ncAppr.setNcsn(aNonconformance.getNcsn());
+//                        ncAppr.setPresp(relation.getLoginid());
+//                        ncAppr.setRevision(aNonconformance.getNcRev());
+//                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+//                        ncApprList.put(relation.getLoginid(),ncAppr);
+//                    }
+                    
+//                    Iterator it = ncApprList.entrySet().iterator();
+//                    while (it.hasNext()) {
+//                        Map.Entry pair = (Map.Entry)it.next();
+//                        NcAppr appr = (NcAppr) pair.getValue();
+//                        if(appr.getAsmntOrder() == null){
+//                            appr.setAsmntOrder(++lastAsmntOrder);
+//                        }
+//                        nonconformanceDAO.saveNcAppr(appr);
+//                        it.remove(); 
+//                    }      
                 } else {
                     if (isNull(approvalGroups) || approvalGroups.isEmpty()) {
                         NcAppr ncAppr = new NcAppr();
@@ -4805,6 +4842,7 @@ public class NonconformanceService {
 
     public NcProcessToNextStatusResponseDTO createNewNcApproval(NcProcessToNextStatusRequestDTO req) throws Exception{
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(nonconform.getBusinessUnit());
         NcProcessToNextStatusResponseDTO response = new NcProcessToNextStatusResponseDTO();
         List<NcAppr> approvalList = nonconformanceDAO.getNcApprovals(req.getNcsn(), req.getBusinessUnit());
         boolean isUpdate = false;
@@ -4813,12 +4851,54 @@ public class NonconformanceService {
             return response;
         }
         if(req.isIsCreateApprovalGroup()) {
-        for(NcAppr ncApproval : approvalList){
-                if (ncApproval.getPresp().equals(req.getGroupId()) && ncApproval.getRevision().equals(nonconform.getNcRev())) {
-                response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
-                return response;
+            for(NcAppr ncApproval : approvalList){
+                    if (ncApproval.getPresp().equals(req.getGroupId()) && ncApproval.getRevision().equals(nonconform.getNcRev())) {
+                    response.setMessage("DUPLICATE_LOGINID_APPROVAL_GRP");
+                    return response;
+                }
             }
         }
+        if((!isNullorEmpty(nonconform.getNcProgramcode()) || !isNullorEmpty(nonconform.getNcProject())) && !"N/A".equals(req.getApprovalStatus())){
+            List<String> allowedLogins = new ArrayList<>();
+            boolean hasProgram = false;
+            boolean hasProject = false;
+            if(!isNullorEmpty(nonconform.getNcProgramcode())){
+                GProgramCode programCode = programDAO.getProgramRecord(nonconform.getNcProgramcode(), businessUnitList);
+                if(programCode != null && "T".equals(programCode.getUseProgramMrbAppr())){
+                    List<NcProgramToLogin> programLogins = nonconformanceDAO.getProgramToNCRRelation(businessUnitList, nonconform.getNcProgramcode());
+                    for(NcProgramToLogin rel : programLogins){
+                        hasProgram = true;
+                        allowedLogins.add(rel.getLoginid());
+                    }
+                }
+            }
+            if(!isNullorEmpty(nonconform.getNcProject())){
+                GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( nonconform.getBusinessUnit() );
+                List<String> projectLogins = nonconformanceDAO.getProjectToNCRRelation(nonconform.getNcProject(), userInfo.getLoginId(), busUnit);
+                if(projectLogins.size() > 0){
+                    hasProject = true;
+                    allowedLogins.addAll(projectLogins);
+                }
+//                GContract project = contractDAO.getProject(nonconform.getNcProject(), businessUnitList);
+//                if(project != null && "T".equals(project.getUseProjMrbAppr())){
+//                   List<NcProLog> projectLogins = nonconformanceDAO.getProjectToNCRRelation(businessUnitList, nonconform.getNcProject()); 
+//                   for(NcProLog rel : projectLogins){
+//                       hasProject = true;
+//                       allowedLogins.add(rel.getLoginid());
+//                   }
+//                }
+            }
+            //only allowed to approve if login is part of this list, if list does not exist ignore 
+            if(allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProgram && hasProject) {
+                response.setMessage("USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL");
+                return response;
+            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProgram) {
+                response.setMessage("USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL");
+                return response;
+            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProject) {
+                response.setMessage("USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL");
+                return response;
+            }
         }
         
         NcAppr ncAppr = new NcAppr();
@@ -4842,19 +4922,21 @@ public class NonconformanceService {
         
         if(isUpdate){
             assignToNextApproval(req, nonconform, req.getBusinessUnit(), ncAppr);
-            if (!isNullorEmpty(req.getApprGroup())) {
+            if (isNullorEmpty(req.getApprGroup())) {
                 List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprGroup());
+                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, nonconform.getNcWhoResp());
                 if (gApprGroupsRecord != null && gApprGroupsRecord.getForceLoginidUse().equals("T")) {
                     response.setMessage("CHECK_APPROVAL_FORCE_APPROVAL");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    // return response;
-                }
+                    response.setNcRecord(nonconform);
+                    return response;
+                }  
+                nonconformanceDAO.saveNcAppr(ncAppr);
+                //nonconform.setNcWhoResp(req.getApprGroup());
+                this.updateNc(nonconform, "", true);
+            }else if(!isNullorEmpty(req.getApprGroup())) {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true);
-            } else if(!nonconform.getNcWhoResp().toUpperCase().equals(nonconform.getNcWhoResp())){
-                nonconformanceDAO.saveNcAppr(ncAppr);
                 this.updateNc(nonconform, "", true);
             }
         }
@@ -4903,7 +4985,7 @@ public class NonconformanceService {
         List<NcAppr> approvalGroups = nonconformanceDAO.getNcApprovals(request.getNcsn(), request.getBusinessUnit());
         NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnit);
         for(NcAppr apprList : approvalGroups){
-            if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev()) && appr.getNcApprPk() != apprList.getNcApprPk()){
+            if(apprList.getDatetimeAppr() == null && apprList.getRevision().equals(ncRecord.getNcRev()) && (appr.getNcApprPk() != apprList.getNcApprPk() || "REJ".equals(request.getApprovalStatus()))){
                 reassignNc(null, ncRecord, request.getBusinessUnit(), ncTypeObj, apprList.getPresp(), null);
                 break;
             }

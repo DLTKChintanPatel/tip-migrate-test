@@ -1,4 +1,4 @@
-// LINT_TAG 115A5A9781BCC928804EB5768E2EF452EBAF4077140FBDA4321A63A49EDB56A2
+// LINT_TAG D7260DD580F35F1063B8C02B920F4B3886D9ED1CC2FB7633A54635A310BE1409
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -166,36 +166,42 @@ public class TemperatureControlledMaterialService {
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreventCheckOut())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKOUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if (!"IN".equals(invStatus.getStatus())) {
                     success = false;
                     response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_IN");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 Calendar compareDate = Calendar.getInstance();
@@ -203,7 +209,7 @@ public class TemperatureControlledMaterialService {
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
                 GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
@@ -345,36 +351,42 @@ public class TemperatureControlledMaterialService {
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreventCheckIn())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_PREVENT_CHECKIN");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && StringHelper.isNullorEmpty(record.getPreReleaseNumber())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_NO_PRERELEASE_NUMBER_IS_RECORDED");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getPreReleaseState()) && "F".equals(pwadmin.getAllowPreReleaseCheckOut())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_A_PRERELEASE_STATE_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_CHECK_OUT_PRERELEASE_MATERIAL");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if ("T".equals(invStatus.getInActive()) || "F".equals(invStatus.getActive())) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_1_IS_SET_TO_INACTIVE_AND_CANNOT_BE_CHECKEDOUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 if (!"OUT".equals(invStatus.getStatus())) {
                     success = false;
                     response.setMessage("STATUS_TYPE_OF_THE_INVENTORY_STATUS_1_IS_NOT_OUT");
                     response.setErrorValue(invStatus.getTitle());
+                    response.setTakeConfirmation(false);
                     break;
                 }
                 Calendar compareDate = Calendar.getInstance();
@@ -382,7 +394,7 @@ public class TemperatureControlledMaterialService {
                 compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
                 if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) == -1) {
                     response.setTakeConfirmation(true);
-                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION");
+                    response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
                 GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
                 List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
@@ -469,6 +481,9 @@ public class TemperatureControlledMaterialService {
                 Long outTime = TimeUnit.MILLISECONDS.toMinutes(transactionRecord.getInDate().getTime() - transactionOutRecord.getOutDate().getTime());
                 Long remainingRoomMinutes = inventoryRecord.getRemainingRoomMinutes() == null ? 0: inventoryRecord.getRemainingRoomMinutes();
                 remainingRoomMinutes = remainingRoomMinutes - outTime;
+                if(remainingRoomMinutes < 0L) {
+                    remainingRoomMinutes = 0L;
+                }
                 inventoryRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                 transactionRecord.setRemainingRoomMinutes(remainingRoomMinutes);
                 TcmInventoryHist inventoryHist = new TcmInventoryHist();

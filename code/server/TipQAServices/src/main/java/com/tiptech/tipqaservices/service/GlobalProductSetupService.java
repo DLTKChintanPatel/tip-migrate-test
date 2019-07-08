@@ -1,4 +1,4 @@
-// LINT_TAG F27669E792CF3BE94AA058B5BA7097CB8B0471D9FB5B02DAB6A5A1F9B61E2EBC
+// LINT_TAG 4C607F6B29197BF426DC02C953F7513B4080F0D105D838CF84B1D2E4D1A76034
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,10 @@ public class GlobalProductSetupService {
         
         List<GSetupModule> result = new ArrayList<>();
         for(ModuleMask mask : ModuleMask.values()) {
+            if(mask.name().equals("AC") || mask.name().equals("SPR")) {
+                continue;
+            }
+            
             GSetupModule dto = new GSetupModule();
             dto.setName(mask.name());
             dto.setDisplayKey(mask.getDisplayKey());
@@ -85,6 +89,13 @@ public class GlobalProductSetupService {
                 result += mask.getMask();
             }
         }
+        // Always have to have AC
+        ModuleMask mask = ModuleMask.valueOf("AC");
+        result += mask.getMask();
+        // default to true, even though no one uses this
+        mask = ModuleMask.valueOf("SPR");
+        result += mask.getMask();
+        
         return result;
     }
     
@@ -106,9 +117,25 @@ public class GlobalProductSetupService {
         GSetup gSetup = gSetupDao.getGSetup();
         BeanUtils.copyProperties(gSetup, response);
         
-        response.setClientModuleList(modulesToList(response.getClientEnabledModules()));
+        List<GSetupModule> modList = modulesToList(response.getClientEnabledModules());
         
-        response.setLicenseInfo(getLicenseInfo(client));
+        LicenseResponseDTO lic = getLicenseInfo(client);
+        response.setLicenseInfo(lic);
+        
+        if(!lic.isSfe()) {
+            GSetupModule dto = null;
+            for(GSetupModule d : modList) {
+                if("TCM".equals(d.getName())) {
+                    dto = d;
+                    break;
+                }
+            }
+            if(dto != null) {
+                modList.remove(dto);
+            }
+        }
+        
+        response.setClientModuleList(modList);
         
         return response;
     }
@@ -158,8 +185,21 @@ public class GlobalProductSetupService {
             long mtsn = memosDAO.updateMemo(session, "AC", request.getCommentsText(), "???", request.getCommentsMtsn());
             newSetup.setCommentsMtsn(mtsn);
         }
-        
-        long val = moduleListToLong(request.getClientModuleList());
+        List<GSetupModule> modList = request.getClientModuleList();
+        LicenseResponseDTO lic = getLicenseInfo(client);
+        if(!lic.isSfe()) {
+            GSetupModule dto = null;
+            for(GSetupModule d : modList) {
+                if("TCM".equals(d.getName())) {
+                    dto = d;
+                    break;
+                }
+            }
+            if(dto != null) {
+                modList.remove(dto);
+            }
+        }
+        long val = moduleListToLong(modList);
         newSetup.setClientEnabledModules(val);
         
         //Update the revision

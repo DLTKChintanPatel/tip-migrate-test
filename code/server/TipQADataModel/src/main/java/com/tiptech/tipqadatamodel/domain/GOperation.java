@@ -1,4 +1,4 @@
-// LINT_TAG 15EB23194680EF447938FC9235F9CFAD9119F118AF8FFDC3281798ADBE644B9
+// LINT_TAG 4825E146DE51B8AC180A5725C31E03C891FD9729E66862585CA0E02111FCC734
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -617,7 +617,11 @@ public class GOperation  extends DomainBase {
     public void setPlanningApprovalType(String planningApprovalType) {
         this.planningApprovalType = planningApprovalType;
     }
-    
+
+    @Override
+    public String toString() {
+        return "GOperation{" + "GOperationPk=" + GOperationPk + ", operationCode=" + operationCode + ", operationDesc=" + operationDesc + ", passFail=" + passFail + ", warnOfOpenNc=" + warnOfOpenNc + ", allowProWOpennc=" + allowProWOpennc + ", allowModsByUsr=" + allowModsByUsr + ", operationOffset=" + operationOffset + ", operationOrder=" + operationOrder + ", RStatus=" + RStatus + ", defectPopupSn=" + defectPopupSn + ", appliesToIp=" + appliesToIp + ", appliesToRouting=" + appliesToRouting + ", appliesToNc=" + appliesToNc + ", appliesToSpc=" + appliesToSpc + ", businessUnit=" + businessUnit + ", useAsDevhistRec=" + useAsDevhistRec + ", preventIfPriorIncomplete=" + preventIfPriorIncomplete + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", snPopupType=" + snPopupType + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", routeCode=" + routeCode + ", reqToolUsage=" + reqToolUsage + ", minToolsRequired=" + minToolsRequired + ", limitConfigAccess=" + limitConfigAccess + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", launchExternalType=" + launchExternalType + ", opControlFromHost=" + opControlFromHost + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", revision=" + revision + ", customPopupRevision=" + customPopupRevision + ", reworkStep=" + reworkStep + ", useForFaiProcessing=" + useForFaiProcessing + ", reqSfeWitness=" + reqSfeWitness + ", isAttachmentGrpTemplateRevised=" + isAttachmentGrpTemplateRevised + ", customDataCaptureEnabled=" + customDataCaptureEnabled + '}';
+    }
 }
 
 

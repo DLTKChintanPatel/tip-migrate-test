@@ -1,4 +1,4 @@
-// LINT_TAG BB366466E7DEDE51C05008C7D276B3ED2B8324C75A3E9750A50E24207F039E1E
+// LINT_TAG E63AEA0445A422455D97579F9C471977762674C825EFA0F8BBDD398EA7C9609F
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -25,6 +25,8 @@ public final class EnumTypes {
         CHECK_IN_SUPPLIER,
         CHECK_OUT_EMPLOYEE,
         CHECK_OUT_SUUPLIER,
+        CHECK_OUT_CUSTOMER,
+        CHECK_OUT_TRANSFER,
         UPDATE_LOCATION_EMPLOYEE
     };
     
@@ -328,6 +330,7 @@ public final class EnumTypes {
         BOM ("BOM"),
         COMMODITY ("Commodity"),
         CONTRACT ("Contract"),
+        PROJECT ("Project"),
         CUSTOMER ("Customer"),
         ITEM_MASTER ("ItemMaster"),
         PO_LINE ("POLine"),
@@ -452,6 +455,44 @@ public final class EnumTypes {
             return value;
         }
     };
+
+    public static enum LOG_MESSAGE {
+        SYSTEM ("system");
+
+        private final String value;
+        private LOG_MESSAGE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
     
-    
+    public static enum BACKGROUND_AGENT_STATUS {
+        ACTIVE ("Active"),
+        RUNNING ("Running"),
+        STOPPED ("Stopped"),
+        RUNONCE ("RunOnce");
+
+        private final String value;
+        private BACKGROUND_AGENT_STATUS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    };
+
+    public static enum AGENT_VENDOR {
+        DEFAULT_SITE_CODE ("N/A");
+        private final String value;
+        private AGENT_VENDOR(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }

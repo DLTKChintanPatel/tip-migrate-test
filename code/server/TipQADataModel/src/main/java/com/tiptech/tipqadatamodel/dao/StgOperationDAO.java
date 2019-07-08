@@ -1,0 +1,123 @@
+// LINT_TAG D7F223F67847B50213A6A1458FC3EE906C44D55566A0EA1EF9FA193231ECD12B
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Objects;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository(value = "StgOperationDAO")
+@Transactional
+public class StgOperationDAO {
+    final static Logger logger = LogManager.getLogger(StgCustomer.class);
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private AgentLog agentLog;
+    
+    public List<StgOperation> getOperationList(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgOperation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        List<StgOperation> response = (List<StgOperation>) cr.list();
+        return response;
+    }
+    
+    public GOperation getGOperation(String operationCode, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+//        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
+//                .setProjection(Projections.max("routeRev"));
+        
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+//        cr.add(Property.forName("routeRev").eq(maxRev));
+//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+//        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
+        GOperation operation = (GOperation) cr.uniqueResult();
+        
+        if (Objects.isNull(operation)) {
+            operation = new GOperation();
+            operation.setOperationCode(operationCode);
+//            operation.setRoutingSequenceId(routingSequenceId);
+//            routing.setRouteNumber(routeNumber);
+//            operation.setRouteRev(1);  // new route
+            operation.setBusinessUnit(businessUnit);
+            operation.setRStatus("A");
+        }
+        return operation;
+    }
+
+    public Boolean saveOperation(StgOperation stgOperation,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            validateOperation(stgOperation, logId, agentInfo);
+            if (stgOperation.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                if (isNewRecord) {
+                    session.save(stgOperation);
+                }
+                else{
+                    session.update(stgOperation);
+                }
+
+                tx.commit();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Customer: " + stgOperation.getOperationId());
+            }
+            response = true;
+        }
+        catch (Exception e) {
+            stgOperation.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Customer: " +  stgOperation.getOperationId() + "; Exception: " + e.getMessage());
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        } finally {
+            session.close();
+        }
+        return response;
+    }
+    
+    public void validateOperation(StgOperation stgOperation, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        stgOperation.setBusinessUnit(stgOperation.validate("BUSINESS_UNIT", stgOperation.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        stgOperation.setrStatus(stgOperation.validate("R_STATUS", stgOperation.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        stgOperation.setTransType(stgOperation.validate("TRANS_TYPE", stgOperation.getTransType(), 1, true, logId, agentInfo, agentLog));
+        stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog));
+        stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, true, logId, agentInfo, agentLog));
+        stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, true, logId, agentInfo, agentLog));
+    }
+}

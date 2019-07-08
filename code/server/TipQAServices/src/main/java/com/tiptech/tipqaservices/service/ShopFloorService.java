@@ -1,4 +1,4 @@
-// LINT_TAG 3C3B478706D50F8C66027B8AC59DF2CC94B5B340A5B4A310B1B78790DB64AFEF
+// LINT_TAG C913F3DB0F3AE11BF921B3848DEF36B61388858AA807685F47E1C349991AEB57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,7 +155,7 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
@@ -975,8 +975,10 @@ public class ShopFloorService {
                 }
                 if ( lastClock.getTransactType().equals("I") &&
                         ( !lastClock.getOperationCode().equals(newClock.getOperationCode()) ||
-                           lastClock.getStepOrder() != newClock.getStepOrder() ||
-                           lastClock.getStepOrderSub() != newClock.getStepOrderSub() ) ) {
+                           (Long.compare(lastClock.getStepOrder(), newClock.getStepOrder()) != 0) ||
+                        (lastClock.getStepOrderSub() != null && newClock.getStepOrderSub() != null
+                        && lastClock.getStepOrderSub().compareTo(newClock.getStepOrderSub()) != 0)
+                           ) ) {
                     response.setMessage("CLOCKED_ON_TO_OTHER");
                     return response;
                 }

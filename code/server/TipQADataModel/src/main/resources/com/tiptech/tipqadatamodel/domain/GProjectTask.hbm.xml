@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GProjectTask" optimistic-lock="version" table="G_PROJECT_TASK">
+        <comment>G task table  for TIPQA Project Interface</comment>
+        <id name="gProjectTaskPK" type="long">
+          <column name="G_PROJECT_TASK_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_PROJECT_TASK_SEQ</param>
+            </generator>
+        </id>
+<property name="businessUnit" type="string">
+  <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+</property>
+<property name="project" type="string">
+  <column name="PROJECT" length="50" not-null="true"/>
+</property>
+<property name="taskId" type="long">
+  <column name="TASK_ID" precision="10" scale="0" not-null="true"/>
+</property>
+<property name="taskNumber" type="string">
+  <column name="TASK_NUMBER" length="30" not-null="true"/>
+</property>
+<property name="taskName" type="string">
+  <column name="TASK_NAME" length="60" not-null="true"/>
+</property>
+<property name="rStatus" type="string">
+  <column name="R_STATUS" length="1" not-null="true"/>
+</property>
+<property name="whoModified" type="string">
+  <column name="WHO_MODIFIED" length="8"/>
+</property>
+<property name="dateModified" type="timestamp">
+  <column name="DATE_MODIFIED" length="8"/>
+</property>
+
+    </class>
+</hibernate-mapping>
+
