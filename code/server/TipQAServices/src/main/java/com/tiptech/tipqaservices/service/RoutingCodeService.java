@@ -8,9 +8,11 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -18,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
@@ -56,6 +59,9 @@ public class RoutingCodeService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
+    
    public RoutingListResponseDTO getRoutingList(RoutingListRequestDTO req){
        RoutingListResponseDTO response = new RoutingListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
@@ -76,9 +82,18 @@ public class RoutingCodeService {
        GRouteCode gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus(), req.getRouteNumber());
        response.setRouteCode(gRouteCode);
        if(gRouteCode != null) {
-           businessUnitList = new ArrayList<>();
-           businessUnitList.add(gRouteCode.getBusinessUnit());
-           response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber()));  
+           List<String> buForRoutings = new ArrayList<>();
+           buForRoutings.add(gRouteCode.getBusinessUnit());
+           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), buForRoutings, gRouteCode.getRouteNumber());
+           for(GRouteOperationSteps opstep : operationSteps){
+               if(!StringHelper.isNullorEmpty(opstep.getWorkCenter())){
+                   GWorkCenter wc = workCenterDAO.getWorkCenter(opstep.getWorkCenter(), businessUnitList);
+                   if(!isNull(wc)){
+                       opstep.setWorkCenterDesc(wc.getWcDesc());
+                   }
+               }
+           }
+           response.setOperationSteps(operationSteps);  
        }
        return response;
    }

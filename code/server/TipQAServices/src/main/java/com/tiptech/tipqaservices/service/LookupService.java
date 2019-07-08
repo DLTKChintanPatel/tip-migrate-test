@@ -783,7 +783,7 @@ public class LookupService {
     public FindFormNCResponseDTO getNonconformanceList(FindFormNCRequestDTO req) {
         FindFormNCResponseDTO response = new FindFormNCResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<Nonconform> ncList = nonconformanceDAO.getNonconformanceList(req, businessUnits);
+        List<Nonconform> ncList = nonconformanceDAO.lookUpNonconform(req, businessUnits);
         response.setNonconformanceList(ncList);
         return response;
 

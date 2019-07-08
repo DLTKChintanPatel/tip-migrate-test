@@ -1,3 +1,4 @@
+// LINT_TAG 6C4C0BB36A08C8CA7D5B1A1F349D9E1CD55451BEF3087E4F329417F840F6B580
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,45 +47,67 @@ public class RoutingListDTO {
      private long routeNumber;
      private long routingSequenceId;
      private String alternate;
+     private String workCenter;
+     private String workCenterDesc;
     
-     public RoutingListDTO(Object[] queryResult){
-        this.routeCode = (String)queryResult[0];
-        this.routeDesc = (String)queryResult[1];
-        if(queryResult[2] != null){
-            this.routeRev = ((BigDecimal)queryResult[2]).longValue();
+     public RoutingListDTO(Object[] queryResult) {
+         
+         this.workCenter = (String)queryResult[0];
+        this.workCenterDesc = (String)queryResult[1];
+        this.routeCode = (String)queryResult[2];
+        this.routeDesc = (String)queryResult[3];
+        if(queryResult[4] != null){
+            this.routeRev = ((BigDecimal)queryResult[4]).longValue();
         }
-        this.RStatus = (String)queryResult[3];
-        this.whoModified = (String)queryResult[4];
-        this.dateModified = (Date)queryResult[5];
-        this.businessUnit = (String)queryResult[6];
-        if(queryResult[7] != null){
-          this.ncsn = ((BigDecimal)queryResult[7]).longValue();  
+        this.RStatus = (String)queryResult[5];
+        this.whoModified = (String)queryResult[6];
+        this.dateModified = (Date)queryResult[7];
+        this.businessUnit = (String)queryResult[8];
+        if(queryResult[9] != null){
+          this.ncsn = ((BigDecimal)queryResult[9]).longValue();  
         }
-        this.ncnumber = (String)queryResult[8];
-        this.ncLetter = (String)queryResult[9];
-        if(queryResult[10] != null){
-            this.lineNumber = ((BigDecimal)queryResult[10]).longValue();
+        this.ncnumber = (String)queryResult[10];
+        this.ncLetter = (String)queryResult[11];
+        if(queryResult[12] != null){
+            this.lineNumber = ((BigDecimal)queryResult[12]).longValue();
         }
-        this.origRouteCode = (String)queryResult[11];
-        this.workOrder = (String)queryResult[12];
-        this.mrpRouteRev = (String)queryResult[13];
-        this.supersedePrev = (String)queryResult[14];
-        this.hostMrpType = (String)queryResult[15];
-        this.hostOrganization = (String)queryResult[16];
-        this.hostLastImportDate = (Date)queryResult[17];
-        this.routeType = (String)queryResult[18];
-        this.routeReleased = (String)queryResult[19];
-        if(queryResult[20] != null){
-            this.routeNumber = ((BigDecimal)queryResult[20]).longValue();
+        this.origRouteCode = (String)queryResult[13];
+        this.workOrder = (String)queryResult[14];
+        this.mrpRouteRev = (String)queryResult[15];
+        this.supersedePrev = (String)queryResult[16];
+        this.hostMrpType = (String)queryResult[17];
+        this.hostOrganization = (String)queryResult[18];
+        this.hostLastImportDate = (Date)queryResult[19];
+        this.routeType = (String)queryResult[20];
+        this.routeReleased = (String)queryResult[21];
+        if(queryResult[22] != null){
+            this.routeNumber = ((BigDecimal)queryResult[22]).longValue();
         }
-        if(queryResult[21] != null){
-            this.routingSequenceId = ((BigDecimal)queryResult[21]).longValue();
-        }
-        this.alternate = (String)queryResult[22];
         if(queryResult[23] != null){
-            this.GRouteCodePk = ((BigDecimal)queryResult[23]).longValue();
+            this.routingSequenceId = ((BigDecimal)queryResult[23]).longValue();
         }
+        this.alternate = (String)queryResult[24];
+        if(queryResult[25] != null){
+            this.GRouteCodePk = ((BigDecimal)queryResult[25]).longValue();
+        }
+        
      }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getWorkCenterDesc() {
+        return workCenterDesc;
+    }
+
+    public void setWorkCenterDesc(String workCenterDesc) {
+        this.workCenterDesc = workCenterDesc;
+    }
 
     public long getGRouteCodePk() {
         return GRouteCodePk;

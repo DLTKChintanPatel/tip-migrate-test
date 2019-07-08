@@ -198,12 +198,17 @@ public class SerialNumberRangeService {
 
             String lastSn = serials.get( serials.size() - 1 );
             if ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) {
-                serials.clear();
                 isSuccessful = false;
+                if(serials.size() == 1000) {
+                    errMessage = "START_END_SERIAL_INVALID";
+                    messageCode = 0;
+                } else {
+                    errMessage = "Ending Serial Number does not match expected value of " + lastSn;
                 messageCode = 1;
                 messageText = lastSn;
-                errMessage = "Ending Serial Number does not match expected value of " + lastSn;
             }
+                serials.clear();
+        }
         }
 
         return serials;

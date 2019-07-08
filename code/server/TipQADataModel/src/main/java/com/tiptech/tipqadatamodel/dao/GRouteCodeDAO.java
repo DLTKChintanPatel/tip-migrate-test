@@ -203,12 +203,14 @@ public class GRouteCodeDAO {
     public List<RoutingListDTO> getRouteCodeQuery (RoutingListRequestDTO req, List<String> businessUnitList){
 
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT rc.*");
+        sql.append(" SELECT DISTINCT op.WORK_CENTER, G_WORK_CENTER.WC_DESC, rc.*");
         sql.append(" FROM G_ROUTE_CODE rc ");
 
-        if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
+//        if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
             sql.append(" , G_ROUTE_OPERATION_STEPS op ");
-        }
+        sql.append(" LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = op.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = op.BUSINESS_UNIT) ");
+//        }
+//        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc()))
         
         if (!StringHelper.isNullorEmpty(req.getrStatus()) && req.getrStatus().equals("I")) {
             sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
@@ -362,8 +364,16 @@ public class GRouteCodeDAO {
             }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getOperationCode()) || !StringHelper.isNullorEmpty(req.getWorkCenter()) || !StringHelper.isNullorEmpty(req.getDepartmentCode()) || !StringHelper.isNullorEmpty(req.getProcessCode()) || !StringHelper.isNullorEmpty(req.getToolNumber()) || !StringHelper.isNullorEmpty(req.getSkillLevel())){
+        
             sql.append("  AND op.ROUTE_CODE = rc.ROUTE_CODE ");
+        
+        
+        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc())){
+            if(req.getWorkCenterDesc().contains("%") || req.getWorkCenterDesc().contains("_")){
+                sql.append(" AND G_WORK_CENTER.WC_DESC LIKE :workCenterDesc "); 
+            }else{
+                sql.append(" AND G_WORK_CENTER.WC_DESC = :workCenterDesc "); 
+        }
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -453,6 +463,10 @@ public class GRouteCodeDAO {
         
         if(req.getDateRevisedTo() != null){
            query.setParameter("dateRevisedTo", dateUtils.addDay(req.getDateRevisedTo(), 1)); 
+        }
+                
+        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc())){
+            query.setParameter("workCenterDesc", req.getWorkCenterDesc()); 
         }
                 
         List<Object[]> queryResult = query.list();
