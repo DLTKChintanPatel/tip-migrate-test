@@ -1,4 +1,4 @@
-// LINT_TAG 59ADD001426732AF2E7363D909F6C24B57929BED71EF20D30EA96DDF3378466A
+// LINT_TAG 2976DCF0DD9F9B94B4BDD55E73DEA1CF3B52213EAE66EC02DFF2D3FF9E0D046B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -77,6 +77,13 @@ public class StgLocationCodesDAO {
         cr.add(Restrictions.in("transType", transType));
         List<StgLocationCodes> response =(List<StgLocationCodes>) cr.list();
         return  response;
+    }
+
+    StgLocationCodes getLocationById(long locationId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgLocationCodes.class);
+        cr.add(Restrictions.eq("locationId",locationId));
+        return  (StgLocationCodes) cr.uniqueResult();
     }
 
 }

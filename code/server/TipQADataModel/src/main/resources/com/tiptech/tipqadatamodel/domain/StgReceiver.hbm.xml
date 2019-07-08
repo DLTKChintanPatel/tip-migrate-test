@@ -46,7 +46,7 @@
         <property name="inspRequired" type="string">
             <column name="INSP_REQUIRED" length="1"/>
         </property>
-        <property name="lotQty" type="java.lang.Long">
+        <property name="lotQty" type="big_decimal">
             <column name="LOT_QTY" precision="14" scale="4"/>
         </property>
         <property name="dateRec" type="timestamp">
@@ -55,7 +55,7 @@
         <property name="dueDate" type="timestamp">
             <column name="DUE_DATE" length="8"/>
         </property>
-        <property name="purchPrice" type="java.lang.Long">
+        <property name="purchPrice" type="big_decimal">
             <column name="PURCH_PRICE" precision="15" scale="4"/>
         </property>
         <property name="factoryCode" type="string">

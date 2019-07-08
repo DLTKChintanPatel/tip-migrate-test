@@ -1,4 +1,4 @@
-// LINT_TAG F6665E732D1374CD1950E91169218BD3AFA16E0F87D10F3041F8AC83173F3248
+// LINT_TAG CF957615F95D0CAA3CB319D9DD9253E7F07A2B573CAA62B539537EFBC453E378
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -656,5 +656,12 @@ public class RiRecordDAO extends BaseDAO{
         return result;
 
     }
-   
+
+    public RiRecord getRiRecordByPk(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.eq("riRecordPk", pk));
+        return (RiRecord) cr.uniqueResult();
+    }
+
 }

@@ -1,7 +1,8 @@
-// LINT_TAG ECBF84BE5876E29447A177BC360D5E2CA461FB886CF1174677340E19E51A2D50
+// LINT_TAG D6739C2740B6E39A4FEDD5D8DA6EC43EB36662619068FBF5896B4A6C6EA6FF18
 
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class StgReceiver extends StgMasterBase {
@@ -17,10 +18,10 @@ public class StgReceiver extends StgMasterBase {
     private String commRefNum;
     private String hostOrderNumber;
     private String inspRequired;
-    private Long lotQty;
+    private BigDecimal lotQty;
     private Date dateRec;
     private Date dueDate;
-    private Long purchPrice;
+    private BigDecimal purchPrice;
     private String factoryCode;
     private String location;
     private String warehouse;
@@ -139,11 +140,11 @@ public class StgReceiver extends StgMasterBase {
         this.inspRequired = inspRequired;
     }
 
-    public Long getLotQty() {
+    public BigDecimal getLotQty() {
         return lotQty;
     }
 
-    public void setLotQty(Long lotQty) {
+    public void setLotQty(BigDecimal lotQty) {
         this.lotQty = lotQty;
     }
 
@@ -163,11 +164,11 @@ public class StgReceiver extends StgMasterBase {
         this.dueDate = dueDate;
     }
 
-    public Long getPurchPrice() {
+    public BigDecimal getPurchPrice() {
         return purchPrice;
     }
 
-    public void setPurchPrice(Long purchPrice) {
+    public void setPurchPrice(BigDecimal purchPrice) {
         this.purchPrice = purchPrice;
     }
 

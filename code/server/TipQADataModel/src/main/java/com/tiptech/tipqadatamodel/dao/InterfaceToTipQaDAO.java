@@ -1,4 +1,4 @@
-// LINT_TAG 418FE40200E6850375CFF988D26CE1CCA7299E72BDDD7299DAB4CA483A421AD3
+// LINT_TAG A2D7AC6CA9A1578D4F2D246F09B07C4C7C5865171D562A961519ACE8A9E5CB4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,12 +33,14 @@ import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.domain.SrQicWeights;
+import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
@@ -56,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
@@ -71,6 +74,9 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
@@ -227,6 +233,17 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
 
+    @Autowired
+    private StgReceiverDAO stgReceiverDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private SrReceiverDAO srReceiverDAO;
+
+    @Autowired
+    private RiRecordDAO riRecordDAO;
 
 
     public  Boolean checkVendorSiteFieldChange(GVendorSites gVendorSites, StgVendorSites stgVendorSites) {
@@ -1665,7 +1682,8 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
-             processSubAgentShipmentLocation(businessUnit,agentInfo,logId);
+            processSubAgentShipmentLocation(businessUnit,agentInfo,logId);
+            processSubAgentReceiver(businessUnit,agentInfo,logId);
             response = true;
         }
         catch (Exception e) {
@@ -1733,4 +1751,84 @@ public class InterfaceToTipQaDAO {
              }
         }
     }
+
+    private void processSubAgentReceiver(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<StgReceiver> stgReceivers = stgReceiverDAO.getRceiverList(businessUnit);
+        for(StgReceiver stgReceiver : stgReceivers) {
+            if("CORRECT".equals(stgReceiver.getTransactionType())) {
+                processTransactionTypeCorrect(stgReceiver,businessUnit, agentInfo, logId);
+            }
+        }
+    }
+
+    private void processTransactionTypeCorrect(StgReceiver stgReceiver,String businessUnit, AgentInfoDTO agentInfo,
+                                             long logId) throws Exception {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select SR.*, RI.RI_RECORD_PK, RI.HOST_ORGANIZATION, RI.INSP_STATUS, RI.R_STATUS as RI_R_STATUS, ");
+        sql.append("RI.LOT_QTY as RI_LOT_QTY from SR_RECEIVER SR, RI_RECORD RI ");
+        sql.append("where SR.HOST_ORDER_NUMBER = :parentTransactionId ");
+        sql.append("and SR.BUSINESS_UNIT = :businessUnit ");
+        sql.append("and RI.RECEIVER_NUM = SR.RECEIVER_NUM and RI.BUSINESS_UNIT = SR.BUSINESS_UNIT ");
+        sql.append("and RI.HOST_ORGANIZATION = :hostOraganization ");
+        Session session = sessionFactory.openSession();
+        try {
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("parentTransactionId", stgReceiver.getParentTransactionId());
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("hostOraganization", stgReceiver.getHostOrganization());
+            List<Object[]> records = query.list();
+            if (records.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Correction sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", PARENT_TRANSACTION_ID: " +
+                                stgReceiver.getParentTransactionId() + ", no matching SR_RECEIVER found. Possible cause is CORRECT " +
+                                "to a TRANSFER (unsupported)");
+
+                return;
+            }
+            Object[] queryResult = records.get(0);
+            if (!Objects.equals("A", queryResult[22]) || !Objects.equals("A", queryResult[5])) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Correction sent for HOST_ORDER_NUMBER: "+stgReceiver.getHostOrderNumber()+"," +
+                                " PARENT_TRANSACTION_ID: "+stgReceiver.getParentTransactionId()+", " +
+                                "SR_RECEIVER or RI_RECORD record not (A)ctive");
+                return;
+            }
+            if(!Objects.equals("W",queryResult[21])) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Correction sent for HOST_ORDER_NUMBER:"+stgReceiver.getHostOrderNumber()+", " +
+                                "PARENT_TRANSACTION_ID: "+stgReceiver.getParentTransactionId()+", " +
+                                "cannot process, Receiving Inspection has been started");
+                return;
+            }
+            BigDecimal receiverId = (BigDecimal) queryResult[6];
+            BigDecimal lotQty = (BigDecimal) queryResult[1];
+            SrReceiver srReceiver = srReceiverDAO.getSrReceiver(receiverId.longValue(), businessUnit);
+            srReceiver.setLotQty(lotQty.add(stgReceiver.getLotQty()) );
+            if(BigDecimal.ZERO.compareTo(srReceiver.getLotQty()) == 0 ) {
+                srReceiver.setRStatus("I");
+            } else{
+                srReceiver.setRStatus((String) queryResult[5]);
+            }
+            Boolean saveResult = true;
+            try {
+                srReceiverDAO.updateSaveSrReceiver(srReceiver, false);
+            } catch (Exception e) {
+                saveResult = false;
+            }
+            if(saveResult) {
+                BigDecimal riRecordPk = (BigDecimal) queryResult[19];
+                BigDecimal riLotQty = (BigDecimal) queryResult[23];
+                RiRecord riRecord = riRecordDAO.getRiRecordByPk(riRecordPk.longValue());
+                riRecord.setLotQty(riLotQty.add(stgReceiver.getLotQty()));
+                riRecord.setQtyOpen(riRecord.getLotQty());
+                riRecordDAO.UpdateSIRecord(riRecord);
+            }
+        } catch (Exception e) {
+            session.close();
+            throw  e;
+        } finally {
+            session.close();
+        }
+    }
+
 }

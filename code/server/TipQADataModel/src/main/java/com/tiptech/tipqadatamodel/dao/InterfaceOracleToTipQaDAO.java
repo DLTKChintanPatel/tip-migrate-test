@@ -21,11 +21,14 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
@@ -123,6 +126,15 @@ public class InterfaceOracleToTipQaDAO {
 
     @Autowired
     private StgLocationCodesDAO stgLocationCodesDAO;
+
+    @Autowired
+    private StgReceiverDAO stgReceiverDAO;
+
+    @Autowired
+    private StgSerialNumDAO stgSerialNumDAO;
+
+    @Autowired
+    private  StgPoDistributionsDAO stgPoDistributionsDAO;
 
 
     @PostConstruct
@@ -2073,6 +2085,7 @@ public class InterfaceOracleToTipQaDAO {
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             response = processSubAgentShipmentLocation(agentInfo,sessionFactoryORA,agentOptions,logId); /// dev + testing complete
+            response =  response && processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId);
 
 
         } catch (Exception e) {
@@ -2083,7 +2096,8 @@ public class InterfaceOracleToTipQaDAO {
         return  response;
     }
 
-    private Boolean processSubAgentShipmentLocation(AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, long logId) throws Exception {
+    private Boolean processSubAgentShipmentLocation(AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
+                                                    OracleToQAOptions agentOptions, long logId) throws Exception {
         Boolean response = false;
         Date lastRan = null;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
@@ -2144,5 +2158,278 @@ public class InterfaceOracleToTipQaDAO {
             }
         }
         return  response;
+    }
+
+    private Boolean processSubAgentReceiver(AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
+                                            OracleToQAOptions agentOptions, long logId) throws Exception {
+        Boolean response = false;
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER");
+        lastRan = hostDateObj.getDateModified();
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("select * from TIPQA_RECEIVER_V ");
+        sql.append("where ORGANIZATION_ID  in :ORG_IDS ");
+        if(!isNull(lastRan)) {
+            sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+        }
+        Date hostRecordDate = null;
+        Date currentDate = null;
+        if(!isNull(sessionFactoryORA)) {
+            Session session = sessionFactoryORA.openSession();
+            try {
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                query.setParameterList("ORG_IDS", orgIds);
+                if (!isNull(lastRan)) {
+                    query.setParameter("lastRan", lastRan);
+                } else {
+                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                }
+                currentDate = lastRan;
+                List<Object[]> hostReceivers = query.list();
+                for(Object[] queryResult : hostReceivers) {
+                    StgReceiver stgReceiver = new StgReceiver();
+                    stgReceiver.setrStatus("A");
+
+
+                    hostRecordDate = (Date) queryResult[0];
+                    BigDecimal releaseNum = (BigDecimal) queryResult[6];
+                    BigDecimal lineNumber = (BigDecimal) queryResult[4];
+                    stgReceiver.setReleaseNum( isNull(releaseNum) ? null : releaseNum.longValue());
+                    stgReceiver.setWarehouse((String)queryResult[26]);
+                    /// TODO SHIPMENT NUM?
+                    stgReceiver.setPoNumber((String)queryResult[3]);
+                    stgReceiver.setLineNumber(isNull(lineNumber) ? null : lineNumber.longValue());
+                    stgReceiver.setInspOrigin("R");
+                    stgReceiver.setReceiptNum((String) queryResult[1]);
+                    String receiverNum = (String) queryResult[2];
+                    if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver) {
+                        receiverNum = orgIds.get(0) + "-"+receiverNum;
+                    }
+                    stgReceiver.setReceiverNum(receiverNum);
+                    BigDecimal hostOrderNumber = (BigDecimal) queryResult[8];
+                    stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
+
+                    String hostOrganizationID = (String) queryResult[12];
+                    stgReceiver.setHostOrganization(hostOrganizationID);
+
+                    stgReceiver.setPurchPrice((BigDecimal)queryResult[23]);
+                    stgReceiver.setInspRequired((String)queryResult[22]);
+                    String location = null;
+                    String transactionType = (String) queryResult[11];
+                    if("RECEIVE".equals(transactionType)) {
+                        BigDecimal lineShipToLocationId = (BigDecimal) queryResult[15];
+                        StgLocationCodes stgLocationCodes = stgLocationCodesDAO.getLocationById(lineShipToLocationId.longValue());
+                        if(isNull(stgLocationCodes)) {
+                            BigDecimal headerShipToLocationId = (BigDecimal) queryResult[15];
+                            stgLocationCodes = stgLocationCodesDAO.getLocationById(headerShipToLocationId.longValue());
+                            if(!isNull(stgLocationCodes)) {
+                                location = stgLocationCodes.getLocationCode();
+                            }
+                        } else{
+                            location = stgLocationCodes.getLocationCode();
+                        }
+                    }
+                    stgReceiver.setLocation(location);
+                    String partNumber = (String) queryResult[19];
+                    BigDecimal lotQty = (BigDecimal) queryResult[7];
+                    if(isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) == -1) {
+                        partNumber = agentOptions.substitutePartNumber;
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "Receiver came with NULL Part Number, replaced with "+partNumber);
+                    }
+                    String commRefNum = null;
+                    if("RECEIVE".equals(transactionType)) {
+                        BigDecimal categoryId = (BigDecimal) queryResult[18];
+                        String commRefSql = "select CATEGORY from TIPQA_CATEGORIES_V where CATEGORY_ID = :CATEGORY_ID";
+                        SQLQuery commRefquery = session.createSQLQuery(commRefSql.toString());
+                        commRefquery.setParameter("CATEGORY_ID", categoryId.longValue());
+                        List<Object> queryCategory =  commRefquery.list();
+                        if(queryCategory.size() > 0) {
+                            commRefNum = (String) queryCategory.get(0);
+                        }
+                    }
+                    stgReceiver.setCommRefNum(commRefNum);
+                    BigDecimal partBuyer = (BigDecimal) queryResult[16];
+                    stgReceiver.setPartBuyer(isNull(partBuyer) ? null : partBuyer.toString());
+                    stgReceiver.setPartRevision((String) queryResult[20]);
+                    ///TODO WDS PROJECT??? customer number
+                    String customerNumber = null;
+                    String wdsProject = null;
+                    if("RECEIVE".equals(transactionType)) {
+                        StringBuilder customerSql = new StringBuilder(1024);
+                        customerSql.append("select PROJECT_ID as projId, CUSTOMER_NUMBER as custNum, TASK_ID as taskId, ");
+                        customerSql.append("(select count(distinct PROJECT_ID) from TIPQA_PROJECT_V where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
+                        customerSql.append("from TIPQA_PROJECT_V tpv where TRANSACTION_ID = :hostOrderNumber");
+                        SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
+                        customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
+                        List<Object[]> projCustQry = customerQuery.list();
+                        if(projCustQry.size() > 0) {
+                            Object[] result = projCustQry.get(0);
+                            customerNumber = (String) result[1];
+                            BigDecimal projectCount = (BigDecimal)  result[3];
+                            BigDecimal taskId = (BigDecimal) result[2];
+                            if(projectCount.intValue() > 0) {
+                                wdsProject = "MULTIPLE";
+                            } else {
+                                StringBuilder projectSQL =  new StringBuilder(1024);
+                                projectSQL.append("select PROJECT as project from TIPQA_CONTRACT_V ");
+                                projectSQL.append("where PROJECT_ID = projId and ORG_ID in :orgIds ");
+                                if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
+                                    projectSQL.append("and TASK_ID = :taskId");
+                                }
+
+                                SQLQuery projectQuery = session.createSQLQuery(projectSQL.toString());
+                                projectQuery.setParameterList("orgIds", orgIds);
+                                if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
+                                    projectQuery.setParameter("taskId", taskId);
+                                }
+                                wdsProject = (String) projectQuery.uniqueResult();
+                            }
+                        }
+                    }
+
+                    stgReceiver.setCustomerNumber(customerNumber);
+
+                    stgReceiver.setSupplier((String)queryResult[24]);
+                    stgReceiver.setSiteCode((String) queryResult[25]);
+                    stgReceiver.setLotQty(lotQty);
+                    stgReceiver.setDateRec((Date) queryResult[10]);
+                    /// WORK ORDER , step order, step order desc IS NOT IN STAGE TABLE
+                    stgReceiver.setLotNumber((String) queryResult[21] );
+                    if(BigDecimal.ZERO.compareTo(lotQty)==0) {
+                        stgReceiver.setrStatus("I");
+                    }
+                    stgReceiver.setTransactionType("A");
+                    stgReceiver.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgReceiver.setHostLastImportDate(dateUtils.getDateTime());
+                    stgReceiver.setHostLastModifiedDate(hostRecordDate);
+                    stgReceiver.setHostOrganization(hostOrganizationID);
+                    stgReceiver.setHostMrpType(agentInfo.getMrpType());
+                    response = stgReceiverDAO.saveReceiver(stgReceiver,true,logId, agentInfo);
+                    if(hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                    if("RECEIVE".equals(transactionType)) {
+                        processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryORA, agentOptions, logId);
+                        processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId);
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                session.close();
+            }
+        }
+        return  response;
+    }
+
+    private void processSubAgentSerialNum(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
+                                          OracleToQAOptions agentOptions, long logId) throws Exception {
+
+        Session session = sessionFactoryORA.openSession();
+        try {
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_RECEIVER_TRANSACT_V  ");
+            sql.append("where upper(HOST_ORDER_NUMBER) = :hostOrderNumber ");
+            sql.append("and ORGANIZATION_CODE =:hostOrganization");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
+            query.setParameter("hostOrganization", receiver.getHostOrganization());
+            List<Object[]> hostSerialNumbers = query.list();
+            if (!isNull(agentOptions.activateRISerials) && agentOptions.activateRISerials) {
+                for (Object[] queryResult : hostSerialNumbers) {
+                    StgSerialNum serialNum = new StgSerialNum();
+                    serialNum.setReceiverNum(receiver.getReceiverNum());
+                    serialNum.setSerialNumber((String) queryResult[5]);
+                    serialNum.setQuantity(BigDecimal.ONE);
+                    if ("T".equals(receiver.getInspRequired())) {
+                        ///@TODO action?
+                    }
+                    String lotNum = (String) queryResult[4];
+                    if (isNull(lotNum)) {
+                        serialNum.setLotCode(receiver.getLotNumber());
+                    } else {
+                        serialNum.setLotCode(lotNum);
+                    }
+                    //host order number @TODO
+                    serialNum.setHostLastImportDate((Date) queryResult[0]);
+                    serialNum.setHostOrganization(receiver.getHostOrganization());
+                    serialNum.setHostMrpType(receiver.getHostMrpType());
+                    serialNum.setrStatus("A");
+                    serialNum.setTransType("A");
+                    serialNum.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo);
+                }
+            }
+            if( !agentOptions.activateRISerials || hostSerialNumbers.size() == 0 && !isNull(receiver.getLotNumber()) ) {
+                StgSerialNum serialNum = new StgSerialNum();
+                serialNum.setReceiverNum(receiver.getReceiverNum());
+                serialNum.setQuantity(receiver.getLotQty());
+                serialNum.setHostLastImportDate(dateUtils.getDateTime());
+                serialNum.setHostOrganization(receiver.getHostOrganization());
+                serialNum.setHostMrpType(receiver.getHostMrpType());
+                serialNum.setrStatus("A");
+                serialNum.setTransType("A");
+                serialNum.setBusinessUnit(agentInfo.getBusinessUnit());
+                stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo);
+            }
+        }catch (Exception e) {
+            session.close();
+            throw  e;
+        }finally {
+            session.close();
+        }
+        return;
+    }
+
+    private void processSubAgentPoDistribution(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
+                                                long logId) throws Exception {
+
+        Session session = sessionFactoryORA.openSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select R.HOST_ORDER_NUMBER, R.RECEIPT_NUM, R.RECEIVER_NUM, R.ORDER_NUMBER, ");
+        sql.append("R.RELEASE_NUM, R.ORDER_LINE, R.SHIPMENT_NUM, PD.* ");
+        sql.append("from TIPQA_PO_DISTRIBUTIONS_V PD, TIPQA_RECEIVER_V R ");
+        sql.append("where PD.ORGANIZATION_ID  = R.ORGANIZATION_ID ");
+        sql.append("and PD.po_number = r.order_number ");
+        sql.append("and pd.po_line = r.order_line ");
+        sql.append("and pd.shipment_num = r.shipment_num ");
+        sql.append("and R.HOST_ORDER_NUMBER = :hostOrderNumber ");
+        try {
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
+            List<Object[]> hostPoDistributions = query.list();
+            for(Object[] queryResult : hostPoDistributions) {
+                StgPoDistributions stgPoDistribution = new StgPoDistributions();
+                stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
+                Date hostRecordDate  =  (Date) queryResult[7];
+                stgPoDistribution.setHostLastImportDate(hostRecordDate);
+                BigDecimal hostOragnization = (BigDecimal) queryResult[8];
+                stgPoDistribution.setHostOrganization(hostOragnization.toString());
+                BigDecimal poDistributionId = (BigDecimal) queryResult[24];
+                stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
+                BigDecimal poLine = (BigDecimal) queryResult[11];
+                stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
+                stgPoDistribution.setPoNumber((String) queryResult[9]);
+                stgPoDistribution.setProject((String)queryResult[18]);
+                BigDecimal projectId = (BigDecimal) queryResult[20];
+                stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
+                BigDecimal quantityOrdered = (BigDecimal) queryResult[15];
+                stgPoDistribution.setQuantityOrdered(quantityOrdered.longValue());
+                stgPoDistribution.setrStatus("A");
+                stgPoDistribution.setTransType("A");
+                stgPoDistribution.setReceiverNum((String) queryResult[2]);
+                BigDecimal taskId = (BigDecimal) queryResult[19];
+                stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
+                stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo);
+            }
+        }catch (Exception e) {
+            session.close();
+            throw e;
+        }
+        finally {
+            session.close();
+        }
     }
 }

@@ -683,5 +683,8 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgBomUpper.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgBomLower.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgLocationCodes.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgReceiver.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialNum.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgPoDistributions.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
