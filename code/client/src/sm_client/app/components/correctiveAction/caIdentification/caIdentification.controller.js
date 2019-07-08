@@ -1,4 +1,4 @@
-// LINT_TAG 7F8183F084882AE15E5A05D28E68FEA7FAEBB8F5480A451FCB55726686B21014
+// LINT_TAG 17F012945BB365A07B8E145C4CF8ED6B3E5C0AB2FA16556DC00992B9C16FA344
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1324,23 +1324,23 @@ class CaIdentificationController extends CorrectiveActionController {
             if (this.domain.factoryListCache[key]) {
                 this.caRecord.factoryList = this.domain.factoryListCache[key];
             } else {
-            this.caIdentificationService.getCaFactoryCodes(params)
-                .then(data => {
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
+                this.caIdentificationService.getCaFactoryCodes(params)
+                    .then(data => {
+                        let message = data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMessCaIdent').modal('show');
                         } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        angular.element('#warningMessCaIdent').modal('show');
-                    } else {
-                        this.caRecord.factoryList = data.factoryCodes;
+                            this.caRecord.factoryList = data.factoryCodes;
                             this.domain.factoryListCache[key] = data.factoryCodes;
-                    }
-                });
+                        }
+                    });
+            }
         }
-    }
     }
 
     updatefracasIdentifierList() {
@@ -1425,21 +1425,21 @@ class CaIdentificationController extends CorrectiveActionController {
 
     updateLocationCode() {
         if ( !this.domain.locationCodeList ) {
-        let params = {
-            "appliesToCa":  "T",
-            "businessUnit": this.userData.businessUnit
-        };
-        this.caIdentificationService.getLocationCodes(params).then(data => {
-            if (data.message) {
+            let params = {
+                "appliesToCa":  "T",
+                "businessUnit": this.userData.businessUnit
+            };
+            this.caIdentificationService.getLocationCodes(params).then(data => {
+                if (data.message) {
                 //
-            } else {
-                this.caRecord.locationCodeList = data.locationCodesStringList;
+                } else {
+                    this.caRecord.locationCodeList = data.locationCodesStringList;
                     this.domain.locationCodeList = data.locationCodesStringList;
-            }
-        });
+                }
+            });
         } else {
             this.caRecord.locationCodeList = this.domain.locationCodeList;
-    }
+        }
     }
 
     validateSupplierAndGetSiteCodes() {
@@ -1613,8 +1613,8 @@ class CaIdentificationController extends CorrectiveActionController {
                                         if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
                                             this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
                                         } else {
-                                        this.$state.go('app.correctiveaction.cadiscrepancy');
-                                    }
+                                            this.$state.go('app.correctiveaction.cadiscrepancy');
+                                        }
                                     }
                                     // this.drawRedBorders();
                                 }
@@ -2955,13 +2955,13 @@ class CaIdentificationController extends CorrectiveActionController {
     updateModLinkNumForFindForm (modLinkNum) {
         let dataGrid = getGridInstance(this.caLinkedDocumentGridContainer);
         dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
-                    if (!this.caLinkedDocumentModifiedRow) {
-                        this.caLinkedDocumentModified = true;
+            if (!this.caLinkedDocumentModifiedRow) {
+                this.caLinkedDocumentModified = true;
                 this.caLinkedDocumentModifiedRow = data;
-                        if (!this.caLinkedDocumentSavedRow) {
+                if (!this.caLinkedDocumentSavedRow) {
                     this.caLinkedDocumentSavedRow = angular.copy(data);
-                        }
-                    }
+                }
+            }
             data.modLinkNum = modLinkNum;
         });
     }
@@ -3031,7 +3031,7 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.caRecord.workCenterDesc = data.data.workCenterList[0].wcDesc;
                     } else {
                         this.caRecord.workCenterDesc = "";
-}
+                    }
                 }
             });
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG F53041EB2A16AD25FDEB405279969525DDEBCE71F0E0F679BB49158F1F830DF8
+// LINT_TAG 64DD2CA7B8E560D72F63368A3305FBC70411504544C9AA67BF34483660F194DB
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1387,7 +1387,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsApprovals336) || this.userData.menuAccessMap.CAtsApprovals336 == 'N') {
                         this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
                     } else {
-                    this.$state.go( 'app.correctiveaction.caapprovals', params );
+                        this.$state.go( 'app.correctiveaction.caapprovals', params );
                     }
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );

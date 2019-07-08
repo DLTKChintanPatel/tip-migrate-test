@@ -1,4 +1,4 @@
-// LINT_TAG 8A0CF8F46529AC98544E771516925B591C5C5EF09C781AD6C07B4A866A95FC42
+// LINT_TAG 664A53D7DEC23D3D4E026486967937000D42D18BB4CB7FE079D42C649FF5912E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -307,22 +307,22 @@ class NcApprovalsController extends NonconformanceController {
 
     process (canAutoProcess) {
         if (canAutoProcess) {
-        let approvedList = [];
-        for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
-            if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
-                approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+            let approvedList = [];
+            for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
+                if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
+                    approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+                }
+            }
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
+            }
+            if ( count == 0 ) {
+                this.processToNextNcStatus();
             }
         }
-        let count = 0;
-        for ( let j = 0; j < approvedList.length; j++ ) {
-            if ( approvedList[j] == null ) {
-                count = count + 1;
-            }
-        }
-        if ( count == 0 ) {
-            this.processToNextNcStatus();
-        }
-    }
     }
 
     processToNextNcStatus () {

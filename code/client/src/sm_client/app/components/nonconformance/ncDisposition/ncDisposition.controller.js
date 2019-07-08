@@ -1,4 +1,4 @@
-// LINT_TAG DD0BBAC358D901C51A59FBE52C5F214563608183AEC2B3FEC96618C9BC9A14D2
+// LINT_TAG 8C21988E66424532B9951E9DE9F1CB15369760A03553956BAD0FF8A82EBB9246
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1951,14 +1951,14 @@ class ncDispositionController extends NonconformanceController {
         } else {
             this.selectedLetter  = this.letterList[0];
             if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
-            this.saveData().then(() => {
-                this.addLetter();
-            }).catch(() => {
-            });
+                this.saveData().then(() => {
+                    this.addLetter();
+                }).catch(() => {
+                });
             } else {
                 this.addLetter();
+            }
         }
-    }
     }
 
     clickAddLetter () {
@@ -1966,13 +1966,13 @@ class ncDispositionController extends NonconformanceController {
         angular.element('#letterSelect').modal('hide');
         let self = this;
         if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
-        this.saveData().then(() => {
-            self.addLetter();
-        }).catch(() => {
-        });
+            this.saveData().then(() => {
+                self.addLetter();
+            }).catch(() => {
+            });
         } else {
             self.addLetter();
-    }
+        }
     }
 
     addLetter() {
@@ -2020,22 +2020,22 @@ class ncDispositionController extends NonconformanceController {
                 "ncInvestigation":            ''
             };
         this.getAllocatedBasedOnLetter().then(() => {
-        this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
-        this.sortLines();
-        this.customElementData = {};
-        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
-            this.getDispCodeDesc();
-        }
-        // this.ncData.nclinesD.push(this.ncLineItem);
-        // this.scope.letterHighest = this.ncLineItem.ncLetter;
-        this.scope.highestLine = this.getHighestLine();
-        let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
-        this.setActiveRecord(index);
-        if (this.isFirstLoad) {
-            this.determineCanEditThisStatus();
-            this.enableDisableFields();
-            this.isFirstLoad = false;
-        }
+            this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
+            this.sortLines();
+            this.customElementData = {};
+            if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
+                this.getDispCodeDesc();
+            }
+            // this.ncData.nclinesD.push(this.ncLineItem);
+            // this.scope.letterHighest = this.ncLineItem.ncLetter;
+            this.scope.highestLine = this.getHighestLine();
+            let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
+            this.setActiveRecord(index);
+            if (this.isFirstLoad) {
+                this.determineCanEditThisStatus();
+                this.enableDisableFields();
+                this.isFirstLoad = false;
+            }
         });
     }
 
@@ -3547,7 +3547,7 @@ class ncDispositionController extends NonconformanceController {
                     // if (this.autoAssignSerial) {
                     //     this.closeAllocateDeallocate ();
                     // }
-                    }
+                }
             } );
     }
 

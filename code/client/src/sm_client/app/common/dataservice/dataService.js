@@ -1,4 +1,4 @@
-// LINT_TAG 5DD517013DDC00FBAA248C208F3A88BE27818A991017A4106F6F5749A021A411
+// LINT_TAG C32845348491EA1CA5CFDFCF4237DFFC38661385EA8E8DE55261B5B3BFD42F7E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4220,7 +4220,7 @@ class DataService {
             return this.doPut('dataCapture/getAllElements', params).then(result => {
                 if (!result.data.message) {
                     this.customElementIdCache[key] = result;
-    }
+                }
                 return result;
             });
         }

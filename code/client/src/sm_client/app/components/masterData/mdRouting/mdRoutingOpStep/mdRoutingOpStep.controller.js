@@ -1,4 +1,4 @@
-// LINT_TAG 3D804D1BD49270827E23C5CD5EA1E04F183B2C6FAA5A1CD089C4D8589FCF47A9
+// LINT_TAG CF85BF9DCDAA47D38F3CF206E0092B1580935583688B5E760A6F53B11DFE7D3A
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -644,7 +644,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "caption":   lang.WORK_CENTER
             },
             {
-                "alignment":          'center',
+                "alignment":    'center',
                 "dataField":    'workCenterDesc',
                 "caption":      lang.WORK_CENTER_DESCRIPTION,
                 "allowEditing": false,

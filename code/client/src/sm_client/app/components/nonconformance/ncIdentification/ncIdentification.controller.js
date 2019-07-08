@@ -1,4 +1,4 @@
-// LINT_TAG D33986777E4D54B500E719F2B6641B7026E7B8BB3AB79DC31A411EE824EACBFD
+// LINT_TAG CC14B5B03F3ECD711C8F7825F0F21300A98C1E29201A8C20D60EBB608A9DEDB7
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -985,7 +985,6 @@ class NcIdentificationController extends NonconformanceController {
             data = data.data;
             $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
             if (data.message) {
-                validRouting = false;
                 warningMessage = self.vari[0].INVALID_ROUTING_MESSAGE;
                 if ('M' == self.ncType.validateRouting) {
                     warningMessage = warningMessage + self.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
@@ -1002,7 +1001,6 @@ class NcIdentificationController extends NonconformanceController {
                     defer.resolve(false);
                 }
             } else {
-                validRouting = true;
                 defer.resolve(true);
             }
         });
@@ -5289,7 +5287,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.workCenterDesc = data.data.workCenterList[0].wcDesc;
                     } else {
                         this.ncRecord.workCenterDesc = "";
-}
+                    }
                 }
             });
         } else {
