@@ -1,4 +1,4 @@
-// LINT_TAG 260FD8D85BBE706DCC8372DD9F4CD3BC4AED510AB6A6F5E21D03DE31AE3CBB26
+// LINT_TAG 4163964249CFF1292314C3910049C681A97D312DB42F15BE16A1D8AA9BDD1F2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -767,6 +767,7 @@ class NonconformanceController extends ComponentController {
                 "ncsn":          ncRecord.ncsn,
                 "releaseNum":    ncRecord.releaseNum,
                 "siteCode":      ncRecord.siteCode,
+                "ncCommodity":   ncRecord.ncCommodity,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
@@ -814,6 +815,7 @@ class NonconformanceController extends ComponentController {
                 "ncsn":          ncRecord.ncsn,
                 "releaseNum":    ncRecord.releaseNum,
                 "siteCode":      ncRecord.siteCode,
+                "ncCommodity":   ncRecord.ncCommodity,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
