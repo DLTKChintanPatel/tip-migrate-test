@@ -1,4 +1,4 @@
-// LINT_TAG 26A9ACAC9067A7E3A3678CBC9E770F61E4E5049CFDECFEE892B5F6C1836DEE28
+// LINT_TAG 338A6DA86537BB3E0D3C557F41C47C9B58840DE2FD7B1AFF4BDAA31288B6C9CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,7 +79,10 @@ import org.hibernate.query.NativeQuery;
 public class InterfaceOracleToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaDAO.class);
-
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+    
     @Autowired
     private DateUtils dateUtils;
 
@@ -884,6 +887,144 @@ public class InterfaceOracleToTipQaDAO {
                 processSerialNumberForWorkOrderWipOperation(agentInfo, logId);
             }
             
+            /*Work Order BOM*/
+            if (agentOptions.activateWOBOM == true) {
+                response = processAgentWorkOrderBom(agentInfo, logId, agentOptions);
+            }
+            
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
+        }
+        return response;
+    }
+    
+    
+    public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions) throws Exception {
+        Boolean response = false;
+        try {
+            StgBomUpper lastStgUpperProcessed = new StgBomUpper();
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM");
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
+
+            Date lastRan = hostDateObj.getDateModified();
+
+            if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM filter 'Attachment Organization Codes' is empty");
+                return false;
+            }
+
+            Date currentDate = null;
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_V");
+                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_DV");
+
+                    Boolean isRedesViewPresent = false;
+
+                    if (agentOptions.explodeBOM) {
+                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_RDES_V");
+                    }
+
+                    if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
+                        String viewName = !isMainViewPresent ? "TIPQA_WOBOM_V" : "TIPQA_WOBOM_RDES_V";
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View: " + viewName + " is missing");
+                        session.close();
+                        return false;
+                    }
+
+                    if (!isDeletionViewPresent || (agentOptions.explodeBOM)) {
+                        String viewName = "TIPQA_WOBOM_DV";
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM Deletion View: " + viewName + " is missing");        
+                    }
+
+                    StringBuilder sql = new StringBuilder(1024);
+                    sql.append("SELECT * FROM ( ");
+                    sql.append(" SELECT * from TIPQA_WOBOM_V ");
+                    sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                    sql = appendLastRun(sql, lastRan);
+
+                    if (isDeletionViewPresent) {
+                        sql.append(" UNION SELECT * from TIPQA_WOBOM_DV ");
+                        sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                        sql = appendLastRun(sql, lastRan);
+                    }
+
+                    if (agentOptions.explodeBOM) {
+                        sql.append(" UNION SELECT * from TIPQA_WOBOM_RDES_V ");
+                        sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                        sql = appendLastRun(sql, lastRan);
+                    }
+                    sql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
+                    Date hostRecordDate = null;
+
+                    agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+                    String organizationID = agentOptions.attachmentOrganization;
+                    String[] orgIds = organizationID.split(";");
+
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    query.setParameter("orgIds", orgIds);
+
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostWoBomList = query.list();
+                    for (Object[] queryResult: hostWoBomList) {
+                        String workOrder = (String) queryResult[5];
+                        String businessUnit = agentInfo.getBusinessUnit();
+                        
+                        if (workOrderDAO.getGWorkOrder(workOrder, businessUnit) != null) {
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order");
+                            continue;
+                        }
+                        
+                        hostRecordDate = (Date) queryResult[0];
+                        String transType = queryResult[1] == null ? null : queryResult[1].toString();
+                        String typeRecord = queryResult[2].toString();
+
+                        StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo);
+                        stgBomUpper.setTransType(transType);
+                        stgBomUpper.setHostLastModifiedDate(hostRecordDate);
+
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber());
+
+                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord) && "A".equals(transType));
+                        Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
+                                && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
+                                && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
+                                && Objects.equals(stgBomUpper.getBomConfigId(), lastStgUpperProcessed.getBomConfigId());
+                        if (shouldInsertUpper && !isAlreadyInserted) {
+                            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo);
+                            lastStgUpperProcessed = stgBomUpper;
+                        }
+
+                        StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
+                        stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
+                        stgBomLower.setTransType(transType);
+
+                        Boolean shouldSkipLower = "BILL".equals(typeRecord);
+
+                        if (!shouldSkipLower) {
+                            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo);
+                        }
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
