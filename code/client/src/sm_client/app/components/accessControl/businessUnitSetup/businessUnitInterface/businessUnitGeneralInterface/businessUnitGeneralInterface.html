@@ -217,7 +217,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].PROFILE_NAME}}">{{vm.vari[0].PROFILE_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-model="vm.queryData.profileName"/>
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.profileName"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -225,7 +225,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].INTERFACE_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" ng-change="vm.geMrpVersions()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.mrpType">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.geMrpVersions()" n ng-model="vm.queryData.mrpType">
                             <option ng-repeat="select in vm.mrpTypes" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -235,7 +235,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_VERSION}}">{{vm.vari[0].INTERFACE_VERSION}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control"ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.mrpVersion">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.mrpVersion">
                             <option ng-repeat="select in vm.mrpVersions" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -245,7 +245,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.interfaceDbType">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.interfaceDbType">
                             <option ng-repeat="select in vm.interfaceDBType" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -255,7 +255,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].CONNECTION_URL}}">{{vm.vari[0].CONNECTION_URL}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="input" class="form-control" ng-model="vm.queryData.dbConnUrl"/>
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.dbConnUrl"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -263,15 +263,15 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].SCHEMA_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.queryData.schemaName" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.schemaName" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label for="schPassword" style="float:right" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
+                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="password" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">
+                        <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">
                     </div>
                     <div class="col-md-1"  style="padding-left: 0; padding-right: 0">
                         <button type="button" style="height: 34px; width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.exportDclDml()" ng-attr-title="{{vm.vari[0].EXPORT_DCL_DML}}"><i class="fa fa-share"></i></button>
@@ -285,7 +285,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE}}"
-                    ng-click="vm.softWarningMessageClickYes()">
+                     ng-disabled="vm.screenIsViewOnly" ng-click="vm.softWarningMessageClickYes()">
                     <div style="width: 35px;">{{vm.vari[0].SAVE}}</div>
                 </button>
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
