@@ -1808,6 +1808,7 @@ public class InterfaceOracleToTipQaDAO {
             } finally {
 
                 interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
+                session.close();
 
             }
             session.close();
