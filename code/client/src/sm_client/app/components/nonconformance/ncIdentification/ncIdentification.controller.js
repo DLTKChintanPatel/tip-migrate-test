@@ -1,4 +1,4 @@
-// LINT_TAG 593749D736F6CD89A06057DE5B992853A0C458176905631A553466E50F742C5C
+// LINT_TAG 3622AE2AE5E16027CB8DC88E518B5AE0D469796E04E31B8223E3B09840B3FA71
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -979,7 +979,6 @@ class NcIdentificationController extends NonconformanceController {
             data = data.data;
             $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
             if (data.message) {
-                validRouting = false;
                 warningMessage = self.vari[0].INVALID_ROUTING_MESSAGE;
                 if ('M' == self.ncType.validateRouting) {
                     warningMessage = warningMessage + self.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
@@ -996,7 +995,6 @@ class NcIdentificationController extends NonconformanceController {
                     defer.resolve(false);
                 }
             } else {
-                validRouting = true;
                 defer.resolve(true);
             }
         });
