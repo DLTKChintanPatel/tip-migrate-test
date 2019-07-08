@@ -1,3 +1,4 @@
+// LINT_TAG EBBC465DAB1971FEB8C415E0F9720B74926B9C5FC9118B478F83C211025BF80D
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -116,10 +117,7 @@ class ShopFloorExecutionDomain {
     dumpToLog () {
         $log.info( 'testInspectCreate', TIC.get( this ) );
     }
-    static factory () {
-        return new SfeTestInspectCreateDomain();
-    }
-
+    
     clearDomain () {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;

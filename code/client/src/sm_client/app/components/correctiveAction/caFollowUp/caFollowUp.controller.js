@@ -1,4 +1,4 @@
-// LINT_TAG D41041ECDC392169D5924322FD7BA3211D286C370316F2CE81FA9ED36DC0B9C7
+// LINT_TAG B28F01E0600AF481540E11A27C243C0F06BE599BA871E13B98D3798B15A3288E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -893,7 +893,7 @@ class CaFollowUpController extends CorrectiveActionController {
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WFL" || canEditWithoutReverse);
-                    if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -990,7 +990,11 @@ class CaFollowUpController extends CorrectiveActionController {
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                this.$state.go( 'app.correctiveaction.caclosure', {} );
+                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsClosure336) || this.userData.menuAccessMap.CAtsClosure336 == 'N') {
+                    this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                } else {
+                    this.$state.go( 'app.correctiveaction.caclosure', {} );
+                }
             }
         } );
     }

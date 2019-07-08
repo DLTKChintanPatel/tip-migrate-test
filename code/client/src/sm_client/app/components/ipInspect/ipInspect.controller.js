@@ -1,4 +1,4 @@
-// LINT_TAG 382947A9B30CBB96A6DE39A319E311B34D23DEBD9FA0CC7ED53E6CCCB091391B
+// LINT_TAG 9078386923E6021956582F8C4438E58FF6D0F1667F6C76572EA0BD8D46D2BD4F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2966,7 +2966,7 @@ class IpInspectController extends ComponentController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialNum = '';

@@ -1,4 +1,4 @@
-// LINT_TAG A9D3546BB06B631101CD4BCC575660FDCE69BC1AD7134ED6E7B7E90280FEE3BB
+// LINT_TAG 887EC71544FDCB221D6653670D7C6F7BF133FDF77F9E89F1129BB4C67411B026
 /**
  * Base controller class
  */
@@ -529,7 +529,19 @@ class ComponentController {
     }
 
     loadUILayout(params) {
-        return this.dataService.loadUILayout(params).then(result => result.data);
+        let key = JSON.stringify(params);
+        if (this.dataService.uiLayoutCache[key]) {
+            return new Promise((resolve, reject) => {
+                resolve(this.dataService.uiLayoutCache[key]);
+            });
+        } else {
+            return this.dataService.loadUILayout(params).then(result => {
+                if (!result.data.message) {
+                    this.dataService.uiLayoutCache[key] = result.data;
+                }
+                return result.data;
+            });
+        }
     }
 
     saveUILayout(params) {

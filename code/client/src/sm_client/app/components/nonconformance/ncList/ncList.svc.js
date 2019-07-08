@@ -1,4 +1,4 @@
-// LINT_TAG 13AE273B5409931953895CDB5E3EE435ED1E7FC80548D268B369A5D4C358B54C
+// LINT_TAG E7DA48FEA03A392EED2FF0E1D2583EDFC35288B56C5B9B355D9D0AEFF9574927
 'use strict';
 import $log from 'hlog';
 
@@ -65,6 +65,11 @@ class ncListService {
                 "alignment": 'center',
                 "dataField": 'workCenter',
                 "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenterDesc',
+                "caption":   lang.WORK_CENTER_DESCRIPTION
             },
             {
                 "alignment": 'center',

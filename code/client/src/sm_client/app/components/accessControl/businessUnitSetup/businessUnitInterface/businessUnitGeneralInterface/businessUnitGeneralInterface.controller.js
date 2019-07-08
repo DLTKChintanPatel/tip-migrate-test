@@ -1,4 +1,4 @@
-// LINT_TAG 10BEE22000F38ADECA7DAA25006A6F5F064C632B1A8B19C477B84DC49B332F36
+// LINT_TAG 57057AC4D294431F052FC659B57A2A80692E5E5769A9AE20FF48A44F5160E8AF
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -12,6 +12,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.interfaceProfiles = [];
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
+        this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
         this.activate();
     }
 

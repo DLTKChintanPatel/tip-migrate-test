@@ -1,3 +1,4 @@
+// LINT_TAG D95620616FA40B1F291D97144D475EC08DE96853BFE4C22559EDA0BDE222A588
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -6,26 +7,22 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
-import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
-import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ncDispositionService from './ncDisposition.svc';
 import ncDispositionComponent from './ncDisposition.component';
 
-
 let ncDisposition = angular.module('ncdisposition', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'partnumberfindform', 'zoommemoform', 'infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.nonconformance.ncdisposition', {
-                url: '/ncdisposition',
-                template: '<ncdisposition></ncdisposition>'
+                "url":      '/ncdisposition',
+                "template": '<ncdisposition></ncdisposition>'
             });
     })
-.directive('ncdisposition', ncDispositionComponent)
-.factory('ncDispositionService', ncDispositionService.factory);
+    .directive('ncdisposition', ncDispositionComponent)
+    .factory('ncDispositionService', ncDispositionService.factory);
 
 export default ncDisposition;

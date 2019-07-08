@@ -1,4 +1,4 @@
-// LINT_TAG 172E3BFC2B9F4E346A922A8921BBAE4FD7350A4EE16CE58626FE7BFA2814168D
+// LINT_TAG 92B0B3E939C20F85DF5DB1B06B154CB0892F005A3FC924A8DF4143BFC07E3966
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -37,6 +37,7 @@ class businessUnitOracleInterfaceController extends BusinessUnitSetupController 
         } else {
             this.screenIsViewOnly = false;
         }
+        this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
     }
 }
 

@@ -83,15 +83,15 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSIGN_REVISION}}">{{vm.vari[0].ASSIGN_REVISION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.assignRevision" ng-disabled="vm.isSerialNumAssignmentsViewOnly()" name="none" autocomplete="off">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.assignRevision" ng-change="vm.dataModified()" ng-disabled="vm.isSerialNumAssignmentsViewOnly()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_FROM}}">{{vm.vari[0].DATE_OF_OPERATION_FROM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION}}">{{vm.vari[0].DATE_OF_OPERATION}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="date" class="form-control"  ng-model="vm.domain.selectedListRow.dateOfOperation" ng-disabled="vm.isSerialNumAssignmentsViewOnly()">
+                    <input type="date" class="form-control"  ng-model="vm.domain.selectedListRow.opdatetime" ng-change="vm.dataModified()" ng-disabled="vm.isSerialNumAssignmentsViewOnly()">
                 </div>
             </div>
             <div class="row margin-btn-rows">

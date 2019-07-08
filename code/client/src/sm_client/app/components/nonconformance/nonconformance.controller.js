@@ -1,4 +1,4 @@
-// LINT_TAG 46B94A95C0D32696D304807676C203CFDB63A6248BB8B6FB6F164823B90F05F3
+// LINT_TAG 57B87195C5031B7B0ED40EFDE923296C542181DE0738EE9EC609376E61C46499
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -737,20 +737,36 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "ncsn":          ncRecord.ncsn,
                 "businessUnit":  ncRecord.businessUnit,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "siteCode":      ncRecord.siteCode,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncType":        ncRecord.ncType,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "manufacturer":  ncRecord.manufacturer,
+                "ncContract":    ncRecord.ncContract,
                 "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncPo":          ncRecord.ncPo,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode": ncRecord.ncFactoryCode,
                 "ncLn":          ncRecord.ncLn,
+                "ncLocation":    ncRecord.ncLocation,
+                "ncLotQty":      ncRecord.ncLotQty,
+                "ncNumber":      ncRecord.ncnumber,
+                "ncPartNumber":  ncRecord.ncPn,
+                "ncPnRev":       ncRecord.ncPnRev,
+                "ncPo":          ncRecord.ncPo,
+                "ncProject":     ncRecord.ncProject,
+                "ncQtyNc":       ncRecord.ncQtyNc,
+                "ncRev":         ncRecord.ncRev,
+                "ncStatus":      ncRecord.ncStatus,
+                "ncSummary":     ncRecord.ncSummary,
+                "ncSupplier":    ncRecord.ncSupplier,
+                "ncType":        ncRecord.ncType,
+                "ncTypeRev":     ncRecord.ncTypeRev,
+                "ncWhoResp":     ncRecord.ncWhoResp,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
+                "workCenter":    ncRecord.workCenter,
+                "workOrder":     ncRecord.workOrder,
+                "ncsn":          ncRecord.ncsn,
                 "releaseNum":    ncRecord.releaseNum,
+                "siteCode":      ncRecord.siteCode,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
@@ -790,6 +806,9 @@ class NonconformanceController extends ComponentController {
                 "ncType":        ncRecord.ncType,
                 "ncTypeRev":     ncRecord.ncTypeRev,
                 "ncWhoResp":     ncRecord.ncWhoResp,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
                 "workCenter":    ncRecord.workCenter,
                 "workOrder":     ncRecord.workOrder,
                 "ncsn":          ncRecord.ncsn,
@@ -922,6 +941,24 @@ class NonconformanceController extends ComponentController {
         } else {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
+        //If menu item access is 'N' for goingTo state then keep the user in same screen
+        if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCauseCorrect349) || this.userData.menuAccessMap.NCtsCauseCorrect349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsDisposition349) || this.userData.menuAccessMap.NCtsDisposition349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsApprovals349) || this.userData.menuAccessMap.NCtsApprovals349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsClosure349) || this.userData.menuAccessMap.NCtsClosure349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        //If menu item access is not 'N' then take user to next screen
         if (reloadPage) {
             this.$state.go(pagePath, params, { "reload": pagePath });
         } else {

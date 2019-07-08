@@ -1,4 +1,4 @@
-// LINT_TAG 4B84709614916ABCF9678329850EF7429AEAA45DE9D5ADC54ECCC008A40F1609
+// LINT_TAG 30F8D08712ED16FB7181990462204E8EFAA116F97788771411F68436D8B9B4C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -163,23 +163,28 @@ class CorrectiveActionController extends ComponentController {
     }
 
     getPwadmin () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        return new Promise((resolve, reject) => {
-            this.dataService.getCaPwAdmin(params)
-                .then(data => {
-                    $log.info('get pwadmin: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { "data": data.message });
-                    } else {
-                        this.domain.setCaPwadmin(data.data.caPwadmin);
-                        resolve([]);
-                    }
-                });
-        });
+        if ( this.domain.getCaPwadmin() && !this.objectIsEmpty(this.domain.getCaPwadmin()) ) {
+            return new Promise((resolve, reject) => {
+                resolve([]);
+            });
+        } else {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return new Promise((resolve, reject) => {
+                this.dataService.getCaPwAdmin(params)
+                    .then(data => {
+                        $log.info('get pwadmin: ', data);
+                        if (data.message) {
+                            this.$state.go('error', { "data": data.message });
+                        } else {
+                            this.domain.setCaPwadmin(data.data.caPwadmin);
+                            resolve([]);
+                        }
+                    });
+            });
+        }
     }
 
     getPaddedSn ( casn ) {

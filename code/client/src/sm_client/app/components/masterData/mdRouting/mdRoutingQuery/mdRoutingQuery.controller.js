@@ -1,4 +1,4 @@
-// LINT_TAG 774CA8B42E275E7BEC00EDED2A4CDA96AACFC7DA73802EF179E93ABAF198D196
+// LINT_TAG AF93BB76690696C4282C500D0A2E47B7ED21C67975DF557FC5D2A4666EA6C299
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -69,6 +69,7 @@ class mdRoutingQueryController extends mdRoutingController {
             "routingType":      this.queryData.routingType,
             "operationCode":    this.queryData.operationCode ? this.queryData.operationCode.toUpperCase() : "",
             "workCenter":       this.queryData.workCenter ? this.queryData.workCenter.toUpperCase() : "",
+            "workCenterDesc":   this.queryData.workCenterDesc ? this.queryData.workCenterDesc : "",
             "departmentCode":   this.queryData.departmentCode ? this.queryData.departmentCode.toUpperCase() : "",
             "processCode":      this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
             "toolNumber":       this.queryData.toolNumber ? this.queryData.toolNumber.toUpperCase() : "",
@@ -149,6 +150,7 @@ class mdRoutingQueryController extends mdRoutingController {
     workCenterFindFormGridClickOK(rowData) {
         angular.element('#workCenterQuery').modal('hide');
         this.queryData.workCenter = rowData.workCenter;
+        this.queryData.workCenterDesc = rowData.wcDesc;
     }
 
     openDepartmentCode() {

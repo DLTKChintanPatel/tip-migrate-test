@@ -1,4 +1,4 @@
-// LINT_TAG 4060C236AB437B2767B671D7D09F0FB9EF595BF6BEFF58582F805E62E0830BA3
+// LINT_TAG 3DBCEEEBFE62B28041657BA045951DA9EA02492F7B170F0C7AEA6DFB3010C11E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1512,7 +1512,7 @@ class SerialAssignController extends ComponentController {
                         break;
                     }
                     default: {
-                        self.warningMessage = data.data.message;
+                        self.warningMessage = this.getVariMessage(data.data.message);
                         break;
                     }
                 }
