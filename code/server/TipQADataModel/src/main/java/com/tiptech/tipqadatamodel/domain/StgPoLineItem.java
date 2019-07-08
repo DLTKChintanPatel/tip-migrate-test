@@ -1,3 +1,4 @@
+// LINT_TAG 99BAF0CAE796C67B89F7DA22C260212B731DD91B46DEFAEDB8AFCCDC19ADFBCB
 package com.tiptech.tipqadatamodel.domain;
 import java.sql.Clob;
 import java.util.Date;

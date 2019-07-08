@@ -1,4 +1,4 @@
-// LINT_TAG C183F0C322EC9F87BA796717AEDAC693EAEE41401B1E174E2EE8E0A5CEB7E956
+// LINT_TAG 534389A9810B4460E0D79DA8B26273454ADD02D2E9ACC764EE98F182DFCC6CBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1842,12 +1842,8 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getgCustomerSites().getBusinessUnit());
 
         List<GCustomerSites> customerSites = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
-        long numberOfCustomers;
-        if(customerSites.size() > 0) {
-            numberOfCustomers = customerSites.size();
-        } else {
-            numberOfCustomers = 0;
-        }
+        long numberOfCustomers = ((customerSites != null && !customerSites.isEmpty()) ? customerSites.size() : 0L);
+
         request.getgCustomerSites().setSiteId(numberOfCustomers + 1);
         customerDAO.saveAddressCustomerData(request.getgCustomerSites());
         List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
