@@ -1,4 +1,4 @@
-// LINT_TAG 8005FC751F504543983F057CD74B42CFC99D406A5C0DD1047B0896347ED9208D
+// LINT_TAG 56E112C1D9B6624AD1388DDDB5185178C2BA02E34173EBC2E697A40AB781C258
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -204,6 +204,20 @@ class AppController extends ComponentController {
                 this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
                 let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && (self.userData.licenseInfo.sfe);
+
+                self.isAMEnabled = self.isModuleEnabled('AM');
+                self.isCAEnabled = self.isModuleEnabled('CA');
+                self.isCHEnabled = self.isModuleEnabled('CH');
+                self.isDMEnabled = self.isModuleEnabled('DM');
+                self.isGTEnabled = self.isModuleEnabled('GT');
+                self.isIPEnabled = self.isModuleEnabled('IP');
+                self.isNCEnabled = self.isModuleEnabled('NC');
+                self.isRIEnabled = self.isModuleEnabled('RI');
+                self.isSNEnabled = self.isModuleEnabled('SN');
+                self.isSPCEnabled = self.isModuleEnabled('SPC');
+                self.isTCMEnabled = self.isModuleEnabled('TCM');
+                self.isTMEnabled = self.isModuleEnabled('TM');
+
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
                 //  console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
@@ -3123,20 +3137,23 @@ class AppController extends ComponentController {
                                         "url":        "app.recordtoolusage", // app.gageandtool.gtprocess
                                         "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
                                     },
-                                    // {
-                                    //     "isVisible": true, //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
-                                    //     "name":      lang.TRANSACTION_OUT,
-                                    //     "url":       "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                    //     // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
-                                    // },
-                                    // {
-                                    //     "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
-                                    //             || this.userCanEditPageForGt('GTfrmCheckInEmp233')
-                                    //             || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
-                                    //             || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
-                                    //     "name": lang.TRANSACTION_IN,
-                                    //     "url":  "app.gtcheckintransaction",
-                                    // },
+                                    {
+                                        "isVisible": this.userCanEditPageForGt('GTfrmCheckOutCustomer233')
+                                        || this.userCanEditPageForGt('GTfrmCheckOutEmp233')
+                                        || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
+                                        || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
+                                        "name": lang.TRANSACTION_OUT,
+                                        "url":  "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                        // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
+                                                || this.userCanEditPageForGt('GTfrmCheckInEmp233')
+                                                || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
+                                                || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
+                                        "name": lang.TRANSACTION_IN,
+                                        "url":  "app.gtcheckintransaction",
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
                                         "name":       lang.ASSET_TRANSACTION,
@@ -4286,6 +4303,13 @@ class AppController extends ComponentController {
             "singleActiveMenupath": activeMenus == 1 ? singleActiveMenuPath : ""
         };
         return activeMenuObj;
+    }
+
+    isModuleEnabled(moduleName) {
+        var moduleEnabled = this.userData.clientModuleList.filter(obj => {
+            return (obj.name === moduleName && obj.enabled);
+        });
+        return moduleEnabled;
     }
 }
 

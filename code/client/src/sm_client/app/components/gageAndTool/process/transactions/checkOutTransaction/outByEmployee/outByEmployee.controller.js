@@ -1,4 +1,4 @@
-// LINT_TAG 2F4D4C68784B6A1ABCBC38029CF6E5C0E80C20929AF93FD34B5E92B206BE90D9
+// LINT_TAG 7CDBFAD96382BC1EA8DE5A4690669F8C38A7285295E089E97276C90BC20DBF45
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -33,25 +33,33 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutByEmployee";
         this.domain.outByEmployeeInfo = {};
+        this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
+        this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
-        this.loadAssetStatus();
-        this.domain.header.loginId = this.userData.loginId;
+
+        let self = this;
+
+        $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
+            self.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = self.domain.dateOfExpectedReturn ? self.domain.dateOfExpectedReturn : null;
+        });
+        // this.loadAssetStatus();
+        // this.domain.header.loginId = this.userData.loginId;
         // this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
 
-    loadAssetStatus() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getAssetStatusList(params).then(data => {
-            if (data.data.message) {
-                this.showWarningMessage(data.data.message);
-            } else {
-                this.assetStatusList = data.data.statusList ? data.data.statusList : [];
-                this.assetStatusList = this.assetStatusList.map(row => row.gtStatusCode).sort();
-            }
-        });
-    }
+    // loadAssetStatus() {
+    //     let params = {
+    //         "businessUnit": this.userData.businessUnit
+    //     };
+    //     this.dataService.getAssetStatusList(params).then(data => {
+    //         if (data.data.message) {
+    //             this.showWarningMessage(data.data.message);
+    //         } else {
+    //             this.assetStatusList = data.data.statusList ? data.data.statusList : [];
+    //             this.assetStatusList = this.assetStatusList.map(row => row.gtStatusCode).sort();
+    //         }
+    //     });
+    // }
 
     loadTreeList() {
         this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
@@ -78,9 +86,10 @@ class OutByEmployeeController extends CheckOutTransactionController {
     }
 
     factoryFindFormGridClickOK(data) {
-        this.currentSelectedRecord.assetCriticalityCode = data[0].factoryCode;
-        this.currentSelectedRecord.factoryDesc = data[0].factoryDesc;
-        this.valueChanged();
+        if (data && data[0].factoryCode) {
+            this.domain.outByEmployeeInfo.factoryCode = data[0].factoryCode;
+            // this.recordIsEdited();
+        }
         this.hideModal('factoryQuery');
     }
     factoryFindFormClickCancel() {
@@ -98,8 +107,8 @@ class OutByEmployeeController extends CheckOutTransactionController {
     locationFindFormGridClickOK ( row ) {
         angular.element( '#locationQuery' ).modal( 'hide' );
         if (row && row[0].locateCode) {
-            // this.currentCalibRec.locationCode = row[0].locateCode;
-            // this.screenDataModified();
+            this.domain.outByEmployeeInfo.locationCode = row[0].locateCode;
+            // this.recordIsEdited();
         }
     }
 
@@ -111,7 +120,9 @@ class OutByEmployeeController extends CheckOutTransactionController {
     projectFindFormGridClickOK(selectedRows) {
         angular.element('#projectQuery').modal('hide');
         if (selectedRows != null && selectedRows[0] != null) {
-            // this.domain.loginIdQuery.project = selectedRows[0].project;
+            this.domain.outByEmployeeInfo.project = selectedRows[0].project;
+            this.domain.outByEmployeeInfo.contract = selectedRows[0].contract;
+            // this.recordIsEdited();
         }
     }
 
@@ -122,7 +133,8 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
     contractFindFormGridClickOK ( rowData ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        // this.massUpdateOwningContract = rowData[0].contract;
+        this.domain.outByEmployeeInfo.contract = rowData[0].contract;
+        // this.recordIsEdited();
     }
 
     openWorkOrderFindFormModal() {
@@ -131,8 +143,8 @@ class OutByEmployeeController extends CheckOutTransactionController {
     }
     selectWorkOrderFind(rowData) {
         angular.element('#WorkOrderFind').modal('hide');
-        // this.record.workOrder = rowData.workOrder;
-        // this.recordEdited();
+        this.domain.outByEmployeeInfo.workOrder = rowData.workOrder;
+        // this.recordIsEdited();
     }
 
     openProgramFindFormModal() {
@@ -142,7 +154,8 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
     programFindFormGridClickOK ( selectedRow ) {
         angular.element( '#programQuery' ).modal( 'hide' );
-        // this.record.programCode = selectedRow[0].programCode;
+        this.domain.outByEmployeeInfo.programCode = selectedRow[0].programCode;
+        // this.recordIsEdited();
     }
 
     openWorkCenterFindFormModal() {
@@ -152,17 +165,17 @@ class OutByEmployeeController extends CheckOutTransactionController {
     workCenterFindFormGridClickOK(selectedListRow) {
         angular.element('#workCenterQuery').modal('hide');
         if (selectedListRow) {
-            // this.record.workCenter = selectedListRow.workCenter;
-            // this.dataModified();
+            this.domain.outByEmployeeInfo.workCenter = selectedListRow.workCenter;
+            // this.recordIsEdited();
         }
     }
 
     // Check out click process start
-    performCheckOutTool() {
-        let params = {
+    // performCheckOutTool(){
+    //     let params ={
 
-        };
-    }
+    //     }
+    // }
 }
 
 export default OutByEmployeeController;

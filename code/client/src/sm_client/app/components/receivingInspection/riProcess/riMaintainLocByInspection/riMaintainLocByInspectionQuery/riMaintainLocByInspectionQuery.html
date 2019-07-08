@@ -5,7 +5,7 @@
                 <div class="col-md-6">
                     <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" ng-model="vm.domain.query.receiverNum" capitalize="true">
+                        <input type="text" class="form-control" ng-model="vm.domain.query.receiverNum" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -16,7 +16,7 @@
                 <div class="col-md-6">
                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true">
+                        <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -48,7 +48,7 @@
                     <label>{{vm.vari[0].SUPPLIER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="supplierMRUList" ng-model="vm.domain.query.supplier" ng-change="vm.updateSiteCode()"
-                            capitalize="true">
+                            capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -68,7 +68,7 @@
                 <div class="col-md-6">
                     <label>{{vm.vari[0].PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.domain.query.poNumber" capitalize="true">
+                        <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.domain.query.poNumber" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -82,7 +82,7 @@
                 <div class="col-md-6">
                     <label>{{vm.vari[0].LOCATION_CODE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.query.location" capitalize="true">
+                        <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.query.location" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -96,7 +96,7 @@
                 <div class="col-md-6">
                     <label>{{vm.vari[0].WAREHOUSE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.query.warehouse" capitalize="true">
+                        <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.query.warehouse" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -110,7 +110,7 @@
                 <div class="col-md-6">
                     <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="factoryMRUList" ng-model="vm.domain.query.factoryCode" capitalize="true">
+                        <input type="text" class="form-control" list="factoryMRUList" ng-model="vm.domain.query.factoryCode" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openFactoryFindForm()" ng-hide="vm.readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

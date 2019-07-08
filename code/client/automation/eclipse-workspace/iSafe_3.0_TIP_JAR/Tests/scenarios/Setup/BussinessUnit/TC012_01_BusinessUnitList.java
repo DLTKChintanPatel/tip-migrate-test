@@ -236,6 +236,17 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	setup.verifyButton("buCreateModal", "Ok");
 	setup.verifyButton("buCreateModal", "Cancel");
 	
+	//No requirement id :10//No requirement id :13
+	setup.verifyButton("buCreateModal", "Cancel");
+	clickOnButton("Cancel");
+	setup.verifychangesaborted();
+	
+	//No requirement id :11//No requirement id :14
+	setup.verifyButton("buCreateModal", "Ok");
+	clickOnButton("Ok");
+	clickOnButton("Cancel");
+	administration.getReadOnlyText("Business Unit");
+	setup.verifychangesSaved("vm.domain.currentBuRecord.businessUnit",childBussinessUnit);
 	
 	
     

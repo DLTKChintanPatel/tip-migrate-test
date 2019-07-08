@@ -1,3 +1,4 @@
+// LINT_TAG DE3552878EA784A842A575D7496907EA3E9FC60D53C88295D88BAE937D6A8260
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -14,7 +15,6 @@ class AuditManagementModuleController {
     }
 
     processDataFromResponse(data) {
-
         data.amPwadmin.modSpecificHlp = data.amPwadmin.modSpecificHlp == 'T' ? true : false;
         data.amPwadmin.modSpecificMotd = data.amPwadmin.modSpecificMotd == 'T' ? true : false;
         data.amPwadmin.editCompletedAudit = data.amPwadmin.editCompletedAudit == 'T' ? true : false;
@@ -31,6 +31,7 @@ class AuditManagementModuleController {
         data.amPwadmin.allowEditSupplierStatus = data.amPwadmin.allowEditSupplierStatus == 'T' ? true : false;
         data.amPwadmin.allowAuditApprove = data.amPwadmin.allowAuditApprove == 'T' ? true : false;
         data.amPwadmin.allowAuditUnapprove = data.amPwadmin.allowAuditUnapprove == 'T' ? true : false;
+        data.amPwadmin.alwCreateSchedAudit = data.amPwadmin.alwCreateSchedAudit == 'T' ? true : false;
         return data;
     }
 
@@ -51,6 +52,7 @@ class AuditManagementModuleController {
         auditManagement.allowEditSupplierStatus = auditManagement.allowEditSupplierStatus == true ? 'T' : 'F';
         auditManagement.allowAuditApprove = auditManagement.allowAuditApprove == true ? 'T' : 'F';
         auditManagement.allowAuditUnapprove = auditManagement.allowAuditUnapprove == true ? 'T' : 'F';
+        auditManagement.alwCreateSchedAudit = auditManagement.alwCreateSchedAudit == true ? 'T' : 'F';
         if (!auditManagement.securityGroup) auditManagement.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!auditManagement.businessUnit) auditManagement.businessUnit = this.userData.businessUnit;
         return auditManagement;
@@ -59,11 +61,10 @@ class AuditManagementModuleController {
     initializeData() {
         this.auditManagement = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
-
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
@@ -80,9 +81,8 @@ class AuditManagementModuleController {
     performUpdate() {
         let requestauditManagement = this.processRequestForSave(lodash.cloneDeep(this.auditManagement));
         let params = {
-            amPwadmin: requestauditManagement
-        }
-
+            "amPwadmin": requestauditManagement
+        };
 
         this.dataService.saveOrUpdateAuditManagementModule(params).then(result => {
             let data = result.data;

@@ -1,4 +1,4 @@
-// LINT_TAG 66CEA4998B18E6208EBB028A2437BB2DC2C5299036B87ABA9DBC270F149AA146
+// LINT_TAG A9D3546BB06B631101CD4BCC575660FDCE69BC1AD7134ED6E7B7E90280FEE3BB
 /**
  * Base controller class
  */
@@ -523,7 +523,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -571,6 +571,11 @@ class ComponentController {
                 if (element.ngClickEventName) {
                     element.ngClickEvent = (id) => {
                         this[element.ngClickEventName](id);
+                    };
+                }
+                if (element.externalLinkEventName) {
+                    element.externalLinkEvent = (id) => {
+                        this[element.externalLinkEventName](id);
                     };
                 }
                 if (element.ngClickEvent2Name) {
@@ -982,6 +987,31 @@ class ComponentController {
             return null;
         }
     }
+
+    //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
+    dateToFrmtDateDetailedWithoutAmPm(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            str = "" + date.getHours();
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes );
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
     //Convert date object/string into detailedDate string for DB saving (MM/dd/yyyy HH:mm:ss.SSS)
     frmtDateDetailedToDate(dateObj, ignoreMilliSeconds) {
         if (dateObj) {
@@ -1381,6 +1411,19 @@ class ComponentController {
             return false;
         }
         return true;
+    }
+
+    /** Convert C300000454 into 454 */
+    getSnFromNumber( documentNumber ) {
+        if (documentNumber) {
+            //Remove the type
+            var snWithoutType = documentNumber.substring(2);
+            //Remove the zeros
+            let documentSn = parseInt(snWithoutType);
+            return documentSn;
+        } else {
+            return null;
+        }
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {

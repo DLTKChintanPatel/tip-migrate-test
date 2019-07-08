@@ -38,7 +38,7 @@ class GtProcessCaliResultsController extends GtResultController {
         this.historyList = [];
 
         let self = this;
-
+        this.userData =  this.dataService.getUser().getUserData();
         // this.getAttachmentSettings();
         // this.quantities = {};
         // this.previousQuantity = {};
@@ -824,7 +824,7 @@ class GtProcessCaliResultsController extends GtResultController {
             } else if (data.message && data.message.includes("TOOL_VALID_FAILED=")) {
                 this.handleFailedToolValidation(data.message);
             } else if (data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
-                this.handleFailedValidation(data.message, this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED);
+                this.handleFailedToolValidation(data.message);
             } else {
                 this.userAcceptedAllWarnings = false;
                 this.skipPassFailValidation = false;
@@ -842,35 +842,47 @@ class GtProcessCaliResultsController extends GtResultController {
     handleFailedToolValidation(message) {
         this.critCodeString = message.split("=")[1];
         let errorMessage = "";
-        if (this.domain.gtType.toolNumbersEntered == 'P') {
-            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
+        if (message.includes("TOOL_VALID_FAILED=")) {
+            if (this.domain.gtType.toolNumbersEntered == 'P') {
+                errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
+                errorMessage = errorMessage.replace("%1%", this.critCodeString);
+                this.warningMessage = errorMessage;
+                angular.element("#gtCalibResultsWarningModal").modal("show");
+            } else if (this.domain.gtType.toolNumbersEntered == 'M') {
+                errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
+                errorMessage = errorMessage.replace("%1%", this.critCodeString);
+                this.warningYesNoMessage = errorMessage;
+                angular.element("#gtCalibResultsYesNoWarningModal").modal("show");
+            }
+        } else if (message.includes("CRIT_STATUS_VALID_FAILED=")) {
+            errorMessage = this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED;
             errorMessage = errorMessage.replace("%1%", this.critCodeString);
             this.warningMessage = errorMessage;
             angular.element("#gtCalibResultsWarningModal").modal("show");
-        } else if (this.domain.gtType.toolNumbersEntered == 'M') {
-            errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
-            errorMessage = errorMessage.replace("%1%", this.critCodeString);
-            this.warningYesNoMessage = errorMessage;
-            angular.element("#gtCalibResultsYesNoWarningModal").modal("show");
+        } else {
+            this.warningMessage = message;
+            angular.element("#gtCalibResultsWarningModal").modal("show");
         }
     }
 
-    handleFailedValidation(message, warningLangValue) {
-        let failedValueString = message.split("=")[1];
-        let errorMessage = "";
-        errorMessage = warningLangValue;
-        errorMessage = errorMessage.replace("%1%", failedValueString);
-        this.warningMessage = errorMessage;
-        angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-    }
+    // handleFailedValidation(message, warningLangValue) {
+    //     let failedValueString = message.split("=")[1];
+    //     let errorMessage = "";
+    //     errorMessage = warningLangValue;
+    //     errorMessage = errorMessage.replace("%1%", failedValueString);
+    //     this.warningMessage = errorMessage;
+    //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+    // }
 
     warningYesNoClickYes() {
         switch (this.warningYesNoMessage) {
             case this.vari[0].CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB:
                 this.skipPassFailValidation = true;
+                this.validateBeforeCompletion();
                 break;
             case this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO.replace("%1%", this.critCodeString):
                 this.toolValidWarningAccepted = true;
+                this.validateBeforeCompletion();
                 break;
             default:
                 break;

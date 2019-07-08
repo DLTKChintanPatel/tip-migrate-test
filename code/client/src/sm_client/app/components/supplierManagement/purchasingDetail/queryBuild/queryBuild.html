@@ -20,7 +20,7 @@
                         <label for="poNumberSearch" style="float:right">{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true">
+                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true" name="poNumberSearch" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -44,7 +44,7 @@
                         <label for="shipNumSearch" style="float:right">{{vm.vari[0].SHIPMENT_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="shipNumSearch" ng-model="vm.purchaseData.shipNumSearch">
+                        <input type="text" class="form-control input-sm" id="shipNumSearch" ng-model="vm.purchaseData.shipNumSearch" name="shipNumSearch" autocomplete="off">
                     </div>
                 </div> -->
                 <div class="col-sm-12">
@@ -53,7 +53,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true">
+                            <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartNumberFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -65,7 +65,7 @@
                         <label for="altPartNumSearch" style="float:right">{{vm.vari[0].ALT_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true">
+                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true" name="altPartNumSearch" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -73,7 +73,7 @@
                         <label for="mfgPartNumSearch" style="float:right">{{vm.vari[0].MFG_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true">
+                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true" name="mfgPartNumSearch" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -81,7 +81,7 @@
                         <label for="supplierPartNumSearch" style="float:right">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true">
+                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true" name="supplierPartNumSearch" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -90,7 +90,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-model="vm.purchaseData.supplierSearch" capitalize="true">
+                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-model="vm.purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openSupplierFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -111,7 +111,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true">
+                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true" name="partFamily" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartFamilyFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -124,7 +124,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true">
+                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartCriticalityFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -137,7 +137,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true">
+                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true" name="commodityCode" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openCommodityFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -152,7 +152,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true">
+                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true" name="partGroup" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartGroupFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -172,7 +172,7 @@
                         <label for="contractHeader" style="float:right">{{vm.vari[0].CONTRACT_HEADER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true">
+                        <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true" name="contractHeader" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -188,7 +188,7 @@
                         <label for="priorityRating" style="float:right">{{vm.vari[0].PRIORITY_RATING}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true">
+                        <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true" name="priorityRating" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -196,7 +196,7 @@
                         <label for="planningStatus" style="float:right">{{vm.vari[0].PLANNING_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus">
+                        <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus" name="planningStatus" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-sm-12">

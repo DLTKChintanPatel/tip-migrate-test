@@ -3,7 +3,7 @@
         <div class="col-md-3 col-sm-6">
             <label>{{vm.vari[0].PART_GROUP}}</label>
             <div class="input-group add-on" style="width: 100%;">
-                <input id="partGroup" type="text" class="form-control" maxlength="20" ng-model="vm.record.partGroup" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"/><span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input id="partGroup" type="text" class="form-control" maxlength="20" ng-model="vm.record.partGroup" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" name="partGroup" autocomplete="off"/><span ng-click="vm.openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -28,7 +28,7 @@
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()"/>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
 </div>

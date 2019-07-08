@@ -1,4 +1,4 @@
-// LINT_TAG FE134421FEC77609479FA21C217E18417C483781ACBEC7E358DAE7A5FFF7E0FA
+// LINT_TAG 2F775B2532B7ABFF15967A6D31ADBEDA07739B9684FCD46CD5243AF1C001177F
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -39,30 +39,30 @@ class caTaskPlanTemplateQueryController extends caTaskPlanTemplateController {
         this.domain.lastQueried.templateName = this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "";
         this.domain.lastQueried.templateDesc = this.queryData.templateDesc ? this.queryData.templateDesc : "";
         let params = {
-            businessUnit: this.userData.businessUnit,
-            templateName: this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
-            templateDesc: this.queryData.templateDesc ? this.queryData.templateDesc : "",
-        }
+            "businessUnit": this.userData.businessUnit,
+            "templateName": this.queryData.templateName ? this.queryData.templateName.toUpperCase() : "",
+            "templateDesc": this.queryData.templateDesc ? this.queryData.templateDesc : "",
+        };
         this.dataService.getCaTemplateNameList(params)
             .then(data => {
                 $log.info('TemplateNameList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalTemplateNameWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.templateNameList = data.data.templateNameList;
                     this.domain.selectedTemplateName = null;
+                    this.domain.taskPlanTemplateNameData = [];
                     this.navigateToListTab();
                 }
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.cataskplantemplate.cataskplantemplatelist'); 
+    navigateToListTab() {
+        this.$state.go('app.cataskplantemplate.cataskplantemplatelist');
     }
 
-    clearTemplateName(){
+    clearTemplateName() {
         this.queryData = [];
     }
 
@@ -81,7 +81,7 @@ class caTaskPlanTemplateQueryController extends caTaskPlanTemplateController {
     deleteTaskPlanUpperData() {
         let params = {
             "caTaskPlanTemplateUppPk": this.domain.selectedTemplateName.caTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteCaTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {

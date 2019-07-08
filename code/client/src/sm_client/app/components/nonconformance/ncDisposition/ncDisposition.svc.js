@@ -305,6 +305,27 @@ class ncDispositionService {
         return columns;
     }
 
+    getLlBomGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'llPartNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llPnRev',
+                "caption":   lang.DESIGN_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llRefDesignator',
+                "caption":   lang.REFERENCE_NUMBER
+            }
+        ];
+        return columns;
+    }
+
     getStandardText(request) {
         return this.dataService.getStandardText(request).then(result => result.data);
     }

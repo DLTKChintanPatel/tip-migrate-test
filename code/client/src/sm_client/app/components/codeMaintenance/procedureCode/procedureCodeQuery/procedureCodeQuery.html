@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
                 <input type="text" maxlength="5" class="form-control" ng-model="vm.domain.queryData.commRefNum"
-                    capitalize="true">
+                    capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.commDesc">
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.commDesc" name="none" autocomplete="off">
             </div>
         </div>
     </div>

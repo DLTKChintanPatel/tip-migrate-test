@@ -4,7 +4,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label><span class="required">*</span>
-                    <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.gerenarlDataObj.customerNumber"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.gerenarlDataObj.customerNumber" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME}}">{{vm.vari[0].CUSTOMER_NAME}}</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.gerenarlDataObj.customerName">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.gerenarlDataObj.customerName" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                    <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.gerenarlDataObj.enterpriseIdentifier">
+                    <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.gerenarlDataObj.enterpriseIdentifier" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -28,7 +28,7 @@
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CUSTOMER_ID}}">{{vm.vari[0].HOST_CUSTOMER_ID}}</label>
-                    <input type="text" class="form-control" ng-model="vm.gerenarlDataObj.hostCustomerId" readonly>
+                    <input type="text" class="form-control" ng-model="vm.gerenarlDataObj.hostCustomerId" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -44,7 +44,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.gerenarlDataObj.businessUnit" readonly>
+                    <input type="text" class="form-control" ng-model="vm.gerenarlDataObj.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>

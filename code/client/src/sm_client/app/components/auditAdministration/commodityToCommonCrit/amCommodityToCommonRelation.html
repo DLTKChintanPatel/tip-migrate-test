@@ -4,10 +4,10 @@
             <label>Commodity Code</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly>
+            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode" autocomplete="off">
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commCodeDesc" readonly>
+            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commCodeDesc" readonly name="commCodeDesc" name="commCodeDesc" autocomplete="off">
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

@@ -1,4 +1,4 @@
-// LINT_TAG 2B1F51E4ECBBE33C356DFF2300A2D4A8FD34A81D77AF6B8FFF59DAFDFF742B0F
+// LINT_TAG B0B570F46578E41931A4C95D215184D33EFBB1736587DAE6094ABCBC63334AED
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -196,7 +196,9 @@ class dmSecondaryDocumentController extends dmEvaluationController {
     }
 
     downloadImage() {
-        this.downloadFile(this.domain.dmData.dmRecord);
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.filenameSecondary) {
+            this.downloadFile(this.domain.dmData.dmRecord);
+        }
     }
 
     downloadFile(data) {
@@ -223,7 +225,6 @@ class dmSecondaryDocumentController extends dmEvaluationController {
         }).then(function (resp, status) {
             self.dataService.updateReponses(false); //Hide load panel
             let respData = resp.data;
-            console.log('success');
             let headers = new Headers();
 
             var filename = headers['x-filename'];
@@ -235,7 +236,7 @@ class dmSecondaryDocumentController extends dmEvaluationController {
                 var downloadUrl = window.URL.createObjectURL(blob);
 
                 linkElement.setAttribute('href', downloadUrl);
-                linkElement.setAttribute("download", data.filename);
+                linkElement.setAttribute("download", data.filenameSecondary);
 
                 var clickEvent = new MouseEvent("click", {
                     "view":       window,

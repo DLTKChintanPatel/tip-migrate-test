@@ -416,7 +416,7 @@ class gtTypeDomain {
             "calculateToolUsage":         "F",
             "calDueOnRecalcStatus":       "F",
             "promptPasswd":               "F",
-            "toolNumPrefix":              "F",
+            "toolNumPrefix":              "",
             "toolNumbersEntered":         "F",
             "traceCodeValidate":          "O",
             "transOutCaldue":             "N",
@@ -498,6 +498,7 @@ class gtTypeDomain {
         this.editedGTType = {};
         this.edited = false;
         this.saveDataDisable = true;
+        this.createNewDisable = false;
     }
     //used to set message on save
     setEditedGTType(param, value) {
@@ -508,6 +509,7 @@ class gtTypeDomain {
 
     setRecordEdited() {
         this.saveDataDisable = false;
+        this.createNewDisable = true;
     }
 
     setGTTypeAndEditedType(param, value) {

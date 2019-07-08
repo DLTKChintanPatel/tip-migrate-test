@@ -89,7 +89,7 @@
                         <div class="col-sm-12">
                             <div>
                                 <label ng-attr-title="{{vm.vari[0].SAVE_GRID_CONFIG_AS}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].SAVE_GRID_CONFIG_AS}}:</label>
-                                <input type="text" class="form-control" ng-change="vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit = 'true'" ng-model="vm.selectedGridLayoutConfig[vm.caListGridContainer].configName"/> 
+                                <input type="text" class="form-control" ng-change="vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit = 'true'" ng-model="vm.selectedGridLayoutConfig[vm.caListGridContainer].configName" name="none" autocomplete="off"/> 
                             </div>
                             <div>
                                 <input type="checkbox" ng-model="vm.selectedGridLayoutConfig[vm.caListGridContainer].isPublic" ng-disabled="(!vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit && !vm.selectedGridLayoutConfig[vm.caListGridContainer].hasSecGroups) || !vm.selectedGridLayoutConfig[vm.caListGridContainer].canEdit || !vm.selectedGridLayoutConfig[vm.caListGridContainer].hasSecGroups">

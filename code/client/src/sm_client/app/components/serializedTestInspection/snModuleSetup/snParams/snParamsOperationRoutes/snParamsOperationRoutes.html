@@ -8,7 +8,7 @@
                         <label style="float:right">{{ vm.vari[0].ASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
-                        <input type="text" ng-model="vm.domain.selectedListRow.dfltLabelOpCode" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal('A')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-model="vm.domain.selectedListRow.dfltLabelOpCode" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" name="none" autocomplete="off"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal('A')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -16,7 +16,7 @@
                         <label style="float:right">{{ vm.vari[0].REASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
-                        <input type="text" ng-model="vm.domain.selectedListRow.dfltReAsgnOpcde" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess('R')"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-model="vm.domain.selectedListRow.dfltReAsgnOpcde" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess('R')" name="none" autocomplete="off"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -24,7 +24,7 @@
                         <label style="float:right">{{ vm.vari[0].UNASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
-                        <input type="text" ng-model="vm.domain.selectedListRow.dfltUnAsgnOpcde" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess('U')"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-model="vm.domain.selectedListRow.dfltUnAsgnOpcde" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess('U')" name="none" autocomplete="off"><span ng-click="vm.domain.setScreenAccess() && vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </fieldset>

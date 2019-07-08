@@ -1,4 +1,4 @@
-// LINT_TAG 6F3BFC1C4A3755CF533B43DA80168D15A29289BDF14F38347A4C55EFABDF7831
+// LINT_TAG 3D804D1BD49270827E23C5CD5EA1E04F183B2C6FAA5A1CD089C4D8589FCF47A9
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -413,13 +413,13 @@ class mdRoutingOpStepController extends mdRoutingController {
                     for (var i = 0; i < self.operationCodes.length ; i++) {
                         if (self.operationCodes[i].operationCode == args.value) {
                             e.row.data.opcodeRevision = self.operationCodes[i].revision;
-                            e.row.data.fromHost = self.operationCodes[i].opControlFromHost;
+                            // e.row.data.fromHost = self.operationCodes[i].opControlFromHost;
                             e.row.data.opControlInspection = self.operationCodes[i].opControlInspection;
                             e.row.data.opControlManufacturing = self.operationCodes[i].opControlManufacturing;
                             e.row.data.opControlOsp = self.operationCodes[i].opControlOsp;
                             e.row.data.reworkStep = self.operationCodes[i].reworkStep;
-                            e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
-                            e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
+                            // e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
+                            // e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
                             e.row.data.businessUnit = self.operationCodes[i].businessUnit;
                             e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
                         }

@@ -1,4 +1,4 @@
-// LINT_TAG E4B19943F26E38AD73731C151D33863D083F8CCBB525512E5DA5DD2FA0E0B1F4
+// LINT_TAG 4B84709614916ABCF9678329850EF7429AEAA45DE9D5ADC54ECCC008A40F1609
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1013,6 +1013,7 @@ class CorrectiveActionController extends ComponentController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

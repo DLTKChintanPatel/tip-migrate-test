@@ -41,17 +41,17 @@
                     <div class="col-sm-12">
                         <div class="col-sm-6">
                             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier">
+                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off">
                         </div>
                         <div class="col-sm-6">
                             <label for="canum">{{vm.vari[0].CA_NUMBER}}</label>
-                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber">
+                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-sm-12">
                         <div class="col-sm-6">
                             <label for="">{{vm.vari[0].REFERENCE_NUMBER}}</label>
-                            <input type="text" size="40" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="" placeholder="" ng-model="vm.refNumber">
+                            <input type="text" size="40" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="" placeholder="" ng-model="vm.refNumber" name="" autocomplete="off">
                         </div>
                         <div class="col-sm-6 ">
                             <label for="">{{vm.vari[0].DOCUMENT_TYPE}}</label>

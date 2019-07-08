@@ -5,6 +5,7 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import ComponentController from '../../components.controller';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
@@ -141,33 +142,129 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     openSupplierFind() {
+        this.findFormTarget = 'main';
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    openCopyCriteriaSupplierFind() {
+        this.findFormTarget = 'copyCriteria';
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    openNewHeaderSupplierFind() {
+        this.findFormTarget = 'newHeaderCriteria';
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this);
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
-        this.domain.headerData.supplier = supplierRowData.supplierNumber;
+        if (supplierRowData && supplierRowData.supplierNumber) {
+            if (this.findFormTarget == 'main') {
+                this.domain.headerData.supplier = supplierRowData.supplierNumber;
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.copyWizQuery.supplier = supplierRowData.supplierNumber;
+            } else if (this.findFormTarget == 'newHeaderCriteria') {
+                this.newHeaderObj.supplier = supplierRowData.supplierNumber;
+            }
+        }
     }
 
-    validateSupplierAndGetSiteCodes() {
+    validateSupplierAndGetSiteCodes(target) {
+        if (!target) {
+            target = this.findFormTarget;
+        }
         //Some how siteCode was getting cleared on this server request
-        this.siteCodeList = [];
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "supplier":     this.domain.headerData.supplier
-        };
+        if (target == 'main') {
+            this.siteCodeList = [];
+        } else if (target == 'copyCriteria') {
+            this.copyWizSiteCodeList = [];
+        } else {
+            this.newHeaderSiteCodeList = [];
+        }
+        let params;
+
+        if (target == 'main') {
+            params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.domain.headerData.supplier
+            };
+        } else if (target == 'copyCriteria') {
+            params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.copyWizQuery.supplier
+            };
+        } else if (target == 'newHeaderCriteria') {
+            params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.newHeaderObj.supplier
+            };
+        }
         this.dataService.getSupplierName(params).then(data=>{
-            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (target == 'main') {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            } else if (target == 'copyCriteria') {
+                this.copyWizSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            } else {
+                this.newHeaderSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            }
         });
     }
 
+    openCopyCriteriaManufacturerFind() {
+        this.findFormTarget = 'copyCriteria';
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    openNewHeaderManufacturerFind() {
+        this.findFormTarget = 'newHeaderCriteria';
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK(selectRows) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if (selectRows && selectRows.length > 0 && selectRows[0] && selectRows[0].manufacturer) {
+            if (this.findFormTarget == 'copyCriteria') {
+                this.copyWizQuery.manufacturer = selectRows[0].manufacturer;
+            } else if (this.findFormTarget == 'newHeaderCriteria') {
+                this.newHeaderObj.manufacturer = selectRows[0].manufacturer;
+            }
+        }
+    }
+
     openPartFind () {
+        this.findFormTarget = 'main';
+        openPartNumberFindForm( this, true );
+    }
+
+    openCopyCriteriaPartFind () {
+        this.findFormTarget = 'copyCriteria';
+        openPartNumberFindForm( this, true );
+    }
+
+    openNewHeaderPartFind () {
+        this.findFormTarget = 'newHeaderCriteria';
         openPartNumberFindForm( this, true );
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.domain.headerData.partNumber = rowData[0].partNumber;
+        if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
+            if (this.findFormTarget == 'main') {
+                this.domain.headerData.partNumber = rowData[0].partNumber;
+            } else if (this.findFormTarget == 'copyCriteria') {
+                this.copyWizQuery.partNumber = rowData[0].partNumber;
+                this.copyWizQuery.partRevision = rowData[0].partRevision;
+            } else if (this.findFormTarget == 'newHeaderCriteria') {
+                this.newHeaderObj.partNumber = rowData[0].partNumber;
+                if (this.domain.ipSetup.ignorePartRev != 'T') {
+                    this.newHeaderObj.partRevision = rowData[0].partRevision;
+                }
+            }
+        }
     }
 
     openCustomerFindForm () {
@@ -191,11 +288,18 @@ class RiSpecificCriteriaController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                     return;
-                } else if ( this.checkIfHeaderValuesEmpty() ) {
+                }
+
+                if ( this.checkIfHeaderValuesEmpty() ) {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
                     return;
                 }
+            }
+            if (this.checkIfInspectionTypesSelected()) {
+                this.warningYesNoMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
+                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+                return;
             }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
@@ -325,6 +429,7 @@ class RiSpecificCriteriaController extends ComponentController {
 
     saveDataToDb () {
         $log.info( "saveDataToDb" );
+        this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
         let params = {
             "critRecord":           this.domain.modifiedCritRecord,
             "requiredToolsList":    this.domain.requiredToolsList,
@@ -333,6 +438,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
+
         this.dataService.saveRiCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
@@ -384,7 +490,7 @@ class RiSpecificCriteriaController extends ComponentController {
     softWarningMessageClickYes () {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
-                this.saveDataToDb();
+            case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();
@@ -411,6 +517,7 @@ class RiSpecificCriteriaController extends ComponentController {
     softWarningMessageClickNo () {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
                 break;
@@ -516,6 +623,17 @@ class RiSpecificCriteriaController extends ComponentController {
         return false;
     }
 
+    checkIfInspectionTypesSelected () {
+        $log.info( "checkIfInspectionTypesSelected" );
+        let result = false;
+        if ("F" == this.domain.modifiedCritRecord.firstarticle && "F" == this.domain.modifiedCritRecord.lotByLot &&
+            "F" == this.domain.modifiedCritRecord.periodicInsp && "F" == this.domain.modifiedCritRecord.engineering  &&
+            "F" == this.domain.modifiedCritRecord.sourceInsp) {
+            result = true;
+        }
+        return result;
+    }
+
     isEmptyOrNull ( fieldValue ) {
         if ( !fieldValue || fieldValue.trim() == "" ) {
             return true;
@@ -553,6 +671,8 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     initializeWizardObjs() {
+        this.copyWizSiteCodeList = [];
+        this.newHeaderSiteCodeList = [];
         this.copyWizQuery = {};
         this.specCritWizList = [];
         this.newHeaderObj = {};

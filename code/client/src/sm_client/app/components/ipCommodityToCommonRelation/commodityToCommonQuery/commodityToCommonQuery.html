@@ -4,7 +4,7 @@
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>    
         </div> 
         <div class="col-md-4 co-md-6">
-            <input type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true">
+            <input type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true" name="none" autocomplete="off">
             <span ng-click="vm.insertCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>    
         </div> 
@@ -18,17 +18,17 @@
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>    
         </div> 
         <div class="col-md-4 co-md-8">
-            <input type="text" class="form-control" ng-model="vm.domain.queryObj.description">    
+            <input type="text" class="form-control" ng-model="vm.domain.queryObj.description" name="none" autocomplete="off">    
         </div>   
     </div> 
         <!-- <div class="col-md-6">
             <div class="equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
-                <input type="text" style="max-width:500px; text-transform:uppercase" class="form-control" ng-model="vm.domain.queryObj.commodityCode">
+                <input type="text" style="max-width:500px; text-transform:uppercase" class="form-control" ng-model="vm.domain.queryObj.commodityCode" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" style="max-width:500px" class="form-control" ng-model="vm.domain.queryObj.description" >
+                <input type="text" style="max-width:500px" class="form-control" ng-model="vm.domain.queryObj.description"  name="none" autocomplete="off">
             </div>
         </div>
         <div class="pull-right col-md-6">

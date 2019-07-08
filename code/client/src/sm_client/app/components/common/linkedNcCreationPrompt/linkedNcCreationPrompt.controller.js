@@ -1,4 +1,4 @@
-// LINT_TAG A0D7C5DA4666E5E11142DCADFE82802658D84C29354AFCEF47CCD9008E3B4C22
+// LINT_TAG 37A2B2B0593DCCB81566203E4677C8F897710CE6517E9327D3341499742D72E7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,12 +7,12 @@ var parentScope = {};
 var componentScope;
 
 class LinkedNcCreationPromptController {
-	constructor($stateParams, $state, $q, $scope, dataService, $timeout){
+    constructor($stateParams, $state, $q, $scope, dataService, $timeout) {
         this.name = 'linkedNcCreationPrompt';
         this.$timeout = $timeout;
-        this.dataService = dataService
+        this.dataService = dataService;
         this.$state = $state;
-        this.dataSegmentListGridContainer = 'dataSegmentListGridContainer'
+        this.dataSegmentListGridContainer = 'dataSegmentListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.ncTypeGridContainerLinkedNc = 'ncTypeGridContainerLinkedNc';
@@ -36,15 +36,15 @@ class LinkedNcCreationPromptController {
         this.selectLinesNotSerialNumbers = params.selectLinesNotSerialNumbers;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
     createNc() {
-        if(this.allowLetterSelect) {
+        if (this.allowLetterSelect) {
             this.lettersForCreateNCListData = [];
             if (this.serialList && this.serialList.length > 0) {
                 for (let i = 0; i < this.serialList.length; i++) {
@@ -57,12 +57,12 @@ class LinkedNcCreationPromptController {
                 //view Multi select letter modal
                 angular.element('#letterSelectForNc').modal('show');
                 let gridInstance = getGridInstance(this.letterDataGridContainer);
-                if(!gridInstance.columnOption(this.letterFieldName)) {
+                if (!gridInstance.columnOption(this.letterFieldName)) {
                     let newColumn = {
                         "alignment": 'center',
                         "dataField": this.letterFieldName,
                         "caption":   this.vari[0].LETTER
-                    }
+                    };
                     var columns = gridInstance.option("columns");
                     columns.push(newColumn);
                     gridInstance.refresh();
@@ -71,9 +71,9 @@ class LinkedNcCreationPromptController {
                 this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
                 angular.element('#warningMessLinedNcCreate').modal('show');
             }
-        } else if(this.serialList) {
-            for(let serial of this.serialList) {
-                if(serial[this.ncDataField]) {
+        } else if (this.serialList) {
+            for (let serial of this.serialList) {
+                if (serial[this.ncDataField]) {
                     this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
                     angular.element('#warningMessLinedNcCreate').modal('show');
                     return;
@@ -82,7 +82,7 @@ class LinkedNcCreationPromptController {
             let selectedLetters = this.selectLinesNotSerialNumbers ? this.parentLines : this.serialList;
             this.initNC();
         } else {
-            if(this.defaultLine[this.ncDataField]) {
+            if (this.defaultLine[this.ncDataField]) {
                 this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
                 angular.element('#warningMessLinedNcCreate').modal('show');
             } else {
@@ -92,7 +92,6 @@ class LinkedNcCreationPromptController {
                 this.initNC();
             }
         }
-
     }
 
     getLetterDataGridConfig() {
@@ -120,9 +119,9 @@ class LinkedNcCreationPromptController {
 
     initNC() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            modLinkFrom: this.parentModule
-        }
+            "businessUnit": this.userData.businessUnit,
+            "modLinkFrom":  this.parentModule
+        };
         this.dataService.getNcTypeList(params).then(data => {
             $log.info('Received: ', data);
             data = data.data;
@@ -134,7 +133,7 @@ class LinkedNcCreationPromptController {
                 if (this.ncTypeListGridData.length > 1) {
                     angular.element('#ncTypeModal').modal('show');
                 } else if (this.ncTypeListGridData.length == 1) {
-                    this.createNcWithNcType(this.ncTypeListGridData[0])
+                    this.createNcWithNcType(this.ncTypeListGridData[0]);
                 } else {
                     this.warningMessage = this.vari[0].NO_TYPES_AVAILABLE;
                     angular.element('#warningMessLinedNcCreate').modal('show');
@@ -148,69 +147,70 @@ class LinkedNcCreationPromptController {
         if (rows.length > 0) {
             this.createNcWithNcType(rows[0]);
         }
+        angular.element('#ncTypeModal').modal('hide');
     }
 
     createNcWithNcType(ncType) {
         //Return if no parentRecordSelected
         let params = {
-            loginId: this.userData.loginId,
-            isLotControlled: false,
-            isNcCreating: true,
-            isNcUpdating: false,
-            userAcceptedAllWarnings: true,
-            isSerialized: this.isSerialized,
-            businessUnit: this.userData.businessUnit,
-            ncsn : 0,
-            nonconformance: {
-                ncType: ncType.typeCode,
-                typeRev: ncType.typeRev,
-                ncStatus: 'NEW',
-                businessUnit: this.userData.businessUnit,
-                ncNcnumber: this.parentRecord.ncsn, //This is valid only if NC is created from NC
-                ncRecNum: this.parentRecord[this.propertyMap.ncRecNum] ? this.parentRecord[this.propertyMap.ncRecNum] : '',
-                ncPn: this.parentRecord[this.propertyMap.ncPn] ? this.parentRecord[this.propertyMap.ncPn] : '',
-                ncPnRev: this.parentRecord[this.propertyMap.ncPnRev] ? this.parentRecord[this.propertyMap.ncPnRev] : '',
-                partDescription: this.parentRecord[this.propertyMap.partDescription] ? this.parentRecord[this.propertyMap.partDescription] : '',
-                ncSupplier: this.parentRecord[this.propertyMap.ncSupplier] ? this.parentRecord[this.propertyMap.ncSupplier] : '',
-                siteCode: this.parentRecord[this.propertyMap.siteCode] ? this.parentRecord[this.propertyMap.siteCode] : '',
-                workOrder: this.parentRecord[this.propertyMap.workOrder] ? this.parentRecord[this.propertyMap.workOrder] : '',
-                ncCommodity: this.parentRecord[this.propertyMap.ncCommodity] ? this.parentRecord[this.propertyMap.ncCommodity] : '',
-                ncContract: this.parentRecord[this.propertyMap.ncContract] ? this.parentRecord[this.propertyMap.ncContract] : '',
-                ncModelNumber: this.parentRecord[this.propertyMap.ncModelNumber] ? this.parentRecord[this.propertyMap.ncModelNumber] : '',
-                ncProject: this.parentRecord[this.propertyMap.ncProject] ? this.parentRecord[this.propertyMap.ncProject] : '',
-                ncPo: this.parentRecord[this.propertyMap.ncPo] ? this.parentRecord[this.propertyMap.ncPo] : '',
-                ncQtyNc: this.parentRecord[this.propertyMap.ncQtyNc] ? this.parentRecord[this.propertyMap.ncQtyNc] : 1,
-                ncLotQty: this.parentRecord[this.propertyMap.ncLotQty] ? this.parentRecord[this.propertyMap.ncLotQty] : 1,
-                ncQtyInsp: this.parentRecord[this.propertyMap.ncQtyInsp] ? this.parentRecord[this.propertyMap.ncQtyInsp] : 1,
-                ncLn: this.parentRecord[this.propertyMap.ncLn] ? this.parentRecord[this.propertyMap.ncLn] : 0, //PO Line Number
-                releaseNum: this.parentRecord[this.propertyMap.releaseNum] ? this.parentRecord[this.propertyMap.releaseNum] : 0,
-                mslLevel: this.parentRecord[this.propertyMap.mslLevel] ? this.parentRecord[this.propertyMap.mslLevel] : '',
-                ncPartCriticality: this.parentRecord[this.propertyMap.ncPartCriticality] ? this.parentRecord[this.propertyMap.ncPartCriticality] : '',
-                ncPriority: this.parentRecord[this.propertyMap.ncPriority] ? this.parentRecord[this.propertyMap.ncPriority] : '',
-                modLinkFrom: this.parentModule,
-                modLinkSn: this.parentRecord[this.propertyMap.modLinkSn] ? this.parentRecord[this.propertyMap.modLinkSn] : 0,
-                ncWhoResp: this.userData.loginId,
-                ncLocation: this.parentRecord[this.propertyMap.ncLocation] ? this.parentRecord[this.propertyMap.ncLocation] : '',
-                ncFactoryCode: this.parentRecord[this.propertyMap.ncFactoryCode] ? this.parentRecord[this.propertyMap.ncFactoryCode] : '',
-                fracasIdentifier: this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
-                ncProgramCode: this.parentRecord[this.propertyMap.ncProgramCode] ? this.parentRecord[this.propertyMap.ncProgramCode] : '',
-                ncSummary: this.parentRecord[this.propertyMap.ncSummary] ? this.parentRecord[this.propertyMap.ncSummary] : '',
-                ncBuyer: this.parentRecord[this.propertyMap.ncBuyer] ? this.parentRecord[this.propertyMap.ncBuyer] : '',
-                ncSupPn: this.parentRecord[this.propertyMap.ncSupPn] ? this.parentRecord[this.propertyMap.ncSupPn] : '',
-                mfgPartNumber: this.parentRecord[this.propertyMap.mfgPartNumber] ? this.parentRecord[this.propertyMap.mfgPartNumber] : '',
-                ncDrawNum: this.parentRecord[this.propertyMap.ncDrawNum] ? this.parentRecord[this.propertyMap.ncDrawNum] : '',
-                ncDrawRev: this.parentRecord[this.propertyMap.ncDrawRev] ? this.parentRecord[this.propertyMap.ncDrawRev] : '',
-                workCenter: this.parentRecord[this.propertyMap.workCenter] ? this.parentRecord[this.propertyMap.workCenter] : '',
-                planner: this.parentRecord[this.propertyMap.planner] ? this.parentRecord[this.propertyMap.planner] : '',
-                lotNumber: this.parentRecord[this.propertyMap.lotNumber] ? this.parentRecord[this.propertyMap.lotNumber] : '',
-                productGroup: this.parentRecord[this.propertyMap.productGroup] ? this.parentRecord[this.propertyMap.productGroup] : '',
-                productSubgroup: this.parentRecord[this.propertyMap.productSubgroup] ? this.parentRecord[this.propertyMap.productSubgroup] : '',
-                customerNumber: this.parentRecord[this.propertyMap.customerNumber] ? this.parentRecord[this.propertyMap.customerNumber] : '',
-                salesOrderNumber: this.parentRecord[this.propertyMap.salesOrderNumber] ? this.parentRecord[this.propertyMap.salesOrderNumber] : '',
-                salesOrderLineNumber: this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
-                workSupervisor: this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
+            "loginId":                 this.userData.loginId,
+            "isLotControlled":         false,
+            "isNcCreating":            true,
+            "isNcUpdating":            false,
+            "userAcceptedAllWarnings": true,
+            "isSerialized":            this.isSerialized,
+            "businessUnit":            this.userData.businessUnit,
+            "ncsn":                    0,
+            "nonconformance":          {
+                "ncType":               ncType.typeCode,
+                "typeRev":              ncType.typeRev,
+                "ncStatus":             'NEW',
+                "businessUnit":         this.userData.businessUnit,
+                "ncNcnumber":           this.parentRecord.ncsn, //This is valid only if NC is created from NC
+                "ncRecNum":             this.parentRecord[this.propertyMap.ncRecNum] ? this.parentRecord[this.propertyMap.ncRecNum] : '',
+                "ncPn":                 this.parentRecord[this.propertyMap.ncPn] ? this.parentRecord[this.propertyMap.ncPn] : '',
+                "ncPnRev":              this.parentRecord[this.propertyMap.ncPnRev] ? this.parentRecord[this.propertyMap.ncPnRev] : '',
+                "partDescription":      this.parentRecord[this.propertyMap.partDescription] ? this.parentRecord[this.propertyMap.partDescription] : '',
+                "ncSupplier":           this.parentRecord[this.propertyMap.ncSupplier] ? this.parentRecord[this.propertyMap.ncSupplier] : '',
+                "siteCode":             this.parentRecord[this.propertyMap.siteCode] ? this.parentRecord[this.propertyMap.siteCode] : '',
+                "workOrder":            this.parentRecord[this.propertyMap.workOrder] ? this.parentRecord[this.propertyMap.workOrder] : '',
+                "ncCommodity":          this.parentRecord[this.propertyMap.ncCommodity] ? this.parentRecord[this.propertyMap.ncCommodity] : '',
+                "ncContract":           this.parentRecord[this.propertyMap.ncContract] ? this.parentRecord[this.propertyMap.ncContract] : '',
+                "ncModelNumber":        this.parentRecord[this.propertyMap.ncModelNumber] ? this.parentRecord[this.propertyMap.ncModelNumber] : '',
+                "ncProject":            this.parentRecord[this.propertyMap.ncProject] ? this.parentRecord[this.propertyMap.ncProject] : '',
+                "ncPo":                 this.parentRecord[this.propertyMap.ncPo] ? this.parentRecord[this.propertyMap.ncPo] : '',
+                "ncQtyNc":              this.parentRecord[this.propertyMap.ncQtyNc] ? this.parentRecord[this.propertyMap.ncQtyNc] : 1,
+                "ncLotQty":             this.parentRecord[this.propertyMap.ncLotQty] ? this.parentRecord[this.propertyMap.ncLotQty] : 1,
+                "ncQtyInsp":            this.parentRecord[this.propertyMap.ncQtyInsp] ? this.parentRecord[this.propertyMap.ncQtyInsp] : 1,
+                "ncLn":                 this.parentRecord[this.propertyMap.ncLn] ? this.parentRecord[this.propertyMap.ncLn] : 0, //PO Line Number
+                "releaseNum":           this.parentRecord[this.propertyMap.releaseNum] ? this.parentRecord[this.propertyMap.releaseNum] : 0,
+                "mslLevel":             this.parentRecord[this.propertyMap.mslLevel] ? this.parentRecord[this.propertyMap.mslLevel] : '',
+                "ncPartCriticality":    this.parentRecord[this.propertyMap.ncPartCriticality] ? this.parentRecord[this.propertyMap.ncPartCriticality] : '',
+                "ncPriority":           this.parentRecord[this.propertyMap.ncPriority] ? this.parentRecord[this.propertyMap.ncPriority] : '',
+                "modLinkFrom":          this.parentModule,
+                "modLinkSn":            this.parentRecord[this.propertyMap.modLinkSn] ? this.parentRecord[this.propertyMap.modLinkSn] : 0,
+                "ncWhoResp":            this.userData.loginId,
+                "ncLocation":           this.parentRecord[this.propertyMap.ncLocation] ? this.parentRecord[this.propertyMap.ncLocation] : '',
+                "ncFactoryCode":        this.parentRecord[this.propertyMap.ncFactoryCode] ? this.parentRecord[this.propertyMap.ncFactoryCode] : '',
+                "fracasIdentifier":     this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
+                "ncProgramCode":        this.parentRecord[this.propertyMap.ncProgramCode] ? this.parentRecord[this.propertyMap.ncProgramCode] : '',
+                "ncSummary":            this.parentRecord[this.propertyMap.ncSummary] ? this.parentRecord[this.propertyMap.ncSummary] : '',
+                "ncBuyer":              this.parentRecord[this.propertyMap.ncBuyer] ? this.parentRecord[this.propertyMap.ncBuyer] : '',
+                "ncSupPn":              this.parentRecord[this.propertyMap.ncSupPn] ? this.parentRecord[this.propertyMap.ncSupPn] : '',
+                "mfgPartNumber":        this.parentRecord[this.propertyMap.mfgPartNumber] ? this.parentRecord[this.propertyMap.mfgPartNumber] : '',
+                "ncDrawNum":            this.parentRecord[this.propertyMap.ncDrawNum] ? this.parentRecord[this.propertyMap.ncDrawNum] : '',
+                "ncDrawRev":            this.parentRecord[this.propertyMap.ncDrawRev] ? this.parentRecord[this.propertyMap.ncDrawRev] : '',
+                "workCenter":           this.parentRecord[this.propertyMap.workCenter] ? this.parentRecord[this.propertyMap.workCenter] : '',
+                "planner":              this.parentRecord[this.propertyMap.planner] ? this.parentRecord[this.propertyMap.planner] : '',
+                "lotNumber":            this.parentRecord[this.propertyMap.lotNumber] ? this.parentRecord[this.propertyMap.lotNumber] : '',
+                "productGroup":         this.parentRecord[this.propertyMap.productGroup] ? this.parentRecord[this.propertyMap.productGroup] : '',
+                "productSubgroup":      this.parentRecord[this.propertyMap.productSubgroup] ? this.parentRecord[this.propertyMap.productSubgroup] : '',
+                "customerNumber":       this.parentRecord[this.propertyMap.customerNumber] ? this.parentRecord[this.propertyMap.customerNumber] : '',
+                "salesOrderNumber":     this.parentRecord[this.propertyMap.salesOrderNumber] ? this.parentRecord[this.propertyMap.salesOrderNumber] : '',
+                "salesOrderLineNumber": this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
+                "workSupervisor":       this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
             },
-            serialMaster : this.isSerialized? this.generateSerialList() : []
+            "serialMaster": this.isSerialized ? this.generateSerialList() : []
         };
         this.dataService.saveNcIdentification(params).then(data => {
             $log.info("saveNcIdentification result: ", data);
@@ -222,7 +222,7 @@ class LinkedNcCreationPromptController {
                 if (this.warningMessage) {
                     angular.element('#warningMessLinedNcCreate').modal('show');
                 } else {
-                    this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR
+                    this.warningMessage = this.vari[0].UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
                     angular.element('#warningMessLinedNcCreate').modal('show');
                 }
             }
@@ -236,9 +236,9 @@ class LinkedNcCreationPromptController {
                 for (let j = 0; j < this.selectedLetters.length; j++) {
                     let serialMasterRecord = {
                         "businessUnit": this.userData.businessUnit,
-                        "quantity": 1,
+                        "quantity":     1,
                         "serialNumber": this.selectedLetters[j].sn
-                    }
+                    };
                     serialMaster.push(serialMasterRecord);
                 }
             }
@@ -246,9 +246,9 @@ class LinkedNcCreationPromptController {
             for (let j = 0; j < this.serialList.length; j++) {
                 let serialMasterRecord = {
                     "businessUnit": this.userData.businessUnit,
-                    "quantity": 1,
+                    "quantity":     1,
                     "serialNumber": this.serialList[j].sn
-                }
+                };
                 serialMaster.push(serialMasterRecord);
             }
         }
@@ -257,21 +257,20 @@ class LinkedNcCreationPromptController {
 
     handleCreatedNcRecord(ncRecord) {
         this.ncLineList = [];
-        for(let j = 0; j < this.parentLines.length; j++){
-            if(this.selectLinesNotSerialNumbers ||
-               (this.selectedLetters[0] && this.parentLines[j][this.letterFieldName] == this.selectedLetters[0][this.letterFieldName])){
-                this.ncLineList.push(this.getNcLineItem(
-                    ncRecord.ncsn, j, this.userData.businessUnit, 
+        for (let j = 0; j < this.parentLines.length; j++) {
+            if (this.selectLinesNotSerialNumbers ||
+               (this.selectedLetters[0] && this.parentLines[j][this.letterFieldName] == this.selectedLetters[0][this.letterFieldName])) {
+                this.ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
                     this.parentLines[j].processCode, this.parentLines[j].defectLocation, this.parentLines[j].defectCode,
                     this.parentLines[j].ncDesc, this.parentLines[j].ncInvestigation)); //TODO
             }
         }
-        if(this.ncLineList.length > 0){
+        if (this.ncLineList.length > 0) {
             let param_B = {
-                "ncLineList": this.ncLineList,
-                "ncsn": ncRecord.ncsn,
+                "ncLineList":   this.ncLineList,
+                "ncsn":         ncRecord.ncsn,
                 "businessUnit": this.userData.businessUnit,
-                "loginId": this.userData.loginId
+                "loginId":      this.userData.loginId
             };
             return this.dataService.saveNcDiscrepancy(param_B)
                 .then(data1 => {
@@ -282,7 +281,7 @@ class LinkedNcCreationPromptController {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.vari[0][message]? this.vari[0][message] : message;
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         }
                         angular.element('#warningMessLinedNcCreate').modal('show');
                     } else {
@@ -330,12 +329,12 @@ class LinkedNcCreationPromptController {
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption": lang.NC_TYPE
+                "caption":   lang.NC_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption": lang.NC_TYPE_DESCRIPTION
+                "caption":   lang.NC_TYPE_DESCRIPTION
             }
         ];
         return columns;
@@ -343,47 +342,47 @@ class LinkedNcCreationPromptController {
 
     getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation) {
         let ncLineItem = {
-            attachmentGrp: 0,
-            attachmentGrpInvestigation: 0,
-            businessUnit: businessUnit,
-            canumber: "",
-            causeCode: "",
-            causeCodeDescription: "",
-            childDocNcsn: 0,
-            complainCode: "",
-            defectCode: defectCode ? defectCode : '',
-            defectCodeDescription: "",
-            defectLocation: defectLocation ? defectLocation : '',
-            defectQty: 0,
-            detailTaskPlanReq: "F",
-            dispPn: "",
-            dispPnSn: "",
-            disposition: "",
-            investigationMtsn: 0,
-            isAttachmentRevised: "F",
-            isInvestAttachmentRevised: "F",
-            isInvestTextRevised: "F",
-            isLetterDeleted: "F",
-            isPopupRevised: "F",
-            isTextRevised: "F",
-            lineQty: 0,
-            loginid: null,
-            modLinkFrom: null,
-            modLinkSn: 0,
-            ncDesc: ncDesc ? ncDesc : '',
-            ncInvestigation: ncInvestigation ? ncInvestigation : '',
-            ncLetter: this.getLetterFromNumber(currentNumber),
-            ncLetterOrd: 0,
-            nclineMtsn: 0,
-            ncsn: ncsn,
-            ndate: null,
-            popupComplete: "F",
-            preDispCodeDescription: "",
-            processCode: processCode ? processCode : '',
-            processCodeDescription: "",
-            referenceDesignator: null,
-            revision: 1
-        }
+            "attachmentGrp":              0,
+            "attachmentGrpInvestigation": 0,
+            "businessUnit":               businessUnit,
+            "canumber":                   "",
+            "causeCode":                  "",
+            "causeCodeDescription":       "",
+            "childDocNcsn":               0,
+            "complainCode":               "",
+            "defectCode":                 defectCode ? defectCode : '',
+            "defectCodeDescription":      "",
+            "defectLocation":             defectLocation ? defectLocation : '',
+            "defectQty":                  0,
+            "detailTaskPlanReq":          "F",
+            "dispPn":                     "",
+            "dispPnSn":                   "",
+            "disposition":                "",
+            "investigationMtsn":          0,
+            "isAttachmentRevised":        "F",
+            "isInvestAttachmentRevised":  "F",
+            "isInvestTextRevised":        ncInvestigation ? 'T' : 'F',
+            "isLetterDeleted":            "F",
+            "isPopupRevised":             "F",
+            "isTextRevised":              ncDesc ? 'T' : 'F',
+            "lineQty":                    0,
+            "loginid":                    null,
+            "modLinkFrom":                null,
+            "modLinkSn":                  0,
+            "ncDesc":                     ncDesc ? ncDesc : '',
+            "ncInvestigation":            ncInvestigation ? ncInvestigation : '',
+            "ncLetter":                   this.getLetterFromNumber(currentNumber),
+            "ncLetterOrd":                0,
+            "nclineMtsn":                 0,
+            "ncsn":                       ncsn,
+            "ndate":                      null,
+            "popupComplete":              "F",
+            "preDispCodeDescription":     "",
+            "processCode":                processCode ? processCode : '',
+            "processCodeDescription":     "",
+            "referenceDesignator":        null,
+            "revision":                   1
+        };
         return ncLineItem;
     }
 
@@ -417,7 +416,6 @@ class LinkedNcCreationPromptController {
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
     }
-
 }
 
 export function openLinkedNcCreationPrompt( pageScope, params ) {

@@ -1,3 +1,4 @@
+// LINT_TAG 820002A904EBADE6760E02128B78221B92EA1C09ED3C965DB997285C8C4A362A
 'use strict';
 
 const TWO = new WeakMap();
@@ -11,9 +12,9 @@ class tcmWorkOrderRelationDomain {
 
     initializeDomain() {
         this.currentInputField = {
-            parentWorkOrder: "",
-            childWorkOrder: ""
-        }
+            "parentWorkOrder": "",
+            "childWorkOrder":  ""
+        };
         this.originalGridData = [];
         this.firstLoad = true;
         this.currentRecordIndex = 0;
@@ -28,11 +29,12 @@ class tcmWorkOrderRelationDomain {
         this.auditTrailDisable = true;
         this.isCreatingNewSpecificInstruction = false;
         this.moduleList = [];
-        this.currentSelectedModule="";
+        this.currentSelectedModule = "";
         this.accessTypeChanged = false;
+        this.canSubmit = false;
 
         this.currentBuffer = [];
-      }
+    }
 
     clearParentWorkOrder() {
         this.currentInputField.parentWorkOrder = "";
@@ -48,56 +50,56 @@ class tcmWorkOrderRelationDomain {
         if (this.originalGridData.length > 1) {
             // when grid has data at least 2 rows
             this.buttonDisableState = {
-                first: index == 0,
-                prev: index == 0,
-                next: index == (this.originalGridData.length - 1),
-                last: index == (this.originalGridData.length - 1),
-                new: false,
-                delete: (this.originalGridData.length == 0) || 
+                "first":  index == 0,
+                "prev":   index == 0,
+                "next":   index == (this.originalGridData.length - 1),
+                "last":   index == (this.originalGridData.length - 1),
+                "new":    false,
+                "delete": (this.originalGridData.length == 0) ||
                         (this.currentRecordIndex == -1),
-                accept: true,
-                cancel: true
-            }
+                "accept": true,
+                "cancel": true
+            };
         } else {
             // when grid has only 1 row or no rows
             this.buttonDisableState = {
-                first: true,
-                prev: true,
-                next: true,
-                last: true,
-                new: false,
-                delete: (this.originalGridData.length == 0) ||
+                "first":  true,
+                "prev":   true,
+                "next":   true,
+                "last":   true,
+                "new":    false,
+                "delete": (this.originalGridData.length == 0) ||
                         (this.currentRecordIndex == -1),
-                accept: true,
-                cancel: true
-            }
+                "accept": true,
+                "cancel": true
+            };
         }
     }
 
     setNewModeButtonState() {
         this.buttonDisableState = {
-            first: true,
-            prev: true,
-            next: true,
-            last: true,
-            new: true,
-            delete: true,
-            accept: false,
-            cancel: false
-        }
+            "first":  true,
+            "prev":   true,
+            "next":   true,
+            "last":   true,
+            "new":    true,
+            "delete": true,
+            "accept": false,
+            "cancel": false
+        };
     }
 
     setEditModeButtonState() {
         this.buttonDisableState = {
-            first: true,
-            prev: true,
-            next: true,
-            last: true,
-            new: true,
-            delete: true,
-            accept: false,
-            cancel: false
-        }
+            "first":  true,
+            "prev":   true,
+            "next":   true,
+            "last":   true,
+            "new":    true,
+            "delete": true,
+            "accept": false,
+            "cancel": false
+        };
     }
 
     static factory() {

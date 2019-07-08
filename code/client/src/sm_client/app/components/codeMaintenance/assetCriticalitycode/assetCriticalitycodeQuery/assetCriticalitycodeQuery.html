@@ -17,7 +17,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_CRITICALITY_CODE}}">{{vm.vari[0].ASSET_CRITICALITY_CODE}}</label>
                 <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.toolCriticalityCode"
-                    capitalize="true">
+                    capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -25,7 +25,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.toolCriticalityDesc"  autocomplete="off"/>
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.toolCriticalityDesc"  autocomplete="off" name="none"/>
             </div>
         </div>
     </div>

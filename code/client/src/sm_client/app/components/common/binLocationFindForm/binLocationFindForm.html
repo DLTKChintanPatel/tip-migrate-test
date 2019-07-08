@@ -32,7 +32,7 @@
                             <label for="BinLocation">{{vm.vari[0].BIN_LOCATION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm uppercase" list="bLocationMRUList" ng-model="vm.findForm.binLocationCode" />
+                            <input type="text" class="form-control input-sm uppercase" list="bLocationMRUList" ng-model="vm.findForm.binLocationCode"  name="none" autocomplete="off"/>
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                             <label for="BinLocationDesc">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.binLocationCodeDesc" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.binLocationCodeDesc"  name="none" autocomplete="off"/>
                         </div>
                     </div>         
                 </div>

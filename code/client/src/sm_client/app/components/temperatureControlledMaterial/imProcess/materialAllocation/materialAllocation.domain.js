@@ -17,6 +17,7 @@ class MaterialAllocationDomain {
         this.currentLowerSelectedRecord = {};
         this.allocCount = 0;
         this.isScreenReadOnly = false;
+        this.canSubmit = false;
     }
 
     static factory() {

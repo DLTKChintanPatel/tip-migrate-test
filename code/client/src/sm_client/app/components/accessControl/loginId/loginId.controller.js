@@ -89,9 +89,8 @@ class LoginIdController extends ComponentController {
                     self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.currentSelectedLoginIdDetail = data.data.acIds;
-                    //As we are saving digital signature attachment grp id in AC_IDS table so we need to
-                    //use default business unit to upload and fetch image
-                    self.domain.digitalSignatureAttachmentSettings.businessUnit = self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+                    // Legacy convention for no business unit is three question marks
+                    self.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
                     self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
@@ -113,9 +112,7 @@ class LoginIdController extends ComponentController {
             let params = {
                 "moduleType":    'AC',
                 "rStatus":       'A',
-                //As we are saving digital signature attachment grp id in AC_IDS
-                //table so we need to use default business unit to fetch image
-                "businessUnit":  self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "businessUnit":  "???",
                 "atSn":          0,
                 "atRev":         0,
                 "attachmentGrp": self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature
@@ -203,7 +200,7 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.securityGroupGridData = [];
         this.domain.loginIdCountryCodeGridData = [];
-        this.domain.digitalSignatureAttachmentSettings.businessUnit = this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+        this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage(this);
         this.$state.go("app.accesscontrol.loginid.loginiddetails");
@@ -444,7 +441,7 @@ class LoginIdController extends ComponentController {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
                     self.domain.loginIdCountryCodeGridData = data.countryCodeList;
-                    self.domain.digitalSignatureAttachmentSettings.businessUnit = self.domain.currentSelectedLoginIdDetail.dfltBusinessUnit;
+                    self.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
                     self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);

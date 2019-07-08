@@ -24,7 +24,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CUSTOMER}}</label>
                                 <span class="required">*</span>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer" ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer" ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -38,7 +38,7 @@
                                 <label>{{vm.vari[0].OWNING_CONTRACT}}</label>
                                 <span ng-show="vm.gtSetup.contractValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningContractFromCustomer" ng-model="vm.currentSelectedRecord.owningContract"
-                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.editContract != 'T'"/>
+                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.editContract != 'T'" name="owningContractFromCustomer" autocomplete="off"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -50,7 +50,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].PROGRAM_CODE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="programCodeFromCustomer" ng-model="vm.currentSelectedRecord.programCode" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="programCodeFromCustomer" ng-model="vm.currentSelectedRecord.programCode" ng-disabled="vm.fieldReadOnly()" name="programCodeFromCustomer" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="receivingDocumentFromCustomer" ng-model="vm.currentSelectedRecord.receivingDocument" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="receivingDocumentFromCustomer" ng-model="vm.currentSelectedRecord.receivingDocument" ng-disabled="vm.fieldReadOnly()" name="receivingDocumentFromCustomer" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -66,7 +66,7 @@
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].CONTRACT_AUTHORIZING_DOCUMENT}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="contractAuthDocFromCustomer" ng-model="vm.currentSelectedRecord.contractAuthDoc" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="contractAuthDocFromCustomer" ng-model="vm.currentSelectedRecord.contractAuthDoc" ng-disabled="vm.fieldReadOnly()" name="contractAuthDocFromCustomer" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -75,7 +75,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationFromCustomer" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationFromCustomer" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()" name="locationFromCustomer" autocomplete="off"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>

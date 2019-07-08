@@ -5,7 +5,7 @@
                 <label>{{vm.vari[0].AUDIT_TYPE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
-                <input type="text" class="form-control" ng-model="vm.auditTypeCode" capitalize="true"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                <input type="text" class="form-control" ng-model="vm.auditTypeCode" capitalize="true" name="none" autocomplete="off"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
             </div>
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
@@ -17,7 +17,7 @@
                 <label>{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
-                <input type="text" class="form-control" ng-model="vm.description" autocomplete="off" />    
+                <input type="text" class="form-control" ng-model="vm.description" autocomplete="off"  name="none"/>    
             </div>   
         </div> 
     </div>

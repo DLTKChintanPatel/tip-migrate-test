@@ -673,8 +673,15 @@ class GTMasterIdentificationController extends GTMasterController {
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-        // this.setElementState("chSummary", "F", "O", this.gtType.forceChSummary);
-        // this.setElementState("customerNumber", "F", this.gtType.customerValidate, "F");
+        this.setElementState("stockRoom", "F", this.gttypedomain.gtType.locValidate, "F");
+        this.setElementState("toolNum", "F", this.gttypedomain.gtType.calStdValidate, "F");
+        this.setElementState("category", "F", this.gttypedomain.gtType.categoryValidate, "F");
+        this.setElementState("fedSupplyCode", "F", this.gttypedomain.gtType.fedSupplyCodeValidate, "F");
+        this.setElementState("fedSupplyClass", "F", this.gttypedomain.gtType.fedSupplyClassValidate, "F");
+        this.setElementState("manufacturer", "F", this.gttypedomain.gtType.manufacturerValidate, "F");
+        this.setElementState("toolClass", "F", this.gttypedomain.gtType.toolClassValidate, "F");
+        this.setElementState("poNumber", "F", this.gttypedomain.gtType.poValidate, "F");
+        this.setElementState("partNumber", "F", this.gttypedomain.gtType.pnValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -690,7 +697,6 @@ class GTMasterIdentificationController extends GTMasterController {
         self.gttypedomain.gtType.calStdValidate = self.lookUpUIElementById.toolNum.validationType;
         self.gttypedomain.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
         self.gttypedomain.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
-        self.gttypedomain.gtType.statusValidate = self.lookUpUIElementById.gtStatusCode.validationType;
         self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
         self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
         self.gttypedomain.gtType.manufacturerValidate = self.lookUpUIElementById.manufacturer.validationType;
@@ -796,7 +802,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue":               "toolNum",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -979,7 +985,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openPartNumberFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -1870,6 +1876,7 @@ class GTMasterIdentificationController extends GTMasterController {
             self.domain.gtMaster.totalNumUses = 0;
             self.domain.gtMaster.useAsFreqAdj = 'F';
             self.domain.gtMaster.gtStatusCode = 'NEW';
+            self.domain.gtMaster.useAsTstStation = 'F';
             self.domain.gtMaster.isInitilized = true;
             //TODO - initialize if needed
             // self.setHeaderInfo( self.domain.gtMaster, self.parentScope );

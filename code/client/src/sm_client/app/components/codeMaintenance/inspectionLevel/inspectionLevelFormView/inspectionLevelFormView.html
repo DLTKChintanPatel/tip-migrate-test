@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].INSPECTION_LEVEL}}</label>
                 <input id="inspectionLevel" type="text" capitalize="true" class="form-control" ng-model="vm.record.inspectionLevel"
-                    ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength='20' />
+                    ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength='20'  name="inspectionLevel" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.inspLevelName" ng-disabled='vm.isFieldReadOnly()'
-                    ng-change="vm.valueChanged()" maxlength='40' />
+                    ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -21,7 +21,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' />
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true' />
+                <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true' />
+                <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

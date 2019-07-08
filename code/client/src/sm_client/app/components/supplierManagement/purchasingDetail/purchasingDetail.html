@@ -33,7 +33,7 @@
                     <label for="poNumber">{{vm.vari[0].PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber">
+                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off">
                 </div>
                 <!-- <div class="col-sm-3">
                     <button class="btn btn-primary" ng-attr-title=" {{ vm.vari[0].PREVIEW_CRITERIA }}" ng-disabled="!vm.pdService.anyPurchaseOrders || vm.purchaseData.inspRequired=='F'" ng-click="vm.getInspectionPlan()">{{ vm.vari[0].PREVIEW_CRITERIA }}</button>
@@ -44,13 +44,13 @@
                     <label for="poLine">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.purchaseData.poLine">
+                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off">
                 </div>
                 <div class="col-sm-3">
                     <label for="releaseNumber">{{vm.vari[0].RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.purchaseData.releaseNumber">
+                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off">
                 </div>
             </div>
         </div>

@@ -7,13 +7,13 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNum" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="toolNum">
+                            capitalize="true" id="toolNum" name="toolNum" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtype" ng-change="vm.domain.recordIsEdited()" capitalize="true" id="gtype">
+                        <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtype" ng-change="vm.domain.recordIsEdited()" capitalize="true" id="gtype" name="gtype" autocomplete="off">
                         
                     </div>
                 </div>
@@ -21,19 +21,19 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANSACTION_STATUS}}">{{vm.vari[0].TRANSACTION_STATUS}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.toolNumStatus" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="transactionStatus">
+                            capitalize="true" id="transactionStatus" name="transactionStatus" autocomplete="off">
                     </div>
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}">{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="gtStatusCode">
+                            capitalize="true" id="gtStatusCode" name="gtStatusCode" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_EMP}}">{{vm.vari[0].IN_EMP}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.inEmployee" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="inEmployee">
+                            capitalize="true" id="inEmployee" name="inEmployee" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
                             ng-click="vm.viewInfoDrilldown(vm.record.inEmployee, vm.vari[0].IN_EMP, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
@@ -42,7 +42,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP}}">{{vm.vari[0].OUT_EMP}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployee" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="outEmployee">
+                            capitalize="true" id="outEmployee" name="outEmployee" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
                             ng-click="vm.viewInfoDrilldown(vm.record.outEmployee, vm.vari[0].OUT_EMP, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
@@ -51,7 +51,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP_SUPERVISOR}}">{{vm.vari[0].OUT_EMP_SUPERVISOR}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.outEmployeeSupervisor" ng-change="vm.domain.recordIsEdited()"
-                            capitalize="true" id="outEmpSupervisor">
+                            capitalize="true" id="outEmpSupervisor" name="outEmpSupervisor" autocomplete="off">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
                             ng-click="vm.viewInfoDrilldown(vm.record.outEmployeeSupervisor, vm.vari[0].OUT_EMP_SUPERVISOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
@@ -60,7 +60,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.record.custodian" ng-change="vm.domain.recordIsEdited()"
-                            id="custodian">
+                            id="custodian" name="custodian" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-12">
@@ -77,56 +77,56 @@
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.workOrder" ng-change="vm.domain.recordIsEdited()"
-                                    capitalize="true" id="workOrder">
+                                    capitalize="true" id="workOrder" name="workOrder" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.project" ng-change="vm.domain.recordIsEdited()"
-                                    capitalize="true" id="project">
+                                    capitalize="true" id="project" name="project" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.contract" ng-change="vm.domain.recordIsEdited()"
-                                    capitalize="true" id="contract">
+                                    capitalize="true" id="contract" name="contract" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.factoryCode" ng-change="vm.domain.recordIsEdited()"
-                                    capitalize="true" id="factoryCode">
+                                    capitalize="true" id="factoryCode" name="factoryCode" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.workCenter" ng-change="vm.domain.recordIsEdited()"
-                                    capitalize="true" id="workCenter">
+                                    capitalize="true" id="workCenter" name="workCenter" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()"
-                                    capitalize="true" id="location">
+                                    capitalize="true" id="location" name="location" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                                 <input type="text" maxlength="" class="form-control" ng-model="vm.record.programCode" ng-change="vm.domain.recordIsEdited()"
-                                    capitalize="true" id="programCode">
+                                    capitalize="true" id="programCode" name="programCode" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PARENT_TOOL_NUMBER}}">{{vm.vari[0].PARENT_TOOL_NUMBER}}</label>
                                 <input type="text" maxlength="20" class="form-control" ng-model="vm.record.parentToolNum" ng-change="vm.domain.recordIsEdited()"
-                                    id="parentToolNum">
+                                    id="parentToolNum" name="parentToolNum" autocomplete="off">
                             </div>
                         </div>
                     </fieldset>
@@ -137,25 +137,25 @@
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_OUT}}">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.outDate" id="outDate" ng-change="vm.domain.recordIsEdited()">
+                        <input type="text" class="form-control" ng-model="vm.record.outDate" id="outDate" ng-change="vm.domain.recordIsEdited()" name="outDate" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CHECKED_IN}}">{{vm.vari[0].DATE_CHECKED_IN}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.inDate" id="inDate" ng-change="vm.domain.recordIsEdited()">
+                        <input type="text" class="form-control" ng-model="vm.record.inDate" id="inDate" ng-change="vm.domain.recordIsEdited()" name="inDate" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.outLocation" capitalize="true" id="outLocation" ng-change="vm.domain.recordIsEdited()">
+                        <input type="text" class="form-control" ng-model="vm.record.outLocation" capitalize="true" id="outLocation" ng-change="vm.domain.recordIsEdited()" name="outLocation" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.inLocation" capitalize="true" id="inLocation" ng-change="vm.domain.recordIsEdited()">
+                        <input type="text" class="form-control" ng-model="vm.record.inLocation" capitalize="true" id="inLocation" ng-change="vm.domain.recordIsEdited()" name="inLocation" autocomplete="off">
                     </div>
                 </div>
                 <fieldset class="scheduler-border form-group">
@@ -164,7 +164,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.vNumber" capitalize="true" ng-change="vm.domain.recordIsEdited()"
-                                id="supplier">
+                                id="supplier" name="supplier" autocomplete="off">
                             <!-- <input type="text" class="form-control" ng-model="vm.record.toolNum" capitalize="true"
                                 id="toolNum"> -->
                         </div>
@@ -172,13 +172,13 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.poNumber" capitalize="true" id="poNumber" ng-change="vm.domain.recordIsEdited()">
+                            <input type="text" class="form-control" ng-model="vm.record.poNumber" capitalize="true" id="poNumber" ng-change="vm.domain.recordIsEdited()" name="poNumber" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.lineNumber" capitalize="true" id="lineNumber" ng-change="vm.domain.recordIsEdited()">
+                            <input type="text" class="form-control" ng-model="vm.record.lineNumber" capitalize="true" id="lineNumber" ng-change="vm.domain.recordIsEdited()" name="lineNumber" autocomplete="off">
                         </div>
                     </div>
                 </fieldset>
@@ -188,7 +188,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_TOOL_TYPE}}">{{vm.vari[0].IN_TOOL_TYPE}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.inToolType" ng-change="vm.domain.recordIsEdited()"
-                                id="inToolType">
+                                id="inToolType" name="inToolType" autocomplete="off">
     
                         </div>
                     </div>
@@ -196,7 +196,7 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TOOL_TYPE}}">{{vm.vari[0].OUT_TOOL_TYPE}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.outToolType" ng-change="vm.domain.recordIsEdited()"
-                                id="outToolType">
+                                id="outToolType" name="outToolType" autocomplete="off">
     
                         </div>
                     </div>
@@ -210,21 +210,21 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.screenIsViewOnly">
+                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNING_CONTRACT}}">{{vm.vari[0].OWNING_CONTRACT}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.owningContract" ng-change="vm.domain.recordIsEdited()"
-                                id="owningContract">
+                                id="owningContract" name="owningContract" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVING_DOCUMENT}}">{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.receivingDocument" ng-change="vm.domain.recordIsEdited()"
-                                id="receivingDocument">
+                                id="receivingDocument" name="receivingDocument" autocomplete="off">
     
                         </div>
                     </div>
@@ -232,14 +232,14 @@
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.contractAuthDoc" ng-change="vm.domain.recordIsEdited()"
-                                id="contractAuthDoc">
+                                id="contractAuthDoc" name="contractAuthDoc" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_HEADER_SERIAL_NO}}">{{vm.vari[0].UID_HEADER_SERIAL_NO}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.uidHeaderSerialNum" ng-change="vm.domain.recordIsEdited()"
-                                id="uidHeaderSerialNum">
+                                id="uidHeaderSerialNum" name="uidHeaderSerialNum" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">

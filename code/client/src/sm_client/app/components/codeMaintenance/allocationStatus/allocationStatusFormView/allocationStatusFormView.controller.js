@@ -104,7 +104,7 @@ class AllocationStatusFormViewController extends AllocationStatusController {
             let self = this;
             if (data.message) {
                 let message = data.message;
-                let warningMessage = this.vari[0][message];
+                let warningMessage = this.vari[0].DUPLICATE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.data) {
                 let allocationStatusRecord = data.data;

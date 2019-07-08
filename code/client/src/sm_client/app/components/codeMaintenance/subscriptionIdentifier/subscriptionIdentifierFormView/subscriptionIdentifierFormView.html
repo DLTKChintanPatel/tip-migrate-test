@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].SUBSCRIPTION_IDENTIFIER}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.subscriptionIdent" ng-disabled='!vm.domain.newRecord  || vm.readOnly'
-                    ng-change="vm.valueChanged()" maxlength='20' capitalize="true"/>
+                    ng-change="vm.valueChanged()" maxlength='20' capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control " ng-model="vm.record.subscriptionDesc" ng-disabled='vm.readOnly || vm.record.businessUnit != vm.userData.businessUnit'
-                    ng-change="vm.valueChanged()" maxlength='40' />
+                    ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -28,7 +28,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control " ng-model="vm.record.businessUnit" ng-disabled='true'
-                    ng-change="vm.valueChanged()" maxlength='3' />
+                    ng-change="vm.valueChanged()" maxlength='3'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 5A2D2917140F7DA302A5E8796755A2488E454DA1AD49C3AC4D4C28136134BCF9
+// LINT_TAG 7F8183F084882AE15E5A05D28E68FEA7FAEBB8F5480A451FCB55726686B21014
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -45,7 +45,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.casn = $stateParams.casn;
         }
 
-        this.domain.caReturnState = $stateParams.caReturnState;
+        this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
         this.continueWithoutSaving = false;
         this.isPoValid = true;
@@ -176,6 +176,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord = this.caData.caResults;
             this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
             this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+            super.setHeaderInfo(this.caRecord, this.parentScope);
             this.initUISortingOptions();
             this.loadCAIdentificationData();
             this.showCaLinkedDocuments();
@@ -2151,6 +2152,9 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#warnOnUnSavedData').modal('hide');
         if (this.goingToStateWithoutSaving) {
             this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
         }
     }
 
@@ -2161,7 +2165,7 @@ class CaIdentificationController extends CorrectiveActionController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if (!this.isFromCaUIConfig && this.caRecord && !this.caRecord.casn && !this.continueWithoutSaving) {
+                    if (!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -2583,7 +2587,11 @@ class CaIdentificationController extends CorrectiveActionController {
                             } else {
                                 container.append(`${""} `);
                             }
-                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
+                            if (!options.data.modLinkNum) {
+                                container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
+                            } else {
+                                container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-findform" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
+                            }
                         };
                     }
                 } else if (col.dataField === 'modLinkFrom') {
@@ -2870,6 +2878,27 @@ class CaIdentificationController extends CorrectiveActionController {
                 openNonconformanceFindForm(this);
             } else if (row.modLinkFrom == 'CH') {
                 openComplaintFindForm(this, false);
+            }
+        }
+    }
+
+    navigateToLinkedDocument (rowIndex) {
+        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+        if (row.caLinkedDocumentsPk &&
+           row.modLinkSn &&
+           row.modLinkFrom) {
+            if (row.modLinkFrom == 'CA') {
+                let casn = row.modLinkSn;
+                this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name }, { "reload": 'app.correctiveaction.caidentification' });
+            } else if (row.modLinkFrom == 'NC') {
+                let ncsn = row.modLinkSn;
+                this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+            } else if (row.modLinkFrom == 'CH') {
+                let chsn = row.modLinkSn;
+                this.$state.go('app.complainthandling.chidentification', { "chsn": chsn, "stateToReturn": this.$state.current.name });
+            } else if (row.modLinkFrom == 'AM') {
+                let amsn = row.modLinkSn;
+                this.$state.go('app.auditprocess.auditidentification', { "amsn": amsn, "stateToReturn": this.$state.current.name });
             }
         }
     }

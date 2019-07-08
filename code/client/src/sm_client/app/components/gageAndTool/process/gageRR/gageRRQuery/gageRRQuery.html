@@ -21,7 +21,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -29,7 +29,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -61,7 +61,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GAGE_NUMBER}}">{{vm.vari[0].GAGE_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.gageNumber" capitalize="true"><span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.gageNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -85,7 +85,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PERFORMED_BY}}">{{vm.vari[0].PERFORMED_BY}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.performedBy" >
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.performedBy"  name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -93,7 +93,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOOL_FAMILY}}">{{vm.vari[0].TOOL_FAMILY}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.toolFamily" capitalize="true"><span ng-click="vm.openAssetFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.toolFamily" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>

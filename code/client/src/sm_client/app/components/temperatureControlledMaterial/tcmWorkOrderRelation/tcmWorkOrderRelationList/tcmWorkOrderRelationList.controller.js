@@ -135,6 +135,17 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
             "alignment": 'center',
             "dataField": 'dateScheduled',
             "caption":   self.vari[0].DATE_SCHEDULED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revisedAt',
+            "caption":   self.vari[0].DATE_REVISED,
+            "dataType":  'date'
+        },
+        {
+            "alignemt":  'center',
+            "dataField": 'revisedBy',
+            "caption":   self.vari[0].REVISED_BY
         }
         ];
         gridConfig.columnAutoWidth = true;
@@ -167,6 +178,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
                     self.tcmWorkOrderRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tcmWorkOrderRowData) {
                         this.domain.currentSelectedRecord = self.tcmWorkOrderRowData;
+                        this.updateInputField();
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -190,13 +202,13 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
             $log.info('onSelectionChanged', e);
             if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
                 let selectedRows = e.selectedRowKeys;
-                e.component.deselectRows(selectedRows);
+                e.component.selectRows(this.domain.currentSelectedRecord);
             }
         };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            if (this.domain.mode == this.enums.FROM_MODE_NEW) {
+            if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
                 return;
             }
             this.domain.currentSelectedRecord = e.data;

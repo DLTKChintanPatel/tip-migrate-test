@@ -22,7 +22,7 @@
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REACTIVATE_REASON}}">{{vm.vari[0].REACTIVATE_REASON}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reasonForReactivation"
-                        ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
+                        ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -54,7 +54,7 @@
                             <div class="equal-margin">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAI_PARTIAL_REASON}}">{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reason"
-                                    ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
+                                    ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off">
                             </div>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAI_SUPPLIER}}">{{vm.vari[0].FAI_SUPPLIER}}</label>
                             <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.currentRecord.faiOrgCode"
-                                ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
+                                ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.currentRecord.poNumber"
-                                ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly">
+                                ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -82,7 +82,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.risn"
-                                readonly>
+                                readonly name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -91,7 +91,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.businessUnit"
-                                readonly>
+                                readonly name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -108,7 +108,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
                             <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.currentRecord.completedBy"
-                                readonly>
+                                readonly name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -157,7 +157,7 @@
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.revision"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -175,7 +175,7 @@
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.whoModified"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -195,7 +195,7 @@
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}">{{vm.vari[0].REVIEWED_BY}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.reviewedBy"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

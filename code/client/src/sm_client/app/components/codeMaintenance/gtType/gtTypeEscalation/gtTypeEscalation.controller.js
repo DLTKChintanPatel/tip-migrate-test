@@ -1,10 +1,10 @@
-// LINT_TAG A7ADEB4E87BF807211A51353DB77A24F788BFB546649F6076332EBCF4E8D97BB
+// LINT_TAG 83E5610DA5CA9EFA90FE1FD367C581EA148FA13F43DDF09B3559A7E50A00E5C4
 'use strict';
 import $log from 'hlog';
 import gtTypeController from '../gtType.controller';
 
 class gtTypeEscalationController extends gtTypeController {
-    constructor(gtTypeEscalationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+    constructor(gtTypeEscalationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('gtTypeEscalation', dataService, gttypedomain, gtTypeEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
@@ -14,11 +14,10 @@ class gtTypeEscalationController extends gtTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
-        
+
         let self = this;
-        if (this.domain.currentSelectedRecord){
+        if (this.domain.currentSelectedRecord) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
-            
         }
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -32,14 +31,14 @@ class gtTypeEscalationController extends gtTypeController {
             self.manageScreenAccess();
         } );
 
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( event, arg ) {
             self.manageScreenAccess();
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isGTTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isGTTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }

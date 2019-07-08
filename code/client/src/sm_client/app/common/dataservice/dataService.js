@@ -1029,41 +1029,59 @@ class DataService {
     getGridLayout(user, gridName, configName) {
         let d = $.Deferred();
         let state = {};
-        const params = {
-            "loginId":    user.getLoginId(),
-            "moduleId":   'WEB',
-            "screenName": gridName,
-            "configName": configName
-        };
+        if (gridName) {
+            const params = {
+                "loginId":    user.getLoginId(),
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName
+            };
 
-        this.doPut('getGridLayout', params, true).then(result => {
-            var data = result.data;
-            if (data && data.ldata) {
-                state = JSON.parse(data.ldata);
-            }
+            this.doPut('getGridLayout', params, true).then(result => {
+                var data = result.data;
+                if (data && data.ldata) {
+                    state = JSON.parse(data.ldata);
+                }
+                d.resolve(state);
+            });
+        } else {
             d.resolve(state);
-        });
+        }
         return d.promise();
     }
 
     setGridLayout(user, gridName, configName, gridSetting) {
-        if (gridSetting.selectedRowKeys) {
-            delete gridSetting.selectedRowKeys;
-        }
-        if (gridSetting.filterValue) {
-            delete gridSetting.filterValue;
-        }
-        var settings = JSON.stringify(gridSetting);
+        if (gridName) {
+            let gridSettingDeepCopy = angular.copy(gridSetting);
+            if (gridSettingDeepCopy.selectedRowKeys) {
+                delete gridSettingDeepCopy.selectedRowKeys;
+            }
+            if (gridSettingDeepCopy.filterValue) {
+                delete gridSettingDeepCopy.filterValue;
+            }
+            if (gridSettingDeepCopy.columns) {
+                for (var i = 0; i < gridSettingDeepCopy.columns.length; i++) {
+                    if (gridSettingDeepCopy.columns[i].filterValue) {
+                        delete gridSettingDeepCopy.columns[i].filterValue;
+                    }
+                }
+            }
+            var settings = JSON.stringify(gridSettingDeepCopy);
 
-        const params = {
-            "loginId":    user.getLoginId(),
-            "moduleId":   'WEB',
-            "screenName": gridName,
-            "configName": configName,
-            "ldata":      settings
-        };
+            const params = {
+                "loginId":    user.getLoginId(),
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName,
+                "ldata":      settings
+            };
 
-        return this.doPut('setGridLayout', params, true).then(result => result.data);
+            return this.doPut('setGridLayout', params, true).then(result => result.data);
+        } else {
+            return new Promise((resolve, reject) => {
+                resolve({});
+            });
+        }
     }
 
     // Splitter Settings Save Process Begins Here
@@ -2570,6 +2588,14 @@ class DataService {
         return this.doPut('nc/get', params);
     }
 
+    splitNcTraceable(params) {
+        return this.doPut('nc/splitTraceable', params);
+    }
+
+    splitNcLetter(params) {
+        return this.doPut('nc/splitLetter', params);
+    }
+
     getNcActionHistoryList(params) {
         return this.doPut('nc/actionHistory', params);
     }
@@ -3977,6 +4003,10 @@ class DataService {
 
     getTraceableBOMUpper(params) {
         return this.doPut('tc/getTraceableBOMUpper', params);
+    }
+
+    getTraceableBOMDrilldown(params) {
+        return this.doPut('tc/getTraceableBOMDrilldown', params);
     }
 
     getTcLowerAudit(params) {
@@ -6521,6 +6551,10 @@ class DataService {
         return this.doPut('cm/getSampleMethodList', params);
     }
 
+    getFullSampleMethodListForCodeMaintenance(params) {
+        return this.doPut('cm/getFullSampleMethodList', params);
+    }
+
     saveOrUpdateSampleMethod(params) {
         return this.doPut('cm/updateSaveSampleMethod', params);
     }
@@ -7037,6 +7071,10 @@ class DataService {
         return this.doPut('find/getAssetNumberList', params);
     }
 
+    validateAssetNumberWithStatus(params) {
+        return this.doPut('tools/validateToolNumberWithStatus', params);
+    }
+
     getAssetStatusList(params) {
         return this.doPut('gt/getAssetStatusList', params);
     }
@@ -7244,6 +7282,26 @@ class DataService {
         return this.doPut('gt/getGtCalResultList', params);
     }
 
+    getDateOfExpectedReturnForCheckOut(params) {
+        return this.doPut('gt/getDateOfExpectedReturnForCheckOut', params);
+    }
+
+    checkOutTransactionOutByEmployee(params) {
+        return this.doPut('gt/checkOutTransactionOutByEmployee', params);
+    }
+
+    checkOutTransactionOutToSupplier(params) {
+        return this.doPut('gt/checkOutTransactionOutToSupplier', params);
+    }
+
+    checkOutTransactionOutToCustomer(params) {
+        return this.doPut('gt/checkOutTransactionOutToCustomer', params);
+    }
+
+    checkOutTransactionOutToTransfer(params) {
+        return this.doPut('gt/checkOutTransactionOutToTransfer', params);
+    }
+
     getRiTransactHistList(params) {
         return this.doPut('ri/getRiTransactHistList', params);
     }
@@ -7368,8 +7426,8 @@ class DataService {
         return this.doPut('tcm/saveOrUpdateInventory', params);
     }
 
-    getMaxContainerVal() {
-        return this.doPut('tcm/getMaxContainerVal');
+    getMaxContainerVal(params) {
+        return this.doPut('tcm/getMaxContainerVal', params);
     }
 
     deleteOrReactivateInventory(params) {
@@ -7529,6 +7587,10 @@ class DataService {
         return this.doPut("tcm/getRequalificationData", params);
     }
 
+    getWorkOrderOperationStepsListFindForm(params) {
+        return this.doPut('wo/getMatchingWorkOrderOperationStepsRecord', params);
+    }
+
     // MD save/update
     saveOrUpdatemasterDataModule(params) {
         return this.doPut("savemasterdatamoduledata", params);
@@ -7653,12 +7715,40 @@ class DataService {
         return this.doPut("interface/updateHostOrganizationForAgents", params);
     }
 
+    getAgentOverwriteSettings(params) {
+        return this.doPut("interface/getAgentOverwriteSettings", params);
+    }
+
+    saveAgentOverwriteSettings(params) {
+        return this.doPut("interface/saveAgentOverwriteSettings", params);
+    }
+
     uploadIpCriteria(params) {
         return this.doPut("ip/uploadIpCriteria", params);
     }
 
     uploadIpInspection(params) {
         return this.doPut("ip/uploadIpInspection", params);
+    }
+
+    uploadIpCriteriaResults(params) {
+        return this.doPut("ip/uploadIpCriteriaResults", params);
+    }
+
+    runOnceAgentBackgroundProcessHostToStg(params) {
+        return this.doPut("interface/processAgent", params);
+    }
+
+    runOnceAgentBackgroundProcess(params) {
+        return this.doPut("interface/processAgentToTipQa", params);
+    }
+
+    saveMaterialAllocationListForDataSegment(params) {
+        return this.doPut("im/saveMaterialAllocationListForDataSegment", params);
+    }
+
+    validateInspectionCompleteForInventoryList(params) {
+        return this.doPut("ri/validateInspectionCompleteForInventoryList", params);
     }
 
     getIpCriteriaReqToolList(params) {

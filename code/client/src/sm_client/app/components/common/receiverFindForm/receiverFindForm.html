@@ -32,7 +32,7 @@
                             <label for="Receiver">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber"  name="none" autocomplete="off"/>
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                             <label for="Receiver">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-readonly="vm.isPartNumReadOnly" ng-model="vm.findForm.partNumber" />
+                            <input type="text" class="form-control input-sm " ng-readonly="vm.isPartNumReadOnly" ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/>
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">
@@ -48,7 +48,7 @@
                             <label for="Receiver">{{vm.vari[0].PO_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.poNumber" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.poNumber"  name="none" autocomplete="off"/>
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">
@@ -56,7 +56,7 @@
                             <label for="Receiver">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.poLineNumber" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.poLineNumber"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -64,7 +64,7 @@
                             <label for="Receiver">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" ng-model="vm.findForm.supplier" />
+                            <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -72,7 +72,7 @@
                             <label for="Receiver">{{vm.vari[0].INSPECTED_BY}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectedBy" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectedBy"  name="none" autocomplete="off"/>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownInspectedByNonGrid()">
                                 <i class="glyphicon glyphicon-info-sign" />
                             </span>
@@ -83,7 +83,7 @@
                             <label for="Receiver">{{vm.vari[0].PROJECT}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.project" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.project"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -99,7 +99,7 @@
                             <label for="Receiver">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectionRequired" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectionRequired"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -123,7 +123,7 @@
                             <label for="Receiver">{{vm.vari[0].PART_GROUP}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partGroup" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partGroup"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -131,7 +131,7 @@
                             <label for="Receiver">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.commodityCode" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.commodityCode"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -139,7 +139,7 @@
                             <label for="Receiver">{{vm.vari[0].PROGRAM_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -147,7 +147,7 @@
                             <label for="Receiver">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -155,7 +155,7 @@
                             <label for="Receiver">{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer"  name="none" autocomplete="off"/>
                         </div>
                     </div>         
                 </div>

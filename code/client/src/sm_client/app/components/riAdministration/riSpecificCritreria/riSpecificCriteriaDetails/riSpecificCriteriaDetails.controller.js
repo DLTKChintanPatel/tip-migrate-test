@@ -737,7 +737,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
-    createNewCrit (isFromCopyHeader) {
+    createNewCrit (isFromCopyHeader) {//vm.domain.currentSelectedRevision.inspTypeDflt
         this.rispecificcriteriadomain.recordCreationInProcess = true;
         if (isFromCopyHeader) {
             this.rispecificcriteriadomain.headerDisable = true;
@@ -751,12 +751,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.inspectionLevel = this.rispecificcriteriadomain.ipSetup.inspLevelDflt ? this.rispecificcriteriadomain.ipSetup.inspLevelDflt : "";
         this.critRecord.units2 = this.rispecificcriteriadomain.ipSetup.defUnits ? this.rispecificcriteriadomain.ipSetup.defUnits : "";
         this.critRecord.classification = this.rispecificcriteriadomain.ipSetup.dfltClassification ? this.rispecificcriteriadomain.ipSetup.dfltClassification : "";
-        this.critRecord.firstarticle = this.rispecificcriteriadomain.ipSetup.dfltFirstarticle == "T" ? "T" : "F";
-        this.critRecord.lotByLot = this.rispecificcriteriadomain.ipSetup.dfltLotByLot == "T" ? "T" : "F";
-        this.critRecord.periodicInsp = "F";
+        this.critRecord.firstarticle = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "F" ? "T" : "F";
+        this.critRecord.lotByLot = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "L" ? "T" : "F";
+        this.critRecord.periodicInsp = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "P" ? "T" : "F";
         this.critRecord.sourceInsp = "F";
         this.critRecord.appliesToCertify = "F";
-        this.critRecord.engineering = this.rispecificcriteriadomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
+        this.critRecord.engineering = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "E" ? "T" : "F";
         this.critRecord.partNumber = this.getPartNumberBasedOnState();
         this.critRecord.operationCode = null;
         this.critRecord.processCode = null;

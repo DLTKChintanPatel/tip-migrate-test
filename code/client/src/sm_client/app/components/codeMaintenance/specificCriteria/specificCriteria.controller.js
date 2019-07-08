@@ -182,21 +182,33 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     openProcessCodeFindForm () {
-        this.findFormTarget = 'main';
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm == 'T') {
+            this.findFormTarget = 'main';
+            angular.element( '#processCodeQuery' ).modal( 'show' );
+            openProcessCodeFindForm( this );
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     openCopyCriteriaProcessCodeFindForm () {
-        this.findFormTarget = 'copyCriteria';
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm == 'T') {
+            this.findFormTarget = 'copyCriteria';
+            angular.element( '#processCodeQuery' ).modal( 'show' );
+            openProcessCodeFindForm( this );
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     openNewHeaderProcessCodeFindForm () {
-        this.findFormTarget = 'newHeader';
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm == 'T') {
+            this.findFormTarget = 'newHeader';
+            angular.element( '#processCodeQuery' ).modal( 'show' );
+            openProcessCodeFindForm( this );
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     processCodeFindFormGridClickOK ( selectedRow ) {

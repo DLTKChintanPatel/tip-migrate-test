@@ -51,7 +51,7 @@
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_LAST_SKIPPED}}">{{vm.vari[0].DATE_LAST_SKIPPED}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" class="form-control" ng-attr-title="{{vm.lastSkipDate}}" ng-model="vm.lastSkipDate" ng-disabled="true">
+                                    <input type="text" class="form-control" ng-attr-title="{{vm.lastSkipDate}}" ng-model="vm.lastSkipDate" ng-disabled="true" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -67,7 +67,7 @@
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_LAST_INSPECTED}}">{{vm.vari[0].DATE_LAST_INSPECTED}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" class="form-control" ng-attr-title="{{vm.lastInspection}}" ng-model="vm.lastInspection"  ng-disabled="true">
+                                    <input type="text" class="form-control" ng-attr-title="{{vm.lastInspection}}" ng-model="vm.lastInspection"  ng-disabled="true" name="none" autocomplete="off">
                                 </div>
                             </div>
                             </fieldset>
@@ -129,7 +129,7 @@
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6">
-                                    <input type="text" class="form-control" ng-model="vm.skipDateMod" ng-disabled="true">
+                                    <input type="text" class="form-control" ng-model="vm.skipDateMod" ng-disabled="true" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -137,7 +137,7 @@
                                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6">
-                                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipWhoMod" ng-disabled="true">
+                                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipWhoMod" ng-disabled="true" name="none" autocomplete="off">
                                 </div>
                             </div>
                             </fieldset>
@@ -159,7 +159,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}">{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
                     <div class="col-md-5 col-sm-2">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipChngReason" ng-change="vm.dataChanged()" ng-disabled="vm.isRiMasterViewOnly()">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipChngReason" ng-change="vm.dataChanged()" ng-disabled="vm.isRiMasterViewOnly()" name="none" autocomplete="off">
                     </div>
                     <!-- <div class="col-md-4 col-sm-2">
                         <button class="btn btn-md btn-default" ng-attr-title="{{vm.vari[0].DATE_CODE_ENTRTY}}">{{ vm.vari[0].DATE_CODE_ENTRTY }}</button>
@@ -198,13 +198,13 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-2">
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{ vm.vari[0].MANUFACTURER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
@@ -212,13 +212,13 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partRevision" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partRevision" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-3">
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{ vm.vari[0].SUPPLIER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
@@ -226,7 +226,7 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-3">
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{ vm.vari[0].REVISION }}</label>
@@ -240,13 +240,13 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-3">
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{ vm.vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipWhoMod" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipWhoMod" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

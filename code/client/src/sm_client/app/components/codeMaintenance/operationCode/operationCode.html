@@ -28,7 +28,7 @@
                 </div>
                 <div class="col-md-4">
                     <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationCode"
-                        class="form-control" readonly>
+                        class="form-control" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-md-7">
                     <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationDesc"
-                        class="form-control" readonly>
+                        class="form-control" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -185,7 +185,7 @@
                         <label>{{ vm.vari[0].OLD_OPERATION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.operationCode">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.operationCode" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -193,7 +193,7 @@
                         <label>{{ vm.vari[0].OLD_DESCRIPTION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.operationDesc">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.currentSelectedOperationRecord.operationDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -212,7 +212,7 @@
                         <label>{{ vm.vari[0].NEW_OPERATION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control uppercase" ng-model="vm.newOperationCode" capitalize="true">
+                        <input type="text" class="form-control uppercase"   ng-model="vm.newOperationCode" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -220,7 +220,7 @@
                         <label>{{ vm.vari[0].NEW_DESCRIPTION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control"  ng-model="vm.newOperationCodeDesc">
+                        <input type="text" class="form-control"  ng-model="vm.newOperationCodeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

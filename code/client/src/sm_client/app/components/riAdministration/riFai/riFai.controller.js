@@ -339,12 +339,13 @@ class RiFaiController extends ComponentController {
         }
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type) {
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownValue": fieldData,
-                "businessUnit":   this.domain.currentRecord.businessUnit,
-                "drilldownType":  type
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.domain.currentRecord.businessUnit,
+                "drilldownType":   type
             };
             showInfoDrilldown(this, caption, params);
         }

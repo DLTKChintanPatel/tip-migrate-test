@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
-                <input type="text" maxlength="4" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || vm.record.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
+                <input type="text" maxlength="4" id="gtStatusCode" ng-disabled="vm.domain.viewOnly || vm.record.status == 'I' || vm.record.businessUnit != vm.userData.businessUnit || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="gtStatusCode" autocomplete="off">
             </div>
         </div>
     </div>
@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()" id="statusDesc"  autocomplete="off"/>
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()" id="statusDesc"  autocomplete="off" name="statusDesc"/>
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
             <div class="col-md-6 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -84,13 +84,13 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly>
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.dateRevised" readonly>
+                    <input type="text" class="form-control" ng-model="vm.record.dateRevised" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>

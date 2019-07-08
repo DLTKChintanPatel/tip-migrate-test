@@ -43,15 +43,15 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.domain.headerData.critCode" ng-readonly="true" capitalize="true"/>
+                        <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.domain.headerData.critCode" ng-readonly="true" capitalize="true" name="commonCriteriaCode" autocomplete="off"/>
                     </div>
                     <!-- <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.critStatus" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.critStatus" ng-readonly="true"  name="none" autocomplete="off"/>
                     </div> -->
                     <div class="col-sm-3 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>

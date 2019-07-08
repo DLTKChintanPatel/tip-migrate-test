@@ -1,4 +1,4 @@
-// LINT_TAG 8E2D4CF904496033E273F93A088203051EE6587223DC4D526F881B75F03BBDBE
+// LINT_TAG 38AA2AEF2E9C25850F24BCA73C421FF0346031969DC2B8CA91165103343415B7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,10 +8,10 @@ import 'angular-sanitize';
 import checkOutTransactionService from './checkOutTransaction.svc';
 import checkOutTransactionDomain from './checkOutTransaction.domain';
 import messageDialogBox from "../../../../messageDialogBox/messageDialogBox";
-// import fromCustomer from "./fromCustomer/fromCustomer";
-// import fromSupplier from "./fromSupplier/fromSupplier";
+import outToCustomer from "./outToCustomer/outToCustomer";
+import outToSupplier from "./outToSupplier/outToSupplier";
 import outByEmployee from "./outByEmployee/outByEmployee";
-// import transferIn from "./transferIn/transferIn";
+import outToTransfer from "./outToTransfer/outToTransfer";
 import treeList from "../../../../treeList/treeList";
 import 'angular-ui-sortable';
 import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
@@ -23,10 +23,10 @@ let checkOutTransaction = angular.module('gtcheckouttransaction', [
     'ui.bootstrap',
     messageDialogBox.name,
     treeList.name,
-    // fromCustomer.name,
-    // fromSupplier.name,
+    outToCustomer.name,
+    outToSupplier.name,
     outByEmployee.name,
-    // transferIn.name,
+    outToTransfer.name,
     loginIdFindForm.name,
     assetNumberFindForm.name,
     maintenanceDetails.name

@@ -42,7 +42,7 @@ class SpecificInstructionListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'subStepOrder',
+                "dataField": 'stepOrderSub',
                 "caption":   lang.SUB_STEP_ORDER
             },
             {

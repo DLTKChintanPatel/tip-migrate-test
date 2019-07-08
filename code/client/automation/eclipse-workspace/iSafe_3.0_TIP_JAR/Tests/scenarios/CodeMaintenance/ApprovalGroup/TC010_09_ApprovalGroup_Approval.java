@@ -136,7 +136,7 @@ public class TC010_09_ApprovalGroup_Approval extends ApplicationKeywords{
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
 		accessControl.checkElementMayPresentInGrid("Ok","Cancel","ncLoginIdRelationWarningModal");
-		verifyRecordIsInserted("Login ID", ncLoginID, "gridListContainer");
+		verifyRecordIsInserted("Login ID", ncLoginID, "gridListCont	ainer");
 		clickOnTab("Approval Group Relation Overview");
 		administration.verifyCheckboxFieldValue("tab_secGrpToNcType","Login ID",ncLoginID,"Applies To NC");
 

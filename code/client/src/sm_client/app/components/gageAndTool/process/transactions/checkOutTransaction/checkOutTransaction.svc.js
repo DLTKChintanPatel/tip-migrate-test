@@ -1,4 +1,4 @@
-// LINT_TAG 14B62B3262CBEDD7D6821D053AE1C73BFD60F61AC3A655CC19384304D6C91CC0
+// LINT_TAG DABE49100D4BB1E22A10B7E0991A7C1B2A2615440D8F726A8C1DFFBAA00DBC90
 'use strict';
 
 class CheckOutTransactionService {
@@ -30,24 +30,32 @@ class CheckOutTransactionService {
         return this.dataService.getTransactionInFromCustomerList(params).then(result => result.data);
     }
 
-    saveGtTransactionInFromSupplier(params) {
-        return this.dataService.saveGtTransactionInFromSupplier(params).then(result => result.data);
+    checkOutTransactionOutToSupplier(params) {
+        return this.dataService.checkOutTransactionOutToSupplier(params).then(result => result.data);
     }
 
-    saveGtTransactionInFromCustomer(params) {
-        return this.dataService.saveGtTransactionInFromCustomer(params).then(result => result.data);
+    checkOutTransactionOutToCustomer(params) {
+        return this.dataService.checkOutTransactionOutToCustomer(params).then(result => result.data);
     }
 
     checkOutTransactionOutByEmployee(params) {
         return this.dataService.checkOutTransactionOutByEmployee(params).then(result => result.data);
     }
 
-    saveGtTransactionInTransferIn(params) {
-        return this.dataService.saveGtTransactionInTransferIn(params).then(result => result.data);
+    checkOutTransactionOutToTransfer(params) {
+        return this.dataService.checkOutTransactionOutToTransfer(params).then(result => result.data);
     }
 
     validatePassword(params) {
         return this.dataService.validatePassword(params).then(result => result.data);
+    }
+
+    getDateOfExpectedReturnForCheckOut(request) {
+        return this.dataService.getDateOfExpectedReturnForCheckOut(request).then(result => result.data);
+    }
+
+    validateAssetNumberWithStatus(request) {
+        return this.dataService.validateAssetNumberWithStatus(request).then(result => result.data);
     }
 
     getPreventDefaultColumns(lang) {

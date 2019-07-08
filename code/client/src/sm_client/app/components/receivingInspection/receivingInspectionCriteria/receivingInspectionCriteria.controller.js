@@ -476,19 +476,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.gridInstance = getGridInstance(this.RICriteriaGridContainer);
             let keys = this.gridInstance.getSelectedRowKeys();
             if (keys.length == 0) {
-                this.domain.currentRICriteriaIndex = this.domain.currentRICriteriaIndex && this.domain.currentRICriteriaIndex > 0 ? this.domain.currentRICriteriaIndex : 0;
+                this.domain.currentRICriteriaIndex = 0;
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                 this.validatedCriteria = false;
-                if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
-                    let params = {
-                        "value":     this.domain.currentSelectedRICriteria.critCode,
-                        "valueSn":   this.domain.currentSelectedRICriteria.riResultPk,
-                        "valueType": "riCriteria"
-                    };
-                    this.validationData = this.domain.currentSelectedRICriteria;
-                    self.checkSkillValidation(params);
-                }
+                // if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
+                //     let params = {
+                //         "value":     this.domain.currentSelectedRICriteria.critCode,
+                //         "valueSn":   this.domain.currentSelectedRICriteria.riResultPk,
+                //         "valueType": "riCriteria"
+                //     };
+                //     this.validationData = this.domain.currentSelectedRICriteria;
+                //     self.checkSkillValidation(params);
+                // }
                 this.loadInspectionData();
             }
             //  else {
@@ -499,7 +499,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
+            if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                 // e.editorOptions.disabled = true;
                 e.cancel = true;
             } else {
@@ -519,6 +519,28 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         }
                     };
                 }
+                e.editorOptions.onKeyDown = (args) => {
+                    $log.info('Got keypress', args);
+                    if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                        // ArrowDown or Enter
+                        args.event.preventDefault();
+                        args.event.stopPropagation();
+                        //args.event.stopImmediatePropagation();
+                        this.$timeout(() => {
+                            e.component.saveEditData().then(() => {
+                                this.$timeout(() => {
+                                    if ((e.row.rowIndex) && (e.row.rowIndex < (e.component.totalCount() - 1))) {
+                                        e.component.selectRowsByIndexes([ e.row.rowIndex + 1 ]);
+                                        e.component.focus(e.component.getCellElement(e.row.rowIndex + 1, e.dataField));
+                                        this.$timeout(() => {
+                                            e.component.editCell(e.row.rowIndex + 1, e.dataField);
+                                        }, 0);
+                                    }
+                                }, 0);
+                            });
+                        }, 0);
+                    }
+                };
                 e.editorOptions.onValueChanged = function (args) {
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                         if (e.dataField == "serialNum") {
@@ -616,6 +638,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             self.checkSkillValidation(params);
                         }
                     }
+                    e.component.selectRows([ e.row.data ], false);
                 };
                 //had issues with focus after grid was updating
                 // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
@@ -624,8 +647,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            self.editingField = true;
             if (this.hasValidationFailed(e.data.critCode, e.data.riResultPk)) {
                 e.cancel = true;
             } else if (e.column.dataField === 'measure') {
@@ -645,30 +666,25 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     e.cancel = true;
                 }
             }
-            this.$timeout(() => {
+            if (e.column.dataField != 'faiComplete') {
                 e.component.selectRows([ e.data ], false);
-            }, 100);
-            if (e.cancel != true) {
-                if (e.component.hasEditData()) {
-                    e.component.saveEditData();
-                }
-                if (!this.hasTriedValidation(e.data.critCode, e.data.riResultPk)) {
-                    if (self.getInspStatus() != 'C') {
-                        let params = {
-                            "value":     e.data.critCode,
-                            "valueSn":   e.data.riResultPk,
-                            "valueType": "riCriteria"
-                        };
-                        this.validationData = e.data;
-                        self.checkSkillValidation(params);
+                if (e.cancel != true) {
+                    if (e.component.hasEditData()) {
+                        e.component.saveEditData();
+                    }
+                    if (!this.hasTriedValidation(e.data.critCode, e.data.riResultPk)) {
+                        if (self.getInspStatus() != 'C') {
+                            let params = {
+                                "value":     e.data.critCode,
+                                "valueSn":   e.data.riResultPk,
+                                "valueType": "riCriteria"
+                            };
+                            this.validationData = e.data;
+                            self.checkSkillValidation(params);
+                        }
                     }
                 }
             }
-            // self.domain.currentSelectedRICriteria = e.data;
-            // self.domain.currentRICriteriaIndex = self.domain.RICriteriaListData.indexOf(e.data);
-            // if(!e.component.getSelectedRowsData().includes(self.domain.currentSelectedRICriteria)) {
-            //     e.component.selectRowsByIndexes(self.domain.currentRICriteriaIndex);
-            // }
         };
 
         gridConfig.onCellClick = (e) => {
@@ -809,6 +825,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
         this.validationMap.set(key, mapEntry);
         if (validation) {
+            getGridInstance(this.RICriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
                 this.validationData.overrideComments = overrideComments;
@@ -1745,7 +1762,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
             });
         } else {
-            self.domain.currentSelectedRICriteria.inspectionImage = this.transparentImage;
+            if ( self.domain.currentSelectedRICriteria ) {
+                self.domain.currentSelectedRICriteria.inspectionImage = this.transparentImage;
+            }
         }
     }
 

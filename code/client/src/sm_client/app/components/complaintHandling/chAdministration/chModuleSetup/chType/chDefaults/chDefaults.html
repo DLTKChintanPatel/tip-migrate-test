@@ -16,7 +16,7 @@
                         <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="6" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltCustomerType" capitalize="true">
+                        <input type="text" maxlength="6" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltCustomerType" capitalize="true" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-3">
                         <select ng-model="vm.domain.currentSelectedRecord.dfltCustomerTypeDesc" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.customerTypesModified()" ng-options="item for item in vm.domain.customerTypesDetails"></select>                        
@@ -51,7 +51,7 @@
                         <label>{{vm.vari[0].MANUFACTURING_SITE}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltManufactureSite" capitalize="true">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltManufactureSite" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openManufacturerFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
                         <label>{{vm.vari[0].DEVICE_TYPE}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceType" capitalize="true">
+                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceType" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -68,7 +68,7 @@
                         <label>{{vm.vari[0].MODEL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltProductModelNum" capitalize="true">
+                        <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltProductModelNum" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -76,7 +76,7 @@
                         <label>{{vm.vari[0].LOT_NUMBER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLotNumber" capitalize="true">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltLotNumber" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>
@@ -100,7 +100,7 @@
                         <label>{{vm.vari[0].DEVICE_SITE_LOCATION}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceSiteLoc" capitalize="true">
+                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.dfltDeviceSiteLoc" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>

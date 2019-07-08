@@ -24,7 +24,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
-                    <input type="text" class="form-control " ng-model="vm.interfaceAgentOptionsData.AdminLoginId" ng-change="vm.valueChanged()"><span
+                    <input type="text" class="form-control " ng-model="vm.interfaceAgentOptionsData.AdminLoginId" ng-change="vm.valueChanged()" name="none" autocomplete="off"><span
                         ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>

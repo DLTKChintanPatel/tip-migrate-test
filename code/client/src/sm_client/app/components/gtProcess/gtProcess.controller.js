@@ -156,6 +156,7 @@ class GtProcessController extends ComponentController {
                     self.domain.gtToolUsageData = data.data.gtToolUsage == null ? [] : data.data.gtToolUsage;
                     self.domain.gtCritRequiredTools = data.data.requiredTools == null ? [] : data.data.requiredTools;
                     this.domain.gtSelectRow.inspStatus = "S";
+                    this.domain.gtSelectRow.gtsn = crit.gtsn;
                     //this.navigateToState('app.gtprocess.gtprocessident');
                     this.navigateToState('app.gtprocess.gtprocesstoolcriteria', null, true);
                 }

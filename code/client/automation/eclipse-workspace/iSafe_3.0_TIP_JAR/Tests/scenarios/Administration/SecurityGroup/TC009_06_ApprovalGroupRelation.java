@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.Setup;
 
 public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 
@@ -43,10 +44,13 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");	
 		administration.enterDatainInputBox("Security Group",securityGroup);
-		administration.enterDatainInputBox("Description",securityGroupDescription);
+		//administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
+		waitTime(5);
 		clickOnTab("Approval Group Relation");
 		administration.verifyTabMayPresent("Approval Group Relation");
+
+		administration.deleteApprovalGroupExistingGridRow("Description","tab_secGrpToApproval", "Delete","Delete Record?","Yes");
 		//WR-V-35484-0130.11
 		testStepInfo("WR-V-35484-0130.11");
 		administration.verifyGridMayPresent("gridListContainer");
@@ -78,13 +82,14 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0140.05");
 		clickOnConfigurationButton("New","tab_secGrpToApproval");
 		administration.verifyNewRowMayInserted("Approval Group");
-
+		accessControl.clickonSaveorCancel("tab_secGrpToApproval", "Cancel");
+		/*
 		//WR-V-35484-0140.06 ----------------------------------------------------------------------
 		testStepInfo("WR-V-35484-0140.06");
 		administration.clickonFindFormIcon("Approval Group");
 		administration.verifyFindFormPresent("findAssigneeModel");
 		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");		
-		clickOnConfigurationButton("QUERY","findAssigneeModel");
+		clickOnConfigurationButton("Query","findAssigneeModel");
 		administration.verifyFindFormData("findAssigneeModel","Appr Grp",approvalGroup);
 
 		//Below two lines check for master and child business unit; this will change based on the current BU + database combination the user is logged into
@@ -95,56 +100,86 @@ public class TC009_06_ApprovalGroupRelation extends ApplicationKeywords{
 		clickOnConfigurationButton("Ok","findAssigneeModel");
 		clickOnConfigurationButton("Save","tab_secGrpToApproval");
 		//-----------------------------------------------------------------------------------------
+		 */
+		clickOnConfigurationButton( "New","tab_secGrpToApproval");
+		administration.clickonRightScopeIcon("Approval Group");
+		clickOnButton("Query");
+		administration.clickOnApprovalGroupFindFormRow("Appr Grp", "PURCH","View Person/Approval Group");
+		clickOnConfigurationButtonViewPersonApprovalGroupPopupPage("findAssigneeQueryResult", "Ok");
+		clickOnConfigurationButton("Save","tab_secGrpToApproval");
 
-
-		//WR-V-35484-0140.12 ----------------------------------------------------------------------
+		//WR-V-35484-0140.12
 		//Below code repeats from .05 and .06 above to try and add the same group a second time in a row (minus the verification steps from that test)
 		testStepInfo("WR-V-35484-0140.12");
-		clickOnConfigurationButton("tab_secGrpToApproval", "New");
-		administration.clickonFindFormIcon("Approval Group");
-		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");
-		clickOnButton("QUERY");
-		//accessControl.clickonConfigurationButton("findAssigneeModel", "QUERY");
-
-		administration.clickOnRow("Appr Grp", approvalGroup);
-		clickOnConfigurationButton("Ok","findAssigneeModel");
-		clickOnConfigurationButton( "Save","tab_secGrpToApproval");
-		//Verify that the warning message displays, then dismiss it:
-		accessControl.verifyModalWindowIsDisplayed();
-		accessControl.verifyModalWindowText("A duplicate Approval Group Relation already exists. Please re-enter.");
-		clickOnButton("Ok");
-		clickOnConfigurationButton("Cancel","tab_secGrpToApproval");
-		//-----------------------------------------------------------------------------------------
+		clickOnConfigurationButton( "New","tab_secGrpToApproval");
+		administration.clickonRightScopeIcon("Approval Group");
+		clickOnButton("Query");
+		int ApprovalGroupIndex = getTableColumnIndex("Table Rows#xpath=//div[@id='findAssigneeQueryResult']", "Table Header#xpath=//div[@class='dx-datagrid-headers']//tr//td","Appr Grp");
+		String nameofapprovalGroup = getandreturnlistValueByIndex("assigneeListGridContainer",ApprovalGroupIndex, 1);
+		administration.clickOnApprovalGroupFindFormRow("Appr Grp", "PURCH","View Person/Approval Group");
+		clickOnConfigurationButtonViewPersonApprovalGroupPopupPage("findAssigneeQueryResult", "Ok");
+		clickOnConfigurationButton("Save","tab_secGrpToApproval");
+		accessControl.verifypopupisDisplayed("A duplicate Approval Group Relation already exists. Please re-enter.");
+		administration.clickOnconformationButton("A duplicate Approval Group Relation already exists. Please re-enter.", "Ok");
+		clickOnConfigurationButton( "Cancel","tab_secGrpToApproval");
 
 		//WR-V-35484-0140.07
 		testStepInfo("WR-V-35484-0140.07");
-		administration.verifyApprovalGroupData("Approval Group", approvalGroup);
-		administration.verifyApprovalGroupData("Description", approvalGroupDescription);
+		administration.verifySecurityGroupApprovalGroupData("Approval Group", "PURCH");
+		administration.verifySecurityGroupApprovalGroupData("Description", "Purchasing");
 
 		//WR-V-35484-0140.08
 		testStepInfo("WR-V-35484-0140.08");
-		administration.clickOnRow("Appr Grp", approvalGroup);
+		administration.clickOnExistingColumn("gridListContainer", "Approval Group", "PURCH");
 		clickOnConfigurationButton("Delete","tab_secGrpToApproval");
-		clickOnButton("Yes");
+		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record?","Yes");
 
 
 		//WR-V-35484-0140.09
 		testStepInfo("WR-V-35484-0140.09");
-		clickOnConfigurationButton( "New","tab_secGrpToApproval");
+		clickOnConfigurationButton("New","tab_secGrpToApproval");
 		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Save");
 		accessControl.buttonIsEnabled("tab_secGrpToApproval", "Cancel");
 		clickOnConfigurationButton("Cancel","tab_secGrpToApproval");
 
 		//WR-V-35484-0140.13
 		testStepInfo("WR-V-35484-0140.13");
-		clickOnConfigurationButton("New","tab_secGrpToApproval");
-		administration.clickonFindFormIcon("Approval Group");
-		administration.clickOnApprovalGroupFindFormRadioButton("Approval Group");
-		clickOnButton("QUERY");
-		administration.verifyFindFormDataNotPresent();
-		clickOnConfigurationButton("Cancel","findAssigneeQueryResult");
-		clickOnConfigurationButton( "Cancel","tab_secGrpToDispCd");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Approval Group");	
+		administration.clickOnInActiveCheckboxtoMakeActive("Active");
+		clickOnButton("Ok");
+		int ApprovalGroupIndex1 = getTableColumnIndex("Table Rows#xpath=//div[@id='tab_identification']", "Table Header#xpath=//div[@class='dx-datagrid-headers']//tr//td","Approval Group");
+		clickTableValueforApprovalGroup(ApprovalGroupIndex1, nameofapprovalGroup);
+		clickOnConfigurationButton("Delete", "pageContent");
+		
 
+		//div[@class='dx-datagrid-headers']/following-sibling::div[1]//td["+columnIndex+"]
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Security Group");	
+		administration.enterDatainInputBox("Security Group",securityGroup);
+		clickOnButton("Ok");
+		waitTime(5);
+		clickOnTab("Approval Group Relation");
+		administration.verifyTabMayPresent("Approval Group Relation");
+		administration.deleteApprovalGroupExistingGridRow("Description","tab_secGrpToApproval", "Delete","Delete Record?","Yes");
+		clickOnConfigurationButton( "New","tab_secGrpToApproval");
+		administration.clickonRightScopeIcon("Approval Group");
+		clickOnButton("Query");
+		checkHeaderValueisPresent("assigneeListGridContainer",ApprovalGroupIndex, nameofapprovalGroup);
+		clickOnConfigurationButtonViewPersonApprovalGroupPopupPage("findAssigneeQueryResult", "Cancel");
+		clickOnConfigurationButton("Cancel", "tab_secGrpToApproval");
+		
+		//administration.clickOnApprovalGroupFindFormRow("Appr Grp", nameofapprovalGroup,"View Person/Approval Group");
+		//clickOnConfigurationButton("Delete", "tab_secGrpToApproval");
+		//Reactivating the Delete Approval group
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Approval Group");	
+		administration.clickOnActiveCheckboxtoMakeInactive("Active");
+		clickOnButton("Ok");
+		int ApprovalGroupIndex2 = getTableColumnIndex("Table Rows#xpath=//div[@id='tab_identification']", "Table Header#xpath=//div[@class='dx-datagrid-headers']//tr//td","Approval Group");
+		clickTableValueforApprovalGroup(ApprovalGroupIndex2, nameofapprovalGroup);
+		clickOnButton("Reactivate");
+		
 
 
 		if(accessControl.testFailure || administration.testFailure) {

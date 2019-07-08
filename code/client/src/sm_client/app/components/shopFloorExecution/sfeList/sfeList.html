@@ -102,7 +102,7 @@
                             <div class="col-sm-6">
                                 {{vm.vari[0].IF_ELAPSED_TIME_IS}}
                                 <select ng-model="condition.operator" ng-options="option.operator as option.name for option in vm.conditionOperatorList"></select>
-                                <input type="text" ng-model="condition.value" style="width:30px;"/> {{vm.vari[0].PERCENT_OF_DURATION}}
+                                <input type="text" ng-model="condition.value" style="width:30px;" name="none" autocomplete="off"/> {{vm.vari[0].PERCENT_OF_DURATION}}
                             </div>
                             <div class="col-sm-1">
                                 <button style="margin-left: 3px;" class="btn btn-default" ng-click="vm.deleteCondition($index)">

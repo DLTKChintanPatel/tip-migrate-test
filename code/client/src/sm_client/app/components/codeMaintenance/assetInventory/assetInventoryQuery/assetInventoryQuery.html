@@ -14,7 +14,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
-                        <input ng-disabled="vm.domain.queryData.toolOptions != 'E'" type="text" class="form-control" ng-model="vm.domain.queryData.outEmployee" capitalize="true"><span ng-click="vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input ng-disabled="vm.domain.queryData.toolOptions != 'E'" type="text" class="form-control" ng-model="vm.domain.queryData.outEmployee" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                             <select ng-disabled="vm.domain.queryData.toolOptions != 'S'" ng-options="item for item in vm.domain.queryData.supplierList" class="form-control" ng-model="vm.domain.queryData.supplier"></select>
                         </div>
                         <div ng-hide="vm.userData.restrictSupplier != null">
-                            <input ng-disabled="vm.domain.queryData.toolOptions != 'S'" type="text" class="form-control" ng-model="vm.domain.queryData.supplier"><span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input ng-disabled="vm.domain.queryData.toolOptions != 'S'" type="text" class="form-control" ng-model="vm.domain.queryData.supplier" name="none" autocomplete="off"><span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                        <input ng-disabled="vm.domain.queryData.toolOptions != 'N'" type="text" class="form-control" ng-model="vm.domain.queryData.stockRoomLocation" capitalize="true"><span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input ng-disabled="vm.domain.queryData.toolOptions != 'N'" type="text" class="form-control" ng-model="vm.domain.queryData.stockRoomLocation" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openStockRoomFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -52,7 +52,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.queryData.itemNumber" capitalize="true"><span ng-click="vm.openAssetNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.domain.queryData.itemNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>

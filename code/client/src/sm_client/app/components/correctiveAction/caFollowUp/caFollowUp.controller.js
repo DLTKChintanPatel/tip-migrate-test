@@ -1,4 +1,4 @@
-// LINT_TAG AD139A57936CE817C9412BCD6A5058D4F1CF0CDA1B55D5C5B2A0B5CE642EB026
+// LINT_TAG D41041ECDC392169D5924322FD7BA3211D286C370316F2CE81FA9ED36DC0B9C7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1058,11 +1058,13 @@ class CaFollowUpController extends CorrectiveActionController {
     saveFollowupAttachments ( attachmentGrp ) {
         this.caRecord.attachGrpFlw = attachmentGrp;
         this.caRecord.isFollowupAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     saveEffectivenessAttachments ( attachmentGrp ) {
         this.caRecord.effectAttachmentGrp = attachmentGrp;
         this.caRecord.isEffectAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     setResetVerified () {
@@ -1292,11 +1294,33 @@ class CaFollowUpController extends CorrectiveActionController {
         }
     }
 
-    cleanup ( eventType ) {
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caRecord = this.caData.caResults = angular.copy( this.caRecordOrig );
+        }
+    }
+
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                if (event) {
+                    //Warn user if leaving without saving
+                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element('#warnOnUnSavedData').modal('show');
+                        break;
+                    }
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();

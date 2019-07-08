@@ -5,7 +5,7 @@
                 <div class="equal-margin-forms">
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}">{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
-                    <input type="text" ng-disabled="true" ng-model="vm.domain.currentEscRecord.auditType">
+                    <input type="text" ng-disabled="true" ng-model="vm.domain.currentEscRecord.auditType" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -24,7 +24,7 @@
                 <div class="equal-margin-forms">
                     <label ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}}</label>&nbsp;
                     <input type="text" ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
-                           ng-model="vm.domain.currentEscRecord.auditStatus">
+                           ng-model="vm.domain.currentEscRecord.auditStatus" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -43,7 +43,7 @@
                 <div class="equal-margin-forms">
                     <label ng-attr-title="{{vm.vari[0].LAST_ESC_ID}}">{{vm.vari[0].LAST_ESC_ID}}</label>&nbsp;
                     <input type="text" class="lowercase" ng-disabled="vm.domain.readOnly" ng-change="vm.domain.markChanged();" maxlength="8"
-                        ng-model="vm.domain.currentEscRecord.lastEscLoginid">
+                        ng-model="vm.domain.currentEscRecord.lastEscLoginid" name="none" autocomplete="off">
                     <button ng-click="vm.openLoginFindForm()" ng-disabled="vm.domain.readOnly"  style="margin-left: -4px;margin-top: -2px;line-height: 1.25;"
                             class="btn btn-sm btn-default">
                         <i class="fa fa-ellipsis-v"></i>

@@ -1,4 +1,4 @@
-// LINT_TAG 4D31DEA931824DC9F3A7B716AF51D9626BBC1BAB0F62D1722BFACEC1CB45F804
+// LINT_TAG 9DC910110367CE2C03D978DB79FDE211CD5269872D6D7D1440C7F57A5199DE9C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class SpecificCriteriaReviewController extends SpecificCriteriaController {
     constructor(specificCriteriaReviewService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('specificCriteriaReview', dataService, specificcriteriadomain,specificCriteriaReviewService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('specificCriteriaReview', dataService, specificcriteriadomain, specificCriteriaReviewService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -33,7 +33,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             }
         });
 
-        $scope.$on('UPDATE_DOMAIN_OBJ', function(event,arg){
+        $scope.$on('UPDATE_DOMAIN_OBJ', function(event, arg) {
             self.updateDomainCritObjectOnTabChange();
         });
 
@@ -41,13 +41,13 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-            self.isDataModified = false
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
+            self.isDataModified = false;
             self.loadDataOnScreen();
         });
 
-        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
-            self.isDataModified = false
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
+            self.isDataModified = false;
             self.specificcriteriadomain.criteriaGridData = [];
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
@@ -56,36 +56,36 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             self.specificcriteriadomain.saveDataDisable = true;
             self.specificcriteriadomain.headerData = {};
             self.loadDataOnScreen();
-         });
+        });
 
-         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+        $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event, arg) {
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
             self.updateHeaderInfo();
-         });
+        });
 
-        this.isDataModified = false
+        this.isDataModified = false;
         // this.readyForApprDisable = false;
         // this.markAsApprDisable = false;
         this.loadDataOnScreen();
 
-        if(this.$state.current.name.includes("workinstruction")){
-            $("#workInstructionIpSpecificCriteria").addClass("active")
+        if (this.$state.current.name.includes("workinstruction")) {
+            $("#workInstructionIpSpecificCriteria").addClass("active");
         }
     }
 
-    loadDataOnScreen(){
+    loadDataOnScreen() {
         let self = this;
         this.dataLoading = true;
         this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy(this.specificcriteriadomain.modifiedCritRecord) : angular.copy(this.specificcriteriadomain.selectedListRow);
-        if(this.critRecord){
+        if (this.critRecord) {
             this.dateApproved = this.dateToFrmtDateDetailed(this.critRecord.dateApproved);
             this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);
-            if(this.critRecord.isReviewTextRevised == 'F'){
+            if (this.critRecord.isReviewTextRevised == 'F') {
                 this.loadReviewCommentMemoText();
-            }
-            else{
-                $("#reviewApprovalComments").html(this.critRecord.reviewText);
+            } else {
+                let reviewApprComments = (this.critRecord.reviewText) ? this.critRecord.reviewText : "";
+                $( "#reviewApprovalComments" ).html( reviewApprComments );
             }
         }
         this.manageScreenAccess();
@@ -94,98 +94,92 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         }, 300 );
     }
 
-    manageScreenAccess(){
+    manageScreenAccess() {
         this.isScreenReadOnly = false;
-        this.specificcriteriadomain.createNewDisable = true
-        this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord? false: true;
-        if(this.specificcriteriadomain.accessType != "E" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)){
+        this.specificcriteriadomain.createNewDisable = true;
+        this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
+        if (this.specificcriteriadomain.accessType != "E" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
-            $('#reviewApprovalComments').attr('contenteditable',!this.isScreenReadOnly);
-            this.specificcriteriadomain.deleteDisable = true
-            if(this.specificcriteriadomain.accessType != "E"){
-                this.specificcriteriadomain.createNewDisable = true
+            $('#reviewApprovalComments').attr('contenteditable', !this.isScreenReadOnly);
+            this.specificcriteriadomain.deleteDisable = true;
+            if (this.specificcriteriadomain.accessType != "E") {
+                this.specificcriteriadomain.createNewDisable = true;
             }
         }
     }
 
-    dataChanged(){
-        if(!this.dataLoading && !this.isScreenReadOnly){
+    dataChanged() {
+        if (!this.dataLoading && !this.isScreenReadOnly) {
             this.isDataModified = true;
             this.dataChangedParentClass();
         }
     }
-    
+
     reviewTextUpdated() {
         this.critRecord.isReviewTextRevised = 'T';
         this.dataChanged();
     }
 
-    loadReviewCommentMemoText(){
+    loadReviewCommentMemoText() {
         var deferred = this.$q.defer();
-            let memoTextReqDto = {
-                "moduleType": "IP",
-                "rStatus": "A",
-                "mtsn": this.critRecord.reviewCommentsMtsn,
-                "businessUnit": this.critRecord.businessUnit
-            };
+        let memoTextReqDto = {
+            "moduleType":   "IP",
+            "rStatus":      "A",
+            "mtsn":         this.critRecord.reviewCommentsMtsn,
+            "businessUnit": this.critRecord.businessUnit
+        };
 
-            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.specificCriteriaReviewService.getMemoText(memoTextReqDto)
-                    .then(data => {
-                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                            this.reviewComment = data.memoHtml;
-                            this.dataLoading = true;
-                            $("#reviewApprovalComments").html(this.reviewComment);
-                            this.critRecord.reviewText = this.reviewComment
-                        }
-                        else{
-                            $("#reviewApprovalComments").html("");
-                        }
-                        this.dataLoading = false;
-                        deferred.resolve();
-                    });
-            }
-            else{
-                $("#reviewApprovalComments").html("");
-                deferred.resolve();
-            }
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            return this.specificCriteriaReviewService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                        this.reviewComment = data.memoHtml;
+                        this.dataLoading = true;
+                        $("#reviewApprovalComments").html(this.reviewComment);
+                        this.critRecord.reviewText = this.reviewComment;
+                    } else {
+                        $("#reviewApprovalComments").html("");
+                    }
+                    this.dataLoading = false;
+                    deferred.resolve();
+                });
+        } else {
+            $("#reviewApprovalComments").html("");
+            deferred.resolve();
+        }
 
         return deferred.promise;
-
     }
 
-    updateDomainCritObjectOnTabChange(){
-        if(this.critRecord){
-            if(this.isDataModified && !this.isScreenReadOnly){
+    updateDomainCritObjectOnTabChange() {
+        if (this.critRecord) {
+            if (this.isDataModified && !this.isScreenReadOnly) {
                 // this.assignBooleanFieldToStringProperty();
                 this.specificcriteriadomain.modifiedCritRecord = this.critRecord;
-            }
-            else{
-                this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord? this.specificcriteriadomain.modifiedCritRecord: null
+            } else {
+                this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord ? this.specificcriteriadomain.modifiedCritRecord : null;
             }
         }
     }
 
-    readyForApproval(){
-        if(!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp()){
-            this.critRecord.completedBy = this.userData.loginId
-            this.critRecord.isCompletedByModified = "T"
+    readyForApproval() {
+        this.critRecord.completedBy = this.userData.loginId;
+        this.critRecord.isCompletedByModified = "T";
+        this.isDataModified = true;
+        this.saveRecord();
+    }
+
+    markAsApproved() {
+        if (!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp()) {
+            this.critRecord.approvedBy = this.userData.loginId;
+            this.critRecord.isApprovedByModified = "T";
             this.isDataModified = true;
             this.saveRecord();
         }
     }
 
-    markAsApproved(){
-        if(!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp()){
-            this.critRecord.approvedBy = this.userData.loginId
-            this.critRecord.isApprovedByModified = "T"
-            this.isDataModified = true;
-            this.saveRecord();
-        }
-    }
-
-    isLoginIdSameAsRevisedBy(){
-        if(this.specificcriteriadomain.ipSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId){
+    isLoginIdSameAsRevisedBy() {
+        if (this.specificcriteriadomain.ipSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId) {
             this.warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
             angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
             return true;
@@ -193,12 +187,12 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         return false;
     }
 
-    isLoginIdApprGrpInIPSetupApprGrp(){
-        if(this.specificcriteriadomain.ipSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.specificcriteriadomain.ipSetup.approvalGroup) == -1)){
+    isLoginIdApprGrpInIPSetupApprGrp() {
+        if (this.specificcriteriadomain.ipSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.specificcriteriadomain.ipSetup.approvalGroup) == -1)) {
             this.warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
             this.warningMessage = this.warningMessage.replace( "%1%", this.specificcriteriadomain.ipSetup.approvalGroup );
             angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
-            return true
+            return true;
         }
         return false;
     }
@@ -214,8 +208,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
-                }
-                else{
+                } else {
                     this.updateDomainCritObjectOnTabChange();
                 }
                 doLogout = false;
@@ -232,8 +225,6 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         }
         return doLogout;
     }
-    
-  
 }
 
 export default SpecificCriteriaReviewController;

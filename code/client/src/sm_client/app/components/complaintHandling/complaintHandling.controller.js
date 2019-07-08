@@ -2432,6 +2432,23 @@ class ComplaintHandlingController extends ComponentController {
             openLinkedNcCreationPrompt( self, params);
         } );
     }
+
+    canClickDone() {
+        if (this.domain.stateToReturn) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    onDoneClick() {
+        if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.$state.go(stateToGo, params);
+            this.domain.stateToReturn = null;
+        }
+    }
 }
 
 export default ComplaintHandlingController;

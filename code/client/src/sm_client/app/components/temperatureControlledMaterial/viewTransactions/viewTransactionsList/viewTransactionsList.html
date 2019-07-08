@@ -281,7 +281,7 @@
                     </tr>
                     <tr>
                         <td colspan="2" class="col-3">{{vm.labelData.receiverDisposition}}</td>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.dateReceiverCompleted)}}</td>
+                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.dateReceiverCompleted)}}</td>
                         <td colspan="2" class="col-3">{{vm.labelData.inspectedBy}}</td>
                     </tr>
                     <tr>
@@ -290,8 +290,8 @@
                         <th colspan="2" class="col-3">{{vm.vari[0].CERT_NUMBER}}</th>
                     </tr>
                     <tr>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.inDate)}}</td>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.outDate)}}</td>
+                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.inDate)}}</td>
+                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.outDate)}}</td>
                         <td colspan="2" class="col-3">{{vm.labelData.certificateNumber}}</td>
                     </tr>
                     <tr>
@@ -301,14 +301,14 @@
                     </tr>
                     <tr>
                         <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.shelfLifeExpirationDate)}}</td>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.roomTemperatureExpirationDate)}}</td>
+                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.roomTemperatureExpirationDate)}}</td>
                         <td colspan="2" class="col-3">{{vm.labelData.preReleaseNumber}}</td>
                     </tr>
                     <tr>
                         <th colspan="6" class="col-1">{{vm.vari[0].EXPIRATION_DATE}}</th>
                     </tr>
                     <tr>
-                        <td colspan="6" class="col-1">{{vm.dateToFrmtDate(vm.labelData.expirationTime)}}</td>
+                        <td colspan="6" class="col-1">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.expirationTime)}}</td>
                     </tr>
                 </table>
             </div>

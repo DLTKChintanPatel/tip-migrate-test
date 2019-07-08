@@ -5,19 +5,19 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}">{{vm.vari[0].DM_CATEGORY}}</label>
-                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.dmCategory" maxlength="8" ng-change="vm.dataModified();">
+                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.dmCategory" maxlength="8" ng-change="vm.dataModified();" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();">
+                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly>
+                        <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

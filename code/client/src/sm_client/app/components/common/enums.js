@@ -627,7 +627,8 @@ class Enums {
             "CANCEL":      "CANCEL",
             "OK":          "Ok",
             "YESNO":       "YesNo",
-            "YESNOCANCEL": "YesNoCancel"
+            "YESNOCANCEL": "YesNoCancel",
+            "OKCANCEL":    "OkCancel"
         };
 
         //Ca Type List
@@ -1008,6 +1009,8 @@ class Enums {
         this.GT_IN_TRANSFER_IN_TREE_LIST_CONTAINER = "gtInTransferInTreeListContainer";
         this.GT_IN_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtInByEmployeeTreeListContainer";
         this.GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER = "gtOutByEmployeeTreeListContainer";
+        this.GT_OUT_TO_SUPPLIER_TREE_LIST_CONTAINER = "gtOutToSupplierTreeListContainer";
+        this.GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER = "gtOutToCustomerTreeListContainer";
 
         this.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer";
         this.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer";
@@ -1123,6 +1126,7 @@ class Enums {
         this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
         this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
+        this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
 
         // Repair Order constants
         this.REPAIR_ORDER_LIST_GRID_CONTAINER = 'repairOrderListGridContainer';
@@ -1143,6 +1147,12 @@ class Enums {
 
         this.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER = "operatinRequiredToolsGridContainer";
         this.OPERATION_REQUIRED_TOOLS_GENERIC_NAME = "operatinRequiredToolsGenericName";
+        // Lower Level BOM constants
+        this.LL_BOM_LIST_GRID_CONTAINER = 'llBomListGridContainer';
+        this.LL_BOM_LIST_GENERIC_NAME = 'llBomListGenericName';
+        this.LL_BOM_DISP_LIST_GRID_CONTAINER = 'llBomDispListGridContainer';
+        this.LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName';
+        this.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER = 'failedRiCompleteInventoryGridContainer';
     }
 }
 

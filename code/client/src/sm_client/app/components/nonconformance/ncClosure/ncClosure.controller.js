@@ -1,4 +1,4 @@
-// LINT_TAG 9FA10A138FACA0DEDB9C0C97721C0274E056D2D239FA8108FA9405C54726F34F
+// LINT_TAG 1EBEE34919EE07E980442330E301A6C6385DC38D99691963F91942B74C91EB3F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -794,6 +794,7 @@ class ncClosureController extends NonconformanceController {
     saveClsCommentsAttachments ( attachmentGrp ) {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.ncLineItem.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     updateClsCommentsText () {
@@ -1373,12 +1374,35 @@ class ncClosureController extends NonconformanceController {
         }
     }
 
-    cleanup ( eventType ) {
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.domain.isNcUpdating = false;
+            this.domain.isNcCreating = false;
+            this.domain.isNcCreateInit = false;
+            this.ncLineItem = this.ncData.nclinesCls[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+            this.$state.go(this.goingToStateWithoutSaving, {});
+        }
+    }
+
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.ncRecord ) {
             switch ( eventType ) {
                 case "stateChange":
+                    if (event) {
+                        //warn user if data is not saved
+                        if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                            angular.element('#warnOnUnSavedData').modal('show');
+                            break;
+                        }
+                    }
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
                     // this.saveData();

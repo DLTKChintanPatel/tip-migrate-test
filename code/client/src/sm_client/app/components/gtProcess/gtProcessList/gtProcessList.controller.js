@@ -54,6 +54,7 @@ class GtProcessListController extends GtProcessController {
         });
 
         this.gtProcessGridConfig = this.getGridConfig(this);
+        this.userData = this.dataService.getUser().getUserData();
 
         $log.info("gtProcessListController userData: ", this.userData);
 

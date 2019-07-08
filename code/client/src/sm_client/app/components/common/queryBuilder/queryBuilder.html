@@ -81,7 +81,7 @@
                     <div class="row" ng-if="!vm.showList">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12': element.width == null}" >
                             <div style="text-align:left;display:inline-block">{{vm.lang.QUERY_NAME}}: </div>
-                            <div style="text-align:left;display:inline-block"><input type="text" maxlength="50" ng-model="vm.newQuery.name"></div>
+                            <div style="text-align:left;display:inline-block"><input type="text" maxlength="50" ng-model="vm.newQuery.name" name="none" autocomplete="off"></div>
                             <div class="pull-right">
                                     <button class="btn btn-md" type="button" ng-click="vm.applyQuery()">{{vm.lang.PREVIEW_QUERY}}</button>
                             </div>

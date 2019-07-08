@@ -1,4 +1,4 @@
-// LINT_TAG 6B73B8C01D46E5EC67BEAC8C4595140720E26EB6827C50F61C9C19EB00FB1257
+// LINT_TAG 5E9EC01A727C8A0A93BF4D49C9F6BE783D061F75474BA25CAB76159EE6EBEDBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -89,7 +89,10 @@ class DataSegmentController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedDataSegment = record;
-        this.domain.elementType = record.elementType;
+        let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        let segmentType = segmentTypeList.find( x => x.id === record.elementType );
+        this.domain.elementType = segmentType ? segmentType.name : record.elementType;
+        //this.domain.elementType = record.elementType;
         this.domain.label = record.label;
         this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
     }

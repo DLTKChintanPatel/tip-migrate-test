@@ -67,7 +67,7 @@
                             <label for="AlternatePart">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.findForm.partNumber" capitalize="true"><span ng-click="vm.queryPartNumber()" ng-if="vm.userData.consolidatedSecurityGroup.itarAllowFindPartForm === 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
+                            <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.findForm.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryPartNumber()" ng-if="vm.userData.consolidatedSecurityGroup.itarAllowFindPartForm === 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -86,7 +86,7 @@
                             <label for="AlternatePart">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" capitalize="true"/>
+                            <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="supplierMRUList">
                                 <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
                             </datalist>
@@ -97,7 +97,7 @@
                             <label for="AlternatePart">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="supplierPartNumberMRUList" ng-model="vm.findForm.supplierPartNumber" capitalize="true"/>
+                            <input type="text" class="form-control input-sm " list="supplierPartNumberMRUList" ng-model="vm.findForm.supplierPartNumber" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="supplierPartNumberMRUList">
                                 <option ng-repeat="supplierPartNumberMRUData in vm.supplierPartNumberMRUValues" value="{{supplierPartNumberMRUData}}"></option>
                             </datalist>
@@ -108,7 +108,7 @@
                             <label for="AlternatePart">{{vm.vari[0].SUPPLIER_PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="supplierPartRevisionMRUList" ng-model="vm.findForm.supplierPartRevision" capitalize="true"/>
+                            <input type="text" class="form-control input-sm " list="supplierPartRevisionMRUList" ng-model="vm.findForm.supplierPartRevision" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="supplierPartRevisionMRUList">
                                 <option ng-repeat="supplierPartRevisionMRUData in vm.supplierPartRevisionMRUValues" value="{{supplierPartRevisionMRUData}}"></option>
                             </datalist>
@@ -119,7 +119,7 @@
                             <label for="AlternatePart">{{vm.vari[0].MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="manufacturerMRUList" ng-model="vm.findForm.manufacturer" capitalize="true"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
+                            <input type="text" class="form-control input-sm " list="manufacturerMRUList" ng-model="vm.findForm.manufacturer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                             <datalist id="manufacturerMRUList">
                                 <option ng-repeat="manufacturerMRUData in vm.manufacturerMRUValues" value="{{manufacturerMRUData}}"></option>
                             </datalist>
@@ -130,7 +130,7 @@
                             <label for="AlternatePart">{{vm.vari[0].MANUFACTURER_PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="manufacturerPartNumberMRUList" ng-model="vm.findForm.manufacturerPartNumber" capitalize="true"/>
+                            <input type="text" class="form-control input-sm " list="manufacturerPartNumberMRUList" ng-model="vm.findForm.manufacturerPartNumber" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="manufacturerPartNumberMRUList">
                                 <option ng-repeat="manufacturerPartNumberMRUData in vm.manufacturerPartNumberMRUValues" value="{{manufacturerPartNumberMRUData}}"></option>
                             </datalist>
@@ -141,7 +141,7 @@
                             <label for="AlternatePart">{{vm.vari[0].MANUFACTURER_PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-8 text-right">
-                            <input type="text" class="form-control input-sm " list="manufacturerPartRevisionMRUList" ng-model="vm.findForm.manufacturerPartRevision" capitalize="true"/>
+                            <input type="text" class="form-control input-sm " list="manufacturerPartRevisionMRUList" ng-model="vm.findForm.manufacturerPartRevision" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="manufacturerPartRevisionMRUList">
                                 <option ng-repeat="manufacturerPartRevisionMRUData in vm.manufacturerPartRevisionMRUValues" value="{{manufacturerPartRevisionMRUData}}"></option>
                             </datalist>
@@ -156,7 +156,7 @@
                                     <label for="AlternatePart">{{vm.vari[0].PART_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control input-sm" ng-model="vm.alternatePartRowData.partNumber" readonly/>
+                                    <input type="text" class="form-control input-sm" ng-model="vm.alternatePartRowData.partNumber" readonly name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row">
@@ -164,7 +164,7 @@
                                     <label for="AlternatePart">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control input-sm" ng-model="vm.alternatePartRowData.supplierPartNumber" readonly/>
+                                    <input type="text" class="form-control input-sm" ng-model="vm.alternatePartRowData.supplierPartNumber" readonly name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row">
@@ -172,7 +172,7 @@
                                     <label for="AlternatePart">{{vm.vari[0].MANUFACTURER_PART_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control input-sm" ng-model="vm.alternatePartRowData.mfgPartNumber" readonly/>
+                                    <input type="text" class="form-control input-sm" ng-model="vm.alternatePartRowData.mfgPartNumber" readonly name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>

@@ -9,7 +9,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>    
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dbType" ng-disabled="true">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dbType" ng-disabled="true" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -17,7 +17,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATABASE_UPDATE_REVISION}}">{{vm.vari[0].DATABASE_UPDATE_REVISION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbUpdateRev}}" ng-model="vm.domain.currentSelectedRecord.dbUpdateRev" readonly>
+                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbUpdateRev}}" ng-model="vm.domain.currentSelectedRecord.dbUpdateRev" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -25,7 +25,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATABASE_VERSION}}">{{vm.vari[0].DATABASE_VERSION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbVersionInfo}}"  ng-model="vm.domain.currentSelectedRecord.dbVersionInfo" readonly>
+                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbVersionInfo}}"  ng-model="vm.domain.currentSelectedRecord.dbVersionInfo" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -57,7 +57,7 @@
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess">
                                 </div>
                                 <div class="col-md-10 col-sm-10" ng-if="vm.domain.currentSelectedRecord.restrictAccess == 'T'">
-                                    <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId">
+                                    <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         ng-click="!vm.domain.viewOnly && vm.openLoginIdForm()"><i class="fa fa-ellipsis-v" /></span>
                                 </div>
@@ -69,7 +69,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ORGANIZATION_NAME}}">{{vm.vari[0].ORGANIZATION_NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.organizationName">
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.organizationName" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -88,7 +88,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGOUT_AFTER_SOME_TIME}}">{{vm.vari[0].LOGOUT_AFTER_SOME_TIME}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserTime">
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserTime" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -96,7 +96,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}">{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserNotify">
+                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserNotify" name="none" autocomplete="off">
                         </div>
                     </div>
                 </fieldset>

@@ -24,6 +24,12 @@
                                 {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                             </label>
                         </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.auditManagement.alwCreateSchedAudit"></div>
+                                {{vm.vari[0].ALLOW_USER_TO_CREATE_AND_SCHEDULE_AUDITS}}
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
 

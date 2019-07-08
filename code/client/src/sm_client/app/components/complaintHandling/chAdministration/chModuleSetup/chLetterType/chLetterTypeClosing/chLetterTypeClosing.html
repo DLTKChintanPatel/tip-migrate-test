@@ -10,7 +10,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.complimentaryClose"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()" maxlength='60' />
+                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -23,7 +23,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].AUTHOR}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.author" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='40' />
+                        ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -36,7 +36,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].AUTHORS_TITLE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.authorTitle" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='60' />
+                        ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>

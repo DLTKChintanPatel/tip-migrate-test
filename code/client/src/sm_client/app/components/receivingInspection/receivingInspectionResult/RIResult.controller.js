@@ -15,6 +15,7 @@ import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/R
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import moment from 'moment';
 
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
@@ -39,6 +40,7 @@ class RIResultController extends ReceivingInspectionController {
 
         this.quantities = {};
         this.previousQuantity = {};
+        this.inventoryGridContainer = this.enums.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
         this.faiPartTypes = [ {
             "id":   'D',
             "name": this.vari[0].DETAIL
@@ -703,14 +705,50 @@ class RIResultController extends ReceivingInspectionController {
             }
             params.faTransList = this.riFaTrans;
         }
-        this.receivingInspectionService.saveRiResult(params).then(data=> {
-            if (data.message) {
-                this.handleValidationErrors(data.message, fai);
-            } else {
-                this.domain.setFlagChange(false);
-                this.scope.$broadcast('RELOAD_RI_RESULT');
-            }
+        let promiseValidation ;
+        if (params.completeInspection == true) {
+            promiseValidation = this.validateInspectionCompleteForInventoryList(params);
+        } else {
+            promiseValidation = new Promise(res => {
+                res();
+            });
+        }
+        promiseValidation.then(() => {
+            this.receivingInspectionService.saveRiResult(params).then(data => {
+                if (data.message) {
+                    this.handleValidationErrors(data.message, fai);
+                } else {
+                    this.domain.setFlagChange(false);
+                    this.scope.$broadcast('RELOAD_RI_RESULT');
+                }
+            });
+        }).catch(err => {
         });
+    }
+
+    validateInspectionCompleteForInventoryList(params) {
+        return new Promise((resolve, reject) => {
+            this.receivingInspectionService.validateInspectionCompleteForInventoryList(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.inventoryGridConfig = this.getInventoryGridConfig();
+                    this.inventoryGridData = data.inventoryList;
+                    angular.element('#failedInventory').modal('show');
+                    params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
+                    params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
+                    reject();
+                } else {
+                    resolve();
+                }
+            });
+        });
+    }
+
+    getInventoryGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.height = 300;
+        gridConfig.columns = this.receivingInspectionService.getRiInventoryGridColumns(this.vari[0]);
+        return gridConfig;
     }
 
     openRiNcHistoryModal() {

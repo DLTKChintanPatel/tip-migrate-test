@@ -1,10 +1,13 @@
 // LINT_TAG AB5576E71E567E5804EBD39C0C68599B8BE5AF2577BCAB07625A789AFEB50D05
 export const protocol = 'ws';
-export const baseURL = 'localhost:8080/TipQAWeb/connect';
+// export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
 
 export class NotificationService {
     constructor() {
+        let host = window.location.host;
+        host = host == 'localhost:3000' ? 'localhost:8080' : host;
+        let baseURL = host + '/TipQAWeb/connect';
         const s = new WebSocket(`${protocol}://${baseURL}`);
         s.onerror = () =>         {
             this.connect();

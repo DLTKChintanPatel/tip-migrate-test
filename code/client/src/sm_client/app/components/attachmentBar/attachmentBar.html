@@ -103,7 +103,7 @@
             <h4 class="modal-title">{{modalHeader}}</h4>
         </div>
         <div class="modal-body">
-            {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput" />
+            {{modalMessage}}<input type="text" class="form-control " ng-model="modalInput"  name="none" autocomplete="off"/>
         </div>
         <div class="modal-footer">
             <button class="btn btn-primary" type="button" ng-click="ok()">{{modalOkText}}</button>
@@ -138,7 +138,7 @@
           <label ng-show="state.showImage || state.showVideo">{{modalCapturedText}}</label>
           <canvas id="imageCanvas" width="320" height="240" ng-show="state.showImage"></canvas>
           <video id="recordVideo" width="320" height="240" autoplay controls ng-show="state.showVideo"></video>
-          <label>{{modalMessage}}</label><input type="text" class="form-control " ng-model="modalInput" />
+          <label>{{modalMessage}}</label><input type="text" class="form-control " ng-model="modalInput"  name="none" autocomplete="off"/>
         </div>
         <div class="modal-footer">
           <button class="btn btn-primary" ng-attr-title="{{modalRecordVideoText}}" type="button" id="startRecord" ng-show="!state.recording" ng-click="startRecord()"><i class="glyphicon glyphicon-record"></i></button>

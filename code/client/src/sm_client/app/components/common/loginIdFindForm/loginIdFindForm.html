@@ -32,7 +32,7 @@
                             <label >{{vm.vari[0].LOGIN_ID}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.loginId" tolowercase="true"/>
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.loginId" tolowercase="true" name="none" autocomplete="off"/>
                         </div>
                     </div> 
                     <div class="row">
@@ -40,7 +40,7 @@
                             <label >{{vm.vari[0].FIRST_NAME}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.firstName" />
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.firstName"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
@@ -48,7 +48,7 @@
                             <label >{{vm.vari[0].LAST_NAME}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.lastName" />
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.lastName"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
@@ -56,7 +56,7 @@
                             <label >{{vm.vari[0].INSPECTION_STAMP}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.inspectionStamp" />
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.inspectionStamp"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
@@ -64,7 +64,7 @@
                             <label >{{vm.vari[0].COUNTRY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.countryCode" capitalize="true"/>
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.countryCode" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
@@ -72,7 +72,7 @@
                             <label >{{vm.vari[0].SUPERVISOR}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.supervisor" />
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.supervisor"  name="none" autocomplete="off"/>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownSupervisor()">
                                 <i class="glyphicon glyphicon-info-sign" />
                             </span>
@@ -83,7 +83,7 @@
                             <label >{{vm.vari[0].SECURITY_GROUP}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.securityGroup" capitalize="true"/>
+                            <input type="text" class="form-control input-sm" ng-model="vm.findForm.securityGroup" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>  
                 </div>

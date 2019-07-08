@@ -32,7 +32,7 @@
                                 <label for="CauseCode">{{vm.vari[0].CAUSE_CODE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " list="causeCodeMRUList" ng-model="vm.findForm.causeCode" />
+                                <input type="text" class="form-control input-sm " list="causeCodeMRUList" ng-model="vm.findForm.causeCode"  name="none" autocomplete="off"/>
                                 <datalist id="causeCodeMRUList">
                                     <option ng-repeat="mruData in vm.causeCodeMRUValues" value="{{mruData}}"></option>
                                 </datalist>
@@ -43,7 +43,7 @@
                                 <label for="CauseCode">{{vm.vari[0].DESCRIPTION}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.description"  name="none" autocomplete="off"/>
                             </div>
                         </div>         
                     </div>

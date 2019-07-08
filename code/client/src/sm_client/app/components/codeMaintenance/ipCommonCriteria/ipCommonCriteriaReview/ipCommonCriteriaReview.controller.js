@@ -1,4 +1,4 @@
-// LINT_TAG 8B2037A97C17AA6590F9C87D720DD3B12B69005ED3A491A9FCEED7009F96F4CB
+// LINT_TAG 87ABC716C2C31D502A0A1DAE33FEF34446390F8A14FA2339B6F9D0CD8CFDD2D0
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -59,10 +59,12 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         if ( this.critRecord ) {
             this.dateApproved = this.dateToFrmtDateDetailed(this.critRecord.dateApproved);
             this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);
+
             if ( this.critRecord.isReviewTextRevised == 'F' ) {
                 this.loadReviewCommentMemoText();
             } else {
-                $( "#reviewApprovalComments" ).html( this.critRecord.reviewText );
+                let reviewApprComments = (this.critRecord.reviewText) ? this.critRecord.reviewText : "";
+                $( "#reviewApprovalComments" ).html( reviewApprComments );
             }
         }
         this.manageScreenAccess();
@@ -141,12 +143,10 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
     }
 
     readyForApproval () {
-        if ( !this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp() ) {
-            this.critRecord.completedBy = this.userData.loginId;
-            this.critRecord.isCompletedByModified = "T";
-            this.isDataModified = true;
-            this.saveRecord();
-        }
+        this.critRecord.completedBy = this.userData.loginId;
+        this.critRecord.isCompletedByModified = "T";
+        this.isDataModified = true;
+        this.saveRecord();
     }
 
     markAsApproved () {

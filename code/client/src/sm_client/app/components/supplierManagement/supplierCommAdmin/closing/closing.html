@@ -10,7 +10,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCompClose == 'F'" class="form-control input-sm" id="compClose" ng-model="vm.closingService.commAdminData.compClose" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCompClose == 'F'" class="form-control input-sm" id="compClose" ng-model="vm.closingService.commAdminData.compClose" ng-change="vm.updateField()" name="compClose" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
@@ -22,7 +22,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthor == 'F'" class="form-control input-sm" id="author" ng-model="vm.closingService.commAdminData.author" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthor == 'F'" class="form-control input-sm" id="author" ng-model="vm.closingService.commAdminData.author" ng-change="vm.updateField()" name="author" autocomplete="off">
                 </div>
             </div>
     
@@ -35,7 +35,7 @@
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthTitle == 'F'" class="form-control input-sm" id="authorTitle" ng-model="vm.closingService.commAdminData.authTitle" ng-change="vm.updateField()">
+                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthTitle == 'F'" class="form-control input-sm" id="authorTitle" ng-model="vm.closingService.commAdminData.authTitle" ng-change="vm.updateField()" name="authorTitle" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">

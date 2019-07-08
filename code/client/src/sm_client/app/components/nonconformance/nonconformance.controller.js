@@ -1,4 +1,4 @@
-// LINT_TAG 4648CDD849D7770503528347776C81E7DCDF06DA90F6623F58D94233965CD523
+// LINT_TAG 260FD8D85BBE706DCC8372DD9F4CD3BC4AED510AB6A6F5E21D03DE31AE3CBB26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -75,7 +75,7 @@ class NonconformanceController extends ComponentController {
         this.domain.isNcCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
 
-        this.setReassignButton();
+        // this.setReassignButton();
         this.splitGridContainer = 'splitGridContainer';
         this.splitLetterContainer = 'splitLetterContainer';
         let self = this;
@@ -137,10 +137,14 @@ class NonconformanceController extends ComponentController {
 
     setReassignButton() {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
-            this.Scope.name.indexOf('nclist') == -1 &&
-            this.domain.getSelectedListRow() &&
-            this.domain.getSelectedListRow().isNcViewOnly == false &&
-            this.domain.getSelectedListRow().ncStatus != 'CLS');
+            this.domain.getNcData() &&
+            this.domain.getNcData().ncRecord &&
+            this.domain.getNcData().ncRecord.ncStatus != 'CLS');
+        // this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
+        //     this.Scope.name.indexOf('nclist') == -1 &&
+        //     this.domain.getSelectedListRow() &&
+        //     this.domain.getSelectedListRow().isNcViewOnly == false &&
+        //     this.domain.getSelectedListRow().ncStatus != 'CLS');
     }
 
     getPwadmin() {
@@ -540,11 +544,11 @@ class NonconformanceController extends ComponentController {
     }
 
     saveData() {
-        this.scope.$broadcast('NC_RECORD_SAVE');
+        this.ncscope.$broadcast('NC_RECORD_SAVE');
     }
 
     process() {
-        this.scope.$broadcast('NC_RECORD_PROCESS');
+        this.ncscope.$broadcast('NC_RECORD_PROCESS');
     }
 
     childNcCreationDone() {
@@ -555,7 +559,7 @@ class NonconformanceController extends ComponentController {
     setRecord(record, scope) {
         if (record) {
             this.domain.setSelectedListRow(record);
-            this.setReassignButton();
+            // this.setReassignButton();
 
             let request = {
                 "loginId":        this.userData.loginId,
@@ -733,20 +737,36 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "ncsn":          ncRecord.ncsn,
                 "businessUnit":  ncRecord.businessUnit,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "siteCode":      ncRecord.siteCode,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncType":        ncRecord.ncType,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "manufacturer":  ncRecord.manufacturer,
+                "ncContract":    ncRecord.ncContract,
                 "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncPo":          ncRecord.ncPo,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode": ncRecord.ncFactoryCode,
                 "ncLn":          ncRecord.ncLn,
+                "ncLocation":    ncRecord.ncLocation,
+                "ncLotQty":      ncRecord.ncLotQty,
+                "ncNumber":      ncRecord.ncnumber,
+                "ncPartNumber":  ncRecord.ncPn,
+                "ncPnRev":       ncRecord.ncPnRev,
+                "ncPo":          ncRecord.ncPo,
+                "ncProject":     ncRecord.ncProject,
+                "ncQtyNc":       ncRecord.ncQtyNc,
+                "ncRev":         ncRecord.ncRev,
+                "ncStatus":      ncRecord.ncStatus,
+                "ncSummary":     ncRecord.ncSummary,
+                "ncSupplier":    ncRecord.ncSupplier,
+                "ncType":        ncRecord.ncType,
+                "ncTypeRev":     ncRecord.ncTypeRev,
+                "ncWhoResp":     ncRecord.ncWhoResp,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
+                "workCenter":    ncRecord.workCenter,
+                "workOrder":     ncRecord.workOrder,
+                "ncsn":          ncRecord.ncsn,
                 "releaseNum":    ncRecord.releaseNum,
+                "siteCode":      ncRecord.siteCode,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
@@ -764,20 +784,36 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "ncsn":          ncRecord.ncsn,
                 "businessUnit":  ncRecord.businessUnit,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "siteCode":      ncRecord.siteCode,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncType":        ncRecord.ncType,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "manufacturer":  ncRecord.manufacturer,
+                "ncContract":    ncRecord.ncContract,
                 "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncPo":          ncRecord.ncPo,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode": ncRecord.ncFactoryCode,
                 "ncLn":          ncRecord.ncLn,
+                "ncLocation":    ncRecord.ncLocation,
+                "ncLotQty":      ncRecord.ncLotQty,
+                "ncNumber":      ncRecord.ncnumber,
+                "ncPartNumber":  ncRecord.ncPn,
+                "ncPnRev":       ncRecord.ncPnRev,
+                "ncPo":          ncRecord.ncPo,
+                "ncProject":     ncRecord.ncProject,
+                "ncQtyNc":       ncRecord.ncQtyNc,
+                "ncRev":         ncRecord.ncRev,
+                "ncStatus":      ncRecord.ncStatus,
+                "ncSummary":     ncRecord.ncSummary,
+                "ncSupplier":    ncRecord.ncSupplier,
+                "ncType":        ncRecord.ncType,
+                "ncTypeRev":     ncRecord.ncTypeRev,
+                "ncWhoResp":     ncRecord.ncWhoResp,
+                "operationCode": ncRecord.operationCode,
+                "stepOrder":     ncRecord.stepOrder,
+                "stepOrderSub":  ncRecord.stepOrderSub,
+                "workCenter":    ncRecord.workCenter,
+                "workOrder":     ncRecord.workOrder,
+                "ncsn":          ncRecord.ncsn,
                 "releaseNum":    ncRecord.releaseNum,
+                "siteCode":      ncRecord.siteCode,
                 "isNcViewOnly":  false
             };
             let ncList = this.domain.getNcList();
@@ -1161,21 +1197,65 @@ class NonconformanceController extends ComponentController {
     ncSplitBySerial(selected) {
         $log.info("ncSplitBySerial ", this.splitToSingle);
         $log.info("selected: ", selected);
+        this.ncTraceableSplit(selected);
     }
 
     ncSplitByLot(selected) {
         $log.info("ncSplitByLot ", this.splitToSingle);
         $log.info("selected: ", selected);
+        this.ncTraceableSplit(selected);
+    }
+
+    ncTraceableSplit(selected) {
+        let params = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        params.splitToSingle = this.splitToSingle;
+        params.splitList = selected;
+        let self = this;
+        this.splitNcTraceable(params).then(data => {
+            $log.info("splitNcTraceable result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.setNcData(data);
+                self.setHeaderInfo(data.ncRecord, this.ncscope);
+                self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                self.splitByChoices();
+                self.letterLists = null;
+            }
+        });
     }
 
     ncLetterSplitClickOK() {
         let grid = getGridInstance(this.splitLetterContainer);
         let selected = grid.getSelectedRowsData();
         $log.info("ncLetterSplitClickOK: ", selected);
-        // validate
 
-        // validations passed
         angular.element("#splitLetterChoose").modal('hide');
+        // show NEW message
+        let warningMessage = this.vari[0].SPLIT_NC_REVERSED_TO_NEW;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // params
+        let params = {};
+        params.ncsn = this.domain.selectedListRow.ncsn;
+        params.businessUnit = this.userData.businessUnit;
+        params.splitList = selected;
+        let self = this;
+        this.splitNcLetter(params).then(data => {
+            $log.info("splitNcLetter result: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.setNcData(data);
+                self.setHeaderInfo(data.ncRecord, self.Scope);
+                self.ncscope.$broadcast('NC_RECORD_CHANGED');
+                self.splitByChoices();
+                self.letterLists = null;
+            }
+        });
     }
 
     ncDataWasSaved() {
@@ -1543,7 +1623,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult")))) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;
@@ -1555,6 +1635,11 @@ class NonconformanceController extends ComponentController {
             let params = {};
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
+        } else if (this.domain.stateToReturn) {
+            let params = {};
+            let stateToGo = this.domain.stateToReturn;
+            this.$state.go(stateToGo, params);
+            this.domain.stateToReturn = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
@@ -2082,7 +2167,7 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessNc').modal('show');
             } else {
-                this.scope.$broadcast('NC_MODIFY_KEY_DATA_UPDATED');
+                this.ncscope.$broadcast('NC_MODIFY_KEY_DATA_UPDATED');
                 angular.element('#modifyKeyDataModal').modal('hide');
             }
         });
@@ -2182,6 +2267,7 @@ class NonconformanceController extends ComponentController {
         }
         elementToView.dataSourceName = 'customElementData';
         elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -2935,9 +3021,7 @@ class NonconformanceController extends ComponentController {
     emptyLetterCheck(selected) {
         let message = null;
         //
-        if (!this.letterLists) {
-            this.getLetterLists();
-        }
+        this.getLetterLists();
         let tsn = null;
         let letter = null;
         let reduceLists = angular.copy(this.letterLists);
@@ -2984,6 +3068,14 @@ class NonconformanceController extends ComponentController {
             message = message.replace("%2%", letter);
         }
         return message;
+    }
+
+    splitNcTraceable(request) {
+        return this.dataService.splitNcTraceable( request ).then( result => result.data );
+    }
+
+    splitNcLetter(request) {
+        return this.dataService.splitNcLetter( request ).then( result => result.data );
     }
 }
 

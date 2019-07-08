@@ -150,7 +150,7 @@ class OperationCodeListController extends OperationCodeController {
                             self_.domain.currentOperationCodeGridResults = items;
                             if (!self_.domain.firstLoad) {
                                 self_.domain.currentRecordIndex = 0;
-                                self_.setRecord((self.domain.currentOperationCodeGridResults[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.setRecord(( self.domain.currentOperationCodeGridResults[self_.domain.currentRecordIndex]), self.parentScope);
                                 self_.changeSelectedRow();
                             } else {
                                 self_.domain.firstLoad = false;

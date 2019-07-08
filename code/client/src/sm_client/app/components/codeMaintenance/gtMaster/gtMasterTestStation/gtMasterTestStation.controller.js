@@ -1,4 +1,4 @@
-// LINT_TAG 8F656D631F6C367EEA73BA33F76E93993191F5C2375DF44B6A744B6735DBD4FE
+// LINT_TAG 7C51147F49EE544CF23B6ACBE094F8F295564F1C7F98222450F1C57D198F755E
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -34,53 +34,82 @@ class GTMasterTestStationController extends GTMasterController {
         if (self.domain.currentSelectedRecord) {
             self.getMasterTestStation();
         } else {
-            this.useAsTestStation = false;
-            this.isUseAsTestStation = false;
+            // this.isUseAsTestStation = false;
         }
 
-        $scope.$on('RECORD_CHANGED', function () {
-            self.getMasterTestStation();
+        if (!this.domain.gtMaster) {
+            if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+                this.domain.gtMaster = angular.copy(this.domain.currentSelectedRecord);
+            } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
+                this.domain.gtMaster = {};
+            } else if (this.domain.currentSelectedRecord && (this.domain.recordEdited == true || this.domain.newRecord == true)) {
+                //Do nothing
+            }
+        }
+
+        $scope.$on( 'SAVE_DATA', function ( ) {
+            self.saveGtMasterDataToDb();
+        } );
+        $scope.$on( 'CANCEL_DATA', function ( ) {
+            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
         });
-        $scope.$on('DELETE_DATA', function () {
-            // self.updateGridRow();
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.getMasterTestStation();
+        } );
+        $scope.$on('LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('RECORD_CHANGED', function () {
+            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.getMasterTestStation();
         });
     }
 
+    dataModified() {
+        if (this.domain.currentSelectedRecord.toolNum) {
+            this.domain.recordIsEdited();
+        }
+    }
+
     disSaveCancleBtn() {
-        if (!this.isUseAsTestStation && !this.relationDataEdited) {
+        if (!this.relationDataEdited) {
             return true;
         }
     }
 
     getMasterTestStation() {
-        let params = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.getgtMasterTestStation(params)
-            .then(data=>{
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessGTTestStation').modal('show');
-                } else {
-                    this.domain.testStationData = data.gtTstStationList;
-                    this.gtMasterTestStationListGridData = this.domain.testStationData;
-                    if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
-                        this.useAsTestStation = true;
-                        this.isUseAsTestStation = true;
-                        this.relationDataEdited = false;
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            let params = {
+                "toolNum":      this.domain.currentSelectedRecord.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.getgtMasterTestStation(params)
+                .then(data=>{
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular.element('#warningMessGTTestStation').modal('show');
+                    } else {
+                        this.domain.testStationData = data.gtTstStationList;
+                        this.gtMasterTestStationListGridData = this.domain.testStationData;
+                        if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
+                            this.useAsTestStation = true;
+                            // this.isUseAsTestStation = true;
+                            this.relationDataEdited = false;
+                        }
                     }
-                }
-            });
-    }
-
-    checkBoxToggled() {
-        if (this.useAsTestStation) {
-            this.useAsTestStation = false;
-        } else {
-            this.useAsTestStation = true;
+                });
         }
     }
+
+    // checkBoxToggled() {
+    //     if (this.useAsTestStation) {
+    //         this.useAsTestStation = false;
+    //     } else {
+    //         this.useAsTestStation = true;
+    //     }
+    // }
 
     getgtMasterTestStation(req) {
         return this.dataService.getgtMasterTestStation(req).then(result=>result.data);

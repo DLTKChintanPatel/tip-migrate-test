@@ -77,7 +77,7 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].SR_CATEGORY}}</label>
-                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()">
+                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off">
                         </div>
                         <div class="row ">
                         <div class="col-xs-12">
@@ -104,26 +104,26 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()" name="none" autocomplete="off">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" ng-change="vm.updateField()">
+                                    <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryRevisionBy" ng-change="vm.updateField()" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.srCategoryRevisionBy, vm.vari[0].REVISION_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                 </div>
                             </div>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()">
+                            <input type="text" class="form-control" ng-readonly="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()" name="none" autocomplete="off">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()">
+                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact1, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                 </div>
                             </div>
@@ -132,7 +132,7 @@
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT2}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT2}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()">
+                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact2, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                 </div>
                             </div>
@@ -290,7 +290,7 @@
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px">{{vm.vari[0].CA_STATUS_RATE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()">
+                        <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()" name="none" autocomplete="off">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
@@ -329,7 +329,7 @@
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label ng-attr-title="{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px">{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
-                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row">
@@ -625,11 +625,11 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
-                        <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8">
+                        <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:400px;" ng-attr-title="{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.alertRatingPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" class="form-control" ng-model="vm.alertRatingPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                     </div>
                     <div style="margin: 25px 0">
                         <select ng-model="vm.alertUseRate" ng-options="key as value for (key, value) in vm.alertUseRateOptions" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
@@ -675,7 +675,7 @@
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" ng-attr-title="{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}">{{vm.vari[0].ALLOW_RECEIVERS_WITH_PURCHASE_TYPE}}</label>
-                                    <input type="text" ng-model="vm.poPurchaseTypes" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                    <input type="text" ng-model="vm.poPurchaseTypes" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row">
@@ -784,7 +784,7 @@
                     </div>
                     <div style="float:right" class="equal-margin">
                             <label class="wrap-lablel" style="width:40px;" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.qiTotal" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                            <input type="text" class="form-control uppercase" ng-model="vm.qiTotal" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

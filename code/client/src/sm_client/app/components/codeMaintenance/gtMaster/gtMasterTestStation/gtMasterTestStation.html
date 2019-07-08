@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <div dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-disabled="vm.isUseAsTestStation" ng-model="vm.useAsTestStation"></div><label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation"  ng-change="vm.dataModified()"><label>
                 {{vm.vari[0].USE_AS_A_TEST_STATION}}</label>
                 
         </div>
@@ -91,14 +91,14 @@
                     </div>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}" ng-model="vm.domain.currentSelectedRecord.toolNum"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label class="wrap-lablel">{{vm.vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-model="vm.domain.currentSelectedRecord.toolNumDesc"
-                            readonly>
+                            readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

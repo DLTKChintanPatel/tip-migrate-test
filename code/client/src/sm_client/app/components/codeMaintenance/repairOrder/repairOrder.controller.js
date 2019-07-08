@@ -1,10 +1,10 @@
-// LINT_TAG 4F1776FC078193D02890CDE6DC0CEBDB6EF8A530FEF6F2C3EF505DFD1B887EB6
+// LINT_TAG 51759AD0A0C5462C7487DF74CED547F59AA8020BA48FC5BB4BC1D2BA25695CFB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class RepairOrderController extends CodeMaintenanceController {
-    constructor(name, repairorderservice, dataService, $state, repairorderdomain, $stateParams, $q, $scope) {
+    constructor(name, repairorderservice, dataService, $state, repairorderdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, repairorderdomain, $state, $stateParams, $q, $scope);
         this.name = name;
         this.domain = repairorderdomain;
@@ -14,6 +14,7 @@ class RepairOrderController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.repairOrderService = repairorderservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -59,11 +60,15 @@ class RepairOrderController extends CodeMaintenanceController {
                 $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_REPAIR_ORDER" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_REPAIR_ORDER);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.vari[0].DUPLICATE_REPAIR_ORDER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            $('#repairNumber').focus();
+                        });
+                    } else if (data.data.message == 'ENTER_VALID_PART_NUMBER') {
+                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_PART_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            $('#partNumber').focus();
+                        });
                     } else {
-                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     this.domain.currentSelectedRecord = data.data.repairOrderRecord;

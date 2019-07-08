@@ -28,7 +28,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
                 "locationDesc": this.domain.queryData.locationDesc,
                 "stockRoom":    this.domain.queryData.stockRoom,
                 "gtype":        this.domain.queryData.gtype,
-
+                "newRecord":    true,
             };
         }
 
@@ -39,7 +39,27 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if (self.record.location && self.record.location != "") {
-                self.saveData(self.record);
+                if (self.record.stockRoom && self.record.stockRoom != "") {
+                    if (self.record.gtype && self.record.gtype != "") {
+                        self.saveData(self.record);
+                    } else {
+                        self.warningMessage = self.vari[0].ENTER_TOOL_TYPE;
+                        self.warningMessOkClickAction = () => {
+                            setTimeout(() => {
+                                $('#gtype').focus();
+                            }, 500);
+                        };
+                        angular.element('#warningMessStockRoomLocationFormView').modal('show');
+                    }
+                } else {
+                    self.warningMessage = self.vari[0].ENTER_STOCK_ROOM;
+                    self.warningMessOkClickAction = () => {
+                        setTimeout(() => {
+                            $('#stockRoom').focus();
+                        }, 500);
+                    };
+                    angular.element('#warningMessStockRoomLocationFormView').modal('show');
+                }
             } else {
                 self.warningMessage = self.vari[0].ENTER_STOCK_ROOM_LOCATION;
                 self.warningMessOkClickAction = () => {
@@ -57,6 +77,7 @@ class StockRoomLocationFormViewController extends StockRoomLocationController {
             self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
+                "newRecord":    true,
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

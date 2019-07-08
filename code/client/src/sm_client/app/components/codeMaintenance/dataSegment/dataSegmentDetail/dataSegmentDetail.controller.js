@@ -1,4 +1,4 @@
-// LINT_TAG C7F886AB076448A5B02EC313B36347CEE3B4AB7DF299019D846064D7EAC6FFB1
+// LINT_TAG CFB6AB9EB31B6EEE64354C2E05A537A7D9BE48D2EF7560C634B3A4142749AC93
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -163,7 +163,10 @@ class DataSegmentDetailController extends DataSegmentController {
     loadData() {
         if (this.domain.currentSelectedDataSegment) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedDataSegment);
-            this.domain.elementType = this.segmentRecord.elementType;
+            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+            let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
+            this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
+            //this.domain.elementType = this.segmentRecord.elementType;
             this.domain.label = this.segmentRecord.label;
             this.selectedElementType = this.segmentTypeList.find(x => x.id === this.segmentRecord.elementType);
             //Convert String to JSON object
@@ -369,7 +372,10 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
                         this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
-                        this.domain.elementType = this.segmentRecord.elementType;
+                        let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                        let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
+                        this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
+                        //this.domain.elementType = this.segmentRecord.elementType;
                         this.domain.label = this.segmentRecord.label;
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                         this.newRecord = false;
@@ -514,7 +520,10 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
-                    this.domain.elementType = params.elementType;
+                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                    let segmentType = segmentTypeList.find( x => x.id === params.elementType );
+                    this.domain.elementType = segmentType ? segmentType.name : params.elementType;
+                    //this.domain.elementType = params.elementType;
                     this.domain.label = this.segmentRecord.label;
                     if (this.newRecord) {
                         this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];

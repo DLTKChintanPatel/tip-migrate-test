@@ -1,4 +1,4 @@
-// LINT_TAG B11FC5DFADF76975F887226716A658F87F8CC87DA3D23106B53AD2D09D5BB0C7
+// LINT_TAG 78205F32815EC2F95E6A3DD02CA8B6760AC7EBC7AE90894AE0DF52C95B9E5A55
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -18,6 +18,7 @@ import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
+import BinLocationFindForm from '../../common/binLocationFindForm/binLocationFindForm';
 import OperationFindForm from '../../common/operationFindForm/operationFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
@@ -33,28 +34,28 @@ import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm'
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 
-
 let ncIdentification = angular.module('ncIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','supplierfindform','partnumberfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'supplierfindform', 'partnumberfindform',
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', WorkOrderFindForm.name,
     'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
     'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFind.name,
-    'projectfindform', 'contractfindform', 'datasegmentfindform', 'twopaneform'
+    'projectfindform', 'contractfindform', 'datasegmentfindform', 'twopaneform', BinLocationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.nonconformance.ncidentification', {
-                url: '/ncidentification',
-                template: '<ncidentification></ncidentification>',
-                params: {
-                    ncType : null,   //Used on create of new NC
-                    ncsn: null,
+                "url":      '/ncidentification',
+                "template": '<ncidentification></ncidentification>',
+                "params":   {
+                    "ncType":        null,   //Used on create of new NC
+                    "ncsn":          null,
+                    "stateToReturn": null
                 },
             });
     })
-.directive('ncidentification', ncIdentificationComponent)
-.factory('ncIdentificationService', ncIdentificationService.factory);
+    .directive('ncidentification', ncIdentificationComponent)
+    .factory('ncIdentificationService', ncIdentificationService.factory);
 
 export default ncIdentification;

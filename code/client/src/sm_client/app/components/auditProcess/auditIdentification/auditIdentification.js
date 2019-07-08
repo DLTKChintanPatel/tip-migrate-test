@@ -1,4 +1,4 @@
-// LINT_TAG 480546551B27AAB846F31DC872E68E1B858399C2C365F665985660B7B6456C3E
+// LINT_TAG 39973460E05B92878CF1B64471A5184EB9BA0DC2AE9F186777D306C7C244F9C3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,16 +23,16 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
-import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';  
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 import CustomerFindForm from './../../common/customerFindForm/customerFindForm';
 
 let auditIdentification = angular.module('auditIdentification', [
-    'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','commodityfindform',
-    'partnumberfindform','processcodefindform','partgroupfindform','memotextfindform','reassigneefindform', 'supplierfindform',
-    'programfindform', 'projectfindform','zoommemoform', 'factoryfindform', 'locationfindform', 'datasegmentfindform', 'infodrilldownform', 'operationfindform',
+    'ui.router', 'ui.bootstrap', 'grid', 'adminuidrawer', 'tipqauicomponent', 'commodityfindform',
+    'partnumberfindform', 'processcodefindform', 'partgroupfindform', 'memotextfindform', 'reassigneefindform', 'supplierfindform',
+    'programfindform', 'projectfindform', 'zoommemoform', 'factoryfindform', 'locationfindform', 'datasegmentfindform', 'infodrilldownform', 'operationfindform',
     CustomerFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
@@ -40,16 +40,16 @@ let auditIdentification = angular.module('auditIdentification', [
 
         $stateProvider
             .state('app.auditprocess.auditidentification', {
-                url: '/auditidentification',
-                params: {
-                    auditDTO : null,
-                    amsn : null
+                "url":    '/auditidentification',
+                "params": {
+                    "auditDTO":      null,
+                    "amsn":          null,
+                    "stateToReturn": null
                 },
-                template: '<auditidentification></auditidentification>'
+                "template": '<auditidentification></auditidentification>'
             });
     })
-.directive('auditidentification', auditIdentificationComponent)
-.factory('auditIdentificationService',auditIdentificationService.factory);
-
+    .directive('auditidentification', auditIdentificationComponent)
+    .factory('auditIdentificationService', auditIdentificationService.factory);
 
 export default auditIdentification;

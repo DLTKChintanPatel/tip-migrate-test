@@ -34,6 +34,10 @@ class ViewTransactionsController extends ComponentController {
                 this.springlogout();
             }
         });
+        this.screenIsViewOnly = true;
+        if (this.userData.menuAccessMap.TCMfrmViewTransactions998 && this.userData.menuAccessMap.TCMfrmViewTransactions998.accessType == 'E') {
+            this.screenIsViewOnly = false;
+        }
     }
 
     prevRecord() {

@@ -11,6 +11,8 @@ import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFind
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 
+var inputElem = null;
+
 class IpInspectInspectController extends IpInspectController {
     constructor ( ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
         super( 'ipInspectInspect', dataService, ipinspectdomain, ipInspectInspectService, $state, $stateParams, $q, $scope, $timeout );
@@ -2116,6 +2118,61 @@ class IpInspectInspectController extends IpInspectController {
             this.toolNumEntry.toolNum = dataList[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    importIpCriteriaResults() {
+        if ( inputElem == null ) {
+            inputElem = document.createElement( "INPUT" );
+            inputElem.setAttribute( "type", "file" );
+            inputElem.setAttribute( "ng-model", "file" );
+            inputElem.setAttribute( "ng-change", "uploadCriteriaResultsFile()" );
+            inputElem.setAttribute( "accept", ".qif, .xml" );
+
+            var self = this;
+            inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                var fileRef = selectedFiles[0];
+                self.uploadCriteriaResultsFile(fileRef);
+                evt.target.value = null;
+            }, false );
+        }
+        inputElem.click();
+    }
+
+    uploadCriteriaResultsFile(file) {
+        let saveInspectionRowRequestDTO = {
+            "ipsn":                this.inspectionData.ipRec.ipsn,
+            "businessUnit":        this.inspectionData.ipRec.businessUnit,
+            "isCompleting":        false,
+            "isSaving":            false,
+            "isCriteriaRowSaving": false,
+            "inspStatus":          this.inspectionData.ipRec.inspStatus,
+            "qtyAccepted":         this.inspectionData.ipRec.qtyAccepted,
+            "qtyRejected":         this.inspectionData.ipRec.qtyScrap,
+            "qtyMrb":              this.inspectionData.ipRec.qtyMrb,
+            "whoModified":         this.userData.loginId,
+            "hostOrderNumber":     this.inspectionData.ipRec.hostOrganization,
+            "ipCrit":              [],
+            "serialNumbers":       this.inspectionData.serialList,
+            "inspBy":              this.inspectionData.ipRec.inspBy,
+            "isUpdatingOperation": true,
+        };
+
+        if ( !file ) {
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = (e) => {
+            var xmlData = e.target.result;
+            let params = {
+                "businessUnit":   this.userData.businessUnit,
+                "loginId":        this.userData.loginId,
+                "xmlString":      xmlData,
+                "inspectionData": saveInspectionRowRequestDTO
+            };
+            this.dataService.uploadIpCriteriaResults(params);
+        };
+        reader.readAsText(file);
     }
 
     showWarningMessage(msg, decision) {

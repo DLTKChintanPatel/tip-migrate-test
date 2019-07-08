@@ -1,15 +1,14 @@
-// LINT_TAG EDC7D3477B5B4690633A94BD981CCF88A9B49AB9862DCEA7131076C77B69BD24
+// LINT_TAG D77E18EAB5DF5636545B6F2D9AF993F1FD10B1089A87946DF0149B74B4DAE39E
 'use strict';
 import $log from 'hlog';
 
-class SampleMethodToSampleSizeQueryService
-{
+class SampleMethodToSampleSizeQueryService {
     constructor (dataService) {
         this.dataService = dataService;
     }
 
-    getSampleMethodListForCodeMaintenance(params) {
-        return this.dataService.getSampleMethodListForCodeMaintenance(params).then(result => result.data);
+    getFullSampleMethodListForCodeMaintenance(params) {
+        return this.dataService.getFullSampleMethodListForCodeMaintenance(params).then(result => result.data);
     }
 
     static factory (dataService) {
@@ -17,7 +16,6 @@ class SampleMethodToSampleSizeQueryService
     }
 }
 
-SampleMethodToSampleSizeQueryService.factory.$inject = ['dataService'];
+SampleMethodToSampleSizeQueryService.factory.$inject = [ 'dataService' ];
 export default SampleMethodToSampleSizeQueryService;
 
-			

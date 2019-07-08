@@ -1,10 +1,10 @@
-// LINT_TAG BF87A6B82E4612777F1BC53B2F3F1FB49A56330616D413BE02BB13D729AC2055
+// LINT_TAG EF713666DA6098A89F0DA49FAFA6833A7CF1C588717EF1DCBAAD96A38FA31705
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
 
 class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
-    constructor(ncTypeSetupIntegrationTypeService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupIntegrationTypeService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupIntegrationType', dataService, nctypesetupdomain, ncTypeSetupIntegrationTypeService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -16,7 +16,7 @@ class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
         this.manageScreenAccess();
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -34,9 +34,9 @@ class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
@@ -68,5 +68,3 @@ class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
         return doLogout;
     }
 }
-
-export default ncTypeSetupIntegrationTypeController;

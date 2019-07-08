@@ -4,10 +4,10 @@
         <div class="col-md-4 col-sm-4">
             <label>{{ vm.vari[0].SECURITY_GROUP}}</label>
             <input type="text" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityGroup" class="form-control"
-                ng-readonly="true" />
+                ng-readonly="true"  name="none" autocomplete="off"/>
             <label>{{ vm.vari[0].DESCRIPTION}}</label>
             <input type="text" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityDesc" class="form-control"
-                ng-readonly="true" />
+                ng-readonly="true"  name="none" autocomplete="off"/>
         </div>
         <div class="col-md-4 col-sm-4">
             <fieldset class="scheduler-border" ng-hide="vm.domain.gtTool.hideTool">
@@ -34,10 +34,10 @@
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                         <input type="text" class="form-control" ng-disabled="true" 
-                        ng-model="vm.domain.gtTool.menuGtAccessRecord.gtype">
+                        ng-model="vm.domain.gtTool.menuGtAccessRecord.gtype" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.gtypeDesc">
+                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.gtypeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="padding-top:8px">
@@ -47,10 +47,10 @@
                         </label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoom">
+                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoom" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoomDesc">
+                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoomDesc" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>

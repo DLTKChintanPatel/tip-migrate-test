@@ -1,4 +1,4 @@
-// LINT_TAG C736624A982B5E111E1F153F82DEAEE225130BC46973721404BFA39BF9B59918
+// LINT_TAG FE20DD8EC5184D8653148B775D6F14ADA871B8FD73C52B710095BBB3FC93513B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -473,16 +473,19 @@ class CaClosureController extends CorrectiveActionController {
     saveClosureAttachments ( attachmentGrp ) {
         this.caLineItem.attachmentGrp = attachmentGrp;
         this.caLineItem.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     setResetTeamRecognition () {
         let today = new Date();
         this.caLineItem.teamRecognized === 'T' ? this.caLineItem.dateTeamRecognized = this.dateToFrmtDate( today ) : this.caLineItem.dateTeamRecognized = null;
         this.caLineItem.teamRecognized === 'T' ? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
+        this.dataModified();
     }
 
     updateClosureComment () {
         this.caLineItem.isTextRevised = 'T';
+        this.dataModified();
     }
 
     resetMemoTextFlags () {
@@ -802,11 +805,33 @@ class CaClosureController extends CorrectiveActionController {
     //     super.setHeaderInfo( this.caRecord, this.parentScope );
     // }
 
-    cleanup ( eventType ) {
+    contWithoutSave() {
+        this.continueWithoutSaving = true;
+        angular.element('#warnOnUnSavedData').modal('hide');
+        if (this.goingToStateWithoutSaving) {
+            this.$state.go(this.goingToStateWithoutSaving, {});
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
+            this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+        }
+    }
+
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                if (event) {
+                    //Warn user if leaving without saving
+                    if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element('#warnOnUnSavedData').modal('show');
+                        break;
+                    }
+                }
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();

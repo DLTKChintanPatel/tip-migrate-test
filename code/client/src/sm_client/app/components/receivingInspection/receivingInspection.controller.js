@@ -52,7 +52,7 @@ class ReceivingInspectionController extends ComponentController {
         if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
             this.getPwAdmin();
         } else {
-            this.canCreateSiModule = this.domain.psPwAdmin.allowCreateSi == 'T';
+            this.canCreateSiModule = ((this.domain.psPwAdmin && this.domain.psPwAdmin.allowCreateSi) == 'T');
         }
     }
 
@@ -458,7 +458,7 @@ class ReceivingInspectionController extends ComponentController {
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
                     this.domain.setPsPwAdmin(data.data.psPwAdmin);
-                    this.canCreateSiModule = data.data.psPwAdmin.allowCreateSi == 'T';
+                    this.canCreateSiModule = ((data.data.psPwAdmin && data.data.psPwAdmin.allowCreateSi) == 'T');
                 }
             });
     }

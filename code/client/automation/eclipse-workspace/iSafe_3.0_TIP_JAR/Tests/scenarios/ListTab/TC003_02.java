@@ -24,65 +24,131 @@ public class TC003_02 extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
+		String newLogin=retrieve("newLogin");
+		String securityGroup=retrieve("security group");
+		String newlogin1=retrieve("newlogin1");
 		
 		
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Login ID");
+		//accessControl.clickOnInActiveCheckbox("Active");
 		clickOnButton("Ok");
 		
-		//WR-V-35484-0003.03
-		testStepInfo("WR-V-35484-0003.03");
-		accessControl.isColumnHeaderPresent("Login Id");
-		//WR-V-35484-0003.04
-		testStepInfo("WR-V-35484-0003.04");
-		accessControl.isColumnHeaderPresent("Business Unit");
-		//WR-V-35484-0003.05
-		testStepInfo("WR-V-35484-0003.05");
-		accessControl.isColumnHeaderPresent("First Name");
-		//WR-V-35484-0003.06
-		testStepInfo("WR-V-35484-0003.06");
-		accessControl.isColumnHeaderPresent("Last Name");
-		//WR-V-35484-0003.07
-		testStepInfo("WR-V-35484-0003.07");
-		accessControl.isColumnHeaderPresent("Default Business Unit");
-		//WR-V-35484-0003.08
-		testStepInfo("WR-V-35484-0003.08");
-		accessControl.isColumnHeaderPresent("Department Number");
-		//WR-V-35484-0003.09
-		testStepInfo("WR-V-35484-0003.09");
-		accessControl.isColumnHeaderPresent("Supervisor");
-		//WR-V-35484-0003.10
-		testStepInfo("WR-V-35484-0003.10");
-		accessControl.isColumnHeaderPresent("Inspection Stamp");
-		//WR-V-35484-0003.11
-		testStepInfo("WR-V-35484-0003.11");
-		accessControl.isColumnHeaderPresent("Restrict Access to Customer");
-		//WR-V-35484-0003.12
-		testStepInfo("WR-V-35484-0003.12");
-		accessControl.isColumnHeaderPresent("Customer Name");
-		//WR-V-35484-0003.14
-		testStepInfo("WR-V-35484-0003.14");
-		accessControl.isColumnHeaderPresent("Date Last Logged In");
-		//WR-V-35484-0003.15
-		testStepInfo("WR-V-35484-0003.15");
-		accessControl.isColumnHeaderPresent("Failed Login Count");
-		//WR-V-35484-0003.16
-		testStepInfo("WR-V-35484-0003.16");
-		accessControl.isColumnHeaderPresent("Force Change Next Login");
-		//WR-V-35484-0003.17
-		testStepInfo("WR-V-35484-0003.17");
-		accessControl.isColumnHeaderPresent("Part Buyer");
-		//WR-V-35484-0003.18
-		testStepInfo("WR-V-35484-0003.18");
-		accessControl.isColumnHeaderPresent("Part Planner");
-		//WR-V-35484-0003.19
-		testStepInfo("WR-V-35484-0003.19");
-		accessControl.isColumnHeaderPresent("Login Alias");
-		//WR-V-35484-0003.20
-		testStepInfo("WR-V-35484-0003.20");
-		accessControl.isColumnHeaderPresent("Personnel Id");
+		
+		testStepInfo("WR-V-35484-0003.21");
+
+		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
+		accessControl.loginIdMultiClickcheckbox(newlogin1);
+
+		//WR-V-35484-0003.22
+		testStepInfo("WR-V-35484-0003.22");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		//accessControl.clickOnLoginIdExistingRow("Security Group", securityGroup, "accessControlLoginIdListGridContainer");
+		accessControl.selectDropdownMenuItemAccessValue("AC");
+		clickOnTab("Menu Item Access");
+		//accessControl.selectDropdownMenu("E");
+		accessControl.selectOverallDropdownMenu("E");
+		clickOnButton("Default All");
+		clickOnButton("Save");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		clickOnButton("Ok");
+		accessControl.clickOnButton("Mass Update");
+		waitTime(3);
+		clickOnConfigurationButton("Cancel", "loginIdMassUpdateModal");
+
+		//WR-V-35484-0003.23
+		testStepInfo("WR-V-35484-0003.23");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		clickOnButton("Clear");
+		clickOnButton("Ok");
+		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
+		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		accessControl.clickOnButton("Mass Update");
+		accessControl.clickOnMassUpdateCheckbox("When Viewing a Screen");
+		clickOnConfigurationButton("Ok", "loginIdMassUpdateModal");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		accessControl.clickOnLoginIdTabs("Current Business Unit", "pageContent");
+		accessControl.clickOnMassUpdateCheckbox("When Viewing a Screen");
+		clickOnConfigurationButton("Save", "pageContent");
+
+		//WR-V-35484-0003.24
+		testStepInfo("WR-V-35484-0003.24");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		clickOnButton("Clear");
+		clickOnButton("Ok");
+		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
+		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		accessControl.clickOnButton("Mass Update");
+		accessControl.clickOnMassUpdateCheckbox("When Printing a Report");
+		clickOnConfigurationButton("Ok", "loginIdMassUpdateModal");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		accessControl.clickOnLoginIdTabs("Current Business Unit", "pageContent");
+		accessControl.clickOnMassUpdateCheckbox("When Printing a Report");
+		clickOnConfigurationButton("Save", "pageContent");
+
+		//WR-V-35484-0003.25
+		testStepInfo("WR-V-35484-0003.25");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		clickOnButton("Clear");
+		clickOnButton("Ok");
+		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
+		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		accessControl.clickOnButton("Mass Update");
+		accessControl.clickOnDepartmentQuery("Department Number");
+		clickOnButton("Query");
+		clickOnButton("Ok");
+		clickOnButton("Ok");
+
+		//WR-V-35484-0003.26
+		testStepInfo("WR-V-35484-0003.26");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		clickOnButton("Clear");
+		clickOnButton("Ok");
+		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
+		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		accessControl.clickOnButton("Mass Update");
+		accessControl.clickOnDepartmentQuery("Department Number");
+		clickOnButton("Query");
+		clickOnButton("Ok");
+		clickOnButton("Ok");
+
+		//WR-V-35484-0003.27
+		testStepInfo("WR-V-35484-0003.27");
+
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		clickOnButton("Clear");
+		clickOnButton("Ok");
+		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
+		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		accessControl.clickOnButton("Mass Update");
+		accessControl.clickOnDepartmentQuery("Supervisor");	
+		clickOnButton("Query");
+		clickOnButton("Ok");
+		clickOnButton("Ok");
+
+		//WR-V-35484-0003.28
+		testStepInfo("WR-V-35484-0003.28");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login ID");
+		clickOnButton("Clear");
+		clickOnButton("Ok");
+		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
+		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		accessControl.clickOnButton("Mass Update");
+		accessControl.clickOnDepartmentQuery("Department Number");
+		clickOnButton("Query");
+		clickOnButton("Ok");
+		clickOnButton("Ok");
+
 
 		
 		if(accessControl.testFailure) {

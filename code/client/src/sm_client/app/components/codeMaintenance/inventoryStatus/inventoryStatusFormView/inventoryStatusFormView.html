@@ -7,7 +7,7 @@
                             <label class="ng-binding">{{ vm.vari[0].INVENTORY_STATUS }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
-                                ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title" capitalize="true">
+                                ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
@@ -76,8 +76,9 @@
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.desc"
+                                maxlength="80"
                                 ng-change="vm.valueChanged()" 
-                                ng-disabled="vm.disabledState.inventoryStatusDesc">
+                                ng-disabled="vm.disabledState.inventoryStatusDesc" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -90,7 +91,7 @@
                                 ng-model="vm.record.businessUnit"
                                 ng-change="vm.valueChanged()" 
                                 ng-disabled="true" 
-                                 readonly>
+                                 readonly name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -101,7 +102,7 @@
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedBy"
-                                ng-disabled="true" readonly>
+                                ng-disabled="true" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -112,7 +113,7 @@
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedAt"
-                                ng-disabled="true" readonly>
+                                ng-disabled="true" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>

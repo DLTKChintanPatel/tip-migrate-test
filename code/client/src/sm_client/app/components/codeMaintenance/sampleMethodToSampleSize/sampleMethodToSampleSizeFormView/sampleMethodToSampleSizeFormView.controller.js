@@ -1,7 +1,7 @@
-// LINT_TAG 4544C3120C04D4D857ADBC0A2DCCD65BB4129E831CA9488A88CC6BBC573E8150
+// LINT_TAG E53B33CF0F6E886DC477714CB355784EA58098F7E8AABFB1C89DC745F74E3E60
 'use strict';
 import $log from 'hlog';
-import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller'
+import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSizeController {
     constructor(sampleMethodToSampleSizeFormViewService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $location, $timeout, sampleMethodToSampleSizeService, messageDialogBoxService) {
-        super("sampleMethodToSampleSizeFormView", sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("sampleMethodToSampleSizeFormView", sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -27,16 +27,16 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
         this.messageDialogBoxService = messageDialogBoxService;
         this.sampleMethodToSampleSizeGridContainer = this.enums.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER;
         this.sampleMethodToSampleSizeGenericName = this.enums.SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME;
-        this.samplePlanTypes = [{ samplePlanType: 'A' }, { samplePlanType: 'V' }];
+        this.samplePlanTypes = [ { "samplePlanType": 'A' }, { "samplePlanType": 'V' } ];
         this.sampleMethodToSampleSizeGridConfig = this.getListGridConfig(this);
-        
+
         let self = this;
 
         $scope.$on('SAMPLE_METHOD_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.currentSelectedRecord);
         });
 
-        if(this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord) {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
     }
@@ -44,11 +44,11 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
     changeRecordTo(record) {
         this.gridcanedit = !this.screenReadOnly && record.tipDefault != 'T';
         let params = {
-            planCode: record.planCode,
-            businessUnit: record.businessUnit
+            "planCode":     record.planCode,
+            "businessUnit": record.businessUnit
         };
         this.sampleMethodToSampleSizeFormViewService.getSampleMethodToSampleSizeList(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalSizeGridData = data.aqlSampleList;
@@ -60,7 +60,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             }
         });
     }
-    
+
     loadGridData() {
         let sampleMethodToSampleSizeListData;
         if (this.domain.sampleMethodToSampleSizeListData) {
@@ -69,8 +69,8 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             sampleMethodToSampleSizeListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: sampleMethodToSampleSizeListData.slice(),
-            paginate: false
+            "store":    sampleMethodToSampleSizeListData.slice(),
+            "paginate": false
         });
         this.timeout(() => {
             getGridInstance(this.sampleMethodToSampleSizeGridContainer).refresh();
@@ -80,11 +80,11 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.sampleMethodToSampleSizeGridContainer);
-        dataGrid.selectRows([this.domain.currentSelectedSizeRecord], false);
+        dataGrid.selectRows([ this.domain.currentSelectedSizeRecord ], false);
     }
 
     getListGridConfig(self) {
-        if(!self) {
+        if (!self) {
             self = this;
         }
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -92,17 +92,17 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.editing = {
-            mode: 'cell'
-        }
+            "mode": 'cell'
+        };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -150,40 +150,42 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns , refreshColumnOnly) => {
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
             }
             $.each(columns, (index, col) => {
                 if (col.dataField === 'samplePlanType') {
                     col.lookup = {
-                        dataSource: (options) => { return { store: self.samplePlanTypes }; },
-                        valueExpr: 'samplePlanType',
-                        displayExpr: 'samplePlanType'
-                    }
+                        "dataSource": (options) => {
+                            return { "store": self.samplePlanTypes };
+                        },
+                        "valueExpr":   'samplePlanType',
+                        "displayExpr": 'samplePlanType'
+                    };
                 }
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            if(e.row.data.tipDefault == 'T' || e.row.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.row.key != this.domain.currentSelectedSizeRecord)) {
+            if (e.row && e.row.data && (e.row.data.tipDefault == 'T' || e.row.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.row.key != this.domain.currentSelectedSizeRecord))) {
                 e.cancel = true;
             }
         };
         gridConfig.onEditingStart = (e) => {
 
-        }
+        };
         gridConfig.onRowUpdating = (e) => {
-            if(e.newData.sampleCode) {
+            if (e.newData.sampleCode) {
                 e.newData.sampleCode = e.newData.sampleCode.toUpperCase().substring(0, 1);
             }
-            if(e.newData.sampleSize || e.newData.sampleSize == 0) {
+            if (e.newData.sampleSize || e.newData.sampleSize == 0) {
                 e.newData.sampleSize = Math.trunc(e.newData.sampleSize);
             }
-            if(e.newData.rejectQty || e.newData.rejectQty == 0) {
+            if (e.newData.rejectQty || e.newData.rejectQty == 0) {
                 e.newData.rejectQty = Math.trunc(e.newData.rejectQty);
             }
-            if(!this.domain.recordEdited) {
+            if (!this.domain.recordEdited) {
                 this.domain.recordEdited = true;
                 this.domain.saveDataDisable = false;
                 this.domain.currentSelectedSizeRecord = e.key;
@@ -191,14 +193,14 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
                 this.changeSelectedRow();
             }
             this.valueChanged();
-        }
+        };
         gridConfig.onRowClick = (e) => {
-            if(!this.domain.recordEdited) {
+            if (!this.domain.recordEdited) {
                 this.domain.currentSelectedSizeRecord = e.key;
                 this.domain.currentSizeRecordIndex = e.rowIndex;
                 this.changeSelectedRow();
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.sampleMethodToSampleSizeGridContainer, self.sampleMethodToSampleSizeGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.sampleMethodToSampleSizeGridContainer, self.sampleMethodToSampleSizeGenericName, self.gridConfigList, self.vari[0]);
@@ -209,7 +211,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
     prevRecordSize() {
         if (this.domain.recordEdited) return;
-        
+
         if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1 && this.domain.currentSizeRecordIndex > 0) {
             this.domain.currentSizeRecordIndex--;
             this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSizeRecordIndex]);
@@ -218,7 +220,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
     nextRecordSize() {
         if (this.domain.recordEdited) return;
-        
+
         if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1 && this.domain.currentSizeRecordIndex < this.domain.currentSampleMethodToSampleSizeGridResults.length - 1) {
             this.domain.currentSizeRecordIndex++;
             this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSizeRecordIndex]);
@@ -227,7 +229,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
     firstRecordSize() {
         if (this.domain.recordEdited) return;
-        
+
         if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1) {
             this.domain.currentSizeRecordIndex = 0;
             this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSizeRecordIndex]);
@@ -236,7 +238,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
     lastRecordSize() {
         if (this.domain.recordEdited) return;
-        
+
         if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1) {
             this.domain.currentSizeRecordIndex = this.domain.currentSampleMethodToSampleSizeGridResults.length - 1;
             this.setRecordSize(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSizeRecordIndex]);
@@ -267,10 +269,9 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
         return this.domain.saveDataDisable && this.domain.currentSampleMethodToSampleSizeGridResults.length && this.domain.currentSizeRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_SELECTED_SAMPLE_METHOD_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(option => {
-            if(option == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (option == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecordSize();
             }
         });
@@ -278,10 +279,10 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
     deleteSelectedRecordSize() {
         let params = {
-            aqlSample: this.domain.currentSelectedSizeRecord,
-            planCode: this.domain.currentSelectedRecord.planCode,
-            isNew: false,
-            businessUnit: this.userData.businessUnit
+            "aqlSample":    this.domain.currentSelectedSizeRecord,
+            "planCode":     this.domain.currentSelectedRecord.planCode,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit
         };
         params.aqlSample.rStatus = 'I';
 
@@ -292,7 +293,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
                 this.domain.originalSizeGridData = data.aqlSampleList;
                 this.domain.sampleMethodToSampleSizeListData = angular.copy(this.domain.originalSizeGridData);
                 this.loadGridData();
-                if(this.domain.currentSizeRecordIndex > 0) {
+                if (this.domain.currentSizeRecordIndex > 0) {
                     this.domain.currentSizeRecordIndex--;
                 }
                 this.domain.currentSelectedSizeRecord = this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSizeRecordIndex];
@@ -303,17 +304,17 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
     createNewSampleMethodToSampleSize() {
         let newRecord = {
-            planCode: this.domain.currentSelectedRecord.planCode,
-            aql: null,
-            sampleCode: null,
-            sampleSize: null,
-            rejectQty: null,
-            samplePlanType: 'A',
-            revisedBy: null,
-            dateRevised: null,
-            tipDefault: 'F',
-            rStatus: 'A',
-            businessUnit: this.userData.businessUnit
+            "planCode":       this.domain.currentSelectedRecord.planCode,
+            "aql":            null,
+            "sampleCode":     null,
+            "sampleSize":     null,
+            "rejectQty":      null,
+            "samplePlanType": 'A',
+            "revisedBy":      null,
+            "dateRevised":    null,
+            "tipDefault":     'F',
+            "rStatus":        'A',
+            "businessUnit":   this.userData.businessUnit
         };
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
@@ -344,27 +345,27 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
     saveChangesSize() {
         this.saveData();
     }
-    
+
     valueChanged() {
         super.recordIsEdited();
     }
 
-    saveData(){
+    saveData() {
         let params = {
-            aqlSample: this.domain.currentSelectedSizeRecord,
-            planCode: this.domain.currentSelectedRecord.planCode,
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit
+            "aqlSample":    this.domain.currentSelectedSizeRecord,
+            "planCode":     this.domain.currentSelectedRecord.planCode,
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     let index = this.domain.currentSampleMethodToSampleSizeGridResults.indexOf(this.domain.currentSelectedSizeRecord);
-                    if(data.message == "PLEASE_ENTER_AN_AQL_BEFORE_CONTINUING" ||
+                    if (data.message == "PLEASE_ENTER_AN_AQL_BEFORE_CONTINUING" ||
                        data.message == "A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER") {
                         getGridInstance(this.sampleMethodToSampleSizeGridContainer).editCell(index, 'aql');
-                    } else if(data.message == "PLEASE_ENTER_A_LOT_QUANTITY_CODE_BEFORE_CONTINUING") {
+                    } else if (data.message == "PLEASE_ENTER_A_LOT_QUANTITY_CODE_BEFORE_CONTINUING") {
                         getGridInstance(this.sampleMethodToSampleSizeGridContainer).editCell(index, 'sampleCode');
                     }
                 });
@@ -377,7 +378,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
                     this.clearDomainFlags();
                 }, 0);
             }
-        })
+        });
     }
 }
 

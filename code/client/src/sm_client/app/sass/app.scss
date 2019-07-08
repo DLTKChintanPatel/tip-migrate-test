@@ -2220,6 +2220,11 @@ $screen-md-min: 992px !default;
 .fa-dashboard:before {
   content: "\f0e4";
 }
+
+.fa-external-link:before {
+  content: "\f08e";
+}
+
 //title
 //nav-link
 //nav-toggle
@@ -4490,6 +4495,11 @@ span.left-menu-icon {
     line-height: 34px;
 }
 
+.icon-position-3 {
+  left: calc(100% - 122px);
+  line-height: 34px;
+}
+
 .side_Menu a {
   border: solid;
   color: #BFC1C5;
@@ -4559,4 +4569,21 @@ div.camera-modal > div.modal-dialog {
 .modal-body {
   max-height: calc(100vh - 210px);
   overflow-y: auto;
+}
+
+.agent-sidenav li .row {
+    /* border-top: 2px solid #ebebe0; */
+    cursor: pointer;
+}
+
+.agent-sidenav li:first-of-type .row {
+    /* border-top: 0px;  */
+}
+
+.selectedAgent {
+    background: #61baff;
+}
+
+.selectedAgent a {
+    color: black !important;
 }

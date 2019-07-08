@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].WAREHOUSE}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.warehouse" ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()"
-                    maxlength='8' />
+                    maxlength='8'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DEFAULT_LOCATION_CODE}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.record.location" ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()"
-                    maxlength='60' /><span ng-click="vm.openLocationFindForm('location')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('location')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].COUNTRY}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.record.country" ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()"
-                    maxlength='3' />
+                    maxlength='3'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -46,7 +46,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.valueChanged()"
-                    maxlength='3' />
+                    maxlength='3'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>
@@ -67,7 +67,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].ACCEPT_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationAccept"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
                                     <span ng-click="vm.openLocationFindForm('locationAccept')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -79,7 +79,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].REJECT_RTV_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationReject"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60' /><span ng-click="vm.openLocationFindForm('locationReject')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationReject')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -88,7 +88,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].MRB_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationMrb"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60' /><span ng-click="vm.openLocationFindForm('locationMrb')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationMrb')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -97,7 +97,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].SCRAP_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationScrap"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60' /><span ng-click="vm.openLocationFindForm('locationScrap')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationScrap')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -106,7 +106,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].DIT_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationDit"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60' /><span ng-click="vm.openLocationFindForm('locationDit')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationDit')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -122,7 +122,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].ACCEPT_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationAcceptBin"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -131,7 +131,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].REJECT_RTV_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationRejectBin"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -140,7 +140,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].MRB_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationMrbBin"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -149,7 +149,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].SCRAP_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationScrapBin"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -158,7 +158,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].DIT_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationDitBin"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -179,7 +179,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].SCRAP_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdScrap"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -188,7 +188,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].REJECT_RTV_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdReject"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -197,7 +197,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].DIT_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdDestroy"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>
@@ -213,7 +213,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].PREPEND_VALUE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.costpointPrepend"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='4' />
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='4'  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                         </div>

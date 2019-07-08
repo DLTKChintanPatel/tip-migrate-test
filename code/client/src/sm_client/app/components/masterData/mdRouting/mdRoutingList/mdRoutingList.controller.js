@@ -79,17 +79,10 @@ class mdRoutingListController extends mdRoutingController {
 
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.data);
             self.domain.selectedRouting = e.data;
-            if (this.clickTimer && this.lastRowClickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowClickedId = e.rowIndex;
+
+            if (gridDoubleClick(e)) {
                 self.getRouteCodeData(self.domain.selectedRouting, true);
             } else {
-                this.lastRowClickedId = e.rowIndex;
-                this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.getRouteCodeData(self.domain.selectedRouting, false);
-                }, 350);
                 self.getRouteCodeData(self.domain.selectedRouting, false);
             }
         };

@@ -13,15 +13,15 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
                 <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode"
-                    capitalize="true">
+                    capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc">
+                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc">
+                    <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off">
                 </div>
         </div>
             <div class="col-md-12 col-sm-12">
@@ -54,7 +54,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
                 </div>
                 <div class="col-sm-2 input-group add-on">
-                    <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode" capitalize="true">
+                    <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode" capitalize="true" name="none" autocomplete="off">
                 </div>
     </div>
     <div class="row">
@@ -62,7 +62,7 @@
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-sm-4 input-group add-on">
-            <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc">
+            <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off">
         </div>
     </div> -->
 
@@ -71,7 +71,7 @@
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
         </div>
         <div class="col-sm-2 input-group add-on">
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.skillLevel" capitalize="true" maxlength="10"/>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off"/>
             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.findSkillLevel()">
                 <i class="fa fa-ellipsis-v"></i>
             </span>

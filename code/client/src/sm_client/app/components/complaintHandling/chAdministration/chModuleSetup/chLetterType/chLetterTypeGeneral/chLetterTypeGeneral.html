@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterType" ng-disabled='!vm.domain.newRecord'
-                    ng-change="vm.valueChanged()" maxlength='20' />
+                    ng-change="vm.valueChanged()" maxlength='20'  name="none" autocomplete="off"/>
             </div>
         </div>
     </div>

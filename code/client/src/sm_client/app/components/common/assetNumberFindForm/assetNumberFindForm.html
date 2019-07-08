@@ -38,7 +38,7 @@
                                     <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.toolNum" />
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.toolNum"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -46,7 +46,7 @@
                                     <label>{{vm.vari[0].DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" ng-model="vm.findForm.toolNumDesc" />
+                                    <input type="text" class="form-control" ng-model="vm.findForm.toolNumDesc"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -54,7 +54,7 @@
                                     <label>{{vm.vari[0].TOOL_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.gtype" ng-disabled="vm.gtDataReadOnly == true"/>
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.gtype" ng-disabled="vm.gtDataReadOnly == true" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -62,7 +62,7 @@
                                     <label>{{vm.vari[0].STOCK_ROOM}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.stockRoom" ng-disabled="vm.gtDataReadOnly == true"/>
+                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.stockRoom" ng-disabled="vm.gtDataReadOnly == true" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -70,7 +70,7 @@
                                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" capitalize="true" list="partNumberMRUList" ng-model="vm.findForm.partNumber">
+                                    <input type="text" class="form-control" capitalize="true" list="partNumberMRUList" ng-model="vm.findForm.partNumber" name="none" autocomplete="off">
                                     <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -85,7 +85,7 @@
                                     <label>{{vm.vari[0].CATEGORY_CODE}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.category" />
+                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.category"  name="none" autocomplete="off"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         ng-click="vm.openAssetCategoryFindForm()">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -97,7 +97,7 @@
                                     <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.location" />
+                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.location"  name="none" autocomplete="off"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         ng-click="vm.openStockRoomLocFindForm()">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -118,7 +118,7 @@
                                     <label>{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" ng-model="vm.findForm.manufacturerSn" />
+                                    <input type="text" class="form-control" ng-model="vm.findForm.manufacturerSn"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -126,7 +126,7 @@
                                     <label>{{vm.vari[0].RANGE}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" ng-model="vm.findForm.rangeNum" />
+                                    <input type="text" class="form-control" ng-model="vm.findForm.rangeNum"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -134,7 +134,7 @@
                                     <label>{{vm.vari[0].CALIBRATION_SUPPLIER}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" capitalize="true" class="form-control" list="supplierFindFormMRUList" ng-model="vm.findForm.vnumber" />
+                                    <input type="text" capitalize="true" class="form-control" list="supplierFindFormMRUList" ng-model="vm.findForm.vnumber"  name="none" autocomplete="off"/>
                                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     <datalist id="supplierFindFormMRUList">
@@ -147,7 +147,7 @@
                                     <label>{{vm.vari[0].CUSTOMER}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" capitalize="true" class="form-control" list="customerFindFormMRUList" ng-model="vm.findForm.owningOrganization" />
+                                    <input type="text" capitalize="true" class="form-control" list="customerFindFormMRUList" ng-model="vm.findForm.owningOrganization"  name="none" autocomplete="off"/>
                                     <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     <datalist id="customerFindFormMRUList">
@@ -160,7 +160,7 @@
                                     <label>{{vm.vari[0].TOOL_FAMILY}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.toolFamily" />
+                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.toolFamily"  name="none" autocomplete="off"/>
                                     <span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>

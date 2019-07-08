@@ -60,10 +60,10 @@ class StockRoomLocationController extends CodeMaintenanceController {
             "secondaryGtLocationContact": record.secondaryGtLocationContact ? record.secondaryGtLocationContact : null,
             "alternateGtLocationContact": record.alternateGtLocationContact ? record.alternateGtLocationContact : null,
         };
-        params.isNew = true;
-        if (this.domain.currentSelectedRecord) {
-            params.isNew = false;
-        }
+        // params.isNew = true;
+        // if (this.domain.currentSelectedRecord) {
+        //     params.isNew = false;
+        // }
 
         this.saveUpdateStockRoomLocation( params )
             .then( data => {

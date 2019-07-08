@@ -82,6 +82,10 @@ class ReceivingInspectionService {
         return this.dataService.saveCustomElementDataForRi(params).then(result => result.data);
     }
 
+    validateInspectionCompleteForInventoryList (params) {
+        return this.dataService.validateInspectionCompleteForInventoryList(params).then(result => result.data);
+    }
+
     getPurchasingDetailsColumns(lang) {
         let columns = [ {
             "alignment": 'center',
@@ -144,6 +148,32 @@ class ReceivingInspectionService {
             "allowEditing": false
         },
         ];
+    }
+
+    getRiInventoryGridColumns(lang) {
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'inventoryItemNumber',
+            "caption":   lang.INVENTORY_ITEM_NUMBER
+        }, {
+            "alignment": 'center',
+            "dataField": 'shelfLifeExpirationDate',
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+        }, {
+            "alignment": 'center',
+            "dataField": 'lotCode',
+            "caption":   lang.LOT_CODE
+        }, {
+            "alignment": 'center',
+            "dataField": 'receiverNum',
+            "caption":   lang.RECEIVER_NUMBER
+        }, {
+            "alignment": 'center',
+            "dataField": 'receiverShelfLife',
+            "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
+        },
+        ];
+        return columns;
     }
 
     static factory ( dataService ) {

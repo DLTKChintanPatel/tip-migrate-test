@@ -15,14 +15,14 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.domain.queryData.toolNum"
-                            capitalize="true" id="toolNum">
+                            capitalize="true" id="toolNum" name="toolNum" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.toolType"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openToolTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openToolTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -42,7 +42,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_EMP}}">{{vm.vari[0].IN_EMP}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.InEmp"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_InEmp()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_InEmp()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -54,7 +54,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP}}">{{vm.vari[0].OUT_EMP}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.outEmp"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_OutEmp()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_OutEmp()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -64,7 +64,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_EMP_SUPERVISOR}}">{{vm.vari[0].OUT_EMP_SUPERVISOR}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.outEmpSupr"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_EmpSupr()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_EmpSupr()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -76,7 +76,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_OUT_STOCK_ROOM}}">{{vm.vari[0].CHECK_OUT_STOCK_ROOM}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.chkOutStkRoom"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openStockRoomFindForm_chkOutStkRoom()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openStockRoomFindForm_chkOutStkRoom()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -86,7 +86,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM}}">{{vm.vari[0].CHECK_IN_STOCK_ROOM}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.chkInStkRoom" id="chkInStkRoom"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openStockRoomFindForm_chkInStkRoom()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="chkInStkRoom" autocomplete="off"><span ng-click="vm.openStockRoomFindForm_chkInStkRoom()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -98,7 +98,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.custodian"
-                            id="custodian">
+                            id="custodian" name="custodian" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -118,7 +118,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.workOrder"
-                                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm2()"
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm2()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -130,7 +130,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.project"
-                                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openProjectFindForm()"
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openProjectFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -140,7 +140,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.contract"
-                                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openContractFindForm()"
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openContractFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -152,7 +152,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.factoryCode"
-                                        id="factoryCode" ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openFactoryFindForm()"
+                                        id="factoryCode" ng-disabled="vm.domain.screenIsViewOnly" name="factoryCode" autocomplete="off"><span ng-click="vm.openFactoryFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -162,7 +162,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.workdCenter"
-                                        id="toolCriticalityCode" ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openWorkCenterFindForm()"
+                                        id="toolCriticalityCode" ng-disabled="vm.domain.screenIsViewOnly" name="toolCriticalityCode" autocomplete="off"><span ng-click="vm.openWorkCenterFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -174,7 +174,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.locationCode"
-                                        ng-disabled="vm.domain.location"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                        ng-disabled="vm.domain.location" name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         class="form-control-feedback" length="25">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -184,7 +184,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_LOCATION_CONTACT}}">{{vm.vari[0].PRIMARY_LOCATION_CONTACT}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.primaryLocContact"
-                                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_PrimaryLocCnt()"
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_PrimaryLocCnt()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -196,7 +196,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_LOCATION_CONTACT}}">{{vm.vari[0].SECONDARY_LOCATION_CONTACT}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.secondaryLocContact"
-                                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_SecondaryLocCnt()"
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_SecondaryLocCnt()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -206,7 +206,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTER_LOCATION_CONTACT}}">{{vm.vari[0].ALTER_LOCATION_CONTACT}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateLocContact"
-                                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_AlternateLocCnt()"
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_AlternateLocCnt()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -218,7 +218,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.programCode"
-                                        id="programCode" ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openProgramFindForm()"
+                                        id="programCode" ng-disabled="vm.domain.screenIsViewOnly" name="programCode" autocomplete="off"><span ng-click="vm.openProgramFindForm()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -228,7 +228,7 @@
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PARENT_TOOL_NUMBER}}">{{vm.vari[0].PARENT_TOOL_NUMBER}}</label>
                                     <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.parentToolNum"
-                                        id="useAsTstStation">
+                                        id="useAsTstStation" name="useAsTstStation" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -264,7 +264,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.chkInStkRoomLocation"
-                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -274,7 +274,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}">{{vm.vari[0].PRIMARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.primaryStkRmLocCnt"
-                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_primaryStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_primaryStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -284,7 +284,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}">{{vm.vari[0].SECONDARY_STOCK_ROOM_LOCATION_CONTACT}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.secondaryStkRmLocCnt"
-                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_secondaryStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_secondaryStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -294,7 +294,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}">{{vm.vari[0].ALTERNATE_STOCK_ROOM_LOCATION_CONTACT}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateStkRmLocCnt"
-                        ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openLoginIdFindForm_alternateStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm_alternateStkRmLocCnt()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -345,7 +345,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.supplier"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -358,7 +358,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IN_TOOL_TYPE}}">{{vm.vari[0].IN_TOOL_TYPE}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.inToolType"
-                            id="inToolType">
+                            id="inToolType" name="inToolType" autocomplete="off">
 
                     </div>
                 </div>
@@ -366,7 +366,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TOOL_TYPE}}">{{vm.vari[0].OUT_TOOL_TYPE}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.outToolType"
-                            id="outToolType">
+                            id="outToolType" name="outToolType" autocomplete="off">
 
                     </div>
                 </div>
@@ -381,7 +381,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.customer"
-                            ng-disabled="vm.domain.screenIsViewOnly"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -390,25 +390,25 @@
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNING_CONTRACT}}">{{vm.vari[0].OWNING_CONTRACT}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.owningContract" id="owningContract">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.owningContract" id="owningContract" name="owningContract" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVING_DOCUMENT}}">{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.receivingDoc" id="receivingDoc">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.receivingDoc" id="receivingDoc" name="receivingDoc" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.authDoc" id="authDoc">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.authDoc" id="authDoc" name="authDoc" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_HEADER_SERIAL_NO}}">{{vm.vari[0].UID_HEADER_SERIAL_NO}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.headerSNo" id="headerSNo">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.headerSNo" id="headerSNo" name="headerSNo" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">

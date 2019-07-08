@@ -13,11 +13,14 @@ class OperationCodeQueryController extends OperationCodeController {
         this.operationCodeQueryService = operationCodeQueryService;
         this.dataSegmentService = datasegmentservice;
         this.domain = operationcodedomain;
+        this.$stateParams = $stateParams;
         this.warningMessage = "";
         if (!this.$state.previousState.name.includes("app.operationcode")) {
             this.domain.clearDomain();
         }
-
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+        }
         this.initializeVariables();
 
         let self1 = this;
@@ -103,8 +106,12 @@ class OperationCodeQueryController extends OperationCodeController {
                 this.domain.currentSelectedOperationRecord = {};
                 if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
                     this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                } else if (this.$stateParams.operationCode && this.domain.operationCodeGridData.length > 0) {
+                    this.domain.currentSelectedOperationRecord = this.domain.operationCodeGridData[0];
+                    this.domain.currentRecordIndex = 0;
+                    this.$state.go("app.operationcode.operationcodedetails");
                 } else {
-                    this.$state.go( "app.operationcode.operationcodelist" );
+                    this.$state.go("app.operationcode.operationcodelist");
                 }
             }
         });

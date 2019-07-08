@@ -4,7 +4,7 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <div class="row">
                     <div class="col-sm-3 col-md-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.businessUnit" readonly>
+                        <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.businessUnit" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-9 col-md-9">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
@@ -21,13 +21,13 @@
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.revisedBy" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.revisedBy" readonly name="none" autocomplete="off">
         </div>
         <div class="col-sm-1 col-md-1 text-right">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.dateRevisedText" readonly>
+            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.dateRevisedText" readonly name="none" autocomplete="off">
         </div>
     </div>
     <div style="border: 1px solid #e2e0e1; padding: 10px;">
@@ -138,13 +138,13 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle"><span ng-click="vm.openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle" name="none" autocomplete="off"><span ng-click="vm.openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitleDescription" readonly>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitleDescription" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -152,19 +152,19 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input type="text" class="form-control" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisor" tolowercase="true"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisor" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName" readonly>
+                            <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisroLastName" readonly>
+                            <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisroLastName" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -172,13 +172,13 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.deptNum"><span ng-click="vm.openDepartmentFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.deptNum" name="none" autocomplete="off"><span ng-click="vm.openDepartmentFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.deptNumDescription" readonly>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.deptNumDescription" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -186,13 +186,13 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.workShift"><span ng-click="vm.openWorkShiftForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.workShift" name="none" autocomplete="off"><span ng-click="vm.openWorkShiftForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.workShiftDescription" readonly>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.workShiftDescription" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -200,13 +200,13 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer"><span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].CUSTOMER_NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomerName" readonly>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomerName" readonly name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -214,7 +214,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}">{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.pwRevalidTime" readonly>
+                            <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.pwRevalidTime" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-sm-2 col-md-2 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].UI_ADMINISTRATOR}}">{{vm.vari[0].UI_ADMINISTRATOR}}</label>
@@ -250,7 +250,7 @@
                         <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly>
+                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">

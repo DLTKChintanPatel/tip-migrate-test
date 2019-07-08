@@ -38,7 +38,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTITUTION}}">{{vm.vari[0].INSTITUTION}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.institution">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.institution" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
             <div class="col-md-8 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME_2}}">{{vm.vari[0].CUSTOMER_NAME_2}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.customerName2">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.customerName2" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -56,42 +56,42 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDRESS}}">{{vm.vari[0].ADDRESS}}</label><span
                         class="required">*</span>
                     <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address1"
-                        required>
+                        required name="none" autocomplete="off">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-10 col-sm-12">
                 <div class="equal-margin">
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address2">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address2" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-10 col-sm-12">
                 <div class="equal-margin">
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address3">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address3" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-10 col-sm-12">
                 <div class="equal-margin">
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address4">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address4" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-10 col-sm-12">
                 <div class="equal-margin">
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address5">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address5" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-10 col-sm-12">
                 <div class="equal-margin">
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address6">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address6" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -101,19 +101,19 @@
                     <div class="col-md-5 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CITY}}">{{vm.vari[0].CITY}}</label>
-                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.city">
+                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.city" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATE}}">{{vm.vari[0].STATE}}</label>
-                            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.State">
+                            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.State" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ZIP_CODE}}">{{vm.vari[0].ZIP_CODE}}</label>
-                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.postalCode">
+                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.postalCode" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -125,7 +125,7 @@
                     <div class="col-md-5 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTY}}">{{vm.vari[0].COUNTY}}</label>
-                            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county">
+                            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-2 col-sm-12">
@@ -133,7 +133,7 @@
                     <div class="col-md-5 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROVINCE}}">{{vm.vari[0].PROVINCE}}</label>
-                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.province">
+                            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.province" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -145,7 +145,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label><span
                         class="required">*</span>
                     <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country"
-                        required>
+                        required name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -153,7 +153,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PHONE_NUMBER}}">{{vm.vari[0].PHONE_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.phoneNumber">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.phoneNumber" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -161,7 +161,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAX_NUMBER}}">{{vm.vari[0].FAX_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.faxNumber">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.faxNumber" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -169,7 +169,7 @@
             <div class="col-md-8 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.emailAddress">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.emailAddress" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -177,7 +177,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ADDRESS_ID}}">{{vm.vari[0].HOST_ADDRESS_ID}}</label>
-                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.hostAddressId">
+                    <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.hostAddressId" name="none" autocomplete="off">
                 </div>
             </div>
         </div>

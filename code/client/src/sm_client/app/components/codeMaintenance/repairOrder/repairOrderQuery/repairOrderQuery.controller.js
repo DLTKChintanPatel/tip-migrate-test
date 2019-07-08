@@ -1,11 +1,13 @@
-// LINT_TAG 6131F3EE98193751C726DB2A4AF89F1D62D5CA939D13E57D2630C20C963D2161
+// LINT_TAG 7882CEE5B8F21790689BB39FD461EBD701C30B54BC96E48F2A1269F7A566B0E4
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 
 class RepairOrderQueryController extends RepairOrderController {
-    constructor(repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice) {
-        super('RepairOrderQueryController', repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope);
+    constructor(repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, $location, $timeout, repairorderservice, messageDialogBoxService) {
+        super('RepairOrderQueryController', repairOrderQueryService, dataService, $state, repairorderdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -71,6 +73,29 @@ class RepairOrderQueryController extends RepairOrderController {
                     this.navToListTab();
                 }
             } );
+    }
+
+    openPartNumberFind() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK ( row ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (row && row[0].partNumber) {
+            this.domain.queryData.partNumber = row[0].partNumber;
+        }
+    }
+
+    openCustomerFind() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(rows) {
+        angular.element('#customerQuery').modal('hide');
+        if (rows && rows.length > 0 && rows[0] && rows[0].customer) {
+            this.domain.queryData.customerNumber = rows[0].customer;
+        }
     }
 }
 
