@@ -141,7 +141,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input type="datetime-local" class="form-control" ng-model="vm.queryData.dateRevisedDate" readonly>
+                    <input type="datetime-local" class="form-control" ng-model="vm.queryData.dateRevisedDate" ng-change="vm.valueChanged()">
                 </div>
             </div>
         </div>
