@@ -1,4 +1,4 @@
-// LINT_TAG 8A0CF8F46529AC98544E771516925B591C5C5EF09C781AD6C07B4A866A95FC42
+// LINT_TAG 664A53D7DEC23D3D4E026486967937000D42D18BB4CB7FE079D42C649FF5912E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -13,6 +13,7 @@ class NcApprovalsController extends NonconformanceController {
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
+        this.stateParams = $stateParams;
         this.fromState = $stateParams.fromState;
         this.ncApprovalsService = ncApprovalsService;
         this.siState = this.domain.getSiStateData();
@@ -66,7 +67,7 @@ class NcApprovalsController extends NonconformanceController {
         //            self.reverseRecord( args.newNcStatus );
         //        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
-            self.process();
+            self.process(true);
         } );
     }
 
@@ -209,7 +210,7 @@ class NcApprovalsController extends NonconformanceController {
 
             if ( this.ncApprovalsGridData ) {
                 if ( this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA" ) {
-                    this.process();
+                    this.process(this.stateParams.canAutoProcess);
                 }
             }
         };
@@ -304,21 +305,23 @@ class NcApprovalsController extends NonconformanceController {
         this.ncRecord.attachGrpAppr = attachmentGrp;
     }
 
-    process () {
-        let approvedList = [];
-        for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
-            if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
-                approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+    process (canAutoProcess) {
+        if (canAutoProcess) {
+            let approvedList = [];
+            for ( let i = 0; i < this.ncApprovalsGridData.length; i++ ) {
+                if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
+                    approvedList.push( this.ncApprovalsGridData[i].datetimeAppr );
+                }
             }
-        }
-        let count = 0;
-        for ( let j = 0; j < approvedList.length; j++ ) {
-            if ( approvedList[j] == null ) {
-                count = count + 1;
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
             }
-        }
-        if ( count == 0 ) {
-            this.processToNextNcStatus();
+            if ( count == 0 ) {
+                this.processToNextNcStatus();
+            }
         }
     }
 
@@ -620,7 +623,7 @@ class NcApprovalsController extends NonconformanceController {
                     } else {
                         this.ncData.ncRecord = data.ncRecord;
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
-                        super.navigateToPage( 'ncapprovals', {}, true );
+                        super.navigateToPage( 'ncapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                         angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     }
@@ -696,7 +699,7 @@ class NcApprovalsController extends NonconformanceController {
                         this.apprModelClear();
                         this.ncData.ncRecord = data.ncRecord;
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
-                        super.navigateToPage( 'ncapprovals', {}, true );
+                        super.navigateToPage( 'ncapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                     }
                 } );

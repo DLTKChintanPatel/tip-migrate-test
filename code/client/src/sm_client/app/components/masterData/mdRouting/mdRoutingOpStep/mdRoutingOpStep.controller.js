@@ -1,4 +1,4 @@
-// LINT_TAG 3D804D1BD49270827E23C5CD5EA1E04F183B2C6FAA5A1CD089C4D8589FCF47A9
+// LINT_TAG CF85BF9DCDAA47D38F3CF206E0092B1580935583688B5E760A6F53B11DFE7D3A
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -451,7 +451,27 @@ class mdRoutingOpStepController extends mdRoutingController {
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.addClass( "uppercase" );
                 } else if ( e.dataField == 'workCenter' ) {
+                    self.opRecordedEdited = true;
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        e.row.data.workCenter = args.value;
+                        let params = {
+                            "workCenter":   e.row.data.workCenter,
+                            "businessUnit": self.userData.businessUnit
+                        };
+                        self.dataService.findWorkCenterList(params).then(data =>{
+                            if (data.data.message) {
+                                self.warningMessage = data.data.message;
+                                angular.element('#generalRoutingOpWarningModal').modal('show');
+                            } else {
+                                if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                                    e.row.data.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                                } else {
+                                    e.row.data.workCenterDesc = "";
+                                }
+                            }
+                        });
+                    };
                 } else if ( e.dataField == 'reworkType' ) {
                     e.editorElement.addClass( "uppercase" );
                 } else if ( e.dataField == 'operationHours' ) {
@@ -622,6 +642,13 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "alignment": 'center',
                 "dataField": 'workCenter',
                 "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'workCenterDesc',
+                "caption":      lang.WORK_CENTER_DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":          'center',

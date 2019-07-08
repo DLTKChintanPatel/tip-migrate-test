@@ -1,4 +1,4 @@
-// LINT_TAG 3622AE2AE5E16027CB8DC88E518B5AE0D469796E04E31B8223E3B09840B3FA71
+// LINT_TAG CC14B5B03F3ECD711C8F7825F0F21300A98C1E29201A8C20D60EBB608A9DEDB7
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -240,6 +240,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.setNcData(data);
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                        this.domain.setNcType(this.ncType);
                         this.ncRecord = this.ncData.ncRecord;
                         this.setHoldRelData();
                         super.setHeaderInfo( this.ncRecord, this.parentScope );
@@ -308,6 +309,11 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
                 this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
                 this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
+                this.ncRecord.ncCommodity = this.domain.sfeWorkOrder.commodityCode;
+                this.ncRecord.ncPartCriticality = this.domain.sfeWorkOrder.partCriticalityCode;
+                this.ncRecord.partFamily = this.domain.sfeWorkOrder.partFamily;
+                this.ncRecord.mslLevel = this.domain.sfeWorkOrder.moistureSensitivityLevel;
+                this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
 
                 this.getWorkOrder();
                 if (this.isSfeLinkedSerializedNc()) {
@@ -1408,7 +1414,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialNum = '';
@@ -2292,13 +2298,24 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "workCenter",
-            "ngChangeEventName":       "dataModified",
+            "ngChangeEventName":       "changeWorkCenter",
             "ngClickEventName":        "openWorkCenterFindForm",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true
+        },
+        {
+            "id":                "workCenterDesc",
+            "elementType":       "input",
+            "displayLabelID":    "WORK_CENTER_DESCRIPTION",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        true,
+            "dataSourceName":    "ncRecord",
+            "bindValue":         "workCenterDesc",
+            "ngChangeEventName": "dataModified",
         },
         {
             "id":                      "ncInspector",
@@ -4202,6 +4219,7 @@ class NcIdentificationController extends NonconformanceController {
     workCenterFindFormGridClickOK(selectedRow) {
         angular.element('#workCenterQuery').modal('hide');
         this.ncRecord.workCenter = selectedRow.workCenter;
+        this.ncRecord.workCenterDesc = selectedRow.wcDesc;
         this.dataModified();
     }
 
@@ -5251,6 +5269,30 @@ class NcIdentificationController extends NonconformanceController {
                     this.saveNcDataToDb();
                 }
             });
+    }
+
+    changeWorkCenter() {
+        this.dataModified();
+        if (this.ncRecord.workCenter && this.ncRecord.workCenter != "" && this.ncRecord.workCenter != null) {
+            let params = {
+                "workCenter":   this.ncRecord.workCenter,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findWorkCenterList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                        this.ncRecord.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                    } else {
+                        this.ncRecord.workCenterDesc = "";
+                    }
+                }
+            });
+        } else {
+            this.ncRecord.workCenterDesc = "";
+        }
     }
 }
 
