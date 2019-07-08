@@ -1,4 +1,4 @@
-// LINT_TAG 37256F8A609A9138FE067318488C853FDB8179A217BE543183EDA292F29EA31E
+// LINT_TAG 462291B82BD5A4B0BF41B6D6A6B8B00BF7BAF527C004B891E88773B5CE0CD73A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -939,20 +939,20 @@ public class InterfaceOracleToTipQaDAO {
             List<IntSnTransTmp> finalSnList = new ArrayList<>();
 
             if ("3".equals(workOrder.getWorkOrderType())) {
-                oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, itemMaster);
+                oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
                 for (IntSnTransTmp serialSn : oracleSnList) {
                     GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
                     if (existingSn == null) {
                         finalSnList.add(serialSn);
                     } else if (autoAssignActivate == true) {
-                        serialSn.setOperation("REASSIGN");
+                        serialSn.setOperation(snSetup.getDfltReAsgnOpcde());
                         finalSnList.add(serialSn);
                     }
                 }
                 saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList);
             } else if ("1".equals(workOrder.getWorkOrderType())) {
                 if (viewSnList != null && !viewSnList.isEmpty()) {
-                    oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, itemMaster);
+                    oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster);
                     for (IntSnTransTmp serialSn : oracleSnList) {
                         GSerialAssign existingSn = serialAssignDAO.getGSerialAssignRecord(serialSn.getSerialnum(), serialSn.getPartNumber(), workOrder.getBusinessUnit());
                         if (existingSn != null) {
@@ -960,7 +960,7 @@ public class InterfaceOracleToTipQaDAO {
                                     String.format("This Part Number/Serial Number Combination has already been assigned to an existing Work Order (%s) in TIPQA.",
                                             existingSn.getWorkOrder()));
                         } else if (autoAssignActivate) {
-                            autoAssignSerialToWorkOrderForSingleQty(agentInfo, workOrder, itemMaster, buObject, logId, workOrderType, finalSnList);
+                            autoAssignSerialToWorkOrderForSingleQty(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType, finalSnList);
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                     "TIPQA has been activated to Auto-Assign Serial Numbers. The Serial Number from Oracle will be ignored.");
                         } else {
@@ -969,7 +969,7 @@ public class InterfaceOracleToTipQaDAO {
                     }
                     saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalSnList);
                 } else if (autoAssignActivate == true) {
-                    autoAssignSerialToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, workOrderType);
+                    autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType);
                 }
             }
         }
@@ -979,6 +979,7 @@ public class InterfaceOracleToTipQaDAO {
     public boolean processSerialNumberForWorkOrderWipOperation(AgentInfoDTO agentInfo, long logId) throws SQLException, IOException, IOException {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
         Date lastRan = null;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_SNASSIGN_OP");
         lastRan = hostDateObj.getDateModified();
@@ -1064,7 +1065,7 @@ public class InterfaceOracleToTipQaDAO {
             newSn.setHostOrganization((String) element[1]);
             newSn.setComponent((String) element[6]);
             newSn.setRStatus("A");
-            newSn.setOperation("ASSIGN");
+            newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("F");
@@ -1112,6 +1113,7 @@ public class InterfaceOracleToTipQaDAO {
             StgWorkOrder workOrder,
             GWorkOrderType workOrderType,
             GBusinessUnit buObject,
+            SnSetup snSetup,
             GItemMaster itemMaster) throws SQLException {
         for (Object[] element : viewSnList) {
             IntSnTransTmp newSn = new IntSnTransTmp();
@@ -1121,7 +1123,7 @@ public class InterfaceOracleToTipQaDAO {
             newSn.setHostOrganization((String) element[5]);
             newSn.setComponent((String) element[3]);
             newSn.setRStatus("A");
-            newSn.setOperation("ASSIGN");
+            newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("F");
@@ -1185,7 +1187,7 @@ public class InterfaceOracleToTipQaDAO {
         return true;
     }
 
-    public boolean autoAssignSerialToWorkOrderForSingleQty(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<IntSnTransTmp> finalList) throws SQLException, IOException {
+    public boolean autoAssignSerialToWorkOrderForSingleQty(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<IntSnTransTmp> finalList) throws SQLException, IOException {
         if (!commonValidationForAutoAssignSnToWo(agentInfo, workOrder, itemMaster, logId)) {
             return false;
         }
@@ -1224,7 +1226,7 @@ public class InterfaceOracleToTipQaDAO {
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
             newSn.setRStatus("A");
-            newSn.setOperation("ASSIGN");
+            newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("F");
@@ -1248,7 +1250,7 @@ public class InterfaceOracleToTipQaDAO {
         return true;
     }
 
-    public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType) throws SQLException, IOException {
+    public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup, GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType) throws SQLException, IOException {
         if (!commonValidationForAutoAssignSnToWo(agentInfo, workOrder, itemMaster, logId)) {
             return false;
         }
@@ -1288,7 +1290,7 @@ public class InterfaceOracleToTipQaDAO {
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
             newSn.setRStatus("A");
-            newSn.setOperation("ASSIGN");
+            newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("F");
