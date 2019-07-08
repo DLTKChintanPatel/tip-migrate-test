@@ -1,4 +1,4 @@
-// LINT_TAG 66CF30355EDCDB3F036575AA84F2EB4DC050A2510C252C8693F6C28A0B275E5E
+// LINT_TAG 3DCB3508C3A9E0184AE0DFEF1CCD72DF64EBD75457D903309A06B9366741FAEB
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -117,15 +117,6 @@ public class StgPoLineDAO {
         cr.add(Restrictions.eq("poLine", poLine));
         cr.add(Restrictions.eq("releaseNum", releaseNum));
         RiPoLineShipment poLineShipment = (RiPoLineShipment) cr.uniqueResult();
-
-        if(Objects.isNull(poLineShipment)) {
-            poLineShipment = new RiPoLineShipment();
-
-            poLineShipment.setBusinessUnit(businessUnit);
-            poLineShipment.setPoLine(poLine);
-            poLineShipment.setPoNumber(poNumber);
-            poLineShipment.setReleaseNum(releaseNum);
-        }
         return poLineShipment;
     }
 

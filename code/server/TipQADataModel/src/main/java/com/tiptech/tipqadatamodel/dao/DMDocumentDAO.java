@@ -1,4 +1,4 @@
-// LINT_TAG AE3A3607D708CE47E4C364AAF1573D87DEF8369D1EFFA4B9BF7C1BE9A67B3ABA
+// LINT_TAG 7AD4193196F5F68D6CF056635E321572C11770F6D5D6B08F5AAD80691B586204
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -588,7 +588,7 @@ public class DMDocumentDAO extends BaseDAO {
 
     }
     
-    public List<DmDocumentResultDTO> getDmDocumentList(String busUnit, List<String> dmTypes, QueryOptionsDTO qOptions) {
+    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions) {
         
         List<SelectDTO> selects = qOptions.getSelects();
         
@@ -701,7 +701,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         
         sql.append("WHERE DM_DOCUMENT.DM_TYPE_CODE IN ( :dmTypes ) \n");
-        sql.append("AND DM_DOCUMENT.BUSINESS_UNIT = :bu \n");
+        sql.append("AND DM_DOCUMENT.BUSINESS_UNIT IN (:buList) \n");
         
         for ( String crit : qOptions.getCriteria() ) {
             sql.append(crit);
@@ -714,7 +714,7 @@ public class DMDocumentDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList("dmTypes", dmTypes);
-        query.setParameter("bu", busUnit);
+        query.setParameterList("buList", buList);
         
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {

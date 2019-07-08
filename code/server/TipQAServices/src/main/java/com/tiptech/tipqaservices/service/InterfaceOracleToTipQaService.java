@@ -1,4 +1,4 @@
-// LINT_TAG A310DFB38A61865D76408A13DD3495663B52906F83E405299834FB67BAA99B5B
+// LINT_TAG 427ED8A89D38CCF0B3C5A06A70D35F173C2FFFEACCC48BEA13FE976DB067490A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,10 +63,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             agentStatusDAO.update(status);
             response = processAgent(request, agentInfo);
 
-            if (response) {
-                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-                agentStatusDAO.update(status);
-            }
+            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
+            agentStatusDAO.update(status);
         }
 
         return response;
@@ -75,36 +73,42 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     @Override
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
         GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-        status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
         InterfaceAgentOptions agentOptions;
         agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
-        long l = agentInfo.getNextStartTime().getTime();
-        switch (agentOptions.scheduleType) {
-            case "Minutes":
-                status.setNextStartTime(
-                        new Date(l + parseInt(agentOptions.scheduleInterval) * 60000)
-                );
-                break;
-            case "Daily":
-                status.setNextStartTime(
-                        new Date(l + 1440 * 60000)
-                );
-                break;
-            case "Weekly":
-                status.setNextStartTime(
-                        new Date(l + 10080 * 60000)
-                );
-                break;
-            default:
-                break;
+        if ("Active".equals(status.getAgentStatus())) {
+            long l = agentInfo.getNextStartTime().getTime();
+            switch (agentOptions.scheduleType) {
+                case "Minutes":
+                    status.setNextStartTime(
+                            new Date(l + parseInt(agentOptions.scheduleInterval) * 60000)
+                    );
+                    break;
+                case "Daily":
+                    status.setNextStartTime(
+                            new Date(l + 1440 * 60000)
+                    );
+                    break;
+                case "Weekly":
+                    status.setNextStartTime(
+                            new Date(l + 10080 * 60000)
+                    );
+                    break;
+                default:
+                    break;
+            }
+
+            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
+            agentStatusDAO.update(status);
         }
 
-        agentStatusDAO.update(status);
         Boolean response = false;
         //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
 
         switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+            case BOM:
+                response = processAgentBom(agentInfo);
+                break;
             case COMMODITY:
                 response = processAgentCommodity(agentInfo);
                 break;
@@ -142,14 +146,31 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
         }
 
-        if (response) {
-            status.setAgentStatus("Active"); // TODO create enum for agent status types
+        if ("Running".equals(status.getAgentStatus())) {
+            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+            status.setLastRunTime(new Date());
             agentStatusDAO.update(status);
         }
 
         return response;
     }
 
+    private Boolean processAgentBom(AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface to staging");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentBom Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+    
     private Boolean processAgentCommodity(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;

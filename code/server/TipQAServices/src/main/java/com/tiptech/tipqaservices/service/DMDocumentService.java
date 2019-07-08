@@ -1,4 +1,4 @@
-// LINT_TAG 5BE055C215A19B2CCB9059314FDE2DF653585474EF5CAC2CB61B1B5192184AED
+// LINT_TAG A1347BCF2611EA1159E9BC0344A4CA8749D8EC86A7AECB00A117396C546FD11F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1729,7 +1729,9 @@ public class DMDocumentService {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }
         
-        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(userInfo.getBusinessUnit(), dmTypesToView, qOptions);
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        
+        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions);
         
         // Get set of those which are ONLY view
         Set<String> dmTypesAvailableToViewOnly = new HashSet<>();

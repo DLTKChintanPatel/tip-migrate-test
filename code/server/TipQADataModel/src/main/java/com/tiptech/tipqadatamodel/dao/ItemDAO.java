@@ -1,4 +1,4 @@
-// LINT_TAG E54232C7964A71FF84DD38FDD1DF16AC514472BC0C3800B53F0E494A553CC3A9
+// LINT_TAG D2C68CD8B4B56F3D2CF1485DCC97BC5CF6C11B2B9836BB5FC189A4E25BD7534
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -32,6 +32,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -2921,5 +2922,62 @@ public class ItemDAO extends BaseDAO {
         
         List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
         return snBomUpper;
+    }
+
+    @Transactional
+    public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder, Long bomConfigId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
+        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("bomConfigId", bomConfigId));
+
+        SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
+
+        if (isNull(snBomUpper)) {
+            snBomUpper = new SnBomUpper();
+            snBomUpper.setBusinessUnit(businessUnit);
+
+            //defaults for new record
+            snBomUpper.setRStatus("A");
+        }
+
+        return snBomUpper;
+    }
+
+    @Transactional
+    public SnBomLower getsnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llPnRev) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnBomLower.class);
+        cr.add(Restrictions.eq("llUlsn", llUlsn));
+        cr.add(Restrictions.eq("ulRev", ulRev));
+        cr.add(Restrictions.eq("llOrder", llOrder));
+        cr.add(Restrictions.eq("llPartNumber", llPartNumber));
+        cr.add(Restrictions.eq("llPnRev", llPnRev));
+
+        if (llRefDesignator == null) {
+            cr.add(Restrictions.isNull("llRefDesignator"));
+        } else {
+            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
+        }
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        if (hostItemId != null) {
+            cr.add(Restrictions.eq("hostItemid", hostItemId));
+        }
+
+        SnBomLower snBomLower = (SnBomLower) cr.uniqueResult();
+
+        if (isNull(snBomLower)) {
+            snBomLower = new SnBomLower();
+            snBomLower.setBusinessUnit(businessUnit);
+        }
+
+        return snBomLower;
     }
 }
