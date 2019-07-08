@@ -1,4 +1,4 @@
-// LINT_TAG AE3A3607D708CE47E4C364AAF1573D87DEF8369D1EFFA4B9BF7C1BE9A67B3ABA
+// LINT_TAG C4AA71BAD6C605758335F3E9D67B37BC15A0FBD2A7A311E651AE84903F22639F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1287,9 +1287,10 @@ public class DMDocumentDAO extends BaseDAO {
         return result;
     }
      
-    public GContract getContract(String aContract, String project, String priortyRating) {
+    public List<GContract> getContract(List<String> businessUnits, String aContract, String project, String priortyRating) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GContract.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         if (!StringHelper.isNullorEmpty(aContract)) {
             cr.add(Restrictions.eq("contract", aContract));
         }
@@ -1300,8 +1301,7 @@ public class DMDocumentDAO extends BaseDAO {
             cr.add(Restrictions.eq("priorityRating", priortyRating));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
-        GContract gContract = (GContract) cr.uniqueResult();
-        return gContract;
+        return cr.list();
     }
     
     public List<DmDocumentHist> getDmDocumentReleasedList ( String businessUnit, long dmsn ,boolean isReleased) {
