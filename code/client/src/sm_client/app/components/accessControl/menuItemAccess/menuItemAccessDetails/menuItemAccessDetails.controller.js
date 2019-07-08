@@ -378,6 +378,18 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             }
         }
         topoSortList.reverse();
+        
+        topoSortList = topoSortList.sort((itemA, itemB) => {
+            return menuItemByMenuId[itemA].moduleSeq - menuItemByMenuId[itemB].moduleSeq;
+        });
+
+        for (let menuItem of menuItems) {
+            if(childList[menuItem.menuId]) {
+                childList[menuItem.menuId] = childList[menuItem.menuId].sort((itemA, itemB) => {
+                    return menuItemByMenuId[itemA].moduleSeq - menuItemByMenuId[itemB].moduleSeq;
+                });
+            }
+        }
 
         let hierarchyList = [];
         let traversed = [];
@@ -388,9 +400,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             }
         }
 
-        hierarchyList = hierarchyList.sort((itemA, itemB) => {
-            return itemA.moduleSeq - itemB.moduleSeq;
-        });
+        // hierarchyList = hierarchyList.sort((itemA, itemB) => {
+        //     return itemA.moduleSeq - itemB.moduleSeq;
+        // });
 
         return hierarchyList;
     }

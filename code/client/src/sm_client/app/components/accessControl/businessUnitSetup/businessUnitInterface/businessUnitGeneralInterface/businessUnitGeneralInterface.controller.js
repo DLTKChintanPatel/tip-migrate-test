@@ -12,6 +12,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.interfaceProfiles = [];
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
+        this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
         this.activate();
     }
 

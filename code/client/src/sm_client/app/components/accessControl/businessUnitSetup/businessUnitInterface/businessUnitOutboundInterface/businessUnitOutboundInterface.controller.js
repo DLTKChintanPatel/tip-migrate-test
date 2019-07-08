@@ -39,6 +39,7 @@ class businessUnitOutboundInterfaceController extends BusinessUnitSetupControlle
         else{
             this.screenIsViewOnly = false;
         }
+        this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
     }
 }
 

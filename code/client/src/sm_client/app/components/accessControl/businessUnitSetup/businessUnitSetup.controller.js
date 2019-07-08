@@ -32,6 +32,7 @@ class BusinessUnitSetupController extends ComponentController {
                 self.springlogout();
             }
         });
+        this.interfaceTabEnabled = this.userData.menuAccessMap.ACtsAcBumInterface487 && this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'N';
         // this.activate();
     }
 
