@@ -91,6 +91,7 @@ public class FactoryDAO {
                 cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
             }
         } 
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GFactoryCode> factoryCodes = cr.list();
         return factoryCodes;     
     }
