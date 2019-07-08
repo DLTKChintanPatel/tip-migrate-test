@@ -1,4 +1,4 @@
-// LINT_TAG 4329B4583F3F5C8871279319BC08D35D4E128C90C8469AE820B2D173E682678F
+// LINT_TAG 56D8B549AF74FC4BA22A48F27549C1294B68877838EF12BD3F3CC84BC75221A6
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -483,7 +483,7 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    }; 
+    };
 
     public static enum WO_SUBAGENT_LOTCODE {
         DEFAULT_ASSIGN_OPERATION ("ASSIGN"),
@@ -497,5 +497,16 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    };   
+    };
+
+    public static enum AGENT_VENDOR {
+        DEFAULT_SITE_CODE ("N/A");
+        private final String value;
+        private AGENT_VENDOR(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }

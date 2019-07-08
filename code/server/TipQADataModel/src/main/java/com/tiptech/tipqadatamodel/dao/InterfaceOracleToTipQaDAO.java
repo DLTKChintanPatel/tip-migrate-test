@@ -1,4 +1,4 @@
-// LINT_TAG 462291B82BD5A4B0BF41B6D6A6B8B00BF7BAF527C004B891E88773B5CE0CD73A
+// LINT_TAG 26A9ACAC9067A7E3A3678CBC9E770F61E4E5049CFDECFEE892B5F6C1836DEE28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1824,7 +1824,7 @@ public class InterfaceOracleToTipQaDAO {
 
 
 
-    private String getVendoViewSql(String viewName, Date lastRan, GBusinessUnit gBusinessUnit, Boolean flag) {
+    private String getVendorViewSql(String viewName, Date lastRan, GBusinessUnit gBusinessUnit, Boolean flag) {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("select * from " );
@@ -1865,7 +1865,7 @@ public class InterfaceOracleToTipQaDAO {
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    SQLQuery query = session.createSQLQuery( getVendoViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
+                    SQLQuery query = session.createSQLQuery( getVendorViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
                     if (!isNull(lastRan)) {
@@ -1928,7 +1928,7 @@ public class InterfaceOracleToTipQaDAO {
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
+                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 
@@ -1991,7 +1991,7 @@ public class InterfaceOracleToTipQaDAO {
             if(!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
+                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 

@@ -1,4 +1,4 @@
-// LINT_TAG BE50352E365930C11F88343744E9D272D1D6D5256CD30F3823F023890D543641
+// LINT_TAG DA8D200C68FA40C5824E44925EA1653A99DF39B480A56D8DF867331E3CABD375
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -133,11 +133,10 @@ public class StgVendorDAO {
                 else{
                     session.update(stgVendorSites);
                 }
-//                tx.commit();
+                tx.commit();
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved VendorSites: " + stgVendorSites.getvNumber());
             }
-//            session.close();
             response = true;
         }
         catch (Exception e) {

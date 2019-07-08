@@ -1,3 +1,4 @@
+// LINT_TAG C818B1B8084285060F0EAB53A9DCBC45DC4E2F63BBC2A4849AFF1BC2AED0AA30
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -8,7 +9,7 @@ public class StgPoLineItemClause extends StgMasterBase {
     private long poLine;
     private String clauseCode;
     private String clauseDesc;
-    private long clauseMtsn;
+    private Long clauseMtsn;
     private long releaseNum;
     private long shipmentNum;
 
@@ -52,11 +53,11 @@ public class StgPoLineItemClause extends StgMasterBase {
         this.clauseDesc = clauseDesc;
       }
 
-      public long getClauseMtsn() {
+      public Long getClauseMtsn() {
         return clauseMtsn;
       }
 
-      public void setClauseMtsn(long clauseMtsn) {
+      public void setClauseMtsn(Long clauseMtsn) {
         this.clauseMtsn = clauseMtsn;
       }
 

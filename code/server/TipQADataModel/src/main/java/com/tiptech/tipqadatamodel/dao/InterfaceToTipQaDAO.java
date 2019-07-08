@@ -1,4 +1,4 @@
-// LINT_TAG 17F3E2D9BC20747C7AB9E2E31E24239AE9BCCA842C36A4411C06EB29E4502183
+// LINT_TAG 6BDD7A46399FA54DCC60E3D7412B886C42573BB26A2A3241764304D356F5970C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1175,7 +1175,7 @@ public class InterfaceToTipQaDAO {
                         gVendor.setVStatus("U");
                     }
 
-                    String[] nullPropertyNames = getNullPropertyNames(gVendor);
+                    String[] nullPropertyNames = getNullPropertyNames(stgVendor);
                     String[] propertiesToSkip = null;
 
                     if(newRecord) {
@@ -1205,14 +1205,14 @@ public class InterfaceToTipQaDAO {
 
                     if(saveResult && newRecord  && "F".equals(ASBSC) ) {
 
-                        GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), "N/A");
+                        GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
                         if( gVendorSites.getGVendorSitesPk() == 0  ) {
-                            gVendorSites = getDefaultVendorSite("N/A");
+                            gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
                             gVendorSites.setBusinessUnit(businessUnit);
                             gVendorSites.setVNumber(stgVendor.getvNumber());
                             gVendorSitesDAO.updateSmRecord(gVendorSites);
                         }
-                        updateChildVendorsSites(businessUnit,gVendor.getVNumber(), "N/A", gVendor.getSrCategory());
+                        updateChildVendorsSites(businessUnit,gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
                     }
                     stgVendor.setrStatus(saveResult ? "C" : "E");
                     stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo);
@@ -1244,7 +1244,7 @@ public class InterfaceToTipQaDAO {
                         gVendor.setVStatus("U");
                         gVendorDAO.updateSmRecord(gVendor);
                     }
-                    String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : "N/A";
+                    String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
                     updateSrStateChange(stgSites,newRecord, siteCode);
                     updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
                 }
@@ -1293,7 +1293,7 @@ public class InterfaceToTipQaDAO {
                     List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber());
                     for(GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
                         if(!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
-                            String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : "N/A";
+                            String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
                             updateSrStateChange(stgSites,newRecord, siteCode);
                             updateHostVendorStatus(gVendorByParentNumber, siteCode, gBusinessUnit.getParentBu());
                         }
@@ -1582,7 +1582,7 @@ public class InterfaceToTipQaDAO {
     }
 
     public Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo, long logId)
-            throws SQLException, IOException, Exception {
+            throws Exception {
         Boolean response = false;
 
         try {
@@ -1606,8 +1606,7 @@ public class InterfaceToTipQaDAO {
                     if( !Objects.isNull(attachment)) {
                         //getting attachment group
                         if (attachment.length() > 2000 * 1024 ) {
-                            //@TODO MB
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File (%s) not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,The Attachment File" + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size (% mb) exceeds the Maximum Attachment Size allowed (% mb) in Access Control/Setup/Global Product Parameters,");
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "The Attachment File " + stgClauseCode.getAttachmentFileName() + " not imported. The Attachment Size" +  ((int)(attachment.length() /1024)) +  " exceeds the Maximum Attachment Size allowed 2000 mb in Access Control/Setup/Global Product Parameters,");
                             continue;
                         }
                         ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit, "ATTACHMENT");

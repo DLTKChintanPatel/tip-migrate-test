@@ -1,3 +1,4 @@
+// LINT_TAG 71E409A5B698E21A800F9557A705777F0F3D09C458B9EA7C0B0756543BA7CC7D
 package com.tiptech.tipqadatamodel.domain;
 import java.sql.Clob;
 import java.util.Date;
@@ -8,7 +9,7 @@ public class StgPoLineItem extends StgMasterBase{
     private long releaseNum;
     private long poLine;
     private long shipmentNum;
-    private long shipmentQty;
+    private Long shipmentQty;
     private Date scheduleDate;
     private Date dateMrpNeeded;
     private Date dateOrgPromised;
@@ -20,30 +21,13 @@ public class StgPoLineItem extends StgMasterBase{
     private String poLineStatus;
     private String inspRequired;
     private String purchaseType;
-    private long purchHeaderNotesMtsn;
+    private Long purchHeaderNotesMtsn;
     private String mfgPartNumber;
     private String contractHeader;
-    private long contractLineItem;
+    private Long contractLineItem;
     private String priorityRating;
     private Clob purchaseHeaderText;
     private Clob purchaseText;
-
-
-    public Clob getPurchaseHeaderText() {
-        return purchaseHeaderText;
-    }
-
-    public void setPurchaseHeaderText(Clob purchaseHeaderText) {
-        this.purchaseHeaderText = purchaseHeaderText;
-    }
-
-    public Clob getPurchaseText() {
-        return purchaseText;
-    }
-
-    public void setPurchaseText(Clob purchaseText) {
-        this.purchaseText = purchaseText;
-    }
 
     public long getPoLineItemId() {
         return poLineItemId;
@@ -85,11 +69,11 @@ public class StgPoLineItem extends StgMasterBase{
         this.shipmentNum = shipmentNum;
     }
 
-    public long getShipmentQty() {
+    public Long getShipmentQty() {
         return shipmentQty;
     }
 
-    public void setShipmentQty(long shipmentQty) {
+    public void setShipmentQty(Long shipmentQty) {
         this.shipmentQty = shipmentQty;
     }
 
@@ -181,11 +165,11 @@ public class StgPoLineItem extends StgMasterBase{
         this.purchaseType = purchaseType;
     }
 
-    public long getPurchHeaderNotesMtsn() {
+    public Long getPurchHeaderNotesMtsn() {
         return purchHeaderNotesMtsn;
     }
 
-    public void setPurchHeaderNotesMtsn(long purchHeaderNotesMtsn) {
+    public void setPurchHeaderNotesMtsn(Long purchHeaderNotesMtsn) {
         this.purchHeaderNotesMtsn = purchHeaderNotesMtsn;
     }
 
@@ -205,11 +189,11 @@ public class StgPoLineItem extends StgMasterBase{
         this.contractHeader = contractHeader;
     }
 
-    public long getContractLineItem() {
+    public Long getContractLineItem() {
         return contractLineItem;
     }
 
-    public void setContractLineItem(long contractLineItem) {
+    public void setContractLineItem(Long contractLineItem) {
         this.contractLineItem = contractLineItem;
     }
 
@@ -219,5 +203,21 @@ public class StgPoLineItem extends StgMasterBase{
 
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
+    }
+
+    public Clob getPurchaseHeaderText() {
+        return purchaseHeaderText;
+    }
+
+    public void setPurchaseHeaderText(Clob purchaseHeaderText) {
+        this.purchaseHeaderText = purchaseHeaderText;
+    }
+
+    public Clob getPurchaseText() {
+        return purchaseText;
+    }
+
+    public void setPurchaseText(Clob purchaseText) {
+        this.purchaseText = purchaseText;
     }
 }
