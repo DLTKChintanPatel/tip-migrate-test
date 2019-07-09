@@ -1057,7 +1057,7 @@ SUPERSEDED_PARTREV=Superseded by Part Revision
 FORMAT_NAME_REQUIRED=Description is required
 RATING_YEAR=Rating Year
 RECALCULATED_CALIBRATION_DUE_DATE_=OUT_TRANSACTIONS \= Recalculate Calibration Due Date on Out Transactions
-ENABLE_TRANSACTION_LOGGING=Enable Transaction Logging
+ENABLE_EXTERNAL_TRANSACTION_LOGGING=Enable External Transaction Logging
 NO_ACCESS=No Access
 ENABLE_DATA_ARCHIVING=Enable Data Archiving
 DRAWING_NUMBER=Drawing Number
@@ -8012,3 +8012,5 @@ AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION = Audit must be approved prior to com
 ERROR_ENCOUNTERED= Error encountered on the server side. Please contact your TIPQA administrator.
 INTERFACE_FORM = Interface Form
 SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED = A Sub Step Order is required if the Step Order is populated
+DMDOCUMENTHIST = DM History
+
