@@ -1,4 +1,4 @@
-// LINT_TAG D75AF5EFC3866AA694B6E1B3155A6B3D9689E1569FB5BC3BB9800DC8493AA99
+// LINT_TAG ABB1DD809C62978B2AAFC6D944D0BA3D29672024F0ADFD1B339DEA96E83590C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -508,7 +508,7 @@ public class AuditService {
         boolean isValid = true;
         //validate project  
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
-        if(amType.getProjectValidate().equals("V") && isValid){
+        if(("V").equals(amType.getProjectValidate()) && isValid){
             GContract project = contractDAO.getContractByProject(amRecord.getProject(), businessUnits);
             if(project == null){
                 isValid = false;
@@ -516,7 +516,7 @@ public class AuditService {
             }
         }
         //validate customer
-        if(amType.getCustomerValidate().equals("V") && isValid){
+        if(("V").equals(amType.getCustomerValidate()) && isValid){
             GCustomer customer = customerDAO.getCustomerRecord(amRecord.getCustomerNumber(), businessUnits);
             if(customer == null){
                 isValid = false;
@@ -524,7 +524,7 @@ public class AuditService {
             }
         }
         //validate program code
-        if(amType.getProgramValidate().equals("V") && isValid){
+        if(("V").equals(amType.getProgramValidate()) && isValid){
             GProgramCode program = programDAO.getProgram(amRecord.getProgramCode(), businessUnits);
             if(program == null){
                 isValid = false;
@@ -1984,7 +1984,7 @@ public class AuditService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
         AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
         for(AmAuditToComm amAuditToComm : amAuditToCommList){
-            if(amType.getCommodityValidate().equals("V")){
+            if(("V").equals(amType.getCommodityValidate())){
                 GCommCode commodityCode = gCommCodeDAO.getCommodityCode(amAuditToComm.getCommRefNum(), businessUnits);
                 if(commodityCode == null){
                     response.setMessage("COMMODITY_CODE_NOT_FOUND");
@@ -2242,7 +2242,7 @@ public class AuditService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
         AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
         for(AmAuditToPn amAuditToPnRecord : amAuditToPnList){
-            if(amType.getPnValidate().equals("V")){
+            if(("V").equals(amType.getPnValidate())){
                 GItemMaster gItem = itemDAO.getItemMaster(amAuditToPnRecord.getPartNumber(), businessUnits);
                 if(gItem == null){
                     response.setMessage("ENTERED_PART_NOT_FOUND");
@@ -2327,7 +2327,7 @@ public class AuditService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
         AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
         for(AmAuditToPgrp amAuditToPgrp : amAuditToPgrpList){
-            if(amType.getPartgroupValidate().equals("V")){
+            if(("V").equals(amType.getPartgroupValidate())){
                 GPartGroup partGroup = gPartGroupDAO.getPartGroup(amAuditToPgrp.getPartGroup(), businessUnits);
                 if(partGroup == null){
                     response.setMessage("PART_GROUP_NOT_FOUND");
@@ -2414,7 +2414,7 @@ public class AuditService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
         AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
         for(AmAuditToProc amAuditToProc : amAuditToProcList){
-            if(amType.getProcessValidate().equals("V")){
+            if(("V").equals(amType.getProcessValidate())){
                 GProcessCodes processCode = gprocessCodesDAO.getProcessCode(amAuditToProc.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.AM, false);
                 if(processCode == null){
                     response.setMessage("PROCESS_CODE_NOT_FOUND");
