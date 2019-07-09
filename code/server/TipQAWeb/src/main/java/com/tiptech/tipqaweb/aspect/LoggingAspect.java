@@ -1,21 +1,28 @@
-// LINT_TAG 7D19EDB3228060252042822203FE4A034C2C3E740F90BA2DE4A3DAFFE82FE545
+// LINT_TAG 96831323667E2F988EC420FF9B78957D6174F3454F039EB2DA54B3A508D760F3
 package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.Clob;
 import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.Objects;
+import javax.servlet.http.HttpServletRequest;
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Aspect
 public class LoggingAspect {
@@ -54,7 +61,7 @@ public class LoggingAspect {
         
         GSetup gSetup = gSetupDAO.getGSetup();
         
-        if (gSetup != null && "T".equals(gSetup.getEnableTransactionLogging())) {
+        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {
             String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
             String response = (Objects.isNull(result) ? "" : result.toString());
             GTransactLog transactLog = new GTransactLog();
@@ -69,6 +76,55 @@ public class LoggingAspect {
             transactLog.setRequest(clob);
             clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
             transactLog.setResponse(clob);
+            transactionLogService.processTransactionLog(transactLog);
+        }
+        return result;
+    }
+    
+    @Around("@annotation(com.tiptech.tipqadatamodel.aspect.LoggableCa)")
+    public Object loggingControllerAdviceAroundLoggableCa(ProceedingJoinPoint joinPoint) throws Throwable {
+        
+        HttpServletRequest httpRequest = ((ServletRequestAttributes) RequestContextHolder
+                .currentRequestAttributes())
+                .getRequest();
+        
+        Object result = joinPoint.proceed(); //continue on the intercepted method
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        
+        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {
+            
+            CorrectiveActionResponseDTO caResultInfo = new CorrectiveActionResponseDTO();
+            BeanUtils.copyProperties(caResultInfo, result);   
+        
+            Correct caInfo = caResultInfo.getCaResults();        
+        
+            GTransactLog transactLog = new GTransactLog();
+            transactLog.setTransactDate(dateUtils.getDateTime());
+            transactLog.setLoginId(userInfo.getLoginId());
+            transactLog.setBusinessUnit(userInfo.getBusinessUnit());
+            transactLog.setvNumber(caInfo.getCaSupplier());
+            transactLog.setSiteCode(caInfo.getSiteCode());
+            transactLog.setModuleType("CA");
+            transactLog.setSequenceNumber(caInfo.getCasn());
+            transactLog.setRevision(Long.toString(caInfo.getRevision()));
+            transactLog.setEventType("Form View");
+            transactLog.setConnectionIp(httpRequest.getRemoteAddr());
+            transactLog.setOperation(joinPoint.getTarget().toString() + "." + joinPoint.getSignature().getName());
+            
+            //TODO - set export license info 
+            
+            transactLog.setUserType(StringUtils.isEmpty(userInfo.getRestrictSupplier()) ? "Internal" : "Supplier");
+            
+            if (!isNullorEmpty(caResultInfo.getMessage()) && caResultInfo.getMessage().length() > 0) {
+                String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
+                String response = (Objects.isNull(result) ? "" : result.toString());
+                Clob clob;
+                clob = new javax.sql.rowset.serial.SerialClob(request.toCharArray());
+                transactLog.setRequest(clob);
+                clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
+                transactLog.setResponse(clob);
+            }
             transactionLogService.processTransactionLog(transactLog);
         }
         return result;
