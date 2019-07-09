@@ -1,4 +1,4 @@
-// LINT_TAG F5F33B057F10D745DF6A5B28CCCDEC433B3CCF6C76FBD3DAEF1AA13D4092ABA5
+// LINT_TAG AFEA318776C5C7E58EC8020DCF60CB94EF88F0589D785D2E9D2803BFE44D571D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -213,16 +213,12 @@ public class DMCategoryDAO extends BaseDAO {
         return dmCategoryRecord;
     }
 
-    public DmCategory dmCategoryCheck(String dmCategory) {
+    public List<DmCategory> dmCategoryCheck(List<String> businessUnits, String dmCategory) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(DmCategory.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("dmCategory", dmCategory));
-
-        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
-        if (isNull(dmCategoryRecord)) {
-            return null;
-        }
-        return dmCategoryRecord;
+        return cr.list();
     }
 
     public List<DmCategory> getDMCategoryList() {

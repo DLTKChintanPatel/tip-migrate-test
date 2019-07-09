@@ -1,7 +1,6 @@
+// LINT_TAG C363C973383589897C929AD68052292A8E7D68F05B549AEEB0531231A40083AC
 
 package com.tiptech.tipqadatamodel.domain;
-
-import java.util.Date;
 
 public class StgBomUpper extends StgMasterBase {
     private long bomUpperId;

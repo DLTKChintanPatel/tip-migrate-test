@@ -1,4 +1,4 @@
-// LINT_TAG 120FB4141D86F9396C88ADAF86CEE1F39FD2ACB180F7CBBEFEC974602106B66B
+// LINT_TAG 8D10B8F202F37783D6499C612F018DE246561BBD54918F906A58A0E97B944846
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
@@ -65,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GRiskAssessmentLevel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -182,6 +184,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -340,6 +343,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private CustomElementDAO customElementDao;
+    
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -659,7 +665,11 @@ public class CorrectiveActionService extends BaseDAO {
 
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
-
+        if(!request.getShowLine()) {
+            //Remove the Duplicates
+            HashSet<Object> seen = new HashSet<>();
+            caRecords.removeIf(e -> !seen.add(e.getCasn()));  
+        }
         response.setCAResponseDTO(caRecords);
         response.setCaPwadmin(caPwAdmin);
         return response;
@@ -724,6 +734,13 @@ public class CorrectiveActionService extends BaseDAO {
                 GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(caRecords.getWorkOrder(), businessUnitList);
                 if (!isNull(gWorkOrder)) {
                     caRecords.setWorkOrderCost(gWorkOrder.getActualCost());
+                }
+            }
+            
+            if (!isNull(caRecords.getWorkCenter())) {
+                GWorkCenter gWorkCenter = workCenterDAO.getWorkCenter(caRecords.getWorkCenter(), businessUnitList);
+                if (!isNull(gWorkCenter)) {
+                    caRecords.setWorkCenterDesc(gWorkCenter.getWcDesc());
                 }
             }
         }
