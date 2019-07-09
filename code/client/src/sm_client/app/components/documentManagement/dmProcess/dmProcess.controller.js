@@ -442,7 +442,8 @@ class dmProcessController extends ComponentController {
         this.dataService.validateDocumentAttachment(params).then(data => {
             $log.info("validateDocumentAttachment result: ", data);
             if (data.data.message) {
-                this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE + "\n" + this.getVariMessage(data.data.message);
+                //this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE + "\n" + this.getVariMessage(data.data.message);
+                this.warningMessage = this.getVariMessage(data.data.message);
                 this.okAction = () => {
                     this.selectFiles();
                 };

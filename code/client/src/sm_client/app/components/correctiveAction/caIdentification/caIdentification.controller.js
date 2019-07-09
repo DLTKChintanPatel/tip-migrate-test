@@ -1,4 +1,4 @@
-// LINT_TAG 17F012945BB365A07B8E145C4CF8ED6B3E5C0AB2FA16556DC00992B9C16FA344
+// LINT_TAG 51C62540DD492B2F17F3842A3B0131938B169B19C76650B9AE280B35E3E4F5E7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2154,6 +2154,8 @@ class CaIdentificationController extends CorrectiveActionController {
     supplierFindFormGridClickOK(supplierRowData) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.caRecord.caSupplier = supplierRowData.supplierNumber;
+        this.focusId = "caSupplier";
+        this.doFocus();
     }
 
     getDefaultContacts() {
@@ -2245,6 +2247,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
         this.dataModified();
+        this.focusId = "caPn";
+        this.doFocus();
     }
 
     insertPoNumber() {
@@ -2264,6 +2268,8 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.siteCode = selectedRow[0].siteCode;
         this.updateSiteCode();
         this.dataModified();
+        this.focusId = "caPo";
+        this.doFocus();
     }
 
     openProgramFindForm() {
@@ -2282,6 +2288,8 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#programQuery').modal('hide');
         this.caRecord.caProgramcode = programRowData[0].programCode;
         this.dataModified();
+        this.focusId = "caProgramcode";
+        this.doFocus();
     }
 
     projectFindForm() {
@@ -2296,6 +2304,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caContract = projectRowData[0].contract;
         }
         this.dataModified();
+        this.focusId = "caProject";
+        this.doFocus();
     }
 
     openFactoryFindForm() {
@@ -2307,6 +2317,8 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#factoryQuery').modal('hide');
         this.caRecord.caFactoryCode = factoryRowData[0].factoryCode;
         this.dataModified();
+        this.focusId = "caFactoryCode";
+        this.doFocus();
     }
 
     openProductGroupFindForm() {
@@ -2318,6 +2330,8 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#productGroupQuery').modal('hide');
         this.caRecord.productGroup = selectedRow[0].productGroup;
         this.dataModified();
+        this.focusId = "productGroup";
+        this.doFocus();
     }
 
     openProductSubGroupFindForm() {
@@ -2329,6 +2343,8 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#productSubGroupQuery').modal('hide');
         this.caRecord.productSubgroup = selectedRow[0].productSubgroup;
         this.dataModified();
+        this.focusId = "productSubgroup";
+        this.doFocus();
     }
 
     openLocationFindForm() {
@@ -2343,6 +2359,8 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#locationQuery').modal('hide');
         this.caRecord.caLocation = RowData[0].locateCode;
         this.dataModified();
+        this.focusId = "caLocation";
+        this.doFocus();
     }
 
     openContractFindForm() {
@@ -2357,6 +2375,8 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caProject = selectedRow[0].project;
         }
         this.dataModified();
+        this.focusId = "caContract";
+        this.doFocus();
     }
 
     openCustomerFindForm() {
@@ -2368,6 +2388,8 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#customerQuery').modal('hide');
         this.caRecord.customerNumber = selectedRow[0].customer;
         this.dataModified();
+        this.focusId = "customerNumber";
+        this.doFocus();
     }
 
     openWorkOrderFindForm() {
@@ -2382,6 +2404,8 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.caProject = selectedRow.project;
         this.caRecord.caQtyNc = selectedRow.orderQty;
         this.lookupPartNumber();
+        this.focusId = "workOrder";
+        this.doFocus();
     }
 
     getWorkOrder() {
@@ -2445,6 +2469,8 @@ class CaIdentificationController extends CorrectiveActionController {
         this.caRecord.workCenter = selectedRow.workCenter;
         this.caRecord.workCenterDesc = selectedRow.wcDesc;
         this.dataModified();
+        this.focusId = "workCenter";
+        this.doFocus();
     }
 
     openSupPartFindForm() {
@@ -2464,9 +2490,13 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.focusId == 'caSupPn') {
             this.caRecord.caSupPn = selectedRow.supplierPartNumber;
             this.dataModified();
+            this.focusId = "caSupPn";
+            this.doFocus();
         } else if (this.focusId == 'mfgPartNumber') {
             this.caRecord.mfgPartNumber = selectedRow.mfgPartNumber;
             this.dataModified();
+            this.focusId = "mfgPartNumber";
+            this.doFocus();
         }
     }
 

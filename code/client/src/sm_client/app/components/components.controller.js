@@ -1,4 +1,4 @@
-// LINT_TAG 887EC71544FDCB221D6653670D7C6F7BF133FDF77F9E89F1129BB4C67411B026
+// LINT_TAG 2A1A1807892B79F7416E74F43A09E7B12EF67FA06BC829B6667761AE2F4B54BB
 /**
  * Base controller class
  */
@@ -1108,7 +1108,10 @@ class ComponentController {
             this.initAuditTrailMemoAttach();
             setTimeout(() => {
                 for (let i = 0; i < this.allAuditTrails.length; i++) {
-                    getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
+                    let gridInstanceTmp = getGridInstance(this.auditTrailGridContainers[i]);
+                    if (gridInstanceTmp !== undefined) {
+                        getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
+                    }
                 }
                 MYSCOPE.get(this).$apply();
             }, 0);
