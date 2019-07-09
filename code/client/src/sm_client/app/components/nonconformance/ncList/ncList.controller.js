@@ -1,4 +1,4 @@
-// LINT_TAG 4A3538DCB647D2F63C08247288D52B14616723A2355BA20729EB7319D73D5BAA
+// LINT_TAG F96CC9FF334C8F7D1398B24707A6949E826B489EDCF1F6798F9D9969A12C07C7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -36,7 +36,7 @@ class NcListController extends NonconformanceController {
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of NC list when we switch back to NC from SFE
         let prevState = this.$state.previousState.name;
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) && prevState.includes("sfenonconformance")) {
+        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) && (prevState.includes("sfenonconformance") || !prevState.includes("app.nonconformance"))) {
             this.domain.setNcList([]);
             this.domain.query = '';
             this.domain.sfeWorkOrder = {};
