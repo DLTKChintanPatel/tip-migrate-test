@@ -1,4 +1,4 @@
-// LINT_TAG 6B33891DB664877B7274CA2E2F649DE7DF414091873A7DC2973C5C3D9A751276
+// LINT_TAG 76EB128E3FE782F4AB6EB99BA8B9519AEE612998C762277FCA42F33AB508C575
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,10 +20,12 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -32,6 +34,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.transform.AliasToEntityMapResultTransformer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -106,6 +109,51 @@ public class StgWorkOrderDAO extends BaseDAO{
         cr.add(Restrictions.eq("workOrder", workOrder));
         List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
         return response;
+    }
+    
+    public List<IntSnTransTmp> getOrderedIntSnTransForWorkOrder(String workOrder, String businessUnit, String rStatus){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IntSnTransTmp.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", rStatus));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.addOrder(Order.asc("opdatetime"));
+        List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
+        return response;
+    }
+    
+    public Map<String, Object> getWoInfoForWoProcessSn(String businessUnit, String workOrder, String serialNumber, String partNumber, String partRev) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select JOBDATE, CONFIG_EFF_DATE, ORDER_QTY, \n");
+        sql.append(" (select count(UL_SERIAL_NUMBER) from SN_UPPER_LEVEL ");
+        sql.append("        where BUSINESS_UNIT = :businessUnit \n");
+        sql.append("            and UL_SERIAL_NUMBER = :serialNumber and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
+        sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
+        sql.append(" (select count(ULSN) from SN_BOM_UPPER "); 
+        sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
+        sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev as DOES_BOM_UPPER_EXIST, \n");
+        sql.append(" (select count(distinct LL_ULSN) from SN_BOM_LOWER \n");
+        sql.append("            join SN_BOM_UPPER on SN_BOM_LOWER.LL_ULSN = SN_BOM_UPPER.ULSN and SN_BOM_LOWER.UL_REV = SN_BOM_UPPER.UL_REV \n");
+        sql.append("            and SN_BOM_UPPER.BUSINESS_UNIT = :businessUnit and SN_BOM_UPPER.UL_PART_NUMBER = :partNumber and SN_BOM_UPPER.R_STATUS = 'A' \n");
+        sql.append("            and SN_BOM_UPPER.WORK_ORDER = :workOrder and SN_BOM_UPPER.UL_PART_REV = :partRev \n");
+        sql.append("	    where SN_BOM_LOWER.BUSINESS_UNIT = :businessUnit) as DOES_BOM_LOWER_EXIST \n ");
+        sql.append("from G_WORK_ORDERS \n");
+        sql.append("	where WORK_ORDER = :workOrder and BUSINESS_UNIT = :businessUnit ");
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("serialNumber", serialNumber);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("partRev", partRev);
+        
+        query.setResultTransformer(AliasToEntityMapResultTransformer.INSTANCE);
+        
+        Map<String, Object> woInfo = (Map<String, Object>) query.uniqueResult();
+        
+        return woInfo;
     }
     
     public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
