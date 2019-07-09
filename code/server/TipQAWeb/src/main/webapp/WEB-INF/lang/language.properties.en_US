@@ -8643,3 +8643,6 @@ PERCENT_OF_WEIGHTED_SCORE=% of Weighted Score
 AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION = Audit must be approved prior to completion
 
 ERROR_ENCOUNTERED= Error encountered on the server side. Please contact your TIPQA administrator.
+TIME_LAPSE_EVENT = Time Lapse Event
+WARN_PRIOR_TO_FAILURE = Warn Prior to Failure
+WARN_MINUTES = Warn Minutes
