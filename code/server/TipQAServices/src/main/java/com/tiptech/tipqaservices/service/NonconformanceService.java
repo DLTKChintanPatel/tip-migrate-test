@@ -1,4 +1,4 @@
-// LINT_TAG 16EA0706F05BC5C34FA619834C190D67CBDCC992E6192401CB2AFC757B1EB242
+// LINT_TAG CBE00AE698F515B278C4456C1925588BC174A03341E97CE09BA3C0C0A326FF57
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2561,7 +2561,7 @@ public class NonconformanceService {
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
-
+        createNcEmail(fetched, req.getComments());
         NcTypeHist ncType = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
@@ -3499,9 +3499,9 @@ public class NonconformanceService {
                                     agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
         }
 
-        if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
+//        if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
             createNcEmail(fetched, agingMemo);
-        }
+//        }
         return fetched;
     }
 
