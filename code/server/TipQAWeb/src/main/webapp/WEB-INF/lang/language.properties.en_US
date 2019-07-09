@@ -8012,3 +8012,5 @@ AUDIT_MUST_BE_APPROVED_PRIOR_TO_COMPLETION = Audit must be approved prior to com
 ERROR_ENCOUNTERED= Error encountered on the server side. Please contact your TIPQA administrator.
 INTERFACE_FORM = Interface Form
 SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED = A Sub Step Order is required if the Step Order is populated
+DMDOCUMENTHIST = DM History
+
