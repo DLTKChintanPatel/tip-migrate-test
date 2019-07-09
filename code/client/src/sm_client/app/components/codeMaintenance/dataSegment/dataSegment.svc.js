@@ -1,4 +1,4 @@
-// LINT_TAG 22C2FE7D37D6D067CFE2839B7FD5412577357EA3F1219EF62F284F3353FB913E
+// LINT_TAG 1B2B1D5FFCCDA9CAEBD385558B661EFA0B902B9A59F3F8762120F75F464EFE16
 'use strict';
 
 class DataSegmentService {
@@ -31,20 +31,21 @@ class DataSegmentService {
             { "id": 'timeControlled', "name": lang.TIME_CONTROLLED },
             { "id": 'sectionHeader', "name": lang.SECTION_HEADER },
             { "id": 'radiogroup', "name": lang.RADIO_SELECT },
+            { "id": 'timeLapseEvent', "name": lang.TIME_LAPSE_EVENT },
             { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY }
         ];
         return elementTypes;
     }
 
     // changing elementType from datetime to datetimewithstamp to use tipqaui to enable stamp functionality
-    updateElementType(customElements){
+    updateElementType(customElements) {
         customElements.forEach(element => {
-            if(element.elementType == 'datetime'){
+            if (element.elementType == 'datetime') {
                 element.elementType = 'datetimewithstamp';
             }
         });
     }
-    
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataSegmentService( dataService );

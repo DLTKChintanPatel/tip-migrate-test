@@ -1,4 +1,4 @@
-// LINT_TAG D07F78531AB372F10A05EE10890C2453830BE833097D4886114C76519FD185C2
+// LINT_TAG 3C06AC4D4FDF28380CAD27074B4C01E127053CF0FD31EBD934E1CF90C1DEBA43
 'use strict';
 
 class Enums {
@@ -1153,6 +1153,10 @@ class Enums {
         this.LL_BOM_DISP_LIST_GRID_CONTAINER = 'llBomDispListGridContainer';
         this.LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName';
         this.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER = 'failedRiCompleteInventoryGridContainer';
+
+        //Data Segment Time Lapse Event
+        this.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer";
+        this.TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName";
     }
 }
 

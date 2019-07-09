@@ -1,4 +1,4 @@
-// LINT_TAG CFB6AB9EB31B6EEE64354C2E05A537A7D9BE48D2EF7560C634B3A4142749AC93
+// LINT_TAG 3F53DC75E9A017D42025C9542CD2CA3F421D493971F7811D93C19EB4D7EBC5BB
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -22,6 +22,9 @@ class DataSegmentDetailController extends DataSegmentController {
         this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
         this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
         this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
+        this.timeLapseEventListGridConainer = this.enums.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
+        this.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
+        this.timeLapseEventListData = [];
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
         this.submitData = {};
@@ -35,6 +38,10 @@ class DataSegmentDetailController extends DataSegmentController {
         this.redirectToState = $stateParams.redirectToState;
         let self = this;
         this.newRecord = false;
+        this.isFirstTimeLapseRow = true;
+        this.nextTimeLapseId = 1;
+        this.isTimeLapseRowInserting = false;
+        this.loadTimeLapseEventListGrid();
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.segmentTypeList = self.dataSegmentService.getSegmentTypeList(self.vari[0]);
@@ -240,6 +247,9 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.dataCaptureLevel = "O";
         this.screenIsViewOnly = false;
         this.newRecord = true;
+        this.isFirstTimeLapseRow = true;
+        this.nextTimeLapseId = 1;
+        this.isTimeLapseRowInserting = false;
     }
 
     dataModified() {
@@ -444,7 +454,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.moduleName = "SN";
         newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
         newElement.loginId = this.userData.loginId;
-        // reset elementType to datetime 
+        // reset elementType to datetime
         newElement.elementType = this.selectedElementType.id == 'datetimewithstamp' ? 'datetime' : this.selectedElementType.id;
         newElement.label = this.segmentRecord.label;
         newElement.isVisible = true;
@@ -517,8 +527,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 if (data.element) {
                     this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
                     this.segmentRecord.dateModified = data.element.dateModified;
-                    
-                    // changing elementType from datetime to datetimewithstamp 
+
+                    // changing elementType from datetime to datetimewithstamp
                     // to enable stamp functionality in tipqaui
                     this.segmentRecord.elementType = data.element.elementType == 'datetime' ? 'datetimewithstamp' : data.element.elementType;
                     this.segmentRecord.whoModified = data.element.whoModified;
@@ -641,6 +651,109 @@ class DataSegmentDetailController extends DataSegmentController {
         }
         return doLogout;
     }
+
+    setFocus(id) {
+        this.$timeout(() => {
+            $('#' + id).focus();
+            //this.readFromBarcode("PN:800819; REV:A; INV:005; SN:01; PKG:200003876F1; Task:057CNONWBS; R/T S/L:28 hrs; Uponexpir:S; Epir:30-NOV-2017;");
+        }, 300);
+    }
+
+    loadTimeLapseEventListGrid() {
+        let params = {
+            "label":            "",
+            "elementType":      "",
+            "businessUnit":     this.userData.businessUnit,
+            "dataCaptureLevel": ""
+        };
+        this.dataSegmentDetailService.findCustomElement(params).then(data =>{
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningModal").modal("show");
+            } else {
+                if (data.customElements) {
+                    this.timeLapseRowLookUp = data.customElements;
+                    this.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(this);
+                }
+            }
+        });
+    }
+
+    getTimeLapseEventListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.dataSegmentDetailService.getTimeLapseEventListColumns(this.vari[0], this.timeLapseRowLookUp);
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+        gridConfig.editing = {
+            "mode":          'row',
+            'allowUpdating': 'true'
+        };
+        gridConfig.onInitNewRow = ( e ) => {
+            e.data.isFirstRow = this.isFirstTimeLapseRow;
+            e.data.id = this.isFirstTimeLapseRow ? 0 : this.nextTimeLapseId++;
+            this.isFirstTimeLapseRow = false;
+        };
+        gridConfig.onRowInserting = ( e ) => {
+            if (e.data.label) {
+                let event = this.timeLapseRowLookUp.find(o => o.elementId === e.data.label);
+                e.data.elementId = e.data.label;
+                let eventAttributes = JSON.parse(event.attributes);
+                if (eventAttributes) {
+                    e.data.maxDuration = eventAttributes.maxDuration ? eventAttributes.maxDuration : null;
+                    e.data.minDuration = eventAttributes.minDuration ? eventAttributes.minDuration : null;
+                }
+            }
+            this.isTimeLapseRowUpdating = false;
+        };
+        gridConfig.onEditorPreparing = function (e) {
+            if (e.parentType === "dataRow" && e.dataField === "label") {
+                if (!e.row.inserted) {
+                    e.editorOptions.disabled = true;
+                }
+            }
+            if (e.parentType === "dataRow" && e.dataField === "warnPriorToFailure") {
+                if (e.row.data.isFirstRow || !e.row.data.maxDuration) {
+                    e.editorOptions.disabled = true;
+                }
+            }
+            if (e.parentType === "dataRow" && e.dataField === "warnMinutes") {
+                e.editorOptions.disabled = e.row.data.isFirstRow;
+            }
+        };
+        gridConfig['height'] = 400;
+        return gridConfig;
+    }
+
+    addTimeLapseEvent() {
+        $log.info("clickAddTimeLapseEvent");
+        this.isTimeLapseRowUpdating = true;
+        getGridInstance(this.timeLapseEventListGridConainer).addRow();
+    }
+
+    canDeleteTimeLapseEvent() {
+        let dataGrid = getGridInstance( this.timeLapseEventListGridConainer );
+        let keys = dataGrid.getSelectedRowKeys();
+        if ( !keys || keys.length == 0 ) {
+            return false;
+        }
+        return true;
+    }
+
+    deleteTimeLapseEvent() {
+        $log.info("deleteTimeLapseEvent");
+        let dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
+        let indices = dataGrid.getSelectedRowKeys().map(function(key) {
+            return dataGrid.getRowIndexByKey(key);
+        });
+        this.isFirstTimeLapseRow = dataGrid.getSelectedRowsData()[0].isFirstRow;
+        dataGrid.getSelectedRowsData()[0].isDeleted = true;
+        dataGrid.deleteRow(indices[0]);
+    }
+
 }
 
 export default DataSegmentDetailController;
