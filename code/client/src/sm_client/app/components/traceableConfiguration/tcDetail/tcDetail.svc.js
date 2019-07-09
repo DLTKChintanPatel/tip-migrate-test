@@ -1,4 +1,4 @@
-// LINT_TAG 2317F942CE6A990E96EF556BBD1A552CC9E6255DA573FB05E8E5E3E70211E9C
+// LINT_TAG 566117F6D716D0FDE74826DCAFA5E01FDF07202E853751B763A83D0DAD4E693A
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -124,6 +124,22 @@ class tcDetailService {
                 "allowEditing": false,
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.DESCRIPTION
+            },
+            {
+                "alignment":    'center',
+                "dataType":     'number',
+                "dataField":    'stepOrder',
+                "allowEditing": userCanEdit,
+                "visible":      true,
+                "caption":      lang.STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataType":     'number',
+                "dataField":    'stepOrderSub',
+                "allowEditing": userCanEdit,
+                "visible":      true,
+                "caption":      lang.SUB_STEP_ORDER
             },
             {
                 "alignment":    'center',
@@ -737,13 +753,6 @@ class tcDetailService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'stepOrder',
-                "allowEditing": userCanEdit,
-                "visible":      true,
-                "caption":      lang.STEP_ORDER
-            },
-            {
-                "alignment":    'center',
                 "dataField":    'ulRev',
                 "allowEditing": false,
                 "visible":      massDataEntryActivation,
@@ -928,7 +937,7 @@ class tcDetailService {
         return tccBottomView;
     }
 
-    getUpperLevelGridColumns ( lang ) {
+    getUpperLevelGridColumns ( lang, substPartRev ) {
         $log.info( "getUpperLevelGridColumns: " );
         let columns = [
             {
@@ -993,10 +1002,11 @@ class tcDetailService {
                 "caption":      lang.PART_CRITICALITY_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'ulPartRev',
-                "allowEditing": false,
-                "caption":      lang.PART_REVISION
+                "alignment":          'center',
+                "dataField":          'ulPartRev',
+                "allowEditing":       false,
+                "caption":            lang.PART_REVISION,
+                "calculateCellValue": (data) => data.ulPartRev ? data.ulPartRev : substPartRev
             },
             {
                 "alignment":    'center',
@@ -2379,7 +2389,7 @@ class tcDetailService {
         return upperLevel;
     }
 
-    getBomPartRevListColumns ( lang) {
+    getBomPartRevListColumns ( lang, substPartRev, substWorkOrder) {
         return [
             {
                 "alignment": "center",
@@ -2387,14 +2397,16 @@ class tcDetailService {
                 "caption":   lang.PART_NUMBER
             },
             {
-                "alignment": "center",
-                "dataField": 'ulPartRev',
-                "caption":   lang.PART_REVISION
+                "alignment":          "center",
+                "dataField":          'ulPartRev',
+                "caption":            lang.PART_REVISION,
+                "calculateCellValue": (data) => data.ulPartRev ? data.ulPartRev : substPartRev
             },
             {
-                "alignment": "center",
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "alignment":          "center",
+                "dataField":          'workOrder',
+                "caption":            lang.WORK_ORDER,
+                "calculateCellValue": (data) => data.workOrder ? data.workOrder : substWorkOrder
             }
 
         ];
