@@ -1,4 +1,4 @@
-// LINT_TAG 3F53DC75E9A017D42025C9542CD2CA3F421D493971F7811D93C19EB4D7EBC5BB
+// LINT_TAG E4FDB408766C224959FA99130C80DEECB5373885A040BC0AB85397CF34239366
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -754,6 +754,26 @@ class DataSegmentDetailController extends DataSegmentController {
         dataGrid.deleteRow(indices[0]);
     }
 
+    readFromBarcode(barCodeString) {
+        if (this.segmentRecord.requireInventoryItems) {
+            let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
+            if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
+                var codeEntries = barCodeString.split(';');
+                inventoryItemNumberInput.value = null;
+                var isCarriageReturn = barCodeString.slice(-1) === '\n';
+                var i = 0;
+                for (i = 0; i < codeEntries.length; i++) {
+                    if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
+                        codeEntries[i] = codeEntries[i].trim();
+                        inventoryItemNumberInput.value = codeEntries[i].substring(4);
+                        if (isCarriageReturn) {
+                            this.setFocus('invItemNumberMaterialAllocation');
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 export default DataSegmentDetailController;

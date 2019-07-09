@@ -1,4 +1,4 @@
-// LINT_TAG 48D56E98845B5A4649CA0D845B85DFEAD1321FB3B88AB228DDABFCC9DDF21F0B
+// LINT_TAG 12AC6190EDE3FE8D4174453AE7F8B82BB9EBAE9DCB049D5642FA6D407636FB1D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -596,6 +596,31 @@ class MaterialAllocationController extends ComponentController {
                     });
             }
         });
+    }
+
+    setFocus(id) {
+        this.$timeout(()=>{
+            $('#' + id).focus();
+        }, 300);
+    }
+
+    readFromBarcode(barCodeString) {
+        let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
+        if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
+            var codeEntries = barCodeString.split(';');
+            inventoryItemNumberInput.value = null;
+            var isCarriageReturn = barCodeString.slice(-1) === '\n';
+            var i = 0;
+            for (i = 0; i < codeEntries.length; i++) {
+                if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
+                    codeEntries[i] = codeEntries[i].trim();
+                    inventoryItemNumberInput.value = codeEntries[i].substring(4);
+                    if (isCarriageReturn) {
+                        this.setFocus('invItemNumberMaterialAllocation');
+                    }
+                }
+            }
+        }
     }
 }
 export default MaterialAllocationController;

@@ -1,9 +1,8 @@
-// LINT_TAG A7040F606D0BB805C54060AFCDB7FA24AE34D7FCCF8FBF8462283BE274234376
+// LINT_TAG CD920E37AC03140A084839ACA27C74EFA5A4F2CD4E42E2FEDFAA898582360252
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
 import GridController from './../../grid/grid.controller';
-import JsBarcode from 'jsbarcode';
 import {
     getGridInstance
 } from './../../grid/grid.controller';
@@ -546,6 +545,25 @@ class TcmTransactionInController extends ComponentController {
             this.currentRecord.storageType = rows[0].storageType;
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
+    }
+
+    readFromBarcode(barCodeString) {
+        let inventoryItemNumberInput = document.getElementById('tcm-itemnumber');
+        if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
+            var codeEntries = barCodeString.split(';');
+            inventoryItemNumberInput.value = null;
+            var isCarriageReturn = barCodeString.slice(-1) === '\n';
+            var i = 0;
+            for (i = 0; i < codeEntries.length; i++) {
+                if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
+                    codeEntries[i] = codeEntries[i].trim();
+                    inventoryItemNumberInput.value = codeEntries[i].substring(4);
+                    if (isCarriageReturn) {
+                        this.setFocus('tcm-itemnumber');
+                    }
+                }
+            }
+        }
     }
 }
 

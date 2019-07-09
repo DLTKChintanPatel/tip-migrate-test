@@ -1,4 +1,4 @@
-// LINT_TAG C33B4C783D4901B1CA702F363B3B2DF05F2BEFDDFAAF63C54D701D01B914E3C8
+// LINT_TAG 632F8632436D2E09540FB1DE8F2CAD1A527E8F9C9D21E9D84FF57E3E0039C9BA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2666,6 +2666,30 @@ class TcDetailController extends TraceableConfigurationController {
         e.data = this.tcDetailService.getTcNewDataRowObjDefaults(this.domain.tcSelectedRow.ulsn, this.domain.tcSelectedRow.businessUnit, this.domain.tcSelectedRow.totalQuantity, this.userData.loginId);
         e.data.id = this.nextId++;
         // this.stopNav = true;
+    }
+
+    readFromBarcode(barCodeString) {
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        let keys = dataGrid.getSelectedRowKeys();
+        if ( !keys || keys.length == 0 ) {
+            return;
+        }
+        let index = dataGrid.getRowIndexByKey(keys[0]);
+
+        if (barCodeString.startsWith("PN:")) {
+            var codeEntries = barCodeString.split(';');
+            //var isCarriageReturn = barCodeString.slice(-1) === '\n';
+            var i = 0;
+            var decodedData = {};
+            for (i = 0; i < codeEntries.length; i++) {
+                var codeEntry = codeEntries[i].trim().split(':');
+                decodedData[codeEntry[0]] = codeEntry[1];
+            }
+            this.tcLowerLevelList[index].lotCode = decodedData['RR'];
+            this.tcLowerLevelList[index].llSerialNumber = decodedData['SN'];
+            this.tcLowerLevelList[index].inventoryItemNumber = decodedData['INV'];
+            this.tcLowerLevelList[index].shelfLifeExpiration = decodedData['EXPIR'];
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 453F1165741BE1C9A369400172B311A2C9DF09AF010482BAAB8EFA1C67ECB736
+// LINT_TAG A03D97051C5091CE72BC263CF071F5CF86C044AE39C43AB8ABE26084050D1023
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1405,6 +1405,35 @@ class QueryBuilderController extends ComponentController {
         var year = pad.substring(0, pad.length - str.length) + str;
         let frmtDate = (month + '/' + day + '/' + year);
         return frmtDate;
+    }
+
+    readFromBarcode(barCodeString) {
+        let element = this.lookUpUIElementById[-3];
+        let column = element.dataSource[element.bindValue];
+        element = this.lookUpUIElementById[-1];
+        if (element === document.activeElement && barCodeString.startsWith("PN:")) {
+            var codeEntries = barCodeString.split(';');
+            element.dataSource[element.bindValue] = null;
+            var isCarriageReturn = barCodeString.slice(-1) === '\n';
+            if (column === 748 && column === 765 && column === 784) {
+                var i = 0;
+                for (i = 0; i < codeEntries.length; i++) {
+                    if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
+                        codeEntries[i] = codeEntries[i].trim();
+                        element.dataSource[element.bindValue] = codeEntries[i].substring(4);
+                        if (isCarriageReturn) {
+                            element.dataSource[element.bindValue] += '\t';
+                        }
+                    }
+                }
+            }
+            if (column === 758 && column === 777) {
+                element.dataSource[element.bindValue] = codeEntries[0].substring(3);
+                if (isCarriageReturn) {
+                    element.dataSource[element.bindValue] += '\t';
+                }
+            }
+        }
     }
 }
 
