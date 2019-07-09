@@ -1,29 +1,45 @@
-// LINT_TAG EFC305CF983A268164A01E49D1FFFE547E3B23FF2E1E062A0EC36960C8776633
+// LINT_TAG 3D6903B7FB61B0799663C543883019A37D89725442DDE5EF7F2CEB72745F0E4F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,6 +47,36 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class TraceableConfigurationListDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(TraceableConfigurationListDAO.class);
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private MemosDAO memosDAO;
+
+    @Autowired
+    OperationDAO operationDAO;
+
+    @Autowired
+    private SnProcDAO snProcDAO;
+
+    @Autowired
+    private SnSetupDAO snSetUpDAO;
+
+    @Autowired
+    private SnUpperLevelDAO snUpperLevelDAO;
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
         if (businessUnit == null || orderNum == null){
@@ -457,5 +503,160 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             response.add(new SnUpperLevelDTO(record));
         }
         return response;
+    }
+    
+    public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
+        TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(requestDTO.getBusinessUnit());
+        List<String> buList = new ArrayList();
+        buList.add(requestDTO.getBusinessUnit());
+        buList.add(gBusinessUnit.getParentBu());
+        
+        List<SnBomLower> bomLowerList = new ArrayList<>();
+        
+        SnBomUpper bomUpperLevel = null;
+        responseDTO.setAskToContinue(false);
+        Date now = dateUtils.getCurrentDBDate();
+
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
+
+        //Validate Traceable Configuration
+        boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
+        if(!isValid) {
+            return responseDTO;
+        }
+
+        List<String> serialNumberList = requestDTO.getSerialNumberList();
+        List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
+        AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
+
+        if("T".equals(requestDTO.getUseTraceBom())) {
+
+            bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
+            if(bomUpperLevel == null) {
+                bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), "N/A", requestDTO.getBusinessUnit());
+            }
+            if((bomUpperLevel == null) && ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && (!requestDTO.isSkipBomUpperLevelValidation()))) {
+                // return the responseDTO and ask for continue.
+                responseDTO.setAskToContinue(true);
+                responseDTO.setMessage("NO_TRACEABLE_BOM_FOR_PN");
+                return responseDTO;
+            }
+            if(bomUpperLevel != null) {
+                bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
+            }
+        }
+        if(!serialNumberList.isEmpty()) {
+            for(int i = 0; i < serialNumberList.size(); i++) {
+                boolean success = false;
+                SnUpperLevel snUpperLevel = new SnUpperLevel();
+                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i));
+                snUpperLevel.setDateModified(now);
+                snUpperLevel.setWhoModified(requestDTO.getLoginId());
+                if(bomUpperLevel != null) {
+                    snUpperLevel.setUlBomRev(bomUpperLevel.getUlRev());
+                    snUpperLevel.setUlPartRev(bomUpperLevel.getUlPartRev());
+                } else {
+                    snUpperLevel.setUlBomRev(BigDecimal.ZERO);
+                    snUpperLevel.setUlPartRev("N/A");
+                }
+
+                success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
+                if(success && !requestDTO.isOnlyCreateSNUpper()) {
+                    //Create SnLowerLevel if BOMLover exist
+                    if(bomLowerList.size() > 0) {
+                        SnLowerLevel snLowerLevel = null;
+                        for(SnBomLower bomLower : bomLowerList) {
+                            snLowerLevel = new SnLowerLevel();
+                            BeanUtils.copyProperties(snLowerLevel, bomLower);
+                            snLowerLevel.setLlsn(0);
+                            snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
+                            snLowerLevel.setUlRev(snUpperLevel.getUlRev());
+                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                            snLowerLevel.setUidConfirmed("F");
+                            snLowerLevel.setAllowRevDifference("F");
+                            snLowerLevel.setWhoModified(requestDTO.getLoginId());
+                            snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
+                            snLowerLevel.setQaConfirmed("F");
+                            snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                            itemDAO.saveSnLowerLevel(snLowerLevel);
+                        }
+                    }
+                    snUpperLevelList.add(snUpperLevel);
+                }
+            }
+            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+        }
+
+        responseDTO.setSnUpperLevelList(snUpperLevelList);
+        responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
+        return responseDTO;
+
+    }
+    
+    private boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetupDTO snSetup, List<String> buList) throws SQLException {
+        boolean isSuccessful = true;
+        if(isSuccessful && "O".equals(snSetup.getOperationValidate()) && !requestDTO.isSkipOperationCodeValidation()) {
+            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), buList);
+            if(gOperation == null) {
+                response.setMessage("INVALID_OPERATION_CODE");
+                isSuccessful = false;
+            }
+        }
+        List<String> serialList = requestDTO.getSerialNumberList();
+        List<String> invalidSerialList = new ArrayList<>();
+        for(int i = 0; i < serialList.size(); i++) {
+            boolean skipValidation = false;
+            if(requestDTO.getSerialListToSkipValidation() != null) {
+                for(int j = 0; j < requestDTO.getSerialListToSkipValidation().size(); j++) {
+                    if(requestDTO.getSerialListToSkipValidation().get(j).equals(serialList.get(i))) {
+                        skipValidation = true;
+                    }
+                }
+            }
+            if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation()) {
+                boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
+                if(!isSerialNumberValid) {
+                    invalidSerialList.add(serialList.get(i));
+                }
+            }
+        }
+        if(!invalidSerialList.isEmpty()) {
+            response.setInvalidSerialList(invalidSerialList);
+            response.setMessage("INVALID_SERIAL_NUM");
+            isSuccessful = false;
+        }
+        return isSuccessful;
+    }
+    
+    private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
+        snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : "N/A");
+        snUpperLevel.setUlPartNumber(request.getPartNumber());
+        snUpperLevel.setWorkOrder(request.getWorkOrder());
+        snUpperLevel.setUlPartRev(request.getPartRevision());
+//        snUpperLevel.setUlSerialNumber(request.getSerialNumber());
+        snUpperLevel.setUlSerialNumber(serialNumber);
+        snUpperLevel.setUlQuantity(request.getQuantity());
+        snUpperLevel.setUlLotCode(request.getLotCode());
+        snUpperLevel.setUlDateCode(request.getDateCode());
+        snUpperLevel.setUlHeatCode(request.getHeatCode());
+        snUpperLevel.setUlTraceCode(request.getTraceCode());
+        snUpperLevel.setUlOperation(request.getOperationCode());
+        snUpperLevel.setBusinessUnit(request.getBusinessUnit());
+        snUpperLevel.setUlRev(new BigDecimal("1.001"));
+        snUpperLevel.setRStatus("A");
+        snUpperLevel.setAttachmentGrp(0);
+        snUpperLevel.setDeviceApproved("F");
+        snUpperLevel.setIsConfigComplete("F");
+        snUpperLevel.setUidConfirmed("F");
+        snUpperLevel.setLineReplaceableUnit("F");
+        snUpperLevel.setCustomerReportable("F");
+        
+        Long uiConfigMtsn = snUpperLevel.getUlConfigMtsn();
+        
+        snUpperLevel.setUlConfigMtsn(memosDAO.updateMemo("SN",  request.getUlComments(), request.getBusinessUnit(),  (uiConfigMtsn != null)? uiConfigMtsn : 0L ));
+//        useTaceableBOM
+//        usePickList;
+//        loginId;
     }
 }

@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.List;
