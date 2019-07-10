@@ -1,4 +1,4 @@
-// LINT_TAG 3EEB4C6FADCE335F80B0281DC32C88D3D9735A57116124945BFF7720A1AD79A6
+// LINT_TAG C5BBAED649172D11EEA7E0BC8D6454321C40920B952E0EC0B0D692CBB1A98060
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -521,6 +523,12 @@ public class InterfaceDAO {
                 return StgVendor.class;
             case "WorkOrder":
                 return StgWorkOrder.class;
+            case "Project":
+                return StgProject.class;
+            case "RepairOrder":
+                return StgRepairOrder.class;
+            case "Routing":
+                return StgRouting.class;
             default:
                 return null;
         }
@@ -536,6 +544,8 @@ public class InterfaceDAO {
                 return "CUSTOMER_NUMBER";
             case "Contract":
                 return "PROJECT";
+            case "Project":
+                return "PROJECT";
             case "ItemMaster":
                 return "PART_NUMBER";
             case "POLine":
@@ -544,6 +554,10 @@ public class InterfaceDAO {
                 return "V_NUMBER";
             case "WorkOrder":
                 return "WORK_ORDER";
+            case "RepairOrder":
+                return "REPAIR_NUMBER";
+            case "Routing":
+                return "ROUTE_CODE";
             default:
                 return null;
         }

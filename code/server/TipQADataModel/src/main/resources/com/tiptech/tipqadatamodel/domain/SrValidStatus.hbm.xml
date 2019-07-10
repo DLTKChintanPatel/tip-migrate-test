@@ -67,5 +67,14 @@
     <property name="pnAslStatus" type="string">
       <column length="1" name="PN_ASL_STATUS"/>
     </property>
+    <property name="hostMrpType" type="string">
+      <column name="HOST_MRP_TYPE" length="12"/>
+    </property>
+    <property name="hostOrganization" type="string">
+      <column name="HOST_ORGANIZATION" length="10"/>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+      <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+    </property>
   </class>
 </hibernate-mapping>
