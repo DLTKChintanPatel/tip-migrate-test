@@ -1,4 +1,4 @@
-// LINT_TAG A68718CE364397E1561E089F88D6EC76658E4D5A491DAADBBE52EEE2667356C
+// LINT_TAG 84A8EF6868B8486FAEE7500441D104978CC5A29461CFD59547F7094378B43234
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -11,6 +11,7 @@ import {
     openPartNumberFindForm
 } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import $log from 'hlog';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class MdManufacturingPlanFormViewController extends MdManufacturingPlanController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanFormViewService, mdManufacturingPlanService, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -365,6 +366,17 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 break;
         }
         return doLogout;
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.domain.currentSelectedRecord.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
+        }
     }
 }
 
