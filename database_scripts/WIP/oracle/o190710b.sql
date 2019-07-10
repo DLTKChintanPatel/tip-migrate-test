@@ -1,0 +1,13 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 07/10/2019
+      issue: 
+       desc: Add new Columns in SR_VALID_STATUS
+ New Fields: HOST_MRP_TYPE, HOST_ORGANIZATION, HOST_LAST_IMPORT_DATE
+*/
+
+ALTER TABLE SR_VALID_STATUS ADD HOST_MRP_TYPE VARCHAR2(20 char);
+ALTER TABLE SR_VALID_STATUS ADD HOST_ORGANIZATION VARCHAR2(10 char);
+ALTER TABLE SR_VALID_STATUS ADD HOST_LAST_IMPORT_DATE DATE;
