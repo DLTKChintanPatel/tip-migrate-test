@@ -1,4 +1,4 @@
-// LINT_TAG 19CDFA6B9E4D9A0F5FD2619D2683B0486A45D90FDB838B870CACFE5BDC409A28
+// LINT_TAG 28E2EA40CD586AA40AF8C352EC1441FB491A4D36D2BCA8994B31D22065D4FCFF
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1268,6 +1268,26 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             "update": () => {
                 super.checkValidationType(this.adminDrawerView, this.receiving, this.updateDMType, this);
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
+                        if (i.bindValue === "documentIdentifier") {
+                            self.dmtypedomain.dmType.identifierValidate = "F";
+                            self.dmtypedomain.setEditedDMType('identifierValidate', self.dmtypedomain.dmType.identifierValidate);
+                        }
+                        if (i.bindValue === "docTitle") {
+                            self.dmtypedomain.dmType.titleValidate = "F";
+                            self.dmtypedomain.setEditedDMType('titleValidate', self.dmtypedomain.dmType.titleValidate);
+                        }
+                        if (i.bindValue === "dmReferenceDoc") {
+                            self.dmtypedomain.dmType.referencedocValidate = "F";
+                            self.dmtypedomain.setEditedDMType('referencedocValidate', self.dmtypedomain.dmType.referencedocValidate);
+                        }
+                        if (i.bindValue === "documentRevision") {
+                            self.dmtypedomain.dmType.documentrevValidate = "F";
+                            self.dmtypedomain.setEditedDMType('documentrevValidate', self.dmtypedomain.dmType.documentrevValidate);
+                        }
+                    });
+                }
             }
         };
         this.sortableOptionsCriticalView = {
@@ -1896,7 +1916,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 "id":                      5,
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "AUTHOR",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -1912,7 +1932,7 @@ class DmParentDocumentController extends dmEvaluationController {
             },
             {
                 "id":                      7,
-                "elementType":             "searchableinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -1920,6 +1940,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "owner",
                 "ngClickEventName":        "openOwnerFind",
+                "capitalize":              false,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
