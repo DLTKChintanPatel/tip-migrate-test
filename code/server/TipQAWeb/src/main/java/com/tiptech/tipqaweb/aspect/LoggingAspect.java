@@ -1,4 +1,4 @@
-// LINT_TAG 7D19EDB3228060252042822203FE4A034C2C3E740F90BA2DE4A3DAFFE82FE545
+// LINT_TAG E50F7B03EDEC5E9F01D785AC89B7BA850E9E07F085C41B7CECAB86D1C2B1F49F
 package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -54,7 +54,7 @@ public class LoggingAspect {
         
         GSetup gSetup = gSetupDAO.getGSetup();
         
-        if (gSetup != null && "T".equals(gSetup.getEnableTransactionLogging())) {
+        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {
             String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
             String response = (Objects.isNull(result) ? "" : result.toString());
             GTransactLog transactLog = new GTransactLog();

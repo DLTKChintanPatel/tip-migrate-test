@@ -1,4 +1,4 @@
-// LINT_TAG 959A9CEAC311BABCE63475446A820F5B4CFE210B367AE58A868641E3E29DB476
+// LINT_TAG EEC9D6156BC9088C05D1638109636D60499893E50AF257A818CBA7343147C9D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,7 @@ public class GSetupDTO extends BaseDTO {
     private Short maxLoginComputers;
     private String overrideSsoForTi;
     private Long clientEnabledModules;
-    private String enableTransactionLogging;
+    private String enableExternalTransLogging;
     private List<GSetupModule> clientModuleList;
     private LicenseResponseDTO licenseInfo;
 
@@ -416,12 +416,12 @@ public class GSetupDTO extends BaseDTO {
         this.clientEnabledModules = clientEnabledModules;
     }
 
-    public String getEnableTransactionLogging() {
-        return enableTransactionLogging;
+    public String getEnableExternalTransLogging() {
+        return enableExternalTransLogging;
     }
 
-    public void setEnableTransactionLogging(String enableTransactionLogging) {
-        this.enableTransactionLogging = enableTransactionLogging;
+    public void setEnableExternalTransLogging(String enableExternalTransLogging) {
+        this.enableExternalTransLogging = enableExternalTransLogging;
     }
 
     public List<GSetupModule> getClientModuleList() {

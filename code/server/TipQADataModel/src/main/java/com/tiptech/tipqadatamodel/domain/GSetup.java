@@ -1,4 +1,4 @@
-// LINT_TAG D0FF07D6D64A1C526BD2B66FF3394041EFE1A9B72B351FB4EB0E8EC62F0D7E42
+// LINT_TAG 403D18BB25C8EB2D41D75E3293DC6140E297856ABAB14B7BA14A900B339AE13E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -63,7 +63,7 @@ public class GSetup extends DomainBase {
      private Short maxLoginComputers;
      private String overrideSsoForTi;
      private Long clientEnabledModules;
-     private String enableTransactionLogging;
+     private String enableExternalTransLogging;
 
      //nonDb Field
      private String dbVersionInfo;
@@ -396,17 +396,17 @@ public class GSetup extends DomainBase {
         this.dbVersionInfo = dbVersionInfo;
     }
 
-    public String getEnableTransactionLogging() {
-        return enableTransactionLogging;
+    public String getEnableExternalTransLogging() {
+        return enableExternalTransLogging;
     }
 
-    public void setEnableTransactionLogging(String enableTransactionLogging) {
-        this.enableTransactionLogging = enableTransactionLogging;
+    public void setEnableExternalTransLogging(String enableExternalTransLogging) {
+        this.enableExternalTransLogging = enableExternalTransLogging;
     }
 
     @Override
     public String toString() {
-        return "GSetup{" + "GSetupPk=" + GSetupPk + ", gsetupSn=" + gsetupSn + ", menuHeading=" + menuHeading + ", companyId=" + companyId + ", companyName=" + companyName + ", companyAdd1=" + companyAdd1 + ", companyAdd2=" + companyAdd2 + ", companyAdd3=" + companyAdd3 + ", location=" + location + ", revisionDate=" + revisionDate + ", revisedBy=" + revisedBy + ", dbType=" + dbType + ", dbUpdateRev=" + dbUpdateRev + ", serialNum=" + serialNum + ", numUsers=" + numUsers + ", usePasswds=" + usePasswds + ", allwUsrChng=" + allwUsrChng + ", frcPasswordChg=" + frcPasswordChg + ", allwSingleLogin=" + allwSingleLogin + ", maxRecordCount=" + maxRecordCount + ", usePwTimeout=" + usePwTimeout + ", dfltPwValidTime=" + dfltPwValidTime + ", lockLoginCount=" + lockLoginCount + ", denyOverMaxCnt=" + denyOverMaxCnt + ", loginCursorLoc=" + loginCursorLoc + ", adminLoginId=" + adminLoginId + ", restrictAccess=" + restrictAccess + ", restrictAccessId=" + restrictAccessId + ", maxAttachmentSize=" + maxAttachmentSize + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", passwdMinLength=" + passwdMinLength + ", passwdAllowAlpha=" + passwdAllowAlpha + ", passwdDiffAlias=" + passwdDiffAlias + ", passwdNumToRemember=" + passwdNumToRemember + ", passwdMinAge=" + passwdMinAge + ", passwdInactiveNumDays=" + passwdInactiveNumDays + ", inactiveUserLogout=" + inactiveUserLogout + ", inactiveUserTime=" + inactiveUserTime + ", inactiveUserNotify=" + inactiveUserNotify + ", organizationName=" + organizationName + ", activateExportControl=" + activateExportControl + ", maxLoginComputers=" + maxLoginComputers + ", overrideSsoForTi=" + overrideSsoForTi + ", clientEnabledModules=" + clientEnabledModules + ", enableTransactionLogging=" + enableTransactionLogging + ", dbVersionInfo=" + dbVersionInfo + '}';
+        return "GSetup{" + "GSetupPk=" + GSetupPk + ", gsetupSn=" + gsetupSn + ", menuHeading=" + menuHeading + ", companyId=" + companyId + ", companyName=" + companyName + ", companyAdd1=" + companyAdd1 + ", companyAdd2=" + companyAdd2 + ", companyAdd3=" + companyAdd3 + ", location=" + location + ", revisionDate=" + revisionDate + ", revisedBy=" + revisedBy + ", dbType=" + dbType + ", dbUpdateRev=" + dbUpdateRev + ", serialNum=" + serialNum + ", numUsers=" + numUsers + ", usePasswds=" + usePasswds + ", allwUsrChng=" + allwUsrChng + ", frcPasswordChg=" + frcPasswordChg + ", allwSingleLogin=" + allwSingleLogin + ", maxRecordCount=" + maxRecordCount + ", usePwTimeout=" + usePwTimeout + ", dfltPwValidTime=" + dfltPwValidTime + ", lockLoginCount=" + lockLoginCount + ", denyOverMaxCnt=" + denyOverMaxCnt + ", loginCursorLoc=" + loginCursorLoc + ", adminLoginId=" + adminLoginId + ", restrictAccess=" + restrictAccess + ", restrictAccessId=" + restrictAccessId + ", maxAttachmentSize=" + maxAttachmentSize + ", commentsMtsn=" + commentsMtsn + ", attachmentGrp=" + attachmentGrp + ", passwdMinLength=" + passwdMinLength + ", passwdAllowAlpha=" + passwdAllowAlpha + ", passwdDiffAlias=" + passwdDiffAlias + ", passwdNumToRemember=" + passwdNumToRemember + ", passwdMinAge=" + passwdMinAge + ", passwdInactiveNumDays=" + passwdInactiveNumDays + ", inactiveUserLogout=" + inactiveUserLogout + ", inactiveUserTime=" + inactiveUserTime + ", inactiveUserNotify=" + inactiveUserNotify + ", organizationName=" + organizationName + ", activateExportControl=" + activateExportControl + ", maxLoginComputers=" + maxLoginComputers + ", overrideSsoForTi=" + overrideSsoForTi + ", clientEnabledModules=" + clientEnabledModules + ", enableExternalTransLogging=" + enableExternalTransLogging + ", dbVersionInfo=" + dbVersionInfo + '}';
     }
 
     
