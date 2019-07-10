@@ -8014,5 +8014,5 @@ INTERFACE_FORM = Interface Form
 SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED = A Sub Step Order is required if the Step Order is populated
 DMDOCUMENTHIST = DM History
 
-COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED = Comments on wht the Date Extended is being changed
+COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED = Comments on why the Date Extended is being changed
 DATE_RESPONSE_DUE_MUST_BE_LESS_THAN_OR_EQUAL_TO_DATE_EXTENDED = Date Response Due must be less than or equal to Date Extended
