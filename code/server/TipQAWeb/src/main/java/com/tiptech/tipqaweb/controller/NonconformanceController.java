@@ -1,4 +1,4 @@
-// LINT_TAG 13E40724E7C19F264EA29A840CBA69A3104D8415C2C77225BDB2BE8FBE23E361
+// LINT_TAG 7455B95D2ADE5C2ECC6C830B61BE44696365C31B1A541D0DC25DBB57BD0820D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,6 +99,7 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
@@ -714,7 +715,7 @@ public class NonconformanceController {
         return response;
     }
     
-    @Loggable
+    @LoggableProcessScreen
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
