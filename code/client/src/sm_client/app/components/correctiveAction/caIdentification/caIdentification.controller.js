@@ -1,4 +1,4 @@
-// LINT_TAG 51C62540DD492B2F17F3842A3B0131938B169B19C76650B9AE280B35E3E4F5E7
+// LINT_TAG E45697B8930B09476F01CBC181213F1F0B6CE12302221ECF0E52BFBB941B0BAA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1724,6 +1724,14 @@ class CaIdentificationController extends CorrectiveActionController {
 
         if (!this.validData) {
             angular.element('#warningMessCaIdent').modal('show');
+            return false;
+        }
+
+        if (this.caRecord.caExtension && this.caRecord.caDateReq && this.caRecord.caExtension.getTime() < this.caRecord.caDateReq.getTime()) {
+            this.warningMessage = this.vari[0].DATE_RESPONSE_DUE_MUST_BE_LESS_THAN_OR_EQUAL_TO_DATE_EXTENDED;
+            angular.element('#warningMessCaIdent').modal('show');
+            this.focusId = "caExtension";
+            this.validData = false;
             return false;
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F47AE68EB73A366AAD5CA08DF84B023CFF2BA2F73AE69906769406A2E0750F89
+// LINT_TAG F9D6EA3189ECE41901DCE5C3C59F24749F5B537B2EC68A4C2EFF0738CF279180
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -221,6 +221,15 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             $log.info( 'onEditorPreparing', e );
 
             e.editorOptions.onValueChanged = function ( args ) {
+                if (e.dataField == 'stepOrder') {
+                    if (args.value != null) {
+                        if (e.row.data.stepOrder === null || e.row.data.stepOrderSub === undefined) {
+                            e.row.data.stepOrderSub = 1;
+                        }
+                    } else {
+                        e.row.data.stepOrderSub = null;
+                    }
+                }
                 self.saveDeleteEnabled = false;
                 self.domain.lowerRelDataEdited = true;
                 e.row.data[e.dataField] = args.value;
@@ -343,10 +352,36 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             });
     }
 
+    validateStepOrderSub () {
+        for (let lower of this.domain.traceableBOMLowerRelGridData || []) {
+            if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
+                let message = this.vari[0].SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    let grid = getGridInstance(this.traceableBOMLowerRelGridContainer);
+                    let data = this.domain.traceableBOMLowerRelGridData || [];
+                    for (let i = 0; i < data.length; i++) {
+                        let lower = data[i];
+                        if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
+                            let rowIndex = grid.getRowIndexByKey(lower);
+                            if (rowIndex != -1) {
+                                grid.editCell(rowIndex, "stepOrderSub");
+                                break;
+                            }
+                        }
+                    }
+                });
+                return false;
+            }
+        }
+        return true;
+    }
+
     completeModification() {
-        this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
-        this.domain.lowerRelDataEdited = false;
-        this.saveCurrentChange();
+        if (this.validateStepOrderSub()) {
+            this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
+            this.domain.lowerRelDataEdited = false;
+            this.saveCurrentChange();
+        }
     }
 
     cancelModification() {
@@ -356,7 +391,9 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     saveCurrentChange() {
-        this.saveDeleteEnabled = true;
+        if (this.validateStepOrderSub()) {
+            this.saveDeleteEnabled = true;
+        }
     }
 
     cancelCurrentChange() {

@@ -1,4 +1,4 @@
-// LINT_TAG F6382DDF52B9F84DDC2DB2F096324D56CC5B7A8499CAF33DA2EE94D252DC56E3
+// LINT_TAG F0BD5593E15F1BAC47257FE24F46492F6C1D500D70D05542FB04385DA0AEB66
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1901,6 +1901,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
+                this.domain.modifiedRiIdentRec.riRecord.vname = data.data.supplierName;
             });
         }
     }

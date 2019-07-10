@@ -1,4 +1,4 @@
-// LINT_TAG 984E940D6D2BEDF62BB9D71E598DACACF04FD1B891D0BB2D1F1EF3306B0560A3
+// LINT_TAG 5367BCB04F07349E96F1F537CCBDCD0147227ACD5502E5905F291FB7BF21D49A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -62,7 +62,9 @@ class CaClosureController extends CorrectiveActionController {
             self.activate();
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
-            self.saveData();
+            self.saveData().then(data => {
+                self.resetMemoTextFlags();
+            });
         } );
         $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
             if (opt && opt.assignTo) {
@@ -346,7 +348,7 @@ class CaClosureController extends CorrectiveActionController {
         this.domain.clearMemoText();
 
         if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup );
+            return super.saveAndCleanup( params, cleanup );
         } else {
             return this.caClosureService.saveCaClosure( params )
                 .then( data => {
@@ -460,7 +462,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.caClosureService.getMemoText( closureMemoReqDto )
                     .then( data => {
                         this.caLineItem.closureComment = data.text;
-                        this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
+                        // this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
                     } );
             }
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 61FE31FF5B853DBC1E97917D70B7C271F40BB48FEE5575CAAC2CF952FF11F7BC
+// LINT_TAG 90720746E2D331B25BBD0271A5CF41DE99F76CCC31E18584D2B2289A759DD95A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -410,6 +410,7 @@ class TraceableBOMController extends ComponentController {
         } else {
             const message = this.vari[0]['INVALID_PART_NUMBER'];
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return this.$q.resolve([]);
         }
     }
 
