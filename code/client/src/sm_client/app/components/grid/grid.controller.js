@@ -1,4 +1,4 @@
-// LINT_TAG 63D36C07EF0606070FCE8990E33E1AB1B5096292EC16499AA48741854F25393F
+// LINT_TAG 3DBDBD63969B04514C9A08311451D5FF20204E94B0DAE396396DE12700B0589E
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -284,6 +284,7 @@ class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
         this.gridDefaultConfig = null;
+        $("#recordNumInfo").hide();
     }
 
     getGridDefaultConfig () {
@@ -363,6 +364,8 @@ class GridController {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );
                 }
+                $("#recordNumInfo").show();
+                $("#recordNum").val( e.component.totalCount());
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {
