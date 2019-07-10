@@ -1,4 +1,4 @@
-// LINT_TAG 27729B6C9B25D5EF223AC5B9033895F64B86E1005F604231C408FE11F19AF9ED
+// LINT_TAG 2AF3941494D74106F739B3AB11C19DCAF3EFC69AB06F3EC2BADA9D88295622E6
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -312,6 +312,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
+        this.domain.headerData = {};
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
