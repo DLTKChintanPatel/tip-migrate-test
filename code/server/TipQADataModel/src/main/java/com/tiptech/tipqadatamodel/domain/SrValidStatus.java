@@ -1,4 +1,4 @@
-// LINT_TAG F93BEE1FE007BAED3C0C3123D46E10150CDCB445D8821889A5F4E39FC2A91A45
+// LINT_TAG 80EF630782310A0B197A5D35FE04E4928009DF5877A636DA554012A00E33634A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -31,6 +31,9 @@ public class SrValidStatus  extends DomainBase implements Identifiable {
      private String appliesToPart;
      private String appliesToCommodity;
      private String pnAslStatus;
+     private Date hostLastImportDate;
+     private String hostMrpType;
+     private String hostOrganization;
 
     public SrValidStatus() {
     }
@@ -161,6 +164,30 @@ public class SrValidStatus  extends DomainBase implements Identifiable {
     
     public void setPnAslStatus(String pnAslStatus) {
         this.pnAslStatus = pnAslStatus;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
     }
 
     @Override

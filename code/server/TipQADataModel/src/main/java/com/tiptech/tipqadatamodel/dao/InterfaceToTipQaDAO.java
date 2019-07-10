@@ -1,4 +1,4 @@
-// LINT_TAG ABB2604FD21F3416C9F1E1B2E66AFE3481D9FF0622A0E9FF23F4D888CF19988B
+// LINT_TAG 3D01A6B5E4EA97DDB5DF89602F412DC763EE52D6619C02E7D05B9D39BC8EE649
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.SrQicWeights;
 import com.tiptech.tipqadatamodel.domain.SrStatChange;
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
@@ -219,6 +220,8 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private SrSetupDAO srSetupDAO;
 
+    @Autowired
+    private StgAslStatusDAO stgAslStatusDAO;
 
 
     public  Boolean checkVendorSiteFieldChange(GVendorSites gVendorSites, StgVendorSites stgVendorSites) {
@@ -1172,8 +1175,58 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage());
         }
+        processAgentASLStatus(businessUnit, agentInfo, logId);
     }
+    
+    public Boolean processAgentASLStatus(String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
+        Boolean response = false;
 
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status");
+
+            List<StgAslStatus> stgAslStatusList = stgAslStatusDAO.getList(businessUnit);
+            for (StgAslStatus stgAslStatus : stgAslStatusList) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ASL Status record record: " + stgAslStatus.getSupplierStatus());
+                SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(), stgAslStatus.getSupplierStatus(), businessUnit);
+                Boolean newRecord = !(validStatus.getSrValidStatusPk()> 0L);
+                if ("A".equals(validStatus.getRStatus())) {
+                    /** transType -
+                     A=Add
+                     U=Update - If the record does not exist, then it will act as an "A" (add).
+                     D=Delete
+                     */
+                    if ("D".equals(stgAslStatus.getTransType()) && !newRecord) {
+                        validStatus.setRStatus("I");  //Inactivate the valid status in main table
+                    }
+
+
+                    validStatus.setHostLastImportDate(stgAslStatus.getHostImportedAt());
+                    validStatus.setHostMrpType(stgAslStatus.getHostMrpType());
+                    validStatus.setHostOrganization(stgAslStatus.getHostOrganization()); // will be null
+                    
+                    validStatus.setStatusCode(stgAslStatus.getStatusCode());
+                    validStatus.setSupplierStatus(stgAslStatus.getSupplierStatus());
+                    validStatus.setBusinessUnit(stgAslStatus.getBusinessUnit());
+
+                    try {
+                        workOrderDAO.saveObject(validStatus);
+                        stgAslStatus.setrStatus("C");
+                    } catch (Exception e) {
+                        stgAslStatus.setrStatus("E");
+                    }
+
+                    stgAslStatusDAO.saveASLStatus(stgAslStatus, false, logId, agentInfo);
+                }
+            }
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage());
+        }
+        return response;
+    }
+    
     public Boolean processAgentWorkOrderPickList(String businessUnit, AgentInfoDTO agentInfo) {
         Boolean response = false;
 
