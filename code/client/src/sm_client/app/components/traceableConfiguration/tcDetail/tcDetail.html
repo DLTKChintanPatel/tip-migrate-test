@@ -390,7 +390,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningMessageOk && vm.warningMessageOk()" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -619,6 +619,42 @@
     </div>
 </div>
 
+<!-- Select BOM Part Revision modal -->
+<!-- <div class="modal" id="tcBomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <label>{{vm.vari[0].SELECT_BOM_PART_REVISION}}</label>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                        <input type="text" class="form-control" readonly ng-model="vm.upperLevelPartRevision" readonly/>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}" >{{vm.vari[0].CANCEL}}</button>
+                            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.lang.OK}}" ng-click="vm.selectedUpperLevelPartRevision()">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <tipgrid 
+                        gridcontainer= "vm.tcSelectPartRevisionGridContainer" 
+                        gridconfig= "vm.tcSelectPartRevisionGridConfig" 
+                        results= "vm.tcSelectPartRevisionList" 
+                        gridcanedit= "false"
+                        stategenericname= "vm.tcSelectPartRevisionGridGenericName"
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcSelectPartRevisionGridContainer]" 
+                        lang= "vm.vari[0]"
+                        pagescope= "vm">
+                    </tipgrid> 
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
 
 <!-- TC create modal -->
 <div class="modal" id="tcCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -649,7 +685,7 @@
                                 <label>{{ vm.vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6">    
-                                <input class="form-control" ng-model="vm.newTcRecord.ulPartRevision" type="text" name="none" autocomplete="off">
+                                <input class="form-control" ng-model="vm.newTcRecord.ulPartRevision" ng-disabled="vm.domain.snSetup.revFromBomRecv != 'N'" type="text" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -659,7 +695,12 @@
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
                                 <input class="form-control" ng-model="vm.newTcRecord.ulOperation" type="text" capitalize="true" name="none" autocomplete="off"> <span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
-                        </div>  
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
+                                <input ng-model="vm.specifyUseTraceBom" type="checkbox"> <label>{{ vm.vari[0].USE_TRACE_BOM}}</label>
+                            </div>
+                        </div> 
                         <div class="row margin-btn-rows">
                             <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
                                 <input ng-model="vm.newTcRecord.popLowerLvlUsingWoPickList" type="checkbox" ng-disabled="!vm.newTcRecord.workOrder"> <label>{{ vm.vari[0].USE_WO_PICK_LIST}}</label>
