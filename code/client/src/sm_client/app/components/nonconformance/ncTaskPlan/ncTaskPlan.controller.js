@@ -1,4 +1,4 @@
-// LINT_TAG FF0FED956AB32E29F36E028555A3EDC6017CA00D1C7774E4DD38D6D15931513F
+// LINT_TAG B99BD30AD2B157DC8475AB68E2C720BFDE527CEB30177C5AB67CB5023A8383EC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -588,40 +588,47 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     updateMemoText ( rowData ) {
-        let taskPlanTextReqDto = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         rowData.taskPlanMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
-        if ( taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0 ) {
-            this.ncTaskPlanService.getMemoText( taskPlanTextReqDto )
-                .then( data => {
-                    if (this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
-                        this.taskPlanText = data.text;
-                    }
-                } );
+        if ( !(rowData.isTaskPlanTextRevised == 'T') ) {
+            let taskPlanTextReqDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         rowData.taskPlanMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
+            if ( taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0 ) {
+                this.ncTaskPlanService.getMemoText( taskPlanTextReqDto )
+                    .then( data => {
+                        if (this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
+                            this.taskPlanText = data.text;
+                        }
+                    } );
+            } else {
+                this.taskPlanText = '';
+            }
         } else {
-            this.taskPlanText = '';
+            this.taskPlanText = rowData.taskPlanText;
         }
-
-        let resultTextReqDto = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         rowData.resultMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.resultMtsnInProgress = rowData.resultMtsn;
-        if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
-            this.ncTaskPlanService.getMemoText( resultTextReqDto )
-                .then( data => {
-                    if (this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
-                        this.resultsText = data.text;
-                    }
-                } );
+        if (!(rowData.isResultTextRevised == 'T')) {
+            let resultTextReqDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         rowData.resultMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.resultMtsnInProgress = rowData.resultMtsn;
+            if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
+                this.ncTaskPlanService.getMemoText( resultTextReqDto )
+                    .then( data => {
+                        if (this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
+                            this.resultsText = data.text;
+                        }
+                    } );
+            } else {
+                this.resultsText = '';
+            }
         } else {
-            this.resultsText = '';
+            this.resultsText = rowData.resultsText;
         }
 
         // let row = this.getSelectedRow();
