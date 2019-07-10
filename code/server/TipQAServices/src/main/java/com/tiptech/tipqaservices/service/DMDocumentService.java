@@ -1,4 +1,4 @@
-// LINT_TAG A1347BCF2611EA1159E9BC0344A4CA8749D8EC86A7AECB00A117396C546FD11F
+// LINT_TAG FBDB35F6F04DB39F71CD860F8F5B3E3DB6998B11DB8785CDAEAE6C4C49D6AE10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1945,14 +1945,17 @@ public class DMDocumentService {
         if(!isNullorEmpty(validate)){
             response.setMessage(validate);
             return response;
-        }  
+        }
         
-        switch(dmDocument.getDmStatus()){
-            case "WA":
+        dmDocument.setDocRev(incrementDocRevNumber(dmDocument.getDocRev()));
+        dmDocument.setRevision(dmDocument.getRevision() + 1); 
+        
+        switch(req.getToState()){
+            case "WE":
                 dmDocument.setDmStatus("WE");
                 dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
-            case "WR":
+            case "WA":
                 //updateRelation approvals
                 List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
                 for(DmAppr tempGrp : approvalList){
@@ -1960,11 +1963,11 @@ public class DMDocumentService {
                 }
                 List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
                 dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
-                
+                response.setDmApprGroup(approvalResponse);
                 dmDocument.setDmStatus("WA");
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
-            case "REL":
+            case "WR":
                 dmDocument.setDmStatus("WR");
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
@@ -1975,8 +1978,7 @@ public class DMDocumentService {
             default:
                 break;
         }
-        dmDocument.setDocRev(incrementDocRevNumber(dmDocument.getDocRev()));
-        dmDocument.setRevision(dmDocument.getRevision() + 1); 
+        
         dmDocument.setWhoModified(userInfo.getLoginId());
         dmDocument.setDateModified(dateUtils.getCurrentDBDate());
         //save and save to hist
@@ -1999,9 +2001,9 @@ public class DMDocumentService {
         }
         
         //check if needs to re-enter 
-        if(isNullorEmpty(response.getMessage()) && !dmDocument.getDmStatus().equals(req.getToState())){
-            response = documentReverse(req);
-        }  
+//        if(isNullorEmpty(response.getMessage()) && !dmDocument.getDmStatus().equals(req.getToState())){
+//            response = documentReverse(req);
+//        }  
         
         getNcRecordForDm(dmDocument);
         response.setDmDocument(dmDocument);
