@@ -1,4 +1,4 @@
-// LINT_TAG 76EB128E3FE782F4AB6EB99BA8B9519AEE612998C762277FCA42F33AB508C575
+// LINT_TAG BF7D2A9DFAAACA021AA986A94B18CE3628FCCA9188A1423634AF8ADD5290E1CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -236,9 +236,9 @@ public class StgWorkOrderDAO extends BaseDAO{
         cr.add(Restrictions.eq("costpointLeftpadRisn", "F"));
         cr.add(Restrictions.eq("RStatus", "A"));
         
-        GWarehouse warehouse = (GWarehouse) cr.uniqueResult();
+        List<GWarehouse> warehouse = (List<GWarehouse>) cr.list();
         
-        if (warehouse != null) {
+        if (!warehouse.isEmpty()) {
             return true;
         } else {
             return false;

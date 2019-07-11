@@ -1,4 +1,4 @@
-// LINT_TAG A5E6E58C084E5C9BF9A1372BDE23E9EC229FF515A15FECF67A3674AEE217B6E6
+// LINT_TAG 6E231B949561D9C64D4145ECBE1B9DA47D921407AA1A1DBA7BEDC5E688605852
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -743,8 +743,12 @@ public class InterfaceOracleToTipQaDAO {
                         StgWorkOrder stgWorkOrder = new StgWorkOrder();
                         
                         stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
-                        stgWorkOrder.setHostOrganization((String) queryResult[1]);
+                        stgWorkOrder.setHostOrganization( queryResult[1].toString() );
                         stgWorkOrder.setHostLastModifiedDate(hostRecordDate);
+                        stgWorkOrder.setHostMrpType(agentInfo.getMrpType());
+                        stgWorkOrder.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgWorkOrder.setrStatus("A");
+                        stgWorkOrder.setTransType("A");
                         
                         stgWorkOrder.setWorkOrder((String) queryResult[3]);
                         stgWorkOrder.setOrderQty((queryResult[5] != null)? ((BigDecimal)queryResult[5]).longValue(): null);
@@ -753,8 +757,8 @@ public class InterfaceOracleToTipQaDAO {
                         stgWorkOrder.setPartNumber((String) queryResult[10]);
                         stgWorkOrder.setPlanner((String) queryResult[11]);
                         stgWorkOrder.setPartRevision((String) queryResult[12]);
-                        stgWorkOrder.setWorkOrderType((queryResult[13] != null)? (String) queryResult[13] : "P");
-                        stgWorkOrder.setWorkOrderStatus((queryResult[14] != null)? (String) queryResult[14] : "REL");
+                        stgWorkOrder.setWorkOrderType((queryResult[13] != null)? queryResult[13].toString() : "P");
+                        stgWorkOrder.setWorkOrderStatus((queryResult[14] != null)? queryResult[14].toString() : "REL");
                         stgWorkOrder.setAcctClassCode((String) queryResult[15]);
                         stgWorkOrder.setWarehouse((String) queryResult[16]);
                         
@@ -780,7 +784,7 @@ public class InterfaceOracleToTipQaDAO {
             
             
             // WO Pick List
-            if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true) {
+            if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true && isNull(subAgentWorkOrder)) {
                 processSubAgentWoPicklist(agentInfo, logId);
             }
 
@@ -796,6 +800,7 @@ public class InterfaceOracleToTipQaDAO {
                 lastRan = hostDateObj.getDateModified();
 
                 StringBuilder woRoutingSql = new StringBuilder(1024);
+                woRoutingSql.append("SELECT * FROM ( ");
                 woRoutingSql.append("select * from TIPQA_WO_ROUTING_V ");
                 woRoutingSql.append("WHERE 1=1 ");
 
@@ -805,7 +810,7 @@ public class InterfaceOracleToTipQaDAO {
                 if (!isNull(lastRan)) {
                     woRoutingSql.append("AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
                 }
-                woRoutingSql.append("ORDER BY ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
+                woRoutingSql.append(" AND ROWNUM <= 10 ");
 
                 hostRecordDate = null;
                 currentDate = null;
@@ -818,6 +823,10 @@ public class InterfaceOracleToTipQaDAO {
                         if (routingDeletionViewPresent) {
                             woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV ");
                         }
+                        
+                        woRoutingSql.append(") ");
+                        woRoutingSql.append("ORDER BY ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
+                        
                         SQLQuery query = session.createSQLQuery(woRoutingSql.toString());
 
                         if (!agentOptions.organizationID.isEmpty()) {
@@ -839,14 +848,14 @@ public class InterfaceOracleToTipQaDAO {
                         for (Object[] queryResult : hostWoRouting) {
                             hostRecordDate = (Date) queryResult[0];
                             
-                            String organizationId = (String) queryResult[2];
+                            String organizationId = queryResult[2].toString();
                             String routeCode = (String) queryResult[4];
                             String workOrder = (String) queryResult[5];
                             curHeader[0] = organizationId;
                             curHeader[1] = routeCode;
                             curHeader[2] = workOrder;
 
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + (String) queryResult[3]);
+                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString());
 
                             StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
                             
@@ -854,10 +863,15 @@ public class InterfaceOracleToTipQaDAO {
                                 stgWoRouteHeader.setHostLastImportDate(dateUtils.getDateTime());
                                 stgWoRouteHeader.setHostOrganization((String) organizationId);
                                 stgWoRouteHeader.setHostLastModifiedDate(hostRecordDate);
+                                stgWoRouteHeader.setHostMrpType(agentInfo.getMrpType());
+                                stgWoRouteHeader.setBusinessUnit(agentInfo.getBusinessUnit());
                                 stgWoRouteHeader.setrStatus("A");
-                                stgWoRouteHeader.setTransType("A");
+                                stgWoRouteHeader.setTransType((String) queryResult[1]);
 
                                 stgWoRouteHeader.setWorkOrder((String) queryResult[5]);
+                                
+                                stgWoRouteHeader.setTemplateRouteNumberUsed(1L);
+                                stgWoRouteHeader.setWorkOrderStatus("REL");
                                 
                                 response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo);
                                 
@@ -872,13 +886,20 @@ public class InterfaceOracleToTipQaDAO {
                             StgWorkOrderOperationSteps stgWorkOrderOperationSteps = new StgWorkOrderOperationSteps();
                             
                             stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getDateTime());
+                            stgWorkOrderOperationSteps.setBusinessUnit(agentInfo.getBusinessUnit());
                             stgWorkOrderOperationSteps.setrStatus("A");
-                            stgWorkOrderOperationSteps.setTransType("A");
+                            stgWorkOrderOperationSteps.setTransType((String) queryResult[1]);
                             
                             stgWorkOrderOperationSteps.setStepOrder((queryResult[6] != null)? ((BigDecimal)queryResult[6]).longValue() : 0L);
                             stgWorkOrderOperationSteps.setStepOrderDesc((String) queryResult[7]);
                             stgWorkOrderOperationSteps.setOperationCode((String) queryResult[8]);
                             stgWorkOrderOperationSteps.setDeptCode((String) queryResult[11]);
+                            
+                            stgWorkOrderOperationSteps.setLaunchExternalType("N");
+                            stgWorkOrderOperationSteps.setAltOperation("N");
+                            stgWorkOrderOperationSteps.setOpControlInspection("F");
+                            stgWorkOrderOperationSteps.setOpControlManufacturing("F");
+                            stgWorkOrderOperationSteps.setOpControlOsp("F");
                             
                             // set the header id
                             stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
@@ -907,7 +928,7 @@ public class InterfaceOracleToTipQaDAO {
             }
             
             /*Work Order BOM*/
-            if (agentOptions.activateWOBOM == true) {
+            if (agentOptions.activateWOBOM == true && isNull(subAgentWorkOrder) ) {
                 response = processAgentWorkOrderBom(agentInfo, logId, agentOptions);
             }
             
@@ -982,7 +1003,7 @@ public class InterfaceOracleToTipQaDAO {
 
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                     String organizationID = agentOptions.attachmentOrganization;
-                    String[] orgIds = organizationID.split(";");
+                    List<String> orgIds = getOrganizationIds(sessionFactoryORA, organizationID.split(";"));
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     query.setParameter("orgIds", orgIds);
@@ -1724,24 +1745,28 @@ public class InterfaceOracleToTipQaDAO {
                         prevWorkOrder = currentWorkOrder;
                     }
 
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + (String) queryResult[3]);
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + queryResult[3].toString());
 
                     StgWoPickList stgWoPickList = new StgWoPickList();
 
                     stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
-                    stgWoPickList.setHostOrganization((String) queryResult[3]);
+                    stgWoPickList.setHostOrganization(queryResult[3].toString());
                     stgWoPickList.setHostLastModifiedDate(hostRecordDate);
+                    stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgWoPickList.setHostMrpType(agentInfo.getMrpType());
+                    stgWoPickList.setTransType("A");
+                    stgWoPickList.setrStatus("A");
 
                     stgWoPickList.setWorkOrder((String) queryResult[1]);
                     stgWoPickList.setComponent((String) queryResult[6]);
                     stgWoPickList.setComponentDesc((String) queryResult[7]);
                     stgWoPickList.setComponentRev((String) queryResult[8]);
-                    stgWoPickList.setOperation((String) queryResult[9]);
+                    stgWoPickList.setOperation((queryResult[9]!=null)? queryResult[9].toString() : null);
                     stgWoPickList.setQtyRequired((queryResult[10] != null)? ((BigDecimal) queryResult[10]).longValue() : 0L);
                     stgWoPickList.setQtyIssued((queryResult[11] != null)? ((BigDecimal) queryResult[11]).longValue() : 0L);
                     stgWoPickList.setBatchLotCode((String) queryResult[14]);
                     stgWoPickList.setSerialNumber((String) queryResult[15]);
-                    stgWoPickList.setLlComponentBomConfigId((String) queryResult[16]);
+                    stgWoPickList.setLlComponentBomConfigId((queryResult[16]!=null)? queryResult[16].toString() : null);
 
                     Long transQty = (queryResult[12] != null )? ((BigDecimal) queryResult[12]).longValue() : null;
 
@@ -1795,6 +1820,8 @@ public class InterfaceOracleToTipQaDAO {
             intSnTransTmp.setOperator("system");
             intSnTransTmp.setFromHost("T");
             intSnTransTmp.setCreateConfiguration("T");
+            intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
+            intSnTransTmp.setAttachmentGrp(0L);
             if (snSetup.getDfltLabelOpCode() != null) {
                 intSnTransTmp.setOperation(snSetup.getDfltLabelOpCode());
             } else {
@@ -3045,7 +3072,10 @@ public class InterfaceOracleToTipQaDAO {
 
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select * from TIPQA_OPERATION_V ");
-        sql.append("where ( upper(ORGANIZATION_ID) in ( :orgIds ) or upper(ORGANIZATION_ID) in ( :operatingUnits) ) ");
+        sql.append("WHERE 1=1 ");
+        if (!agentOptions.organizationID.isEmpty()) {
+            sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
+        }
         if (!isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
         }
@@ -3053,16 +3083,16 @@ public class InterfaceOracleToTipQaDAO {
         Date hostRecordDate = null;
         Date currentDate = null;
         
+        List<String> orgIds = new ArrayList<>();
+        
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
         if (!isNull(sessionFactoryORA)) {
             Session session = sessionFactoryORA.openSession();
             try {
                 SQLQuery query = session.createSQLQuery(sql.toString());
-                organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-                operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
-                query.setParameterList("orgIds", organizationIds);
-                query.setParameterList("operatingUnits", operatingUnits);
+                orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                query.setParameterList("orgIds", orgIds);
 
                 if (!isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);

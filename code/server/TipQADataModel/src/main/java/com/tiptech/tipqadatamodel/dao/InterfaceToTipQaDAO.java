@@ -1,4 +1,4 @@
-// LINT_TAG FBB07CFA6A8499435052357DF569474ED47A6500F3D34AC41B9F33C7585C5C60
+// LINT_TAG 3213F1ED70332B4C935CBCA7AD0CB59B551A4A98AEA41555320E155439C41DE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1045,7 +1045,7 @@ public class InterfaceToTipQaDAO {
                                     gWoPickList.setHeatCode(serializedResult.getHeatCode());
                                 }
                                 
-                                saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo);
+                                saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo);
                             } else if (!Objects.isNull(stgWoPickList.getBatchLotCode()) ) {
                                 // get Lot Controlled headCodes
                                 List<GWorkOrdersPickList> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
@@ -1060,7 +1060,7 @@ public class InterfaceToTipQaDAO {
                                     
                                     seqNo = seqNo.add(increment);
                                     
-                                    saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, true, logId, agentInfo);
+                                    saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo);
                                 }
                             }
                             
@@ -2229,8 +2229,7 @@ public class InterfaceToTipQaDAO {
 
             for (StgWoCustomer stgWoCustomer : stgWoCustomers) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Customer record: " + stgWoCustomer.getCustomerId());
-
-                Boolean saveResult = true;
+                
                 GWorkOrders gWorkOrder = gWorkOrderDAO.getWorkOrder(stgWoCustomer.getWorkOrder(), businessUnit);
 
                 Boolean newRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);

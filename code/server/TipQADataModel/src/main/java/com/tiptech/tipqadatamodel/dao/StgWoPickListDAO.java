@@ -1,4 +1,4 @@
-// LINT_TAG 87872749FA9F8C3C0B0C1B1B6EC0FB732C8201AAE50319813475C35632F0A2E1
+// LINT_TAG 4DC04C52C0289755E94E1900CEA8E1150984DD5C3E8F5E2590D422790B32EBD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,16 @@ public class StgWoPickListDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
 
         GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        
+        if (Objects.isNull(gWoPickList)) {
+            gWoPickList = new GWorkOrdersPickList();
+            gWoPickList.setWorkOrder(workOrder);
+            gWoPickList.setBusinessUnit(businessUnit);
+            gWoPickList.setHostOrganization(hostOrganization);
+            gWoPickList.setLlComponentBomConfigId(llComponentBomConfigId);
+            //defaults for new record
+            gWoPickList.setRStatus("A");
+        }
         return gWoPickList;
     }
     
@@ -122,6 +132,17 @@ public class StgWoPickListDAO {
         }
 
         GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        if (Objects.isNull(gWoPickList)) {
+            gWoPickList = new GWorkOrdersPickList();
+            gWoPickList.setWorkOrder(workOrder);
+            gWoPickList.setBusinessUnit(businessUnit);
+            gWoPickList.setHostOrganization(hostOrganization);
+            gWoPickList.setLlComponentBomConfigId(llComponentBomConfigId);
+            gWoPickList.setBatchLotCode(batchLotCode);
+            gWoPickList.setSerialNumber(serialNumber);
+            //defaults for new record
+            gWoPickList.setRStatus("A");
+        }
         return gWoPickList;
     }
     
@@ -143,6 +164,15 @@ public class StgWoPickListDAO {
         }
 
         GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        if (Objects.isNull(gWoPickList)) {
+            gWoPickList = new GWorkOrdersPickList();
+            gWoPickList.setWorkOrder(workOrder);
+            gWoPickList.setBusinessUnit(businessUnit);
+            gWoPickList.setBatchLotCode(batchLotCode);
+            gWoPickList.setPicklistSeqNo(new BigDecimal(picklistSeqNo));
+            //defaults for new record
+            gWoPickList.setRStatus("A");
+        }
         return gWoPickList;
     }
     
