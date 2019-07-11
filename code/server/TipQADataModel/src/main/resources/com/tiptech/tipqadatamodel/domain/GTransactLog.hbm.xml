@@ -34,5 +34,50 @@
     <property name="transactDate" type="timestamp">
       <column name="TRANSACT_DATE"/>
     </property>
+    <property name="vNumber" type="string">
+      <column length="30" name="V_NUMBER"/>
+    </property>
+    <property name="siteCode" type="string">
+      <column length="15" name="SITE_CODE"/>
+    </property>
+    <property name="moduleType" type="string">
+      <column length="5" name="MODULE_TYPE"/>
+    </property>
+    <property name="sequenceNumber" type="long">
+      <column precision="10" scale="0" name="SEQUENCE_NUMBER"/>
+    </property>
+    <property name="revision" type="string">
+      <column length="10" name="REVISION"/>
+    </property>
+    <property name="eventType" type="string">
+      <column length="20" name="EVENT_TYPE"/>
+    </property>
+    <property name="form" type="string">
+      <column length="40" name="FORM"/>
+    </property>
+    <property name="filename" type="string">
+      <column length="255" name="FILENAME"/>
+    </property>
+    <property name="yearMonth" type="string">
+      <column length="41" name="YEAR_MONTH"/>
+    </property>
+    <property name="atSn" type="long">
+      <column precision="10" scale="0" name="AT_SN"/>
+    </property>
+    <property name="exportLicense" type="string">
+      <column length="20" name="EXPORT_LICENSE"/>
+    </property>
+    <property name="exportDateValid" type="timestamp">
+      <column name="EXPORT_DATE_VALID"/>
+    </property>
+    <property name="exportClassificationUs" type="string">
+      <column length="50" name="EXPORT_CLASSIFICATION_US"/>
+    </property>
+    <property name="exportClassificationUk" type="string">
+      <column length="60" name="EXPORT_CLASSIFICATION_UK"/>
+    </property>
+    <property name="connectionIp" type="string">
+      <column length="45" name="CONNECTION_IP"/>
+    </property>
   </class>
 </hibernate-mapping>

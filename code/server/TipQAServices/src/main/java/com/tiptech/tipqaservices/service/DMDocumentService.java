@@ -1,4 +1,4 @@
-// LINT_TAG 5BE055C215A19B2CCB9059314FDE2DF653585474EF5CAC2CB61B1B5192184AED
+// LINT_TAG FBDB35F6F04DB39F71CD860F8F5B3E3DB6998B11DB8785CDAEAE6C4C49D6AE10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -619,8 +619,27 @@ public class DMDocumentService {
 
     public GEscalationResponseDTO fetchDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
         GEscalationResponseDTO response = new GEscalationResponseDTO();
-        List<DmDocument> result = dmDocumentDAO.getDmVoidDocumentList(req);
-        response.setDmDocumentList(result);
+        List<DmDocument> tlist = dmDocumentDAO.getDmVoidDocumentList(req);
+        List<DmDocument> resultList = new ArrayList<>();
+        
+        for(DmDocument doc: tlist){
+            boolean isAllowedToView = true;
+            
+            List<String> partNumbers = dmDocumentDAO.getPartsByDoc(doc.getDmsn(), doc.getBusinessUnit());
+            if(partNumbers.size()>0){
+                for(String partNumber: partNumbers){
+                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
+                        isAllowedToView = false;
+                    }
+                }
+            }
+            
+            if ( isAllowedToView ) {
+                resultList.add(doc);
+            }
+        }
+        
+        response.setDmDocumentList(resultList);
         return response;
     }
 
@@ -1027,27 +1046,27 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String validMessage = new String();
         if (!isNullorEmpty(req.getProject())) {
-            GContract gContract = dmDocumentDAO.getContract(null, req.getProject(), null);
-            if (gContract == null) {
+            List<GContract> gContracts = dmDocumentDAO.getContract(businessUnits, null, req.getProject(), null);
+            if (gContracts.isEmpty()) {
                 validMessage = "PROJECT_IS_NOT_VALID";
             }
         }
         if (!isNullorEmpty(req.getContract())) {
-            GContract gContract = dmDocumentDAO.getContract(req.getContract(), null, null);
-            if (gContract == null) {
+            List<GContract> gContracts = dmDocumentDAO.getContract(businessUnits, req.getContract(), null, null);
+            if (gContracts.isEmpty()) {
                 validMessage = "CONTRACT_IS_NOT_VALID";
             }
         }
         if (!isNullorEmpty(req.getPriorityRating())) {
-            GContract gContract = dmDocumentDAO.getContract(null, null, req.getPriorityRating());
-            if (gContract == null) {
+            List<GContract> gContracts = dmDocumentDAO.getContract(businessUnits, null, null, req.getPriorityRating());
+            if (gContracts.isEmpty()) {
                 validMessage = "PRIORTY_RATING_IS_NOT_VALID";
             }
         }
         
         if (!isNullorEmpty(req.getDmCategory())) {
-            DmCategory dmCategory = dMCategoryDAO.dmCategoryCheck(req.getDmCategory());
-            if (dmCategory == null) {
+            List<DmCategory> dmCategories = dMCategoryDAO.dmCategoryCheck(businessUnits, req.getDmCategory());
+            if (dmCategories.isEmpty()) {
                 validMessage = "DMCATEGORY_IS_NOT_VALID";
             }
         }
@@ -1778,7 +1797,28 @@ public class DMDocumentService {
     public GetDmEscalationListResponseDTO getDmEscalationList (GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setDmDocumentList(dmDocumentDAO.getDmEscalationList(req.getDmTypeCode(), req.getDmsn(), req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU));
+        List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getDmTypeCode(), req.getDmsn(), req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU);
+        
+        List<DmDocument> resultList = new ArrayList<>();
+        
+        for(DmDocument doc: tlist){
+            boolean isAllowedToView = true;
+            
+            List<String> partNumbers = dmDocumentDAO.getPartsByDoc(doc.getDmsn(), doc.getBusinessUnit());
+            if(partNumbers.size()>0){
+                for(String partNumber: partNumbers){
+                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
+                        isAllowedToView = false;
+                    }
+                }
+            }
+            
+            if ( isAllowedToView ) {
+                resultList.add(doc);
+            }
+        }
+        
+        response.setDmDocumentList(resultList);
         return response;
     }
     
@@ -1905,14 +1945,17 @@ public class DMDocumentService {
         if(!isNullorEmpty(validate)){
             response.setMessage(validate);
             return response;
-        }  
+        }
         
-        switch(dmDocument.getDmStatus()){
-            case "WA":
+        dmDocument.setDocRev(incrementDocRevNumber(dmDocument.getDocRev()));
+        dmDocument.setRevision(dmDocument.getRevision() + 1); 
+        
+        switch(req.getToState()){
+            case "WE":
                 dmDocument.setDmStatus("WE");
                 dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
-            case "WR":
+            case "WA":
                 //updateRelation approvals
                 List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
                 for(DmAppr tempGrp : approvalList){
@@ -1920,11 +1963,11 @@ public class DMDocumentService {
                 }
                 List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
                 dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
-                
+                response.setDmApprGroup(approvalResponse);
                 dmDocument.setDmStatus("WA");
                 dmDocument.setNextEscDate(setDmEscDate("WA",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
-            case "REL":
+            case "WR":
                 dmDocument.setDmStatus("WR");
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
@@ -1935,8 +1978,7 @@ public class DMDocumentService {
             default:
                 break;
         }
-        dmDocument.setDocRev(incrementDocRevNumber(dmDocument.getDocRev()));
-        dmDocument.setRevision(dmDocument.getRevision() + 1); 
+        
         dmDocument.setWhoModified(userInfo.getLoginId());
         dmDocument.setDateModified(dateUtils.getCurrentDBDate());
         //save and save to hist
@@ -1959,9 +2001,9 @@ public class DMDocumentService {
         }
         
         //check if needs to re-enter 
-        if(isNullorEmpty(response.getMessage()) && !dmDocument.getDmStatus().equals(req.getToState())){
-            response = documentReverse(req);
-        }  
+//        if(isNullorEmpty(response.getMessage()) && !dmDocument.getDmStatus().equals(req.getToState())){
+//            response = documentReverse(req);
+//        }  
         
         getNcRecordForDm(dmDocument);
         response.setDmDocument(dmDocument);

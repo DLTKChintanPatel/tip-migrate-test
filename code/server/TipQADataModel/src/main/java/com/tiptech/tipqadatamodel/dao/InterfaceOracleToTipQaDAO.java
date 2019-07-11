@@ -1,4 +1,4 @@
-// LINT_TAG 7C61584A2E01EB02E29A5D299A7B3C270CF716172C03A2EEFF5FB39D690D12E8
+// LINT_TAG C73143DF167B3B7F7A7D25C38E7BABBD5818C5CD3BC46D1D049D47FA5B2903ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
@@ -58,6 +59,7 @@ import java.sql.SQLException;
 import java.util.*;
 
 import static java.util.Objects.isNull;
+import org.hibernate.query.NativeQuery;
 
 
 /**
@@ -125,7 +127,11 @@ public class InterfaceOracleToTipQaDAO {
     private StgOperationDAO stgOperationDAO;
 
     @Autowired
+    private StgAslStatusDAO stgAslStatusDAO;
+
+    @Autowired
     private StgLocationCodesDAO stgLocationCodesDAO;
+
 
     @Autowired
     private StgReceiverDAO stgReceiverDAO;
@@ -866,11 +872,10 @@ public class InterfaceOracleToTipQaDAO {
             } catch (Exception e) {
                 logger.error(e);
             } finally {
-
                 interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
-
+                session.close();
+                processAgentASLStatus(agentInfo, logId);
             }
-            session.close();
 //            session1.close();
 
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL STATUS");
@@ -881,9 +886,71 @@ public class InterfaceOracleToTipQaDAO {
 
     }
 
+    public Boolean processAgentASLStatus(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL_STATUS");
+        lastRan = hostDateObj.getDateModified();
 
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT STATUS_ID, \n" +
+            "       STATUS_CODE, \n" +
+            "       STATUS, \n" +
+            "       STATUS_DESC, \n" +
+            "       LAST_UPDATE_DATE, \n" +
+            "       R_STATUS \n" +
+            " FROM   TIPWEB.TIPQA_ASL_STATUSES_V ");
+        if (!isNull(lastRan)) {
+            sql.append(" WHERE (LAST_UPDATE_DATE > :lastRan)");
+        }
 
-    private String getVendoViewSql(String viewName, Date lastRan, GBusinessUnit gBusinessUnit, Boolean flag) {
+        Date currentDate = null;
+
+        SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        if (sessionFactoryORA != null) {
+            Session session = sessionFactoryORA.openSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            if (!isNull(lastRan)) {
+                query.setParameter("lastRan", lastRan);
+            } else {
+                lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+            }
+            currentDate = lastRan;
+            try {
+                List<Object[]> hostAslStatusList = query.list();
+                if(!hostAslStatusList.isEmpty()) {
+                    for(Object[] element: hostAslStatusList) {
+                        Date hostRecordDate = (Date) element[4];
+                        StgAslStatus stgAslStatus = new StgAslStatus();
+                        stgAslStatus.setStatusCode(element[1] != null ? ("" + element[1]): null);
+                        stgAslStatus.setSupplierStatus((String) element[2]);
+                        stgAslStatus.setStatusDescription((String) element[3]);
+                        stgAslStatus.setrStatus("A");
+                        stgAslStatus.setTransactionType("A");
+                        stgAslStatus.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgAslStatus.setHostImportedAt(dateUtils.getDateTime());
+                        stgAslStatus.setHostModifiedAt(hostRecordDate);
+                        stgAslStatus.setHostMrpType(agentInfo.getMrpType());
+                        stgAslStatus.setHostOrganization(null);
+                        stgAslStatusDAO.saveASLStatus(stgAslStatus, Boolean.TRUE, logId, agentInfo);
+                        if(hostRecordDate!=null && currentDate.before(hostRecordDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage());
+                session.close();
+                throw e;
+            } finally {
+                session.close();
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+            }
+        }
+        return true;
+    }
+
+    private String getVendorViewSql(String viewName, Date lastRan, GBusinessUnit gBusinessUnit, Boolean flag) {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("select * from " );
@@ -924,7 +991,7 @@ public class InterfaceOracleToTipQaDAO {
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    SQLQuery query = session.createSQLQuery( getVendoViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
+                    SQLQuery query = session.createSQLQuery( getVendorViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
                     if (!isNull(lastRan)) {
@@ -987,7 +1054,7 @@ public class InterfaceOracleToTipQaDAO {
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
+                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 
@@ -1050,7 +1117,7 @@ public class InterfaceOracleToTipQaDAO {
             if(!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    SQLQuery query = session.createSQLQuery(getVendoViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
+                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 
@@ -2181,10 +2248,13 @@ public class InterfaceOracleToTipQaDAO {
 
         sql.append("select * from ");
         sql.append(viewName);
-        sql.append(" where ORGANIZATION_ID  in :ORG_IDS ");
+        sql.append(" where ORGANIZATION_ID in :ORG_IDS ");
         if(!isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
         }
+        //@TODO REMOVE THis
+        //sql.append(" and ROWNUM <= 10");
+
         Date hostRecordDate = null;
         Date currentDate = null;
         if(!isNull(sessionFactoryORA)) {
@@ -2205,7 +2275,7 @@ public class InterfaceOracleToTipQaDAO {
                     stgReceiver.setrStatus("A");
 
                     hostRecordDate = (Date) queryResult[0];
-                    if(isSalesOrder) {
+                    if(!isSalesOrder) {
                         BigDecimal releaseNum = (BigDecimal) queryResult[6];
                         BigDecimal lineNumber = (BigDecimal) queryResult[4];
                         stgReceiver.setReleaseNum(isNull(releaseNum) ? null : releaseNum.longValue());

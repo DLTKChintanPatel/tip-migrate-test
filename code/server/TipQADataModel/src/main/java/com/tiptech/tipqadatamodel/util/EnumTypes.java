@@ -1,4 +1,4 @@
-// LINT_TAG 4329B4583F3F5C8871279319BC08D35D4E128C90C8469AE820B2D173E682678F
+// LINT_TAG 87916989B3B4F2516E5CE0C8260FD3B83875A86E014E054636EBA4550BABFBEC
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -483,5 +483,16 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-    };    
+    };
+
+    public static enum AGENT_VENDOR {
+        DEFAULT_SITE_CODE ("N/A");
+        private final String value;
+        private AGENT_VENDOR(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }

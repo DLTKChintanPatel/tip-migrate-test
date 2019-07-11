@@ -1,4 +1,4 @@
-// LINT_TAG 30E88A2274295831483E93CA096186EBB3CFE34F0FB32D15113FD4213B2C088D
+// LINT_TAG 69CE84DF4F10379ED9E36CB8DEBFB0AF3F0AA0A7F410157FC2D090C3112AB5C5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -55,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -385,6 +387,9 @@ public class NonconformanceService {
     
     @Autowired
     private ProgramDAO programDAO;
+        
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2871,6 +2876,13 @@ public class NonconformanceService {
             nonconformance.setMslLevel("");
         }
 
+        if(!isNullorEmpty(nonconformance.getWorkCenter())){
+            GWorkCenter wcRec = workCenterDAO.getWorkCenter(nonconformance.getWorkCenter(), businessUnits);
+            if(nonNull(wcRec)){
+                nonconformance.setWorkCenterDesc(wcRec.getWcDesc());
+            }
+        }
+
 //        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
         ncResponse.setNcRecord(nonconformance);
         if(!aRequest.isIsNcViewOnly()){
@@ -3936,7 +3948,7 @@ public class NonconformanceService {
         Set<Long> destroyedSerials = new HashSet<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(("S").equals(disp.getMrpDisCode())){
+            if(disp != null && ("S").equals(disp.getMrpDisCode())){
                 for(NcSerialDisp ncSerialDisp : ncSerialDispList){
                     if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
                         destroyedSerials.add(ncSerialDisp.getNcTransactSn());

@@ -1,4 +1,4 @@
-// LINT_TAG B307267A61045FB3B3572DB1608AA764D11F832E3AD17122A08229C0A231BE50
+// LINT_TAG DBC0F33E743137271DC0DCAE083D7F08FA1BC20A8D20EEF78531F5F2473806AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,8 @@ import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -162,6 +164,7 @@ public class CorrectiveActionController {
     @Autowired
     private ApprovalGroupService approvalGroupService;
 
+    @LoggableList
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
     public @ResponseBody
     CaListResponseDTO queryCAList(@RequestBody QueryRequestDTO req) {
@@ -220,7 +223,7 @@ public class CorrectiveActionController {
         return response;
     }
 
-    @Loggable
+    @LoggableProcessScreen
     @RequestMapping(value = "/ca/get", method = RequestMethod.PUT)
     public @ResponseBody
     CorrectiveActionResponseDTO getCA(@RequestBody CorrectiveActionRequestDTO req) {
