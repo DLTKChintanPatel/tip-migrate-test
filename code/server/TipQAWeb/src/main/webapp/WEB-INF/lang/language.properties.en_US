@@ -8025,3 +8025,5 @@ WEBSERVICE_SECURITY_TOKEN_PASSWORD = WebService Security Token Password
 DELTEK_SYSTEM_DB = Deltek System (Database)
 CASE_SENSITIVE_SHOULD_MATCH_HOST = (Case Sensitive - Should match host)
 DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK = Default Personnel ID to be sent to Deltek for an Automated Receiver Disposition
+RUNNING_AGENT_CAN_NOT_BE_STOPPED = The agent is running. Please try later.
+MISSING_SCHEDULE_INFORMATION = No schedule information found for this agent.
