@@ -239,7 +239,7 @@ public class InterfaceOracleToTipQaDAO {
 
 
             if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(), "BOM filter 'Attachment Organization Codes' is empty"));
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Attachment Organization Codes' is empty");
                 return false;
             }
 
@@ -892,6 +892,9 @@ public class InterfaceOracleToTipQaDAO {
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL_STATUS");
         lastRan = hostDateObj.getDateModified();
 
+        List<AgentLogDTO> logs = new ArrayList<>();
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL_STATUS");
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" SELECT STATUS_ID, \n" +
             "       STATUS_CODE, \n" +
@@ -920,6 +923,7 @@ public class InterfaceOracleToTipQaDAO {
                 List<Object[]> hostAslStatusList = query.list();
                 if(!hostAslStatusList.isEmpty()) {
                     for(Object[] element: hostAslStatusList) {
+
                         Date hostRecordDate = (Date) element[4];
                         StgAslStatus stgAslStatus = new StgAslStatus();
                         stgAslStatus.setStatusCode(element[1] != null ? ("" + element[1]): null);
@@ -932,7 +936,8 @@ public class InterfaceOracleToTipQaDAO {
                         stgAslStatus.setHostModifiedAt(hostRecordDate);
                         stgAslStatus.setHostMrpType(agentInfo.getMrpType());
                         stgAslStatus.setHostOrganization(null);
-                        stgAslStatusDAO.saveASLStatus(stgAslStatus, Boolean.TRUE, logId, agentInfo);
+                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "ASL Status Record: " + stgAslStatus.getStatusCode()));
+                        stgAslStatusDAO.saveASLStatus(stgAslStatus, Boolean.TRUE, logId, agentInfo, logs);
                         if(hostRecordDate!=null && currentDate.before(hostRecordDate)) {
                             currentDate = hostRecordDate;
                         }
@@ -947,6 +952,8 @@ public class InterfaceOracleToTipQaDAO {
                 session.close();
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
             }
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status");
         }
         return true;
     }

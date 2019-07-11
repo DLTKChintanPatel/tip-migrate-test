@@ -1297,11 +1297,12 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
 
         try {
+            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status");
 
             List<StgAslStatus> stgAslStatusList = stgAslStatusDAO.getList(businessUnit);
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ASL Status record record: " + stgAslStatus.getSupplierStatus());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "ASL Status record record: " + stgAslStatus.getSupplierStatus()));
                 SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(), stgAslStatus.getSupplierStatus(), businessUnit);
                 Boolean newRecord = !(validStatus.getSrValidStatusPk()> 0L);
                 if ("A".equals(validStatus.getRStatus())) {
@@ -1328,14 +1329,17 @@ public class InterfaceToTipQaDAO {
                     try {
                         workOrderDAO.saveObject(validStatus);
                         stgAslStatus.setrStatus("C");
+                        ErrorHandler.handleError(EnumTypes.AGENT_STAT.SUCCESS, null, stgAslStatus);
                     } catch (Exception e) {
+                        ErrorHandler.handleError(EnumTypes.AGENT_STAT.FAILURE, e.getMessage(), stgAslStatus);
                         stgAslStatus.setrStatus("E");
                     }
 
-                    stgAslStatusDAO.saveASLStatus(stgAslStatus, false, logId, agentInfo);
+                    stgAslStatusDAO.saveASLStatus(stgAslStatus, false, logId, agentInfo, logs);
                 }
             }
             response = true;
+            agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
