@@ -1,13 +1,14 @@
-// LINT_TAG 9253EB0DA5C39845314506D07D8E801891991EED016F76BE2C954514A505833E
+// LINT_TAG D2A8EFA04FD8C3868FCB664EAA907E76D132DB6E3F9931EAC8A5E6A91560BE8E
 package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.Clob;
@@ -81,8 +82,8 @@ public class LoggingAspect {
         return result;
     }
     
-    @Around("@annotation(com.tiptech.tipqadatamodel.aspect.LoggableCa)")
-    public Object loggingControllerAdviceAroundLoggableCa(ProceedingJoinPoint joinPoint) throws Throwable {
+    @Around("@annotation(com.tiptech.tipqadatamodel.aspect.LoggableList)")
+    public Object loggingControllerAdviceAroundLoggableList(ProceedingJoinPoint joinPoint) throws Throwable {
         
         HttpServletRequest httpRequest = ((ServletRequestAttributes) RequestContextHolder
                 .currentRequestAttributes())
@@ -92,41 +93,102 @@ public class LoggingAspect {
         
         GSetup gSetup = gSetupDAO.getGSetup();
         
-        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {
-            
-            CorrectiveActionResponseDTO caResultInfo = new CorrectiveActionResponseDTO();
-            BeanUtils.copyProperties(caResultInfo, result);   
-        
-            Correct caInfo = caResultInfo.getCaResults();        
+        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {      
         
             GTransactLog transactLog = new GTransactLog();
+            switch(joinPoint.getSignature().getName()) {
+                case "queryCAList":
+                    transactLog.setModuleType("CA");
+                    break;
+                default:
+                    break;
+            }
             transactLog.setTransactDate(dateUtils.getDateTime());
             transactLog.setLoginId(userInfo.getLoginId());
             transactLog.setBusinessUnit(userInfo.getBusinessUnit());
-            transactLog.setvNumber(caInfo.getCaSupplier());
-            transactLog.setSiteCode(caInfo.getSiteCode());
-            transactLog.setModuleType("CA");
-            transactLog.setSequenceNumber(caInfo.getCasn());
-            transactLog.setRevision(Long.toString(caInfo.getRevision()));
+            transactLog.setEventType("Form View");
+            transactLog.setForm("List");
+            transactLog.setConnectionIp(httpRequest.getRemoteAddr());
+            transactLog.setOperation(joinPoint.getTarget().toString() + "." + joinPoint.getSignature().getName());
+            
+            transactLog.setUserType(StringUtils.isEmpty(userInfo.getRestrictSupplier()) ? "Internal" : "Supplier");
+            
+            transactionLogService.processTransactionLog(transactLog);
+        }
+        return result;
+    }
+    
+    @Around("@annotation(com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen)")
+    public Object loggingControllerAdviceAroundLoggableProcessScreen(ProceedingJoinPoint joinPoint) throws Throwable {
+        
+        HttpServletRequest httpRequest = ((ServletRequestAttributes) RequestContextHolder
+                .currentRequestAttributes())
+                .getRequest();
+        
+        Object result = joinPoint.proceed(); //continue on the intercepted method
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        
+        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {      
+        
+            GTransactLog transactLog = new GTransactLog();
+            switch(joinPoint.getSignature().getName()) {
+                case "getCA":
+                    transactLog = populateCaData(transactLog, result);
+                    break;
+                case "getNcRecord":
+                    transactLog = populateNcData(transactLog, result);
+                    break;
+                default:
+                    break;    
+            }
+            transactLog.setTransactDate(dateUtils.getDateTime());
+            transactLog.setLoginId(userInfo.getLoginId());
+            transactLog.setBusinessUnit(userInfo.getBusinessUnit());
             transactLog.setEventType("Form View");
             transactLog.setConnectionIp(httpRequest.getRemoteAddr());
             transactLog.setOperation(joinPoint.getTarget().toString() + "." + joinPoint.getSignature().getName());
             
-            //TODO - set export license info 
-            
             transactLog.setUserType(StringUtils.isEmpty(userInfo.getRestrictSupplier()) ? "Internal" : "Supplier");
             
-            if (!isNullorEmpty(caResultInfo.getMessage()) && caResultInfo.getMessage().length() > 0) {
-                String request = ((joinPoint.getArgs().length > 0) ? joinPoint.getArgs()[0].toString() : "");
-                String response = (Objects.isNull(result) ? "" : result.toString());
-                Clob clob;
-                clob = new javax.sql.rowset.serial.SerialClob(request.toCharArray());
-                transactLog.setRequest(clob);
-                clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
-                transactLog.setResponse(clob);
-            }
             transactionLogService.processTransactionLog(transactLog);
         }
         return result;
+    }
+    
+    public GTransactLog populateCaData(GTransactLog logData, Object result) throws Throwable {
+        
+        CorrectiveActionResponseDTO caResultInfo = new CorrectiveActionResponseDTO();
+        BeanUtils.copyProperties(caResultInfo, result);   
+        
+        Correct caInfo = caResultInfo.getCaResults(); 
+        
+        logData.setvNumber(caInfo.getCaSupplier());
+        logData.setSiteCode(caInfo.getSiteCode());
+        logData.setModuleType("CA");
+        logData.setSequenceNumber(caInfo.getCasn());
+        logData.setRevision(Long.toString(caInfo.getRevision()));
+        
+        //TODO - set export license info 
+              
+        return logData;
+    }
+    
+    public GTransactLog populateNcData(GTransactLog logData, Object result) throws Throwable {
+        
+        NonconformanceDTO ncResultInfo = new NonconformanceDTO();
+        BeanUtils.copyProperties(ncResultInfo, result);   
+        
+        Nonconform ncInfo = ncResultInfo.getNcRecord();
+        
+        logData.setvNumber(ncInfo.getNcSupplier());
+        logData.setSiteCode(ncInfo.getSiteCode());
+        logData.setModuleType("NC");
+        logData.setSequenceNumber(ncInfo.getNcsn());
+        logData.setRevision(Long.toString(ncInfo.getRevision()));
+        
+        //TODO - set export license info 
+        
+        return logData;
     }
 }

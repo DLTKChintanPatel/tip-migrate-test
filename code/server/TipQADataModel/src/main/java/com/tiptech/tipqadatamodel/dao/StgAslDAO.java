@@ -1,10 +1,10 @@
-// LINT_TAG 7F24B30379FF50EA33F042BBE0D7E6678351B3D1FAEB7AD594A746D15D949FE6
+// LINT_TAG 556E13FBE4F4607A88C9CAB68DCDD3D7643DF70F83D4F3CE1CB43A60F46B7157
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.hibernate.Criteria;
@@ -74,17 +74,17 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         session.update(e);
     }
 
-    public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception {
+    public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
 
 
         Session s = factory.getCurrentSession();
         try {
             validateAsl(asl, logId, agentInfo);
-//            if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+            if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = s.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     s.save(asl);
@@ -92,60 +92,22 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
                     s.update(asl);
                 }
 
-//                tx.commit();
-//                session.close();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved asl: " + asl.getId());
-//            }
-            response = true;
-        } catch (Exception e) {
-            asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved asl: " + asl.getId() + "; Exception: " + e.getMessage());
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            s.close();
-            throw e;
-        }
-
-        return response;
-    }
-
-    public Boolean saveASLStatus(StgAslStatus asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception {
-        Boolean response = false;
-        Transaction tx = null;
-
-
-        Session session = factory.openSession();
-        try {
-            validateAslStatus(asl, logId, agentInfo);
-            if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-
-                if (isNewRecord) {
-                    session.save(asl);
-                } else {
-                    session.update(asl);
-                }
-
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved asl status: " + asl.getId());
+                s.close();
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved asl: " + asl.getId()));
             }
             response = true;
         } catch (Exception e) {
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved asl status: " + asl.getId() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved asl: " + asl.getSupplierNumber() + asl.getPartNumber() + asl.getCommodityCode() + asl.getSiteCode()
+                            + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
+            s.close();
             throw e;
-        } finally {
-            session.close();
         }
 
         return response;
@@ -160,17 +122,6 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         stgAsl.setBusinessUnit(stgAsl.validate("BUSINESS_UNIT", stgAsl.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
         stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 7, false, logId, agentInfo, agentLog));
         stgAsl.setHostOrganization(stgAsl.validate("HOST_ORGANIZATION", stgAsl.getHostOrganization(), 7, false, logId, agentInfo, agentLog));
-    }
-
-    private void validateAslStatus(StgAslStatus stgAslStatus, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
-        stgAslStatus.setStatusCode(stgAslStatus.validate("STATUS_CODE", stgAslStatus.getStatusCode(), 1, false, logId, agentInfo, agentLog));
-        stgAslStatus.setSupplierStatus(stgAslStatus.validate("SUPPLIER_STATUS", stgAslStatus.getSupplierStatus(), 20, false, logId, agentInfo, agentLog));
-        stgAslStatus.setStatusDescription(stgAslStatus.validate("STATUS_DESCRIPTION", stgAslStatus.getStatusDescription(), 30, false, logId, agentInfo, agentLog));
-        stgAslStatus.setTransactionType(stgAslStatus.validate("TRANSACTION_TYPE", stgAslStatus.getTransactionType(), 1, true, logId, agentInfo, agentLog));
-        stgAslStatus.setrStatus(stgAslStatus.validate("R_STATUS", stgAslStatus.getrStatus(), 1, true, logId, agentInfo, agentLog));
-        stgAslStatus.setBusinessUnit(stgAslStatus.validate("BUSINESS_UNIT", stgAslStatus.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-        stgAslStatus.setHostMrpType(stgAslStatus.validate("HOST_MRP_TYPE", stgAslStatus.getHostMrpType(), 7, false, logId, agentInfo, agentLog));
-        stgAslStatus.setHostOrganization(stgAslStatus.validate("HOST_ORGANIZATION", stgAslStatus.getHostOrganization(), 7, false, logId, agentInfo, agentLog));
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BF7D2A9DFAAACA021AA986A94B18CE3628FCCA9188A1423634AF8ADD5290E1CB
+// LINT_TAG C16EA35DC7ECB448F96B33A765158DD5AC96F70FF154BA1881B103BD5109EFAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -156,9 +157,10 @@ public class StgWorkOrderDAO extends BaseDAO{
         return woInfo;
     }
     
-    public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
+        
         
         Session session = sessionFactory.openSession();
         try {
@@ -175,15 +177,15 @@ public class StgWorkOrderDAO extends BaseDAO{
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                        "Saved work order: " + workOrder.getWorkOrder());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved work order: " + workOrder.getWorkOrder()));
             }
             response = true;
         } 
         catch (Exception e) {
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved Work order: " + workOrder.getWorkOrder()+ "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }

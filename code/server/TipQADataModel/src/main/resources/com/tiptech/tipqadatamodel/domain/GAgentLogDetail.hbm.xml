@@ -6,15 +6,15 @@
     <composite-id>
         <key-property name="logId" column="LOG_ID" type="long"/>
         <key-property name="logDate" column="LOG_DATE" type="timestamp" length="7"/>
+        <key-property name="logTrace" type="string">
+          <column length="255" name="LOG_TRACE" not-null="true">
+            <comment>Log content</comment>
+          </column>
+        </key-property>
     </composite-id>
     <property name="logLevel" type="int">
       <column length="1" name="LOG_LEVEL" not-null="true">
         <comment>Info, detail, error, exception, or debug</comment>
-      </column>
-    </property>
-    <property name="logTrace" type="string">
-      <column length="255" name="LOG_TRACE" not-null="true">
-        <comment>Log content</comment>
       </column>
     </property>
   </class>

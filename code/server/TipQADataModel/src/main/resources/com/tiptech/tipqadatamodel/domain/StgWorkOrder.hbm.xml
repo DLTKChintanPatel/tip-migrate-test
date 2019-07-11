@@ -89,10 +89,10 @@
             <column length="7" name="CONFIG_EFF_DATE"/>
         </property>
                 
-        <property name="errorCode" type="java.lang.Boolean">
+        <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
         </property>
-        <property name="errorMsg" type="clob">
+        <property name="errorMsg" type="string">
             <column name="ERROR_MSG"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">

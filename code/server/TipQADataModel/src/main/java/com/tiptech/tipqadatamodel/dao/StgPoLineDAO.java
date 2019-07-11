@@ -1,4 +1,4 @@
-// LINT_TAG E277EB544891764D5D51859BB9A82DAB947B05A6E3E43EE117AFFE5DBE805853
+// LINT_TAG CA087FA04A3019022106AF0D09C03148B40DA7A19DD90773A0188D7994C9FB33
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -47,7 +48,7 @@ public class StgPoLineDAO {
         return response;
     }
 
-    public Boolean savePoLine(StgPoLineItem poLine, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean savePoLine(StgPoLineItem poLine, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
 
@@ -64,16 +65,16 @@ public class StgPoLineDAO {
                     session.update(poLine);
                 }
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Po Line: " + poLine.getPoNumber());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Po Line: " + poLine.getPoLine() + " Number:" + poLine.getPoNumber()));
 
             }
             response = true;
         }
         catch (Exception e) {
             poLine.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved commodity: " + poLine.getPoNumber() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Po Line: " + poLine.getPoLine() + " Number:" + poLine.getPoNumber() + "; Exception: " + e.getMessage()));
 
             if (tx != null) {
                 tx.rollback();
@@ -121,7 +122,7 @@ public class StgPoLineDAO {
     }
 
 
-    public Boolean saveClauseCode(StgClauseCode stgClauseCode, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo)throws Exception {
+    public Boolean saveClauseCode(StgClauseCode stgClauseCode, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)throws Exception {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -136,15 +137,14 @@ public class StgPoLineDAO {
                     session.update(stgClauseCode);
                 }
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Stg Clause Code: " + stgClauseCode.getClauseCode());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Stg Clause Code: " + stgClauseCode.getClauseCode()));
             }
             response = true;
         }
         catch (Exception e) {
-            stgClauseCode.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved STG Clause Code: " + stgClauseCode.getClauseCode() + "; Exception: " + e.getMessage());
+            stgClauseCode.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Stg Clause Code: " + stgClauseCode.getClauseCode() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
@@ -157,7 +157,7 @@ public class StgPoLineDAO {
         return  response;
     }
 
-    public Boolean savePoLineItemClasue(StgPoLineItemClause stgPoLineItemClause, Boolean isNewRecord,long logId, AgentInfoDTO agentInfo)throws Exception {
+    public Boolean savePoLineItemClasue(StgPoLineItemClause stgPoLineItemClause, Boolean isNewRecord,long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)throws Exception {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -173,15 +173,15 @@ public class StgPoLineDAO {
                     session.update(stgPoLineItemClause);
                 }
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getClauseCode());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getPoLineItemClauseId()));
             }
             response = true;
         }
         catch (Exception e) {
             stgPoLineItemClause.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved STG Po Line Item Clause : " + stgPoLineItemClause.getClauseCode() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getPoLineItemClauseId() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }

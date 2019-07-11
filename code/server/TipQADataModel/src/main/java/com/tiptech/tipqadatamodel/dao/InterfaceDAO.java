@@ -1,4 +1,4 @@
-// LINT_TAG 68C96F791EFEB0BA34FDC103C82A84ED50F247DEB7291849D6DACAAC94CECAD5
+// LINT_TAG F6AFF59A16D8660DDD341B9AC574DF8913826020D4E021421B1304630B7B9860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,22 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
@@ -430,15 +442,17 @@ public class InterfaceDAO {
         return true;
     }
     
-    public boolean updateAgentStpratusForAgent(long agentStatusPk, String agentStatus) {
+    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus, Date nextStartTime) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" UPDATE G_AGENT_STATUS "
-                + " SET AGENT_STATUS = :agentStatus ");
+                + " SET AGENT_STATUS = :agentStatus, "
+                + " NEXT_START_TIME = :nextStartTime ");
         sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("agentStatusPk", agentStatusPk);
         query.setParameter("agentStatus", agentStatus);
+        query.setParameter("nextStartTime", nextStartTime);
         query.executeUpdate();
         return true;
     }
@@ -506,21 +520,29 @@ public class InterfaceDAO {
     public Class getStagingDomainClassForAgent(String agent) {
         switch(agent){
             case "ASL":
-                return StgAsl.class;
+                return SrPartNumberStatus.class;
+            case "BOM":
+                return SnBomUpper.class;
             case "Commodity":
-                return StgCommCode.class;
+                return GCommCode.class;
             case "Customer":
-                return StgCustomer.class;
+                return GCustomer.class;
             case "Contract":
-                return StgProject.class;
+                return GProject.class;
             case "ItemMaster":
-                return StgItemMaster.class;
+                return GItemMaster.class;
             case "POLine":
-                return StgPoLineItem.class;
+                return RiPoLineItem.class;
             case "Vendor":
-                return StgVendor.class;
+                return GVendor.class;
             case "WorkOrder":
-                return StgWorkOrder.class;
+                return GWorkOrders.class;
+            case "Receiver":
+                return RiRecord.class;
+            case "RepairOrder":
+                return GRepairOrders.class;
+            case "Routing":
+                return GRouteCode.class;
             default:
                 return null;
         }
@@ -529,7 +551,9 @@ public class InterfaceDAO {
     public String getStagingKeyFieldForAgent(String agent) {
         switch(agent){
             case "ASL":
-                return "VENDOR_NUMBER";
+                return "SUPPLIER_NUMBER";
+            case "BOM":
+                return "ULSN";
             case "Commodity":
                 return "COMM_REF_NUM";
             case "Customer":
@@ -544,23 +568,40 @@ public class InterfaceDAO {
                 return "V_NUMBER";
             case "WorkOrder":
                 return "WORK_ORDER";
+            case "Receiver":
+                return "RECEIVER_NUM";
+            case "RepairOrder":
+                return "REPAIR_NUMBER";
+            case "Routing":
+                return "ROUTE_CODE";
             default:
                 return null;
         }
     }
     
     public Boolean ignoreColumnForOverwriteSettings(String columnName) {
-        List<String> ignoredColumns = new ArrayList<>();
-        ignoredColumns.add("BUSINESS_UNIT");
-        ignoredColumns.add("R_STATUS");
-        ignoredColumns.add("TRANS_TYPE");
-        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
-        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
-        ignoredColumns.add("HOST_MRP_TYPE");
-        ignoredColumns.add("HOST_ORGANIZATION");
-        ignoredColumns.add("ERROR_CODE");
-        ignoredColumns.add("ERROR_MSG");
-        return ignoredColumns.contains(columnName);
+        Boolean response = false;
+        if(columnName == null) {
+            response = true;
+        } else {
+            List<String> ignoredColumns = new ArrayList<>();
+            ignoredColumns.add("BUSINESS_UNIT");
+            ignoredColumns.add("R_STATUS");
+            ignoredColumns.add("TRANS_TYPE");
+            ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+            ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+            ignoredColumns.add("HOST_MRP_TYPE");
+            ignoredColumns.add("HOST_ORGANIZATION");
+            ignoredColumns.add("FROM_HOST");
+            ignoredColumns.add("WHO_MODIFIED");
+            ignoredColumns.add("MODIFIED_BY");
+            ignoredColumns.add("DATE_MODIFIED");
+            ignoredColumns.add("MODIFIED_DATE");
+            response = ignoredColumns.contains(columnName);
+            response = response || columnName.endsWith("_GRP");
+            response = response || columnName.endsWith("_MTSN");
+        }
+        return response;
     }
 
 }
