@@ -1,4 +1,4 @@
-// LINT_TAG A6AFB32928D88A27DCD242F4E425FA2762E435B9EF773E36299FE893D92C7DA
+// LINT_TAG CEA05F6AB72B2E4D3618E53FC9867B3592DFFD134C56CE1A8DEB9058CBB9A66F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -55,7 +56,7 @@ public class StgItemMasterDAO {
         return response;
     }
 
-    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean saveItemMaster(StgItemMaster itemMaster, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
         
@@ -75,15 +76,15 @@ public class StgItemMasterDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                        "Saved itemMaster: " + itemMaster.getPartNumber());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved itemMaster: " + itemMaster.getPartNumber()));
             }
             response = true;
         } 
         catch (Exception e) {
             itemMaster.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved itemMaster: " + itemMaster.getPartNumber() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved itemMaster: " + itemMaster.getPartNumber() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }

@@ -434,15 +434,17 @@ public class InterfaceDAO {
         return true;
     }
     
-    public boolean updateAgentStpratusForAgent(long agentStatusPk, String agentStatus) {
+    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus, Date nextStartTime) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" UPDATE G_AGENT_STATUS "
-                + " SET AGENT_STATUS = :agentStatus ");
+                + " SET AGENT_STATUS = :agentStatus, "
+                + " NEXT_START_TIME = :nextStartTime ");
         sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("agentStatusPk", agentStatusPk);
         query.setParameter("agentStatus", agentStatus);
+        query.setParameter("nextStartTime", nextStartTime);
         query.executeUpdate();
         return true;
     }

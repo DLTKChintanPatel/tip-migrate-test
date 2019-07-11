@@ -1,4 +1,4 @@
-// LINT_TAG 8EF2CFFF68C35D2658B57B729AEACE01E8C5DD4F41239372B3D1FCC352D21113
+// LINT_TAG 31BDC3F360307FA0F25F4EA5A11676AFB767E4226B179F6E71152ED086D63120
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -66,7 +67,7 @@ public class StgCommCodeDAO {
 //        return response;
 //    }
 
-    public Boolean saveCommodityCode(StgCommCode commCode, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean saveCommodityCode(StgCommCode commCode, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
         
@@ -86,15 +87,13 @@ public class StgCommCodeDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                        "Saved commodity: " + commCode.getCommRefNum());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Saved commodity: " + commCode.getCommRefNum()));
             }
             response = true;
         } 
         catch (Exception e) {
             commCode.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved commodity: " + commCode.getCommRefNum() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(), "Saved commodity: " + commCode.getCommRefNum() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
