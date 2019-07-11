@@ -1,4 +1,4 @@
-// LINT_TAG 45FDA8505EA9A532E2900C8342F7C7A776B72E7AB1A1BC02BB42BBAF82287921
+// LINT_TAG 7DDA8959B5E9BE8A97B1BA456F87F94EFCDD70EFD5FEBFE4D81A744FED0B88C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -74,7 +75,7 @@ public class StgOperationDAO {
         return operation;
     }
 
-    public Boolean saveOperation(StgOperation stgOperation,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+    public Boolean saveOperation(StgOperation stgOperation, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -92,15 +93,15 @@ public class StgOperationDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Customer: " + stgOperation.getOperationId());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Operation: " + stgOperation.getOperationId()));
             }
             response = true;
         }
         catch (Exception e) {
             stgOperation.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Customer: " +  stgOperation.getOperationId() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }

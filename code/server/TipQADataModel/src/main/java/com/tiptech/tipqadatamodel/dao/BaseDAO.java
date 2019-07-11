@@ -1,4 +1,4 @@
-// LINT_TAG 61B6149D7FD0E070FAAB02FB5E727EC60450E27F215BCF77FD2A1AF23A625183
+// LINT_TAG 37825CB6C9724E3ABC11D4351CCF3FA2E9E5F0652557790B4DBD9A981E3BD991
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -57,8 +57,7 @@ public class BaseDAO {
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
-            } 
-            isSuccess = false;
+            }
             throw e; 
         } finally {
             session.close();

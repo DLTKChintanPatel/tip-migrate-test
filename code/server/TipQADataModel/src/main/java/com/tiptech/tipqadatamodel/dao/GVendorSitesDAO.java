@@ -1,4 +1,4 @@
-// LINT_TAG 48C391C42E7DEEA846E9A015725DC5B3ABC4DB28B3BE6BB714AB9A6A9325FB3
+// LINT_TAG BC531C4315C49ED22857D7B7F2EAF42519DE01EF6DD5512F416E448E85A6116D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,8 +92,7 @@ public class GVendorSitesDAO {
             if (tx != null) { 
                 tx.rollback(); 
             } 
-            session.close(); 
-            isSuccess = false;
+            session.close();
             throw e; 
         } 
         return isSuccess;
