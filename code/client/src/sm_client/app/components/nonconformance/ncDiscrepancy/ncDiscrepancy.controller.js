@@ -1,4 +1,4 @@
-// LINT_TAG 408647BC305C68F1E45060415A0E0E542F1EFA673AC60392F7BFC99483ED0198
+// LINT_TAG 53A219742A8D7ADEEAE05C0349D4A305A02DC12AA41537B6A28AD88EA7F2F0FC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -887,7 +887,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
                 this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
                 this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
-                if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
+                if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS') && (this.ncRecord.ncStatus != 'WA') && (this.ncRecord.ncStatus != 'VD')) {
                     let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
                     this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
                     this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
@@ -2260,7 +2260,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
-                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
+                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "WD" );
                         if ( !this.canEditThisStatus ) {
                             switch ( this.ncRecord.ncStatus ) {
                                 case "VD":
