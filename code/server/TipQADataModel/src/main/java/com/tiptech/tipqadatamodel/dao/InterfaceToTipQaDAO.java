@@ -1,4 +1,4 @@
-// LINT_TAG 3D01A6B5E4EA97DDB5DF89602F412DC763EE52D6619C02E7D05B9D39BC8EE649
+// LINT_TAG 9E3CB1A6608FA0D51BED4CFA6E9E33F2C00C61250C85D70B48C29AAF07EFB6AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1207,6 +1207,8 @@ public class InterfaceToTipQaDAO {
                     validStatus.setStatusCode(stgAslStatus.getStatusCode());
                     validStatus.setSupplierStatus(stgAslStatus.getSupplierStatus());
                     validStatus.setBusinessUnit(stgAslStatus.getBusinessUnit());
+                    validStatus.setDateRevised(dateUtils.getCurrentDBDate());
+                    validStatus.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                     try {
                         workOrderDAO.saveObject(validStatus);

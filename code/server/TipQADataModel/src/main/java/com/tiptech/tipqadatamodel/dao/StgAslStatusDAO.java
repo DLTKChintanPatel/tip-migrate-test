@@ -1,4 +1,4 @@
-// LINT_TAG EFA37BC7CCBB72183BBB86B117665BB1FFE074EA6ADD5B3E83944123AE71C368
+// LINT_TAG 21B47F1F68EF24EB58C41A4EB1B656B52443105AB23D363F9EF30E439A19B07B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -133,8 +133,8 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
             response = result.get(0);
         } else {
             response.setRStatus("A");
-            response.setAppliesToCommodity("F");
-            response.setAppliesToPart("F");
+            response.setAppliesToCommodity("T");
+            response.setAppliesToPart("T");
             response.setAppliesToSupplier("T");
             response.setTipDefault("F");
         }
