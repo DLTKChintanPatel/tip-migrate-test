@@ -1,4 +1,4 @@
-// LINT_TAG C4159A316F5852CA34E43AB06652B5918672A1AF73AD9FC0D23DD13A5463076C
+// LINT_TAG 15E4CBD07C36CA7B7ABF7B9BEB1E4F695E66CF56EF45991C2F5B16AA1A2F4B4
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -16,6 +16,24 @@ public class StgSerialNum extends StgMasterBase {
     private String systemLot;
     private String manufacturer;
     private Date shelfLifeExpire;
+    private String action;
+    private String hostOrderNumber;
+
+    public String getAction() {
+        return action;
+    }
+
+    public void setAction(String action) {
+        this.action = action;
+    }
+
+    public String getHostOrderNumber() {
+        return hostOrderNumber;
+    }
+
+    public void setHostOrderNumber(String hostOrderNumber) {
+        this.hostOrderNumber = hostOrderNumber;
+    }
 
     public long getSerialNumId() {
         return serialNumId;

@@ -1,4 +1,4 @@
-// LINT_TAG BE50352E365930C11F88343744E9D272D1D6D5256CD30F3823F023890D543641
+// LINT_TAG 50F274EDD1CBAADB7C7D67D132B5B4BDF2699CFD27F940376B26B00D06385FB0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -33,8 +33,6 @@ public class StgVendorDAO {
 
     @Autowired
     private AgentLog agentLog;
-
-    
 
     public List<StgVendor> getVendors(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();

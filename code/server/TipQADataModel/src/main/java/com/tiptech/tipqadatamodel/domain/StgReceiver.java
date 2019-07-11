@@ -1,4 +1,4 @@
-// LINT_TAG D6739C2740B6E39A4FEDD5D8DA6EC43EB36662619068FBF5896B4A6C6EA6FF18
+// LINT_TAG B60D888FE08EC221D9BAFDC74DEF4B675AD9868F80D9F1BAA1DA8C39F183070C
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -43,6 +43,42 @@ public class StgReceiver extends StgMasterBase {
     private String transactionType;
     private String parentTransactionId;
     private String lotNumber;
+    private Long shipmentNum;
+    private String workOrder;
+    private Long stepOrder;
+    private String stepOrderDesc;
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getStepOrderDesc() {
+        return stepOrderDesc;
+    }
+
+    public void setStepOrderDesc(String stepOrderDesc) {
+        this.stepOrderDesc = stepOrderDesc;
+    }
+
+    public Long getShipmentNum() {
+        return shipmentNum;
+    }
+
+    public void setShipmentNum(Long shipmentNum) {
+        this.shipmentNum = shipmentNum;
+    }
 
     public long getReceiverId() {
         return receiverId;

@@ -1,4 +1,4 @@
-// LINT_TAG CF957615F95D0CAA3CB319D9DD9253E7F07A2B573CAA62B539537EFBC453E378
+// LINT_TAG 8D385A502FD14C44D2E6C9170F29CCFAC7AA23C84AF9DCEE758E976F337CB57B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,10 +24,8 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -663,5 +661,26 @@ public class RiRecordDAO extends BaseDAO{
         cr.add(Restrictions.eq("riRecordPk", pk));
         return (RiRecord) cr.uniqueResult();
     }
+
+    List<RiRecord> getListByHostOrderNumber(String hostOrderNumber, String businessUnit, String hostOrganization) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        return (List<RiRecord>) cr.list();
+    }
+
+    public RiRecord getRiRecordByReceiverNum(String receiverNum, String businessUnit, String hostOrganization) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!Objects.isNull(hostOrganization)) {
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        return (RiRecord) cr.uniqueResult();
+    }
+
 
 }

@@ -1,6 +1,9 @@
-// LINT_TAG D5AC89CFB219A10341D60F27A30F5081C8FF49B5F3326186FCF0655447BEBA10
+// LINT_TAG F11619E6AFC5CF666475A9F49EDBA454DDFD1B0BADF740EE25D8DB25FC1D3AA2
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -69,7 +72,7 @@ public class StgReceiverDAO {
         return  response;
     }
 
-    public List<StgReceiver> getRceiverList(String businessUnit) {
+    public List<StgReceiver> getReceiverList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgReceiver.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -78,7 +81,32 @@ public class StgReceiverDAO {
         cr.add(Restrictions.in("transType", transType));
         List<StgReceiver> response = (List<StgReceiver>) cr.list();
         return response;
+    }
 
+    public List<GHostTrans> getGHostTransList(String hostOrderNumber, String businessUnit, String hostOrganization, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostTrans.class);
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("moduleCode",moduleType));
+        return (List<GHostTrans>) cr.uniqueResult();
+    }
+
+    public List<GHostTransDisp> getGHostTransDispList(String hostOrderNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostTransDisp.class);
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        return (List<GHostTransDisp>) cr.uniqueResult();
+    }
+
+    public List<GHostTransDeliver> getHostTransDeliverList(String transId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GHostTransDeliver.class);
+        cr.add(Restrictions.eq("GHostTransId", transId));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        return (List<GHostTransDeliver>) cr.uniqueResult();
     }
 
 }

@@ -145,6 +145,18 @@
         <property name="errorMsg" type="clob">
             <column name="ERROR_MSG"/>
         </property>
+        <property name="shipmentNum" type="java.lang.Long">
+            <column name="SHIPMENT_NUM" precision="10" scale="0"/>
+        </property>
+        <property name="workOrder" type="string">
+            <column name="WORK_ORDER" length="50"/>
+        </property>
+        <property name="stepOrder" type="java.lang.Long">
+            <column name="STEP_ORDER" precision="10" scale="0"/>
+        </property>
+        <property name="stepOrderDesc" type="string">
+            <column name="STEP_ORDER_DESC" length="60"/>
+        </property>
     </class>
 </hibernate-mapping>
 
