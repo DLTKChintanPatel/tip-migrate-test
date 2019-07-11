@@ -2248,6 +2248,8 @@ public class InterfaceOracleToTipQaDAO {
         Date currentDate = null;
 
         if(!isNull(sessionFactoryORA)) {
+            List<AgentLogDTO> logs = new ArrayList<>();
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Shipment Location");
             Session session = sessionFactoryORA.openSession();
             try {
                 SQLQuery query = session.createSQLQuery(sql.toString());
@@ -2268,6 +2270,7 @@ public class InterfaceOracleToTipQaDAO {
                     String locationCode = (String) queryResult[2];
                     String locationDesc = (String) queryResult[3];
                     BigDecimal locationId = (BigDecimal) queryResult[4];
+                    logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Shipment Location Record: locationCode: " + locationCode + "; locationId" + locationId));
 
                     stgLocationCodes.setLocationCode(locationCode);
                     stgLocationCodes.setLocationCodeDesc(locationDesc);
@@ -2282,15 +2285,18 @@ public class InterfaceOracleToTipQaDAO {
                     stgLocationCodes.setHostMrpType(agentInfo.getMrpType());
                     stgLocationCodes.setAppliesToRi("T");
 
-                    response = stgLocationCodesDAO.saveLocationCodes(stgLocationCodes,true,logId, agentInfo);
+                    response = stgLocationCodesDAO.saveLocationCodes(stgLocationCodes,true,logId, agentInfo, logs);
                     if(hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
                 }
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                agentLog.pushAgentLog(logs, true);
                 session.close();
             }
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub agent Shipment Location");
         }
         return  response;
     }
@@ -2302,6 +2308,8 @@ public class InterfaceOracleToTipQaDAO {
         String tableName = null;
         String viewName = null;
         int salesOrderIndex = 0;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Receiver: SalesOrder: " + isSalesOrder.toString());
         if(isSalesOrder) {
             tableName = "INTERNAL_RECEIVER";
             viewName = "TIPQA_INTERNAL_RECEIVER_V";
@@ -2374,7 +2382,7 @@ public class InterfaceOracleToTipQaDAO {
                     stgReceiver.setReceiverNum(receiverNum);
                     BigDecimal hostOrderNumber = (BigDecimal) queryResult[8 - salesOrderIndex];
                     stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
-
+                    logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum()));
                     String hostOrganizationID = (String) queryResult[12 - salesOrderIndex];
                     stgReceiver.setHostOrganization(hostOrganizationID);
 
@@ -2399,8 +2407,8 @@ public class InterfaceOracleToTipQaDAO {
 
                     if(isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) == -1) {
                         partNumber = agentOptions.substitutePartNumber;
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                "Receiver came with NULL Part Number, replaced with "+partNumber);
+                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
+                                "Receiver came with NULL Part Number, replaced with "+partNumber));
                     }
                     String commRefNum = null;
                     if("RECEIVE".equals(transactionType)) {
@@ -2484,7 +2492,7 @@ public class InterfaceOracleToTipQaDAO {
                     stgReceiver.setHostLastModifiedDate(hostRecordDate);
                     stgReceiver.setHostOrganization(hostOrganizationID);
                     stgReceiver.setHostMrpType(agentInfo.getMrpType());
-                    response = stgReceiverDAO.saveReceiver(stgReceiver,true,logId, agentInfo);
+                    response = stgReceiverDAO.saveReceiver(stgReceiver,true,logId, agentInfo, logs);
                     if(hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
                     }
@@ -2496,10 +2504,12 @@ public class InterfaceOracleToTipQaDAO {
                     }
                 }
             } finally {
+                agentLog.pushAgentLog(logs, true);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 session.close();
             }
         }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Receiver");
         return  response;
     }
 
@@ -2511,6 +2521,8 @@ public class InterfaceOracleToTipQaDAO {
         } else {
             viewName = "TIPQA_RECEIVER_TRANSACT_V";
         }
+        List<AgentLogDTO> logs = new ArrayList<>();
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent Serial Number");
 
         Session session = sessionFactoryORA.openSession();
         try {
@@ -2562,7 +2574,8 @@ public class InterfaceOracleToTipQaDAO {
                     serialNum.setrStatus("A");
                     serialNum.setTransType("A");
                     serialNum.setBusinessUnit(agentInfo.getBusinessUnit());
-                    stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo);
+                    logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Serial Number Record: Receiver Number: " + serialNum.getReceiverNum() + "; Serial Number: " + serialNumber));
+                    stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
                 }
             }
             if( !agentOptions.activateRISerials || hostSerialNumbers.size() == 0 && !isNull(receiver.getLotNumber()) ) {
@@ -2582,65 +2595,71 @@ public class InterfaceOracleToTipQaDAO {
                     serialNum.setAction("A");
                 }
                 serialNum.setHostOrderNumber(receiver.getHostOrderNumber());
-
-                stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo);
+                stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
             }
         }catch (Exception e) {
             session.close();
             throw  e;
         }finally {
+            agentLog.pushAgentLog(logs, true);
             session.close();
         }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Serial Number");
         return;
     }
 
     private void processSubAgentPoDistribution(StgReceiver receiver,AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
                                                 long logId) throws Exception {
 
-    Session session = sessionFactoryORA.openSession();
-    StringBuilder sql = new StringBuilder(1024);
-    sql.append("select R.HOST_ORDER_NUMBER, R.RECEIPT_NUM, R.RECEIVER_NUM, R.ORDER_NUMBER, ");
-    sql.append("R.RELEASE_NUM, R.ORDER_LINE, R.SHIPMENT_NUM, PD.* ");
-    sql.append("from TIPQA_PO_DISTRIBUTIONS_V PD, TIPQA_RECEIVER_V R ");
-    sql.append("where PD.ORGANIZATION_ID  = R.ORGANIZATION_ID ");
-    sql.append("and PD.po_number = r.order_number ");
-    sql.append("and pd.po_line = r.order_line ");
-    sql.append("and pd.shipment_num = r.shipment_num ");
-    sql.append("and R.HOST_ORDER_NUMBER = :hostOrderNumber ");
-    try {
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
-        List<Object[]> hostPoDistributions = query.list();
-        for(Object[] queryResult : hostPoDistributions) {
-            StgPoDistributions stgPoDistribution = new StgPoDistributions();
-            stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
-            Date hostRecordDate  =  (Date) queryResult[7];
-            stgPoDistribution.setHostLastImportDate(hostRecordDate);
-            BigDecimal hostOragnization = (BigDecimal) queryResult[8];
-            stgPoDistribution.setHostOrganization(hostOragnization.toString());
-            BigDecimal poDistributionId = (BigDecimal) queryResult[24];
-            stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
-            BigDecimal poLine = (BigDecimal) queryResult[11];
-            stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
-            stgPoDistribution.setPoNumber((String) queryResult[9]);
-            stgPoDistribution.setProject((String)queryResult[18]);
-            BigDecimal projectId = (BigDecimal) queryResult[20];
-            stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
-            BigDecimal quantityOrdered = (BigDecimal) queryResult[15];
-            stgPoDistribution.setQuantityOrdered(quantityOrdered.longValue());
-            stgPoDistribution.setrStatus("A");
-            stgPoDistribution.setTransType("A");
-            stgPoDistribution.setReceiverNum((String) queryResult[2]);
-            BigDecimal taskId = (BigDecimal) queryResult[19];
-            stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
-            stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo);
+        List<AgentLogDTO> logs = new ArrayList<>();
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Sub Agent PO Distribution");
+        Session session = sessionFactoryORA.openSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select R.HOST_ORDER_NUMBER, R.RECEIPT_NUM, R.RECEIVER_NUM, R.ORDER_NUMBER, ");
+        sql.append("R.RELEASE_NUM, R.ORDER_LINE, R.SHIPMENT_NUM, PD.* ");
+        sql.append("from TIPQA_PO_DISTRIBUTIONS_V PD, TIPQA_RECEIVER_V R ");
+        sql.append("where PD.ORGANIZATION_ID  = R.ORGANIZATION_ID ");
+        sql.append("and PD.po_number = r.order_number ");
+        sql.append("and pd.po_line = r.order_line ");
+        sql.append("and pd.shipment_num = r.shipment_num ");
+        sql.append("and R.HOST_ORDER_NUMBER = :hostOrderNumber ");
+        try {
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
+            List<Object[]> hostPoDistributions = query.list();
+            for(Object[] queryResult : hostPoDistributions) {
+                StgPoDistributions stgPoDistribution = new StgPoDistributions();
+                stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
+                Date hostRecordDate  =  (Date) queryResult[7];
+                stgPoDistribution.setHostLastImportDate(hostRecordDate);
+                BigDecimal hostOragnization = (BigDecimal) queryResult[8];
+                stgPoDistribution.setHostOrganization(hostOragnization.toString());
+                BigDecimal poDistributionId = (BigDecimal) queryResult[24];
+                stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
+                BigDecimal poLine = (BigDecimal) queryResult[11];
+                stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
+                stgPoDistribution.setPoNumber((String) queryResult[9]);
+                stgPoDistribution.setProject((String)queryResult[18]);
+                BigDecimal projectId = (BigDecimal) queryResult[20];
+                stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
+                BigDecimal quantityOrdered = (BigDecimal) queryResult[15];
+                stgPoDistribution.setQuantityOrdered(quantityOrdered.longValue());
+                stgPoDistribution.setrStatus("A");
+                stgPoDistribution.setTransType("A");
+                stgPoDistribution.setReceiverNum((String) queryResult[2]);
+                BigDecimal taskId = (BigDecimal) queryResult[19];
+                stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "PO Distribution Record: " + poDistributionId));
+                stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo, logs);
+            }
+        }catch (Exception e) {
+            session.close();
+            throw e;
         }
-    }catch (Exception e) {
-        session.close();
-        throw e;
+        finally {
+            session.close();
+            agentLog.pushAgentLog(logs, true);
+        }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent PO Distribution");
     }
-    finally {
-        session.close();
-    }
-}
 }

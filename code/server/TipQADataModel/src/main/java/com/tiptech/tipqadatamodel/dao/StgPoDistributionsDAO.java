@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
 @Repository(value = "StgPoDistributionsDAO")
 @Transactional
@@ -30,8 +32,8 @@ public class StgPoDistributionsDAO {
     private AgentLog agentLog;
 
     @Transactional
-    public Boolean savePoDistributions(StgPoDistributions poDistributions,Boolean isNewRecord, long logId,
-                                       AgentInfoDTO agentInfo ) throws IOException, SQLException {
+    public Boolean savePoDistributions(StgPoDistributions poDistributions, Boolean isNewRecord, long logId,
+                                       AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -49,14 +51,14 @@ public class StgPoDistributionsDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Po Distribution : " + poDistributions.getPoNumber());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId()));
             }
             response = true;
         } catch (Exception e) {
             poDistributions.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Po Distribution: " +  poDistributions.getPoNumber() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }

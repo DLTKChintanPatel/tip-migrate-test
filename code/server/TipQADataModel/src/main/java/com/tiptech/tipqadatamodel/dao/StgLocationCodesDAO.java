@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -29,7 +30,7 @@ public class StgLocationCodesDAO {
     @Autowired
     private AgentLog agentLog;
 
-    public Boolean saveLocationCodes(StgLocationCodes locationCodes,Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception {
+    public Boolean saveLocationCodes(StgLocationCodes locationCodes, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Transaction tx = null;
 
@@ -46,15 +47,14 @@ public class StgLocationCodesDAO {
                     session.update(locationCodes);
                 }
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Location Code: " +  locationCodes.getLocationCode() );
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                        "Saved Location Code: " +  locationCodes.getLocationCode()));
             }
             response = true;
         }
         catch (Exception e) {
-            locationCodes.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved commodity: " + locationCodes.getLocationCode() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Location Code: " + locationCodes.getLocationCode() + "; Exception: " + e.getMessage()));
 
             if (tx != null) {
                 tx.rollback();

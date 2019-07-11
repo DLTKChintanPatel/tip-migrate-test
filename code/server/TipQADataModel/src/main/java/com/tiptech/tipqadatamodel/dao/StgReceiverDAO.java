@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -35,7 +36,7 @@ public class StgReceiverDAO {
 
 
     @Transactional
-    public Boolean saveReceiver(StgReceiver stgReceiver, Boolean isNewRecord,  long logId, AgentInfoDTO agentInfo) throws IOException, SQLException{
+    public Boolean saveReceiver(StgReceiver stgReceiver, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException{
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -53,14 +54,14 @@ public class StgReceiverDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Receiver: " + stgReceiver.getReceiverNum());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Receiver: " + stgReceiver.getReceiverNum()));
             }
             response = true;
         } catch (Exception e) {
             stgReceiver.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Receiver: " +  stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
