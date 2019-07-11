@@ -1,3 +1,0 @@
---Oracle
-
-UPDATE Q_FIELD SET Q_OP_GROUP_NAME = 'amType' WHERE ID = 22;
