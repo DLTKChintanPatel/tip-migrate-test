@@ -23,61 +23,17 @@ import org.springframework.stereotype.Repository;
 public class ProjectDAO extends BaseDAO {
 
    public Boolean updateSaveProject(GProject project, Boolean isNewRecord) throws Exception{
-        Boolean response = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            if(isNewRecord){
-                project.setrStatus("A");
-                session.save(project);
-            }
-            else{
-                session.update(project);
-            }
-
-            tx.commit();
-            session.close();
-            response = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+       if(isNewRecord){
+           project.setrStatus("A");     
         }
-        return response;
+        return saveObject(project);
     }
    
    public Boolean updateSaveProjectTask(GProjectTask project, Boolean isNewRecord) throws Exception{
-        Boolean response = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            if(isNewRecord){
-                project.setrStatus("A");
-                session.save(project);
-            }
-            else{
-                session.update(project);
-            }
-
-            tx.commit();
-            session.close();
-            response = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+       if(isNewRecord){
+           project.setrStatus("A");     
         }
-        return response;
+        return saveObject(project);
     }
     
 }
