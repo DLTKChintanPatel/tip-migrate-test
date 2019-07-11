@@ -1,4 +1,4 @@
-// LINT_TAG F69DB274C9D0763FFC3002B979A2E46DFAA0B3479B8AEA7CC90CF5523894F81C
+// LINT_TAG CE62745C22F405803C730FB79E304DFA37131400C836E47811AC3416DFF71E65
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -328,11 +328,23 @@ class ReassigneeFindFormController {
         }
     }
 
+    getModuleForScreenName(moduleScreenName) {
+        let result = "";
+        switch (moduleScreenName) {
+            case "NC_TYPE_FIELD":
+                result = 'NC';
+                break;
+            default:
+                result = moduleScreenName;
+        }
+        return result;
+    }
+
     getAppIds() {
         let params = {
             "approvalGroup": this.appGroup.approvalGroup,
             "businessUnit":  this.userData.businessUnit,
-            "module":        funcModule,
+            "module":        this.getModuleForScreenName(funcModule),
             "approval":      isApproval
         };
         this.dataService.getApprGroupsIds(params).then(data => {
