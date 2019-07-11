@@ -1262,7 +1262,12 @@ public class InterfaceOracleToTipQaDAO {
                         }
 
                     }
-                } finally {
+                }
+                catch (Exception e) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage());
+                }
+                finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
