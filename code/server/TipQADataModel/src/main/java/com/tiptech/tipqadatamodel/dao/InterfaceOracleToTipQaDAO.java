@@ -1,4 +1,4 @@
-// LINT_TAG 987EAF13382285F1268EE11419ADED390CAE3FCF48B14D4A2A17441F23A074E6
+// LINT_TAG BBFC62A098A00D1E416ED05D95699915B21F0C745506A6F33C3DA5553500473A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -66,6 +67,7 @@ import java.sql.SQLException;
 import java.util.*;
 
 import static java.util.Objects.isNull;
+import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.hibernate.query.NativeQuery;
@@ -142,6 +144,9 @@ public class InterfaceOracleToTipQaDAO {
     private StgWoPickListDAO stgWoPickListDAO;
     
     @Autowired
+    private StgWoCustomerDAO stgWoCustomerDAO;
+    
+    @Autowired
     private StgWorkOrderRouteHeaderDAO stgWorkOrderRouteHeaderDAO;
     
     @Autowired
@@ -149,6 +154,8 @@ public class InterfaceOracleToTipQaDAO {
     
     @Autowired
     private GSerialAssignDAO serialAssignDAO;
+
+    private String lastRunDefaultDate = "1970-01-01 00:00:00";
     
     @PostConstruct
     public void getOracleEBSConnection() throws SQLException {
@@ -769,7 +776,12 @@ public class InterfaceOracleToTipQaDAO {
             if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true) {
                 processSubAgentWoPicklist(agentInfo, logId);
             }
-            
+
+            //WO Customer
+            if (agentOptions.activateWOCustomer != null && agentOptions.activateWOCustomer == true) {
+                response = processWorkOrderCustomerAgent(agentOptions, agentInfo, logId, orgIds, response, sessionFactoryORA);
+            }
+
             // WO Routing
             if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true) {
                 lastRan = null;
@@ -3058,7 +3070,76 @@ public class InterfaceOracleToTipQaDAO {
         
         return response;
     }
-    
+
+    private boolean processWorkOrderCustomerAgent(OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId, List<String> orgIds, boolean response, SessionFactory sessionFactoryORA) throws Exception {
+        try {
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_CUSTOMER");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT LAST_UPDATE_DATE, ORGANIZATION_ID, WORK_ORDER, CUSTOMER_NUMBER, WIP_ENTITY_ID," +
+                    "JOB_TYPE, PRIMARY_ITEM_ID FROM TIPQA_WO_CUSTOMER_V ");
+            sql.append("WHERE 1=1 ");
+
+            if (!agentOptions.organizationID.isEmpty()) {
+                sql.append("AND ORGANIZATION_ID IN (:orgIds) ");
+            }
+            if (!isNull(lastRan)) {
+                sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            if (!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.getCurrentSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+
+                    if (!agentOptions.organizationID.isEmpty()) {
+                        query.setParameterList("orgIds", orgIds);
+                    }
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString(lastRunDefaultDate);
+                    }
+                    currentDate = lastRan;
+
+                    List<Object[]> hostWoCustomer = query.list();
+                    for (Object[] queryResult : hostWoCustomer) {
+                        hostRecordDate = (Date) queryResult[0];
+
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3]);
+
+                        StgWoCustomer stgWoCustomer = new StgWoCustomer();
+
+                        stgWoCustomer.setHostLastImportDate(dateUtils.getDateTime());
+                        stgWoCustomer.setHostOrganization((String) queryResult[1]);
+                        stgWoCustomer.setHostLastModifiedDate(hostRecordDate);
+                        stgWoCustomer.setCustomerId((String) queryResult[3]);
+                        stgWoCustomer.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgWoCustomer.setWorkOrder((String) queryResult[2]);
+
+                        response = stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, true, logId, agentInfo);
+
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer");
+            return  response;
+        } catch (Exception ex) {
+            throw ex;
+        }
+    }
+
     public Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;

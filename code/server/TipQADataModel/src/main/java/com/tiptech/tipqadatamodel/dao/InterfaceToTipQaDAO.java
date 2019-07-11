@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
@@ -153,6 +154,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private StgWorkOrderDAO stgWorkOrderDAO;
+
+    @Autowired
+    private GWorkOrderDAO gWorkOrderDAO;
 
     @Autowired
     private AgentLog agentLog;
@@ -247,6 +251,9 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private StgWorkOrderRouteHeaderDAO stgWorkOrderRouteHeaderDAO;
+    
+    @Autowired
+    private StgWoCustomerDAO stgWoCustomerDAO;
     
     @Autowired
     private StgWorkOrderOperationStepsDAO stgWorkOrderOperationStepsDAO;
@@ -1069,7 +1076,12 @@ public class InterfaceToTipQaDAO {
                 response = true;
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Picklist");
             }
-            
+
+            // WO Customer
+            if (agentOptions.activateWOCustomer != null && agentOptions.activateWOCustomer == true) {
+                response = processWorkOrderCustomerAgent(businessUnit, agentInfo, logId);
+            }
+
             // WO Routing
             if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true) {
                 
@@ -2209,5 +2221,42 @@ public class InterfaceToTipQaDAO {
                     "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
         }
         return response;
+    }
+
+    private boolean processWorkOrderCustomerAgent(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        try {
+            List<StgWoCustomer> stgWoCustomers = stgWoCustomerDAO.getWoCustomer(businessUnit);
+
+            for (StgWoCustomer stgWoCustomer : stgWoCustomers) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Customer record: " + stgWoCustomer.getCustomerId());
+
+                Boolean saveResult = true;
+                GWorkOrders gWorkOrder = gWorkOrderDAO.getWorkOrder(stgWoCustomer.getWorkOrder(), businessUnit);
+
+                Boolean newRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
+
+                if (!newRecord) {
+                    String customerId = gWorkOrder.getCustomerId();
+                    String stgCustomerId = stgWoCustomer.getCustomerId();
+                    if (customerId == null || customerId.isEmpty()) {
+                        gWorkOrder.setCustomerId(stgCustomerId);
+                    }
+                    else {
+                        if (stgCustomerId != customerId) {
+                            gWorkOrder.setCustomerId("MULTIPLE");
+                        }
+                    }
+                    boolean isSuccess = gWorkOrderDAO.updateWorkOrder(gWorkOrder, logId, agentInfo);
+                    stgWoCustomer.setrStatus(isSuccess ? "C" : "E");
+                    stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, false, logId, agentInfo);
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Customer");
+            return  true;
+        } catch (Exception ex) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error in Work Orders Customer");
+            return  false;
+        }
+
     }
 }
