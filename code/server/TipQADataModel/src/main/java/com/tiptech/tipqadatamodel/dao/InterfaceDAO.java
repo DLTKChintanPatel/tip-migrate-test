@@ -1,4 +1,4 @@
-// LINT_TAG C5BBAED649172D11EEA7E0BC8D6454321C40920B952E0EC0B0D692CBB1A98060
+// LINT_TAG F6AFF59A16D8660DDD341B9AC574DF8913826020D4E021421B1304630B7B9860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,20 +8,22 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -508,27 +510,29 @@ public class InterfaceDAO {
     public Class getStagingDomainClassForAgent(String agent) {
         switch(agent){
             case "ASL":
-                return StgAsl.class;
+                return SrPartNumberStatus.class;
+            case "BOM":
+                return SnBomUpper.class;
             case "Commodity":
-                return StgCommCode.class;
+                return GCommCode.class;
             case "Customer":
-                return StgCustomer.class;
+                return GCustomer.class;
             case "Contract":
-                return StgProject.class;
+                return GProject.class;
             case "ItemMaster":
-                return StgItemMaster.class;
+                return GItemMaster.class;
             case "POLine":
-                return StgPoLineItem.class;
+                return RiPoLineItem.class;
             case "Vendor":
-                return StgVendor.class;
+                return GVendor.class;
             case "WorkOrder":
-                return StgWorkOrder.class;
-            case "Project":
-                return StgProject.class;
+                return GWorkOrders.class;
+            case "Receiver":
+                return RiRecord.class;
             case "RepairOrder":
-                return StgRepairOrder.class;
+                return GRepairOrders.class;
             case "Routing":
-                return StgRouting.class;
+                return GRouteCode.class;
             default:
                 return null;
         }
@@ -537,14 +541,14 @@ public class InterfaceDAO {
     public String getStagingKeyFieldForAgent(String agent) {
         switch(agent){
             case "ASL":
-                return "VENDOR_NUMBER";
+                return "SUPPLIER_NUMBER";
+            case "BOM":
+                return "ULSN";
             case "Commodity":
                 return "COMM_REF_NUM";
             case "Customer":
                 return "CUSTOMER_NUMBER";
             case "Contract":
-                return "PROJECT";
-            case "Project":
                 return "PROJECT";
             case "ItemMaster":
                 return "PART_NUMBER";
@@ -554,6 +558,8 @@ public class InterfaceDAO {
                 return "V_NUMBER";
             case "WorkOrder":
                 return "WORK_ORDER";
+            case "Receiver":
+                return "RECEIVER_NUM";
             case "RepairOrder":
                 return "REPAIR_NUMBER";
             case "Routing":
@@ -564,17 +570,28 @@ public class InterfaceDAO {
     }
     
     public Boolean ignoreColumnForOverwriteSettings(String columnName) {
-        List<String> ignoredColumns = new ArrayList<>();
-        ignoredColumns.add("BUSINESS_UNIT");
-        ignoredColumns.add("R_STATUS");
-        ignoredColumns.add("TRANS_TYPE");
-        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
-        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
-        ignoredColumns.add("HOST_MRP_TYPE");
-        ignoredColumns.add("HOST_ORGANIZATION");
-        ignoredColumns.add("ERROR_CODE");
-        ignoredColumns.add("ERROR_MSG");
-        return ignoredColumns.contains(columnName);
+        Boolean response = false;
+        if(columnName == null) {
+            response = true;
+        } else {
+            List<String> ignoredColumns = new ArrayList<>();
+            ignoredColumns.add("BUSINESS_UNIT");
+            ignoredColumns.add("R_STATUS");
+            ignoredColumns.add("TRANS_TYPE");
+            ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+            ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+            ignoredColumns.add("HOST_MRP_TYPE");
+            ignoredColumns.add("HOST_ORGANIZATION");
+            ignoredColumns.add("FROM_HOST");
+            ignoredColumns.add("WHO_MODIFIED");
+            ignoredColumns.add("MODIFIED_BY");
+            ignoredColumns.add("DATE_MODIFIED");
+            ignoredColumns.add("MODIFIED_DATE");
+            response = ignoredColumns.contains(columnName);
+            response = response || columnName.endsWith("_GRP");
+            response = response || columnName.endsWith("_MTSN");
+        }
+        return response;
     }
 
 }

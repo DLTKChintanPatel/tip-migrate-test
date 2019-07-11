@@ -2899,7 +2899,7 @@ WORK_ORDER_INSPECTIONS=Work Order Inpsections
 RESTEST_REINSPECT=Retest / Reinspect
 VALUE_FOR_NO_RECPT=Value for no Receipt
 SPC_NO_CRITERIA=No matching criteria exist.
-DATE_EXTENDED_COMMENTS_REQUIRED=Date Extended Comments Required
+DATE_EXTENDED_COMMENTS=Date Extended Comments
 FIND=Find
 ALL_TYPE=All Type
 NCTYPE_TYPE_SR_RATE=Applies to Supplier Performance
@@ -8014,3 +8014,6 @@ INTERFACE_FORM = Interface Form
 SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED = A Sub Step Order is required if the Step Order is populated
 DMDOCUMENTHIST = DM History
 
+COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED = Comments on why the Date Extended is being changed
+DATE_RESPONSE_DUE_MUST_BE_LESS_THAN_OR_EQUAL_TO_DATE_EXTENDED = Date Response Due must be less than or equal to Date Extended
+RECORDS = Records
