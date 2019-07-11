@@ -1,4 +1,4 @@
-// LINT_TAG 9CE53FB0F0AB6EAFF276965C775B60948CAAA614DA7DBED60A997C628DAC4984
+// LINT_TAG F6AFF59A16D8660DDD341B9AC574DF8913826020D4E021421B1304630B7B9860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -570,20 +570,28 @@ public class InterfaceDAO {
     }
     
     public Boolean ignoreColumnForOverwriteSettings(String columnName) {
-        List<String> ignoredColumns = new ArrayList<>();
-        ignoredColumns.add("BUSINESS_UNIT");
-        ignoredColumns.add("R_STATUS");
-        ignoredColumns.add("TRANS_TYPE");
-        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
-        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
-        ignoredColumns.add("HOST_MRP_TYPE");
-        ignoredColumns.add("HOST_ORGANIZATION");
-        ignoredColumns.add("FROM_HOST");
-        ignoredColumns.add("WHO_MODIFIED");
-        ignoredColumns.add("MODIFIED_BY");
-        ignoredColumns.add("DATE_MODIFIED");
-        ignoredColumns.add("MODIFIED_DATE");
-        return ignoredColumns.contains(columnName);
+        Boolean response = false;
+        if(columnName == null) {
+            response = true;
+        } else {
+            List<String> ignoredColumns = new ArrayList<>();
+            ignoredColumns.add("BUSINESS_UNIT");
+            ignoredColumns.add("R_STATUS");
+            ignoredColumns.add("TRANS_TYPE");
+            ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+            ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+            ignoredColumns.add("HOST_MRP_TYPE");
+            ignoredColumns.add("HOST_ORGANIZATION");
+            ignoredColumns.add("FROM_HOST");
+            ignoredColumns.add("WHO_MODIFIED");
+            ignoredColumns.add("MODIFIED_BY");
+            ignoredColumns.add("DATE_MODIFIED");
+            ignoredColumns.add("MODIFIED_DATE");
+            response = ignoredColumns.contains(columnName);
+            response = response || columnName.endsWith("_GRP");
+            response = response || columnName.endsWith("_MTSN");
+        }
+        return response;
     }
 
 }
