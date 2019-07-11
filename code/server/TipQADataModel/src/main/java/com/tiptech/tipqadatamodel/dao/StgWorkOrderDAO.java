@@ -94,7 +94,7 @@ public class StgWorkOrderDAO extends BaseDAO{
     
     public List<GWorkOrderType> getWorkOrderType(String type, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgWorkOrder.class);
+        Criteria cr = session.createCriteria(GWorkOrderType.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("workOrderType", type));
         cr.add(Restrictions.eq("RStatus", "A"));
