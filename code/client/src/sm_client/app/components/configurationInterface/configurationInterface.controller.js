@@ -133,6 +133,8 @@ class configurationInterfaceController extends ComponentController {
         let params = {
             "agentStatusPk": agent.agentStatusPk,
             "status":        agent.agentStatus,
+            "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,
+            "scheduleType": agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
             "businessUnit":  this.userData.businessUnit
         };
         if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
