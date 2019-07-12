@@ -1,4 +1,4 @@
-// LINT_TAG 57057AC4D294431F052FC659B57A2A80692E5E5769A9AE20FF48A44F5160E8AF
+// LINT_TAG 2BA48CAE89EE03FD585F92E0CEA7A4FB0532CCB8D741E18FA1A76E9D94D3A905
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -199,6 +199,10 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.exportDefaultDclDml = "T";
         this.exportOptionalDeletionTracking = "F";
         angular.element("#interfaceSelectOutputModal").modal("show");
+    }
+
+    deltekWebServiceConfig() {
+        angular.element("#deltekWebServiceConfigModal").modal("show");
     }
 }
 

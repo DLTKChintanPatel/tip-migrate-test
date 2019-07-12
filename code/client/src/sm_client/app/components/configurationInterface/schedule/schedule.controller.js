@@ -171,7 +171,7 @@ class scheduleController extends configurationInterface {
     }
 
     scheduledTypesShowhide(value) {
-        console.log(this.agentOptions.ScheduleType);
+        console.log(this.interfaceAgentOptionsData.ScheduleType);
     }
 
     getServerInfo() {
