@@ -1,4 +1,4 @@
-// LINT_TAG 63D36C07EF0606070FCE8990E33E1AB1B5096292EC16499AA48741854F25393F
+// LINT_TAG 972DF468FEFEB3AE7DD8497E521F56D4E4E5CE2A7D8B6D972D822F8DFB50C153
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -16,7 +16,7 @@ export function getGridInstance ( containerName ) {
     return $( '#' + containerName ).dxDataGrid( 'instance' );
 }
 
-export function activatePivotGrid ( thisGrid, lang ) {
+export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
     let pivotbutton = {
         "location": "after",
         "widget":   "dxButton",
@@ -24,15 +24,20 @@ export function activatePivotGrid ( thisGrid, lang ) {
             "hint":    lang.PIVOT_GRID,
             "icon":    "toolbox",
             "onClick": function ( e ) {
-                angular.element( '#pivotGrid' ).modal( 'show' );
-                var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
-                let dataSource = pivotGridInstance.getDataSource();
-                //Hold execution until pivot grid popup open completely
-                setTimeout( function () {
-                    if ( dataSource._data.rows.length == 0 ) {
-                        pivotGridInstance.getFieldChooserPopup().show();
-                    }
-                }, 250 );
+                if (findFormLoaded) {
+                    findFormLoaded.pivotGrid = true;
+                }
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    angular.element( '#pivotGrid' ).modal( 'show' );
+                    var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
+                    let dataSource = pivotGridInstance.getDataSource();
+                    //Hold execution until pivot grid popup open completely
+                    setTimeout( function () {
+                        if ( dataSource._data.rows.length == 0 ) {
+                            pivotGridInstance.getFieldChooserPopup().show();
+                        }
+                    }, 250 );
+                }, 0);
             }
         }
     };

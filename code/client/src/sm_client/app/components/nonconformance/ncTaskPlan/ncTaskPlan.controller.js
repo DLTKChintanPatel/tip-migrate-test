@@ -1,4 +1,4 @@
-// LINT_TAG B99BD30AD2B157DC8475AB68E2C720BFDE527CEB30177C5AB67CB5023A8383EC
+// LINT_TAG 6858967A1F30BB009EBEE33FBA09E731E525556EF35AB7F89D622A1F327E5BF9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1317,11 +1317,14 @@ class NcTaskPlanController extends NonconformanceController {
         openZoomMemoForm( this );
     }
     openLoginIdFindForm (rowIndex) {
-        let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
-        let tpsn = datagrid.getKeyByRowIndex(rowIndex);
-        this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
+            let tpsn = datagrid.getKeyByRowIndex(rowIndex);
+            this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK (rows) {

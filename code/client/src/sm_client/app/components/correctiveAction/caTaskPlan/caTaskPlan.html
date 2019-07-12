@@ -136,7 +136,8 @@
     </div>
 </div>
 
-<!-- <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform> -->
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>

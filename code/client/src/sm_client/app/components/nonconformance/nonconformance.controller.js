@@ -1,4 +1,4 @@
-// LINT_TAG 327981D46F978E5BE22280AB6ED7CCFADE0BFDC4683B9AD65D6C54B98AD99BB5
+// LINT_TAG 22358B77E70AA267A58642CE4E944040050324D922C8E75DF6965676BA63E546
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ class NonconformanceController extends ComponentController {
         this.$compile = $compile;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -953,8 +954,11 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.ncType, this, "NC");
+                }, 0);
             }
         }
     }
@@ -2116,27 +2120,39 @@ class NonconformanceController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     openLoginIdFindForm(rowIndex) {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
-            this.loginIdRowIndex = rowIndex;
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+            this.findFormLoaded.loginId = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.loginIdRowIndex = rowIndex;
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this);
+            }, 0);
         }
     }
 
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "NC"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {
+                "appliesTo": "NC"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {
@@ -2730,7 +2746,10 @@ class NonconformanceController extends ComponentController {
             params.allowLetterSelect = false;
             params.defaultLine = this.domain.ncData.nclines[0];
         }
-        openLinkedCaCreationPrompt( this, params);
+        this.findFormLoaded.linkedCaCreation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openLinkedCaCreationPrompt( this, params);
+        }, 0);
     }
 
     allowCopyToClipboard() {

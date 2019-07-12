@@ -1,4 +1,4 @@
-// LINT_TAG 68937006C774BA601CA7C79AC9D22C0089CAFA25F3843DD6C187A45C9C929D7
+// LINT_TAG B8D4B1B84C582D2E7AADE3D50FF5E128494BD1FBC2C3359EA17F275BF1C3E832
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -196,7 +196,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -835,7 +838,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+                        self.findFormLoaded.reassign = true;
+                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            openPersonApprovalGroupModal( self, "NC_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "ncnumber":       data.ncRecord.ncnumber,

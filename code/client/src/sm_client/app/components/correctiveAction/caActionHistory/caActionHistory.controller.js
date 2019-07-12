@@ -1,4 +1,4 @@
-// LINT_TAG E50262ACA63D2A8C6FBF184C7171F308DA513383A7120C3B73A92082A696884C
+// LINT_TAG AB79C62590994D972CA49C39FAC69724F8C237976BB4DA8525B0ACE42DBEB52C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -150,7 +150,10 @@ class CaActionHistoryController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.afterResp, this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.afterResp, this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -160,7 +163,10 @@ class CaActionHistoryController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

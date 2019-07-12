@@ -1,4 +1,4 @@
-// LINT_TAG DD779A819205A1DAEDFAE1449F299DC56D780DC90697DB7F701AC4335A42D0C4
+// LINT_TAG BC97F2F535F9B117FD4E0D134926B69387325E0ED3A665B7F2DCCD053CC6F102
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -21,6 +21,7 @@ class CorrectiveActionController extends ComponentController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListConfigGenericName = 'catypelist';
         this.dataService = dataService;
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -808,8 +809,11 @@ class CorrectiveActionController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCa' ).modal( 'show' );
             } else {
-                angular.element( '#reassignModel' ).modal( 'show' );
-                openReassignModal( this.caType, this, "CA" );
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    angular.element( '#reassignModel' ).modal( 'show' );
+                    openReassignModal( this.caType, this, "CA" );
+                }, 0);
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
@@ -896,11 +900,17 @@ class CorrectiveActionController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     setRecord(record, scope) {
@@ -948,10 +958,13 @@ class CorrectiveActionController extends ComponentController {
 
     /**Called when user click on Add Data segment from CA Type setup */
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "CA"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {
+                "appliesTo": "CA"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     /**Called when user click on Ok button in data segment find form*/
@@ -1618,9 +1631,12 @@ class CorrectiveActionController extends ComponentController {
 
     openLoginIdFindForm (rowIndex) {
         if (!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
-            this.loginIdRowIndex = rowIndex;
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+            this.findFormLoaded.loginId = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.loginIdRowIndex = rowIndex;
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this);
+            }, 0);
         }
     }
 

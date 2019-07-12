@@ -1,4 +1,4 @@
-// LINT_TAG 83163589DD69285D2F839ECE5500758FA44BDB57607FD07E08D6F6DCA15C4DCA
+// LINT_TAG 4CCB80D38BCD1A6E8B59D63246F28AEB919E6618BDB51CD221BC22E65810158D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -246,7 +246,10 @@ class ncClosureController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {

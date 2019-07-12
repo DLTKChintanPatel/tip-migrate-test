@@ -1,4 +1,4 @@
-// LINT_TAG 180F3CD30F6B86B0D1DEA13907E675B4FCF995824591DEA5C3681629928F2BCD
+// LINT_TAG 8AC45A087321B354E71C0CBCF010DA9650F1325F85ED0243A020503704C2E337
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -257,8 +257,11 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     addRequirement () {
-        this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.addApprovalGrp = true;
+            openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+        }, 0);
     }
 
     createCAApprovalGroup ( newWhoResp ) {
@@ -859,7 +862,10 @@ class CaApprovalsController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

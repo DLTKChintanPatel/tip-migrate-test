@@ -1,4 +1,4 @@
-// LINT_TAG 53A219742A8D7ADEEAE05C0349D4A305A02DC12AA41537B6A28AD88EA7F2F0FC
+// LINT_TAG A1A4237C7878A0FDD93DD6B65E719E7D07F473FB5DD33E5C67854177EDBF5D83
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -372,7 +372,10 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     defaultUiFields () {
@@ -678,12 +681,15 @@ class ncDiscrepancyController extends NonconformanceController {
     // }
 
     handleCaSearch () {
-        angular.element( '#correctiveActionQuery' ).modal( 'show' );
-        if ( this.ncType.useTypeToCaTypeRel === 'T' ) {
-            openCorrectiveActionFindForm( this, 'NC', this.ncType.typeCode );
-        } else {
-            openCorrectiveActionFindForm( this, 'NC', null );
-        }
+        this.findFormLoaded.correctiveAction = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element( '#correctiveActionQuery' ).modal( 'show' );
+            if ( this.ncType.useTypeToCaTypeRel === 'T' ) {
+                openCorrectiveActionFindForm( this, 'NC', this.ncType.typeCode );
+            } else {
+                openCorrectiveActionFindForm( this, 'NC', null );
+            }
+        }, 0);
     }
 
     correctiveActionFindFormGridClickOK ( row ) {
@@ -1664,8 +1670,11 @@ class ncDiscrepancyController extends NonconformanceController {
                         angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
-                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( self, "NC_APPROVALS" );
+                        self.findFormLoaded.reassign = true;
+                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            self.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            openPersonApprovalGroupModal( self, "NC_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "ncnumber":       data.ncRecord.ncnumber,
@@ -2830,7 +2839,10 @@ class ncDiscrepancyController extends NonconformanceController {
     // Part Number tab
 
     insertPartNumber () {
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( selectedRow ) {

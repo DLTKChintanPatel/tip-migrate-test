@@ -1,4 +1,4 @@
-// LINT_TAG 94B8AFF6DADE03DA86E7DE7FCA35B6D2E27C1EC4132664A4360A303C7BCDCC85
+// LINT_TAG DFBD775D95016065B2BCF0B252DB2370846DBD1711815BA9B67EE03BA1248F5C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -278,7 +278,7 @@ class CaListController extends CorrectiveActionController {
             };
             e.toolbarOptions.items.push( mr );
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.caListGridData );
+            activatePivotGrid( e, this.vari[0], this.findFormLoaded );
         };
         return gridConfig;
     }

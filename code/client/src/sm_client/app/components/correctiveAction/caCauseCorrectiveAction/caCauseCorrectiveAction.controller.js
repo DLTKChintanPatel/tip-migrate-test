@@ -1,4 +1,4 @@
-// LINT_TAG 9C1BA59CA9ED8D68552F0AD041D6CA55659E48420A8AEBA78956C65E5C56F5EE
+// LINT_TAG 13EA76DD649F6E48D46A1FA6914C44FCC7256977531265B8C1D2B3FF78B74FA9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -722,15 +722,24 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownRcaPerformedBy () {
-        this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownPcaPerformedBy () {
-        this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     loadCaData () {
@@ -1378,8 +1387,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }
             } else {
                 if ( data.isCreateApprovalGroup ) {
-                    this.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                    openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+                    this.findFormLoaded.reassign = true;
+                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+                    }, 0);
                 } else {
                     this.caData.caResults = data.caRecord;
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;

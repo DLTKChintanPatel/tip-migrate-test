@@ -1,4 +1,4 @@
-// LINT_TAG 52A27723EF44016F59FDB6FAC0D45017025DE381378E0D01ADE1191C0AE0C36F
+// LINT_TAG F9B5268D598E0771B905DB279519B74E9752BF0CD7E798054C2A4AFF70A4EF3A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -297,7 +297,10 @@ class NcApprovalsController extends NonconformanceController {
     }
     addRequirement () {
         this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+        }, 0);
     }
 
     saveCommentAttachments ( attachmentGrp ) {
@@ -1039,7 +1042,10 @@ class NcApprovalsController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

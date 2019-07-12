@@ -243,7 +243,7 @@
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedOutBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
+                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.phyAccDrilldownCheckedInBy()"><i
                                     class="fa fa-ellipsis-v" /></span>
                         </div>
                     </div>
@@ -257,7 +257,7 @@
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='I') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
+                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='I') || vm.phyAccDrilldownCheckOutBy()"><i
                                     class="fa fa-ellipsis-v" /></span>
                         </div>
                     </div>
@@ -270,7 +270,7 @@
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy" name="none" autocomplete="off">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='R') || vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
+                                ng-click="!(vm.currentPhysAccountability.checkedStatus=='R') || vm.phyAccDrilldownReleaseBy()"><i
                                     class="fa fa-ellipsis-v" /></span>
                         </div>
                     </div>
@@ -1026,44 +1026,44 @@
     </div>
 </div>
 
-<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
-<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.alternatePart"></tipalternatepartfindform>
 
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.contract"></tipcontractfindform>
 
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.customer"></tipcustomerfindform>
 
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.factory"></tipfactoryfindform>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.location"></tiplocationfindform>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.operation"></tipoperationfindform>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
 
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.poNumber"></tipponumberfindform>
 
-<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.productGroup"></tipproductgroupfindform>
 
-<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.productSubGroup"></tipproductsubgroupfindform>
 
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.processCode"></tipprocesscodefindform>
 
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.program"></tipprogramfindform>
 
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.project"></tipprojectfindform>
 
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.receiver"></tipreceiverfindform>
 
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.supplier"></tipsupplierfindform>
  
-<tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workCenter"></tipworkcenterfind>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform> -->
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
 
-<!-- <tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform> -->
+<tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
 
 <tiptwopaneform lang='vm.vari[0]' pagescope='vm' ng-if="!vm.domain.isShopFloorNc"></tiptwopaneform>
 
-<!-- <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform> -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>

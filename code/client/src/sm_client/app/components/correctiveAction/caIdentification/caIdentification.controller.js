@@ -1,4 +1,4 @@
-// LINT_TAG 4D4958D8C7F9E11C8DB6FD9F70FE252197E3D5B4A836F033D70793B12E663CFA
+// LINT_TAG EFC29B3EBA1CDED5735F39F95E57095B86188C7790A4156963F88E6105A4252C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1241,11 +1241,17 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     drilldownCaInspector() {
-        this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.caRecord.caInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownWhoModified() {
-        this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.caRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     loadCAIdentificationData() {
@@ -2147,8 +2153,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openCaSupplierFindForm() {
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
+        this.findFormLoaded.supplier = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }, 0);
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
@@ -2236,7 +2245,10 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openPartNumberFindForm() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -2248,8 +2260,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     insertPoNumber() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this, true);
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this, true);
+        }, 0);
     }
 
     poNumberFindFormGridClickOK(selectedRow) {
@@ -2273,9 +2288,11 @@ class CaIdentificationController extends CorrectiveActionController {
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = this.caType.useProjectToProgram;
         findFormParams.project = this.caRecord.caProject ? this.caRecord.caProject : '';
-
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this, findFormParams);
+        this.findFormLoaded.program = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
     }
 
     programFindFormGridClickOK(programRowData) {
@@ -2285,8 +2302,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     projectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.findFormLoaded.project = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     projectFindFormGridClickOK(projectRowData) {
@@ -2299,8 +2319,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openFactoryFindForm() {
-        angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this, "CA");
+        this.findFormLoaded.factory = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#factoryQuery').modal('show');
+            openFactoryFindForm(this, "CA");
+        }, 0);
     }
 
     factoryFindFormGridClickOK(factoryRowData) {
@@ -2310,8 +2333,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openProductGroupFindForm() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
+        this.findFormLoaded.productGroup = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     productGroupFindFormGridClickOK(selectedRow) {
@@ -2321,8 +2347,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openProductSubGroupFindForm() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
+        this.findFormLoaded.productSubGroup = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK(selectedRow) {
@@ -2334,9 +2363,11 @@ class CaIdentificationController extends CorrectiveActionController {
     openLocationFindForm() {
         let findFormParams = {};
         findFormParams.moduleType = "CA";
-
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, findFormParams);
+        this.findFormLoaded.location = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, findFormParams);
+        }, 0);
     }
 
     locationFindFormGridClickOK(RowData) {
@@ -2346,8 +2377,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.contract = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -2360,8 +2394,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.customer = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -2371,8 +2408,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openWorkOrderFindForm() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.workOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedRow) {
@@ -2436,8 +2476,11 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openWorkCenterFindForm() {
-        angular.element('#workCenterQuery').modal('show');
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.workCenter = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#workCenterQuery').modal('show');
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(selectedRow) {
@@ -2448,15 +2491,21 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openSupPartFindForm() {
-        this.focusId = 'caSupPn';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.caRecord.caPn, this.identScope);
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.focusId = 'caSupPn';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.caRecord.caPn, this.identScope);
+        }, 0);
     }
 
     openMfgPartFindForm() {
-        this.focusId = 'mfgPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.caRecord.caPn);
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.caRecord.caPn);
+        }, 0);
     }
 
     alternatePartGridClickOK(selectedRow) {
@@ -2903,12 +2952,21 @@ class CaIdentificationController extends CorrectiveActionController {
            row.modLinkFrom) {
             this.findFormRowIndex = rowIndex;
             if (row.modLinkFrom == 'CA') {
-                openCorrectiveActionFindForm(this, 'CA');
+                this.findFormLoaded.correctiveAction = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    openCorrectiveActionFindForm(this, 'CA');
+                }, 0);
             } else if (row.modLinkFrom == 'NC') {
-                angular.element('#nonconformanceQuery').modal('show');
-                openNonconformanceFindForm(this);
+                this.findFormLoaded.nonconformance = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    angular.element('#nonconformanceQuery').modal('show');
+                    openNonconformanceFindForm(this);
+                }, 0);
             } else if (row.modLinkFrom == 'CH') {
-                openComplaintFindForm(this, false);
+                this.findFormLoaded.complaint = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    openComplaintFindForm(this, false);
+                }, 0);
             }
         }
     }
