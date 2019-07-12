@@ -8029,3 +8029,7 @@ MISSING_SCHEDULE_INFORMATION = No schedule information found for this agent.
 ADD_AUTHOR_AS_APPROVAL_ROW = Add Author as Approval Row SELECT_STEP_ORDER_FOR_OPERATION = Select Step Order for Operation
 INVALID_OPERATION_ROUTING_COMBINATION = The Step Order / Sub Step Order combination does not exist for the Operation and Routing Combination
 PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING = Please enter a valid Work Order before continuing
+GENERAL_TAB=General Tab
+ADDRESS_TAB=Address Tab
+CONTACT_TAB=Contact Tab
+PART_RELATION_TAB=Part Relation Tab
