@@ -1,4 +1,4 @@
-// LINT_TAG AE6FEF78D6FBE6800B30B44688C57EAB8C6809CAF9D36BF9E784C00AD7BF365E
+// LINT_TAG C735068580A8EEFD79B6DA51E76084E1C6E0C7A2DFD9FD59957CD3354A6AD3E5
 /**
  * Base controller class
  */
@@ -532,12 +532,12 @@ class ComponentController {
         let key = JSON.stringify(params);
         if (this.dataService.uiLayoutCache[key]) {
             return new Promise((resolve, reject) => {
-                resolve(this.dataService.uiLayoutCache[key]);
+                resolve(angular.copy(this.dataService.uiLayoutCache[key]));
             });
         } else {
             return this.dataService.loadUILayout(params).then(result => {
                 if (!result.data.message) {
-                    this.dataService.uiLayoutCache[key] = result.data;
+                    this.dataService.uiLayoutCache[key] = angular.copy(result.data);
                 }
                 return result.data;
             });
