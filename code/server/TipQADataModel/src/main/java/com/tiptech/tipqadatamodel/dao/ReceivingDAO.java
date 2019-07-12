@@ -1,4 +1,4 @@
-// LINT_TAG EFDFD0FF47B2356F5AEFE12DB18DBF2EDFD5A1F4F39A9F3F73DE0EF946BE352E
+// LINT_TAG 43F8548C6E73AB9F07C6D17357FA790932E721C9EEBEA967798B9718ADCACD22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1708,7 +1708,19 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.HOST_ORDER_NUMBER, \n");
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
         sql.append("RI_TRANSACT.SHELF_LIFE_EXPIRE, \n");
-        sql.append("G_MANUFACTURER.MANUFACTURER_DESC \n");  // 35
+        sql.append("G_MANUFACTURER.MANUFACTURER_DESC, \n");  // 35
+        sql.append("(SELECT\n");
+        sql.append("    CASE\n");
+        sql.append("      WHEN COUNT (*) = 0\n");
+        sql.append("      THEN 'F'\n");
+        sql.append("      ELSE 'T'\n");
+        sql.append("    END\n");
+        sql.append("  FROM SN_UPPER_LEVEL\n");
+        sql.append("  WHERE (UL_PART_NUMBER = RI_TRANSACT.PART_NUMBER)\n");
+        sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
+        sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
+        sql.append("  AND (R_STATUS         = 'A')\n");
+        sql.append(") AS CONFIG_CREATED\n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
@@ -1786,6 +1798,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setShelfLifeExpire((Date)item[34]);
             }
             dto.setManufacturerDesc((String)item[35]);
+            dto.setConfigCreated(!isNull(item[36]) ? item[36].toString() : null);
 
             result.add(dto);
         }
