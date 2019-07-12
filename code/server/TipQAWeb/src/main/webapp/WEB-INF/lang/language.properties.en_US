@@ -8013,4 +8013,6 @@ ERROR_ENCOUNTERED= Error encountered on the server side. Please contact your TIP
 INTERFACE_FORM = Interface Form
 SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED = A Sub Step Order is required if the Step Order is populated
 DMDOCUMENTHIST = DM History
-
+SELECT_STEP_ORDER_FOR_OPERATION = Select Step Order for Operation
+INVALID_OPERATION_ROUTING_COMBINATION = The Step Order / Sub Step Order combination does not exist for the Operation and Routing Combination
+PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING = Please enter a valid Work Order before continuing
