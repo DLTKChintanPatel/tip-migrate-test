@@ -1,4 +1,4 @@
-// LINT_TAG 534389A9810B4460E0D79DA8B26273454ADD02D2E9ACC764EE98F182DFCC6CBE
+// LINT_TAG D69166B602A3AEABE58EE4D06A9EFB906E44367AE4DBA4E5FD5A63B6D4F6AA7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1754,19 +1754,13 @@ public class CommonCodeMaintService {
 
     public CustomerSitesResponseDTO getCustomerSites(CustomerSitesRequestDTO request) {
         CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
-        List<CustomerPartNumberRelDTO> res = new ArrayList();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
-        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), businessUnitList);
-        List<GCustomerParts> customerPartNumRel = customerDAO.getCustomerPartNumRel(request.getCustomerNumber(), request.getBusinessUnit());
-        for(GCustomerParts rel : customerPartNumRel) {
-            CustomerPartNumberRelDTO obj = new CustomerPartNumberRelDTO();
-            PropertyHelper.copyProperties(rel, obj);
-            GItemMaster gItemMaster = itemDAO.getGItemMaster(rel.getPartNumber(), rel.getBusinessUnit());
-            obj.setPartDesc(gItemMaster.getPartDesc());
-            res.add(obj);
-        }
-        response.setCustomerPartNumberRel(res);
+        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), buList);
+        List<CustomerPartNumberRelDTO> custPartRelList = customerDAO.getCustomerPartRelList(request.getCustomerNumber(), buList);
+        
+        response.setCustomerPartNumberRel(custPartRelList);
         response.setCustomerSitesData(customerSitesList);
 
         return response;
