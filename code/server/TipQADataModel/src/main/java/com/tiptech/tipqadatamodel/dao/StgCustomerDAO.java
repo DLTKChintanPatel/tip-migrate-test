@@ -1,4 +1,4 @@
-// LINT_TAG BF16D927DC4154020903A68221514C2B6CF9C39414822DC89F160FC503052F4E
+// LINT_TAG 79D044E92AFD741064B0B650D87317D5FAA64316371C2B7E88A6DD2C1886E665
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -51,7 +52,7 @@ public class StgCustomerDAO {
         return response;
     }
 
-    public Boolean saveCustomer(StgCustomer stgCustomer,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+    public Boolean saveCustomer(StgCustomer stgCustomer, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -69,15 +70,15 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Customer: " + stgCustomer.getCustomerId());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Customer: " + stgCustomer.getCustomerId()));
             }
             response = true;
         }
         catch (Exception e) {
             stgCustomer.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Customer: " +  stgCustomer.getCustomerId()+ "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Customer: " +  stgCustomer.getCustomerId()+ "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
@@ -118,7 +119,7 @@ public class StgCustomerDAO {
         return response;
     }
 
-    public Boolean saveCustomerSites(StgCustomerSites stgCustomerSites,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+    public Boolean saveCustomerSites(StgCustomerSites stgCustomerSites,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -137,15 +138,15 @@ public class StgCustomerDAO {
 
                 tx.commit();
                 session.close();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved CustomerSites: " + stgCustomerSites.getCustomerNumber());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved CustomerSites: " + stgCustomerSites.getCustomerNumber()));
             }
             response = true;
         }
         catch (Exception e) {
             stgCustomerSites.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved CustomerSites: " +  stgCustomerSites.getCustomerNumber() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved CustomerSites: " +  stgCustomerSites.getCustomerNumber() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
@@ -200,7 +201,7 @@ public class StgCustomerDAO {
         return customerSiteContacts;
     }
     
-    public Boolean saveCustomerSiteContacts(StgCustomerSiteContacts stgCustomerSiteContacts,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+    public Boolean saveCustomerSiteContacts(StgCustomerSiteContacts stgCustomerSiteContacts,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -219,15 +220,15 @@ public class StgCustomerDAO {
 
                 tx.commit();
                 session.close();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber()));
             }
             response = true;
         }
         catch (Exception e) {
             stgCustomerSiteContacts.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved CustomerSiteContacts: " +  stgCustomerSiteContacts.getCustomerNumber() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }

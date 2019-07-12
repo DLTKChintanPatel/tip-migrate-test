@@ -1756,6 +1756,14 @@ public class CorrectiveActionService extends BaseDAO {
                             } 
                         } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
+                            // 37041: Request by customer cause Legacy does this
+                            CaAppr caAppr = new CaAppr();
+                            caAppr.setCasn(req.getCasn());
+                            caAppr.setPresp(correctObj.getCaInspector());
+                            caAppr.setRevision(correctObj.getCaRev());
+                            caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                            caAppr.setAsmntOrder(new Long(0));
+                            correctiveActionDAO.saveCaAppr(caAppr);
                         } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
                             //Send parallel emails to all approval rows id enabled
                             List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

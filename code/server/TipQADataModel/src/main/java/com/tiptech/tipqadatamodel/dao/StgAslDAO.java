@@ -1,14 +1,16 @@
-// LINT_TAG 9C8AAB7AEC6305B9A5C5C0C753C830E851E47F2692DE10EAC2F919F77ABF470
+// LINT_TAG 556E13FBE4F4607A88C9CAB68DCDD3D7643DF70F83D4F3CE1CB43A60F46B7157
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -72,17 +74,17 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
         session.update(e);
     }
 
-    public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception {
+    public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
 
 
         Session s = factory.getCurrentSession();
         try {
             validateAsl(asl, logId, agentInfo);
-//            if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+            if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = s.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     s.save(asl);
@@ -90,20 +92,21 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
                     s.update(asl);
                 }
 
-//                tx.commit();
-//                session.close();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved asl: " + asl.getId());
-//            }
+                tx.commit();
+                s.close();
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved asl: " + asl.getId()));
+            }
             response = true;
         } catch (Exception e) {
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved asl: " + asl.getId() + "; Exception: " + e.getMessage());
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            s.close();
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved asl: " + asl.getSupplierNumber() + asl.getPartNumber() + asl.getCommodityCode() + asl.getSiteCode()
+                            + "; Exception: " + e.getMessage()));
+            if (tx != null) {
+                tx.rollback();
+            }
+            s.close();
             throw e;
         }
 

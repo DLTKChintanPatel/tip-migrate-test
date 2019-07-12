@@ -1,4 +1,4 @@
-// LINT_TAG CC57C02BA380877F8893D7370D37B46F809150AD445CA9467BD035ADBBF4756C
+// LINT_TAG 9A05E3646DA7D45C7C372CF101FCADC541FE83758871811567F0B109AFA11428
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -78,7 +79,7 @@ public class StgRoutingDAO {
         return routing;
     }
 
-    public Boolean saveRouting(StgRouting stgRouting,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+    public Boolean saveRouting(StgRouting stgRouting, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -96,15 +97,15 @@ public class StgRoutingDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Customer: " + stgRouting.getRouteCodeId());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Routing: " + stgRouting.getRouteCodeId()));
             }
             response = true;
         }
         catch (Exception e) {
             stgRouting.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Customer: " +  stgRouting.getRouteCodeId() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Routing: " + stgRouting.getRouteCodeId() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
