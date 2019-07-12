@@ -1,4 +1,4 @@
-// LINT_TAG A862CA2F7B290CA1150B376038A6A9518E92B9ED8256ABC99E78F92467E4A982
+// LINT_TAG AB6A247B7FACD4CB40A9C0D78E58F335F81FD50DAC1389C7449460F5A531A03A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -889,7 +889,7 @@ public class CorrectiveActionService extends BaseDAO {
             caTaskPlanDTO.setLastEscLoginid(null);
         }
         //set new escalation date on assigned to value change
-        if (caTaskPlanDTO.getAssignTo() != null && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())
+        if (caTaskPlanDTO.getAssignTo() != null && (!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()) || caTaskPlanOrig.getNextEscDate() == null)
                 && request.getEscNotifyWfl() != null && caTaskPlanDTO.getDateActionDue() != null && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
             Date indexDate = caTaskPlanDTO.getDateExtended() != null ? caTaskPlanDTO.getDateExtended() : caTaskPlanDTO.getDateActionDue();
             caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
@@ -911,10 +911,10 @@ public class CorrectiveActionService extends BaseDAO {
                 caTaskPlanDTO.setDateVerified(dateToday);
             }
         }
-        //Fill in action due date if null
-        if (caTaskPlanDTO.getDateActionDue() == null && request.getEscNotifyWfl() != null) {
-            caTaskPlanDTO.setDateActionDue(nextDateInRange.calculateNextDate(dateToday, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
-        }
+        //Fill in action due date if null   - 07/12/19 - njp - 37261 - it should not auto populate the due date
+//        if (caTaskPlanDTO.getDateActionDue() == null && request.getEscNotifyWfl() != null) {
+//            caTaskPlanDTO.setDateActionDue(nextDateInRange.calculateNextDate(dateToday, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
+//        }
         //Clear copleted date and completed by field on reopening
         if (caTaskPlanDTO.isIsTaskReopening()) {
             caTaskPlanDTO.setDateVerified(null);
