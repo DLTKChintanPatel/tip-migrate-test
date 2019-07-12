@@ -1,4 +1,4 @@
-// LINT_TAG EA3C8F5117D7C428ED0E7EB85F229293D194B44FD2CBAD2DAC7081539DFEFFD8
+// LINT_TAG 473662E0E94938D47F7AF27EDFFF1DA4A932523B4623DA58522B237E8761F984
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,23 +80,10 @@ public class AgentLogDAO {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
-                if (insertOnlyDetail) {
-                    response = agentLogDTO.getLogId();
-                }
-                else{
-                    GAgentLogHeader logHeader = new GAgentLogHeader();
-                    BeanUtils.copyProperties(agentLogDTO, logHeader);
-                    session.save(logHeader);
-                    response = logHeader.getLogId();
-                }
+                response = getLogHeaderId(session, insertOnlyDetail, agentLogDTO);
 
                 if (response > 0L) {
-                    GAgentLogDetail logDetail = new GAgentLogDetail();
-                    BeanUtils.copyProperties(agentLogDTO, logDetail);
-                    logDetail.setLogLevel(agentLogDTO.getLogLevel());
-                    logDetail.setLogId(response);
-                    logDetail.setLogDate(dateUtils.getCurrentSQLDate());
-                    session.save(logDetail);
+                    saveLogDetails(session, agentLogDTO, response);
                     tx.commit();
                 }    
                 session.close();
@@ -110,6 +97,70 @@ public class AgentLogDAO {
             }
         }
         return response;
+    }
+
+    public long pushAgentLog(List<AgentLogDTO> agentLogDTOs, boolean insertOnlyDetail) throws SQLException {
+        long response = 0L;
+        if (agentLogDTOs != null && !agentLogDTOs.isEmpty()) {
+
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+
+            AgentLogDTO firstLog = agentLogDTOs.get(0);
+
+            response = getLogHeaderId(session, insertOnlyDetail, firstLog);
+
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(10000);
+                if (response > 0L) {
+                    for (AgentLogDTO agentLogDTO: agentLogDTOs) {
+                        if (!Objects.isNull(agentLogDTO)) {
+                            saveLogDetails(session, agentLogDTO, response);
+                        }
+                    }
+                }
+                tx.commit();
+                session.close();
+            }
+            catch (Exception e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
+                session.close();
+                throw e;
+            }
+        }
+        return response;
+    }
+
+    private long getLogHeaderId(Session session, boolean insertOnlyDetail, AgentLogDTO log) {
+        if (insertOnlyDetail) {
+            return log.getLogId();
+        }
+        else{
+            GAgentLogHeader logHeader = new GAgentLogHeader();
+            saveLogHeader(session, logHeader, log);
+            return logHeader.getLogId();
+        }
+    }
+
+    private void saveLogDetails(Session session, AgentLogDTO agentLogDTO, long logId) throws SQLException {
+        try {
+            GAgentLogDetail logDetail = new GAgentLogDetail();
+            BeanUtils.copyProperties(agentLogDTO, logDetail);
+            logDetail.setLogLevel(agentLogDTO.getLogLevel());
+            logDetail.setLogId(logId);
+            logDetail.setLogDate(dateUtils.getCurrentSQLDate());
+            session.save(logDetail);
+        } catch (Exception ex) {
+            throw ex;
+        }
+    }
+
+    private void saveLogHeader(Session session, GAgentLogHeader logHeader, AgentLogDTO log) {
+        BeanUtils.copyProperties(log, logHeader);
+        session.save(logHeader);
     }
 
 }

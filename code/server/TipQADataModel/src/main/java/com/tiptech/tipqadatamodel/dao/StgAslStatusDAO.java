@@ -1,9 +1,10 @@
-// LINT_TAG EFA37BC7CCBB72183BBB86B117665BB1FFE074EA6ADD5B3E83944123AE71C368
+// LINT_TAG 21B47F1F68EF24EB58C41A4EB1B656B52443105AB23D363F9EF30E439A19B07B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -71,7 +72,7 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
         session.update(e);
     }
 
-    public Boolean saveASLStatus(StgAslStatus asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception {
+    public Boolean saveASLStatus(StgAslStatus asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Transaction tx = null;
 
@@ -90,14 +91,14 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved asl status: " + asl.getStatusCode());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved asl status: " + asl.getStatusCode()));
             }
             response = true;
         } catch (Exception e) {
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved asl status: " + asl.getStatusCode()+ "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved asl status: " + asl.getStatusCode() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
@@ -133,8 +134,8 @@ public class StgAslStatusDAO implements StgDao<StgAslStatus, SrValidStatus> {
             response = result.get(0);
         } else {
             response.setRStatus("A");
-            response.setAppliesToCommodity("F");
-            response.setAppliesToPart("F");
+            response.setAppliesToCommodity("T");
+            response.setAppliesToPart("T");
             response.setAppliesToSupplier("T");
             response.setTipDefault("F");
         }

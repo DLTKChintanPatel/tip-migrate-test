@@ -1,4 +1,4 @@
-// LINT_TAG F2F78131867F20DBB3F3EF5913F8B9636A37431D03D36A584469AB21909BED0C
+// LINT_TAG 111EDF4A2A321898120071A06E9817A12FAE8E245CE074CEE9B9DE3E3D09C533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,28 @@ public class AgentLog {
         }.callable();
         
     }
+
+    public long pushAgentLog(List<AgentLogDTO> agentLogDTOs, boolean insertOnlyDetail) throws SQLException, IOException {
+        return new Callable() {
+            long response = 0L;
+            public long callable() {
+                try {
+                    response = agentLogDAO.pushAgentLog(agentLogDTOs, insertOnlyDetail);
+                }
+                catch (Exception e) {
+                    logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
+                    e.printStackTrace();
+                }
+                return response;
+            }
+
+            @Override
+            public Object call() throws Exception {
+                throw new Exception("Exception Occured in pushAgentLog");
+            }
+        }.callable();
+
+    }
     
     public long pushAgentLog(String serviceType, String processType, String businessUnit, String agentType, int logLevel, String logTrace) throws SQLException, IOException {
         AgentLogDTO agentLogDTO = new AgentLogDTO();
@@ -118,5 +140,7 @@ public class AgentLog {
         
         return response;
     }
+
+
     
 }

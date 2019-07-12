@@ -1,7 +1,6 @@
-// LINT_TAG 6D23CBB67C29BE69A8534BF610D96635BE5878D90C5B2D87BC7EE8E9454E4B8C
+// LINT_TAG 68C240B13B5656760AD4076132FF6E51F8FD78BF07814D430317CA33862C9565
 package com.tiptech.tipqadatamodel.domain;
 import java.util.Date;
-import java.sql.Clob;
 
 
 public class GProject extends StgMasterBase {
@@ -22,7 +21,7 @@ public class GProject extends StgMasterBase {
     private Date dateModified;
     
     
-    public GProject(long gProjectPK, long hostProjectId, String project, String projectDesc, long taskId, String taskNumber, String taskName, String contract, String contractType, String priorityRating, String appliesToFracas, String whoModified, Date dateModified, String businessUnit, String transType, String rStatus, Boolean errorCode, Clob errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType) {
+    public GProject(long gProjectPK, long hostProjectId, String project, String projectDesc, long taskId, String taskNumber, String taskName, String contract, String contractType, String priorityRating, String appliesToFracas, String whoModified, Date dateModified, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType) {
         this.gProjectPK = gProjectPK;
         this.hostProjectId = hostProjectId;
         this.project = project;

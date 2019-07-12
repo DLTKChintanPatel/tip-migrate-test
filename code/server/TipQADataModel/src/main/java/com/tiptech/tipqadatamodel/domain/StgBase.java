@@ -1,4 +1,4 @@
-// LINT_TAG 37090038DB4A6C748AE6746917CB5ED6F0DB6269DA4CA13CE98F7017DDD46663
+// LINT_TAG A20F5CD5B9FA7B35FCE4A46B989E48306E4DD05C485FC60593CE24801708160E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.sql.SQLException;
 
 /**
@@ -26,8 +25,8 @@ public class StgBase extends DomainBase {
     private String businessUnit;
     private String rStatus;
     private String transType;
-    private Boolean errorCode;
-    private Clob errorMsg;
+    private Integer errorCode;
+    private String errorMsg;
     
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
@@ -89,19 +88,19 @@ public class StgBase extends DomainBase {
         this.transType = transType;
     }
 
-    public Boolean getErrorCode() {
+    public Integer getErrorCode() {
         return errorCode;
     }
 
-    public void setErrorCode(Boolean errorCode) {
+    public void setErrorCode(Integer errorCode) {
         this.errorCode = errorCode;
     }
 
-    public Clob getErrorMsg() {
+    public String getErrorMsg() {
         return errorMsg;
     }
 
-    public void setErrorMsg(Clob errorMsg) {
+    public void setErrorMsg(String errorMsg) {
         this.errorMsg = errorMsg;
     }
 

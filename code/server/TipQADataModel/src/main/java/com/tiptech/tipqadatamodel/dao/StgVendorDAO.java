@@ -1,4 +1,4 @@
-// LINT_TAG E4EF9AD38E135739DF019BF34B3415D6E588AF5C642E945E49D41640D73954C9
+// LINT_TAG 29408F10FAA8B2C22B7850A6611A6B0B77E19B65EEF79159774F9AA65EBE4D7E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -48,7 +49,7 @@ public class StgVendorDAO {
     }
 
     @Transactional
-    public Boolean saveVendor(StgVendor stgVendor,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+    public Boolean saveVendor(StgVendor stgVendor, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -66,15 +67,15 @@ public class StgVendorDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Vendor: " + stgVendor.getvNumber());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved Vendor: " + stgVendor.getvNumber()));
             }
             response = true;
         }
         catch (Exception e) {
             stgVendor.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Vendor: " +  stgVendor.getvNumber() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Vendor: " + stgVendor.getvNumber() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
@@ -117,7 +118,7 @@ public class StgVendorDAO {
     }
 
     @Transactional
-    public Boolean saveVendorSites(StgVendorSites stgVendorSites,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+    public Boolean saveVendorSites(StgVendorSites stgVendorSites,  Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -134,15 +135,15 @@ public class StgVendorDAO {
                     session.update(stgVendorSites);
                 }
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved VendorSites: " + stgVendorSites.getvNumber());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode()));
             }
             response = true;
         }
         catch (Exception e) {
             stgVendorSites.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved VendorSites: " +  stgVendorSites.getvNumber() + "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }

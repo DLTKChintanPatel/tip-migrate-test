@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class ChangeAgentStatusRequestDTO extends BaseRequestDTO{
     private long agentStatusPk;
     private String status;
+    private String scheduleType;
+    private String scheduleInterval;
 
     public ChangeAgentStatusRequestDTO() {
     }
@@ -25,7 +27,23 @@ public class ChangeAgentStatusRequestDTO extends BaseRequestDTO{
     public void setStatus(String status) {
         this.status = status;
     }
-    
+
+    public String getScheduleType() {
+        return scheduleType;
+    }
+
+    public void setScheduleType(String scheduleType) {
+        this.scheduleType = scheduleType;
+    }
+
+    public String getScheduleInterval() {
+        return scheduleInterval;
+    }
+
+    public void setScheduleInterval(String scheduleInterval) {
+        this.scheduleInterval = scheduleInterval;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate();
