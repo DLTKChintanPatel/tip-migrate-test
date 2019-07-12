@@ -1,4 +1,4 @@
-// LINT_TAG 86C6814F216160CA8AC4CA681DAF12D2F038AED5CCB084554F415259B7408C1C
+// LINT_TAG E36C91BC6897284717C87A33CB870D902D9D8AAC96B079548CD1A7E6B71AD296
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ import 'angular-ui-sortable';
 import template from './nonconformance.html!text';
 import controller from './nonconformanceState.controller';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
+import StepOrderFindForm from '../common/stepOrderFindForm/stepOrderFindForm';
 
 let nonconformanceComponent = function () {
     return {
@@ -47,7 +48,8 @@ let nonconformance = angular.module( 'app.nonconformance', [
     ncActionHistory.name,
     'linkedcacreationprompt',
     'attachmentBar',
-    messageDialogBox.name
+    messageDialogBox.name,
+    StepOrderFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

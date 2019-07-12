@@ -1,4 +1,4 @@
-// LINT_TAG 4163964249CFF1292314C3910049C681A97D312DB42F15BE16A1D8AA9BDD1F2F
+// LINT_TAG 629A2C2DC9883EDB91A7653CB4A0881A999B5348B41500D9CC43CC640001B69
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,6 +11,7 @@ import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
+import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
 import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
@@ -3096,6 +3097,161 @@ class NonconformanceController extends ComponentController {
 
     splitNcLetter(request) {
         return this.dataService.splitNcLetter( request ).then( result => result.data );
+    }
+
+    saveNcData(rec) {
+        this.ncRecord = rec;
+        if (this.ncRecord.ncPo) {
+            this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+        }
+        this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
+        this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+        this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+
+        let ncRecordParams = {};
+        ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+        if (ncRecordParams.nonconformance.ncDateCreat) {
+            ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+        } else {
+            ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+        }
+        if (ncRecordParams.nonconformance.dueDate) {
+            ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+        } else {
+            ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+        }
+
+        ncRecordParams.loginId = this.userData.loginId;
+        ncRecordParams.businessUnit = this.userData.businessUnit;
+        ncRecordParams.isNcCreating = this.domain.isNcCreating;
+        ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+        ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
+        ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+        ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
+
+        //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+        ncRecordParams.serialMaster = this.serialMasterList;
+
+        this.dataService.saveNcIdentification(ncRecordParams)
+            .then(data => {
+                data = data.data;
+                $log.info('saveNcDataToDb Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.domain.isNcUpdating = false;
+                }
+            });
+    }
+
+    workFlowActive() {
+        if (this.domain.ncType && this.domain.ncType.enableNcHold && this.domain.ncData && this.domain.ncData.ncStatus) {
+            this.isWorkflowEnabled = (this.domain.ncType.enableNcHold == "T" || this.domain.ncType.activateOutboundWorkflow == "T") ? true : false;
+        } else {
+            this.isWorkflowEnabled = false;
+        }
+        if (this.domain.ncData && this.domain.ncData.ncStatus) {
+            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess);
+        } else {
+            this.isWorkflowReadOnly = true;
+        }
+        return this.isWorkflowEnabled;
+    }
+
+    openWorkflowModal() {
+        this.currentWorkflow = {};
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        if (this.ncRecord.ncsn) {
+            this.focusId = "";
+            //set temp values for NC data for binding
+            this.currentWorkflow.operationCode = this.ncRecord.operationCode;
+            this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
+            this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
+            this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
+            this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
+            this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
+            this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
+            this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
+            this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
+            angular.element('#workflowModal').modal('show');
+        }
+    }
+
+    cancelWorkflow() {
+        angular.element('#workflowModal').modal('hide');
+    }
+
+    workflowWarningClickOk() {
+        angular.element('#workflowModal').modal('show');
+    }
+
+    saveWorkflow() {
+        let params = {
+            "businessUnit":        this.ncRecord.businessUnit,
+            "workOrder":           this.ncRecord.workOrder,
+            "holdOperationCode":   this.currentWorkflow.holdOperationCode,
+            "holdStepOrder":       this.currentWorkflow.holdStepOrder,
+            "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
+            "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
+            "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
+            "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
+        };
+
+        this.dataService.validateNcWorkFlow(params).then(data => {
+            if (data.data.message) {
+                this.focusId = data.data.message;
+                let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
+                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
+                angular.element('#workflowModal').modal('hide');
+                angular.element('#workflowWarningMess').modal('show');
+            } else {
+                angular.element('#workflowModal').modal('hide');
+                if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
+                    this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
+                    this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
+                    this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
+                    this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
+                    this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
+                    this.ncRecord.operationCode = this.currentWorkflow.operationCode;
+                    this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
+                    this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
+                    this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
+                    this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
+                    this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
+                    this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
+                    this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
+                    this.domain.isNcUpdating = true;
+                    this.saveNcData(this.ncRecord);
+                }
+            }
+        });
+    }
+
+    stepOrderFindHold() {
+        this.workFlowStepFind = "hold";
+        openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+    }
+
+    stepOrderFindRework() {
+        this.workFlowStepFind = "rework";
+        openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow) {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            if (this.workFlowStepFind == "hold") {
+                this.currentWorkflow.holdStepOrder = selectedRow[0].stepOrder;
+                this.currentWorkflow.holdOperationCode = selectedRow[0].operationCode;
+                this.currentWorkflow.holdStepOrderSub = selectedRow[0].stepOrderSub;
+            } else if (this.workFlowStepFind == "rework") {
+                this.currentWorkflow.reworkStepOrder = selectedRow[0].stepOrder;
+                this.currentWorkflow.reworkOperationCode = selectedRow[0].operationCode;
+                this.currentWorkflow.reworkStepOrderSub = selectedRow[0].stepOrderSub;
+            }
+            this.workFlowStepFind = "";
+        }
     }
 }
 

@@ -15,8 +15,8 @@
                 <div class="pull-right">
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled"
-                        ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
+                    <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled"
+                        ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button> -->
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')"
                         ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                     <!-- ng-disabled="physical accountability button: !(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" -->
@@ -102,7 +102,7 @@
 </div>
 
 <!-- workflow data modal -->
-<div class="modal fade" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal fade" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -202,7 +202,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- Physical Accountability data modal -->
 <div class="modal fade" id="physicalAccountabilityModal" tabindex="-1" role="dialog" data-backdrop="static"
@@ -373,7 +373,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal fade" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -387,7 +387,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 
 <!-- Tracebility model -->
