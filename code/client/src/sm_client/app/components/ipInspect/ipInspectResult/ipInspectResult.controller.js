@@ -1,4 +1,4 @@
-// LINT_TAG E515197C542B3C1C581A080FC1E015AD5B3ED060A1E5BCD337EFFF0DEF61FEFD
+// LINT_TAG 32B53B9F230B08BE3FCC17B1B4CF6191767F37D05C0A8D285F7DF15E92A983A6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2701,6 +2701,8 @@ class IpInspectResultController extends IpInspectController {
                 angular.element( '#warningMessYesNoUseTraceableBom' ).modal( 'show' );
                 this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
                 return;
+            } else if (this.snPwadmin.promptUserForBom === 'F') {
+                this.tccData.useTraceBom = 'T';
             }
         }
         let self = this;
@@ -2813,10 +2815,10 @@ class IpInspectResultController extends IpInspectController {
             this.skipSerialNUmberValidation = false;
             this.serialNumberValidationFailed = false;
         }
-        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
-            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
-            this.Scope.skipBomUpperLevelValidation = false;
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = false;
         }
     }
 
@@ -2835,10 +2837,10 @@ class IpInspectResultController extends IpInspectController {
             this.tccData.skipSerialNUmberValidation = true;
             this.serialNumberValidationFailed = false;
         }
-        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
-            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
-            this.Scope.skipBomUpperLevelValidation = true;
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = true;
         }
     }
 
