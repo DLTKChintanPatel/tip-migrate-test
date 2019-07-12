@@ -204,7 +204,7 @@
 <!-- Save Modal -->
 <div class="modal fade" id="interfaceProfileModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+    <div class="modal-dialog" style="width: 700;" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].ADD_INTERFACE_PROFILE}}">
@@ -221,13 +221,18 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-3 col-sm-5 col-xs-3">
+                    <div class="col-md-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].INTERFACE_TYPE}}</label>
                     </div>
-                    <div class="col-md-5 col-sm-6">
-                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.geMrpVersions()" n ng-model="vm.queryData.mrpType">
+                    <div class="col-md-5">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.geMrpVersions()" ng-model="vm.queryData.mrpType">
                             <option ng-repeat="select in vm.mrpTypes" value="{{select}}">{{select}}</option>
                         </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" class="btn btn-default" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}">
+                            {{vm.vari[0].DELTEK_WEBSERVICE_CONFIG}}
+                        </button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -286,6 +291,88 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE}}"
                      ng-disabled="vm.screenIsViewOnly" ng-click="vm.softWarningMessageClickYes()">
+                    <div style="width: 35px;">{{vm.vari[0].SAVE}}</div>
+                </button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vm.vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deltek WebService Config Modal -->
+<div class="modal fade" id="deltekWebServiceConfigModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="width: 850px;" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_CONFIGURATION}}">
+                    <div class="fixed-length" style="width: 270px;"><strong>{{vm.vari[0].DELTEK_WEBSERVICE_CONFIGURATION}}</strong></div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10"></div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"
+                            ng-disabled="vm.screenIsViewOnly" ng-click="">
+                            <div style="width: 35px;">{{vm.vari[0].OK}}</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DELTEK_WEBSERVICE_URL}}">{{vm.vari[0].DELTEK_WEBSERVICE_URL}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vm.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" class="btn btn-default" ng-hide="vm.queryData.mrpType != 'DELTEK'" ng-click="vm.deltekWebServiceConfig()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                            {{vm.vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DELTEK_SYSTEM_DB}}">{{vm.vari[0].DELTEK_SYSTEM_DB}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}"><i>{{vm.vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}</i></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" ng-attr-title="{{vm.vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}">{{vm.vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].SAVE}}"
+                     ng-disabled="vm.screenIsViewOnly" ng-click="">
                     <div style="width: 35px;">{{vm.vari[0].SAVE}}</div>
                 </button>
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">

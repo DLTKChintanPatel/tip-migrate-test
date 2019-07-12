@@ -1,4 +1,4 @@
-// LINT_TAG 1020244E63F5228F353733108512725F7C75E3828DED9301F4481436DBF942F7
+// LINT_TAG 1E94B9D92FC09DDC690BCD31DBE9CC63B70CEA080F2BDC3EE88C7415281E6EB6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -299,6 +299,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
+        this.domain.headerData = {};
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 

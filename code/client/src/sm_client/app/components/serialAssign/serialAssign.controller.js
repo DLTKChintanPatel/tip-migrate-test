@@ -1,4 +1,4 @@
-// LINT_TAG 3DBCEEEBFE62B28041657BA045951DA9EA02492F7B170F0C7AEA6DFB3010C11E
+// LINT_TAG 5BE32F762785B1C0BF3FCCF435AAB3572F501B2B6117697F53B4282EEC766220
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1908,30 +1908,30 @@ class SerialAssignController extends ComponentController {
 
     createTCConfig () {
         $log.info( "createTCConfig" );
-        if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
-            let params = {
-                "workOrder":    this.tccData.workOrder,
-                "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.tccData.partNumber
-            };
-            this.serialAssignService.getTraceableBOMUpper( params ).then ( ( data ) => {
-                $log.info( "getTraceableBOMUpper: ", data );
-                if ( data.message ) {
-                    this.warningMessage = this.getVariMessage( data.message );
-                    angular.element( '#snAssignWarnModel' ).modal( 'show' );
-                } else {
-                    if ( data.snBOMUpperList.length > 0 ) {
-                        this.snBOMUpperList = data.snBOMUpperList;
-                        this.bomPartRevExits = true;
-                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    } else {
-                        this.createConfig();
-                    }
-                }
-            } );
-        } else {
-            this.createConfig();
-        }
+        // if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
+        //     let params = {
+        //         "workOrder":    this.tccData.workOrder,
+        //         "businessUnit": this.userData.businessUnit,
+        //         "partNumber":   this.tccData.partNumber
+        //     };
+        //     this.serialAssignService.getTraceableBOMUpper( params ).then ( ( data ) => {
+        //         $log.info( "getTraceableBOMUpper: ", data );
+        //         if ( data.message ) {
+        //             this.warningMessage = this.getVariMessage( data.message );
+        //             angular.element( '#snAssignWarnModel' ).modal( 'show' );
+        //         } else {
+        //             if ( data.snBOMUpperList.length > 0 ) {
+        //                 this.snBOMUpperList = data.snBOMUpperList;
+        //                 this.bomPartRevExits = true;
+        //                 angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+        //             } else {
+        //                 this.createConfig();
+        //             }
+        //         }
+        //     } );
+        // } else {
+        this.createConfig();
+        // }
     }
 
     createConfig ( useTraceableBomConfirmed ) {

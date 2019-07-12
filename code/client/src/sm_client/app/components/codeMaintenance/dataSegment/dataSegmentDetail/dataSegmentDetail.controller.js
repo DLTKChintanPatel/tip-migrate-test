@@ -1,4 +1,4 @@
-// LINT_TAG CFB6AB9EB31B6EEE64354C2E05A537A7D9BE48D2EF7560C634B3A4142749AC93
+// LINT_TAG A8DD535686170E3BD11A4B8054FF457318EDEFFE626EC309A50F1AE2904B8F90
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -240,6 +240,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.dataCaptureLevel = "O";
         this.screenIsViewOnly = false;
         this.newRecord = true;
+        this.dataModified();
     }
 
     dataModified() {
@@ -367,7 +368,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     if (data.element) {
                         this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
                         this.segmentRecord.dateModified = data.element.dateModified;
-                        this.segmentRecord.dateModified = data.element.dateModified;
+                        this.segmentRecord.elementId = data.element.elementId;
                         this.segmentRecord.whoModified = data.element.whoModified;
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
@@ -516,7 +517,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 if (data.element) {
                     this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
                     this.segmentRecord.dateModified = data.element.dateModified;
-                    this.segmentRecord.dateModified = data.element.dateModified;
+                    this.segmentRecord.elementId = data.element.elementId;
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);

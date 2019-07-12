@@ -1,4 +1,4 @@
-// LINT_TAG F63EEBDFF993E5C1AF663CFED6EF711B1C8ED91841001113F50500A0B5CD8B9A
+// LINT_TAG 86E2634E2D68CA5146D46FF9EC26B50163D9FEEB9629859DF1AD89FD97431B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -38,6 +38,7 @@ import customerFindForm from '../common/customerFindForm/customerFindForm';
 import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import partFamilyFindForm from '../common/partFamilyFindForm/partFamilyFindForm';
 import DataSegmentFindForm from './../common/dataSegmentFindForm/dataSegmentFindForm';
+import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import RIInventoryMaster from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster';
 import queryBuilder from './../common/queryBuilder/queryBuilder';
 
@@ -71,6 +72,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     SourceCreate.name,
     InspectionLevelToLotQty.name,
     DataSegmentFindForm.name,
+    OperationFindForm.name,
     RIInventoryMaster.name,
     queryBuilder.name
 ])
@@ -79,12 +81,12 @@ let receivingInspection = angular.module('app.receivinginspection', [
 
         $stateProvider
             .state('app.receivinginspection', {
-                abstract: true,
-                url: '/receivinginspection',
-                template: '<receivinginspection></receivinginspection>'
+                "abstract": true,
+                "url":      '/receivinginspection',
+                "template": '<receivinginspection></receivinginspection>'
             });
     })
-.directive('receivinginspection', receivingInspectionComponent)
-.factory('receivingInspectionDomain', receivingInspectionDomain.factory)
-.factory('receivingInspectionService', receivingInspectionService.factory)
+    .directive('receivinginspection', receivingInspectionComponent)
+    .factory('receivingInspectionDomain', receivingInspectionDomain.factory)
+    .factory('receivingInspectionService', receivingInspectionService.factory);
 export default receivingInspection;

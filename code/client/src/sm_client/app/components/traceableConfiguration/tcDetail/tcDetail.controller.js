@@ -1,4 +1,4 @@
-// LINT_TAG EFE1F03AB585B94BA3E6ED8288AB4D5232E59294E0A69F15C1C4522FE3F6FF8D
+// LINT_TAG 42D1EDF65D88ADB687D53CD52028FCC544B1D4B3A86B2A5206823F0C261AA736
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2278,8 +2278,8 @@ class TcDetailController extends TraceableConfigurationController {
         if (selectedRow && selectedRow.receiverNum) {
             this.newTcRecord.ulReceiverNumber = selectedRow.receiverNum;
             this.newTcRecord.ulPartNumber = selectedRow.partNumber;
-            if (this.domain.snSetup.revFromBomRecv == "T") {
-                this.newTcRecord.ulPartRevision = selectedRow.partRevision;
+            if (this.domain.snSetup.revFromBomRecv == "R") {
+                this.newTcRecord.traceBomPartRev = selectedRow.partRevision;
             }
         }
     }
@@ -2294,8 +2294,8 @@ class TcDetailController extends TraceableConfigurationController {
             this.newTcRecord.workOrder = selectedRow.workOrder;
             this.newTcRecord.ulPartNumber = selectedRow.partNumber;
             this.newTcRecord.quantity = selectedRow.orderQty;
-            if (this.domain.snSetup.revFromBomRecv == "T") {
-                this.newTcRecord.ulPartRevision = selectedRow.partRevision;
+            if (this.domain.snSetup.revFromBomRecv == "R") {
+                this.newTcRecord.traceBomPartRev = selectedRow.partRevision;
             }
         }
         angular.element("#WorkOrderFind").modal("hide");
@@ -2311,8 +2311,8 @@ class TcDetailController extends TraceableConfigurationController {
                 if (data.workOrder) {
                     this.newTcRecord.ulPartNumber = data.workOrder.partNumber;
                     this.newTcRecord.quantity = data.workOrder.orderQty;
-                    if (this.domain.snSetup.revFromBomRecv == "T") {
-                        this.newTcRecord.ulPartRevision = data.workOrder.partRevision;
+                    if (this.domain.snSetup.revFromBomRecv == "R") {
+                        this.newTcRecord.traceBomPartRev = data.workOrder.partRevision;
                     }
                 }
             });
@@ -2361,6 +2361,9 @@ class TcDetailController extends TraceableConfigurationController {
             this.softWarningClickYes2 = this.useTcBom;
             this.softWarningClickNo2 = this.doNotUseTcBom;
             return false;
+        } else if (this.domain.snPwadmin.promptUserForBom === 'F') {
+            this.newTcRecord.useTraceBom = "T";
+            this.isTraceBomConfirmed = true;
         }
         return true;
     }
@@ -2380,9 +2383,6 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     createTcConfigValidate() {
-        if (this.actuallyUseTraceBom) {
-            this.isTraceBomConfirmed = true;
-        }
         if (this.userData.businessUnitObj.workOrderAsLotCode == "T") {
             this.newTcRecord.ulLotCode = angular.copy(this.newTcRecord.workOrder);
         }
@@ -2452,7 +2452,7 @@ class TcDetailController extends TraceableConfigurationController {
             case "YES_NO_NO_TRACEABLE_BOM_FOR_PN":
                 this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%1%", this.newTcRecord.ulPartNumber);
                 this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%2%", this.newTcRecord.workOrder ? this.newTcRecord.workOrder : this.domain.snSetup.substWorkOrder );
-                this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%3%", this.newTcRecord.ulPartRevision ? this.newTcRecord.ulPartRevision : this.domain.snSetup.substPartRev);
+                this.warningMessageYesNo3 = this.warningMessageYesNo3.replace("%3%", this.newTcRecord.traceBomPartRev ? this.newTcRecord.traceBomPartRev : this.domain.snSetup.substPartRev);
                 break;
             default:
                 break;
@@ -2652,7 +2652,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.dataService.getItemMaster(params, true).then(data => {
                 if (!data.data.message && data.data.itemMaster) {
                     this.itemMasterRec = data.data.itemMaster;
-                    this.newTcRecord.ulPartRevision = this.itemMasterRec.partRevision;
+                    this.newTcRecord.traceBomPartRev = this.itemMasterRec.partRevision;
                 }
             });
         }
