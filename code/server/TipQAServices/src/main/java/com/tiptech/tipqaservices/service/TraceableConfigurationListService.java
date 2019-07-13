@@ -1,4 +1,4 @@
-// LINT_TAG 75805EA2E69AF5D5733174D43860AEDEF8695E1BA5ACC29563168E44CF9572BA
+// LINT_TAG EA5689819039C9162C2C0C909C2FA7FF0E77BEF4DF83C091ADA2D955C53436BA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -635,6 +635,10 @@ public class TraceableConfigurationListService {
                 }
             }
             
+            if (!isNull(bomUpperLevel)) {
+                bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
+            }
+            
 //            if(bomUpperLevels.isEmpty()) {
 //                if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && (!requestDTO.isSkipBomUpperLevelValidation())) {
 //                    // return the responseDTO and ask for continue.
@@ -690,7 +694,7 @@ public class TraceableConfigurationListService {
                     snUpperLevelList.add(snUpperLevel);
                 }
             }
-            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), workOrder);
         }
 
         responseDTO.setSnUpperLevelList(snUpperLevelList);
