@@ -1,4 +1,4 @@
-// LINT_TAG 83A71C1EC866BD93AF7C4A89459B530B5D06F9CA857C75D3E97428C99D3EEA7B
+// LINT_TAG 562C22410A21B59DC66C92359545680E43E15F8BEBC0F0A2669595FA74CA1726
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -37,8 +37,9 @@ class TraceableResultController extends RIResultController {
         this.traceGridContainer = this.enums.RI_FAI_COMP_TRACE_GRID_CONTAINER;
         this.assignGridContainer = this.enums.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
 
-        this.getPwadmin(); // Added from IP Inspect Result
         this.getSnSetup(); // Added from IP Inspect Result
+        this.getPwadmin(); // Added from IP Inspect Result
+        this.initGrids(); // Added from IP Inspect Result
 
         let self = this;
         this.getAttachmentSettings();
@@ -161,6 +162,9 @@ class TraceableResultController extends RIResultController {
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -366,32 +370,41 @@ class TraceableResultController extends RIResultController {
         ];
     }
 
+    singleOpAllowed () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        return dataGrid ? dataGrid.getSelectedRowsData().length == 1 : true;
+    }
+
     openTraceable() {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].qtySn;
-        this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
-        this.Timeout(() => {
-            selectedRows[0].action = 'O';
-            dataGrid.selectRows(selectedRows[0], false);
-        }, 0);
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
-        this.domain.setFlagChange(true);
-        dataGrid.repaint();
+        if (selectedRows.length == 1) {
+            let qty = selectedRows[0].qtySn;
+            this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
+            this.Timeout(() => {
+                selectedRows[0].action = 'O';
+                dataGrid.selectRows(selectedRows[0], false);
+            }, 0);
+            this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
+            this.domain.setFlagChange(true);
+            dataGrid.repaint();
+        }
     }
 
     actionOnTraceable(action, varName) {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].qtySn;
-        this.Timeout(() => {
-            selectedRows[0].action = action;
-            dataGrid.selectRows(selectedRows[0], false);
-        }, 0);
-        this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
-        dataGrid.repaint();
-        this.domain.setFlagChange(true);
+        if (selectedRows.length == 1) {
+            let qty = selectedRows[0].qtySn;
+            this.Timeout(() => {
+                selectedRows[0].action = action;
+                dataGrid.selectRows(selectedRows[0], false);
+            }, 0);
+            this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
+            this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
+            dataGrid.repaint();
+            this.domain.setFlagChange(true);
+        }
     }
 
     getMrbSerials () {
@@ -657,7 +670,7 @@ class TraceableResultController extends RIResultController {
             canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
         } else if ( selectedRows.length == 1 ) {
             canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.riPwadmin.allowConfigUpdate === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
+            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
         }
         return canCreate || canUpdate;
     }
@@ -674,7 +687,7 @@ class TraceableResultController extends RIResultController {
     }
 
     isConfigurationRequired () {
-        if ( this.domain.riPwadmin.allowConfigCreate === 'T' ) {
+        if ( this.domain.riPwAdmin.allowConfigCreate === 'T' ) {
             return true;
         } else {
             return false;
@@ -683,16 +696,16 @@ class TraceableResultController extends RIResultController {
 
     navigateToTc ( selectedRow ) {
         let params = {
-            "serialNum":  selectedRow.serialNum,
-            "partNumber": selectedRow.partNumber,
+            "serialNum":  selectedRow.beginningSn,
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin
         };
-        if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
-        } else {
-            this.$state.go( 'app.traceableconfiguration.tcdetail', params );
-        }
+        // if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+        // } else {
+        this.$state.go( 'app.traceableconfiguration.tcdetail', params );
+        // }
     }
 
     clickConfiguration () {
@@ -737,7 +750,7 @@ class TraceableResultController extends RIResultController {
     startCreateConfig () {
         this.tccData = {};
         let selectedRows = this.createConfigRowsData;
-        this.tccData.workOrder = null;
+        this.tccData.workOrder =  this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : 'N/A';
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
         this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
         this.tccData.serialNumberList = [];
@@ -746,7 +759,7 @@ class TraceableResultController extends RIResultController {
             this.tccData.serialNumber = selectedRows[0].beginningSn;
             this.tccData.serialNumberList.push( this.tccData.serialNumber );
             this.lookUpUIElementById.tccSerialNumber.isVisible = true;
-            this.tccData.quantity = selectedRows[0].quantity;
+            this.tccData.quantity = selectedRows[0].qtySn;
         } else if ( selectedRows ) {
             this.tccData.serialNumber = "";
             for ( let key in selectedRows ) {
@@ -791,14 +804,13 @@ class TraceableResultController extends RIResultController {
     retrivePartRev () {
         let params = {
             "loginId":      this.userData.loginId,
-            "workOrder":    null,
+            "workOrder":    this.domain.modifiedRiIdentRec.riRecord.workOrder,
             "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision
-
         };
         return this.traceableResultService.getConfigurationPartRev( params ).then( data =>{
-            this.configurationPartRev = data.partRev;
+            this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
             if ( data.message ) {
                 if ( data.message == "NO_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -881,7 +893,7 @@ class TraceableResultController extends RIResultController {
     createTCConfig () {
         if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
             let params = {
-                "workOrder":    null,
+                "workOrder":    this.tccData.workOrder,
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   this.tccData.partNumber
             };
@@ -974,9 +986,9 @@ class TraceableResultController extends RIResultController {
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 for ( let responseRows in data.assignedSerialNumberList ) {
-                    for ( let rows in self.RITraceableResultData ) {
-                        if ( self.RITraceableResultData[rows].beginningSn === data.assignedSerialNumberList[responseRows].beginningSn ) {
-                            self.RITraceableResultData[rows].configCreated = data.assignedSerialNumberList[responseRows].configCreated;
+                    for ( let rows in self.domain.RITraceableResultData ) {
+                        if ( self.domain.RITraceableResultData[rows].beginningSn === data.assignedSerialNumberList[responseRows].serialNum ) {
+                            self.domain.RITraceableResultData[rows].configCreated = data.assignedSerialNumberList[responseRows].configCreated;
                         }
                     }
                 }
@@ -992,6 +1004,8 @@ class TraceableResultController extends RIResultController {
     partRevFromModal () {
         if ( this.multipleTCBom ) {
             this.startCreateConfig();
+        } else {
+            this.createConfig(true);
         }
     }
 
@@ -1012,11 +1026,11 @@ class TraceableResultController extends RIResultController {
         }
         if ( this.serialNumberValidationFailed ) {
             //Auto select first row with invalid serial number
-            let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+            let dataGrid = getGridInstance( this.RITraceableResultGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
             if ( this.failedSerialList.length > 0 ) {
                 for ( let i = 0; i < selectedRows.length ; i++ ) {
-                    if ( selectedRows[i].beginningSn == this.failedSerialList[0].beginningSn ) {
+                    if ( selectedRows[i].beginningSn == this.failedSerialList[0] ) {
                         dataGrid.selectRows( selectedRows[i], false );
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 32B53B9F230B08BE3FCC17B1B4CF6191767F37D05C0A8D285F7DF15E92A983A6
+// LINT_TAG 4BA9F8685D0678E0249C1CD822BA3860C31C38C87F8C88455BBC1DB7D717AEE8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2807,7 +2807,7 @@ class IpInspectResultController extends IpInspectController {
             let selectedRows = dataGrid.getSelectedRowsData();
             if ( this.failedSerialList.length > 0 ) {
                 for ( let i = 0; i < selectedRows.length ; i++ ) {
-                    if ( selectedRows[i].serialNum == this.failedSerialList[0].serialNum ) {
+                    if ( selectedRows[i].serialNum == this.failedSerialList[0] ) {
                         dataGrid.selectRows( selectedRows[i], false );
                     }
                 }

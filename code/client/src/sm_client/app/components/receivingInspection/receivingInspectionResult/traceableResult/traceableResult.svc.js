@@ -1,4 +1,4 @@
-// LINT_TAG 187E2838711575AB8D40F5205B0AC162A0F3F2E5928744D79558E631D8C5482E
+// LINT_TAG 6F4C1EBE569A5AABD9706F8BB10256E3474AFC269E434DBADED236123FA8EC7B
 'use strict';
 
 class TraceableResultService {
@@ -14,7 +14,7 @@ class TraceableResultService {
         // TODO: update unknown fields with correct data fields
         let columns = [ {
             "alignment": 'center',
-            "dataField": 'unknown',
+            "dataField": 'configCreated',
             "caption":   lang.CONFIGURATION_CREATED
         },
         {
