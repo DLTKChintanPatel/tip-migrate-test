@@ -1,14 +1,14 @@
-// LINT_TAG 65D42328EB2D0DB7E285E5903FDFD16025EA562EB531386D1ADF745AF6A13C9F
+// LINT_TAG BA8526FE680CC57B8D373088C00FEBAA3F4D9299462A9F5EC6120461DA718A4F
 'use strict';
 import $log from 'hlog';
-import CustomerMasterController from '../customerMaster.controller'
+import CustomerMasterController from '../customerMaster.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance } from '../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class CustomerMasterPartNumberController extends CustomerMasterController {
     constructor(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice) {
-        super(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout)
+        super(customerMasterPartNumberService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -38,7 +38,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                 angular.element('#warningMess').modal('show');
             }
         });
- 
+
         $scope.$on('tip:logout', (event) => {
             $log.info("CustomerMasterPartNumber tip:logout");
             this.removeOrAddListeners(false);
@@ -66,15 +66,14 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.partNumberDataEdited = false;
         this.partNumberNewRecord = false;
     }
-    
-    
+
     addPartNumber() {
         this.partNumberDataEdited = true;
         this.partNumberNewRecord = true;
         let params = {
-            businessUnit: this.userData.businessUnit,
-            gCustomerPartsPk: 0
-        }
+            "businessUnit":     this.userData.businessUnit,
+            "gCustomerPartsPk": 0
+        };
         this.partNumberDataObj.push(params);
         this.selectedPartNumberIndex = this.partNumberDataObj.length - 1;
         this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
@@ -102,8 +101,8 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         let data = [];
         let param = {
             "gCustomerPartsPk": 0,
-            "partNumber": this.selectedPartNumber.partNumber ? this.selectedPartNumber.partNumber.toUpperCase() : null,
-            "businessUnit": this.selectedPartNumber.businessUnit
+            "partNumber":       this.selectedPartNumber.partNumber ? this.selectedPartNumber.partNumber.toUpperCase() : null,
+            "businessUnit":     this.selectedPartNumber.businessUnit
         };
         data.push(param);
         this.savePartNumberRel(data);
@@ -116,23 +115,22 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             "gCustomerPartsRel": []
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].partNumber){
+            if (data[i].partNumber) {
                 var exists = false;
                 for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
-    
+
                     if (this.gridDataCopyBeforeInserting[j].partNumber && (this.gridDataCopyBeforeInserting[j].partNumber == data[i].partNumber)) {
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var ContractLocationRel = {
                         "gCustomerPartsPk": 0,
-                        "customerNumber": this.domain.currentSelectedRecord.customerNumber,
-                        "partNumber": data[i].partNumber,
-                        "businessUnit": data[i].businessUnit
+                        "customerNumber":   this.domain.currentSelectedRecord.customerNumber,
+                        "partNumber":       data[i].partNumber,
+                        "businessUnit":     data[i].businessUnit
                     };
                     params.gCustomerPartsRel.push(ContractLocationRel);
                     params.oldRecordKey = this.oldRecord.gCustomerPartsPk ? this.oldRecord.gCustomerPartsPk : 0;
@@ -141,11 +139,10 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                     angular.element('#customerPartRelWarningModal').modal('show');
                     this.setParamOnError();
                 }
-
-            }else{
+            } else {
                 this.warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
                 angular.element('#customerPartRelWarningModal').modal('show');
-                var exists = true;
+                exists = true;
                 this.setParamOnError();
             }
         }
@@ -162,7 +159,6 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                         this.warningMessage = result.data.message;
                         angular.element('#customerPartRelWarningModal').modal('show');
                     }
-                    
                 } else {
                     this.domain.selectedCustomerPartRel =  result.data.customerPartNumberRel;
                     this.partNumberDataObj = this.domain.selectedCustomerPartRel;
@@ -187,8 +183,8 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     deleteRelation() {
         let params = {
             "gcustomerPartsPk": this.selectedPartNumber.gcustomerPartsPk,
-            "customerNumber": this.selectedPartNumber.customerNumber,
-            "businessUnit" : this.selectedPartNumber.businessUnit
+            "customerNumber":   this.selectedPartNumber.customerNumber,
+            "businessUnit":     this.selectedPartNumber.businessUnit
         };
         this.dataService.deleteCustomerPartRel(params).then(data => {
             if (data.data.message) {
@@ -222,12 +218,12 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": !self.domain.viewOnly,
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);   
+            superOnContentReady(e);
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(self.gridListContainer);
             let lastSelectedRow = self.selectedPartNumber;
@@ -240,7 +236,6 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -252,7 +247,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
 
         gridConfig.onCellClick = (e) => {
 
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -260,7 +255,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                 e.cancel = true;
             } else if (e.data.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
-            } else if(!self.partNumberDataEdited){
+            } else if (!self.partNumberDataEdited) {
                 self.selectedPartNumber = e.data;
                 self.oldRecord.gcustomerPartsPk = e.data.gcustomerPartsPk;
                 self.gridDataCopyBeforeInserting = angular.copy(self.partNumberDataObj);
@@ -283,13 +278,13 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if(options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.lookupPartNumber(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.validationRules = [
                         {
-                            type: "required"
+                            "type": "required"
                         },
                     ];
                 }
@@ -314,25 +309,40 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     getListGridColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption": lang.PART_NUMBER
+                "caption":   lang.PART_NUMBER,
+                "cssClass":  'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'partDesc',
-                "caption": lang.PART_DESCRIPTION,
+                "alignment":    'center',
+                "dataField":    'partDesc',
+                "caption":      lang.PART_DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly' 
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'pTraceBySerialNumber',
+                "caption":      lang.TRACE_BY_SERIAL_NUMBER,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'autoAssignSerial',
+                "caption":      lang.AUTO_ASSIGN_CUST_SN,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
-        ]
+        ];
         return columns;
     }
 
@@ -349,7 +359,6 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             this.selectedPartNumberIndex++;
             this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
         }
-
     }
 
     firstRecord() {
@@ -357,7 +366,6 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             this.selectedPartNumberIndex = 0;
             this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
         }
-
     }
 
     lastRecord() {
@@ -405,8 +413,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         return result;
     }
 
-    
-    setParamOnError(){
+    setParamOnError() {
         this.partNumberDataEdited = true;
         this.relationNewRecord = true;
     }
@@ -415,7 +422,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     lookupPartNumber(rowIndex) {
         $log.info("lookupPartNumber");
         angular.element('#partNumberQuery').modal('show');
-        openPartNumberFindForm(this, true)
+        openPartNumberFindForm(this, true);
     }
     partNumberFindFormGridClickOK(rows) {
         angular.element('#partNumberQuery').modal('hide');
@@ -423,11 +430,10 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     }
     // Find FormEnd
 
-    changeSelectedRow(){
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRows(this.selectedPartNumber, false);
     }
-
 }
 
 export default CustomerMasterPartNumberController;

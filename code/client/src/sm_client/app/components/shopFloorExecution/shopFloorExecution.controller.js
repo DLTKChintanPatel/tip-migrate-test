@@ -2360,12 +2360,12 @@ class ShopFloorExecutionController extends ComponentController {
                 "caption":   lang.OPERATION_CODE,
                 "visible":   false
             },
-            {
-                "alignment": 'center',
-                "dataField": 'altOperation',
-                "caption":   lang.OPERATION_METHOD,
-                "visible":   false
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'altOperation',
+            //     "caption":   lang.OPERATION_METHOD,
+            //     "visible":   false
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
