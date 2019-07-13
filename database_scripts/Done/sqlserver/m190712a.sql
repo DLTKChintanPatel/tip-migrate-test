@@ -11,5 +11,6 @@
 */
 
 alter table INT_SN_TRANS_TMP add SN_TRANS_TMP_ID numeric(10,0) identity(1,1) not null;
+alter table INT_SN_TRANS_TMP add constraint INT_SN_TRANS_TMP_PK Primary Key(SN_TRANS_TMP_ID);
 
-
+Insert Into SQL_UPDATE values ('m190712a', '7.10.10', GETDATE(), GETDATE());
