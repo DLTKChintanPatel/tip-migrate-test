@@ -1,4 +1,4 @@
-// LINT_TAG 53BA67CDC64051859452957774DA31764A8DB91323BD1BB3E6B258E096BC385A
+// LINT_TAG EEB0D96EA500412064750E7A7D6CD356A319896EC1FA917A616AD6FA099A92E2
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -73,7 +73,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.planApprovalStatus  = this.domain.currentSelectedRecord.planApprovalStatus;
             this.planApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
             this.viewOnly = this.domain.isScreenReadOnly;
-            this.dateCompleted = new Date(this.parentObject.dateModified);
+            this.dateCompleted = angular.copy(this.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModified));
             this.commentsAttachSettings = {
                 "isViewOnly":          true,
                 "moduleType":          'G',

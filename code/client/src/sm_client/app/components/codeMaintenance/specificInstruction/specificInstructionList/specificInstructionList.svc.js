@@ -1,4 +1,4 @@
-// LINT_TAG 5DA177922E87617AAA7A335C7CD6E8BFC3C63D11E4C53A3ACDD434175BF6D4D
+// LINT_TAG C70F185E2A2615DFF70AA26F4E2501458B5DB33781AE75229EAF72E602681505
 'use strict';
 import $log from 'hlog';
 
@@ -64,6 +64,7 @@ class SpecificInstructionListService {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
+                "format":    'MM/dd/yyyy hh:mm',
                 "caption":   lang.DATE_REVISED
             },
             {

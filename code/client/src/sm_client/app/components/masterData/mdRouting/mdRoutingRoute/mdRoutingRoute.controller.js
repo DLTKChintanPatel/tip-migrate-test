@@ -1,4 +1,4 @@
-// LINT_TAG 5D28A78853CDB320C1AE188418AF17FC52BE3F91CB235AFD346BEEC3A45BDDD4
+// LINT_TAG 5F2276F1532832945AA511A743A7450455188C21C236FC5D543B664D60A44114
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -16,6 +16,7 @@ class mdRoutingRouteController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         if ( this.domain.routingData ) {
             this.routeCode = this.domain.routingData.routeCode;
+            this.routeCode.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
         } else {
             this.routeCode = [];
         }
@@ -29,6 +30,7 @@ class mdRoutingRouteController extends mdRoutingController {
         var self = this;
         $scope.$on( 'ROUTING_CHANGED', function ( event, arg ) {
             self.routeCode = self.domain.routingData.routeCode;
+            self.routeCode.dateModified = self.dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
         } );
 
         $scope.$on( 'ROUTING_CREATE', function ( event, arg ) {
