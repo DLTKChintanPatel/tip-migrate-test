@@ -1,4 +1,4 @@
-// LINT_TAG AD4BADD2DAE7456B8AB8D6D7FF47C55EE4327943504ABB6F85A14E23966DC6CA
+// LINT_TAG 77A96ADFD30849DF90ABD551D779E4AE12EFA949ABD6A01A4A4DA339482EAAAD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,6 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
@@ -21,8 +23,8 @@ public class GRouteCode  extends DomainBase {
      private long routeRev;
      private String RStatus;
      private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String businessUnit;
      private Long ncsn;
