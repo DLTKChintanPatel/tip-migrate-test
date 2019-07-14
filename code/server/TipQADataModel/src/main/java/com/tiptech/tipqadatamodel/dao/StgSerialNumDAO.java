@@ -1,4 +1,4 @@
-// LINT_TAG C4D5C7E6F9677C4C015EA91991F0A368611B5F4343A57CDEB27C2794BCC05BE5
+// LINT_TAG D853209DAAD596CFE26F26EAA57E7C1CAB533FD72A10C8BD938B4F5064CE99FE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -42,7 +42,7 @@ public class StgSerialNumDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-//            validateSerialNum(serialNum,logId,agentInfo); @TODO
+            validateSerialNum(serialNum,logId,agentInfo);
             if (serialNum.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -73,10 +73,11 @@ public class StgSerialNumDAO {
         return response;
     }
 
-    public List<StgSerialNum> getSerialNumList(String businessUnit) {
+    public List<StgSerialNum> getSerialNumList(String receiverNum ,String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgSerialNum.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
@@ -116,5 +117,22 @@ public class StgSerialNumDAO {
             cr.add(Restrictions.eq("hostOrderNumber", stgSerialNum.getHostOrderNumber()));
         }
         return  (RiTransact) cr.uniqueResult();
+    }
+
+    private void validateSerialNum(StgSerialNum serialNum, long logId, AgentInfoDTO agentInfo ) throws IOException, SQLException {
+        serialNum.setReceiverNum(serialNum.validate("RECEIVER_NUM", serialNum.getReceiverNum(), 50, true, logId, agentInfo, agentLog));
+        serialNum.setBusinessUnit(serialNum.validate("BUSINESS_UNIT", serialNum.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        serialNum.setSerialNumber(serialNum.validate("SERIAL_NUMBER", serialNum.getSerialNumber(), 40, false, logId, agentInfo, agentLog));
+        serialNum.setrStatus(serialNum.validate("R_STATUS", serialNum.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        serialNum.setDateCode(serialNum.validate("DATE_CODE", serialNum.getDateCode(), 20, false, logId, agentInfo, agentLog));
+        serialNum.setLotCode(serialNum.validate("LOT_CODE", serialNum.getLotCode(), 50, false, logId, agentInfo, agentLog));
+        serialNum.setTransType(serialNum.validate("TRANS_TYPE", serialNum.getTransType(), 1, false, logId, agentInfo, agentLog));
+        serialNum.setHeatCode(serialNum.validate("HEAT_CODE", serialNum.getHeatCode(), 20, false, logId, agentInfo, agentLog));
+        serialNum.setSystemLot(serialNum.validate("SYSTEM_LOT", serialNum.getSystemLot(), 30, false, logId, agentInfo, agentLog));
+        serialNum.setManufacturer(serialNum.validate("MANUFACTURER", serialNum.getManufacturer(), 25, false, logId, agentInfo, agentLog));
+        serialNum.setHostMrpType(serialNum.validate("HOST_MRP_TYPE", serialNum.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
+        serialNum.setHostOrganization(serialNum.validate("HOST_ORGANIZATION", serialNum.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
+        serialNum.setAction(serialNum.validate("ACTION", serialNum.getAction(), 1, false, logId, agentInfo, agentLog));
+        serialNum.setHostOrderNumber(serialNum.validate("HOST_ORDER_NUMBER", serialNum.getHostOrderNumber(), 50, false, logId, agentInfo, agentLog));
     }
 }

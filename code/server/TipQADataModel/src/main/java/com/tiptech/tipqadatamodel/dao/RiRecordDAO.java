@@ -1,4 +1,4 @@
-// LINT_TAG 8D385A502FD14C44D2E6C9170F29CCFAC7AA23C84AF9DCEE758E976F337CB57B
+// LINT_TAG EBC651E4D86B83C2C7A0BE53E62FFBC414C91457198FBC370A9079D8ADFDFD8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -671,12 +671,12 @@ public class RiRecordDAO extends BaseDAO{
         return (List<RiRecord>) cr.list();
     }
 
-    public RiRecord getRiRecordByReceiverNum(String receiverNum, String businessUnit, String hostOrganization) {
+    public RiRecord getRiRecordByReceiverNum(String receiverNum, String businessUnit, String hostOrderNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!Objects.isNull(hostOrganization)) {
-            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        if(!Objects.isNull(hostOrderNumber)) {
+            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
         }
         cr.add(Restrictions.eq("receiverNum", receiverNum));
         return (RiRecord) cr.uniqueResult();

@@ -1,4 +1,4 @@
-// LINT_TAG 2976DCF0DD9F9B94B4BDD55E73DEA1CF3B52213EAE66EC02DFF2D3FF9E0D046B
+// LINT_TAG 31E220D0074AC1F1111B9CC94CB81B6BDB51859FBBF85C2F610DD0325CB8D275
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -17,6 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 @Repository(value = "StgLocationCodesDAO")
@@ -36,7 +38,7 @@ public class StgLocationCodesDAO {
 
         Session session = sessionFactory.openSession();
         try {
-//            validateLocationCode(locationCodes,logId,agentInfo)  //TODO
+            validateLocationCode(locationCodes,logId,agentInfo);
             if(locationCodes.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -84,6 +86,17 @@ public class StgLocationCodesDAO {
         Criteria cr = session.createCriteria(StgLocationCodes.class);
         cr.add(Restrictions.eq("locationId",locationId));
         return  (StgLocationCodes) cr.uniqueResult();
+    }
+
+    private void validateLocationCode(StgLocationCodes locationCodes, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        locationCodes.setBusinessUnit(locationCodes.validate("BUSINESS_UNIT", locationCodes.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        locationCodes.setLocationCode(locationCodes.validate("LOCATION_CODE", locationCodes.getLocationCode(), 60, true, logId, agentInfo, agentLog));
+        locationCodes.setLocationCodeDesc(locationCodes.validate("LOCATION_CODE_DESC", locationCodes.getLocationCodeDesc(), 120, false, logId, agentInfo, agentLog));
+        locationCodes.setrStatus(locationCodes.validate("R_STATUS", locationCodes.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        locationCodes.setTransType(locationCodes.validate("TRANS_TYPE", locationCodes.getTransType(), 1, true, logId, agentInfo, agentLog));
+        locationCodes.setAppliesToRi(locationCodes.validate("APPLIES_TO_RI", locationCodes.getAppliesToRi(), 1, true, logId, agentInfo, agentLog));
+        locationCodes.setHostMrpType(locationCodes.validate("HOST_MRP_TYPE", locationCodes.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
+        locationCodes.setHostOrganization(locationCodes.validate("HOST_ORGANIZATION", locationCodes.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
 
 }

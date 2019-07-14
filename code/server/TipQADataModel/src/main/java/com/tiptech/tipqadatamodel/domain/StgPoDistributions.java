@@ -1,7 +1,8 @@
-// LINT_TAG FC323BC0C75F1CECBE679360D09E1C4D15E781FF523BD27921310E5FE37FCEC7
+// LINT_TAG 1D1EE123D1CFAE0644F382F15D29688F245221DAAEA09FF275DBFEB9ED361A4B
 
 package com.tiptech.tipqadatamodel.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class StgPoDistributions extends StgBase{
@@ -13,7 +14,7 @@ public class StgPoDistributions extends StgBase{
     private Long taskId;
     private String poNumber;
     private Long poLine;
-    private long quantityOrdered;
+    private BigDecimal quantityOrdered;
     private Date hostLastImportDate;
     private String hostOrganization;
 
@@ -82,11 +83,11 @@ public class StgPoDistributions extends StgBase{
         this.poLine = poLine;
     }
 
-    public long getQuantityOrdered() {
+    public BigDecimal getQuantityOrdered() {
         return quantityOrdered;
     }
 
-    public void setQuantityOrdered(long quantityOrdered) {
+    public void setQuantityOrdered(BigDecimal quantityOrdered) {
         this.quantityOrdered = quantityOrdered;
     }
 

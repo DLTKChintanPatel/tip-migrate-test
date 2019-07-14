@@ -1,4 +1,4 @@
-// LINT_TAG 15E4CBD07C36CA7B7ABF7B9BEB1E4F695E66CF56EF45991C2F5B16AA1A2F4B4
+// LINT_TAG 728358DF01B35FEC5A586D1A563BFC7FCA5295D6BE16E5EBC83A35C35BAD900F
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -18,6 +18,7 @@ public class StgSerialNum extends StgMasterBase {
     private Date shelfLifeExpire;
     private String action;
     private String hostOrderNumber;
+    private String traceCode;
 
     public String getAction() {
         return action;
@@ -113,5 +114,13 @@ public class StgSerialNum extends StgMasterBase {
 
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
+    }
+
+    public String getTraceCode() {
+        return traceCode;
+    }
+
+    public void setTraceCode(String traceCode) {
+        this.traceCode = traceCode;
     }
 }

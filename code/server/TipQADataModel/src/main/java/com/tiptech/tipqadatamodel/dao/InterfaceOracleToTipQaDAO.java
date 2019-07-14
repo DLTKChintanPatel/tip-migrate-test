@@ -1,4 +1,4 @@
-// LINT_TAG 970FAE68C04817DF70CCA7A1E8A5FAAC9BCF30E309A20A433C619B0E77C5F222
+// LINT_TAG 46BC205E6775EE139BEA437EAB38C810E149218F864E1ABBB41C892AAEC91B7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2327,8 +2327,8 @@ public class InterfaceOracleToTipQaDAO {
         if(!isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
         }
-        //@TODO REMOVE THis
-        //sql.append(" and ROWNUM <= 10");
+//        //@TODO REMOVE THis
+        sql.append("  and TRANSACTION_TYPE = 'RECEIVE' and ROWNUM <=20 ");
 
         Date hostRecordDate = null;
         Date currentDate = null;
@@ -2379,11 +2379,15 @@ public class InterfaceOracleToTipQaDAO {
                     } else {
                         salesOrderIndex = 0;
                     }
+                    BigDecimal parentTransactionId = (BigDecimal) queryResult[9-salesOrderIndex];
+                    stgReceiver.setParentTransactionId(isNull(parentTransactionId) ? null :  parentTransactionId.toString());
                     stgReceiver.setReceiverNum(receiverNum);
                     BigDecimal hostOrderNumber = (BigDecimal) queryResult[8 - salesOrderIndex];
                     stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
+
+                    String hostOrganizationID =  queryResult[12 - salesOrderIndex].toString();
                     logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum()));
-                    String hostOrganizationID = (String) queryResult[12 - salesOrderIndex];
+                   
                     stgReceiver.setHostOrganization(hostOrganizationID);
 
                     String location = null;
@@ -2410,6 +2414,7 @@ public class InterfaceOracleToTipQaDAO {
                         logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
                                 "Receiver came with NULL Part Number, replaced with "+partNumber));
                     }
+                    stgReceiver.setPartNumber(partNumber);
                     String commRefNum = null;
                     if("RECEIVE".equals(transactionType)) {
                         BigDecimal categoryId = (BigDecimal) queryResult[18-salesOrderIndex];
@@ -2432,7 +2437,7 @@ public class InterfaceOracleToTipQaDAO {
                         StringBuilder customerSql = new StringBuilder(1024);
                         customerSql.append("select PROJECT_ID as projId, CUSTOMER_NUMBER as custNum, TASK_ID as taskId, ");
                         customerSql.append("(select count(distinct PROJECT_ID) from TIPQA_PROJECT_V where TRANSACTION_ID = tpv.Transaction_id) as ProjCount ");
-                        customerSql.append("from TIPQA_PROJECT_V tpv where TRANSACTION_ID = :hostOrderNumber");
+                        customerSql.append("from TIPQA_RI_PROJECT_V  tpv where TRANSACTION_ID = :hostOrderNumber");
                         SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
                         customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
                         List<Object[]> projCustQry = customerQuery.list();
@@ -2464,6 +2469,7 @@ public class InterfaceOracleToTipQaDAO {
                     }
 
                     stgReceiver.setDateRec((Date) queryResult[10-salesOrderIndex]);
+                    stgReceiver.setTransactionType((String) queryResult[11-salesOrderIndex]);
                     if(isSalesOrder) {
                         salesOrderIndex = 2;
                     }
@@ -2473,7 +2479,14 @@ public class InterfaceOracleToTipQaDAO {
 
                     stgReceiver.setProject(wdsProject);
                     stgReceiver.setCustomerNumber(customerNumber);
-                    stgReceiver.setSupplier((String)queryResult[24-salesOrderIndex]);
+                    if(isSalesOrder) {
+                        BigDecimal supplier = (BigDecimal) queryResult[22];
+                        stgReceiver.setSupplier(isNull(supplier) ? null : supplier.toString());
+                    } else{
+                        stgReceiver.setSupplier((String)queryResult[24]);
+                    }
+
+
                     stgReceiver.setSiteCode((String) queryResult[25-salesOrderIndex]);
                     stgReceiver.setLotQty(lotQty);
 
@@ -2486,12 +2499,15 @@ public class InterfaceOracleToTipQaDAO {
                     if(BigDecimal.ZERO.compareTo(lotQty)==0) {
                         stgReceiver.setrStatus("I");
                     }
-                    stgReceiver.setTransactionType("A");
+
                     stgReceiver.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgReceiver.setHostLastImportDate(dateUtils.getDateTime());
                     stgReceiver.setHostLastModifiedDate(hostRecordDate);
                     stgReceiver.setHostOrganization(hostOrganizationID);
                     stgReceiver.setHostMrpType(agentInfo.getMrpType());
+                    stgReceiver.setAttachmentGrp(0);
+                    stgReceiver.setAttachmentOnlyUpdate("F");
+                    stgReceiver.setTransType("A");
                     response = stgReceiverDAO.saveReceiver(stgReceiver,true,logId, agentInfo, logs);
                     if(hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
@@ -2501,6 +2517,9 @@ public class InterfaceOracleToTipQaDAO {
                         if( !isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
                             processSubAgentPoDistribution(stgReceiver, agentInfo, sessionFactoryORA, logId);
                         }
+                    }
+                    if(hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
                     }
                 }
             } finally {
@@ -2530,7 +2549,7 @@ public class InterfaceOracleToTipQaDAO {
             sql.append("select * from ");
             sql.append(viewName);
             sql.append(" where upper(HOST_ORDER_NUMBER) = :hostOrderNumber ");
-            sql.append("and ORGANIZATION_CODE =:hostOrganization");
+            sql.append("and ORGANIZATION_CODE = :hostOrganization");
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("hostOrderNumber", receiver.getHostOrderNumber());
             query.setParameter("hostOrganization", receiver.getHostOrganization());
@@ -2542,15 +2561,16 @@ public class InterfaceOracleToTipQaDAO {
                     String lotNum = null;
                     String hostOrderNumber = null;
                     Date  hostlastImportDate =null;
+                    hostOrderNumber = queryResult[3].toString();
                     if(isSalesOrder) {
                         serialNumber = (String) queryResult[7];
                         lotNum = (String) queryResult[6];
-                        hostOrderNumber = (String)queryResult[3];
+
                         hostlastImportDate = (Date) queryResult[4];
                     } else{
                         serialNumber = (String) queryResult[5];
                         lotNum = (String) queryResult[4];
-                        hostOrderNumber = (String)queryResult[3];
+
                         hostlastImportDate = (Date) queryResult[0];
                     }
 
@@ -2578,11 +2598,12 @@ public class InterfaceOracleToTipQaDAO {
                     stgSerialNumDAO.saveSerialNum(serialNum, true, logId, agentInfo, logs);
                 }
             }
-            if( !agentOptions.activateRISerials || hostSerialNumbers.size() == 0 && !isNull(receiver.getLotNumber()) ) {
+            if( (!isNull(agentOptions.activateRISerials) && !agentOptions.activateRISerials )
+                    || hostSerialNumbers.size() == 0 && !isNull(receiver.getLotNumber()) ) {
                 StgSerialNum serialNum = new StgSerialNum();
                 serialNum.setReceiverNum(receiver.getReceiverNum());
                 serialNum.setQuantity(receiver.getLotQty());
-                serialNum.setHostLastImportDate(dateUtils.getDateTime());
+                serialNum.setHostLastImportDate(receiver.getHostLastImportDate());
                 serialNum.setHostOrganization(receiver.getHostOrganization());
                 serialNum.setHostMrpType(receiver.getHostMrpType());
                 serialNum.setrStatus("A");
@@ -2616,7 +2637,7 @@ public class InterfaceOracleToTipQaDAO {
         Session session = sessionFactoryORA.openSession();
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select R.HOST_ORDER_NUMBER, R.RECEIPT_NUM, R.RECEIVER_NUM, R.ORDER_NUMBER, ");
-        sql.append("R.RELEASE_NUM, R.ORDER_LINE, R.SHIPMENT_NUM, PD.* ");
+        sql.append("R.RELEASE_NUM AS RNUM, R.ORDER_LINE, R.SHIPMENT_NUM AS SNUM, PD.* ");
         sql.append("from TIPQA_PO_DISTRIBUTIONS_V PD, TIPQA_RECEIVER_V R ");
         sql.append("where PD.ORGANIZATION_ID  = R.ORGANIZATION_ID ");
         sql.append("and PD.po_number = r.order_number ");
@@ -2632,8 +2653,8 @@ public class InterfaceOracleToTipQaDAO {
                 stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
                 Date hostRecordDate  =  (Date) queryResult[7];
                 stgPoDistribution.setHostLastImportDate(hostRecordDate);
-                BigDecimal hostOragnization = (BigDecimal) queryResult[8];
-                stgPoDistribution.setHostOrganization(hostOragnization.toString());
+                BigDecimal hostOrganization = (BigDecimal) queryResult[8];
+                stgPoDistribution.setHostOrganization(hostOrganization.toString());
                 BigDecimal poDistributionId = (BigDecimal) queryResult[24];
                 stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
                 BigDecimal poLine = (BigDecimal) queryResult[11];
@@ -2643,7 +2664,7 @@ public class InterfaceOracleToTipQaDAO {
                 BigDecimal projectId = (BigDecimal) queryResult[20];
                 stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
                 BigDecimal quantityOrdered = (BigDecimal) queryResult[15];
-                stgPoDistribution.setQuantityOrdered(quantityOrdered.longValue());
+                stgPoDistribution.setQuantityOrdered(quantityOrdered);
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
                 stgPoDistribution.setReceiverNum((String) queryResult[2]);

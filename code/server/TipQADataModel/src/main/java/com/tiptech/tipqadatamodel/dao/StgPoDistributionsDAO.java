@@ -1,4 +1,4 @@
-// LINT_TAG BA43D0A9C555F0F5691FB0D29B725EF512CD48F9A7429240B9CC7766BD2D273C
+// LINT_TAG D4D576633DBF5580CE9E67596B4E0EF8CB64D71FE9C158F3FFBDE7F681C5478C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
@@ -38,7 +38,7 @@ public class StgPoDistributionsDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-//            validatePoDistribution(poDistributions,logId,agentInfo) @TODO
+            validatePoDistribution(poDistributions,logId,agentInfo);
             if (poDistributions.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -80,4 +80,15 @@ public class StgPoDistributionsDAO {
         cr.add(Restrictions.in("transType", transType));
         return (StgPoDistributions) cr.uniqueResult();
     }
+
+    private void validatePoDistribution(StgPoDistributions poDistributions, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
+        poDistributions.setBusinessUnit(poDistributions.validate("BUSINESS_UNIT", poDistributions.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
+        poDistributions.setReceiverNum(poDistributions.validate("RECEIVER_NUM", poDistributions.getReceiverNum(), 50, true, logId, agentInfo, agentLog));
+        poDistributions.setProject(poDistributions.validate("PROJECT", poDistributions.getProject(), 50, true, logId, agentInfo, agentLog));
+        poDistributions.setPoNumber(poDistributions.validate("PO_NUMBER", poDistributions.getPoNumber(), 20, false, logId, agentInfo, agentLog));
+        poDistributions.setHostOrganization(poDistributions.validate("HOST_ORGANIZATION", poDistributions.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
+        poDistributions.setrStatus(poDistributions.validate("R_STATUS", poDistributions.getrStatus(), 1, true, logId, agentInfo, agentLog));
+        poDistributions.setTransType(poDistributions.validate("TRANS_TYPE", poDistributions.getTransType(), 1, true, logId, agentInfo, agentLog));
+    }
+
 }

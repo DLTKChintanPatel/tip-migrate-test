@@ -1,4 +1,4 @@
-// LINT_TAG 4B2B5319A2042902A59CCC2F4BF16F05C6F77AF78E7911053B96EEF583C57C60
+// LINT_TAG 41DEEBD9AB56111FD17699F0EBBBD306F08D351EFF42BBA96FB9A8F9B44628BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -483,7 +483,6 @@ public class GCommCodeDAO {
             }
 
             tx.commit();
-            session.close();
             response = true;
         } catch (Exception e) {
             if (tx != null) {
@@ -491,6 +490,8 @@ public class GCommCodeDAO {
             }
             session.close();
             throw e;
+        } finally {
+            session.close();
         }
         return response;
     }
