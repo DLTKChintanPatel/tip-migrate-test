@@ -1,4 +1,4 @@
-// LINT_TAG C32845348491EA1CA5CFDFCF4237DFFC38661385EA8E8DE55261B5B3BFD42F7E
+// LINT_TAG 13CE4B26BC53F0BB7CBA64CDD9563B911CCDE1BC127F858904127A13F3D11EB7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7550,6 +7550,10 @@ class DataService {
 
     getWorkOrderOperationStepsListFindForm(params) {
         return this.doPut('wo/getMatchingWorkOrderOperationStepsRecord', params);
+    }
+
+    getAgentInfo(params) {
+        return this.doPut("interface/getAgentInfo", params);
     }
 
     saveAgentsInfo(params) {

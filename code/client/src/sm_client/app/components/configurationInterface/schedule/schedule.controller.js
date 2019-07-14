@@ -1,4 +1,4 @@
-// LINT_TAG D899B48F141F354C74994AE58B0138B6F801AC9D2A52E3EB2805DEA95BFC004D
+// LINT_TAG 62B0A9DF8A1DACFBB7F3FDA927C15CDFC2A0C53140A43A8D74BCB2E5B5571D7
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -183,6 +183,23 @@ class scheduleController extends configurationInterface {
             }
             console.log(JSON.stringify(data.data.agentInfoList));
         });
+    }
+
+    refreshDataFields() {
+        let params = {
+            "agentStatusPk": this.queryData.agentStatusPk,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.dataService.getAgentInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    lodash.merge(this.queryData, data.agentInfoList[0]);
+                    this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                }
+            });
     }
 }
 
