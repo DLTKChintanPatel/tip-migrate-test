@@ -1,4 +1,4 @@
-// LINT_TAG 4DC04C52C0289755E94E1900CEA8E1150984DD5C3E8F5E2590D422790B32EBD3
+// LINT_TAG 4D755790CF53F3D9BDA68C46152154D0DA95BFE183A26BD5DEFC37B4E4FF50B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -50,7 +51,7 @@ public class StgWoPickListDAO {
         return response;
     }
     
-    public Boolean saveWoPickList(StgWoPickList stgWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean saveWoPickList(StgWoPickList stgWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
         
@@ -69,15 +70,15 @@ public class StgWoPickListDAO {
                 }
 
                 tx.commit();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                        "Saved work order: " + stgWoPickList.getWorkOrder());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                        "Saved work order: " + stgWoPickList.getWorkOrder()));
             }
             response = true;
         } 
         catch (Exception e) {
             stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved Work order: " + stgWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                    "Saved work order: " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
@@ -220,7 +221,7 @@ public class StgWoPickListDAO {
         return woPickList;
     }
     
-    public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo) throws Exception{
+    public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
         
@@ -238,15 +239,15 @@ public class StgWoPickListDAO {
             }
 
             tx.commit();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, 
-                    "Saved work order: " + gWoPickList.getWorkOrder());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
+                    "Saved work order: " + gWoPickList.getWorkOrder()));
             
             response = true;
         } 
         catch (Exception e) {
 //            stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage());
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage()));
             if (tx != null) {
                 tx.rollback();
             }
