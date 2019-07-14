@@ -1,4 +1,4 @@
-// LINT_TAG EA71B15417F2BC3C55AB46B409C18DA94DA8663BCDCC9B8F9545540711985BDB
+// LINT_TAG 958E19DBCF6263DC22737622F7D2967715729543678939261378B46E5778B51E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,7 @@ public class StgWoCustomerDAO {
         Boolean response = false;
         Transaction tx = null;
         
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         try {
             validateWoCustomer(stgWoCustomer, logId, agentInfo);
             if (stgWoCustomer.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {

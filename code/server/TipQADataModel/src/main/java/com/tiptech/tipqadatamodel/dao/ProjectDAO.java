@@ -1,4 +1,4 @@
-// LINT_TAG EC46D07373BB8BE528F3A483347591044BD1AA51B3667AD2C73537DA5673359A
+// LINT_TAG D4CDF83541A0FA1C40AADA2D545484C5EC9DB50D093EFECEABF8331BD5D59CE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,9 @@ public class ProjectDAO extends BaseDAO {
             session.close();
             throw e;
         }
+        finally{
+             session.close();
+        }
         return response;
     }
    
@@ -76,6 +79,9 @@ public class ProjectDAO extends BaseDAO {
             }
             session.close();
             throw e;
+        }
+        finally{
+            session.close();
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG DD28C673E4FE1AD0F045523B60E6EB42A733C3EF079B8C74D70F0CB90E5FF5BE
+// LINT_TAG F724DB4A73F93BC3081456DD0969DFCBDC43967F234105FD78BF2D886F94F6E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,18 +10,16 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.List;
+import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Property;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -77,20 +75,33 @@ public class StgWorkOrderOperationStepsDAO {
     public GWorkOrderOperationSteps getGWoOperationSteps(String workOrder, Long stepOrder, String hostOrganization, Long stepOrderSub, Long hostItemid, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         
-        DetachedCriteria maxSn = DetachedCriteria.forClass(GWorkOrderOperationSteps.class);
-        maxSn.setProjection(Projections.max("stepSn"));
+        //DetachedCriteria maxSn = DetachedCriteria.forClass(GWorkOrderOperationSteps.class);
+        //maxSn.setProjection(Projections.max("stepSn"));
         
         Criteria cr = session.createCriteria(GWorkOrderOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("stepOrder", stepOrder));
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
         cr.add(Restrictions.eq("hostOrganization", hostOrganization));
         cr.add(Restrictions.eq("hostItemid", hostItemid));
-        cr.add(Property.forName("stepSn").eq(maxSn));
+        //cr.add(Property.forName("stepSn").eq(maxSn));
+        
+        cr.addOrder(Order.desc("stepSn"));
+        cr.setMaxResults(1);
         
         GWorkOrderOperationSteps response = (GWorkOrderOperationSteps) cr.uniqueResult();
+        if (Objects.isNull(response)) {
+            response = new GWorkOrderOperationSteps();
+            response.setBusinessUnit(businessUnit);
+            response.setRStatus("A");
+            response.setWorkOrder(workOrder);
+            response.setStepOrder(stepOrder);
+            response.setStepOrderSub(stepOrderSub);
+            response.setHostOrganization(hostOrganization);
+            response.setHostItemid(hostItemid);
+        }
         return response;
     }
     

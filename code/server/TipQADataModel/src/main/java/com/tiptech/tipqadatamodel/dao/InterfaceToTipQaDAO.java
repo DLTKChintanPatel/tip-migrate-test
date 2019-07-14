@@ -1,4 +1,4 @@
-// LINT_TAG 4B67871CDD539BD1086FCDD9FA9ECD777DB9CAAAB64A72D169A8D031B0055461
+// LINT_TAG A71465CDFF3239A51C808E2DCC31A2AB1AE7817AF3E96CAD032130217F6A065E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1190,17 +1190,17 @@ public class InterfaceToTipQaDAO {
                     Boolean saveResult = true;
                     GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
                     
-                    Boolean newRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
+                    Boolean newHeaderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
                     
                     if ("A".equals(gWorkOrder.getRStatus())) {
                         
-                        if ("D".equals(stgWorkOrderRouteHeader.getTransType()) && !newRecord) {
+                        if ("D".equals(stgWorkOrderRouteHeader.getTransType()) && !newHeaderRecord) {
                             gWorkOrder.setRStatus("I");  //Inactivate the Work Order in main table
                         }
 
                         String[] nullPropertyNames = getNullPropertyNames(stgWorkOrderRouteHeader);
 
-                        if (newRecord) {
+                        if (newHeaderRecord) {
                             gWorkOrder.setRoutingFromHost("F");
                             gWorkOrder.setWorkOrderType("P");
                             gWorkOrder.setWorkOrderStatus("REL");
@@ -1213,6 +1213,14 @@ public class InterfaceToTipQaDAO {
                         
                         copyProperties(stgWorkOrderRouteHeader, gWorkOrder, nullPropertyNames);
                         
+                        try {
+                            workOrderDAO.saveGWorkOrders(gWorkOrder);
+                            saveResult = true;
+                        } catch (Exception e) {
+                            saveResult = false;
+                        }
+                        
+                        stgWorkOrderRouteHeader.setrStatus(saveResult? "C" : "E");
                         stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo);
                         
                         List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
@@ -1220,32 +1228,52 @@ public class InterfaceToTipQaDAO {
                         for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
                             String errorMessage = null;
                             GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
-                            newRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
+                            Boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
                             
-                            nullPropertyNames = getNullPropertyNames(stgWorkOrderRouteHeader);
-                            
-                            if (newRecord) {
-                                gWoOpSteps.setHostItemid(0L);
-                                gWoOpSteps.setStepOrderSub(1L);
-                            }
-                            else if (woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps)) {
-                                String[] defaultProperties = {};
+                            if ("A".equals(stgWoOpStep.getrStatus())) {    
+                                if ("D".equals(stgWoOpStep.getTransType()) && !newOpStepsRecord) {
+                                    gWoOpSteps.setRStatus("I");
+                                }
+                                
+                                nullPropertyNames = getNullPropertyNames(stgWoOpStep);
 
-                                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
-                                    .toArray(String[]::new);
-                            }
-                            copyProperties(stgWoOpStep, gWoOpSteps, nullPropertyNames);
+                                if (newOpStepsRecord) {
+                                    gWoOpSteps.setWorkOrder(gWorkOrder.getWorkOrder());
+                                    gWoOpSteps.setStepSn(0L);
+                                    gWoOpSteps.setGroupId(0L);
+                                    gWoOpSteps.setRouteRev(1L);
+                                    gWoOpSteps.setOperationStatus("");
+                                    gWoOpSteps.setHostItemid(0L);
+                                    gWoOpSteps.setStepOrderSub(1L);
+                                    gWoOpSteps.setFromHost("F");
+                                    gWoOpSteps.setReworkStep("F");
+                                    gWoOpSteps.setStepOrderMtsn(0L);
+                                    gWoOpSteps.setStepOrderAttachmentGrp(0L);
+                                    gWoOpSteps.setOpcodeRevision(1L);
 
-                            try {
-                                saveResult = workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWoOpSteps, newRecord);
-                            } catch (Exception ex) {
-                                saveResult = false;
-                                errorMessage = ex.getMessage();
-                            }
+                                    String[] ignoreProperties = {"stepOrderSub"};
+                                    propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(ignoreProperties))
+                                        .toArray(String[]::new);
+                                    copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                                } else {
+                                    String[] defaultProperties = {"stepOrderSub", "RStatus"};
+                                    propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                        .toArray(String[]::new);
+                                    
+                                    if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps)) {
+                                        if (! "D".equals(stgWoOpStep.getTransType())) {
+                                            // it's not being deleted
+                                            continue;
+                                        }
+                                    }
+                                    copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                                }
 
-                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWoOpStep);
-                            stgWoOpStep.setrStatus(saveResult ? "C" : "E");
-                            stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
+
+                                saveResult = workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWoOpSteps, newOpStepsRecord);
+                                stgWoOpStep.setrStatus(saveResult ? "C" : "E");
+                                stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
+                            }
                         }
                     }
                     
@@ -1258,6 +1286,11 @@ public class InterfaceToTipQaDAO {
             /*Work Order BOM*/
             if (agentOptions.activateWOBOM == true) {
                 response =  processAgentWorkOrderBom(businessUnit, agentInfo, logId, agentOptions);
+            }
+            
+            // Wo Operations
+            if (agentOptions.activateWORouting == true) {
+                processSubAgentOperations(businessUnit, agentInfo, logId);
             }
             
         } catch (Exception e) {
@@ -2398,11 +2431,28 @@ public class InterfaceToTipQaDAO {
                     }
                 }
             }
+            
             // Operations
+            processSubAgentOperations(businessUnit, agentInfo, logId);
+            
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
+        }
+        return response;
+    }
+    
+    private boolean processSubAgentOperations(String businessUnit, AgentInfoDTO agentInfo, long logId) throws SQLException, IOException {
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operations");
+        
+        String[] propertiesToSkip = null;
+        boolean response = false;
+        try {
+            List<AgentLogDTO> logs = new ArrayList<>();
             List<StgOperation> stgOperationList = stgOperationDAO.getOperationList(businessUnit);
             for (StgOperation stgOperation : stgOperationList) {
                 String errorMessage = null;
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Operation record: " + stgOperation.getOperationId()));
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationId());
                 GOperation gOperation = stgOperationDAO.getGOperation( stgOperation.getOperationCode(), businessUnit);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
                 if ("A".equals(gOperation.getRStatus())) {
@@ -2453,17 +2503,17 @@ public class InterfaceToTipQaDAO {
 
                     copyProperties(stgOperation, gOperation, propertiesToSkip);
 
-                    Boolean saveResult = true;
-                    try {
-                        gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord);
-                    } catch (Exception ex) {
-                        saveResult = false;
-                        errorMessage = ex.getMessage();
-                    }
-                    
-                    stgOperation.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgOperation);
-                    stgOperationDAO.saveOperation(stgOperation, false, logId, agentInfo, logs);
+                        Boolean saveResult = true;
+                        try {
+                            gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord);
+                        } catch (Exception ex) {
+                            saveResult = false;
+                            errorMessage = ex.getMessage();
+                        }
+
+                        stgOperation.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgOperation);
+                        stgOperationDAO.saveOperation(stgOperation, false, logId, agentInfo, logs);
                 }
                 response = true;
                 agentLog.pushAgentLog(logs, true);
@@ -2487,7 +2537,7 @@ public class InterfaceToTipQaDAO {
                 String errorMessage = null;
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Work Order Customer record: " + stgWoCustomer.getCustomerId()));
                 
-                GWorkOrders gWorkOrder = gWorkOrderDAO.getWorkOrder(stgWoCustomer.getWorkOrder(), businessUnit);
+                GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWoCustomer.getWorkOrder());
 
                 Boolean newRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
 
