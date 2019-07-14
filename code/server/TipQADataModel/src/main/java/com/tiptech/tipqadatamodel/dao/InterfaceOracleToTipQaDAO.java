@@ -785,7 +785,10 @@ public class InterfaceOracleToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
-                } finally {
+                } catch (Exception ex) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage());
+                }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
@@ -1141,7 +1144,7 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                         if (existingSn == null) {
                             finalSnList.add(serialSn);
                         } else if (autoAssignActivate == true) {
-                            serialSn.setOperation(snSetup.getDfltReAsgnOpcde());
+                            serialSn.setOperation(snSetup.getDfltReAsgnOpcde()== null ? snSetup.getDfltReAsgnOpcde(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_REASSIGN_OPERATION.getValue());
                             finalSnList.add(serialSn);
                         }
                     }
@@ -1156,9 +1159,9 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                                         String.format("This Part Number/Serial Number Combination has already been assigned to an existing Work Order (%s) in TIPQA.",
                                                 existingSn.getWorkOrder()));
                             } else if (autoAssignActivate) {
-                                autoAssignSerialToWorkOrderForSingleQty(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType, finalSnList);
                                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                         "TIPQA has been activated to Auto-Assign Serial Numbers. The Serial Number from Oracle will be ignored.");
+                                autoAssignSerialToWorkOrderForSingleQty(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType, finalSnList);
                             } else {
                                 finalSnList.add(serialSn);
                             }
@@ -1271,10 +1274,11 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                 newSn.setHostOrganization(element[1] == null ? "" : element[1].toString());
                 newSn.setComponent((String) element[6]);
                 newSn.setRStatus("A");
-                newSn.setOperation(snSetup.getDfltLabelOpCode());
+                newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 newSn.setOpdatetime(dateUtils.getCurrentDBDate());
                 newSn.setOperator("system");
                 newSn.setFromHost("F");
+                newSn.setBusinessUnit(agentInfo.getBusinessUnit());
                 String autoCreateConfig = "F";
                 if ("T".equals(buObject.getAutoCreateConfiguration())
                         && "T".equals(itemMaster.getConfigurationRequired())
@@ -1337,10 +1341,11 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
             newSn.setHostOrganization(element[5] == null ? "" : element[5].toString());
             newSn.setComponent((String) element[3]);
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode());
+            newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("F");
+            newSn.setBusinessUnit(buObject.getBusinessUnit());
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())
