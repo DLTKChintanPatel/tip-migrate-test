@@ -1,4 +1,4 @@
-// LINT_TAG 55D5A5A77B0977F913C9AF1BD472A6FBD37742C1E5ECBD6D9586A78A329229FB
+// LINT_TAG 5C8752FA5071186591D115FBF897903C53BAEC81A4F885819DE9CDBFBD74B628
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.Objects;
 
 import com.tiptech.tipqaservices.util.AgentUtil;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
@@ -167,7 +168,18 @@ public class InterfaceService {
             connection.close();
         }
         return response;
-    }    
+    }
+    
+    public AgentInfoListResponseDTO getAgentInfo(long pk) throws SQLException, IOException {
+        AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
+        AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(pk);
+        
+        List<AgentInfoDTO> agentsInfo = new ArrayList();
+        agentsInfo.add(agentStatus);
+        response.setAgentInfoList(agentsInfo);
+        
+        return response;
+    }
     
     public AgentInfoListResponseDTO getAgentsInfo(String businessUnit, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
