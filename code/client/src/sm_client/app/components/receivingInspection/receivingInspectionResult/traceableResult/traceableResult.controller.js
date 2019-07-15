@@ -1,4 +1,4 @@
-// LINT_TAG 562C22410A21B59DC66C92359545680E43E15F8BEBC0F0A2669595FA74CA1726
+// LINT_TAG D5C1C23D8D6AB879CA820627B5732A0174AE6683D1B40528F953BF24A61A58D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -937,6 +937,7 @@ class TraceableResultController extends RIResultController {
         params.onlyCreateSNUpper = this.onlyCreateSNUpper ? this.onlyCreateSNUpper : false;
         params.loginId = this.userData.loginId;
         params.businessUnit = this.userData.businessUnit;
+        params.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         this.traceableResultService.createTc( params ).then ( ( data ) => {
             self.failedSerialList = [];
             if ( data.message ) {
@@ -985,10 +986,10 @@ class TraceableResultController extends RIResultController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                for ( let responseRows in data.assignedSerialNumberList ) {
+                for ( let responseRows in data.receiverSerialNumberList ) {
                     for ( let rows in self.domain.RITraceableResultData ) {
-                        if ( self.domain.RITraceableResultData[rows].beginningSn === data.assignedSerialNumberList[responseRows].serialNum ) {
-                            self.domain.RITraceableResultData[rows].configCreated = data.assignedSerialNumberList[responseRows].configCreated;
+                        if ( self.domain.RITraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn ) {
+                            self.domain.RITraceableResultData[rows].configCreated = data.receiverSerialNumberList[responseRows].configCreated;
                         }
                     }
                 }
