@@ -1,4 +1,4 @@
-// LINT_TAG 2BA48CAE89EE03FD585F92E0CEA7A4FB0532CCB8D741E18FA1A76E9D94D3A905
+// LINT_TAG 3AFE745ABFBE5E570081C09B80902EBBF9FCB5A5481E7032AE5847710A823358
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -12,6 +12,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.interfaceProfiles = [];
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
+        this.acPwadmin = {};
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
         this.activate();
     }
@@ -21,6 +22,22 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.getMrpTypes();
         this.getSrCategoryList();
         this.getIpTypeCodeList();
+        this.getModuleSetupData();
+    }
+
+    getModuleSetupData() {
+        let params = {
+            "securityGroup": this.userData.securityGroups[0],
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    "AC"
+        };
+
+        let self = this;
+        this.dataService.getModuleSetupData(params).then(result => {
+            if (result.data) {
+                self.acPwadmin = result.data.acPwadmin;
+            }
+        });
     }
 
     getInterfaceProfile() {
