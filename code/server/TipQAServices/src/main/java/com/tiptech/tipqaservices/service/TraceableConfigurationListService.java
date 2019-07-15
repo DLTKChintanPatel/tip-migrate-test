@@ -1,4 +1,4 @@
-// LINT_TAG 7A0AAF323CAD3131503616DAF9D3B0860C2BD7C4F542A56D33292B9C96C6F7F7
+// LINT_TAG FF5A8CC630B4743876F9B70BC7940C04A8F31BD29364EF5490A608855A79A0A6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -398,12 +398,13 @@ public class TraceableConfigurationListService {
         boolean SnBomUpperHasNA = false;
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        String substPartRev = snSetup.getSubstPartRev();
+        if(isNull(substPartRev)) {
+            substPartRev = "N/A";
+        }
         //Substitute Value for Part Revision when part revision is not used or is Null
         if(request.getPartRevision() == null) {
-            request.setPartRevision(snSetup.getSubstPartRev());
-            if(request.getPartRevision() == null) {
-                request.setPartRevision("N/A");
-            }
+            request.setPartRevision(substPartRev);
         }
         String workOrder = !isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : "N/A";
         GItemMaster item = itemDAO.getItemMaster(request.getPartNumber(), buList);
@@ -411,12 +412,15 @@ public class TraceableConfigurationListService {
         if(!"P".equals(item.getItemType())) {
 
             // Get the SN_BOM_UPPER_LEVEL List
-            List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, request.getPartRevision(), request.getBusinessUnit());
-            if(bomUpperLevelList.isEmpty()) {
-                bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, snSetup.getSubstPartRev(), request.getBusinessUnit());
-            }
+            List<SnBomUpper> bomUpperLevelList;
             if("R".equals(snSetup.getRevFromBomRecv())) {
-
+                bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, request.getPartRevision(), request.getBusinessUnit());
+                if(bomUpperLevelList.isEmpty()) {
+                   bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, substPartRev, request.getBusinessUnit());
+                }
+//                if(bomUpperLevelList.isEmpty()) {
+//                   bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, null, request.getBusinessUnit());
+//                }
                 //Check if SnBomUpper has N/A Part Rev
                 for(SnBomUpper bomUpperLevel : bomUpperLevelList) {
                     if(snSetup.getSubstPartRev().equals(bomUpperLevel.getUlPartRev())) {
@@ -439,29 +443,30 @@ public class TraceableConfigurationListService {
                     }
                 }
             } else {
+                bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, null, request.getBusinessUnit());
                 // When snSetup.getRevFromBomRecv() = "N" or "T"
-                if(!SnBomUpperHasNA) {
-                    SnBomUpper bomUpperLevel = null;
-                    bomUpperLevel = itemDAO.getsnBomUpperLevel(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());
-                    if(bomUpperLevel == null) {
-                        bomUpperLevel = itemDAO.getsnBomUpperLevel(request.getPartNumber(), "N/A", request.getBusinessUnit());
-                    }
-                    if("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && bomUpperLevel != null && !"N".equals(snSetup.getRevFromBomRecv())) {
+//                if(!SnBomUpperHasNA) {
+                   if("T".equals(snSetup.getUseAllRevsWhenUsingBom())/* && !"N".equals(snSetup.getRevFromBomRecv()) */) {
                         if(bomUpperLevelList.size() == 1) {
-                            response.setPartRev(bomUpperLevelList.get(0).getUlPartRev());
-                            response.setMessage("SINGLE_TC_BOM_FOUND");
+                            if(substPartRev.equals(bomUpperLevelList.get(0).getUlPartRev())) {
+                                response.setPartRev(bomUpperLevelList.get(0).getUlPartRev());
+                                response.setMessage("SINGLE_TC_BOM_FOUND");
+                            } else {
+                                response.setPartRev(substPartRev);
+                            }
                         } else if(bomUpperLevelList.size() > 1) {
                             response.setSnBOMUpperList(bomUpperLevelList);
                             response.setMessage("MULTIPLE_TC_BOM_FOUND");
 
                         } else {
-                            response.setPartRev("N/A");
+                            response.setPartRev(substPartRev);
                         }
+                    } else {
+                        response.setPartRev(substPartRev);
                     }
-
-                } else {
-                    response.setPartRev("N/A");
-                }
+//                } else {
+//                    response.setPartRev(substPartRev);
+//                }
             }
         } else if(request.getWorkOrder() != null) {
             //If part is phantom
@@ -480,11 +485,11 @@ public class TraceableConfigurationListService {
             if(phantomPartRev != null) {
                 response.setPartRev(phantomPartRev);
             } else {
-                response.setPartRev("N/A");
+                response.setPartRev(substPartRev);
             }
         } else {
             //set Part Rev to N/A when no Work Order or Receiver value is populate.
-            response.setPartRev("N/A");
+            response.setPartRev(substPartRev);
             response.setMessage("NO_TC_BOM_FOUND");
         }
         return response;
