@@ -1,4 +1,4 @@
-// LINT_TAG 54138EEE7871AEDF469C6D78DAC9E98C023A3F6CE25CB74CB075183B5D92C879
+// LINT_TAG 5C325075F302F8F5E0D22F89C8F3B553C9B2A9EF1C2E1CA4263D33EB35AEAAF1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -68,7 +69,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     private MemosDAO memosDAO;
 
     @Autowired
-    OperationDAO operationDAO;
+    private OperationDAO operationDAO;
 
     @Autowired
     private SnProcDAO snProcDAO;
@@ -78,6 +79,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
     @Autowired
     private SnUpperLevelDAO snUpperLevelDAO;
+    
+    @Autowired
+    private ReceivingDAO receivingDAO;
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
         if (businessUnit == null || orderNum == null){
@@ -531,6 +535,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         List<String> serialNumberList = requestDTO.getSerialNumberList();
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
         AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
+        List<RiTransactDTO> riTransacts = new ArrayList<>();
 
         if("T".equals(requestDTO.getUseTraceBom())) {
 
@@ -604,11 +609,22 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                     snUpperLevelList.add(snUpperLevel);
                 }
             }
-            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+            if(isNullorEmpty(requestDTO.getReceiverNum())) {
+                assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+            } else {
+                List<String> singleBuList = new ArrayList();
+                singleBuList.add(requestDTO.getBusinessUnit());
+                riTransacts = receivingDAO.getRiTransactList(requestDTO.getReceiverNum(), singleBuList);
+            }
         }
 
         responseDTO.setSnUpperLevelList(snUpperLevelList);
-        responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
+        if(isNullorEmpty(requestDTO.getReceiverNum())) {
+            responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
+        } else {
+            responseDTO.setAssignedSerialNumberList(new ArrayList<>());
+        }
+        responseDTO.setReceiverSerialNumberList(riTransacts);
         return responseDTO;
 
     }
