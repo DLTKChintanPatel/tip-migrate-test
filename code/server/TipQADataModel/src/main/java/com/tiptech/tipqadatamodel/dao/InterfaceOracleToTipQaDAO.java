@@ -2723,7 +2723,7 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
             sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
         }
         if (!agentOptions.attachmentTitleFilter.isEmpty()) {
-            sql.append("and upper(ATTACHMENT_TITLE) like %:attachmentTitle% ");
+            sql.append("and upper(ATTACHMENT_TITLE) like  :attachmentTitle ");
         }
         return  sql.toString();
 
@@ -2757,7 +2757,7 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                 sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
             }
             if (!agentOptions.attachmentTitleFilter.isEmpty()) {
-                sql.append("and upper(ATTACHMENT_TITLE) like %:attachmentTitle%");
+                sql.append("and upper(ATTACHMENT_TITLE) like  :attachmentTitle");
             }
 
             Date hostRecordDate = null;
@@ -2797,7 +2797,7 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                         query.setParameter("attachmentCategory", agentOptions.attachmentCategories);
                     }
                     if(!agentOptions.attachmentTitleFilter.isEmpty() ) {
-                        query.setParameter("attachmentTitle", agentOptions.attachmentTitleFilter);
+                            query.setParameter("attachmentTitle", "%"+agentOptions.attachmentTitleFilter+"%" );
                     }
                     currentDate = lastRan;
 
@@ -2828,17 +2828,15 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.pushAgentLog(logs, true);
                 }
             }
-            agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line");
-
             logs = new ArrayList<>();
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER");
             lastRan = hostDateObj.getDateModified();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
-
 
             sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_PO_LINE_ITEM_V ");
@@ -2848,6 +2846,8 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                 sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
+            //TODO REMOVE THIS LINE
+            sql.append(" and ROWNUM <=100 AND PO_NUMBER = '544' and PO_LINE= '1' ");
 
             hostRecordDate = null;
 //            //Date hostRecordDateSets = null;
@@ -2883,31 +2883,31 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                             StringBuilder sqlQuery = new StringBuilder(1204);
                             sqlQuery.append("select * from TIPQA_PO_ATTACHMENTS_V ");
                             sqlQuery.append("where (SECURITY_TYPE <> 1 or (SECURITY_TYPE = 1 and SECURITY_ID = :ORG_ID)) ");
-                            sqlQuery.append("and DATA_TYPE_DEF <> 'FILE') ");
+                            sqlQuery.append("and (DATA_TYPE_DEF <> 'FILE') ");
                             sqlQuery.append("and ((PO_LEVEL in ('PO_HEADERS','PO_HEAD') and PO_NUMBER = :PO_NUMBER) ");
                             sqlQuery.append("or (PO_LEVEL in ('PO_LINES', 'MTL_SYSTEM_ITEMS') and PO_NUMBER = :PO_NUMBER and PO_LINE = :PO_LINE)) ");
                             if (!agentOptions.attachmentCategories.isEmpty()) {
                                 sqlQuery.append("and (ATTACHMENT_CATEGORY in ( :agentCategories) ) ");
                             }
-                            if (!agentOptions.attachmentTitleFilter.isEmpty()) {
-                                sqlQuery.append("and (ATTACHMENT_TITLE like %:agentFilter%) ");
+                            if (!isNull(agentOptions.attachmentTitleFilter) && !agentOptions.attachmentTitleFilter.isEmpty()) {
+                                sqlQuery.append("and (ATTACHMENT_TITLE like :agentFilter) ");
                             }
 
-                            if (!agentOptions.attachmentUsageType.isEmpty()) {
+                            if (!isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                                 sqlQuery.append("and (USAGE_TYPE in ( :attachmentUsageType )  ) ");
                             }
 
                             SQLQuery subQuery = session.createSQLQuery(sqlQuery.toString());
                             subQuery.setParameter("ORG_ID", orgId);
-                            subQuery.setParameter(":PO_NUMBER", poNumber);
+                            subQuery.setParameter("PO_NUMBER", poNumber);
                             subQuery.setParameter("PO_LINE", poLine);
-                            if (!agentOptions.attachmentCategories.isEmpty()) {
+                            if (!isNull(agentOptions.attachmentCategories) && !agentOptions.attachmentCategories.isEmpty()) {
                                 subQuery.setParameter("agentCategories", agentOptions.attachmentCategories);
                             }
-                            if (!agentOptions.attachmentTitleFilter.isEmpty()) {
-                                subQuery.setParameter("agentFilter", agentOptions.attachmentTitleFilter);
+                            if (!isNull(agentOptions.attachmentTitleFilter) && !agentOptions.attachmentTitleFilter.isEmpty()) {
+                                subQuery.setParameter("agentFilter", "%"+agentOptions.attachmentTitleFilter+"%");
                             }
-                            if (!agentOptions.attachmentUsageType.isEmpty()) {
+                            if (!isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
                                 subQuery.setParameter("attachmentUsageType", agentOptions.attachmentUsageType);
                             }
 
@@ -2969,9 +2969,9 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.pushAgentLog(logs, true);
                 }
             }
-            agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
 
             logs = new ArrayList<>();
@@ -3026,7 +3026,7 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                         query.setParameter("attachmentCategory", agentOptions.attachmentCategories);
                     }
                     if(!agentOptions.attachmentTitleFilter.isEmpty() ) {
-                        query.setParameter("attachmentTitle", agentOptions.attachmentTitleFilter);
+                        query.setParameter("attachmentTitle", "%"+agentOptions.attachmentTitleFilter+"%");
                     }
                     currentDate = lastRan;
 
@@ -3080,9 +3080,9 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.pushAgentLog(logs, true);
                 }
             }
-            agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
