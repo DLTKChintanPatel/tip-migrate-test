@@ -1,4 +1,4 @@
-// LINT_TAG 6F4C1EBE569A5AABD9706F8BB10256E3474AFC269E434DBADED236123FA8EC7B
+// LINT_TAG E093BC4EFCD948834AAE003F06F069082882C522D59DC5179C45F05CFC896A70
 'use strict';
 
 class TraceableResultService {
@@ -13,9 +13,14 @@ class TraceableResultService {
     getListGridColumns(lang) {
         // TODO: update unknown fields with correct data fields
         let columns = [ {
-            "alignment": 'center',
-            "dataField": 'configCreated',
-            "caption":   lang.CONFIGURATION_CREATED
+            "alignment":          'center',
+            "dataField":          'configCreated',
+            "caption":            lang.CONFIGURATION_CREATED,
+            "dataType":           'boolean',
+            "calculateCellValue": function ( data ) {
+                let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
+                return cellvalue;
+            },
         },
         {
             "alignment": 'center',

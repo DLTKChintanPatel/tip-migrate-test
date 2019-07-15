@@ -1,4 +1,4 @@
-// LINT_TAG 5BE32F762785B1C0BF3FCCF435AAB3572F501B2B6117697F53B4282EEC766220
+// LINT_TAG 187DDE4F4605AF7B10EE87AFD50C621905ABEB1F7D2F735DA9EAE6F6130E2201
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1761,7 +1761,7 @@ class SerialAssignController extends ComponentController {
     initCreateConfig ( selectedRows ) {
         //check for Part Revision
         this.createConfigRowsData = selectedRows;
-        this.retrievePartRev();
+        this.startCreateConfig();
     }
 
     startCreateConfig () {
@@ -1769,7 +1769,6 @@ class SerialAssignController extends ComponentController {
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
         //this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
-        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
         this.tccData.serialNumberList = [];
         //When qty = 1 and workOrdser is serialized
         if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
@@ -1845,14 +1844,14 @@ class SerialAssignController extends ComponentController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } else {
-                this.startCreateConfig();
+                this.createTCConfig();
             }
         } );
     }
 
     noTcBomModalResponseYes () {
         this.onlyCreateSNUpper = true;
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     noTcBomWarningResponse () {
@@ -1866,7 +1865,7 @@ class SerialAssignController extends ComponentController {
     }
 
     singleTcBomModalResponseYes () {
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     getUserPreference () {
@@ -1948,6 +1947,8 @@ class SerialAssignController extends ComponentController {
         if ( this.bomPartRevExits ) {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
+        } else {
+            params.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
@@ -1982,7 +1983,7 @@ class SerialAssignController extends ComponentController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                angular.element('#serialAssign').trigger('click');
+                angular.element('#snAssign').trigger('click');
                 self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
             }
         } );
@@ -1994,9 +1995,7 @@ class SerialAssignController extends ComponentController {
     }
 
     partRevFromModal () {
-        if ( this.multipleTCBom ) {
-            this.startCreateConfig();
-        }
+        this.createConfig(true);
     }
 
     warningResponse () {

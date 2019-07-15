@@ -1,4 +1,4 @@
-// LINT_TAG D5C1C23D8D6AB879CA820627B5732A0174AE6683D1B40528F953BF24A61A58D
+// LINT_TAG 2A859423F0ED261347ADF0CBF11CA513FB71DA36A3741FEAE369A2FC318822C5
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -744,7 +744,7 @@ class TraceableResultController extends RIResultController {
     initCreateConfig ( selectedRows ) {
         //check for Part Revision
         this.createConfigRowsData = selectedRows;
-        this.retrivePartRev();
+        this.startCreateConfig();
     }
 
     startCreateConfig () {
@@ -752,7 +752,7 @@ class TraceableResultController extends RIResultController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder =  this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : 'N/A';
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
-        this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        // this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When only one row is selected
         if ( selectedRows.length == 1 && selectedRows[0].beginningSn ) {
@@ -828,14 +828,14 @@ class TraceableResultController extends RIResultController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } else {
-                this.startCreateConfig();
+                this.createTCConfig();
             }
         } );
     }
 
     noTcBomModalResponseYes () {
         this.onlyCreateSNUpper = true;
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     noTcBomWarningResponse () {
@@ -849,7 +849,7 @@ class TraceableResultController extends RIResultController {
     }
 
     singleTcBomModalResponseYes () {
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     getUserPreference () {
@@ -931,6 +931,8 @@ class TraceableResultController extends RIResultController {
         if ( this.bomPartRevExits ) {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
+        } else {
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
@@ -985,7 +987,7 @@ class TraceableResultController extends RIResultController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } else {
-                angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 for ( let responseRows in data.receiverSerialNumberList ) {
                     for ( let rows in self.domain.RITraceableResultData ) {
                         if ( self.domain.RITraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn ) {
@@ -1003,11 +1005,7 @@ class TraceableResultController extends RIResultController {
     }
 
     partRevFromModal () {
-        if ( this.multipleTCBom ) {
-            this.startCreateConfig();
-        } else {
-            this.createConfig(true);
-        }
+        this.createConfig(true);
     }
 
     warningResponse () {
