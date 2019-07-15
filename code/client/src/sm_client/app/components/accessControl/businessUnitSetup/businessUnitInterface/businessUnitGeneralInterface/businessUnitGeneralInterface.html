@@ -279,10 +279,10 @@
                         <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">
                     </div>
                     <div class="col-md-1"  style="padding-left: 0; padding-right: 0">
-                        <button type="button" style="height: 34px; width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.exportDclDml()" ng-attr-title="{{vm.vari[0].EXPORT_DCL_DML}}"><i class="fa fa-share"></i></button>
+                        <button type="button" ng-disabled="vm.screenIsViewOnly" style="height: 34px; width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.exportDclDml()" ng-attr-title="{{vm.vari[0].EXPORT_DCL_DML}}"><i class="fa fa-share"></i></button>
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
-                        <button type="button" class="btn btn-primary" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
                             {{vm.vari[0].TEST_CONNECTION}}
                         </button>
                     </div>

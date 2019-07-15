@@ -1,4 +1,4 @@
-// LINT_TAG 52AFDBC27110C42A602CECEAFB65F77F37418D2EB15ECC1233495A55BC321D1D
+// LINT_TAG C54EE14D7B25B2907967A4DCD97977AB853804688401E12688E3E4A3B8BF6B09
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ class configurationInterfaceController extends ComponentController {
         }
 
         this.domain.runOnceEnabled = this.name == 'agentLog';
+        this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
         this.messageDialogBoxService = messageDialogBoxService;
 
@@ -131,11 +132,11 @@ class configurationInterfaceController extends ComponentController {
 
     changeAgentStatus(agent) {
         let params = {
-            "agentStatusPk": agent.agentStatusPk,
-            "status":        agent.agentStatus,
+            "agentStatusPk":    agent.agentStatusPk,
+            "status":           agent.agentStatus,
             "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,
-            "scheduleType": agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
-            "businessUnit":  this.userData.businessUnit
+            "scheduleType":     agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
+            "businessUnit":     this.userData.businessUnit
         };
         if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
