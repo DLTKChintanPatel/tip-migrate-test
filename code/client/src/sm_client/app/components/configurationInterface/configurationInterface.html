@@ -128,7 +128,7 @@
                         ng-disabled="vm.screenIsViewOnly || vm.objectIsEmpty(vm.domain.currentSelectedAgent) || vm.domain.currentSelectedAgent.agentStatus == 'Active'"
                         ng-click="vm.runOnce()">{{vm.vari[0].RUN_ONCE}}</button>
                     <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly || !vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.saveChanges()">{{vm.vari[0].SAVE}}</button>
-                    <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly || !vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}</button>
+                    <button class="btn btn-default" ng-disabled="!vm.domain.recordEdited && !vm.domain.hostOrganizationMapOpen" ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
