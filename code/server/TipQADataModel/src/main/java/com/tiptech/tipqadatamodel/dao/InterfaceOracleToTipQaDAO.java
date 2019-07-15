@@ -1,4 +1,4 @@
-// LINT_TAG 9D678B40D5DA0D54D2366FCAFD92370E02F901144ACCFD0B51F2F2D990AB3EB1
+// LINT_TAG EBE93091185F46772D69AA2407760D2925E6A3F503445E4A473EFDEA27A9D96A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -823,7 +823,6 @@ public class InterfaceOracleToTipQaDAO {
                 if (!isNull(lastRan)) {
                     woRoutingSql.append("AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
                 }
-                woRoutingSql.append(" AND ROWNUM <= 10 ");
 
                 hostRecordDate = null;
                 currentDate = null;
@@ -1817,7 +1816,6 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 session.close();
-                agentLog.pushAgentLog(logs, true);
             }
         }
         agentLog.pushAgentLog(logs, true);
@@ -3301,7 +3299,6 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
             if (!isNull(lastRan)) {
                 sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
-            sql.append(" AND ROWNUM <= 10 ");
 
             Date hostRecordDate = null;
             Date currentDate = null;
