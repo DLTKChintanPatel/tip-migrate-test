@@ -1,4 +1,4 @@
-// LINT_TAG EC46D07373BB8BE528F3A483347591044BD1AA51B3667AD2C73537DA5673359A
+// LINT_TAG A7A53D8AD1162FDC27CA1418C67468BDF8601381E91232C13E54BB7FDCEC6004
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 
 

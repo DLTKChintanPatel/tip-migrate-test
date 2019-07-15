@@ -1,7 +1,11 @@
-// LINT_TAG 78B4D4703F1D526E6DF429E999931A5E49033D077492837F75880059519118A7
+// LINT_TAG F59F2B9BFBD05F0975DB3A2B67966818020C70D8CFFFDCE71CFF1C1BA5C47D7C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -26,6 +30,9 @@ public class GWorkOrderDAO {
     public GWorkOrderDAO(SessionFactory factory) {
         this.factory = factory;
     }
+
+    @Autowired
+    public AgentLog agentLog;
 
     public Session getSession() {
         return factory.getCurrentSession();
@@ -56,6 +63,40 @@ public class GWorkOrderDAO {
         logger.debug(q.getQueryString());
 
         return getSingleOrNull(q);
+    }
+
+    public GWorkOrders getWorkOrder(String workOrder, String businessUnit) throws IllegalArgumentException {
+        if (businessUnit.isEmpty()) {
+            throw new IllegalArgumentException("Business Unit can't be empty");
+        }
+
+        CriteriaBuilder b = getCriteriaBuilder();
+        CriteriaQuery<GWorkOrders> c = b.createQuery(GWorkOrders.class);
+        Root<GWorkOrders> r = c.from(GWorkOrders.class);
+
+        Query<GWorkOrders> q = getSession().createQuery(
+                c.select(r).where(
+                        b.equal(r.get("workOrder"), workOrder),
+                        b.equal(r.get("businessUnit"), businessUnit)
+                )
+        );
+
+        logger.debug("sending query to store");
+        logger.debug(q.getQueryString());
+
+        return getSingleOrNull(q);
+    }
+
+    public Boolean updateWorkOrder(GWorkOrders gWorkOrders, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        Session session = getSession();
+        try {
+            session.update(gWorkOrders);
+            return true;
+        }
+        catch (Exception e) {
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Error Updating work order: " + gWorkOrders.getCustomerId() + gWorkOrders.getWorkOrder() + "; Exception: " + e.getMessage()));
+            throw e;
+        }
     }
 
     <T> T getSingleOrNull(Query<T> query) {

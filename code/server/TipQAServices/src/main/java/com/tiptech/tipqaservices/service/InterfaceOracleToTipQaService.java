@@ -1,4 +1,4 @@
-// LINT_TAG 427ED8A89D38CCF0B3C5A06A70D35F173C2FFFEACCC48BEA13FE976DB067490A
+// LINT_TAG 6B3E294A25C1DEAB49F0BD0F4594247B30D5BC010284E76EE868E8AB98DD407D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,15 +15,13 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import static java.lang.Integer.parseInt;
+import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-
-import java.util.Date;
-
-import static java.lang.Integer.parseInt;
 
 /**
  * @author mob
@@ -209,7 +207,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId, null);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentWorkOrder Exception: " + e.getMessage());

@@ -1,4 +1,4 @@
-// LINT_TAG EA5689819039C9162C2C0C909C2FA7FF0E77BEF4DF83C091ADA2D955C53436BA
+// LINT_TAG 6CA1E4A5D47E6920C2F47C42FDF449FDF480CFE026C175E12246CEE81A41375F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
@@ -22,7 +21,6 @@ import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -35,7 +33,6 @@ import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -68,9 +65,9 @@ import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
-import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
-import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterItemResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
@@ -190,9 +187,6 @@ public class TraceableConfigurationListService {
 
     @Autowired
     private SecurityDAO securityDAO;
-
-    @Autowired
-    private SnProcDAO snProcDAO;
 
     @Autowired
     private SnSetupDAO snSetUpDAO;
@@ -602,168 +596,8 @@ public class TraceableConfigurationListService {
     }
 
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
-        TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
-        List<SnBomLower> bomLowerList = new ArrayList<>();
-        SnBomUpper bomUpperLevel = null;
-        responseDTO.setAskToContinue(false);
-        Date now = dateUtils.getCurrentDBDate();
-
-        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
-        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
-
-        //Validate Traceable Configuration
-        boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
-        if(!isValid) {
-            return responseDTO;
-        }
-
-        List<String> serialNumberList = requestDTO.getSerialNumberList();
-        List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
-        AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
-
-        if("T".equals(requestDTO.getUseTraceBom())) {
-
-            List<SnBomUpper> bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), workOrder, requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
-            if(!bomUpperLevels.isEmpty()) {
-                bomUpperLevel = bomUpperLevels.get(0);
-            } else {
-                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), workOrder, snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
-                if(!bomUpperLevels.isEmpty()) {
-                    bomUpperLevel = bomUpperLevels.get(0);
-                    bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
-                }
-            }
-            
-            if (!isNull(bomUpperLevel)) {
-                bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
-            }
-            
-//            if(bomUpperLevels.isEmpty()) {
-//                if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && (!requestDTO.isSkipBomUpperLevelValidation())) {
-//                    // return the responseDTO and ask for continue.
-//                    responseDTO.setAskToContinue(true);
-//                    responseDTO.setMessage("NO_TRACEABLE_BOM_FOR_PN");
-//                    return responseDTO;
-//                }
-//                else {
-//                    bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), null, requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
-//                    if(!bomUpperLevels.isEmpty()) {
-//                        bomUpperLevel = bomUpperLevels.get(0);
-//                        bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
-//                    }
-//                }
-//            }
-        }
-        if(!serialNumberList.isEmpty()) {
-            for(int i = 0; i < serialNumberList.size(); i++) {
-                boolean success = false;
-                SnUpperLevel snUpperLevel = new SnUpperLevel();
-                this.initSnUpperLevel(requestDTO, snUpperLevel, serialNumberList.get(i));
-                snUpperLevel.setDateModified(now);
-                snUpperLevel.setWhoModified(requestDTO.getLoginId());
-                if(bomUpperLevel != null) {
-                    snUpperLevel.setUlBomRev(bomUpperLevel.getUlRev());
-                    snUpperLevel.setUlPartRev(bomUpperLevel.getUlPartRev());
-                } else {
-                    snUpperLevel.setUlBomRev(BigDecimal.ZERO);
-                    snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
-                }
-
-                success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
-                if(success && !requestDTO.isOnlyCreateSNUpper()) {
-                    //Create SnLowerLevel if BOMLover exist
-                    if(bomLowerList.size() > 0) {
-                        SnLowerLevel snLowerLevel = null;
-                        for(SnBomLower bomLower : bomLowerList) {
-                            snLowerLevel = new SnLowerLevel();
-                            BeanUtils.copyProperties(snLowerLevel, bomLower);
-                            snLowerLevel.setLlsn(0);
-                            snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
-                            snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
-                            snLowerLevel.setUidConfirmed("F");
-                            snLowerLevel.setAllowRevDifference("F");
-                            snLowerLevel.setWhoModified(requestDTO.getLoginId());
-                            snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
-                            snLowerLevel.setQaConfirmed("F");
-                            snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
-                            itemDAO.saveSnLowerLevel(snLowerLevel);
-                        }
-                    }
-                    snUpperLevelList.add(snUpperLevel);
-                }
-            }
-            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), workOrder);
-        }
-
-        responseDTO.setSnUpperLevelList(snUpperLevelList);
-        responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
+        TcCreateResponseDTO responseDTO = traceableConfigurationListDAO.createTraceableConfiguration(requestDTO);
         return responseDTO;
-
-    }
-
-    private boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetupDTO snSetup, List<String> buList) throws SQLException {
-        boolean isSuccessful = true;
-        if(isSuccessful && !"O".equals(snSetup.getOperationValidate()) && !requestDTO.isSkipOperationCodeValidation()) {
-            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), buList);
-            if(gOperation == null) {
-                response.setMessage("INVALID_OPERATION_CODE");
-                isSuccessful = false;
-            }
-        }
-        List<String> serialList = requestDTO.getSerialNumberList();
-        List<String> invalidSerialList = new ArrayList<>();
-        for(int i = 0; i < serialList.size(); i++) {
-            boolean skipValidation = false;
-            if(requestDTO.getSerialListToSkipValidation() != null) {
-                for(int j = 0; j < requestDTO.getSerialListToSkipValidation().size(); j++) {
-                    if(requestDTO.getSerialListToSkipValidation().get(j).equals(serialList.get(i))) {
-                        skipValidation = true;
-                    }
-                }
-            }
-            if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation()) {
-                boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
-                if(!isSerialNumberValid) {
-                    invalidSerialList.add(serialList.get(i));
-                }
-            }
-        }
-        if(!invalidSerialList.isEmpty()) {
-            response.setInvalidSerialList(invalidSerialList);
-            response.setMessage("INVALID_SERIAL_NUM");
-            isSuccessful = false;
-        }
-        return isSuccessful;
-    }
-
-    private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
-        snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : "N/A");
-        snUpperLevel.setUlPartNumber(request.getPartNumber());
-        snUpperLevel.setWorkOrder(request.getWorkOrder());
-        snUpperLevel.setUlPartRev(request.getPartRevision());
-//        snUpperLevel.setUlSerialNumber(request.getSerialNumber());
-        snUpperLevel.setUlSerialNumber(serialNumber);
-        snUpperLevel.setUlQuantity(request.getQuantity());
-        snUpperLevel.setUlLotCode(request.getLotCode());
-        snUpperLevel.setUlDateCode(request.getDateCode());
-        snUpperLevel.setUlHeatCode(request.getHeatCode());
-        snUpperLevel.setUlTraceCode(request.getTraceCode());
-        snUpperLevel.setUlOperation(request.getOperationCode());
-        snUpperLevel.setBusinessUnit(request.getBusinessUnit());
-        snUpperLevel.setUlRev(new BigDecimal("1.001"));
-        snUpperLevel.setRStatus("A");
-        snUpperLevel.setAttachmentGrp(0);
-        snUpperLevel.setDeviceApproved("F");
-        snUpperLevel.setIsConfigComplete("F");
-        snUpperLevel.setUidConfirmed("F");
-        snUpperLevel.setLineReplaceableUnit("F");
-        snUpperLevel.setCustomerReportable("F");
-        snUpperLevel.setUlConfigMtsn(memoService.saveMemo("SN", request.getBusinessUnit(), request.getUlComments(), snUpperLevel.getUlConfigMtsn()));
-//        useTaceableBOM
-//        usePickList;
-//        loginId;
     }
 
     public TraceableConfigurationGetResponseDTO drillUp(TraceableConfigurationGetRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException {

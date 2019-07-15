@@ -1,6 +1,7 @@
-// LINT_TAG 9B74EBF9B16742AF0B396227C58588291FAEE0C3A190F53A76CBE72AAAC80F6F
+// LINT_TAG C89CC1C0245BC84B4D0E8DFB17C9F470735E8FD545FD539CBAFC7BBBD57B5F21
 package com.tiptech.tipqadatamodel.domain;
 
+import java.util.Date;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,4 +33,8 @@ public class StgWorkOrder extends StgMasterBase {
     private String workOrderStatus;
     private String warehouse;
     private Long totalIncurredCost;
+    private String contract;
+    private Date jobDate;
+    private Date schCompleteDate;
+    private Date configEffDate;
 }
