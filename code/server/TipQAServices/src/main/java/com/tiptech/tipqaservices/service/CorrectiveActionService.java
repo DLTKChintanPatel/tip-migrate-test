@@ -1,4 +1,4 @@
-// LINT_TAG 8D10B8F202F37783D6499C612F018DE246561BBD54918F906A58A0E97B944846
+// LINT_TAG 58D4490D2630CA4A5527C70FD322160B7CFF070D67F6F9C8CE52D126EEDEF59A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1756,6 +1756,14 @@ public class CorrectiveActionService extends BaseDAO {
                             } 
                         } else if (i == 0 && "T".equals(caTypeObj.getAutoAssignAuthorWa())) {
                             reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, correctObj.getCaInspector(), true);
+                            // 37041: Request by customer cause Legacy does this
+                            CaAppr caAppr = new CaAppr();
+                            caAppr.setCasn(req.getCasn());
+                            caAppr.setPresp(correctObj.getCaInspector());
+                            caAppr.setRevision(correctObj.getCaRev());
+                            caAppr.setBusinessUnit(correctObj.getBusinessUnit());
+                            caAppr.setAsmntOrder(new Long(0));
+                            correctiveActionDAO.saveCaAppr(caAppr);
                         } else if ("T".equals(caTypeObj.getActivateParallelEmails())) {
                             //Send parallel emails to all approval rows id enabled
                             List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG F51A165E40E7E625049D97DAF6B483F126955DF077BBA552BF21D94CA2B937FB
+// LINT_TAG D83E48420797A055F5C6A81EEEF8413248F7388A72789B127180A567FC015036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtCommonTransactionInDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
@@ -2634,10 +2635,10 @@ public class GageAndToolService {
         return errorString;
     }
     
-    private String toolAndCritStatusValidateForCriteria(long gtsn, String businessUnit, GtType gtType) throws SQLException{
+    private String toolAndCritStatusValidateForCriteria(long gtsn, String businessUnit, GtType gtType) throws SQLException, Exception{
         String errorMsg = "";
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        List<gtToolCriteriaDTO> critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn);
+        List<gtToolCriteriaDTO> critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn, false);
         List<String>  failedCritCodes = new ArrayList<>();
         if("T".equals(gtType.getStatusRequired())){
             for(gtToolCriteriaDTO critRec: critList){
@@ -2849,7 +2850,7 @@ public class GageAndToolService {
         }
         
         if(isNullorEmpty(response.getMessage()) && calRecord != null){
-            response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, calRecord.getGtsn()));
+            response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, calRecord.getGtsn(), false));
         }
            
         return response;
@@ -3961,7 +3962,7 @@ public class GageAndToolService {
         }
         
         if(isNullorEmpty(response.getMessage())){
-            response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, dto.getGtsn()));    
+            response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, dto.getGtsn(), false));    
         }
         
         return response;
@@ -4053,6 +4054,69 @@ public class GageAndToolService {
         response.setToolFamilyList(slist);
         
         return response;
+    }
+    
+    public void addMeasurmentRowsCauseItDoesnotExist(long gtsn, List<String> businessUnits) throws Exception{
+        List<GtCalResultInfoObj> critInfoList = new ArrayList<>();
+        critInfoList.addAll(gtCommCritDAO.getGtCalResultWithCommonCritInfo(businessUnits, gtsn));
+        critInfoList.addAll(gtCalCriteriaSpecificCalibrationDAO.getGtCalResultWithSpecCritInfo(businessUnits, gtsn));
+        if(critInfoList.size() > 0){
+            for(GtCalResultInfoObj gtCalResultInfoObj : critInfoList){
+                long numRows = 1;
+                long sampleSize = ( ( gtCalResultInfoObj.getSampleSize() == 0 ) ? 1 : gtCalResultInfoObj.getSampleSize() );
+
+//                List<gtToolCriteriaSaveDTO> critList = new ArrayList();
+//                gtToolCriteriaDTO dto = new gtToolCriteriaDTO();
+//                copyProperties( inputCriteriaDTO, dto, getNullPropertyNames( inputCriteriaDTO ) );
+                // Blank Criteria
+                if ( gtCalResultInfoObj.getPreloadQtyType() != null ) {
+                    switch ( gtCalResultInfoObj.getPreloadQtyType() ) {
+                        // Tools do not have quantity so "M" is techiniclly invalid param
+                        case "M":
+        //                    numRows = sampleSize;
+        //                    for ( int i = 1; i <= numRows; i++ ) {
+        //                        gtNumResult = appendMeasurement( dto, gtsn, i );
+        //                        critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
+        //                    }
+        //                    break;
+                        case "1":
+                            insertMeasurement( gtCalResultInfoObj, gtsn, 0, displayNum++ );
+                            break;
+                        case "S":
+                            numRows = (gtCalResultInfoObj.getNumberRowsPerPiece() == 0) ? 1 : gtCalResultInfoObj.getNumberRowsPerPiece();
+                            for ( int i = 1; i <= sampleSize; i++ ) {
+                                for ( int j = 1; j <= numRows; j++ ) {
+                                    insertMeasurement( gtCalResultInfoObj, gtsn, i, displayNum++ );
+                                }
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                } else if ( gtCalResultInfoObj.getCritType().equals( "X" ) ) {
+                    insertMeasurement( gtCalResultInfoObj, gtsn, 0, displayNum++ );
+                }
+            }
+        }
+    }
+    
+    private void insertMeasurement ( GtCalResultInfoObj dto, long gtsn, int piece, long displayNum ) throws Exception {
+        GtNumResult gtNumResult = new GtNumResult();
+        gtNumResult.setGtsn( gtsn );
+        gtNumResult.setCritCode( dto.getCritCode() );
+        gtNumResult.setRStatus( "A" );
+        gtNumResult.setCritType( dto.getCritType() );
+        gtNumResult.setCritSn( dto.getCritSn() );
+        gtNumResult.setBusinessUnit( dto.getBusinessUnit() );
+        if ( piece > 0 ) {
+            gtNumResult.setPiece( String.format( "%03d", piece ) );
+        } else {
+            gtNumResult.setPiece( "" );
+        }
+        gtNumResult.setMeasurementType( dto.getMeasurementType() );
+        gtNumResult.setDisplayNumber( displayNum );
+        
+        gtProcessDAO.saveGtNumResult( gtNumResult );
     }
     
 }

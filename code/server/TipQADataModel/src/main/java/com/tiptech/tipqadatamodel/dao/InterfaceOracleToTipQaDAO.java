@@ -1,4 +1,4 @@
-// LINT_TAG 7E438A2758095E1ADAAD94F7E83A2ABBFEEF156B32CBFF79280DF60A56B05B2C
+// LINT_TAG 9D678B40D5DA0D54D2366FCAFD92370E02F901144ACCFD0B51F2F2D990AB3EB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2442,7 +2442,12 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                         }
 
                     }
-                } finally {
+                }
+                catch (Exception e) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage());
+                }
+                finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }

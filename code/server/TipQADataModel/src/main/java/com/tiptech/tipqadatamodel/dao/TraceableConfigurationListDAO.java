@@ -1,4 +1,4 @@
-// LINT_TAG 3D6903B7FB61B0799663C543883019A37D89725442DDE5EF7F2CEB72745F0E4F
+// LINT_TAG 54138EEE7871AEDF469C6D78DAC9E98C023A3F6CE25CB74CB075183B5D92C879
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -519,6 +520,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         Date now = dateUtils.getCurrentDBDate();
 
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit());
+        String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
 
         //Validate Traceable Configuration
         boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
@@ -532,19 +534,36 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
         if("T".equals(requestDTO.getUseTraceBom())) {
 
-            bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());
-            if(bomUpperLevel == null) {
-                bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), "N/A", requestDTO.getBusinessUnit());
+            List<SnBomUpper> bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), workOrder, requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
+            if(!bomUpperLevels.isEmpty()) {
+                bomUpperLevel = bomUpperLevels.get(0);
+            } else {
+                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), workOrder, snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
+                if(!bomUpperLevels.isEmpty()) {
+                    bomUpperLevel = bomUpperLevels.get(0);
+                    bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
+                }
             }
-            if((bomUpperLevel == null) && ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && (!requestDTO.isSkipBomUpperLevelValidation()))) {
-                // return the responseDTO and ask for continue.
-                responseDTO.setAskToContinue(true);
-                responseDTO.setMessage("NO_TRACEABLE_BOM_FOR_PN");
-                return responseDTO;
-            }
-            if(bomUpperLevel != null) {
+            
+            if (!Objects.isNull(bomUpperLevel)) {
                 bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
             }
+            
+//            if(bomUpperLevels.isEmpty()) {
+//                if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && (!requestDTO.isSkipBomUpperLevelValidation())) {
+//                    // return the responseDTO and ask for continue.
+//                    responseDTO.setAskToContinue(true);
+//                    responseDTO.setMessage("NO_TRACEABLE_BOM_FOR_PN");
+//                    return responseDTO;
+//                }
+//                else {
+//                    bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), null, requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
+//                    if(!bomUpperLevels.isEmpty()) {
+//                        bomUpperLevel = bomUpperLevels.get(0);
+//                        bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
+//                    }
+//                }
+//            }
         }
         if(!serialNumberList.isEmpty()) {
             for(int i = 0; i < serialNumberList.size(); i++) {
@@ -558,7 +577,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                     snUpperLevel.setUlPartRev(bomUpperLevel.getUlPartRev());
                 } else {
                     snUpperLevel.setUlBomRev(BigDecimal.ZERO);
-                    snUpperLevel.setUlPartRev("N/A");
+                    snUpperLevel.setUlPartRev(requestDTO.getPartRevision());
                 }
 
                 success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(snUpperLevel);
@@ -596,7 +615,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     
     private boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetupDTO snSetup, List<String> buList) throws SQLException {
         boolean isSuccessful = true;
-        if(isSuccessful && "O".equals(snSetup.getOperationValidate()) && !requestDTO.isSkipOperationCodeValidation()) {
+        if(isSuccessful && !"O".equals(snSetup.getOperationValidate()) && !requestDTO.isSkipOperationCodeValidation()) {
             GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), buList);
             if(gOperation == null) {
                 response.setMessage("INVALID_OPERATION_CODE");

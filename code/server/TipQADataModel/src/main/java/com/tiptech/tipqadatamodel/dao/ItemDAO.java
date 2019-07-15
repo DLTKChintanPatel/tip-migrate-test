@@ -1,4 +1,4 @@
-// LINT_TAG A3005A44678230C74DF5A6222E4C592CF00FF7BC589B670C35B2F7BA646B81
+// LINT_TAG 7275DA16B8E930CFE10E945E66DE7B38392114F780A244C009B2AB692D5C7620
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1317,8 +1317,12 @@ public class ItemDAO extends BaseDAO {
         
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("workOrder", workOrder));
+        if(!isNullorEmpty(partNumber)) {
+            cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        }
+        if(!isNullorEmpty(workOrder)) {
+            cr.add(Restrictions.eq("workOrder", workOrder));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.addOrder(Order.asc("ulPartRev"));
         
@@ -1332,9 +1336,15 @@ public class ItemDAO extends BaseDAO {
         
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("ulPartRev", partRev));
+        if(!isNullorEmpty(partNumber)) {
+            cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        }
+        if(!isNullorEmpty(workOrder)) {
+            cr.add(Restrictions.eq("workOrder", workOrder));
+        }
+        if(!isNullorEmpty(workOrder)) {
+            cr.add(Restrictions.eq("ulPartRev", partRev));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         
         List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();
