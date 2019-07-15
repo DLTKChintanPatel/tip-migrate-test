@@ -1,4 +1,4 @@
-// LINT_TAG 4D755790CF53F3D9BDA68C46152154D0DA95BFE183A26BD5DEFC37B4E4FF50B7
+// LINT_TAG 139538FC34EA685E51CCDDCBAA9CBAE4231A71BF7CD65AD46984ACE72CACD2BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -44,7 +45,8 @@ public class StgWoPickListDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgWoPickList.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        String statusValues[] = {"P", "I"};
+        cr.add(Restrictions.in("rStatus", statusValues));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgWoPickList> response = (List<StgWoPickList>) cr.list();
@@ -91,7 +93,7 @@ public class StgWoPickListDAO {
         return response;
     }
     
-    public GWorkOrdersPickList getGWoPickList(String workOrder, String llComponentBomConfigId, String hostOrganization, String businessUnit) {
+    public List<GWorkOrdersPickList> getGWoPickList(String workOrder, String llComponentBomConfigId, String hostOrganization, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
@@ -101,17 +103,7 @@ public class StgWoPickListDAO {
         cr.add(Restrictions.eq("hostOrganization", hostOrganization));
         cr.add(Restrictions.eq("RStatus", "A"));
 
-        GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
-        
-        if (Objects.isNull(gWoPickList)) {
-            gWoPickList = new GWorkOrdersPickList();
-            gWoPickList.setWorkOrder(workOrder);
-            gWoPickList.setBusinessUnit(businessUnit);
-            gWoPickList.setHostOrganization(hostOrganization);
-            gWoPickList.setLlComponentBomConfigId(llComponentBomConfigId);
-            //defaults for new record
-            gWoPickList.setRStatus("A");
-        }
+        List<GWorkOrdersPickList> gWoPickList = (List<GWorkOrdersPickList>) cr.list();
         return gWoPickList;
     }
     
@@ -131,6 +123,9 @@ public class StgWoPickListDAO {
         if (!Objects.isNull(serialNumber)) {
             cr.add(Restrictions.eq("serialNumber", serialNumber));
         }
+        
+        cr.addOrder(Order.desc("picklistSeqNo"));
+        cr.setMaxResults(1);
 
         GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
         if (Objects.isNull(gWoPickList)) {
@@ -147,7 +142,7 @@ public class StgWoPickListDAO {
         return gWoPickList;
     }
     
-    public GWorkOrdersPickList getGWoPickList(String workOrder, long picklistSeqNo, String batchLotCode, String serialNumber, String businessUnit) {
+    public GWorkOrdersPickList getGWoPickList(String workOrder, long picklistSeqNo, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
@@ -156,20 +151,12 @@ public class StgWoPickListDAO {
         BigDecimal seqNo = new BigDecimal(picklistSeqNo);
         cr.add(Restrictions.eq("picklistSeqNo", seqNo));
         cr.add(Restrictions.eq("RStatus", "A"));
-        
-        if (!Objects.isNull(batchLotCode)) {
-            cr.add(Restrictions.eq("batchLotCode", batchLotCode));
-        }
-        if (!Objects.isNull(serialNumber)) {
-            cr.add(Restrictions.eq("serialNumber", serialNumber));
-        }
 
         GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
         if (Objects.isNull(gWoPickList)) {
             gWoPickList = new GWorkOrdersPickList();
             gWoPickList.setWorkOrder(workOrder);
             gWoPickList.setBusinessUnit(businessUnit);
-            gWoPickList.setBatchLotCode(batchLotCode);
             gWoPickList.setPicklistSeqNo(new BigDecimal(picklistSeqNo));
             //defaults for new record
             gWoPickList.setRStatus("A");
@@ -177,7 +164,7 @@ public class StgWoPickListDAO {
         return gWoPickList;
     }
     
-    public GWorkOrdersPickList getSerializedHeatCode(String partNumber, String serialNumber, String businessUnit) {
+    public Object[] getSerializedHeatCode(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -197,11 +184,11 @@ public class StgWoPickListDAO {
         query.setParameter("partNumber", partNumber);
         query.setParameter("serialNumber", serialNumber);
         
-        GWorkOrdersPickList woPickList = (GWorkOrdersPickList) query.uniqueResult();
+        Object[] woPickList = (Object[]) query.uniqueResult();
         return woPickList;
     }
     
-    public List<GWorkOrdersPickList> getLotControlledHeatCode(String partNumber, String batchLotCode, String businessUnit) {
+    public List<Object[]> getLotControlledHeatCode(String partNumber, String batchLotCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -217,7 +204,7 @@ public class StgWoPickListDAO {
         query.setParameter("partNumber", partNumber);
         query.setParameter("batchLotCode", batchLotCode);
         
-        List<GWorkOrdersPickList> woPickList = (List<GWorkOrdersPickList>) query.list();
+        List<Object[]> woPickList = (List<Object[]>) query.list();
         return woPickList;
     }
     

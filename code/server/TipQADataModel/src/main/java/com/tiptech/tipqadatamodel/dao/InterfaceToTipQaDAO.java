@@ -1,4 +1,4 @@
-// LINT_TAG A71465CDFF3239A51C808E2DCC31A2AB1AE7817AF3E96CAD032130217F6A065E
+// LINT_TAG 148FB06809A54E161B4D5250C9AC73B8B44F21E317AA9E29796E5EB96A0BE283
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -1089,26 +1090,48 @@ public class InterfaceToTipQaDAO {
                 Boolean createConfig = "T".equals(buCreateConfig);
                 Boolean referentialTraceability = "T".equals(buReferentialTraceability);
                 
+                Map<String, Object> prevMap = new HashMap<>();
+                Map<String, Object> curMap = new HashMap<>();
+                prevMap.put("workOrder", "");
+                prevMap.put("hostOrganization", "");
+                prevMap.put("businessUnit", "");
+                
                 List<StgWoPickList> stgWoPickLists = stgWoPickListDAO.getWoPickList(businessUnit);
                 for (StgWoPickList stgWoPickList : stgWoPickLists) {
+                    
+                    curMap.put("workOrder", stgWoPickList.getWorkOrder());
+                    curMap.put("hostOrganization", stgWoPickList.getHostOrganization());
+                    curMap.put("businessUnit", stgWoPickList.getBusinessUnit());
+
                     logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Work Order Picklist record: " + stgWoPickList.getWoPickListId()));
 
                     String[] propertiesToSkip = null;
                     Boolean saveResult = true;
-                    GWorkOrdersPickList gWoPickList;
-                    String errorMessage = null;
-                    
-                    if (referentialTraceability == true) {
-                        gWoPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(), 
+                    GWorkOrdersPickList gWoPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(), 
                                 stgWoPickList.getLlComponentBomConfigId(), stgWoPickList.getHostOrganization(), 
                                 stgWoPickList.getBatchLotCode(), stgWoPickList.getSerialNumber(), businessUnit );
-                    } else {
-                        gWoPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(), stgWoPickList.getPicklistSeqNo(), stgWoPickList.getBatchLotCode(), stgWoPickList.getSerialNumber(), businessUnit);
-                    }
+                    String errorMessage = null;
                     
                     Boolean newRecord = !(gWoPickList.getGWorkOrdersPickListPk()> 0L);
                     
-                    if ("A".equals(gWoPickList.getRStatus())) {
+                    if ("I".equals(stgWoPickList.getrStatus()) && !newRecord) {
+                        if (referentialTraceability == true) {
+                            List<GWorkOrdersPickList> gWoPickLists = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(), stgWoPickList.getLlComponentBomConfigId(),
+                                    stgWoPickList.getHostOrganization(), businessUnit);
+                            for (GWorkOrdersPickList woPickList : gWoPickLists) {
+                                woPickList.setRStatus("I");
+                                
+                                stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo, logs);
+                            }
+                        } else {
+                            GWorkOrdersPickList woPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(), stgWoPickList.getPicklistSeqNo(), businessUnit);
+                            if (!Objects.isNull(woPickList)) {
+                                woPickList.setRStatus("I");
+                                
+                                stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo, logs);
+                            }
+                        }
+                    } else if ("P".equals(stgWoPickList.getrStatus())) {
                         
                         if ("D".equals(stgWoPickList.getTransType()) && !newRecord) {
                             gWoPickList.setRStatus("I");  //Inactivate the Work Order in main table
@@ -1119,9 +1142,18 @@ public class InterfaceToTipQaDAO {
                         if (referentialTraceability) {
                             copyProperties(stgWoPickList, gWoPickList, nullPropertyNames);
                             
-                            if (newRecord) {
-                                // set defaults
+//                            if (newRecord) {
+//                                // set defaults
+//                                gWoPickList.setPicklistSeqNo(BigDecimal.ONE);
+//                            } else {
+//                                gWoPickList.setPicklistSeqNo(gWoPickList.getPicklistSeqNo().add(BigDecimal.ONE));
+//                            }
+                            if (newRecord && !prevMap.equals(curMap)) {
                                 gWoPickList.setPicklistSeqNo(BigDecimal.ONE);
+                                
+                                prevMap.put("workOrder", stgWoPickList.getWorkOrder());
+                                prevMap.put("hostOrganization", stgWoPickList.getHostOrganization());
+                                prevMap.put("businessUnit", stgWoPickList.getBusinessUnit());
                             } else {
                                 gWoPickList.setPicklistSeqNo(gWoPickList.getPicklistSeqNo().add(BigDecimal.ONE));
                             }
@@ -1129,27 +1161,27 @@ public class InterfaceToTipQaDAO {
                             try {
                                 if (!Objects.isNull(stgWoPickList.getSerialNumber()) && !Objects.isNull(stgWoPickList.getComponent())) {
                                     // get single heatcode
-                                    GWorkOrdersPickList serializedResult = stgWoPickListDAO.getSerializedHeatCode(stgWoPickList.getComponent(), stgWoPickList.getSerialNumber(), businessUnit);
+                                    Object[] serializedResult = stgWoPickListDAO.getSerializedHeatCode(stgWoPickList.getComponent(), stgWoPickList.getSerialNumber(), businessUnit);
                                     if (!Objects.isNull(serializedResult)) {
-                                        gWoPickList.setHeatCode(serializedResult.getHeatCode());
+                                        gWoPickList.setHeatCode((String) serializedResult[0]);
                                     }
 
                                     saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
                                 } else if (!Objects.isNull(stgWoPickList.getBatchLotCode()) ) {
                                     // get Lot Controlled headCodes
-                                    List<GWorkOrdersPickList> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
+                                    List<Object[]> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
 
                                     BigDecimal seqNo =  gWoPickList.getPicklistSeqNo();
                                     BigDecimal increment = new BigDecimal("0.001");
 
-                                    for (GWorkOrdersPickList woPickList : lotControlledHeatCodes) {
-                                        gWoPickList.setHeatCode(woPickList.getHeatCode());
+                                    for (Object[] heatCode : lotControlledHeatCodes) {
+                                        gWoPickList.setHeatCode((String) heatCode[0]);
                                         gWoPickList.setPicklistSeqNo(seqNo);
                                         gWoPickList.setGWorkOrdersPickListPk(0L);  // save it as new record;
 
                                         seqNo = seqNo.add(increment);
 
-                                        saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                                        saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, true, logId, agentInfo, logs);
                                     }
                                 }
                             } catch (Exception ex) {
@@ -1226,7 +1258,6 @@ public class InterfaceToTipQaDAO {
                         List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
                         
                         for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
-                            String errorMessage = null;
                             GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
                             Boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
                             
@@ -1260,11 +1291,8 @@ public class InterfaceToTipQaDAO {
                                     propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                         .toArray(String[]::new);
                                     
-                                    if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps)) {
-                                        if (! "D".equals(stgWoOpStep.getTransType())) {
-                                            // it's not being deleted
-                                            continue;
-                                        }
+                                    if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps) && !"D".equals(stgWoOpStep.getTransType()) ) {
+                                        continue;
                                     }
                                     copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
                                 }

@@ -1,4 +1,4 @@
-// LINT_TAG B11EAC76E6290BEF291E6BB7C1A94F53246659748DBC27AB4A7004804147C654
+// LINT_TAG 73C8DCCC0F92619DBAD67815690EA3CF09DAFBF58AFCE7619DC95425C7C87C15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -441,7 +441,7 @@ public class SnProcDAO extends BaseDAO {
         query.setParameter( "BUSINESS_UNIT", aRequest.getBusinessUnit() );
 //        BigDecimal rev  = (BigDecimal) query.uniqueResult();
         Object result = (Number) query.uniqueResult();
-        BigDecimal rev = new BigDecimal( result.toString() );
+        BigDecimal rev = (!isNull(result))? new BigDecimal( result.toString() ) : null;
         if ( rev != null ) {
             revision = rev.longValue();
         }
@@ -1927,6 +1927,11 @@ public class SnProcDAO extends BaseDAO {
             serialAssign.setOperator(aRequest.getOperator());
             serialAssign.setAssetNumber(assetId);
             serialAssign.setLastOperation(aRequest.getOperationCode());
+            serialAssign.setSerialnum(serialNum);
+            serialAssign.setCustSnMtsn(0L);
+            serialAssign.setCustSnAttachmentGrp(0L);
+            serialAssign.setIsCustSnTextRevised("F");
+            serialAssign.setIsCustSnAttachmentRevised("F");
             
             try {
                 this.saveGSerialAssign(serialAssign, false);
