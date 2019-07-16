@@ -2909,23 +2909,40 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                                 subQuery.setParameter("attachmentUsageType", agentOptions.attachmentUsageType);
                             }
 
-                            List<Object[]> queries = query.list();
-                            String headerText = "";
-                            String purchaseText = "";
+                            List<Object[]> queries = subQuery.list();
+                            StringBuilder headerText = new StringBuilder(1024);
+                            StringBuilder purchaseText = new StringBuilder(1024);
                             for (Object[] QR : queries) {
                                 String poLevel = (String) QR[5];
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
-                                    headerText = headerText + (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
+                                    if(!isNull(QR[23])) {
+                                        headerText.append(QR[23].toString());
+                                        headerText.append("br br");
+                                    }
+                                    if(!isNull( QR[22])) {
+                                        headerText.append(QR[22].toString());
+                                        headerText.append("br br");
+                                    }
+
                                 } else if ("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
-                                    purchaseText = purchaseText + (String) QR[23] + "br" + "br" + (String) QR[22] + "br" + "br";
+                                    if(!isNull(QR[23])) {
+                                        purchaseText.append(QR[23].toString());
+                                        purchaseText.append("br br");
+                                    }
+                                    if(!isNull( QR[22])) {
+                                        purchaseText.append(QR[22].toString());
+                                        purchaseText.append("br br");
+                                    }
                                 }
                             }
-
-                            Clob text = new javax.sql.rowset.serial.SerialClob(headerText.toCharArray());
-                            stgPoLineItem.setPurchaseHeaderText(text);
-                            text = new javax.sql.rowset.serial.SerialClob(purchaseText.toCharArray());
-                            stgPoLineItem.setPurchaseText(text);
-
+                            if(headerText.length() > 0) {
+                                Clob text = new javax.sql.rowset.serial.SerialClob(headerText.toString().toCharArray());
+                                stgPoLineItem.setPurchaseHeaderText(text);
+                            }
+                            if(purchaseText.length() > 0) {
+                                Clob text = new javax.sql.rowset.serial.SerialClob(purchaseText.toString().toCharArray());
+                                stgPoLineItem.setPurchaseText(text);
+                            }
                         }
 
                         hostRecordDate = (Date) queryResult[0];
