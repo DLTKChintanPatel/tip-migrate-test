@@ -1,4 +1,4 @@
-// LINT_TAG 73A541295A8AFBDDA764DC887CC7014F09997F7C777A86EF74358E11D316F91A
+// LINT_TAG 292112851780BAE887345958C5846BE580CABE1A6AD8A7520757E9942E2B472B
 'use strict';
 import $log from 'hlog';
 
@@ -19,12 +19,11 @@ class PlanningApprovalTypeFormViewService {
         return this.dataService.deleteGPlanApprovalGroup(params).then(result => result.data);
     }
 
-    saveUpdatePlanningApprovalType(params)
-    {
+    saveUpdatePlanningApprovalType(params) {
         return this.dataService.saveUpdateGPlanningApprovalType(params).then(result => result.data);
     }
 
-    getGridColumns(lang){
+    getGridColumns(lang) {
         let columns = [
             {
                 "alignment":    'center',
@@ -37,7 +36,7 @@ class PlanningApprovalTypeFormViewService {
                 "dataField":    'approvalGroup',
                 "caption":      lang.APPROVAL_GROUP,
                 "allowEditing": true,
-                
+
             },
             {
                 "alignment":    'center',
@@ -50,11 +49,12 @@ class PlanningApprovalTypeFormViewService {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
+                "format":       'MM/dd/yyyy hh:mm',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 'dataType':     'date'
             },
-           
+
         ];
         return columns;
     }
@@ -64,6 +64,5 @@ class PlanningApprovalTypeFormViewService {
     }
 }
 
-
-PlanningApprovalTypeFormViewService.factory.$inject = ['dataService'];
+PlanningApprovalTypeFormViewService.factory.$inject = [ 'dataService' ];
 export default PlanningApprovalTypeFormViewService;

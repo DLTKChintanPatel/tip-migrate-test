@@ -1,4 +1,4 @@
-// LINT_TAG C65FC1D0FBCD98F2097CD56CA83EBF7DCD604EE54115925895DF7BF9A59AFB19
+// LINT_TAG 29871935C612DBC309F6E5DA34285A5BE7501B54612A4C886907900BD3B20A82
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -193,11 +193,10 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         angular.element('#loginIdQuery').modal('hide');
         if (this.selectMultipleRelation) {
             if (selectedRows && selectedRows.length > 0) {
-                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginid));
+                let exist = selectedRows.some(item => this.originalLoginIdApprovalGridData.some(item2 => item2.loginid == item.loginId));
                 let relationList = [];
                 if (exist) {
-                    let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_REL;
-                    this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage("DUPLICATE_PROGRAM_TO_APPROVAL_RELATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let self = this;
                     selectedRows.forEach(element => {
@@ -232,7 +231,12 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
     saveRelations(params) {
         this.programToPlanApprovalRelationFormViewService.saveUpdateGdProgramToLogin(params).then(result => {
             if (result.message) {
-                this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(result => {
+                        if (this.domain.relationDataEdited) {
+                            this.focusGridLoginIdField();
+                        }
+                    });
             } else {
                 this.originalLoginIdApprovalGridData = [];
                 this.domain.relationDataEdited = false;
@@ -254,12 +258,17 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                 };
                 this.saveRelations(params);
             } else {
-                let warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_APPROVAL_REL;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show("DUPLICATE_PROGRAM_TO_APPROVAL_RELATION", this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(result => {
+                        this.focusGridLoginIdField();
+                    });
             }
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(result => {
+                    this.focusGridLoginIdField();
+                });
         }
     }
 
@@ -331,6 +340,15 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                     this.selectedRelation = {};
                 }
             }
+        }
+    }
+
+    focusGridLoginIdField() {
+        let dataGrid = getGridInstance(this.loginIdApprovalRelationGridContainer);
+        let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelation);
+        let columnIndex = dataGrid.getVisibleColumns().findIndex(item => item.dataField == 'loginid');
+        if (!isNaN(rowIndex) && rowIndex > -1 && columnIndex > -1) {
+            dataGrid.getCellElement(rowIndex, columnIndex).click();
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7400142FB11D085284F32E880E1EEB8E48A0F54C59A1E77061AD89931EDE9BB2
+// LINT_TAG 35CF186A99133DEB9CAA54A608520EDFE18744E8571CDCD49616630AE472E2DB
 'use strict';
 
 class ProgramToPlanApprovalRelationListService {
@@ -6,27 +6,27 @@ class ProgramToPlanApprovalRelationListService {
         this.dataService = dataService;
     }
 
-    getProgramCodeListGridColumns(lang){
+    getProgramCodeListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM,
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'programDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
         ];
         return columns;
@@ -37,5 +37,5 @@ class ProgramToPlanApprovalRelationListService {
     }
 }
 
-ProgramToPlanApprovalRelationListService.factory.$inject = ['dataService'];
+ProgramToPlanApprovalRelationListService.factory.$inject = [ 'dataService' ];
 export default ProgramToPlanApprovalRelationListService;

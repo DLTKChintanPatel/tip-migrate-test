@@ -1,4 +1,4 @@
-// LINT_TAG ED2E8BE975830DAAC4993D100632C565AD5F0BB7F49A0AEA1DB3CBE349E3007
+// LINT_TAG C7257F861B62B14FA525979D5237E0C095E0AD4F2F69FE16FBF8592E47562B16
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -173,11 +173,20 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             .then(data => {
                 if (data.message == 'DUPLICATE_RECORD') {
                     let warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.focusPlanningApprovalType();
+                        });
                 } else if (data.message) {
                     let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.focusPlanningApprovalType();
+                        });
                 } else {
+                    if (data.gplanningApprovalType) {
+                        data.gplanningApprovalType.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data.gplanningApprovalType.dateModified);
+                    }
                     if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
                         this.domain.recordInserted(data.gplanningApprovalType);
                     } else {
@@ -199,13 +208,17 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].ENTER_VALID_APPROVAL_TYPE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(response => {
-                    //@TODO Set focus on code
+                .then(() => {
+                    this.focusPlanningApprovalType();
                 });
 
             return false;
         }
         return true;
+    }
+
+    focusPlanningApprovalType() {
+        $('#planningApprovalType').focus();
     }
 
     /*Start Approval Grid*/
@@ -239,7 +252,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             $.each(columns, function (index, col) {
                 if (col.dataField === 'approvalGroup') {
                     col.editCellTemplate = (container, options) => {
-                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
+                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" id="approvalGroup" class="form-control"`;
                         templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
                         templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
                         templtet += `</div><div class="col-sm-2" text-center">`;
@@ -476,7 +489,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         if (!this.customEditField.approvalGroup) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    this.focusGridApprovalGroupField();
+                });
             return d.promise();
         }
 
@@ -510,6 +526,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                     let warningMessage = data2.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
+                            this.focusGridApprovalGroupField();
                             d.reject(warningMessage);
                         });
                 } else {
@@ -532,7 +549,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             .then(data => {
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(() => {
+                            this.focusGridApprovalGroupField();
+                        });
                 } else {
                     this.gridData = [];
                     this.currentRecordIndex = -1;
@@ -551,7 +571,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     validateApprovalEditedRecord() {
         if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    this.focusGridApprovalGroupField();
+                });
 
             return false;
         }
@@ -561,8 +584,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     validateApprovalNewRecord() {
         if (!this.record.planningApprovalType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    this.focusGridApprovalGroupField();
+                });
             return false;
         }
         return true;
@@ -672,6 +697,13 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     approvalGroupClickOk(data) {
         this.customEditField.approvalGroup = data;
         this.gridValueChanged('approvalGroup', data);
+    }
+
+    focusGridApprovalGroupField() {
+        let approvalGroupField = $('#approvalGroup');
+        if (approvalGroupField) {
+            approvalGroupField.focus();
+        }
     }
 
     cleanup ( eventType, event ) {
