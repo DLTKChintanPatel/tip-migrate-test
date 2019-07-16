@@ -770,7 +770,8 @@ class NonconformanceController extends ComponentController {
                 "siteCode":       ncRecord.siteCode,
                 "ncCommodity":    ncRecord.ncCommodity,
                 "isNcViewOnly":   false,
-                "workCenterDesc": ncRecord.workCenterDesc
+                "workCenterDesc": ncRecord.workCenterDesc,
+                "ncInspector":    ncRecord.ncInspector
             };
             let ncList = this.domain.getNcList();
             let index = ncList.indexOf(this.domain.getSelectedListRow());
@@ -819,7 +820,8 @@ class NonconformanceController extends ComponentController {
                 "siteCode":       ncRecord.siteCode,
                 "ncCommodity":    ncRecord.ncCommodity,
                 "isNcViewOnly":   false,
-                "workCenterDesc": ncRecord.workCenterDesc
+                "workCenterDesc": ncRecord.workCenterDesc,
+                "ncInspector":    ncRecord.ncInspector
             };
             let ncList = this.domain.getNcList();
             ncList.push(row);
