@@ -1,4 +1,4 @@
-// LINT_TAG 9D678B40D5DA0D54D2366FCAFD92370E02F901144ACCFD0B51F2F2D990AB3EB1
+// LINT_TAG 34AC7676882E3E802A3AD520D2195309306EBE84600F66885E1485B8ED1DD192
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -937,7 +937,7 @@ public class InterfaceOracleToTipQaDAO {
                 processSubAgentOperations(agentInfo, logId);
             }
             
-            if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 2) {
+            if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1) {
                 processSerialNumberForWorkOrderWipOperation(agentInfo, logId);
             }
             
@@ -1110,7 +1110,7 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
             }
         }
 
-        if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1) {
+        if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 0) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign");
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT \n"
