@@ -40,7 +40,7 @@ public class AgentScheduleExecutor implements Runnable {
     private final InterfaceOracleToTipQaService interfaceOracleToTipQaService;
     private final InterfaceDAO interfaceDAO;
 
-    private Map<String, Future<?>> threadMap = new HashMap<>();
+    private static Map<String, Future<?>> threadMap = new HashMap<>();
 
     @Autowired
     public AgentScheduleExecutor(
