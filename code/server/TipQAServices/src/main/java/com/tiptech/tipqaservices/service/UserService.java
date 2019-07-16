@@ -1,4 +1,4 @@
-// LINT_TAG 77FD6B17CC9ACDC74DB3EAA6A3F472BAF8A5525777D3DE173989FF1AAB1CCCF5
+// LINT_TAG 9C02DC50827FCACFEA6436B231CCCF5ABD08576FE01E96AC3614932BB8F5A1A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -566,6 +566,7 @@ public class UserService {
     }
 
     //mob: Added logout to remove GAudit for a loginId
+    @Loggable
     public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId, boolean isRestrictedSupplier) throws Exception {
         if(isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));

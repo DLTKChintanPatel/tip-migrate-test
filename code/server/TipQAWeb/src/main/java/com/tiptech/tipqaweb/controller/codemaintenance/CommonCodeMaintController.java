@@ -1,4 +1,4 @@
-// LINT_TAG A9C3AD5F962E0A497210775787EEBDD50FB1004D838AA8F1933DD2A0BDFEDB9F
+// LINT_TAG 1C91586137344265C4331F939537EDA0ACE5453BF5DAFC8453F17E9B58865CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -332,7 +332,6 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
@@ -411,7 +410,6 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @Loggable
     @RequestMapping(value = "/cm/listCommodityCodes", method = RequestMethod.PUT)
     public CommCodeListResponseDTO listCommodityCodes(@RequestBody ListCommCodeRequestDTO req) {
         CommCodeListResponseDTO response = null;
@@ -428,7 +426,6 @@ public class CommonCodeMaintController {
         return response;
     }
 
-    @Loggable
     @RequestMapping(value = "/cm/listPartGroups", method = RequestMethod.PUT)
     public PartGroupListResponseDTO listPartGroups(@RequestBody PartGroupListRequestDTO req) {
         PartGroupListResponseDTO response = null;
@@ -444,7 +441,7 @@ public class CommonCodeMaintController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/cm/listClauseCodes", method = RequestMethod.PUT)
     public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = null;
@@ -1555,7 +1552,7 @@ public class CommonCodeMaintController {
             logger.error(e.getMessage(), e);
         }
     }
-    @Loggable
+    
     @RequestMapping(value = "/cm/getLocationCodeList", method = RequestMethod.PUT)
     public LocationCodeListResponseDTO getLocationCodeList(@RequestBody LocationCodeListRequestDTO request) {
         LocationCodeListResponseDTO response = null;

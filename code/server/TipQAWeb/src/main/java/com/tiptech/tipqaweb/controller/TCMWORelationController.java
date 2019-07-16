@@ -1,7 +1,6 @@
-// LINT_TAG A72E9F8F2BCBBEB898D33F49578C277FAB78C37DEFB982E701D480791DA34ACD
+// LINT_TAG DD0DD3029EB7CF72DE6F34EACFA1BF48172977B8DB54C2526C701851849E05EC
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 // import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
@@ -27,7 +26,6 @@ import java.util.Objects;
 
 @Controller
 @ResponseBody
-@Loggable
 @RequestMapping(value = "tcm/proc/woRelation")
 public class TCMWORelationController {
     private final TCMWORelationsService service;

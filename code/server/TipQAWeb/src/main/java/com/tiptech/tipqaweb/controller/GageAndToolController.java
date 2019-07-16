@@ -1,4 +1,4 @@
-// LINT_TAG 3AB725115E054075D13DB76D96FF531A228BBB99E2DFA6A4774F7A2CC6462DB3
+// LINT_TAG 7BA3E8227D4FBF25C46E9314D7EF3DD51DF42BF296003F34E936ECF4FF7F2E2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,6 @@ import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
@@ -95,7 +94,6 @@ public class GageAndToolController {
     @Autowired
     private GageAndToolService gageAndToolService;
     
-    @Loggable
     @RequestMapping(value = "gt/toolTypeStockRoomRel", method = RequestMethod.PUT)
     public @ResponseBody GtStockRoomListResponse getCustomer(@RequestBody BaseRequestDTO req){
         GtStockRoomListResponse response = null;

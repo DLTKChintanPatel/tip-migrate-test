@@ -1,4 +1,4 @@
-// LINT_TAG 5AE593EDF215C1054590BBCED30C531CE8C2FA52CEF4384520E5679458907154
+// LINT_TAG 60A88DD8FE1D71900B48F57E74588FD185A1B84EE81B2A8FEABFC6584194ADD1
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
@@ -398,8 +398,9 @@ public class LoginController {
         PropertyUtil.resetLoadedUIStrings();
         return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
     }
+    
     //mob: Added logout to cleanup GAudit
-
+    @Loggable
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response = null;
