@@ -967,7 +967,7 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
-public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions) throws Exception {
+    public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
