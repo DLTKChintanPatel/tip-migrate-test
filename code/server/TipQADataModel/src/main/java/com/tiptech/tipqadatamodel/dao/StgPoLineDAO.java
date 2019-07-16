@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgPoLineDAO")
-@Transactional
 public class StgPoLineDAO {
     final static Logger logger = LogManager.getLogger(StgPoLineItem.class);
     @Autowired
@@ -50,21 +49,21 @@ public class StgPoLineDAO {
 
     public Boolean savePoLine(StgPoLineItem poLine, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
+        //Transaction tx = null;
 
         Session session = sessionFactory.openSession();
         try{
            validatePoLine(poLine,logId, agentInfo);
             if(poLine.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+          //      tx = session.beginTransaction();
+            //    tx.setTimeout(1000);
                 if (isNewRecord) {
                     session.save(poLine);
                 }
                 else{
                     session.update(poLine);
                 }
-                tx.commit();
+              //  tx.commit();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved Po Line: " + poLine.getPoLine() + " Number:" + poLine.getPoNumber()));
 
@@ -76,9 +75,9 @@ public class StgPoLineDAO {
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "Saved Po Line: " + poLine.getPoLine() + " Number:" + poLine.getPoNumber() + "; Exception: " + e.getMessage()));
 
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
 
@@ -110,13 +109,14 @@ public class StgPoLineDAO {
     }
 
 
-    public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber,long poLine,long releaseNum) {
+    public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber,long poLine,long releaseNum, long shipmentNum ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoLineShipment.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("poLine", poLine));
         cr.add(Restrictions.eq("releaseNum", releaseNum));
+        cr.add(Restrictions.eq("shipmentNum", shipmentNum));
         RiPoLineShipment poLineShipment = (RiPoLineShipment) cr.uniqueResult();
         return poLineShipment;
     }
@@ -124,19 +124,19 @@ public class StgPoLineDAO {
 
     public Boolean saveClauseCode(StgClauseCode stgClauseCode, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)throws Exception {
         Boolean response = false;
-        Transaction tx = null;
+      //  Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             validationClauseCode(stgClauseCode,logId, agentInfo);
             if (stgClauseCode.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+              //  tx = session.beginTransaction();
+                //tx.setTimeout(1000);
                 if (isNewRecord) {
                     session.save(stgClauseCode);
                 } else {
                     session.update(stgClauseCode);
                 }
-                tx.commit();
+              //  tx.commit();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved Stg Clause Code: " + stgClauseCode.getClauseCode()));
             }
@@ -145,9 +145,9 @@ public class StgPoLineDAO {
         catch (Exception e) {
             stgClauseCode.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "Saved Stg Clause Code: " + stgClauseCode.getClauseCode() + "; Exception: " + e.getMessage()));
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
         }
@@ -159,20 +159,20 @@ public class StgPoLineDAO {
 
     public Boolean savePoLineItemClasue(StgPoLineItemClause stgPoLineItemClause, Boolean isNewRecord,long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)throws Exception {
         Boolean response = false;
-        Transaction tx = null;
+        //Transaction tx = null;
         Session session = sessionFactory.openSession();
 
         try {
             validatePoLineItemClause(stgPoLineItemClause,logId, agentInfo);
             if (stgPoLineItemClause.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+                //tx = session.beginTransaction();
+                //tx.setTimeout(1000);
                 if (isNewRecord) {
                     session.save(stgPoLineItemClause);
                 } else {
                     session.update(stgPoLineItemClause);
                 }
-                tx.commit();
+              //  tx.commit();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getPoLineItemClauseId()));
             }
@@ -182,9 +182,9 @@ public class StgPoLineDAO {
             stgPoLineItemClause.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getPoLineItemClauseId() + "; Exception: " + e.getMessage()));
-            if (tx != null) {
+    /*        if (tx != null) {
                 tx.rollback();
-            }
+            }*/
             throw e;
         }
         finally {

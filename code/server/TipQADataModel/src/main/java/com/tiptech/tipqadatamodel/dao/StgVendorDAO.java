@@ -1,4 +1,4 @@
-// LINT_TAG 29408F10FAA8B2C22B7850A6611A6B0B77E19B65EEF79159774F9AA65EBE4D7E
+// LINT_TAG 4F2C2D31762031DF8EBC6320B2CDB5084E4DFA24A6BC53D2AF79AEB61BC9FC2D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -153,18 +153,22 @@ public class StgVendorDAO {
         return response;
     }
 
-    public GVendorSites getGVendorSites(String businessUnit, String vNumber, String siteCode ) {
+    public GVendorSites getGVendorSites(String businessUnit, String vNumber, String siteCodeOrHostSiteId, boolean isSiteId) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendorSites.class);
         cr.add(Restrictions.eq("VNumber", vNumber));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
+        if(isSiteId) {
+            cr.add(Restrictions.eq("siteCode", siteCodeOrHostSiteId));
+        } else {
+            cr.add(Restrictions.eq("hostSiteId", siteCodeOrHostSiteId));
+        }
         GVendorSites vendorSites = (GVendorSites) cr.uniqueResult();
         if(Objects.isNull(vendorSites)) {
             vendorSites = new GVendorSites();
             vendorSites.setVNumber(vNumber);
             vendorSites.setBusinessUnit(businessUnit);
-            vendorSites.setSiteCode(siteCode);
+            vendorSites.setSiteCode(siteCodeOrHostSiteId);
             vendorSites.setRStatus("A");
         }
         return vendorSites;

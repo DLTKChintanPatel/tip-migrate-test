@@ -71,7 +71,6 @@ import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
-
 import static java.util.Objects.isNull;
 import java.util.Arrays;
 import java.util.Date;
@@ -2738,6 +2737,8 @@ public class InterfaceOracleToTipQaDAO {
         if (!agentOptions.attachmentTitleFilter.isEmpty()) {
             sql.append("and upper(ATTACHMENT_TITLE) like  :attachmentTitle ");
         }
+
+
         return  sql.toString();
 
     }
@@ -2772,6 +2773,7 @@ public class InterfaceOracleToTipQaDAO {
             if (!agentOptions.attachmentTitleFilter.isEmpty()) {
                 sql.append("and upper(ATTACHMENT_TITLE) like  :attachmentTitle");
             }
+
 
             Date hostRecordDate = null;
             Date currentDate = null;
@@ -2859,8 +2861,7 @@ public class InterfaceOracleToTipQaDAO {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
-            //TODO REMOVE THIS LINE
-           // sql.append(" and ROWNUM <=100 AND PO_NUMBER = '544' and PO_LINE= '1' ");
+
 
             hostRecordDate = null;
 //            //Date hostRecordDateSets = null;
@@ -2976,6 +2977,7 @@ public class InterfaceOracleToTipQaDAO {
                         stgPoLineItem.setShipmentNum(shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty( isNull(shiptmentQty) ? null : shiptmentQty.longValue());
                         stgPoLineItem.setScheduleDate((Date) queryResult[8]);
+
                         stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
                         stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
                         stgPoLineItem.setPartNumber((String) queryResult[11]);

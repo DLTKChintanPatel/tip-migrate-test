@@ -1755,7 +1755,7 @@ public class InterfaceToTipQaDAO {
 
                     if(saveResult && newRecord  && "F".equals(ASBSC) ) {
 
-                        GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
+                        GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), false);
                         if( gVendorSites.getGVendorSitesPk() == 0  ) {
                             gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
                             gVendorSites.setBusinessUnit(businessUnit);
@@ -1774,7 +1774,7 @@ public class InterfaceToTipQaDAO {
             for (StgVendorSites stgSites : stgVendorSites) {
                 String errorMessage = null;
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "VendorSites record: " + stgSites.getvNumber()));
-                GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getSiteCode());
+                GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getHostSiteId(), true);
                 GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
 
                 String supStatus = gVendor.getVStatus();
@@ -2298,7 +2298,9 @@ public class InterfaceToTipQaDAO {
                 String errorMessage = null;
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Po Line record: " + stgPoLineItem.getPoLine()));
                 RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
-                RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum());
+                RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit,
+                        stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum(),
+                        stgPoLineItem.getShipmentNum());
                 Boolean newRecord = !(riPoLineItem.getRiPoLineItemPk() > 0L);
                 Boolean newShipment = Objects.isNull(riPoLineShipment);
                 if(Objects.isNull(riPoLineShipment)) {
