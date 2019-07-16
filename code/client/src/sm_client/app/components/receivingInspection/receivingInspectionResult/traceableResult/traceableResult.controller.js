@@ -1,4 +1,4 @@
-// LINT_TAG 2A859423F0ED261347ADF0CBF11CA513FB71DA36A3741FEAE369A2FC318822C5
+// LINT_TAG 662F257ACDE7D59C59D136654936D62737C2B6E96AA608D8A67D69A1F79BC661
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -724,7 +724,7 @@ class TraceableResultController extends RIResultController {
 
     createTc () {
         this.tccTopView = this.traceableResultService.getTccTop();
-        this.tccMiddleView = this.traceableResultService.getTccMiddle();
+        this.tccMiddleView = this.traceableResultService.getTccMiddle(this.snSetup.activateTraceItemConfig != 'T');
         this.tccBottomView = this.traceableResultService.getTccBottom();
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
@@ -774,6 +774,7 @@ class TraceableResultController extends RIResultController {
         this.tccData.dateCode = '';
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
+        this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
         } else {
@@ -939,7 +940,6 @@ class TraceableResultController extends RIResultController {
         params.onlyCreateSNUpper = this.onlyCreateSNUpper ? this.onlyCreateSNUpper : false;
         params.loginId = this.userData.loginId;
         params.businessUnit = this.userData.businessUnit;
-        params.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         this.traceableResultService.createTc( params ).then ( ( data ) => {
             self.failedSerialList = [];
             if ( data.message ) {
