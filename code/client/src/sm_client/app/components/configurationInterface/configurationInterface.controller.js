@@ -1,4 +1,4 @@
-// LINT_TAG C54EE14D7B25B2907967A4DCD97977AB853804688401E12688E3E4A3B8BF6B09
+// LINT_TAG 222C0BBF6E8ACCE6A13DDB8E92235BA062D988389AEF9455E31A6719D250603A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -73,7 +73,9 @@ class configurationInterfaceController extends ComponentController {
     }
 
     saveChanges() {
-        this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
+        this.showWarningMessage('CHANGES_APPLIED_ON_NEXT_CYCLE').then(res => {
+            this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
+        });
     }
 
     runOnce() {
