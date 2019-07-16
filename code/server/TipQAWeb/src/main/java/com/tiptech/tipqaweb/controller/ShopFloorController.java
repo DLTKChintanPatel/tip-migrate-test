@@ -73,6 +73,8 @@ import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResp
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -864,4 +866,20 @@ public class ShopFloorController {
         return response;
     }
 
+    @RequestMapping(value = "sfe/getTraceabilityValidationResult", method = RequestMethod.PUT)
+    public SFETraceabilityValidationResponseDTO getTraceabilityValidationResult(@RequestBody SFETraceabilityValidationRequestDTO req) {
+        SFETraceabilityValidationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getTraceabilityValidationResult(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SFETraceabilityValidationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
 }

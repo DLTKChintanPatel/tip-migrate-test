@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
@@ -65,6 +66,7 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
@@ -103,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
@@ -156,6 +159,11 @@ import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDT
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqaservices.dto.SFETraceabilityMissingDTO;
+import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
+import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
@@ -313,6 +321,9 @@ public class ShopFloorService {
 
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private TraceableConfigurationListService traceableConfigurationListService;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -2866,4 +2877,45 @@ public class ShopFloorService {
         return result;
     }
    
+    public SFETraceabilityValidationResponseDTO getTraceabilityValidationResult(SFETraceabilityValidationRequestDTO request) throws Exception
+    {
+        SFETraceabilityValidationResponseDTO response = new SFETraceabilityValidationResponseDTO();
+        TcListRequestDTO tclistRequest = new TcListRequestDTO();
+        tclistRequest.setWorkOrder(request.getWorkOrder());
+        tclistRequest.setBusinessUnit(request.getBusinessUnit());
+        TcConfigListResponseDTO tcConfigListResponse = traceableConfigurationListService.getTcList(tclistRequest);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<SFETraceabilityMissingDTO> missingItemList = new ArrayList<>();
+
+        for(SnUpperLevelDTO snUpperLevel : tcConfigListResponse.getTcList()) {
+            for(String serialNumber : request.getSerialNumbers()) {
+                if(Objects.equals(snUpperLevel.getUlSerialNumber(), serialNumber)) {
+                    SFETraceabilityMissingDTO missingItem = new SFETraceabilityMissingDTO();
+                    missingItem.setUlSerialNumber(snUpperLevel.getUlSerialNumber());
+                    List<LowerLevelResponseDTO> lowerLevelList = itemDAO.getSnLowerLevel(snUpperLevel.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnits, null);
+                    for (LowerLevelResponseDTO item : lowerLevelList) {
+                        if(Objects.equals(item.getStepOrder(), request.getOperationStepOrder())){
+                            missingItem.setLlComponentPartNumber(item.getLlPartNumber());
+
+                            missingItem.setMissingSerialNumber(StringHelper.isNullorEmpty(item.getLlSerialNumber()) && (!StringHelper.isNullorEmpty(item.getTraceBySerialNumber()) && item.getTraceBySerialNumber().equals("T")));
+                            missingItem.setMissingLotCode(StringHelper.isNullorEmpty(item.getLotCode()) && (!StringHelper.isNullorEmpty(item.getTraceByLotCode()) && item.getTraceByLotCode().equals("T")));
+                            missingItem.setMissingDateCode(StringHelper.isNullorEmpty(item.getDateCode()) && (!StringHelper.isNullorEmpty(item.getTraceByDateCode()) && item.getTraceByDateCode().equals("T")));
+                            missingItem.setMissingHeatCode(StringHelper.isNullorEmpty(item.getHeatCode()) && (!StringHelper.isNullorEmpty(item.getTraceByHeatCode()) && item.getTraceByHeatCode().equals("T")));
+                            missingItem.setMissingInventoryNumber(StringHelper.isNullorEmpty(item.getInventoryItemNumber()) && (!StringHelper.isNullorEmpty(item.getTraceByInventoryItemNumber()) && item.getTraceByInventoryItemNumber().equals("T")));
+
+                            if (missingItem.hasMissingComponent()) {
+                                missingItemList.add(missingItem);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        response.setMissingTraceabilityList(missingItemList);
+        return response;
+    }
+    
+    
 }
