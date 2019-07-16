@@ -2801,6 +2801,75 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
+    traceabilityValidation(serialNumbers){
+        var deferred = $.Deferred();
+
+        let params = {
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "operationStepOrder" : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+            "serialNumbers" : serialNumbers
+        };
+
+        this.dataService.getTraceabilityValidationResult( params ).then( data => {
+            if(data.data.message){
+                this.domain.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    deferred.reject();
+                });
+            }
+            else if(data.data.missingTraceabilityList && data.data.missingTraceabilityList.length > 0){
+                var warningMessage = this.vari[0].TRACEABILITY_CONFIRM;
+                warningMessage = warningMessage.replace('%1%', getMissingComponentMessage(data.data.missingTraceabilityList, this.vari[0]))
+                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        deferred.resolve();
+                    }
+                    else{
+                        deferred.reject();
+                    }
+                });
+            }
+            else{
+                deferred.resolve();
+            }
+        });
+
+        function getMissingComponentMessage(componentList, lang){
+            var message = '';
+            componentList.forEach(item => {
+                message += '\n';
+                message += lang.UPPER_LEVEL_SERIAL_NUMBER + ': ' + item.ulSerialNumber + '\n';
+                message += lang.LOWER_LEVEL_COMPONENT_PART_NUMBER + ': ' + item.llComponentPartNumber + '\n';
+                message += lang.MISSING_TRACEABLE_ELEMENTS + ': ';
+                if(item.missingSerialNumber){
+                    message += lang.LOWER_LEVEL_SERIAL_NUMBER + ', ';
+                }
+
+                if(item.missingLotCode){
+                    message += lang.LOWER_LEVEL_LOT_CODE+ ', ';
+                }
+
+                if(item.missingDateCode){
+                    message += lang.LOWER_LEVEL_DATE_CODE+ ', ';
+                }
+
+                if(item.missingHeatCode){
+                    message += lang.LOWER_LEVEL_HEAT_CODE+ ', ';
+                }
+
+                if(item.missingInventoryNumber){
+                    message += lang.LOWER_LEVEL_INVENTORY_ITEM_NUMBER + ', ';
+                }
+
+                message = message.substring(0, message.length -2) + '\n';
+            });
+
+            return message + '\n';
+        }
+
+        return deferred.promise();
+    }
+
     // Serialized completion
     manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts) {
         if (selectedOpts) {
@@ -2996,43 +3065,45 @@ class ShopFloorExecutionController extends ComponentController {
 
     //completion call
     updateCompletionQuantities(serialNumberList) {
-        let workOrderOperationStep = {
-            "workOrder":             this.domain.selectedWorkOrderData.workOrder,
-            "operationCode":         this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-            "operationStatus":       this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty + this.scrapQty) ? "C" : "S",
-            "whoModifiedStep":       this.userData.loginId,
-            "stepOrder":             this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-            "stepOrderSub":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-            "businessUnit":          this.userData.businessUnit,
-            "routeRev":              this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
-            "mfgQty":                this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty,
-            "partNumber":            this.domain.selectedWorkOrderData.partNumber,
-            "partRevision":          this.domain.selectedWorkOrderData.partRevision,
-            "dateCodeQuantity":      this.completionQty,
-            "hostOrganization":      this.domain.selectedWorkOrderData.hostOrganization,
-            "storedUID":             this.domain.selectedWorkOrderData.storedUID ? this.domain.selectedWorkOrderData.storedUID : "",
-            "concatenatedUID":       this.domain.selectedWorkOrderData.concatenatedUid ? this.domain.selectedWorkOrderData.concatenatedUid : "",
-            "heatCode":              this.domain.selectedWorkOrderData.heatCode ? this.domain.selectedWorkOrderData.heatCode : "",
-            "dateCode":              this.domain.selectedWorkOrderData.dateCode ? this.domain.selectedWorkOrderData.dateCode : "",
-            "lotCode":               this.domain.selectedWorkOrderData.lotCode ? this.domain.selectedWorkOrderData.lotCode : "",
-            "traceCode":             this.domain.selectedWorkOrderData.traceCode ? this.domain.selectedWorkOrderData.traceCode : "",
-            "overrideBy":            this.domain.currentOperationInfo.hasBeenOverridden ? this.domain.currentOperationInfo.hasBeenOverridden : "",
-            "overrideComment":       this.domain.currentOperationInfo.overrideComments ? this.domain.currentOperationInfo.overrideComments : "",
-            "overrideAttachmentGrp": this.domain.currentOperationInfo.overrideAttachmentGrp ? this.domain.currentOperationInfo.overrideAttachmentGrp : 0,
-        };
-        this.checkForToolUsage().then(() => {
-            if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)) {
-                //success
-                if (workOrderOperationStep.operationStatus === 'C') {
-                    this.submitAllSpcData().then(() => {
+        this.traceabilityValidation(serialNumberList).done(() => {
+            let workOrderOperationStep = {
+                "workOrder":             this.domain.selectedWorkOrderData.workOrder,
+                "operationCode":         this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                "operationStatus":       this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty + this.scrapQty) ? "C" : "S",
+                "whoModifiedStep":       this.userData.loginId,
+                "stepOrder":             this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                "stepOrderSub":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                "businessUnit":          this.userData.businessUnit,
+                "routeRev":              this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
+                "mfgQty":                this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty,
+                "partNumber":            this.domain.selectedWorkOrderData.partNumber,
+                "partRevision":          this.domain.selectedWorkOrderData.partRevision,
+                "dateCodeQuantity":      this.completionQty,
+                "hostOrganization":      this.domain.selectedWorkOrderData.hostOrganization,
+                "storedUID":             this.domain.selectedWorkOrderData.storedUID ? this.domain.selectedWorkOrderData.storedUID : "",
+                "concatenatedUID":       this.domain.selectedWorkOrderData.concatenatedUid ? this.domain.selectedWorkOrderData.concatenatedUid : "",
+                "heatCode":              this.domain.selectedWorkOrderData.heatCode ? this.domain.selectedWorkOrderData.heatCode : "",
+                "dateCode":              this.domain.selectedWorkOrderData.dateCode ? this.domain.selectedWorkOrderData.dateCode : "",
+                "lotCode":               this.domain.selectedWorkOrderData.lotCode ? this.domain.selectedWorkOrderData.lotCode : "",
+                "traceCode":             this.domain.selectedWorkOrderData.traceCode ? this.domain.selectedWorkOrderData.traceCode : "",
+                "overrideBy":            this.domain.currentOperationInfo.hasBeenOverridden ? this.domain.currentOperationInfo.hasBeenOverridden : "",
+                "overrideComment":       this.domain.currentOperationInfo.overrideComments ? this.domain.currentOperationInfo.overrideComments : "",
+                "overrideAttachmentGrp": this.domain.currentOperationInfo.overrideAttachmentGrp ? this.domain.currentOperationInfo.overrideAttachmentGrp : 0,
+            };
+            this.checkForToolUsage().then(() => {
+                if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)) {
+                    //success
+                    if (workOrderOperationStep.operationStatus === 'C') {
+                        this.submitAllSpcData().then(() => {
+                            this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
+                        });
+                    } else {
                         this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
-                    });
-                } else {
-                    this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
+                    }
                 }
-            }
-        }, () => {
-            //fail
+            }, () => {
+                //fail
+            });
         });
     }
 

@@ -7787,6 +7787,10 @@ class DataService {
         return this.doPut('/sm/getPartStatusRecord', params);
     }
 
+    getTraceabilityValidationResult(params){
+        return this.doPut('sfe/getTraceabilityValidationResult', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
