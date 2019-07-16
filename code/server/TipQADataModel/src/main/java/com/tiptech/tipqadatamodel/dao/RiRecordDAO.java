@@ -1,4 +1,4 @@
-// LINT_TAG EBC651E4D86B83C2C7A0BE53E62FFBC414C91457198FBC370A9079D8ADFDFD8A
+// LINT_TAG 1701618EB3E264C4406C0B9C3A691FF6711DA32B2B89DB9253B7C54772D470BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,8 +24,10 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
-import java.util.*;
-
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -274,6 +276,16 @@ public class RiRecordDAO extends BaseDAO{
         Criteria cr = session.createCriteria(RiRecord.class);
         cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        RiRecord riRecord = ( RiRecord ) cr.uniqueResult();
+        return riRecord;
+    }
+    
+    public RiRecord getRiRecordByReceiver( String receiverNum, String businessUnit, String RStatus ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add(Restrictions.eq("RStatus", RStatus));
         RiRecord riRecord = ( RiRecord ) cr.uniqueResult();
         return riRecord;
     }

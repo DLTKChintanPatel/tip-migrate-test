@@ -1,4 +1,4 @@
-// LINT_TAG A2DC93E234C56C9963CC236D5DA6C434F8537D1EA2D4CFD1DFACEED6A1057312
+// LINT_TAG 3585C05EE812318332CF80EB3676CD2E38E479963E4FE8EEB8DADEA84CB80539
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GClassCodeDAO")
 @Transactional
-public class GClassCodeDAO extends BaseDAO{
+public class GClassCodeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;

@@ -8013,7 +8013,6 @@ ERROR_ENCOUNTERED= Error encountered on the server side. Please contact your TIP
 INTERFACE_FORM = Interface Form
 SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED = A Sub Step Order is required if the Step Order is populated
 DMDOCUMENTHIST = DM History
-
 COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED = Comments on why the Date Extended is being changed
 DATE_RESPONSE_DUE_MUST_BE_LESS_THAN_OR_EQUAL_TO_DATE_EXTENDED = Date Response Due must be less than or equal to Date Extended
 RECORDS = Records
@@ -8027,3 +8026,17 @@ CASE_SENSITIVE_SHOULD_MATCH_HOST = (Case Sensitive - Should match host)
 DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK = Default Personnel ID to be sent to Deltek for an Automated Receiver Disposition
 RUNNING_AGENT_CAN_NOT_BE_STOPPED = The agent is running. Please try later.
 MISSING_SCHEDULE_INFORMATION = No schedule information found for this agent.
+ADD_AUTHOR_AS_APPROVAL_ROW = Add Author as Approval Row SELECT_STEP_ORDER_FOR_OPERATION = Select Step Order for Operation
+INVALID_OPERATION_ROUTING_COMBINATION = The Step Order / Sub Step Order combination does not exist for the Operation and Routing Combination
+PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING = Please enter a valid Work Order before continuing
+GENERAL_TAB=General Tab
+ADDRESS_TAB=Address Tab
+CONTACT_TAB=Contact Tab
+PART_RELATION_TAB=Part Relation Tab
+AUTO_ASSIGN_CUST_SN=Auto Assign Customer SN
+ALLOW_USER_TO_ADD_EDIT_INTERFACE_PROFILE = Allow User to Add/Edit Interface Profile
+ALLOW_USER_TO_DELETE_INTERFACE_PROFILE = Allow User to Delete Interface Profile
+ALLOW_USER_TO_ACCESS_CONFIGURE_SCHEMA = Allow User to Access Configure Schema
+ALLOW_USER_TO_APPLY_VIEW = Allow User to Apply View
+ALLOW_USER_TO_PREVIEW_VIEW_RESULTS = Allow User to Preview View Results
+ALLOW_SECURITY_GROUP_ACCESS_TO_SUPPLIER_AUDIT=Allow Security Group Access to Supplier Audit

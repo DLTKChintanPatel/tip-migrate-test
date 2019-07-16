@@ -1,4 +1,4 @@
-// LINT_TAG 1301D478055625B25AEC060143BC881062EE2756E6C5C7D6A28FCE4309A13A05
+// LINT_TAG 8C9AD43F3E75EEA139F956BEA93D21AE0BDFF8502C13F76500EFFE0380391117
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,7 @@ import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +74,7 @@ public class SupplierManagementController {
     @Autowired
     AttachmentsService attachmentService;
     
-    @Loggable
+    @LoggableList
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailList", method = RequestMethod.PUT)
     public @ResponseBody
     List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req) {

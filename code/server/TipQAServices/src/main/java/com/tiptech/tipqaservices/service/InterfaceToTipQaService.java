@@ -1,4 +1,4 @@
-// LINT_TAG 131973F0B977CDD3D5C541FC2C3F9328F846535B5D79A21FCB50FF4DA3B9F716
+// LINT_TAG D533A728B0191832B3712267ABB05053C1AB7CDF03A960D64D2D27D13620901F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,9 +223,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
-//            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
             response = interfaceToTipQaDAO.processAgentProject(businessUnit, agentInfo, logId);
-//            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
+            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

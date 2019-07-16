@@ -1,7 +1,6 @@
-// LINT_TAG C15E28E47A6C4741D2CB9A1991A3F4476DA59D7863ABDD3274A737DE0BD6B994
+// LINT_TAG 2F3A3046DCA724FBC53E4D8AC2DE328B2233708BC8E63B24C06A4AF2AE9DEF4F
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
@@ -30,7 +29,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 
-@Loggable
 @Controller
 @ResponseBody
 @RequestMapping(path = "tcm/cm/allocationStatus")

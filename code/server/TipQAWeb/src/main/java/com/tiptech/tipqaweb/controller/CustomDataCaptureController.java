@@ -1,4 +1,4 @@
-// LINT_TAG 91E8102C4CEF8AEE1BDC2CDE236510E2F0817AD95CDE581140F225BC71578F07
+// LINT_TAG A563271A07C9E2E3A3AC500BCAE945D8DEFF18B32E0024D99B112BD2F0A9C1BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,6 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
@@ -102,7 +101,7 @@ public class CustomDataCaptureController {
         logger.debug("The response object is : "+response);
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/dataCapture/getAllElements", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetResponseDTO getElementsByCustomRecord(@RequestBody CustomElementGetRequestDTO request){
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
@@ -372,7 +371,7 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/dataCapture/getElementByPk", method = RequestMethod.PUT)
     public @ResponseBody CustomElementResponseDTO getElementByPk(@RequestBody CustomElementGetByPkDTO request){
         CustomElementResponseDTO response = new CustomElementResponseDTO();

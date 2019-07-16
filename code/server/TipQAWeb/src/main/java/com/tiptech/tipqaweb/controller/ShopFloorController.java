@@ -1,4 +1,4 @@
-// LINT_TAG 16FB70A5643BB5B0BE373B103E5AEBCA431F9FB6D1B2EE5D1B6BBB8282C7B3B6
+// LINT_TAG DB95F4D66499231533C2D04C4DD22A0B2298361AB986D32D6E2B74677CCF2617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,7 +61,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -305,7 +304,6 @@ public class ShopFloorController {
         return response;
     }
 
-    @Loggable
     @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
     public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         sfePwAdminResponseDTO response = null;

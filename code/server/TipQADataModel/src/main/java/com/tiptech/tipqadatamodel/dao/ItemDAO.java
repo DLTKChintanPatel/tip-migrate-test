@@ -1,4 +1,4 @@
-// LINT_TAG D2C68CD8B4B56F3D2CF1485DCC97BC5CF6C11B2B9836BB5FC189A4E25BD7534
+// LINT_TAG 7275DA16B8E930CFE10E945E66DE7B38392114F780A244C009B2AB692D5C7620
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -463,6 +463,30 @@ public class ItemDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         GItemMasterExt gItemMasterExt = (GItemMasterExt) querySingle(GItemMasterExt.class, conditions);
         return gItemMasterExt;
+    }
+    
+    @Transactional
+    public GItemMaster getPartFamily(String partFamily, List<String> buList) {
+        
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT * FROM G_ITEM_MASTER ");
+        sql.append("WHERE BUSINESS_UNIT IN ( :buList ) ");
+        sql.append("AND PART_FAMILY = PART_NUMBER ");
+        sql.append("AND PART_FAMILY = :partFamily ");
+        sql.append("AND R_STATUS = 'A' ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GItemMaster.class);
+        query.setParameterList("buList", buList);
+        query.setParameter("partFamily", partFamily);
+        List<GItemMaster> result = query.list();
+        
+        GItemMaster response = null;
+        if (result != null && !result.isEmpty()) {
+            response = result.get(0);
+        }
+        
+        return response;
     }
     
     @Transactional
@@ -1293,8 +1317,12 @@ public class ItemDAO extends BaseDAO {
         
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("workOrder", workOrder));
+        if(!isNullorEmpty(partNumber)) {
+            cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        }
+        if(!isNullorEmpty(workOrder)) {
+            cr.add(Restrictions.eq("workOrder", workOrder));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.addOrder(Order.asc("ulPartRev"));
         
@@ -1308,9 +1336,15 @@ public class ItemDAO extends BaseDAO {
         
         Criteria cr = session.createCriteria(SnBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulPartNumber", partNumber));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("ulPartRev", partRev));
+        if(!isNullorEmpty(partNumber)) {
+            cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        }
+        if(!isNullorEmpty(workOrder)) {
+            cr.add(Restrictions.eq("workOrder", workOrder));
+        }
+        if(!isNullorEmpty(workOrder)) {
+            cr.add(Restrictions.eq("ulPartRev", partRev));
+        }
         cr.add(Restrictions.eq("RStatus", "A"));
         
         List<SnBomUpper> snBomUpper =  (List<SnBomUpper>) cr.list();

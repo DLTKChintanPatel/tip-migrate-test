@@ -1,46 +1,25 @@
-// LINT_TAG 6AD71CEC974BB5EB31717B5F709A25C855F133143C1121C1E505025EE5F9545F
+// LINT_TAG B1E9155689AB445A22073C90CF57E60E5ACCDBC2D17EF777676C153F3D1C1F72
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
-import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SerialReworkOrScrapDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
-import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
-import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.dto.OperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
-import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.Logger;
 /**
  *
@@ -51,12 +30,6 @@ import org.apache.logging.log4j.Logger;
 public class SnProcService {
     @Autowired
     private SnProcDAO snProcDAO;
-    
-    @Autowired
-    private ItemDAO itemDAO;
-    
-    @Autowired
-    private OperationDAO operationDAO;
 
     @Autowired
     DateUtils dateUtils;
@@ -85,112 +58,14 @@ public class SnProcService {
     @Autowired
     NonconformanceDAO nonconformanceDAO;
 
-    @Autowired
-    private BusinessUnitService businessUnitService;
-    
-    @Autowired
-    private TestInspectListDAO testInspectListDAO;
-    
-    @Autowired
-    private UserInfo userInfo;
     
     final static Logger logger = LogManager.getLogger(SnProcService.class);
-    private SnSetupDTO snSetup;
-    private boolean inspectionOperation;    
     long nextOpStepOrder = 0L;
     long nextOpStepOrderSub = 0L;
     
     public SnProcResponseDTO executeSnProc(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws SQLException, Exception {
-        SnProcResponseDTO responseDTO = new SnProcResponseDTO();
-        initializeSetup(aRequest);
-        SnTransSnDTO snTransSnDTO = new SnTransSnDTO();
-        //JPC 4/13/16 ID#32344 Per review with jmw at this point there is nothing the web user can do if a validation fails here.  
-        // Plus all this data that is checked except defect code from NC is from Proficy. 
-//        if (!validateSnProcData(aRequest)) {
-//            responseDTO.setMessage(aRequest.getMessage());
-//            return responseDTO;
-//        }
-                
-        try {
-            List<TestInspectDTO> testInspectList = testInspectListDAO.getTestInspectList(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder() == null? "" : Long.toString(aRequest.getStepOrder()), aRequest.getStepOrderSub() == null? "" : Long.toString(aRequest.getStepOrderSub()), aRequest.getBusinessUnit(), userInfo.getMasterBusinessUnit(), aRequest.getSerialnum());
-            //Create G_HOST_TRANS record for this test/inspection.
-            long currHostTransPk = insertOutBoundSnHeader(aRequest,isInsertOutbound);  
-            
-            //If the serial number array is null or empty, then fill it with one record where the serial number is empty string.
-            if (aRequest.getSerialnum() == null) {
-                List<String> serialList = new ArrayList();
-                serialList.add("");
-                aRequest.setSerialnum(serialList);
-            } else if (aRequest.getSerialnum().isEmpty()) {
-                aRequest.getSerialnum().add("");
-            }
-            for(String serialnum : aRequest.getSerialnum()){
-                try {
-                    if(testInspectList.size() > 0 && !(("").equals(serialnum))){
-                        for(TestInspectDTO obj: testInspectList){
-                            if(obj.getSerialnum().equals(serialnum)){
-                               aRequest.setReinspect(true);
-                            }else{
-                               aRequest.setReinspect(false);
-                            }
-                        }
-                         
-                    }
-                    snTransSnDTO = processSerialNumber(aRequest, serialnum);
-                    Long ones = (long)1;
-                    snTransSnDTO.setRevision(ones);
-                } catch (Throwable ex) {
-                    ex.printStackTrace();
-                    responseDTO = new SnProcResponseDTO();
-                    responseDTO.setIsSuccess(false);
-                    responseDTO.setMessage(ex.toString());
-                    responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
-                    java.util.logging.Logger.getLogger(SnProcService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-                    Exception exception = new Exception(ex);
-                    throw exception;                    
-                }
-                if(!snTransSnDTO.getIsSuccess()){
-                    responseDTO.setIsSuccess(snTransSnDTO.getIsSuccess());
-                    responseDTO.setMessage(snTransSnDTO.getMessage());
-                    responseDTO.setMessageType(snTransSnDTO.getMessageType());
-                    return responseDTO;
-                } else {
-                    if (isNull(responseDTO.getSnTransSnDTOList())){
-                        List<SnTransSnDTO> newList = new ArrayList();
-                        newList.add(snTransSnDTO);
-                        responseDTO.setSnTransSnDTOList(newList);
-                    } else {
-                        responseDTO.getSnTransSnDTOList().add(snTransSnDTO);
-                    }
-                }
-                if(isInsertOutbound && !"".equals(serialnum) && currHostTransPk != 0){
-                    insertOutBoundSnDisp(aRequest, serialnum, currHostTransPk);
-                }
-            }
-        } catch(Throwable ex){
-            ex.printStackTrace();
-            responseDTO.setMessage(ex.toString());
-            java.util.logging.Logger.getLogger(SnProcService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-            Exception exception = new Exception(ex);
-            throw exception;
-        }
+        SnProcResponseDTO responseDTO = snProcDAO.executeSnProc(aRequest, isInsertOutbound);
         return responseDTO;
-    }
-    
-    private void initializeSetup(SnProcRequestDTO aRequest){
-        if(isNull(aRequest)){
-            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
-        }
-        snSetup = snSetupDAO.getSnSetup(aRequest.getBusinessUnit());
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
-
-        GOperation gOperation = operationDAO.getOperation(aRequest.getOperationCode(), businessUnits); 
-        inspectionOperation = gOperation != null && Objects.equals(gOperation.getOpControlInspection(), "T");
-        if ((gOperation != null) && (gOperation.getRevision() > 0)) {
-            aRequest.setOpCodeRevision(gOperation.getRevision());
-        } else {
-            aRequest.setOpCodeRevision(1L);
-        }
     }
     
     /* Unused until code above is uncommented.
@@ -244,331 +119,6 @@ public class SnProcService {
         return result;        
     }
     */
-    private long insertOutBoundSnHeader(SnProcRequestDTO aRequest, boolean isInsertOutbound) throws SQLException, Exception{
-        if(isNull(aRequest)){
-            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
-        }
-        String woHostOrg = "";
-        if (isInsertOutbound && inspectionOperation && "SNTI".equals(aRequest.getTransactionType())) {
-            java.sql.Date currentDBDate = dateUtils.getCurrentSQLDate(); 
-            GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
-            if (gWorkOrder != null) {
-                woHostOrg = gWorkOrder.getHostOrganization();
-            }
-            GHostTrans gHostTrans = new GHostTrans();
-            gHostTrans.setModuleCode("SN");
-            gHostTrans.setQaOrderNumber(aRequest.getWorkOrder());
-            gHostTrans.setBusinessUnit(aRequest.getBusinessUnit());
-            gHostTrans.setOperationCode(aRequest.getOperationCode());
-            gHostTrans.setStepOrder(aRequest.getStepOrder());
-            gHostTrans.setStepOrderSub(aRequest.getStepOrderSub());
-            gHostTrans.setPartNumber(aRequest.getPartNumber());
-            gHostTrans.setPartRevision(aRequest.getPartRevision());
-            gHostTrans.setHostOrganization(woHostOrg);
-            gHostTrans.setOpControlInspection("T");
-            gHostTrans.setOpControlManufacturing("F");
-            gHostTrans.setOpControlOsp("F");
-            gHostTrans.setTranstat("R");
-//              gHostTrans.setInspId(ipsn);
-            gHostTrans.setDateModified(currentDBDate);
-            gHostTrans.setDateCompleted(currentDBDate);
-            gHostTrans.setInspBy(aRequest.getLoginId());
-
-            gHostTrans.setOrigLotQty(new BigDecimal(aRequest.getDateCodeQuantity()));
-            gHostTrans.setQtyScrap(new BigDecimal(0L));
-            gHostTrans.setQtyDestroyed(new BigDecimal(0L));
-
-            if (aRequest.getDefectCode() != null && !aRequest.getDefectCode().equals("0")){
-                if (!isNull(aRequest.getNcsn()) && aRequest.getNcsn() != 0){
-                    gHostTrans.setNcsn(aRequest.getNcsn());
-                    gHostTrans.setNcnumber(aRequest.getNcnumber());
-                    gHostTrans.setNcSummary(aRequest.getNcSummary());
-                    gHostTrans.setQtyAccepted(new BigDecimal(0L));
-                    gHostTrans.setQtyMrb(new BigDecimal(aRequest.getDefectQty()));
-                    gHostTrans.setQtyRejected(new BigDecimal(0L));
-                } else {
-                    gHostTrans.setQtyAccepted(new BigDecimal(0L));
-                    gHostTrans.setQtyMrb(new BigDecimal(0L));
-                    gHostTrans.setQtyRejected(new BigDecimal(aRequest.getDateCodeQuantity()));
-                }
-            } else {
-                gHostTrans.setQtyAccepted(new BigDecimal(aRequest.getDateCodeQuantity()));
-                gHostTrans.setQtyMrb(new BigDecimal(0L));
-                gHostTrans.setQtyRejected(new BigDecimal(0L));
-            }
-
-            logger.log(Level.DEBUG, "save gHostTrans data");
-            return inspectionDAO.saveGHostTrans(gHostTrans);
-        }
-        return 0;
-    }
-
-    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{        
-        if(isNull(aRequest)){
-            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
-        }
-        SnTransSnDTO responseDTO = new SnTransSnDTO();
-        String result;
-//        String nextOp;
-        Long assetId = 0L;
-        SnTransCurr snTransCurr = snProcDAO.getSnTransCurr(aRequest, StringHelper.denull(snSetup.getDfltReAsgnOpcde()), serialNum);
-        if (snTransCurr == null) {
-            snTransCurr = new SnTransCurr();
-            PropertyHelper.copyProperties(aRequest, snTransCurr);
-            snTransCurr.setSerialnum(serialNum);
-            snTransCurr.setOperator(aRequest.getLoginId());
-            snTransCurr.setLineQty(0L);
-        }
-
-        OperationStepDTO nextOp = getNextOperation(aRequest, snTransCurr.getWorkOrder());
-        if (Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode())) {
-            result = validateSNPNAssign(aRequest, serialNum);
-            if (!result.isEmpty()) {
-                responseDTO.setMessage(result);
-                responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
-                responseDTO.setIsSuccess(false);
-                return responseDTO;
-            }
-            
-            if (snProcDAO.isAssetManaged(aRequest)) {
-                assetId = snProcDAO.getAssetId(aRequest);
-                if (assetId == 0) {
-                    responseDTO.setMessage("Warning: Unable to generate a random Asset Number due to "
-                            + "the upper and lower limits being too restrictive. " 
-                            + " Please adjust your limits in the Business Unit Maintenance Screen."
-                            + " Serial Number: " + serialNum
-                            + " Part Number: " + aRequest.getPartNumber()
-                            + " Business Unit: " + aRequest.getBusinessUnit()
-                            + aRequest.getMessage());
-                    responseDTO.setMessageType(MESSAGE_TYPE.ERROR);
-                    responseDTO.setIsSuccess(false);
-                    return responseDTO;
-                }
-            }
-            
-            long revision = snProcDAO.getMaxRev(serialNum, aRequest.getPartNumber(), aRequest.getBusinessUnit());
-            GSerialAssign serialAssign = snProcDAO.getGSerialAssign(aRequest, serialNum);
-            if (serialAssign == null) {
-                serialAssign = new GSerialAssign();
-                PropertyHelper.copyProperties(aRequest, serialAssign, PropertyHelper.getNullPropertyNames(aRequest));
-            }
-            serialAssign.setRevision(revision);
-            serialAssign.setWhoModified("system");
-            serialAssign.setDateModified(dateUtils.getCurrentDBDate());
-            serialAssign.setLabelPrinted("F");
-            serialAssign.setOperator(aRequest.getOperator());
-            serialAssign.setAssetNumber(assetId);
-            serialAssign.setLastOperation(aRequest.getOperationCode());
-            
-            try {
-                snProcDAO.saveGSerialAssign(serialAssign, false);
-            } catch (Throwable e) {
-                e.printStackTrace();
-                Exception exception = new Exception(e);
-                throw exception;
-            }
-        }
-        snTransCurr.setOperator(aRequest.getLoginId());
-        snTransCurr.setLastOperation(aRequest.getOperationCode());
-        snTransCurr.setNextOperation(nextOp.getOperationCode());
-        snTransCurr.setNextOperationStepOrder(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrder());
-        snTransCurr.setNextOperationStepOrderSub(nextOp.getOperationCode().equals("NOOP FOUND") ? 0: nextOp.getStepOrderSub());
-        if (Objects.equals(true, aRequest.getAccepted())) {
-            snTransCurr.setAccepted("T");
-        } else {
-            snTransCurr.setAccepted("F");
-        }
-        if ("0".equals(aRequest.getDefectCode()) || StringHelper.isNullorEmpty(aRequest.getDefectCode())) {
-            snTransCurr.setPassFail("P");
-        } else {
-            snTransCurr.setPassFail("F");
-        }
-        snTransCurr.setLineQty(aRequest.getNcQtyNc());
-        snTransCurr.setNcsn(aRequest.getNcsn() == null ? 0: aRequest.getNcsn());
-        //mwi 4/27/2016 #32380 - if we set the Ncsn to 0, we need to clear the Ncnumber as well
-        if (snTransCurr.getNcsn() == 0){
-            snTransCurr.setNcnumber("");
-        }else{
-            snTransCurr.setNcnumber(aRequest.getNcnumber());
-        }
-        snTransCurr.setStepOrder(aRequest.getStepOrder() == null ? 0 : aRequest.getStepOrder());
-        snTransCurr.setStepOrderSub(aRequest.getStepOrderSub() == null ? 0 : aRequest.getStepOrderSub());
-
-        if (!"".equals(serialNum)) {
-            Boolean rework = serialReworkOrScrapDAO.getSerialIsRework(aRequest.getOperationCode(), aRequest.getBusinessUnit(), 
-                    aRequest.getPartNumber(), serialNum, aRequest.getStepOrder(), aRequest.getStepOrderSub());
-            snTransCurr.setReworkStep(rework ? "T" : "F");
-            aRequest.setReinspect(rework); 
-        } else { //Non serialized, use the user's retest/reinspect checkbox setting.
-            snTransCurr.setReworkStep(aRequest.getReinspect() ? "T" : "F");
-            aRequest.setReinspect(aRequest.getReinspect());             
-        }
-        if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
-            snTransCurr.setOpControlInspection(aRequest.getOpControlInspection());
-        }
-        long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
-        aRequest.setTransHistMtsn(mtsn);
-        try {
-            //Save snTransCurr, snTransCurrAudit and snTransHist
-            responseDTO = snProcDAO.saveSnTransCurr(snTransCurr, aRequest );
-        } catch (Throwable e) {
-            e.printStackTrace();
-            Exception exception = new Exception(e);
-            throw exception;
-        }
-        //ANP 8/14/2018: Commented below lines because we save snTransHist in saveSnTransCurr() function.
-        //currentSnsn = responseDTO.getSnTransCurrSn();
-        //responseDTO.setSnTransHistSn(saveTransHist(currentSnsn, snTransCurr, aRequest));
-        
-        responseDTO.setIsSuccess(true);
-        return responseDTO;
-    }
-    
-    private OperationStepDTO getNextOperation(SnProcRequestDTO aRequest, String overrideWorkOrder) {
-        if(isNull(aRequest)){
-            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
-        }
-        List<OperationStepDTO> operationSteps = null;
-        OperationStepDTO woOperationStep = null;
-        OperationStepDTO result = new OperationStepDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
-        
-//        nextOpStepOrder = 0L;
-//        nextOpStepOrderSub = 0L;
-        
-        if ("T".equals(snSetup.getUpdtNxtRtedOpcd())) {
-            if (Objects.equals(snSetup.getDfltStockOpCode(), aRequest.getOperationCode())) {
-                result.setOperationCode("IN STOCK");
-            } else {
-                operationSteps = snProcDAO.getNextOperations(aRequest, overrideWorkOrder);
-                if (operationSteps.isEmpty()) {
-                    result.setOperationCode("NOWO FOUND");
-                } else {
-                    woOperationStep = operationSteps.get(0);
-                    if (StringHelper.isNullorEmpty(woOperationStep.getOperationCode())) {
-                        result.setOperationCode("NOOP FOUND");
-                    }
-                }
-            }
-            
-            if (result.getOperationCode() == null && (operationSteps != null) && (woOperationStep != null)) {
-                Boolean checkOperation = (!"0".equals(aRequest.getDefectCode()));
-        
-                // Look for condition where the last operation was Assign, but Assign is not
-                // the first sn_routing record.  This will happen where the administrator
-                // has not explicitly put the "assign" code at the beginning of the routing
-                // sequence.  In this case we want to just use the first
-                // routing record in the sequence without advancing.                
-                Boolean useFirstRecord = 
-                        ((Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode()) &&
-                        !Objects.equals(woOperationStep.getOperationCode(), snSetup.getDfltLabelOpCode())) ||
-                        (Objects.equals(aRequest.getOperationCode(), snSetup.getDfltReAsgnOpcde()) &&
-                        !Objects.equals(woOperationStep.getOperationCode(), snSetup.getDfltReAsgnOpcde())));
-                
-                if (useFirstRecord) {
-                    result = woOperationStep;
-//                    result.setStepSn(woOperationStep.getStepSn());
-//                    result.setOperationCode(woOperationStep.getOperationCode());
-//                    result.setStepOrder(woOperationStep.getStepOrder());
-//                    result.setStepOrderSub(woOperationStep.getStepOrderSub());
-                } else {
-                    Boolean getNext = false;
-                    result.setOperationCode("NOOP FOUND");
-                    search: 
-                        for (OperationStepDTO nextOperationStep : operationSteps) {
-                            if (getNext) {
-                                result = nextOperationStep;
-//                                result = nextOperationStep.getOperationCode();
-//                                nextOpStepOrder = nextOperationStep.getStepOrder();
-//                                nextOpStepOrderSub = nextOperationStep.getStepOrderSub();
-                                break search;                                
-                            } else {
-                                // Advance through the routing operation looking for the current operation
-                                getNext = Objects.equals(aRequest.getOperationCode(), nextOperationStep.getOperationCode()) &&
-                                        Objects.equals(aRequest.getStepOrder(), nextOperationStep.getStepOrder()) &&
-                                        Objects.equals(aRequest.getStepOrderSub(), nextOperationStep.getStepOrderSub());
-
-                                // We've found the last operation. If the "check pass fail"
-                                // is on for the last operation and the last operation failed then return
-                                // the last operation as the next one: keep the part at this operation.
-                                if (getNext && checkOperation) {
-                                    GOperation operation = operationDAO.getOperation(
-                                            nextOperationStep.getOperationCode(), 
-                                            businessUnits);
-                                    
-                                    if ("T".equals(operation.getPassFail())) {
-                                        result = nextOperationStep;
-//                                        result = aRequest.getOperationCode();
-//                                        nextOpStepOrder = aRequest.getStepOrder();
-//                                        nextOpStepOrderSub = aRequest.getStepOrderSub();
-                                        break search;
-                                    }
-                                }                                    
-                            }
-                        }
-                }
-            }
-        }
-        
-        return result;
-    }
-
-    private String validateSNPNAssign(SnProcRequestDTO aRequest, String serialNum) {
-        if(isNull(aRequest)){
-            throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
-        }
-        String result = "";
-        Boolean gSerialAssignExists = snProcDAO.gSerialAssignExists(serialNum, 
-                aRequest.getPartNumber(), aRequest.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
-        
-        if (!gSerialAssignExists && Objects.equals(aRequest.getOperationCode(), snSetup.getDfltReAsgnOpcde())) {
-            result = " Warning: Serial Number : " + serialNum
-                    + " Part Number :" + aRequest.getPartNumber() 
-                    +  " Not found in G_SERIAL_ASSIGN, Cannot Reassign it.";
-        } 
-        if (gSerialAssignExists && Objects.equals(aRequest.getOperationCode(), snSetup.getDfltLabelOpCode())) {
-            result = " Warning: Serial Number : " + serialNum 
-                    + " Part Number :" + aRequest.getPartNumber() 
-                    +  " is found in G_SERIAL_ASSIGN, Cannot Assign it.";
-        }
-        
-        if (result.isEmpty() && "T".equals(snSetup.getSnGtrThanWoQty())) {
-            Boolean isPhantomPart = itemDAO.isPhantomPart(aRequest.getPartNumber(), aRequest.getBusinessUnit());
-        
-            if (isPhantomPart && snProcDAO.assignQtyExceedOrderQty(aRequest, snSetup.getDfltUnAsgnOpcde())) {
-                result = "Warning: You cannot assign more Serial Numbers than the Work Order has Ordered. " +
-                        " Serial Number: " + serialNum + 
-                        ", Part Number: " + aRequest.getPartNumber() +
-                        ", Work Order: " + aRequest.getWorkOrder();                
-            }
-        }
-        
-        return result;
-    }
-    
-    private void insertOutBoundSnDisp(SnProcRequestDTO aRequest, String serialnum, long gHostTransPk) throws SQLException, Exception {
-        GHostTransDisp gHostTransDisp = new GHostTransDisp();
-        logger.log(Level.DEBUG, "set gHostTransDisp data");
-        gHostTransDisp.setTranstat("R");
-        gHostTransDisp.setModuleCode("SN");
-        gHostTransDisp.setQaOrderNumber(aRequest.getWorkOrder());
-        gHostTransDisp.setBusinessUnit(aRequest.getBusinessUnit());
-        gHostTransDisp.setSerialNum(serialnum);
-        if(aRequest.getDefectCode() != null && !aRequest.getDefectCode().equals("0")) {
-            if (aRequest.getNcsn() != null && aRequest.getNcsn() > 0) {
-                gHostTransDisp.setDisposition("N");
-            } else {
-                gHostTransDisp.setDisposition("R");
-            }
-        } else {
-            gHostTransDisp.setDisposition("A");
-        }
-        gHostTransDisp.setQuantity(new BigDecimal(1L));
-        gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-        gHostTransDisp.setgHostTransPk(gHostTransPk);
-        logger.log(Level.DEBUG, "save gHostTransDisp data");
-        inspectionDAO.saveGHostTransDisp(gHostTransDisp);
-    }
     
     public BigDecimal quantityToAddOrRemoveForIp(String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit, Boolean isPass) throws Exception{
         

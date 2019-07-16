@@ -1,4 +1,4 @@
-// LINT_TAG B874A4C984559E9434B348D625EDD8E34F2F598000F38954EF00B23276CD5F64
+// LINT_TAG F13D3F56DCCDECBB471B4FF972D03F65822475D0291A872C0C2760C0F11BB5B4
 package com.tiptech.tipqadatamodel.domain;
 
 /**
@@ -11,9 +11,11 @@ public class AcSecurityGroupExt {
     private String performSkillOverride;
     // one-to-one
     private AcSecurityGroup acSecurityGroup;
+    private String allowAccessSupplierAudit;
 
     public AcSecurityGroupExt() {
         this.performSkillOverride = "F";
+        this.allowAccessSupplierAudit = "F";
     }
 
     public long getAcSecurityGroupPk() {
@@ -40,4 +42,11 @@ public class AcSecurityGroupExt {
         this.acSecurityGroup = acSecurityGroup;
     }
 
+    public String getAllowAccessSupplierAudit() {
+        return allowAccessSupplierAudit;
+    }
+
+    public void setAllowAccessSupplierAudit(String allowAccessSupplierAudit) {
+        this.allowAccessSupplierAudit = allowAccessSupplierAudit;
+    }
 }

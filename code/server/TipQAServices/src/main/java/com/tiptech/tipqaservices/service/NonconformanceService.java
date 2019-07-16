@@ -1,4 +1,4 @@
-// LINT_TAG 69CE84DF4F10379ED9E36CB8DEBFB0AF3F0AA0A7F410157FC2D090C3112AB5C5
+// LINT_TAG 3467CD9B34B5CEDABC90AA1ED31CBEBEFE474ADBB182FAC5F415B71CF17A5E8C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2975,7 +2975,7 @@ public class NonconformanceService {
     }
 
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
-        if(elements != null) {
+        if(elements != null && elements.size() > 0) {
             boolean serialIsExits = false;
             List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
             for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
