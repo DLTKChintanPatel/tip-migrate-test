@@ -269,6 +269,8 @@ public final class EnumTypes {
         TIPQA ("TIPQA");
 
         private final String value;
+        private static final Map<String, MRP_TYPE> ENUM_MAP;
+
         private MRP_TYPE(String value) {
             this.value = value;
         }
@@ -276,10 +278,18 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-        
-        //public MRP_TYPE getType(String value) {
-        //    return this;
-        //}
+
+        static {
+            Map<String, MRP_TYPE> map = new ConcurrentHashMap<String, MRP_TYPE>();
+            for (MRP_TYPE instance : MRP_TYPE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static MRP_TYPE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
     };
     
     public static enum INTERFACE_TYPE {

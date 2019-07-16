@@ -8040,3 +8040,4 @@ ALLOW_USER_TO_ACCESS_CONFIGURE_SCHEMA = Allow User to Access Configure Schema
 ALLOW_USER_TO_APPLY_VIEW = Allow User to Apply View
 ALLOW_USER_TO_PREVIEW_VIEW_RESULTS = Allow User to Preview View Results
 ALLOW_SECURITY_GROUP_ACCESS_TO_SUPPLIER_AUDIT=Allow Security Group Access to Supplier Audit
+MISSING_SERVER_INFORMATION = There is no agent information with the running server.
