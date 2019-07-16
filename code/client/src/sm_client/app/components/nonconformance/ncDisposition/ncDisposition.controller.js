@@ -925,10 +925,12 @@ class ncDispositionController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
-        if ( this.ncPwAdmin.allowProcDis == 'T' && this.ncRecord.ncStatus == 'WD' ) {
-            this.domain.setProcessEnabled( true );
-        } else if ( this.ncPwAdmin.allowProcDis != 'T' && this.ncRecord.ncStatus == 'WD' ) {
-            this.domain.setProcessEnabled( false );
+        if (this.ncRecord) {
+            if ( this.ncPwAdmin.allowProcDis == 'T' && this.ncRecord.ncStatus == 'WD' ) {
+                this.domain.setProcessEnabled( true );
+            } else if ( this.ncPwAdmin.allowProcDis != 'T' && this.ncRecord.ncStatus == 'WD' ) {
+                this.domain.setProcessEnabled( false );
+            }
         }
     }
 
@@ -3333,7 +3335,10 @@ class ncDispositionController extends NonconformanceController {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
                             this.autoAssignSerial = false;
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
+                            if ( notUpdateViews ) {
+                                self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
+                            }
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
