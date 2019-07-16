@@ -1,4 +1,4 @@
-// LINT_TAG 13EA76DD649F6E48D46A1FA6914C44FCC7256977531265B8C1D2B3FF78B74FA9
+// LINT_TAG 971BEB643453896418CF1F16B3BE78C39DF779CF2C25881D2962A40C8743749F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1002,7 +1002,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "mtsn":         this.caLineItem.causeMtsn,
             "businessUnit": this.userData.businessUnit
         };
-
         if ( causeMemoReqDto.mtsn != null && causeMemoReqDto.mtsn != 0 ) {
             let causeMemoText = this.domain.getMemoText( causeMemoReqDto.mtsn );
 
@@ -1011,8 +1010,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
                     .then( data => {
-                        this.caLineItem.causeDescription = data.text;
-                        this.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        if (causeMemoReqDto.mtsn == this.caLineItem.causeMtsn) { //Update only if that was last requested
+                            this.caLineItem.causeDescription = data.text;
+                            this.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1025,7 +1026,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "mtsn":         this.caLineItem.correctMtsn,
             "businessUnit": this.userData.businessUnit
         };
-
         if ( correctMemoReqDto.mtsn != null && correctMemoReqDto.mtsn != 0 ) {
             let correctMemoText = this.domain.getMemoText( correctMemoReqDto.mtsn );
 
@@ -1034,8 +1034,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( correctMemoReqDto )
                     .then( data => {
-                        this.caLineItem.correctiveActionDescription = data.text;
-                        this.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        if (correctMemoReqDto.mtsn == this.caLineItem.correctMtsn) { //Update only if that was last requested
+                            this.caLineItem.correctiveActionDescription = data.text;
+                            this.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1057,8 +1059,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( preventMemoReqDto )
                     .then( data => {
-                        this.caLineItem.preventiveActionDescription = data.text;
-                        this.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
+                        if (preventMemoReqDto.mtsn == this.caLineItem.preventMtsn) { //Update only if that was last requested
+                            this.caLineItem.preventiveActionDescription = data.text;
+                            this.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
