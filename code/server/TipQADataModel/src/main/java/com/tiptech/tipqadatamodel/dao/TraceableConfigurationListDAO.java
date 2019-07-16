@@ -1,4 +1,4 @@
-// LINT_TAG 5C325075F302F8F5E0D22F89C8F3B553C9B2A9EF1C2E1CA4263D33EB35AEAAF1
+// LINT_TAG 60D784A606C6DDB3A6CF50CEEAFE285794FD6F63479B758D18B25E4B2938202C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -609,9 +609,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                     snUpperLevelList.add(snUpperLevel);
                 }
             }
-            if(isNullorEmpty(requestDTO.getReceiverNum())) {
-                assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
-            } else {
+            assignedSerials = gSerialAssignDAO.getAssignedSerialNumberForWO(buList, requestDTO.getBusinessUnit(), requestDTO.getWorkOrder());
+            if(!isNullorEmpty(requestDTO.getReceiverNum())) {
                 List<String> singleBuList = new ArrayList();
                 singleBuList.add(requestDTO.getBusinessUnit());
                 riTransacts = receivingDAO.getRiTransactList(requestDTO.getReceiverNum(), singleBuList);
@@ -619,11 +618,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
 
         responseDTO.setSnUpperLevelList(snUpperLevelList);
-        if(isNullorEmpty(requestDTO.getReceiverNum())) {
-            responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
-        } else {
-            responseDTO.setAssignedSerialNumberList(new ArrayList<>());
-        }
+        responseDTO.setAssignedSerialNumberList(assignedSerials.getAssignedSerialNumberList());
         responseDTO.setReceiverSerialNumberList(riTransacts);
         return responseDTO;
 

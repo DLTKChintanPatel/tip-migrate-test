@@ -8042,3 +8042,4 @@ ALLOW_USER_TO_PREVIEW_VIEW_RESULTS = Allow User to Preview View Results
 ALLOW_SECURITY_GROUP_ACCESS_TO_SUPPLIER_AUDIT=Allow Security Group Access to Supplier Audit
 MISSING_SERVER_INFORMATION = There is no agent information with the running server.
 CHANGES_APPLIED_ON_NEXT_CYCLE = Changes applied on next cycle
+CREATE_CONFIGURATION = Create Configuration
