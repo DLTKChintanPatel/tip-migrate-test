@@ -136,7 +136,8 @@ class configurationInterfaceController extends ComponentController {
             "status":           agent.agentStatus,
             "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,
             "scheduleType":     agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit":     this.userData.businessUnit,
+            "mrpType":          agent.mrpType
         };
         if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
