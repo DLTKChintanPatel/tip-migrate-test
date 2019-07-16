@@ -1,4 +1,4 @@
-// LINT_TAG F6AFF59A16D8660DDD341B9AC574DF8913826020D4E021421B1304630B7B9860
+// LINT_TAG EBD619323405984D5F7A1F0DB107000D2E64FD0BFE80C1455403F4864729815B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -24,19 +26,12 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -54,6 +49,7 @@ import org.apache.commons.lang.StringUtils;
 //import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -82,6 +78,9 @@ public class InterfaceDAO {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private AgentStatusDAO agentStatusDAO;
     
     @Autowired
     private UtilDAO utilDAO;
@@ -439,6 +438,32 @@ public class InterfaceDAO {
         query.setParameter("dateRevised", dateRevised);
         query.setParameter("revisedBy", revisedBy);
         query.executeUpdate();
+        return true;
+    }
+
+    public boolean changeNextStartTimeForActivatedAgent(long optionPk, String optionString) {
+        try {
+            AgentInfoDTO dto = new AgentInfoDTO();
+            AgentOptions agentOptions = dto.jsonToTypeOptions(AgentOptions.class, optionString);
+            GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionPk);
+            String scheduleInterval = agentOptions.interfaceAgentOptions.scheduleInterval;
+            String scheduleType = agentOptions.interfaceAgentOptions.scheduleType;
+
+
+            boolean shouldUpdateNextStartTime = (agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue())
+                    || agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue()))
+                    && !(Strings.isBlank(scheduleInterval))
+                    && !(Strings.isBlank(scheduleType));
+
+
+            if (shouldUpdateNextStartTime) {
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval);
+                this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime);
+            }
+        } catch(Exception ex) {
+            logger.error(ex);
+        }
+
         return true;
     }
     

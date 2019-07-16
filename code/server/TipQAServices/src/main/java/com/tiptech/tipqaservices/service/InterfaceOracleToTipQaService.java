@@ -1,4 +1,4 @@
-// LINT_TAG 6B3E294A25C1DEAB49F0BD0F4594247B30D5BC010284E76EE868E8AB98DD407D
+// LINT_TAG D223B1239CB87D65273D20542D53049684EDA7B5502B224557D01C61467987F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,13 +15,14 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static java.lang.Integer.parseInt;
 import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import com.tiptech.tipqaservices.util.AgentUtil;
+
 
 /**
  * @author mob
@@ -34,6 +35,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaService.class);
     @Autowired
     InterfaceDAO interfaceDAO;
+    @Autowired
+    InterfaceToTipQaService interfaceToTipQaService;
     @Autowired
     ProcessAgentService processAgentService;
     @Autowired
@@ -51,7 +54,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
 
         // TODO check if this condition is still valid
-        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
+        if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
             //processAgentService.processAgentSchedule(request, agentInfo);
             //response = true;
 
@@ -74,28 +77,9 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         InterfaceAgentOptions agentOptions;
         agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
-        if ("Active".equals(status.getAgentStatus())) {
-            long l = agentInfo.getNextStartTime().getTime();
-            switch (agentOptions.scheduleType) {
-                case "Minutes":
-                    status.setNextStartTime(
-                            new Date(l + parseInt(agentOptions.scheduleInterval) * 60000)
-                    );
-                    break;
-                case "Daily":
-                    status.setNextStartTime(
-                            new Date(l + 1440 * 60000)
-                    );
-                    break;
-                case "Weekly":
-                    status.setNextStartTime(
-                            new Date(l + 10080 * 60000)
-                    );
-                    break;
-                default:
-                    break;
-            }
-
+        if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
+            status.setLastRunTime(new Date());
+            status.setNextStartTime(AgentUtil.calculateNextRunTime(null, agentOptions.scheduleType, agentOptions.scheduleInterval));
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
             agentStatusDAO.update(status);
         }
@@ -144,9 +128,10 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 break;
         }
 
-        if ("Running".equals(status.getAgentStatus())) {
+        response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
+
+        if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            status.setLastRunTime(new Date());
             agentStatusDAO.update(status);
         }
 

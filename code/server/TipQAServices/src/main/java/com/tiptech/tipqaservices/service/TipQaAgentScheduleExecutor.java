@@ -134,7 +134,7 @@ public class TipQaAgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getLapse(),
                                 scheduleInfo.getDelay(),
                                 TimeUnit.MINUTES));
-            } catch (ParseException e) {
+            } catch (Exception e) {
                 logger.error(e);
                 return;
             }
