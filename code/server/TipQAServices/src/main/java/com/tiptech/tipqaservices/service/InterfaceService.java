@@ -35,6 +35,7 @@ import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import java.io.IOException;
+import java.net.InetAddress;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -194,14 +195,21 @@ public class InterfaceService {
         BaseDTO response = new BaseDTO();
         GAgentStatus status = agentStatusDAO.getStatusByPK(request.getAgentStatusPk());
 
+        List<AgentInfoDTO> agents = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.getType(request.getMrpType()), InetAddress.getLocalHost().getHostName());
+        boolean missingAgentInfo = Objects.isNull(agents) || agents.isEmpty();
         boolean missingScheduleInformation = (Strings.isBlank(request.getScheduleType()) || Strings.isBlank(request.getScheduleInterval()));
         boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());
+        boolean userTriesToActivate = EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus());
+
 
         if (agentIsRunning && EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(request.getStatus())) {
             response.setMessage("RUNNING_AGENT_CAN_NOT_BE_STOPPED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } else if (missingScheduleInformation && EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
+        } else if (userTriesToActivate && missingScheduleInformation) {
             response.setMessage("MISSING_SCHEDULE_INFORMATION");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } else if (userTriesToActivate && missingAgentInfo) {
+            response.setMessage("MISSING_SERVER_INFORMATION");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else {
             Date nextStartTime = null;

@@ -8,6 +8,7 @@ public class ChangeAgentStatusRequestDTO extends BaseRequestDTO{
     private String status;
     private String scheduleType;
     private String scheduleInterval;
+    private String mrpType;
 
     public ChangeAgentStatusRequestDTO() {
     }
@@ -42,6 +43,14 @@ public class ChangeAgentStatusRequestDTO extends BaseRequestDTO{
 
     public void setScheduleInterval(String scheduleInterval) {
         this.scheduleInterval = scheduleInterval;
+    }
+
+    public String getMrpType() {
+        return mrpType;
+    }
+
+    public void setMrpType(String mrpType) {
+        this.mrpType = mrpType;
     }
 
     @Override
