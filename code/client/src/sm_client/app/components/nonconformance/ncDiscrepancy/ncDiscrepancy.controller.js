@@ -1,4 +1,4 @@
-// LINT_TAG 2DA74D39D77D2C5784B05C06605BB21C4C89B87C4A115B897C1A7DB6D6C4B00C
+// LINT_TAG FDC9455BCE09CC2B13D0F2BB33C540E51153F57B3B3D7B968B8AD7E3C9E92331
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -940,7 +940,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' ) {
             this.domain.setProcessEnabled( true );
-        } else {
+        } else if ( this.ncPwAdmin.allowProcPre != 'T' && this.ncRecord.ncStatus == 'WPD' ) {
             this.domain.setProcessEnabled( false );
         }
     }
