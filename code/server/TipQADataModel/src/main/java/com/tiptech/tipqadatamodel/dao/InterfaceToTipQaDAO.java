@@ -48,7 +48,6 @@ import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -127,9 +126,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
+
 
 /**
  * @author mob
@@ -293,6 +290,42 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private TraceableConfigurationListDAO traceableConfigurationListDAO;
+
+    @Autowired
+    private StgLocationCodesDAO stgLocationCodesDAO;
+
+    @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
+
+    @Autowired
+    private StgReceiverDAO stgReceiverDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private SrReceiverDAO srReceiverDAO;
+
+    @Autowired
+    private RiRecordDAO riRecordDAO;
+
+    @Autowired
+    private ReceivingDAO receivingDAO;
+
+    @Autowired
+    private StgSerialNumDAO stgSerialNumDAO;
+
+    @Autowired
+    private RiSerialsDAO riSerialsDAO;
+
+    @Autowired
+    private RiTransactDAO riTransactDAO;
+
+    @Autowired
+    private StgPoDistributionsDAO stgPoDistributionsDAO;
+
+    @Autowired
+    private RiPoDistributionsDAO riPoDistributionsDAO;
     
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -355,45 +388,6 @@ public class InterfaceToTipQaDAO {
         }
         return routingExists;
     }
-
-    @Autowired
-    private StgLocationCodesDAO stgLocationCodesDAO;
-
-    @Autowired
-    private GLocationCodeDAO gLocationCodeDAO;
-
-    @Autowired
-    private StgReceiverDAO stgReceiverDAO;
-
-    @Autowired
-    private SessionFactory sessionFactory;
-
-    @Autowired
-    private SrReceiverDAO srReceiverDAO;
-
-    @Autowired
-    private RiRecordDAO riRecordDAO;
-
-    @Autowired
-    private WarehouseDAO warehouseDAO;
-
-    @Autowired
-    private ReceivingDAO receivingDAO;
-
-    @Autowired
-    private StgSerialNumDAO stgSerialNumDAO;
-
-    @Autowired
-    private RiSerialsDAO riSerialsDAO;
-
-    @Autowired
-    private RiTransactDAO riTransactDAO;
-
-    @Autowired
-    private StgPoDistributionsDAO stgPoDistributionsDAO;
-
-    @Autowired
-    private RiPoDistributionsDAO riPoDistributionsDAO;
 
     public  Boolean checkVendorSiteFieldChange(GVendorSites gVendorSites, StgVendorSites stgVendorSites) {
         if(  !Objects.equals(gVendorSites.getAdd1(), stgVendorSites.getAdd1())  ) {
