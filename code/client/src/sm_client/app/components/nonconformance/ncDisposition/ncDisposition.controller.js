@@ -1,4 +1,4 @@
-// LINT_TAG F36C95B6EA26AD5E1D0FF32C74557F2D135E7414AF0032AD5C71CB22544184B
+// LINT_TAG 2E8396F5B22BCA428EF7D8CC88996D8022B39DE4EB561C0ACFED871DA98E4D42
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -924,6 +924,11 @@ class ncDispositionController extends NonconformanceController {
             }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
+        }
+        if ( this.ncPwAdmin.allowProcDis == 'T' && this.ncRecord.ncStatus == 'WD' ) {
+            this.domain.setProcessEnabled( true );
+        } else {
+            this.domain.setProcessEnabled( false );
         }
     }
 

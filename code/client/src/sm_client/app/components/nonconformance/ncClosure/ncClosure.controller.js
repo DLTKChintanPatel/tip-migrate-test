@@ -1,4 +1,4 @@
-// LINT_TAG 4CCB80D38BCD1A6E8B59D63246F28AEB919E6618BDB51CD221BC22E65810158D
+// LINT_TAG ECE6C35687DE01212DF0DA35C007A9391E3B3EB77F79F199CB446EBFD8A14A15
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -378,7 +378,7 @@ class ncClosureController extends NonconformanceController {
 
         if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' ) {
             this.domain.setProcessEnabled( true );
-        } else if ( this.ncPwAdmin.allowProcWcl != 'T' && this.ncRecord.ncStatus == 'WCL' ) {
+        } else {
             this.domain.setProcessEnabled( false );
         }
     }

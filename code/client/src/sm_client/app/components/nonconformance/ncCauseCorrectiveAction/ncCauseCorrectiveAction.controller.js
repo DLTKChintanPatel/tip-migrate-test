@@ -1,4 +1,4 @@
-// LINT_TAG B8D4B1B84C582D2E7AADE3D50FF5E128494BD1FBC2C3359EA17F275BF1C3E832
+// LINT_TAG B208B54198D42D626A8C4835DBA9EB805505694F95AC7A3508598A8CF2C86417
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -993,6 +993,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
+        }
+        if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
+            this.domain.setProcessEnabled( true );
+        } else {
+            this.domain.setProcessEnabled( false );
         }
     }
 
