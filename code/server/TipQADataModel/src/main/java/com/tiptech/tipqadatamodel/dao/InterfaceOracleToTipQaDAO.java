@@ -3618,8 +3618,6 @@ public class InterfaceOracleToTipQaDAO {
         if(!isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
         }
-//        //@TODO REMOVE THis
-        sql.append("  and TRANSACTION_TYPE = 'RECEIVE' and ROWNUM <=20 ");
 
         Date hostRecordDate = null;
         Date currentDate = null;
