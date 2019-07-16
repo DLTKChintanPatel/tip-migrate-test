@@ -1,4 +1,4 @@
-// LINT_TAG 91804FA2FF8235C177E6F70B852D9813B0C3FAEFBD61E7DDCE5E3ABF1A891DA
+// LINT_TAG 6EE1994DA2A0B0B54ACE07CF2FF22BCE599BF085777AA068C184DD5B17C3F7F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import java.util.Date;
  */
 public class GAgentLogDetail extends DomainBase {
     
+    private long agentLogDetailId;
     private long logId;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
@@ -55,6 +56,14 @@ public class GAgentLogDetail extends DomainBase {
 
     public void setLogTrace(String logTrace) {
         this.logTrace = logTrace;
+    }
+
+    public long getAgentLogDetailId() {
+        return agentLogDetailId;
+    }
+
+    public void setAgentLogDetailId(long agentLogDetailId) {
+        this.agentLogDetailId = agentLogDetailId;
     }
 
     @Override

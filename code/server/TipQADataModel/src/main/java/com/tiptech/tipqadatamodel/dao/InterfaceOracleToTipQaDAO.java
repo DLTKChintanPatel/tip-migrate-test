@@ -1,4 +1,4 @@
-// LINT_TAG EBE93091185F46772D69AA2407760D2925E6A3F503445E4A473EFDEA27A9D96A
+// LINT_TAG 83DFBB82DC0E1AB688B737C72035A8F543BCEBEA1B461F0259DE4469FCFF4354
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2374,9 +2374,9 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
     public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
-
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
+           
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
 
 
@@ -2414,8 +2414,8 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                     List<Object[]> hostProjects = query.list();
                      for (Object[] queryResult : hostProjects) {
                         hostRecordDate = (Date) queryResult[0];
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Project record: " + (String)queryResult[3] + "; Task: " + (String)queryResult[7]));
-
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Project record: " + (String)queryResult[3] + "; Task: " + (String)queryResult[7], logs);
                         StgProject stgProject = new StgProject();
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
@@ -2426,7 +2426,7 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                         stgProject.setProjectDesc((String)queryResult[4]);
                         stgProject.setTaskId(((BigDecimal)queryResult[5]).longValue());
                         stgProject.setTaskNumber((String)queryResult[6]);
-                        stgProject.setTaskName((String)queryResult[7]);            
+                        stgProject.setTaskName((String)(queryResult[7] == null ? "": queryResult[7]));
                         stgProject.setContract((String)queryResult[8]);
                         stgProject.setPriorityRating((String)queryResult[9]);
                         stgProject.setUseProjMrbAppr(String.valueOf(queryResult[10]));
@@ -2440,22 +2440,24 @@ public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, Orac
                         }
 
                     }
-                }
-                catch (Exception e) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage());
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
                 }
                 finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+             
         }
         catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+        }
+        finally{
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
         }
         return response;
     }
