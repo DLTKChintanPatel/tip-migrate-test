@@ -1,4 +1,4 @@
-// LINT_TAG ED753E649C2D4EBB9E5E162F5BC7CA8205B8D07B6A397C1800A2B0058F08FDED
+// LINT_TAG F39C5352F2D275B094DD9911319CC3FE7402D9C4AD04C241A6C66F4E4038595B
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -4167,7 +4167,7 @@ class NcIdentificationController extends NonconformanceController {
     openWorkCenterFindForm() {
         this.findFormLoaded.workCenter = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#workCenter').modal('show');
+            angular.element('#workCenterQuery').modal('show');
             openWorkCenterFindForm(this);
         }, 0);
     }

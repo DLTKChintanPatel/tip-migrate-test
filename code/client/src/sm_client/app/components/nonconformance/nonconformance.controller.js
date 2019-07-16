@@ -1,4 +1,4 @@
-// LINT_TAG 22358B77E70AA267A58642CE4E944040050324D922C8E75DF6965676BA63E546
+// LINT_TAG F0F1FC5FE678BD5CDCBA837FD67CB2224838BA83F7D0E6B6AD4C8A3E2A7041AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -738,21 +738,22 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "ncsn":          ncRecord.ncsn,
-                "businessUnit":  ncRecord.businessUnit,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "siteCode":      ncRecord.siteCode,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncType":        ncRecord.ncType,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncPo":          ncRecord.ncPo,
-                "ncLn":          ncRecord.ncLn,
-                "releaseNum":    ncRecord.releaseNum,
-                "isNcViewOnly":  false
+                "ncsn":           ncRecord.ncsn,
+                "businessUnit":   ncRecord.businessUnit,
+                "ncSupplier":     ncRecord.ncSupplier,
+                "siteCode":       ncRecord.siteCode,
+                "ncNumber":       ncRecord.ncnumber,
+                "ncType":         ncRecord.ncType,
+                "ncStatus":       ncRecord.ncStatus,
+                "ncPartNumber":   ncRecord.ncPn,
+                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary":      ncRecord.ncSummary,
+                "ncPo":           ncRecord.ncPo,
+                "ncLn":           ncRecord.ncLn,
+                "releaseNum":     ncRecord.releaseNum,
+                "isNcViewOnly":   false,
+                "workCenterDesc": ncRecord.workCenterDesc
             };
             let ncList = this.domain.getNcList();
             let index = ncList.indexOf(this.domain.getSelectedListRow());
@@ -769,21 +770,22 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "ncsn":          ncRecord.ncsn,
-                "businessUnit":  ncRecord.businessUnit,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "siteCode":      ncRecord.siteCode,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncType":        ncRecord.ncType,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncPo":          ncRecord.ncPo,
-                "ncLn":          ncRecord.ncLn,
-                "releaseNum":    ncRecord.releaseNum,
-                "isNcViewOnly":  false
+                "ncsn":           ncRecord.ncsn,
+                "businessUnit":   ncRecord.businessUnit,
+                "ncSupplier":     ncRecord.ncSupplier,
+                "siteCode":       ncRecord.siteCode,
+                "ncNumber":       ncRecord.ncnumber,
+                "ncType":         ncRecord.ncType,
+                "ncStatus":       ncRecord.ncStatus,
+                "ncPartNumber":   ncRecord.ncPn,
+                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary":      ncRecord.ncSummary,
+                "ncPo":           ncRecord.ncPo,
+                "ncLn":           ncRecord.ncLn,
+                "releaseNum":     ncRecord.releaseNum,
+                "isNcViewOnly":   false,
+                "workCenterDesc": ncRecord.workCenterDesc
             };
             let ncList = this.domain.getNcList();
             ncList.push(row);
