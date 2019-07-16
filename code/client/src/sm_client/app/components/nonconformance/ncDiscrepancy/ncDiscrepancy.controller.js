@@ -1,4 +1,4 @@
-// LINT_TAG 3DEE32EA6D72EAA1C3353D9A1B739584DD0E9E925A4E97BBF2E0A37897FE1044
+// LINT_TAG 38FF123A8E915A78E1C09CF9EFC175F459658321DE0713CA3E941CE69712B84D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -937,6 +937,11 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         } else {
             setTimeout(() => this.enableDisableFields());
+        }
+        if ( this.ncPwAdmin.allowProcPre == 'T' && this.ncRecord.ncStatus == 'WPD' ) {
+            this.domain.setProcessEnabled( true );
+        } else if ( this.ncPwAdmin.allowProcPre != 'T' && this.ncRecord.ncStatus == 'WPD' ) {
+            this.domain.setProcessEnabled( false );
         }
     }
 
@@ -2527,7 +2532,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
                             this.autoAssignSerial = false;
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !notUpdateViews && this.domain.ncType.allowZeroSplit != 'T') {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
