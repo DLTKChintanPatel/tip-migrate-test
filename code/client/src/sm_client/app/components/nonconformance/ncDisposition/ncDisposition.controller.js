@@ -1,4 +1,4 @@
-// LINT_TAG DE52018F7E100FABAF37AFE0854E9F224B0DDB85277F2A7EA30D3E54605DFA4C
+// LINT_TAG 392B31CF0530F9C1C16388B6E4ADB6FA020896257F22BC14871E94A0CCF5D163
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3333,7 +3333,7 @@ class ncDispositionController extends NonconformanceController {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
                             this.autoAssignSerial = false;
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !notUpdateViews && this.domain.ncType.allowZeroSplit != 'T') {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
