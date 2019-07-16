@@ -1,4 +1,4 @@
-// LINT_TAG D223B1239CB87D65273D20542D53049684EDA7B5502B224557D01C61467987F5
+// LINT_TAG A09F32BA4D7EB80E2E4ECD03F9D8D5863B289C2AF96B79279B3A07B0903CC480
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,6 +78,10 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         InterfaceAgentOptions agentOptions;
         agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
+        if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+            return false;
+        }
+
         if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
             status.setLastRunTime(new Date());
             status.setNextStartTime(AgentUtil.calculateNextRunTime(null, agentOptions.scheduleType, agentOptions.scheduleInterval));
@@ -86,57 +90,60 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         }
 
         Boolean response = false;
-        //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
 
-        switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
-            case BOM:
-                response = processAgentBom(agentInfo);
-                break;
-            case COMMODITY:
-                response = processAgentCommodity(agentInfo);
-                break;
-            case PROJECT:
-                response = processAgentProject(agentInfo);
-                break;
-            case CUSTOMER:
-                response = processAgentCustomer(agentInfo);
-                break;
-            case ITEM_MASTER:
-                response = processAgentItemMaster(agentInfo);
-                break;
-            case ROUTING:
-                response = processAgentRouting(agentInfo);
-                break;
-            case VENDOR:
-                response = processAgentVendor(agentInfo);
-                break;
+        try {
 
-            case WORK_ORDER:
-                response = processAgentWorkOrder(agentInfo);
-                break;
-            case ASL:
-                response = processAgentASL(agentInfo);
-                break;
-            case PO_LINE:
-                response = processAgentPoLine(agentInfo);
-                break;
-            case REPAIR_ORDER:
-                response = processAgentRepairOrder(agentInfo);
-                break;
-            case RECEIVER:
-                response = processAgentReceiver(agentInfo);
-                break;
-            default:
-                logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
-                break;
+            switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+                case BOM:
+                    response = processAgentBom(agentInfo);
+                    break;
+                case COMMODITY:
+                    response = processAgentCommodity(agentInfo);
+                    break;
+                case PROJECT:
+                    response = processAgentProject(agentInfo);
+                    break;
+                case CUSTOMER:
+                    response = processAgentCustomer(agentInfo);
+                    break;
+                case ITEM_MASTER:
+                    response = processAgentItemMaster(agentInfo);
+                    break;
+                case ROUTING:
+                    response = processAgentRouting(agentInfo);
+                    break;
+                case VENDOR:
+                    response = processAgentVendor(agentInfo);
+                    break;
+                case WORK_ORDER:
+                    response = processAgentWorkOrder(agentInfo);
+                    break;
+                case ASL:
+                    response = processAgentASL(agentInfo);
+                    break;
+                case PO_LINE:
+                    response = processAgentPoLine(agentInfo);
+                    break;
+                case REPAIR_ORDER:
+                    response = processAgentRepairOrder(agentInfo);
+                    break;
+                case RECEIVER:
+                    response = processAgentReceiver(agentInfo);
+                    break;
+                default:
+                    logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
+                    break;
         }
 
-        response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
+            response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
 
-        if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            agentStatusDAO.update(status);
+        } finally {
+            if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+                agentStatusDAO.update(status);
+            }
         }
+
 
         return response;
     }

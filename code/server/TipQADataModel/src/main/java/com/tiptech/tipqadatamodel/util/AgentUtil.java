@@ -1,4 +1,4 @@
-// LINT_TAG 5798AD6D335BA796EF3A85BF6B61DE6D796402A91AEDBFB60F9E3721F0DEEC2
+// LINT_TAG 6807323DDAF9A4AF6F2E268498283895A508851F45F5A9FA3E76149E8B7C0E05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,7 @@ public class AgentUtil {
                 break;
 
             case "Hours":
-                interval = parseLong(scheduleInterval) * 60 * unitToMiliSecond;
+                interval = parseLong(scheduleInterval) * 60L * unitToMiliSecond;
                 nextStartTimeStamp = currentTimeStamp + interval;
                 break;
 
@@ -63,7 +63,7 @@ public class AgentUtil {
                         .parse(strDate + scheduleInterval);
                 nextStartTimeStamp = parsedDate.getTime();
                 if (nextStartTimeStamp < currentTimeStamp) {
-                    nextStartTimeStamp += (24 * 60 * unitToMiliSecond);
+                    nextStartTimeStamp += (24L * 60L * unitToMiliSecond);
                 }
                 break;
 

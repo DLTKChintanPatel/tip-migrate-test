@@ -24,10 +24,7 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.sql.SQLException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -124,9 +121,6 @@ public class AgentScheduleExecutor implements Runnable {
 
                 if (threadMap.containsKey(k)) {
                     ScheduledFuture task = (ScheduledFuture) threadMap.get(k);
-                    //todo remove logging
-                    logger.debug("muntasir logging: " + task.getDelay(scheduleInfo.getUnit()));
-                    logger.debug("muntasir logging: " + scheduleInfo.getDelay());
                     long maxDelayAllowedInSeconds = 60L * 5L;
 
                     if (Math.abs(scheduleInfo.getLapse() - task.getDelay(scheduleInfo.getUnit())) > maxDelayAllowedInSeconds) {
