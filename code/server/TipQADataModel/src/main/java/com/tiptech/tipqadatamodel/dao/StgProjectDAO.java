@@ -24,7 +24,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -77,11 +76,12 @@ public class StgProjectDAO {
         return response;
     }
     
-    public GProjectTask getProjectTask(String businessUnit, String projectName){
+    public GProjectTask getProjectTask(String businessUnit, String projectName, long taskId){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProjectTask.class);
         cr.add(Restrictions.eq("project", projectName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("taskId", taskId));
         GProjectTask project = (GProjectTask) cr.uniqueResult();   
         if (Objects.isNull(project)) {
             project = new GProjectTask();
@@ -112,23 +112,17 @@ public class StgProjectDAO {
 
     public Boolean saveProject(StgProject project, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
         
         Session session = sessionFactory.openSession();
         try {
             validateProject(project, logId, agentInfo, logs);
             if (project.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
-
                 if (isNewRecord) {
                     session.save(project);
                 }
                 else{
                     session.update(project);
                 }
-
-                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved project: " + project.getProject() + " ID: " + project.getProjectId(), logs);
             }
@@ -138,9 +132,6 @@ public class StgProjectDAO {
             project.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved project: " + project.getProject() + " ID: " + project.getProjectId() + "; Exception: " + e.getMessage(), logs);
-            if (tx != null) {
-                tx.rollback();
-            }
             session.close();
             throw e;
         } finally {
