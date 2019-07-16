@@ -1,4 +1,4 @@
-// LINT_TAG 6408DFBC1CCA4F958412EC54439294DD263144E3909039CDE02DFF7538991806
+// LINT_TAG 6E8D92AF3771DD3F6856562073B54DC1053B2724FBC698970D83D1864435FECA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaDelete;
 import javax.persistence.criteria.CriteriaUpdate;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
@@ -65,7 +66,26 @@ public class RecordLockingDAO extends BaseDAO{
     }
     
     public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
-        StringBuilder sql = new StringBuilder(2048);
+        
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder cb = session.getCriteriaBuilder();
+        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
+        Root root = cd.from(GLockFile.class);
+        if (lockSN > 0L) {
+            cd.where(cb.equal(root.get("lockSn"), lockSN));
+        }
+        if (moduleCode != null && moduleCode.trim().length() > 0) {
+            cd.where(cb.equal(root.get("moduleCode"), moduleCode));
+        }
+        cd.where(cb.equal(root.get("businessUnit"), businessUnit));
+        cd.where(cb.equal(root.get("recordLocked"), "T"));
+        cd.where(cb.equal(root.get("lockBy"), loginId));
+        
+        int deleteCount = session.createQuery(cd).executeUpdate();
+        
+        return (deleteCount > 0);
+        
+        /*StringBuilder sql = new StringBuilder(2048);
         sql.append("DELETE FROM G_LOCK_FILE \n");
         sql.append("WHERE LOCK_SN = :LOCK_SN \n");
         sql.append("AND MODULE_CODE = :MODULE_CODE \n");
@@ -73,7 +93,6 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("AND RECORD_LOCKED = 'T' \n");
         sql.append("AND LOCK_BY = :LOGINID \n");
         //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters to query:
         query.setParameter("LOCK_SN", lockSN);
@@ -82,7 +101,7 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("LOGINID", loginId);
         //int updated = 
         query.executeUpdate();
-        return true;  
+        return true;  */
         //if (updated == 1) return true;
         //else return false;
     }
