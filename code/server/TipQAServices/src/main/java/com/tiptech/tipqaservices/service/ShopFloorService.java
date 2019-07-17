@@ -2898,11 +2898,11 @@ public class ShopFloorService {
                         if(Objects.equals(item.getStepOrder(), request.getOperationStepOrder())){
                             missingItem.setLlComponentPartNumber(item.getLlPartNumber());
 
-                            missingItem.setMissingSerialNumber(StringHelper.isNullorEmpty(item.getLlSerialNumber()) && (!StringHelper.isNullorEmpty(item.getTraceBySerialNumber()) && item.getTraceBySerialNumber().equals("T")));
-                            missingItem.setMissingLotCode(StringHelper.isNullorEmpty(item.getLotCode()) && (!StringHelper.isNullorEmpty(item.getTraceByLotCode()) && item.getTraceByLotCode().equals("T")));
-                            missingItem.setMissingDateCode(StringHelper.isNullorEmpty(item.getDateCode()) && (!StringHelper.isNullorEmpty(item.getTraceByDateCode()) && item.getTraceByDateCode().equals("T")));
-                            missingItem.setMissingHeatCode(StringHelper.isNullorEmpty(item.getHeatCode()) && (!StringHelper.isNullorEmpty(item.getTraceByHeatCode()) && item.getTraceByHeatCode().equals("T")));
-                            missingItem.setMissingInventoryNumber(StringHelper.isNullorEmpty(item.getInventoryItemNumber()) && (!StringHelper.isNullorEmpty(item.getTraceByInventoryItemNumber()) && item.getTraceByInventoryItemNumber().equals("T")));
+                            missingItem.setMissingSerialNumber(StringHelper.isNullorEmpty(item.getLlSerialNumber()) && Objects.equals(item.getTraceBySerialNumber(), "T"));
+                            missingItem.setMissingLotCode(StringHelper.isNullorEmpty(item.getLotCode()) && Objects.equals(item.getTraceByLotCode(), "T"));
+                            missingItem.setMissingDateCode(StringHelper.isNullorEmpty(item.getDateCode()) && Objects.equals(item.getTraceByDateCode(), "T"));
+                            missingItem.setMissingHeatCode(StringHelper.isNullorEmpty(item.getHeatCode()) && Objects.equals(item.getTraceByHeatCode(), "T"));
+                            missingItem.setMissingInventoryNumber(StringHelper.isNullorEmpty(item.getInventoryItemNumber()) && Objects.equals(item.getTraceByInventoryItemNumber(), "T"));
 
                             if (missingItem.hasMissingComponent()) {
                                 missingItemList.add(missingItem);
