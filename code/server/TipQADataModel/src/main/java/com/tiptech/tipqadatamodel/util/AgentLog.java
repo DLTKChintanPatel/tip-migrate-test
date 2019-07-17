@@ -1,4 +1,4 @@
-// LINT_TAG 111EDF4A2A321898120071A06E9817A12FAE8E245CE074CEE9B9DE3E3D09C533
+// LINT_TAG 71E1E1E4D2A8805B80A87841B26DA50FE7F41A5DFD2FCD8F453E90305E2E051F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,9 @@ public class AgentLog {
     
     @Autowired
     private AgentLogDAO agentLogDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
         AgentLogListResponseDTO response = new AgentLogListResponseDTO();
@@ -141,6 +144,14 @@ public class AgentLog {
         return response;
     }
 
-
+    public Boolean addAgentLogDetails(long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+        Boolean response = true;
+        try {
+            logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate()));
+        } catch (SQLException ex) {
+            response = false;
+        }
+        return response;
+    }
     
 }

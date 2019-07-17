@@ -1,4 +1,4 @@
-// LINT_TAG 148FB06809A54E161B4D5250C9AC73B8B44F21E317AA9E29796E5EB96A0BE283
+// LINT_TAG BB1135AFEFB168B7841D35D2330E8DC57643902D17F5300309D76FAA62B3D867
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -780,12 +780,13 @@ public class InterfaceToTipQaDAO {
     public Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             List<StgProject> stgProjects = stgProjectDAO.getProjects(businessUnit);
+            List<String> projectList = new ArrayList<>();
             for (StgProject stgProject : stgProjects) {
                 String errorMessage = null;
                 boolean errorFound = false;
@@ -819,7 +820,10 @@ public class InterfaceToTipQaDAO {
 
                     Boolean saveResult = false;
                     try {
-                        saveResult= projectDAO.updateSaveProject(project, newRecord);
+                        if(!projectList.contains(stgProject.getProject())) {
+                            projectList.add(stgProject.getProject());
+                            saveResult= projectDAO.updateSaveProject(project, newRecord);
+                        }
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
                     }
@@ -831,7 +835,7 @@ public class InterfaceToTipQaDAO {
                 }
 
                 errorMessage = null;
-                GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit,stgProject.getProject());
+                GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit,stgProject.getProject(), stgProject.getTaskId());
                 newRecord = !(projectTask.getgProjectTaskPK() > 0L);
                 if ("A".equals(projectTask.getrStatus())) {
 
@@ -864,16 +868,20 @@ public class InterfaceToTipQaDAO {
                     else {
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
                     }
-
-                    stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
+                    try {
+                        stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
+                    } catch (Exception e){
+                        // do nothing
+                    }
                 }
             }
             response = true;
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
+                    "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+        } finally{
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage());
         }
         return response;
     }

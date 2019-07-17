@@ -1,4 +1,4 @@
-// LINT_TAG 473662E0E94938D47F7AF27EDFFF1DA4A932523B4623DA58522B237E8761F984
+// LINT_TAG 90177777548A00F71ABEF63A617E2F7B8063E678950DB5B0FAFB27A1C25A9765
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,14 +46,14 @@ public class AgentLogDAO {
         List<AgentLogDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE ");
+		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
 		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
 		sql.append("where H.LOG_ID = D.LOG_ID");
 		sql.append("  and BUSINESS_UNIT = :businessUnit ");
 		sql.append("  and SERVICE_TYPE = :serviceType ");
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
-		sql.append("order by H.LOG_ID, D.LOG_DATE ");
+		sql.append(" order by D.AGENT_LOG_DETAIL_ID DESC, H.LOG_ID DESC, D.LOG_DATE DESC ");
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -151,7 +151,9 @@ public class AgentLogDAO {
             BeanUtils.copyProperties(agentLogDTO, logDetail);
             logDetail.setLogLevel(agentLogDTO.getLogLevel());
             logDetail.setLogId(logId);
-            logDetail.setLogDate(dateUtils.getCurrentSQLDate());
+            if(logDetail.getLogDate() == null) {
+                logDetail.setLogDate(dateUtils.getCurrentSQLDate());
+            }
             session.save(logDetail);
         } catch (Exception ex) {
             throw ex;

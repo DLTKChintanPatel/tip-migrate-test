@@ -1,4 +1,4 @@
-// LINT_TAG A20F5CD5B9FA7B35FCE4A46B989E48306E4DD05C485FC60593CE24801708160E
+// LINT_TAG E7E7DD581E2298FA98D52B4580643C93133B7F77F79B7B40A0ECD9A4E8FEED8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,15 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -30,6 +33,31 @@ public class StgBase extends DomainBase {
     
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
+    }
+    
+    public String validate(String propName, String value, int length, boolean required, long logId, 
+            AgentInfoDTO agentInfo, AgentLog agentLog, Date currentTime, List<AgentLogDTO> list) throws SQLException, IOException {
+        String response = value;
+        
+        try {
+            if (StringHelper.isNullorEmpty(value) && required) {
+                setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+                list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(),
+                        "NULL value not allowed for property: " + propName, currentTime));
+            }
+            else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
+                setAgentStat(EnumTypes.AGENT_STAT.WARNING);
+                response = value.substring(0, length-1);
+                list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
+                        String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response), currentTime));
+            }
+        }
+        catch (Exception e) {
+            list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "StgBase.validate Exception: " + e.getMessage(), currentTime));
+        }
+
+        return response;
     }
 
     public String validate(String propName, String value, int length, boolean required, long logId, AgentInfoDTO agentInfo, AgentLog agentLog) throws SQLException, IOException {
