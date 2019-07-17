@@ -1,4 +1,4 @@
-// LINT_TAG 42D1EDF65D88ADB687D53CD52028FCC544B1D4B3A86B2A5206823F0C261AA736
+// LINT_TAG 525B3F03DA06B867A8E70189200857DC66D197D27E05559D80D333D18FE18520
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2280,6 +2280,8 @@ class TcDetailController extends TraceableConfigurationController {
             this.newTcRecord.ulPartNumber = selectedRow.partNumber;
             if (this.domain.snSetup.revFromBomRecv == "R") {
                 this.newTcRecord.traceBomPartRev = selectedRow.partRevision;
+            } else {
+                this.newTcRecord.traceBomPartRev = null;
             }
         }
     }
@@ -2296,6 +2298,8 @@ class TcDetailController extends TraceableConfigurationController {
             this.newTcRecord.quantity = selectedRow.orderQty;
             if (this.domain.snSetup.revFromBomRecv == "R") {
                 this.newTcRecord.traceBomPartRev = selectedRow.partRevision;
+            } else {
+                this.newTcRecord.traceBomPartRev = null;
             }
         }
         angular.element("#WorkOrderFind").modal("hide");
@@ -2313,6 +2317,8 @@ class TcDetailController extends TraceableConfigurationController {
                     this.newTcRecord.quantity = data.workOrder.orderQty;
                     if (this.domain.snSetup.revFromBomRecv == "R") {
                         this.newTcRecord.traceBomPartRev = data.workOrder.partRevision;
+                    } else {
+                        this.newTcRecord.traceBomPartRev = null;
                     }
                 }
             });
@@ -2404,9 +2410,10 @@ class TcDetailController extends TraceableConfigurationController {
         let params = this.newTcRecord;
         this.tcDetailService.createIndependentTcRecord(params).then(data =>{
             if (data.message) {
+                this.newTcRecord.traceBomPartRev = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
                 this.errorMessageKeyValue = data.message;
                 let errorMessageTcCreate = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                if (data.message.includes("YES_NO")) {
+                if (data.message.includes("YES_NO") || data.message == 'SINGLE_TC_BOM_FOUND') {
                     this.warningMessageYesNo3 = errorMessageTcCreate;
                     this.fillDataInErrorMessage();
                     angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
@@ -2421,7 +2428,7 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
             } else {
-                if (data.snUpperLevelList) {
+                if (data.snUpperLevelList && data.snUpperLevelList.length > 0) {
                     this.domain.partNumberList = [];
                     this.domain.partList = [];
                     this.domain.tcSelectedRow = data.snUpperLevelList[0];
@@ -2441,6 +2448,10 @@ class TcDetailController extends TraceableConfigurationController {
 
     fillDataInErrorMessage() {
         switch (this.errorMessageKeyValue) {
+            case 'SINGLE_TC_BOM_FOUND':
+                this.warningMessageYesNo3 = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                this.warningMessageYesNo3 = this.warningMessageYesNo3.replace( "%1%", this.newTcRecord.traceBomPartRev );
+                break;
             case "INVALID_RECIVER_PN_HEAT_CODE_COMBINATION":
             case "YES_NO_RECIVER_PN_HEAT_CODE_COMBINATION":
             case "INVALID_RECIVER_PN_TRACE_CODE_COMBINATION":
@@ -2509,6 +2520,10 @@ class TcDetailController extends TraceableConfigurationController {
                 this.newTcRecord.skipBomUpperLevelValidation = true;
                 angular.element("#tcCreateModal").modal("hide");
                 break;
+            case 'SINGLE_TC_BOM_FOUND':
+                this.newTcRecord.skipBomUpperLevelValidation = true;
+                this.createIndependentTc();
+                break;
             case "DELETE_TC_RECORD":
                 this.deleteTcRecord();
                 break;
@@ -2572,6 +2587,11 @@ class TcDetailController extends TraceableConfigurationController {
                 this.newTcRecord.skipBomUpperLevelValidation = false;
                 this.errorMessageKeyValue = "YES_NO_LOSE_SESSION_CHANGES_FOR_TC";
                 this.warningMessageYesNo3 = this.vari[0].YES_NO_LOSE_SESSION_CHANGES_FOR_TC;
+                break;
+            case 'SINGLE_TC_BOM_FOUND':
+                this.newTcRecord.skipBomUpperLevelValidation = true;
+                angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
+                // this.createIndependentTc();
                 break;
             case "DELETE_TC_RECORD":
                 angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
@@ -2637,6 +2657,7 @@ class TcDetailController extends TraceableConfigurationController {
     okBomPartRevModal() {
         if (this.newTcRecord.traceBomPartRev) {
             angular.element("#bomPartRevModal").modal("hide");
+            this.newTcRecord.skipBomUpperLevelValidation = true;
             this.createIndependentTc();
         } else {
             this.partSelectWarnMessage = this.vari[0].PLEASE_SELCET_A_PART_REVISION;

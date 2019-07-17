@@ -1,4 +1,4 @@
-// LINT_TAG 56E112C1D9B6624AD1388DDDB5185178C2BA02E34173EBC2E697A40AB781C258
+// LINT_TAG 19B1CCDA2613933063F17B101FBB5EBB548164BCDF31D6E1B95E743BF94AF1A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3438,8 +3438,8 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.TRANSACTION_LOG,
                                     "url":        "app.accesscontrol.transactionlog.transactionlogquery",
-                                    "isVisible":  true, //TODO - Need to create menu item access
-                                    "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
+                                    "isVisible":  this.userData.consolidatedSecurityGroup.allowAccessSupplierAudit == "T",
+                                    "accessType": "E"
                                 },
                                 {
                                     "name":       lang.MASS_DOCUMENT_REASSIGNMENT,

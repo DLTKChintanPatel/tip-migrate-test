@@ -1,4 +1,4 @@
-// LINT_TAG 32B53B9F230B08BE3FCC17B1B4CF6191767F37D05C0A8D285F7DF15E92A983A6
+// LINT_TAG E7AA8C5B11EBC05765BD9408CB867C5CD006C4698B9CA63B384BFA4983BB200F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2520,7 +2520,7 @@ class IpInspectResultController extends IpInspectController {
     initCreateConfig ( selectedRows ) {
         //check for Part Revision
         this.createConfigRowsData = selectedRows;
-        this.retrivePartRev();
+        this.startCreateConfig();
     }
 
     startCreateConfig () {
@@ -2528,7 +2528,7 @@ class IpInspectResultController extends IpInspectController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
-        this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        // this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When only one row is selected
         if ( selectedRows.length == 1 && selectedRows[0].serialNum ) {
@@ -2584,7 +2584,6 @@ class IpInspectResultController extends IpInspectController {
             "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.domain.inspectDetails.ipRec.partRevision
-
         };
         return this.ipInspectResultService.getConfigurationPartRev( params ).then( data =>{
             this.configurationPartRev = data.partRev;
@@ -2605,14 +2604,14 @@ class IpInspectResultController extends IpInspectController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } else {
-                this.startCreateConfig();
+                this.createTCConfig();
             }
         } );
     }
 
     noTcBomModalResponseYes () {
         this.onlyCreateSNUpper = true;
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     noTcBomWarningResponse () {
@@ -2626,7 +2625,7 @@ class IpInspectResultController extends IpInspectController {
     }
 
     singleTcBomModalResponseYes () {
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     getUserPreference () {
@@ -2710,6 +2709,8 @@ class IpInspectResultController extends IpInspectController {
         if ( this.bomPartRevExits ) {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
+        } else {
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
@@ -2763,7 +2764,7 @@ class IpInspectResultController extends IpInspectController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } else {
-                angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 for ( let responseRows in data.assignedSerialNumberList ) {
                     for ( let rows in self.ipInspectResultGridData ) {
                         if ( self.ipInspectResultGridData[rows].serialNum === data.assignedSerialNumberList[responseRows].serialNum ) {
@@ -2781,9 +2782,10 @@ class IpInspectResultController extends IpInspectController {
     }
 
     partRevFromModal () {
-        if ( this.multipleTCBom ) {
-            this.startCreateConfig();
-        }
+        // if ( this.multipleTCBom ) {
+        //     this.startCreateConfig();
+        // }
+        this.createConfig(true);
     }
 
     warningResponse () {
@@ -2807,7 +2809,7 @@ class IpInspectResultController extends IpInspectController {
             let selectedRows = dataGrid.getSelectedRowsData();
             if ( this.failedSerialList.length > 0 ) {
                 for ( let i = 0; i < selectedRows.length ; i++ ) {
-                    if ( selectedRows[i].serialNum == this.failedSerialList[0].serialNum ) {
+                    if ( selectedRows[i].serialNum == this.failedSerialList[0] ) {
                         dataGrid.selectRows( selectedRows[i], false );
                     }
                 }

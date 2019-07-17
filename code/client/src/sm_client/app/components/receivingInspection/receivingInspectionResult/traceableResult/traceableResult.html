@@ -59,12 +59,12 @@
             <button type="button" class="btn" title="Back" ng-disabled="vm.domain.currentRITraceableResultResults.length==0 || vm.domain.currentRITraceableResultIndex == 0" ng-click="vm.prevTraceRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button type="button" class="btn" title="Forward" ng-disabled="vm.domain.currentRITraceableResultResults.length==0 || vm.domain.currentRITraceableResultIndex == vm.domain.currentRITraceableResultResults.length -1 " ng-click="vm.nextTraceRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button type="button" class="btn" title="End" ng-disabled="vm.domain.currentRITraceableResultResults.length==0 || vm.domain.currentRITraceableResultIndex == vm.domain.currentRITraceableResultResults.length -1" ng-click="vm.lastTraceRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('A','qtyAccepted')"> {{vm.vari[0].SHORT_FORM_ACC}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowRtv != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('R', 'qtyRejected')"> {{vm.vari[0].RTV}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowNcr != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('N', 'qtyMrb')"> {{vm.vari[0].NCR}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowScrap != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('S', 'qtyScrap')"> {{vm.vari[0].SHORT_FORM_SCR}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowDestroy != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('D', 'qtyDestroyed')"> {{vm.vari[0].SHORT_FORM_DIT}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.domain.currentRITraceableResultRecord.action || vm.domain.currentRITraceableResultRecord.action == 'O' " style="margin: 1px; width:4.5em" ng-click="vm.openTraceable()"> {{vm.vari[0].SHORT_FORM_OPEN}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.singleOpAllowed() || vm.domain.currentRITraceableResultRecord.action != 'O'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('A','qtyAccepted')"> {{vm.vari[0].SHORT_FORM_ACC}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.singleOpAllowed() || vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowRtv != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('R', 'qtyRejected')"> {{vm.vari[0].RTV}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.singleOpAllowed() || vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowNcr != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('N', 'qtyMrb')"> {{vm.vari[0].NCR}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.singleOpAllowed() || vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowScrap != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('S', 'qtyScrap')"> {{vm.vari[0].SHORT_FORM_SCR}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.singleOpAllowed() || vm.domain.currentRITraceableResultRecord.action != 'O' || vm.domain.riPwAdmin.allowDestroy != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('D', 'qtyDestroyed')"> {{vm.vari[0].SHORT_FORM_DIT}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.singleOpAllowed() || !vm.domain.currentRITraceableResultRecord.action || vm.domain.currentRITraceableResultRecord.action == 'O' " style="margin: 1px; width:4.5em" ng-click="vm.openTraceable()"> {{vm.vari[0].SHORT_FORM_OPEN}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button></button>
         </div>
     </div>
@@ -454,7 +454,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.createTCConfig()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.retrivePartRev()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
@@ -530,7 +530,7 @@
                         <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.configurationPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>

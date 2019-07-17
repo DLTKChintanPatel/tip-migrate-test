@@ -111,16 +111,12 @@ class agentLogController extends configurationInterface {
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
-                    this.dataService.runOnceAgentBackgroundProcess(params)
-                        .then(result2 => result2.data)
-                        .then(data2 => {
-                            if (data2.messageType == 'ERROR' && data2.message) {
-                                // this.showWarningMessage(data2.message);
-                            } else {
-                                // TODO: update log
-                            }
-                            this.getAgentLog();
-                        });
+                    if (data.messageType == 'ERROR' && data.message) {
+                        // this.showWarningMessage(data2.message);
+                    } else {
+                        //todo: update log
+                    }
+                    this.getAgentLog();
                 });
         }
     }
