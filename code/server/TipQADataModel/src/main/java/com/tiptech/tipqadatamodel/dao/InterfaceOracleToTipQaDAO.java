@@ -2181,9 +2181,8 @@ public class InterfaceOracleToTipQaDAO {
             throws Exception {
         Boolean response = false;
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
@@ -2216,8 +2215,8 @@ public class InterfaceOracleToTipQaDAO {
                         String vName = (String) queryResult[5];
 
                         Date endDateActive = (Date) queryResult[7];
-
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Vendor record: " + vNumber));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Vendor record: " + vNumber,logs);
                         StgVendor stgVendor = new StgVendor();
                         stgVendor.setTransType("A");
                         stgVendor.setvNumber(vNumber);
@@ -2233,13 +2232,10 @@ public class InterfaceOracleToTipQaDAO {
                         else {
                             stgVendor.setrStatus("A");
                         }
-
                         stgVendor.setHostLastModifiedDate(hostRecordDate);
                         stgVendor.setHostLastImportDate(dateUtils.getDateTime());
                         stgVendor.setHostMrpType(agentInfo.getMrpType());
                         stgVendor.setHostOrganization(queryResult[0].toString());
-
-
                         response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -2248,9 +2244,10 @@ public class InterfaceOracleToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.pushAgentLog(logs, true);
                 }
             }
-            agentLog.pushAgentLog(logs, true);
+            logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
 
 
@@ -2268,7 +2265,6 @@ public class InterfaceOracleToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
                     operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.attachmentOrganization.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
-
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -2302,7 +2298,8 @@ public class InterfaceOracleToTipQaDAO {
                         vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
                         vendorSites.setTransType("A");
 
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Vendor Site Record: " + vendorSiteId));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Vendor Site Record: " + vendorSiteId, logs);
 
                         if("T".equals(gBusinessUnit.getOraDeleteSupplier()) && !isNull(endDateActive) && endDateActive.compareTo(new Date()) <=0 ) {
                             vendorSites.setrStatus("I");
@@ -2318,10 +2315,10 @@ public class InterfaceOracleToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.pushAgentLog(logs, true);
                 }
             }
-
-            agentLog.pushAgentLog(logs, true);
+            logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Sites");
 
             lastRan = null;
@@ -2361,7 +2358,9 @@ public class InterfaceOracleToTipQaDAO {
                         String contactName = isNull(queryResult[4]) ? null : queryResult[4].toString();
                         String contactPhone = isNull(queryResult[5]) ? null : queryResult[5].toString();
                         String contactEmail = isNull(queryResult[6]) ? null : queryResult[6].toString();
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Vendor Site Contract Record: " + vendorSites.getVendorSitesId() + " Name: " + contactName));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Vendor Site Contract Record: " + vendorSites.getVendorSitesId() + " Name: " + contactName, logs);
+
                         vendorSites.setContact1(contactName);
                         vendorSites.setContact2(contactName);
                         vendorSites.setContact1Phone(contactPhone);
@@ -2377,12 +2376,11 @@ public class InterfaceOracleToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.pushAgentLog(logs, true);
                 }
             }
-
-            agentLog.pushAgentLog(logs, true);
+            logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Site Contract");
-
 
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

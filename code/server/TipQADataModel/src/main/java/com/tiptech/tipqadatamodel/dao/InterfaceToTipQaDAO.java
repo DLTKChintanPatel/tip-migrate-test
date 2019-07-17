@@ -1894,164 +1894,172 @@ public class InterfaceToTipQaDAO {
         try {
             List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
-            List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
-            for (StgVendor stgVendor : stgVendors) {
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Vendor record: " + stgVendor.getvNumber()));
-                GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
-                Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
-                if ("A".equals(gVendor.getRStatus())) {
+            try {
+                List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
+                for (StgVendor stgVendor : stgVendors) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Vendor record: " + stgVendor.getvNumber(), logs);
+                    GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
+                    Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
+                    if ("A".equals(gVendor.getRStatus())) {
 
-                    if ("D".equals(stgVendor.getTransType()) && !newRecord) {
-                        gVendor.setRStatus("I");
-                    }
-                    if(newRecord || "T".equals(gBusinessUnit.getModSupStatChng())) {
-                        gVendor.setVStatus("U");
-                    }
-
-                    String[] nullPropertyNames = getNullPropertyNames(stgVendor);
-                    String[] propertiesToSkip = null;
-
-                    if(newRecord) {
-                        gVendor.setAttachmentGrp(0);
-                        gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
-                        gVendor.setAppliesToFracas("F");
-                        gVendor.setFromHost("F");
-                        gVendor.setToolMfgOnly("F");
-                        gVendor.setSupplierStatus("U");
-                        gVendor.setSubtierType("P");
-
-                    } else {
-                        String[] defaultProperties = {"subtierType", "supplierStatus"};
-                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
-                                .toArray(String[]::new);
-
-                    }
-
-                    gVendor.setHostLastImportDate(stgVendor.getHostLastImportDate());
-                    gVendor.setHostMrpType(stgVendor.getHostMrpType());
-                    gVendor.setHostOrganization(stgVendor.getHostOrganization());
-
-
-                    copyProperties(stgVendor, gVendor, propertiesToSkip);
-
-                    Boolean saveResult = false;
-                    String errorMessage = null;
-                    try {
-                        saveResult = gVendorDAO.updateSmRecord(gVendor);
-                    } catch (Exception ex) {
-                        errorMessage = ex.getMessage();
-                    }
-
-                    if(saveResult && newRecord  && "F".equals(ASBSC) ) {
-
-                        GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), false);
-                        if( gVendorSites.getGVendorSitesPk() == 0  ) {
-                            gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
-                            gVendorSites.setBusinessUnit(businessUnit);
-                            gVendorSites.setVNumber(stgVendor.getvNumber());
-                            gVendorSitesDAO.updateSmRecord(gVendorSites);
+                        if ("D".equals(stgVendor.getTransType()) && !newRecord) {
+                            gVendor.setRStatus("I");
                         }
-                        updateChildVendorsSites(businessUnit,gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
+                        if (newRecord || "T".equals(gBusinessUnit.getModSupStatChng())) {
+                            gVendor.setVStatus("U");
+                        }
+
+                        String[] nullPropertyNames = getNullPropertyNames(stgVendor);
+                        String[] propertiesToSkip = null;
+
+                        if (newRecord) {
+                            gVendor.setAttachmentGrp(0);
+                            gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
+                            gVendor.setAppliesToFracas("F");
+                            gVendor.setFromHost("F");
+                            gVendor.setToolMfgOnly("F");
+                            gVendor.setSupplierStatus("U");
+                            gVendor.setSubtierType("P");
+
+                        } else {
+                            String[] defaultProperties = {"subtierType", "supplierStatus"};
+                            propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                    .toArray(String[]::new);
+
+                        }
+
+                        gVendor.setHostLastImportDate(stgVendor.getHostLastImportDate());
+                        gVendor.setHostMrpType(stgVendor.getHostMrpType());
+                        gVendor.setHostOrganization(stgVendor.getHostOrganization());
+
+
+                        copyProperties(stgVendor, gVendor, propertiesToSkip);
+
+                        Boolean saveResult = false;
+                        String errorMessage = null;
+                        try {
+                            saveResult = gVendorDAO.updateSmRecord(gVendor);
+                        } catch (Exception ex) {
+                            errorMessage = ex.getMessage();
+                        }
+
+                        if (saveResult && newRecord && "F".equals(ASBSC)) {
+
+                            GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgVendor.getvNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), false);
+                            if (gVendorSites.getGVendorSitesPk() == 0) {
+                                gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
+                                gVendorSites.setBusinessUnit(businessUnit);
+                                gVendorSites.setVNumber(stgVendor.getvNumber());
+                                gVendorSitesDAO.updateSmRecord(gVendorSites);
+                            }
+                            updateChildVendorsSites(businessUnit, gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
+                        }
+                        stgVendor.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
+                        stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                     }
-                    stgVendor.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgVendor);
-                    stgVendorDAO.saveVendor(stgVendor, false, logId, agentInfo, logs);
                 }
+            } finally {
+                agentLog.pushAgentLog(logs, true);
             }
+            logs.clear();
+            try {
+                List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
+                for (StgVendorSites stgSites : stgVendorSites) {
+                    String errorMessage = null;
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "VendorSites record: " + stgSites.getvNumber(), logs);
 
-            List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
-            for (StgVendorSites stgSites : stgVendorSites) {
-                String errorMessage = null;
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "VendorSites record: " + stgSites.getvNumber()));
-                GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getHostSiteId(), true);
-                GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
+                    GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getHostSiteId(), true);
+                    GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
 
-                String supStatus = gVendor.getVStatus();
-                String origStatus = gVendor.getVStatus();
+                    String supStatus = gVendor.getVStatus();
+                    String origStatus = gVendor.getVStatus();
 
-                Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
+                    Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
 
-                if(newRecord && "T".equals(ASBSC)) {
-                    updateChildVendorsSites(businessUnit,vendorSites.getVNumber(),stgSites.getSiteCode(), gVendor.getSrCategory());
-                }
-
-
-                if("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites,stgSites))) {
-                    supStatus = "U";
-                }
-
-                if(!Objects.equals(supStatus, origStatus)) {
-                    if("F".equals(ASBSC) ) {
-                        gVendor.setVStatus("U");
-                        gVendorDAO.updateSmRecord(gVendor);
-                    }
-                    String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
-                    updateSrStateChange(stgSites,newRecord, siteCode);
-                    updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
-                }
-
-
-                if ("A".equals(vendorSites.getRStatus())) {
-                    if ("D".equals(stgSites.getTransType()) && !newRecord) {
-                        vendorSites.setRStatus("I");
-                    }
-                    if(newRecord) {
-                        vendorSites.setUseForReports("T");
-                    }
-                    else {
-                        vendorSites.setUseForReports("F");
-                    }
-                    String[] nullPropertyNames = getNullPropertyNames(vendorSites);
-                    String[] propertiesToSkip = null;
-                    if(newRecord) {
-                        vendorSites.setIacDCageCode("F");
-                        vendorSites.setIacLbAnsiTi220("F");
-                        vendorSites.setIacLdDoDaac("F");
-                        vendorSites.setIacLhEhibcc("F");
-                        vendorSites.setIacUnDuns("F");
-                        vendorSites.setIacEanUcc0("F");
-                        vendorSites.setIacEanUcc1("F");
-                        vendorSites.setIacEanUcc2("F");
-                        vendorSites.setIacEanUcc3("F");
-                        vendorSites.setIacEanUcc4("F");
-                        vendorSites.setIacEanUcc5("F");
-                        vendorSites.setIacEanUcc6("F");
-                        vendorSites.setIacEanUcc7("F");
-                        vendorSites.setIacEanUcc8("F");
-                        vendorSites.setIacEanUcc9("F");
-                        vendorSites.setCodeUsedForUid("C");
-                    }
-                    else {
-                        String[] defaultProperties = {"setSubtierType"};
-                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
-                                .toArray(String[]::new);
-                    }
-                    copyProperties(stgSites, vendorSites, propertiesToSkip);
-                    Boolean saveResult = false;
-                    try {
-                        saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
-                    } catch (Exception ex) {
-                        errorMessage = ex.getMessage();
+                    if (newRecord && "T".equals(ASBSC)) {
+                        updateChildVendorsSites(businessUnit, vendorSites.getVNumber(), stgSites.getSiteCode(), gVendor.getSrCategory());
                     }
 
-                    stgSites.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
-                    stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
 
-                    List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber());
-                    for(GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
-                        if(!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
-                            String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
-                            updateSrStateChange(stgSites,newRecord, siteCode);
-                            updateHostVendorStatus(gVendorByParentNumber, siteCode, gBusinessUnit.getParentBu());
+                    if ("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites, stgSites))) {
+                        supStatus = "U";
+                    }
+
+                    if (!Objects.equals(supStatus, origStatus)) {
+                        if ("F".equals(ASBSC)) {
+                            gVendor.setVStatus("U");
+                            gVendorDAO.updateSmRecord(gVendor);
+                        }
+                        String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
+                        updateSrStateChange(stgSites, newRecord, siteCode);
+                        updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
+                    }
+
+
+                    if ("A".equals(vendorSites.getRStatus())) {
+                        if ("D".equals(stgSites.getTransType()) && !newRecord) {
+                            vendorSites.setRStatus("I");
+                        }
+                        if (newRecord) {
+                            vendorSites.setUseForReports("T");
+                        } else {
+                            vendorSites.setUseForReports("F");
+                        }
+                        String[] nullPropertyNames = getNullPropertyNames(vendorSites);
+                        String[] propertiesToSkip = null;
+                        if (newRecord) {
+                            vendorSites.setIacDCageCode("F");
+                            vendorSites.setIacLbAnsiTi220("F");
+                            vendorSites.setIacLdDoDaac("F");
+                            vendorSites.setIacLhEhibcc("F");
+                            vendorSites.setIacUnDuns("F");
+                            vendorSites.setIacEanUcc0("F");
+                            vendorSites.setIacEanUcc1("F");
+                            vendorSites.setIacEanUcc2("F");
+                            vendorSites.setIacEanUcc3("F");
+                            vendorSites.setIacEanUcc4("F");
+                            vendorSites.setIacEanUcc5("F");
+                            vendorSites.setIacEanUcc6("F");
+                            vendorSites.setIacEanUcc7("F");
+                            vendorSites.setIacEanUcc8("F");
+                            vendorSites.setIacEanUcc9("F");
+                            vendorSites.setCodeUsedForUid("C");
+                        } else {
+                            String[] defaultProperties = {"setSubtierType"};
+                            propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                    .toArray(String[]::new);
+                        }
+                        copyProperties(stgSites, vendorSites, propertiesToSkip);
+                        Boolean saveResult = false;
+                        try {
+                            saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
+                        } catch (Exception ex) {
+                            errorMessage = ex.getMessage();
+                        }
+
+                        stgSites.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
+                        stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
+
+                        List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber());
+                        for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
+                            if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
+                                String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
+                                updateSrStateChange(stgSites, newRecord, siteCode);
+                                updateHostVendorStatus(gVendorByParentNumber, siteCode, gBusinessUnit.getParentBu());
+                            }
                         }
                     }
                 }
+            } finally {
+                agentLog.pushAgentLog(logs, true);
+                logs.clear();
             }
             response = true;
-            agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
-
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
@@ -2405,175 +2413,178 @@ public class InterfaceToTipQaDAO {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             List<StgClauseCode>  stgClauseCodes = stgPoLineDAO.getClauseCodes(businessUnit);
-            for(StgClauseCode stgClauseCode : stgClauseCodes) {
-                String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Stg Clause Code record: " + stgClauseCode.getClauseCode(),logs);
+            try {
+                for (StgClauseCode stgClauseCode : stgClauseCodes) {
+                    String errorMessage = null;
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Stg Clause Code record: " + stgClauseCode.getClauseCode(), logs);
 
-                GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
-                Boolean newRecord = !(gClauseCode.getGClauseCodePk() > 0L);
-                if("A".equals(gClauseCode.getRStatus())) {
-                    if("D".equals(stgClauseCode.getTransType()) && !newRecord) {
-                        gClauseCode.setRStatus("I");
-                    }
-
-                    ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
-                    long mtsn = zNextIdForMemoText.getNextId();
-                    mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
-                    gClauseCode.setClauseMtsn(mtsn);
-
-                    Blob attachment = stgClauseCode.getFileAttachment();
-                    if( !Objects.isNull(attachment)) {
-                        //getting attachment group
-                        if (attachment.length() > 2000 * 1024 ) {
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                    "The Attachment File " + stgClauseCode.getAttachmentFileName() +
-                                            " not imported. The Attachment Size" +  ((int)(attachment.length() /1024)) +
-                                            " exceeds the Maximum Attachment Size allowed 2000 mb in Access " +
-                                            "Control/Setup/Global Product Parameters,", logs);
-                            continue;
+                    GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
+                    Boolean newRecord = !(gClauseCode.getGClauseCodePk() > 0L);
+                    if ("A".equals(gClauseCode.getRStatus())) {
+                        if ("D".equals(stgClauseCode.getTransType()) && !newRecord) {
+                            gClauseCode.setRStatus("I");
                         }
-                        ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit, "ATTACHMENT");
-                        long atsn = zNextIdForAttachmentGroup.getNextId();
-                        AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
-                        attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
-                        attachmentUpdateRequestDTO.setModuleType("G");
-                        attachmentUpdateRequestDTO.setFilename(stgClauseCode.getAttachmentFileName());
-                        attachmentUpdateRequestDTO.setAttachment(attachment.getBytes(1l, (int) attachment.length()));
-                        attachmentUpdateRequestDTO.setStoreFile("T");
-                        attachmentUpdateRequestDTO.setStoreDoc("F");
-                        attachmentUpdateRequestDTO.setBusinessUnit(businessUnit);
-                        attachmentUpdateRequestDTO.setProprietary("F");
-                        attachmentUpdateRequestDTO.setAtRev(0);
-                        attachmentUpdateRequestDTO.setDocRev("1A");
-                        attachmentUpdateRequestDTO.setDocViewed("F");
-                        attachmentUpdateRequestDTO.setAtSn(atsn);
-                        AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
-                        gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
-                    } else {
-                        gClauseCode.setAttachmentGrp(0);
-                    }
-                    copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
-                    Boolean saveResult = true;
-                    try{
-                        gClauseCodeDAO.updateSaveClauseCode(gClauseCode, newRecord);
-                    }
-                    catch (Exception e){
+
+                        ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                        long mtsn = zNextIdForMemoText.getNextId();
+                        mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
+                        gClauseCode.setClauseMtsn(mtsn);
+
+                        Blob attachment = stgClauseCode.getFileAttachment();
+                        if (!Objects.isNull(attachment)) {
+                            //getting attachment group
+                            if (attachment.length() > 2000 * 1024) {
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "The Attachment File " + stgClauseCode.getAttachmentFileName() +
+                                                " not imported. The Attachment Size" + ((int) (attachment.length() / 1024)) +
+                                                " exceeds the Maximum Attachment Size allowed 2000 mb in Access " +
+                                                "Control/Setup/Global Product Parameters,", logs);
+                                continue;
+                            }
+                            ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit, "ATTACHMENT");
+                            long atsn = zNextIdForAttachmentGroup.getNextId();
+                            AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
+                            attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
+                            attachmentUpdateRequestDTO.setModuleType("G");
+                            attachmentUpdateRequestDTO.setFilename(stgClauseCode.getAttachmentFileName());
+                            attachmentUpdateRequestDTO.setAttachment(attachment.getBytes(1l, (int) attachment.length()));
+                            attachmentUpdateRequestDTO.setStoreFile("T");
+                            attachmentUpdateRequestDTO.setStoreDoc("F");
+                            attachmentUpdateRequestDTO.setBusinessUnit(businessUnit);
+                            attachmentUpdateRequestDTO.setProprietary("F");
+                            attachmentUpdateRequestDTO.setAtRev(0);
+                            attachmentUpdateRequestDTO.setDocRev("1A");
+                            attachmentUpdateRequestDTO.setDocViewed("F");
+                            attachmentUpdateRequestDTO.setAtSn(atsn);
+                            AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(attachmentUpdateRequestDTO);
+                            gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
+                        } else {
+                            gClauseCode.setAttachmentGrp(0);
+                        }
+                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
+                        Boolean saveResult = true;
+                        try {
+                            gClauseCodeDAO.updateSaveClauseCode(gClauseCode, newRecord);
+                        } catch (Exception e) {
                             saveResult = false;
                             errorMessage = e.getMessage();
+                        }
+                        stgClauseCode.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgClauseCode);
+                        stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
                     }
-                    stgClauseCode.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgClauseCode);
-                    stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
                 }
+            } finally {
+                agentLog.pushAgentLog(logs, true);
             }
-            agentLog.pushAgentLog(logs, true);
+            logs.clear();
+            List<StgPoLineItem> stgPoLineItems = stgPoLineDAO.getPoLines(businessUnit);
+            try {
+                for (StgPoLineItem stgPoLineItem : stgPoLineItems) {
+                    String errorMessage = null;
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line record: Po Line"
+                            + stgPoLineItem.getPoLine() + " Po Number " + stgPoLineItem.getPoNumber(), logs);
+
+                    RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(),
+                            stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
+                    RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit,
+                            stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum(),
+                            stgPoLineItem.getShipmentNum());
+                    Boolean newRecord = !(riPoLineItem.getRiPoLineItemPk() > 0L);
+                    Boolean newShipment = Objects.isNull(riPoLineShipment);
+                    if (Objects.isNull(riPoLineShipment)) {
+                        riPoLineShipment = new RiPoLineShipment();
+                    }
+                    if ("A".equals(riPoLineItem.getRStatus())) {
+                        if ("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
+                            riPoLineItem.setRStatus("I");
+                        }
+
+                        Clob purchaseText = stgPoLineItem.getPurchaseText();
+                        Clob purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
+
+                        ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                        long mtsn = zNextIdForPurchaseHeader.getNextId();
+                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText.toString(), businessUnit, mtsn);
+                        riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+                        stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
+
+                        ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
+                        mtsn = zNextIdForPurchaseNotes.getNextId();
+                        mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseText) ? null : purchaseText.toString(), businessUnit, mtsn);
+                        riPoLineItem.setPurchNotesMtsn(mtsn);
+
+
+                        riPoLineItem.setHostLastImportDate(stgPoLineItem.getHostLastImportDate());
+                        riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
+                        riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
+
+                        riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate());
+                        riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        riPoLineItem.setTranstat(stgPoLineItem.getTransType());
+
+
+                        copyProperties(stgPoLineItem, riPoLineItem, getNullPropertyNames(stgPoLineItem));
+                        copyProperties(stgPoLineItem, riPoLineShipment, getNullPropertyNames(stgPoLineItem));
+
+                        Boolean saveResult = true;
+                        try {
+                            riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
+                            riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
+                        } catch (Exception ex) {
+                            saveResult = false;
+                            errorMessage = ex.getMessage();
+                        }
+
+                        stgPoLineItem.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItem);
+                        stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo, logs);
+                    }
+                }
+            }finally {
+                agentLog.pushAgentLog(logs, true);
+            }
             logs.clear();
 
-            List<StgPoLineItem> stgPoLineItems = stgPoLineDAO.getPoLines(businessUnit);
-            for(StgPoLineItem stgPoLineItem : stgPoLineItems) {
-                String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line record: Po Line"
-                        + stgPoLineItem.getPoLine()+ " Po Number " + stgPoLineItem.getPoNumber(),logs);
+            List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
+            try {
+                for (StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
+                    String errorMessage = null;
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(), logs);
+                    RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
+                            stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
+                    Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
 
-                RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(),
-                        stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
-                RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit,
-                        stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum(),
-                        stgPoLineItem.getShipmentNum());
-                Boolean newRecord = !(riPoLineItem.getRiPoLineItemPk() > 0L);
-                Boolean newShipment = Objects.isNull(riPoLineShipment);
-                if(Objects.isNull(riPoLineShipment)) {
-                    riPoLineShipment = new RiPoLineShipment();
-                }
-                if("A".equals(riPoLineItem.getRStatus())) {
-                    if("D".equals(stgPoLineItem.getTransType()) && !newRecord) {
-                        riPoLineItem.setRStatus("I");
-                    }
-
-                    Clob purchaseText = stgPoLineItem.getPurchaseText();
-                    Clob purchaseHeaderText = stgPoLineItem.getPurchaseHeaderText();
-
-                    ZNextId zNextIdForPurchaseHeader = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
-                    long mtsn = zNextIdForPurchaseHeader.getNextId();
-                    mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseHeaderText) ? null : purchaseHeaderText.toString(), businessUnit , mtsn);
-                    riPoLineItem.setPurchHeaderNotesMtsn(mtsn);
-                    stgPoLineItem.setPurchHeaderNotesMtsn(mtsn);
-
-                    ZNextId zNextIdForPurchaseNotes = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
-                    mtsn = zNextIdForPurchaseNotes.getNextId();
-                    mtsn = memosDAO.updateMemo("G", Objects.isNull(purchaseText) ? null : purchaseText.toString() , businessUnit, mtsn);
-                    riPoLineItem.setPurchNotesMtsn(mtsn);
-
-
-
-                    riPoLineItem.setHostLastImportDate(stgPoLineItem.getHostLastImportDate());
-                    riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
-                    riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
-
-                    riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate());
-                    riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    riPoLineItem.setTranstat(stgPoLineItem.getTransType());
-
-
-
-                    copyProperties(stgPoLineItem, riPoLineItem, getNullPropertyNames(stgPoLineItem));
-                    copyProperties(stgPoLineItem, riPoLineShipment, getNullPropertyNames(stgPoLineItem));
-
+                    riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
+                    riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
+                    riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
+                    riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
+                    riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
+                    riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
+                    riPoLineItemClause.setOrigBusinessUnit(businessUnit);
                     Boolean saveResult = true;
                     try {
-                        riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
-                        riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
+                        riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
                     }
 
-                    stgPoLineItem.setrStatus(saveResult ? "C" : "E");
-                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItem);
-                    stgPoLineDAO.savePoLine(stgPoLineItem, false, logId, agentInfo, logs);
+                    stgPoLineItemClause.setrStatus(saveResult ? "C" : "E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItemClause);
+                    stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, false, logId, agentInfo, logs);
+
                 }
-            }
-
-            agentLog.pushAgentLog(logs, true);
-            logs.clear();
-
-            List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
-            for(StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
-                String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(),logs);
-                RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
-                        stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
-                Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
-
-                riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
-                riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
-                riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
-                riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
-                riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
-                riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
-                riPoLineItemClause.setOrigBusinessUnit(businessUnit);
-                Boolean saveResult = true;
-                try {
-                    riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
-                } catch (Exception ex) {
-                    saveResult = false;
-                    errorMessage = ex.getMessage();
-                }
-
-                stgPoLineItemClause.setrStatus(saveResult ? "C" : "E");
-                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoLineItemClause);
-                stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, false, logId, agentInfo, logs);
-
+            } finally {
+                agentLog.pushAgentLog(logs, true);
             }
             response = true;
-            agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line");
         }catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
-
         }
         return  response;
     }
