@@ -1,4 +1,4 @@
-// LINT_TAG 4E2ACDA9756227A7B23070803D32DE5C5080390EDAEEB1FA105705239F6174CF
+// LINT_TAG 60788742B27FCA7D7E5201B72A2BBB155D5E3E4D9335FB4D10C28335AB40DBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -619,9 +619,9 @@ public class DMDocumentService {
 
     public GEscalationResponseDTO fetchDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
         GEscalationResponseDTO response = new GEscalationResponseDTO();
+        req.setLoginId(userInfo.getLoginId());
         List<DmDocument> tlist = dmDocumentDAO.getDmVoidDocumentList(req);
         List<DmDocument> resultList = new ArrayList<>();
-        req.setLoginId(userInfo.getLoginId());
         
         for(DmDocument doc: tlist){
             boolean isAllowedToView = true;
