@@ -4570,3 +4570,9 @@ div.camera-modal > div.modal-dialog {
   max-height: calc(100vh - 210px);
   overflow-y: auto;
 }
+
+.dx-datagrid-filter-row,
+.dx-datagrid-filter-row .dx-editor-cell .dx-texteditor-input
+{
+    background-color: skyblue;
+}
