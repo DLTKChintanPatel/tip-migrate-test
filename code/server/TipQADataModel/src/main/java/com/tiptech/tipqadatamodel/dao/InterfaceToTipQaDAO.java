@@ -1,4 +1,4 @@
-// LINT_TAG FC76348831A3EA88A9993A5399FBB12933ACA21C79F44F89CB30CCE5A618203C
+// LINT_TAG D6583B5EBB820E5CBF9C8AD08C767718F621893884D2497985CE0EB5059F768E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -101,6 +102,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
@@ -109,6 +111,11 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
 import java.io.IOException;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.math.BigDecimal;
+
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -120,7 +127,6 @@ import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -260,10 +266,11 @@ public class InterfaceToTipQaDAO {
 
     
     @Autowired
+    private InterfaceDAO interfaceDAO;
+
+    @Autowired
     private StgAslStatusDAO stgAslStatusDAO;
     private String errorSeparator = "___";
-    @Autowired
-    private InterfaceDAO interfaceDAO;
     
     @Autowired
     private WarehouseDAO warehouseDAO;
@@ -713,6 +720,177 @@ public class InterfaceToTipQaDAO {
     }
 
 
+    /*Returns a map of DbFieldNames to ClassProperties*/
+    public Map<String, String> getDbColToClassProp(Object obj, List<String> objectProperties) {
+        Map<String, String> result = new HashMap<>();
+        try {
+            String dbField;
+            for (String prop: objectProperties) {
+                dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
+                result.put(dbField, prop);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    /*Returns declared properties of a object including inherited properties*/
+    public List<String> getObjectProperties(Object obj) {
+        List<String> result = new ArrayList<>();
+        try {
+            Field fields[] = obj.getClass().getFields();
+            for (Field field: fields) {
+                result.add(field.getName());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    /*Return a map of properties to setter/getter method index in Method array
+        returns getter method if methodType = get and
+        setter method if methodType = set
+    * */
+    public Map<String, Method> getPropToMethod(List<String> properties, Method methods[], String methodType) {
+        Map<String, Method> result = new HashMap<>();
+        try {
+            String methodName;
+            methodType = methodType.substring(0, 2);
+            for (String prop: properties) {
+                for (Method method: methods) {
+                    methodName = method.getName();
+                    if (methodName.toLowerCase().contains(prop.toLowerCase()) && methodName.contains(methodType)) {
+                        result.put(prop, method);
+                        break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    /*
+    * returns an arrayList from an array
+    * */
+    public List<String> getMergedArrayList(String[] arr) {
+        List<String> result = new ArrayList<>();
+        try {
+            for (int i = 0; i < arr.length; i++) {
+                if (arr[i] == null) {continue;}
+                if (arr[i].length() == 0) {continue;}
+                result.add(arr[i]);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    public Long getAllowType(List<GAgentOverwriteSettings> Settings, String propName) {
+        Long result = 2L;/*DO_NOT_ALLOW*/
+        try {
+            for (GAgentOverwriteSettings settings: Settings) {
+                if (settings.getOverwriteField().equals(propName)) {
+                    return settings.getOverwriteSetting();
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    /*
+    * apply overwriteSettings and copies properties from source to
+    * target except properties in properties to skip
+    *
+    * missMatchProperties: maps sourceProperties to targetProperties
+    * */
+    public void applyOverwriteSettings(Long logId,AgentInfoDTO agentInfo, Object source, Object target, Boolean newRecord,
+                                       Map<String, String> missMatchProperties, String[] propertiesToSkip) throws IOException, SQLException {
+        //Nothing to do for new record
+        if (newRecord == true) {
+            logger.debug("Skipping overWriteSettings: Record is new");
+            return;
+        }
+        try {
+            List<String> sourceObjectProperties = getObjectProperties(source);
+            List<String> targetObjectProperties = getObjectProperties(target);
+            List<String> mergedPropertiesToSkip = getMergedArrayList(propertiesToSkip);
+
+
+            List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
+                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
+
+            Map<String, String> mapDbColToClassProp = getDbColToClassProp(target, targetObjectProperties);
+
+            Method sourceMethods[] = source.getClass().getMethods();
+            Method targetMethods[] = target.getClass().getMethods();
+
+            Map<String, Method> mapSourcePropToGetterMethod = getPropToMethod(sourceObjectProperties, sourceMethods, "get");
+            Map<String, Method> mapTargetPropToSetterMethod = getPropToMethod(targetObjectProperties, targetMethods, "set");
+
+            Long ALLOW = 0L;
+            Long ALLOW_EXCEPT_NULL = 1L;
+            Long DO_NOT_ALLOW = 2L;
+
+            for (GAgentOverwriteSettings settings: overwriteSettings) {
+
+                String overwriteField = settings.getOverwriteField();
+                String propertyName = mapDbColToClassProp.get(overwriteField);
+
+                if (sourceObjectProperties.indexOf(propertyName) == -1) {
+                    /*property not found in source Object*/
+                    continue;
+                }
+                mergedPropertiesToSkip.add(propertyName);
+
+                Long allowType = settings.getOverwriteSetting();
+
+                if (allowType == DO_NOT_ALLOW) {continue;}
+
+                if (allowType == ALLOW) {
+                    mapTargetPropToSetterMethod.get(propertyName).invoke(
+                            target, mapSourcePropToGetterMethod.get(propertyName).invoke(source));
+                } else if (allowType == ALLOW_EXCEPT_NULL && (mapSourcePropToGetterMethod.get(propertyName).invoke(source) != null)) {
+                    mapTargetPropToSetterMethod.get(propertyName).invoke(
+                            target, mapSourcePropToGetterMethod.get(propertyName).invoke(source));
+                }
+            }
+
+            if (missMatchProperties.isEmpty() == false) {
+                Map<String, String> mapTargetPropToDbCol = new HashMap<>();
+                for (String key: mapDbColToClassProp.keySet()) {
+                    mapTargetPropToDbCol.put(mapDbColToClassProp.get(key), key);
+                }
+                for (String key: missMatchProperties.keySet()) {
+                    String propName = missMatchProperties.get(key);
+                    Long allowType = getAllowType(overwriteSettings, propName);
+
+                    if (allowType == DO_NOT_ALLOW) {continue;}
+
+                    if (allowType == ALLOW) {
+                        mapTargetPropToSetterMethod.get(propName).invoke(
+                                source, mapSourcePropToGetterMethod.get(key).invoke(source));
+                    } else if (allowType == ALLOW_EXCEPT_NULL && (mapSourcePropToGetterMethod.get(key).invoke(source) != null)) {
+                        mapTargetPropToSetterMethod.get(propName).invoke(
+                                source, mapSourcePropToGetterMethod.get(key).invoke(source));
+
+                    }
+                }
+            }
+
+            copyProperties(source, target, mergedPropertiesToSkip.toArray(new String[mergedPropertiesToSkip.size()]));
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());
+        }
+    }
+
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
@@ -745,6 +923,8 @@ public class InterfaceToTipQaDAO {
                     commodity.setHostLastImportDate(stgCommodity.getHostLastImportDate());
                     commodity.setHostMrpType(stgCommodity.getHostMrpType());
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
+                    applyOverwriteSettings(logId, agentInfo, stgCommodity, commodity, newRecord,
+                            new HashMap<String, String>(), new String[1]);
                     Boolean saveResult = false;
                     try {
                         saveResult = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
