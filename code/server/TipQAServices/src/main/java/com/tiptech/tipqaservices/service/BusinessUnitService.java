@@ -1,4 +1,4 @@
-// LINT_TAG 456DE2E5E6CF720DC24B080F6DDA02708920DFD91C0CBC5DEF18F2DF7DD02DE0
+// LINT_TAG 882D8265F3C2F022BED1B6FC0634642A3442C43914689BD49B8FB2E899D7F380
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,6 +382,9 @@ public class BusinessUnitService {
             businessUnit.setDateRevised(dateUtils.getCurrentDBDate());
             businessUnit.setBusinessUnitRev(1);
             businessUnit.setRevisedBy(userInfo.getLoginId());
+            if ("T".equals(businessUnit.getBuIsMasterBu())) {
+                businessUnit.setParentBu(businessUnit.getBusinessUnit());
+            }
             businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
             this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
             this.handleSamplingDefaultData(businessUnit, session);
