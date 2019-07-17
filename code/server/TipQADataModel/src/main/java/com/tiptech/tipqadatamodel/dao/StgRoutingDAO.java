@@ -1,4 +1,4 @@
-// LINT_TAG 9A05E3646DA7D45C7C372CF101FCADC541FE83758871811567F0B109AFA11428
+// LINT_TAG C808980E24252D1B22D7F4CE056B5626213875A93DB7BF513E236F736E3A21BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,9 +24,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Property;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -55,16 +53,18 @@ public class StgRoutingDAO {
     
     public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber,  String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class)
-                .setProjection(Projections.max("routeRev"));
+//        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class)
+//                .setProjection(Projections.max("routeRev"));
         
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("routeCode", routeCode));
-        cr.add(Property.forName("routeRev").eq(maxRev));
+//        cr.add(Property.forName("routeRev").eq(maxRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
-        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
+        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.addOrder(Order.desc("routeRev"));
+        cr.setMaxResults(1);
         GRouteCode routing = (GRouteCode) cr.uniqueResult();
         
         if (Objects.isNull(routing)) {

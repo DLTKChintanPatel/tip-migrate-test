@@ -1,4 +1,4 @@
-// LINT_TAG BB1135AFEFB168B7841D35D2330E8DC57643902D17F5300309D76FAA62B3D867
+// LINT_TAG EDF7880D07DB10596251B652241BD553D8542921FA345B73757D8B4D8037E3AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,6 @@ import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
-import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
@@ -2401,6 +2400,18 @@ public class InterfaceToTipQaDAO {
         return  response;
     }
     
+    public boolean checkIfRoutingInfoChanged(StgRouting stgRouting, GRouteCode gRouting) {
+        if (!Objects.equals(stgRouting.getRouteDesc(), gRouting.getRouteDesc())) {
+            return true;
+        }
+        if (!Objects.equals(stgRouting.getMrpRouteRev(), gRouting.getMrpRouteRev())) {
+            return true;
+        }
+        if (!Objects.equals(stgRouting.getAlternate(), gRouting.getAlternate())) {
+            return true;
+        }
+        return false;
+    }
     
     public Boolean processAgentRouting(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
@@ -2412,7 +2423,7 @@ public class InterfaceToTipQaDAO {
         
         try {
             List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing staging to tipqa");
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
             for (StgRouting stgRouting : stgRoutingList) {
                 processRC = true;
@@ -2446,34 +2457,36 @@ public class InterfaceToTipQaDAO {
                     
                     if (processRC) {
                         String[] nullPropertyNames = getNullPropertyNames(stgRouting);
-                        if (newRecord) {
-                            gRouting.setRouteRev(1L);
-                            gRouting.setWorkOrder("N/A");
-                            gRouting.setRouteNumber(1L);
-
-                            copyProperties(stgRouting, gRouting, getNullPropertyNames(stgRouting));
-                        }
-                        else{
-                            String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
-                            propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
-                                    .toArray(String[]::new);
-
-                            copyProperties(stgRouting, gRouting, propertiesToSkip);
-                        }
-
                         /*
                             Update G_ROUTE_CODE only if
                                 ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
                             are changed
                         */
-                        if ( newRecord ||   !stgRouting.getRouteDesc().equals(gRouting.getRouteDesc()) ||
-                                    1L != gRouting.getRouteNumber() ||
-                                ( Objects.isNull(stgRouting.getAlternate()) ? !Objects.isNull(gRouting.getAlternate()) :
-                                    !stgRouting.getAlternate().equals(gRouting.getAlternate())) ) {
+                        if ( newRecord ||  checkIfRoutingInfoChanged(stgRouting, gRouting) ) {
+                            if (newRecord) {
+                                gRouting.setRouteRev(1L);
+                                gRouting.setWorkOrder("N/A");
+                                gRouting.setRouteNumber(1L);
+
+                                copyProperties(stgRouting, gRouting, getNullPropertyNames(stgRouting));
+                            }
+                            else{
+                                String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
+                                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                                        .toArray(String[]::new);
+
+                                copyProperties(stgRouting, gRouting, propertiesToSkip);
+                                
+                                gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
+                            }
 
                             Boolean saveResult = gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
 
                             stgRouting.setrStatus(saveResult ? "C" : "E");
+                            stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
+                        } else if (checkIfRoutingInfoChanged(stgRouting, gRouting) == false) {
+                            // these records are unchanged. Mark as "C" in stg table
+                            stgRouting.setrStatus("C");
                             stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
                         }
                     }
@@ -2522,7 +2535,8 @@ public class InterfaceToTipQaDAO {
                     }
                 }
             }
-            
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing staging to tipqa");
             // Operations
             processSubAgentOperations(businessUnit, agentInfo, logId);
             
@@ -2607,9 +2621,9 @@ public class InterfaceToTipQaDAO {
                         stgOperationDAO.saveOperation(stgOperation, false, logId, agentInfo, logs);
                 }
                 response = true;
-                agentLog.pushAgentLog(logs, true);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operations");
             }
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operations");
 
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

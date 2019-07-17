@@ -1,4 +1,4 @@
-// LINT_TAG 83DFBB82DC0E1AB688B737C72035A8F543BCEBEA1B461F0259DE4469FCFF4354
+// LINT_TAG 96F7F3743DEB142CB00AC267FFF3838F0E9A535B67B504D2E897E4CF1FF078F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3129,6 +3129,7 @@ public class InterfaceOracleToTipQaDAO {
             throws  Exception {
         Boolean response = false;
         try {
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -3143,37 +3144,36 @@ public class InterfaceOracleToTipQaDAO {
             lastRan = hostDateObj.getDateModified();
 
             StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT * FROM ( ");
             sql.append("select * from TIPQA_ROUTING_V ");
-            sql.append("where ( upper(ORGANIZATION_ID) in (:orgIds) or upper(ORGANIZATION_ID) in (:operatingUnits) ) ");
+            sql.append("where ORGANIZATION_ID in (:orgIds) ");
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+                sql.append("AND (LAST_UPDATE_DATE > :lastRan) ");
             }
+            
+            Boolean deletionViewExists = isViewPresent(sessionFactoryORA, "TIPQA_ROUTING_DV");
+            
+            if (deletionViewExists) {
+                sql.append(" union all select * from TIPQA_ROUTING_DV ");
+                sql.append("where ORGANIZATION_ID in (:orgIds) ");
+                if (!isNull(lastRan)) {
+                    sql.append("AND (LAST_UPDATE_DATE > :lastRan) ");
+                }
+            }
+            sql.append(") ");
 
             Date hostRecordDate = null;
             Date currentDate = null;
-            
-            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             if (!isNull(sessionFactoryORA)) {
                 //Session session = HostConnectionUtils.getHostSession();
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    StringBuilder deletionCheckSql = new StringBuilder(1024);
-                    deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = 'TIPQA_ROUTING_DV' ");
-                    SQLQuery deletionCheckQuery = session.createSQLQuery(deletionCheckSql.toString());
-                    BigDecimal totalViews = (BigDecimal) deletionCheckQuery.uniqueResult();
-
-                    if(totalViews.longValue() > 0) {
-                        sql.append(" union all select * from TIPQA_ROUTING_DV");
-                    }
-                    
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     
                     organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-                    operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
 
                     query.setParameterList("orgIds", organizationIds);
-                    query.setParameterList("operatingUnits", operatingUnits);
                     
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -3191,7 +3191,7 @@ public class InterfaceOracleToTipQaDAO {
                         
                         StgRouting stgRouting = new StgRouting();
                         stgRouting.setTransType("A");
-                        if ("I".equals((String)queryResult[2])) {
+                        if ("I".equals(queryResult[1].toString())) {
                             stgRouting.setrStatus("I");
                         } else {
                             stgRouting.setrStatus("A");
@@ -3202,12 +3202,12 @@ public class InterfaceOracleToTipQaDAO {
                         stgRouting.setHostMrpType(agentInfo.getMrpType());
                         stgRouting.setHostOrganization( (queryResult[3] != null)? queryResult[3].toString() : "");
 
-                        stgRouting.setTypeRecord((String) queryResult[2]);
+                        stgRouting.setTypeRecord((queryResult[2] != null)? queryResult[2].toString() : "");
                         stgRouting.setRouteCode((String) queryResult[4]);
                         stgRouting.setRouteDesc((String) queryResult[5]);
                         stgRouting.setMrpRouteRev((String) queryResult[6]);
                         stgRouting.setStepOrder((queryResult[7] != null)? ((BigDecimal)queryResult[7]).longValue() : 0L); // default not given
-                        stgRouting.setOperationCode((String) queryResult[8]);
+                        stgRouting.setOperationCode((queryResult[8] != null)? (String) queryResult[8] : "  ");
                         stgRouting.setStepOrderDesc((String) queryResult[9]);
                         stgRouting.setDeptCode((queryResult[10] != null)? queryResult[10].toString() : "");
                         stgRouting.setRoutingSequenceId((queryResult[11] != null)? ((BigDecimal)queryResult[11]).longValue() : 1L);
