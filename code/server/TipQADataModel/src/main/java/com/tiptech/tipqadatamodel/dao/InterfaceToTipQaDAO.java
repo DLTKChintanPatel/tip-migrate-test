@@ -969,7 +969,7 @@ public class InterfaceToTipQaDAO {
             for (StgProject stgProject : stgProjects) {
                 String errorMessage = null;
                 boolean errorFound = false;
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Project record: " + stgProject.getProject()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project record: " + stgProject.getProject(), logs);
                 GProject project = stgProjectDAO.getProject(businessUnit, stgProject.getProject());
                 Boolean newRecord = !(project.getgProjectPK() > 0L);
                 if ("A".equals(project.getrStatus())) {
