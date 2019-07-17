@@ -1,4 +1,4 @@
-// LINT_TAG DDF87D1EECAAD3F5C3E305DA4076B8F45A34F91905F4F26F7B07326E20FF9ECE
+// LINT_TAG 7C0CECC1F7723AB28E51EFAD5C0B7C971912EA8D5FB828394C4F63018F3080BC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1326,7 +1326,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
         } else {
             // let previousLetter = angular.copy(this.ncLineItem.ncLetter);
-            this.scope.currentNumber = this.origIdx;``;
+            this.scope.currentNumber = this.origIdx;
             this.ncLineItem = this.getNCLine( this.scope.currentNumber );
             // if( previousLetter != this.ncLineItem.ncLetter ) {
             this.loadCustomElementsData(this.ncLineItem.ncLetter);

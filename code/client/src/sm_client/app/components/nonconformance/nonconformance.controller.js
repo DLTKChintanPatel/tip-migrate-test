@@ -1,4 +1,4 @@
-// LINT_TAG C66E9CEC8210E12786387675D4D7CA21775B47E9CA24882A505F14C44007A72C
+// LINT_TAG 6C7AA9F34EF3BD38B36EDBE09C4B72506626F09028472591B1AED8F7D9C20838
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2429,9 +2429,11 @@ class NonconformanceController extends ComponentController {
                                             customElementData[dataFromDb[i].elementId] = data.text;
                                             this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
                                         });
+                                        this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }
                                 } else {
                                     customElementData[dataFromDb[i].elementId] = "";
+                                    this.lookUpUIElementById[key].memoTextOriginal = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
@@ -2624,7 +2626,7 @@ class NonconformanceController extends ComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
