@@ -1,4 +1,4 @@
-// LINT_TAG 3E906E3756DA221D5DC06D0860D63B34F4F10BFDEFA4CBBE74B70B098241666C
+// LINT_TAG C0795B86727B68DB0A9620DB2D07978EC52C81B37C5E27B8BF6748A9AEF3F14B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -433,13 +433,13 @@ public class InterfaceOracleToTipQaDAO {
     public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
 
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             if (agentOptions.commCode.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity filter 'Commodity Category Set' is empty");
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity filter 'Commodity Category Set' is empty", logs);
                 return false;
             }
 
@@ -477,7 +477,7 @@ public class InterfaceOracleToTipQaDAO {
                     for (Object[] queryResult : hostCommodities) {
                         String commRefNum = (String) queryResult[3];
                         hostRecordDate = (Date) queryResult[0];
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Commodity record: " + commRefNum));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
 
                         StgCommCode stgCommodity = new StgCommCode();
                         stgCommodity.setTransType("A");
@@ -501,12 +501,13 @@ public class InterfaceOracleToTipQaDAO {
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
 
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCommodity Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
         }
         return response;
     }

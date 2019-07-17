@@ -1,4 +1,4 @@
-// LINT_TAG D6583B5EBB820E5CBF9C8AD08C767718F621893884D2497985CE0EB5059F768E
+// LINT_TAG 2DFC3DCC1B98FFF09B36ACBD97A520424CC100ABE0083245F4B0DC821C94EC0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -894,16 +894,16 @@ public class InterfaceToTipQaDAO {
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
 
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
-            List<AgentLogDTO> logs = new ArrayList<>();
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             List<StgCommCode> stgCommodities = stgCommCodeDAO.getCommodities(businessUnit);
             for (StgCommCode stgCommodity : stgCommodities) {
                 String errorMessage = null;
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Commodity record: " + stgCommodity.getCommRefNum()));
+                agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + stgCommodity.getCommRefNum(), logs);
                 GCommCode commodity = stgCommCodeDAO.getCommodityCode(businessUnit, stgCommodity.getCommRefNum());
                 Boolean newRecord = !(commodity.getGCommCodePk() > 0L);
                 if ("A".equals(commodity.getRStatus())) {
@@ -945,11 +945,12 @@ public class InterfaceToTipQaDAO {
                 }
             }
             response = true;
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs);
+        } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentCommodity Exception: " + e.getMessage());
         }
         return response;
     }

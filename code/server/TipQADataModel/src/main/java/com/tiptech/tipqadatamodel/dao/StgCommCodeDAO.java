@@ -1,4 +1,4 @@
-// LINT_TAG 31BDC3F360307FA0F25F4EA5A11676AFB767E4226B179F6E71152ED086D63120
+// LINT_TAG C74F6BEEDF406697CE14C2FF708F7F33DCF019FA52C9644515AC179BA71D19DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,11 @@ import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -43,6 +45,9 @@ public class StgCommCodeDAO {
     
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     public List<StgCommCode> getCommodities(String businessUnit){
 
@@ -74,7 +79,7 @@ public class StgCommCodeDAO {
         
         Session session = sessionFactory.openSession();
         try {
-            validateCommodity(commCode, logId, agentInfo);
+            validateCommodity(commCode, logId, agentInfo, logs);
             if (commCode.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -87,13 +92,13 @@ public class StgCommCodeDAO {
                 }
 
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Saved commodity: " + commCode.getCommRefNum()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved commodity: " + commCode.getCommRefNum(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             commCode.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(), "Saved commodity: " + commCode.getCommRefNum() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved commodity: " + commCode.getCommRefNum() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }
@@ -120,12 +125,11 @@ public class StgCommCodeDAO {
         return true;
     }
 
-    private void validateCommodity(StgCommCode commCode, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
-
-        commCode.setCommRefNum(commCode.validate("COMM_REF_NUM", commCode.getCommRefNum(), 81, true, logId, agentInfo, agentLog));
-        commCode.setCommDesc(commCode.validate("COMM_DESC", commCode.getCommDesc(), 120, false, logId, agentInfo, agentLog));
-        commCode.setrStatus(commCode.validate("R_STATUS", commCode.getrStatus(), 1, true, logId, agentInfo, agentLog));
-
+    private void validateCommodity(StgCommCode commCode, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        commCode.setCommRefNum(commCode.validate("COMM_REF_NUM", commCode.getCommRefNum(), 81, true, logId, agentInfo, agentLog, currentTime, logs));
+        commCode.setCommDesc(commCode.validate("COMM_DESC", commCode.getCommDesc(), 120, false, logId, agentInfo, agentLog, currentTime, logs));
+        commCode.setrStatus(commCode.validate("R_STATUS", commCode.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
     }
     
     public GCommCode getCommodityCode(String businessUnit, String commodityCode){
