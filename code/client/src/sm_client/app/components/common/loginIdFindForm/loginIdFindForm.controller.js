@@ -1,4 +1,4 @@
-// LINT_TAG 401795EAAC7B86C5F0008D6BE7C67D8DD78C382C1E05ED9AC650298CB2F1CD90
+// LINT_TAG 2C9DD0821E672FDA120035F6DE93914E7B1B68659404F7D3C7CD52141BC53E1D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,6 +8,7 @@ import Enums from '../../common/enums';
 
 var parentScope = {};
 var multiSelect = false;
+var additionalParams = {};
 
 class LoginIdFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService) {
@@ -50,6 +51,7 @@ class LoginIdFindFormController {
             "supervisor":       this.findForm.supervisor,
             "securityGroup":    this.findForm.securityGroup,
             "businessUnit":     this.userData.businessUnit,
+            "includeMBURecord": additionalParams.includeMBURecord
         };
         this.dataService.getLoginIdList(params).then(data =>{
             if (data.data.message) {
@@ -237,7 +239,7 @@ class LoginIdFindFormController {
     }
 }
 
-export function openLoginIdFindForm(pageScope, selectionModeMultiple) {
+export function openLoginIdFindForm(pageScope, selectionModeMultiple, params) {
     angular.element('#findlogQuery').trigger('click');
     parentScope = pageScope;
 
@@ -249,6 +251,12 @@ export function openLoginIdFindForm(pageScope, selectionModeMultiple) {
         }
     } else {
         multiSelect = false;
+    }
+
+    if (params) {
+        additionalParams = params;
+    } else {
+        additionalParams = {};
     }
 }
 

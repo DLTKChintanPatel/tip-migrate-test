@@ -1,4 +1,4 @@
-// LINT_TAG 77EA5D628E8353C4D8EBE040D1BB48EB92B6F92FE0EE26A8C98EC6941AD0E8BD
+// LINT_TAG CCB33CDD8710631822E1736500DA70323636FA15C3689DDA6B4980F5088D4676
 'use strict';
 
 import $log from 'hlog';
@@ -183,7 +183,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
             this.selectMultipleRelation = false;
             if (!this.domain.relationDataEdited || this.originalLoginIdApprovalGridData[index] == this.selectedRelation) {
                 angular.element('#loginIdQuery').modal('show');
-                openLoginIdFindForm(this, this.selectMultipleRelation);
+                openLoginIdFindForm(this, this.selectMultipleRelation, { 'includeMBURecord': true });
             }
         }
     }
@@ -191,7 +191,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
     openLoginIdFindForm() {
         this.selectMultipleRelation = true;
         angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, this.selectMultipleRelation);
+        openLoginIdFindForm(this, this.selectMultipleRelation, { 'includeMBURecord': true });
     }
 
     loginIdFindFormGridClickOK(selectedRows) {

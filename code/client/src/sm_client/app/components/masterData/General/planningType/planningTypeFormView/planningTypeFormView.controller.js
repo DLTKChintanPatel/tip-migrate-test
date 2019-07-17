@@ -1,46 +1,46 @@
-// LINT_TAG 937C65E3C9C09ECAF60EE77B37EF6793D1B28C9E443A910250B9B41D096C91E9
+// LINT_TAG 25B47CA13965DDA4B2E0A44CD5EDCEAD32B88B0B6FEE594FBDD2D8EB0F28387A
 'use strict';
 import $log from 'hlog';
-import PlanningTypeController from '../planningType.controller'
+import PlanningTypeController from '../planningType.controller';
 
 class PlanningTypeFormViewController extends PlanningTypeController {
     constructor(planningTypeFormViewService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $location, $timeout, planningTypeService, messageDialogBoxService) {
-        super("planningTypeFormView", planningTypeService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("planningTypeFormView", planningTypeService, dataService, $state, planningTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.planningTypeFormViewService = planningTypeFormViewService;
         let self = this;
         self.isDefault = true;
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewPlanningTypeRecord())
+            this.changeRecordTo(this.getNewPlanningTypeRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('PLANNING_TYPE_RECORD_CHANGED', function (event, arg) {
             if (self.domain.newRecord) {
-                self.changeRecordTo(self.getNewPlanningTypeRecord())
+                self.changeRecordTo(self.getNewPlanningTypeRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_PLANNING_TYPE_CHANGES', (event) => {
             this.saveData();
         });
     }
-        
+
     getNewPlanningTypeRecord() {
         return {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit
+        };
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
             this.isDefault = this.record.isDefault == "T" ? true : false;
-            if(this.userData.menuAccessMap.MDfrmPlanningType953 && this.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rStatus != "I") {
+            if (this.userData.menuAccessMap.MDfrmPlanningType953 && this.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit && this.record.rStatus != "I") {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -48,21 +48,21 @@ class PlanningTypeFormViewController extends PlanningTypeController {
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let isValid = true;
-        if(!this.record.planningType) {
+        if (!this.record.planningType) {
             isValid = false;
             let warningMessage = this.vari[0].PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     $("#planningType").focus();
                 }
             });
-        } else if(!this.record.planningDesc) {
+        } else if (!this.record.planningDesc) {
             isValid = false;
             let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     $("#description").focus();
                 }
             });
@@ -71,36 +71,37 @@ class PlanningTypeFormViewController extends PlanningTypeController {
         return isValid;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         let params = {
-            gplanningType: {
+            "gplanningType": {
                 ...this.record,
-                isDefault: this.isDefault == true ? "T" : "F",
-                rStatus: 'A'
+                "isDefault": this.isDefault == true ? "T" : "F",
+                "rStatus":   'A'
             },
-            businessUnit: this.record.businessUnit,
-            isNew: this.domain.newRecord,
+            "businessUnit": this.record.businessUnit,
+            "isNew":        this.domain.newRecord,
         };
 
         this.planningTypeFormViewService.saveOrUpdatePlanningType(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#planningType").focus();
-            } else if (data.gplanningType){
+            } else if (data.gplanningType) {
+                data.gplanningType.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data.gplanningType.dateModified);
                 this.domain.currentSelectedRecord = data.gplanningType;
                 let index = this.domain.originalGridData.findIndex(item => item.gPlanningTypePk == this.domain.currentSelectedRecord.gPlanningTypePk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.gPlanningTypePk == this.domain.currentSelectedRecord.gPlanningTypePk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -112,8 +113,7 @@ class PlanningTypeFormViewController extends PlanningTypeController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
-
+        });
     }
 
     cleanup ( eventType, event ) {

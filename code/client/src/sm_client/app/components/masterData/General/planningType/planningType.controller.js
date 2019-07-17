@@ -1,4 +1,4 @@
-// LINT_TAG 99223B7DE0F57F0A633648932EE401A53E95BD1C6E5BA68C46A53C320417D825
+// LINT_TAG FD20506DFF61A5882FB0735DD54AF969EE0B007E681B748B1D494592BDE143EC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -16,7 +16,7 @@ class PlanningTypeController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.masterdata.planningtype")){
+        if (!this.$state.previousState.name.includes("app.masterdata.planningtype")) {
             this.domain.clear();
         }
         console.log("planningType:", this);
@@ -46,7 +46,7 @@ class PlanningTypeController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.MDfrmPlanningType953 && this.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.rStatus != "I") {
+        if (this.userData.menuAccessMap.MDfrmPlanningType953 && this.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.rStatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -99,7 +99,7 @@ class PlanningTypeController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePlanningType();
                 }
             });
@@ -107,11 +107,11 @@ class PlanningTypeController extends ComponentController {
 
     deleteOrReactivatePlanningType() {
         let params = {
-            gplanningType: {
+            "gplanningType": {
                 ...this.domain.currentSelectedRecord,
-                rStatus: this.domain.currentSelectedRecord.rStatus == 'A' ? 'I' : 'A',
+                "rStatus": this.domain.currentSelectedRecord.rStatus == 'A' ? 'I' : 'A',
             },
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
         };
         console.log('SHOULD BE DELETED');
         this.planningTypeService.deleteOrReactivatePlanningType(params).then(data => {
@@ -148,13 +148,13 @@ class PlanningTypeController extends ComponentController {
         this.$state.go('app.masterdata.planningtype.planningtypeformview');
     }
 
-    populatePlanningTypeList(){
+    populatePlanningTypeList() {
         $log.info( 'query' );
         let params = {
-            planningType: this.domain.query.planningType,
-            planningDesc: this.domain.query.planningDesc,
-            rStatus: this.domain.query.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "planningType": this.domain.query.planningType,
+            "planningDesc": this.domain.query.planningDesc,
+            "rStatus":      this.domain.query.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit
         };
         $log.info('PARAMS = ', params);
         this.planningTypeService.listPlanningTypes( params )
@@ -166,8 +166,12 @@ class PlanningTypeController extends ComponentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     console.log('HERE IT IS');
-                    if(data.gplanningTypeList != null) {
-                        this.domain.originalGridData = data.gplanningTypeList;
+                    if (data.gplanningTypeList != null) {
+                        let tempData = data.gplanningTypeList.map(item => {
+                            item.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(item.dateModified);
+                            return item;
+                        });
+                        this.domain.originalGridData = tempData;
                     } else {
                         this.domain.originalGridData = [];
                     }
@@ -180,7 +184,7 @@ class PlanningTypeController extends ComponentController {
                     }
                 }
             });
-    } 
+    }
 
     cancelChanges() {
         this.clearFlags();
@@ -199,7 +203,6 @@ class PlanningTypeController extends ComponentController {
     dataModified() {
         this.domain.recordEdited = true;
     }
-
 }
 
 export default PlanningTypeController;
