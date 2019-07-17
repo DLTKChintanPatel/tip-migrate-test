@@ -1,4 +1,4 @@
-// LINT_TAG 3E906E3756DA221D5DC06D0860D63B34F4F10BFDEFA4CBBE74B70B098241666C
+// LINT_TAG 96F7F3743DEB142CB00AC267FFF3838F0E9A535B67B504D2E897E4CF1FF078F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2749,8 +2749,8 @@ public class InterfaceOracleToTipQaDAO {
             throws Exception {
 
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
         try {
+            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
@@ -2787,7 +2787,7 @@ public class InterfaceOracleToTipQaDAO {
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     if(!isNull(agentOptions.activateAttachments) &&  !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
-                        query.setParameterList("categorySetName", agentOptions.attachmentUsageType.split(";"));
+                        query.setParameter("categorySetName", agentOptions.attachmentUsageType);
                     } else {
                         List<String> categorySetName = new ArrayList<>();
                         categorySetName.add("S");
@@ -2822,8 +2822,7 @@ public class InterfaceOracleToTipQaDAO {
                     for (Object[] queryResult : hostQualityClause) {
                         StgClauseCode stgClauseCode = new StgClauseCode();
                         stgClauseCode.setClauseCode(queryResult[1].toString());
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
+                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Clause Code record: " + stgClauseCode.getClauseCode()));
                         String clauseCodeDes =   concatObject(queryResult[6] ,  queryResult[7]) ;
                         stgClauseCode.setClauseDesc(clauseCodeDes);
                         stgClauseCode.setAttachmentFileName((String) queryResult[8]);
@@ -2849,8 +2848,8 @@ public class InterfaceOracleToTipQaDAO {
                     agentLog.pushAgentLog(logs, true);
                 }
             }
-            logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line");
+            logs = new ArrayList<>();
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER");
             lastRan = hostDateObj.getDateModified();
@@ -2864,7 +2863,10 @@ public class InterfaceOracleToTipQaDAO {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
+
+
             hostRecordDate = null;
+//            //Date hostRecordDateSets = null;
             currentDate = null;
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
@@ -2882,8 +2884,7 @@ public class InterfaceOracleToTipQaDAO {
                     List<Object[]> poLines = query.list();
                     for (Object[] queryResult : poLines) {
                         String poNumber = (String) queryResult[3];
-                        agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Po Line Item record: " + poNumber, logs);
+                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Po Line Item record: " + poNumber));
                         StgPoLineItem stgPoLineItem = new StgPoLineItem();
                         String poLineStatus = queryResult[18].toString();
                         String orgId =  queryResult[1].toString();
@@ -2923,7 +2924,7 @@ public class InterfaceOracleToTipQaDAO {
                                 subQuery.setParameter("agentFilter", "%"+agentOptions.attachmentTitleFilter+"%");
                             }
                             if (!isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
-                                subQuery.setParameterList("attachmentUsageType", agentOptions.attachmentUsageType.split(";"));
+                                subQuery.setParameter("attachmentUsageType", agentOptions.attachmentUsageType);
                             }
 
                             List<Object[]> queries = subQuery.list();
@@ -3007,7 +3008,7 @@ public class InterfaceOracleToTipQaDAO {
             }
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
 
-            logs.clear();
+            logs = new ArrayList<>();
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PO_LINE_CLAUSE");
             lastRan = hostDateObj.getDateModified();
@@ -3032,7 +3033,7 @@ public class InterfaceOracleToTipQaDAO {
 
                     SQLQuery query = session.createSQLQuery(attachmentSql);
                     if(!isNull(agentOptions.activateAttachments) &&  !isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
-                        query.setParameterList("categorySetName", agentOptions.attachmentUsageType.split(";"));
+                        query.setParameter("categorySetName", agentOptions.attachmentUsageType);
                     } else {
                         List<String> categorySetName = new ArrayList<>();
                         categorySetName.add("S");
@@ -3070,16 +3071,14 @@ public class InterfaceOracleToTipQaDAO {
 
                         GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
                         if(isNull(gClauseCode)) {
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                    "GClauseCode does not exist for : "  + clauseCode, logs);
+                            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(), "GClauseCode does not exist for : "  + clauseCode));
                             continue;
                         }
 
 
                         String clauseDes = concatObject (  queryResults[23] , queryResults[22]);
                         String transType = queryResults[1].toString();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Po Line Item Clause record: " + clauseCode, logs);
+                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Po Line Item Clause record: " + clauseCode));
 
                         StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
                         if ("I".equals(transType)) {
@@ -3118,7 +3117,6 @@ public class InterfaceOracleToTipQaDAO {
                     agentLog.pushAgentLog(logs, true);
                 }
             }
-            logs.clear();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,

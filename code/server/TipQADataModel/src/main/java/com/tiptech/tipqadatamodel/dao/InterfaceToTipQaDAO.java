@@ -1,4 +1,4 @@
-// LINT_TAG FC76348831A3EA88A9993A5399FBB12933ACA21C79F44F89CB30CCE5A618203C
+// LINT_TAG EDF7880D07DB10596251B652241BD553D8542921FA345B73757D8B4D8037E3AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -2229,15 +2230,14 @@ public class InterfaceToTipQaDAO {
     public Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
+
         try {
+            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line");
             List<StgClauseCode>  stgClauseCodes = stgPoLineDAO.getClauseCodes(businessUnit);
             for(StgClauseCode stgClauseCode : stgClauseCodes) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Stg Clause Code record: " + stgClauseCode.getClauseCode(),logs);
-
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Stg Clause Code record: " + stgClauseCode.getClauseCode()));
                 GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
                 Boolean newRecord = !(gClauseCode.getGClauseCodePk() > 0L);
                 if("A".equals(gClauseCode.getRStatus())) {
@@ -2254,11 +2254,10 @@ public class InterfaceToTipQaDAO {
                     if( !Objects.isNull(attachment)) {
                         //getting attachment group
                         if (attachment.length() > 2000 * 1024 ) {
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
                                     "The Attachment File " + stgClauseCode.getAttachmentFileName() +
                                             " not imported. The Attachment Size" +  ((int)(attachment.length() /1024)) +
-                                            " exceeds the Maximum Attachment Size allowed 2000 mb in Access " +
-                                            "Control/Setup/Global Product Parameters,", logs);
+                                            " exceeds the Maximum Attachment Size allowed 2000 mb in Access Control/Setup/Global Product Parameters,"));
                             continue;
                         }
                         ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit, "ATTACHMENT");
@@ -2281,7 +2280,11 @@ public class InterfaceToTipQaDAO {
                     } else {
                         gClauseCode.setAttachmentGrp(0);
                     }
+
+
+
                     copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
+
                     Boolean saveResult = true;
                     try{
                         gClauseCodeDAO.updateSaveClauseCode(gClauseCode, newRecord);
@@ -2295,17 +2298,13 @@ public class InterfaceToTipQaDAO {
                     stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            logs.clear();
+
 
             List<StgPoLineItem> stgPoLineItems = stgPoLineDAO.getPoLines(businessUnit);
             for(StgPoLineItem stgPoLineItem : stgPoLineItems) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line record: Po Line"
-                        + stgPoLineItem.getPoLine()+ " Po Number " + stgPoLineItem.getPoNumber(),logs);
-
-                RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(),
-                        stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Po Line record: " + stgPoLineItem.getPoLine()));
+                RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(), stgPoLineItem.getReleaseNum(), stgPoLineItem.getPoLine());
                 RiPoLineShipment riPoLineShipment = stgPoLineDAO.getPoLineShipment(businessUnit,
                         stgPoLineItem.getPoNumber(), stgPoLineItem.getPoLine(), stgPoLineItem.getReleaseNum(),
                         stgPoLineItem.getShipmentNum());
@@ -2363,16 +2362,11 @@ public class InterfaceToTipQaDAO {
                 }
             }
 
-            agentLog.pushAgentLog(logs, true);
-            logs.clear();
-
             List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
             for(StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(),logs);
-                RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
-                        stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "PoLineItemClause record: " + stgPoLineItemClause.getPoLine()));
+                RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit, stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
                 Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
 
                 riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
@@ -2406,6 +2400,18 @@ public class InterfaceToTipQaDAO {
         return  response;
     }
     
+    public boolean checkIfRoutingInfoChanged(StgRouting stgRouting, GRouteCode gRouting) {
+        if (!Objects.equals(stgRouting.getRouteDesc(), gRouting.getRouteDesc())) {
+            return true;
+        }
+        if (!Objects.equals(stgRouting.getMrpRouteRev(), gRouting.getMrpRouteRev())) {
+            return true;
+        }
+        if (!Objects.equals(stgRouting.getAlternate(), gRouting.getAlternate())) {
+            return true;
+        }
+        return false;
+    }
     
     public Boolean processAgentRouting(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws SQLException, IOException, Exception {
