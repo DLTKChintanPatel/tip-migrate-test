@@ -1,4 +1,4 @@
-// LINT_TAG 247880F4F69ED592EEDCB9A385E4003187B9CA648B6C4073B82542559E396EAF
+// LINT_TAG 62C202A585ECD767D9836725F36CAF4ECDDF5C1E05B50543C5AB101FA1D09FDA
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -151,7 +151,9 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
     changeCancel() {
         this.domain.setCurrentAOC(this.domain.origAOCRecord, this.userData.businessUnit);
-        this.domain.currentAOCRecord.commentChanged = false;
+        if ( this.domain.currentAOCRecord ) {
+            this.domain.currentAOCRecord.commentChanged = false;
+        }
         this.domain.recordChanged = false;
         this.getMemo();
     }
