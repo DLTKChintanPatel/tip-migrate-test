@@ -1,15 +1,25 @@
-// LINT_TAG CEC64B7828436F7FE45AA0CD4DFD22819DE47B1BA1D94E49B05FC1D502CC5583
+// LINT_TAG D7AC33341D4DF4B05A750ADD9AD4B6B8B15AE4C57A33ED909A85066FEE7EBF40
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaDelete;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
-
+import org.hibernate.query.NativeQuery;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +31,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GUserSettingsDAO extends BaseDAO{
     
+    final static Logger logger = LogManager.getLogger(GUserSettingsDAO.class);
+    
+    @Autowired
+    private UtilDAO utilDao;
+ 
     public GUserSettings getGUserSettings(String loginId, String settingType, String genericName, String specificName){
         final String MODULE = "WEB";
         Session session = sessionFactory.getCurrentSession();
@@ -191,4 +206,50 @@ public class GUserSettingsDAO extends BaseDAO{
         }
     }
     
+    /**
+     * This utility cleans up stale records from G_AUDIT table that had the last
+     * ping time value older than 24 hours.
+     *
+     * @return
+     */
+    @Transactional
+    public boolean cleanUpStaleAuditRecords() {
+        int deleteCount = 0;
+        Date currentDate = utilDao.getDBCurrentDate();
+        LocalDateTime localDateTime = currentDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+        localDateTime = localDateTime.minusDays(1);
+        Date currentDateMinusOneDay = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder cb = session.getCriteriaBuilder();
+            CriteriaDelete<GAudit> cd = cb.createCriteriaDelete(GAudit.class);
+            Root<GAudit> root = cd.from(GAudit.class);
+            cd.where(cb.lessThanOrEqualTo(root.get("lastPingTime"), currentDateMinusOneDay));
+            deleteCount = session.createQuery(cd).executeUpdate();
+        } catch (Exception ex) {
+            logger.error("Unable to delete stale GAudit Records from the database.", ex);
+            throw ex;
+        }
+        return (deleteCount > 0);
+    }
+    
+    @Transactional
+    public boolean unlockStaleRecords() {
+        int deleteCount = 0;
+        try {
+            StringBuilder sb = new StringBuilder(1024);
+            sb.append(" DELETE FROM G_LOCK_FILE \n");
+            sb.append(" WHERE NOT EXISTS \n");
+            sb.append(" (SELECT * FROM G_AUDIT GA WHERE GA.LOGINID = LOCK_BY AND GA.BUSINESS_UNIT = BUSINESS_UNIT)\n");
+            
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sb.toString());
+            deleteCount = query.executeUpdate();
+        } catch (Exception ex) {
+            logger.error("Unable to delete stale GLockFile Records from the database.", ex);
+            throw ex;
+        }
+        return (deleteCount > 0);
+    }
 }
