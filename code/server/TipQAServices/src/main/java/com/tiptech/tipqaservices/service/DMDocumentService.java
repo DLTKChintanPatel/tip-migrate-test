@@ -1,4 +1,4 @@
-// LINT_TAG FBDB35F6F04DB39F71CD860F8F5B3E3DB6998B11DB8785CDAEAE6C4C49D6AE10
+// LINT_TAG 4E2ACDA9756227A7B23070803D32DE5C5080390EDAEEB1FA105705239F6174CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -621,6 +621,7 @@ public class DMDocumentService {
         GEscalationResponseDTO response = new GEscalationResponseDTO();
         List<DmDocument> tlist = dmDocumentDAO.getDmVoidDocumentList(req);
         List<DmDocument> resultList = new ArrayList<>();
+        req.setLoginId(userInfo.getLoginId());
         
         for(DmDocument doc: tlist){
             boolean isAllowedToView = true;
@@ -1797,7 +1798,7 @@ public class DMDocumentService {
     public GetDmEscalationListResponseDTO getDmEscalationList (GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = new GetDmEscalationListResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getDmTypeCode(), req.getDmsn(), req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU);
+        List<DmDocument> tlist = dmDocumentDAO.getDmEscalationList(req.getDmTypeCode(), req.getDmsn(), req.getNextEscDateFrom(), req.getNextEscDateTo(), req.getDmStatusList(), businessUnitsWithMBU, userInfo.getLoginId(), req.getBusinessUnit());
         
         List<DmDocument> resultList = new ArrayList<>();
         
