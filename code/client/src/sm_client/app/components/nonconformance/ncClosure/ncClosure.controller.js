@@ -1,4 +1,4 @@
-// LINT_TAG 5EDE9325CA4ACE5161D47E126D2F65024327A0C72A1E28CC03BA3E596F037D4F
+// LINT_TAG 5409C4499A53F74B9B05064188DFAE369C8A1FDAE5DFDF11748E115EECD865AB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -375,11 +375,12 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
         this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
-
-        if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' ) {
-            this.domain.setProcessEnabled( true );
-        } else if ( this.ncPwAdmin.allowProcWcl != 'T' && this.ncRecord.ncStatus == 'WCL' ) {
-            this.domain.setProcessEnabled( false );
+        if (this.ncRecord) {
+            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' ) {
+                this.domain.setProcessEnabled( true );
+            } else if ( this.ncPwAdmin.allowProcWcl != 'T' && this.ncRecord.ncStatus == 'WCL' ) {
+                this.domain.setProcessEnabled( false );
+            }
         }
     }
 

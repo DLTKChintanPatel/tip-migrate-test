@@ -1,4 +1,4 @@
-// LINT_TAG B053C8561F049FCFE8C2A979F220EAB4E6B691381E1A57E86CE2CC1A6EADE328
+// LINT_TAG FC61C68444EAD9AA64E8F15936CA1FE44E56A7D4CCD77275B0B69AF417784038
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -994,10 +994,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
-        if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
-            this.domain.setProcessEnabled( true );
-        } else if ( this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA' ) {
-            this.domain.setProcessEnabled( false );
+        if (this.ncRecord) {
+            if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
+                this.domain.setProcessEnabled( true );
+            } else if ( this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA' ) {
+                this.domain.setProcessEnabled( false );
+            }
         }
     }
 
