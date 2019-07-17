@@ -1,4 +1,4 @@
-// LINT_TAG 9573FCF91EF0DFCF189038E7C89E791F26C42314EF6D183EF0CBD2FBA23E63FC
+// LINT_TAG AA66D055BBD7696749D15F8611CA38F8AD47D59790648F649C32BD7707D6D3ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -270,6 +270,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/supplierMaster/supplierRecoveryList", method = RequestMethod.PUT )
     public @ResponseBody
     SupplierRecoveryList supplierRecoveryList ( @RequestBody SupplierRecoveryRequestDTO req ) {

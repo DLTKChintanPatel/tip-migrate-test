@@ -1,4 +1,4 @@
-// LINT_TAG 8C9AD43F3E75EEA139F956BEA93D21AE0BDFF8502C13F76500EFFE0380391117
+// LINT_TAG BA89AA902882C76E2C102D533EA31FC4EC10AFA0D1D4F98D82A2CAA40B58425
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -92,6 +93,7 @@ public class SupplierManagementController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetail", method = RequestMethod.PUT)
     public @ResponseBody
     PurchasingDetailResponseDTO getPurchasingDetail(@RequestBody PurchasingDetailRequestDTO req) {

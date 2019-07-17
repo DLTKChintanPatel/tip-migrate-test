@@ -1,4 +1,4 @@
-// LINT_TAG 3177A9EB560294C905173B6065E7DD706263081E45BA998A67CF4334FBBB2946
+// LINT_TAG 26E8987B4F0E71269A15182EE313DD024E96688E8E8FEC0E79D8B01FCF7A9E1A
 package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -9,11 +9,14 @@ import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GVendorResultDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.PartStatusRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
@@ -32,11 +35,16 @@ import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierListRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
+import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.Clob;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
@@ -100,6 +108,94 @@ public class LoggingAspect {
             transactLog.setRequest(clob);
             clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
             transactLog.setResponse(clob);
+            transactionLogService.processTransactionLog(transactLog);
+        }
+        return result;
+    }
+    
+    @Around("@annotation(com.tiptech.tipqadatamodel.aspect.LoggableAttachment)")
+    public Object loggingControllerAdviceAroundLoggableAttachment(ProceedingJoinPoint joinPoint) throws Throwable {
+        
+        HttpServletRequest httpRequest = ((ServletRequestAttributes) RequestContextHolder
+                .currentRequestAttributes())
+                .getRequest();
+        
+        Object result = joinPoint.proceed(); //continue on the intercepted method
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        
+        AttachmentRequestDTO attachmentRequestInfo = new AttachmentRequestDTO();
+        BeanUtils.copyProperties(attachmentRequestInfo, joinPoint.getArgs()[0]);
+        
+        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier())) && 
+                attachmentRequestInfo.getAttachmentGrp() > 0) {
+            GTransactLog transactLog = new GTransactLog();   
+        
+            List<AttachmentResponseDTO> attachmentResult = (ArrayList) result;
+             
+            if (!attachmentResult.isEmpty()) {
+                AttachmentResponseDTO attachmentResultInfo = attachmentResult.get(0);
+            
+                transactLog.setTransactDate(dateUtils.getDateTime());
+                transactLog.setLoginId(userInfo.getLoginId());
+                transactLog.setBusinessUnit(userInfo.getBusinessUnit());
+                transactLog.setEventType("Attachment View");
+                transactLog.setConnectionIp(httpRequest.getRemoteAddr());
+                transactLog.setOperation(joinPoint.getTarget().toString() + "." + joinPoint.getSignature().getName());
+                transactLog.setModuleType(attachmentRequestInfo.getModuleType());
+                transactLog.setFilename(attachmentResultInfo.getFilename());
+                transactLog.setAtSn(attachmentResultInfo.getAtSn());
+                transactLog.setAttachmentGrp(attachmentResultInfo.getAttachmentGrp());
+                transactLog.setProprietary(attachmentResultInfo.getProprietary());            
+            
+                transactLog.setUserType(StringUtils.isEmpty(userInfo.getRestrictSupplier()) ? "Internal" : "Supplier");
+            
+                transactionLogService.processTransactionLog(transactLog);
+            }
+        }
+        return result;
+    }
+    
+    @Around("@annotation(com.tiptech.tipqadatamodel.aspect.LoggableAccess)")
+    public Object loggingControllerAdviceAroundLoggableAccess(ProceedingJoinPoint joinPoint) throws Throwable {
+        
+        HttpServletRequest httpRequest = ((ServletRequestAttributes) RequestContextHolder
+                .currentRequestAttributes())
+                .getRequest();
+        
+        Object result = joinPoint.proceed(); //continue on the intercepted method
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        
+        if (gSetup != null && ("T".equals(gSetup.getEnableExternalTransLogging()) && !StringUtils.isEmpty(userInfo.getRestrictSupplier()))) {
+            GTransactLog transactLog = new GTransactLog();
+            
+            UserLoginRequestDTO loginRequestInfo = new UserLoginRequestDTO();
+            BeanUtils.copyProperties(loginRequestInfo, joinPoint.getArgs()[0]);   
+        
+            UserLoginResponseDTO loginResultInfo = new UserLoginResponseDTO();
+            BeanUtils.copyProperties(loginResultInfo, result);
+            
+            transactLog.setOperation(joinPoint.getTarget().toString() + "." + joinPoint.getSignature().getName());
+            transactLog.setConnectionIp(httpRequest.getRemoteAddr());
+            transactLog.setTransactDate(dateUtils.getDateTime());
+            transactLog.setLoginId(loginRequestInfo.getLoginId());
+            
+            if (("login".equals(joinPoint.getSignature().getName()) || "sqmLogin".equals(joinPoint.getSignature().getName())) && loginResultInfo.getMessage() != null) {
+                transactLog.setEventType("Failed Login");    
+            } else {
+                transactLog.setBusinessUnit(userInfo.getBusinessUnit());
+                transactLog.setUserType(StringUtils.isEmpty(userInfo.getRestrictSupplier()) ? "Internal" : "Supplier");
+                transactLog.setModuleType("Home");
+                
+                if ("login".equals(joinPoint.getSignature().getName()) || "sqmLogin".equals(joinPoint.getSignature().getName())) {
+                    transactLog.setEventType("Login");
+                    transactLog.setForm("Dashboard");
+                } else {
+                    transactLog.setEventType("Logout");
+                }
+            }
+            
             transactionLogService.processTransactionLog(transactLog);
         }
         return result;
@@ -207,6 +303,9 @@ public class LoggingAspect {
                 case "getInspectionRecord":
                     transactLog = populateSiData(transactLog, result);
                     break;  
+                case "getPurchasingDetail":
+                    transactLog = populatePurchasingDetailData(transactLog, result);
+                    break;    
                 case "getGVendor":
                     transactLog = populateSrVendorData(transactLog, result, joinPoint.getSignature().getName());
                     break;  
@@ -230,7 +329,10 @@ public class LoggingAspect {
                     break; 
                 case "getReportSetupRecord":
                     transactLog = populateSrReportSetupData(transactLog, joinPoint.getArgs()[0]);
-                    break;  
+                    break; 
+                case "supplierRecoveryList":
+                    transactLog = populateSrSupplierRecoveryData(transactLog, joinPoint.getArgs()[0]);
+                    break;                     
                 case "getPartStatusList":
                     transactLog = populateSrPartStatusData(transactLog, joinPoint.getArgs()[0]);
                     break; 
@@ -252,9 +354,7 @@ public class LoggingAspect {
             transactLog.setTransactDate(dateUtils.getDateTime());
             transactLog.setLoginId(userInfo.getLoginId());
             transactLog.setBusinessUnit(userInfo.getBusinessUnit());
-            if ("calculateSupplierRating".equals(joinPoint.getSignature().getName())) {
-                transactLog.setEventType("Execute");                
-            } else {
+            if (!"calculateSupplierRating".equals(joinPoint.getSignature().getName())) {
                 transactLog.setEventType("Form View");
             }
             transactLog.setConnectionIp(httpRequest.getRemoteAddr());
@@ -407,6 +507,18 @@ public class LoggingAspect {
         return logData;
     }
     
+    public GTransactLog populatePurchasingDetailData(GTransactLog logData, Object result) throws Throwable {
+        
+        PurchasingDetailRequestDTO purchasingDetailRequestInfo = new PurchasingDetailRequestDTO();
+        BeanUtils.copyProperties(purchasingDetailRequestInfo, result);   
+        
+        logData.setPoNumber(purchasingDetailRequestInfo.getPoNumber());
+        logData.setPoLine(purchasingDetailRequestInfo.getPoLine());
+        logData.setModuleType("PD");
+        
+        return logData;
+    }
+    
     public GTransactLog populateSrVendorData(GTransactLog logData, Object result, String methodName) throws Throwable {
         
         GVendorResultDTO srVendorInfo = new GVendorResultDTO();
@@ -507,6 +619,18 @@ public class LoggingAspect {
         return logData;
     } 
     
+    public GTransactLog populateSrSupplierRecoveryData(GTransactLog logData, Object result) throws Throwable {
+        
+        SupplierRecoveryRequestDTO srSupplierRecoverRequest = new SupplierRecoveryRequestDTO();
+        BeanUtils.copyProperties(srSupplierRecoverRequest, result);   
+        
+        logData.setvNumber(srSupplierRecoverRequest.getSupplierList().get(0));
+        logData.setModuleType("SR");
+        logData.setForm("Supplier Recovery");
+        
+        return logData;
+    }
+    
     public GTransactLog populateSrPartStatusData(GTransactLog logData, Object result) throws Throwable {
         
         PartStatusRequestDTO srPartStatusRequest = new PartStatusRequestDTO();
@@ -561,13 +685,19 @@ public class LoggingAspect {
     
     public GTransactLog populateProcessMonthlyResultsData(GTransactLog logData, Object result) throws Throwable {
         
-        SupplierPerformanceRequestDTO processMontlyResultsRequest = new SupplierPerformanceRequestDTO();
-        BeanUtils.copyProperties(processMontlyResultsRequest, result); 
+        SupplierPerformanceRequestDTO processMonthlyResultsRequest = new SupplierPerformanceRequestDTO();
+        BeanUtils.copyProperties(processMonthlyResultsRequest, result); 
         
-        String yearMonth = processMontlyResultsRequest.getRatingYear() + processMontlyResultsRequest.getRatingMonth();
+        if (processMonthlyResultsRequest.isDoNotCalculateRating()) {
+            logData.setEventType("Form View");
+        } else {
+            logData.setEventType("Execute");
+        }
         
-        logData.setvNumber(processMontlyResultsRequest.getSupplier());
-        logData.setSiteCode(processMontlyResultsRequest.getSiteCode());
+        String yearMonth = processMonthlyResultsRequest.getRatingYear() + processMonthlyResultsRequest.getRatingMonth();
+        
+        logData.setvNumber(processMonthlyResultsRequest.getSupplier());
+        logData.setSiteCode(processMonthlyResultsRequest.getSiteCode());
         logData.setModuleType("PMR");
         logData.setForm("Process Monthly");
         logData.setYearMonth(yearMonth);

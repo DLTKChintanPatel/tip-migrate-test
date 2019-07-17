@@ -1,4 +1,4 @@
-// LINT_TAG D8A81FEA09BB6A97CC4BB4E18BA19C88E26F4B02EEBEA711AEF3812D06CBE6D1
+// LINT_TAG 66A61CD332A550D8E17049CA2C294C8585E851CD9B6A82801FE93C4B05446C2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5399,41 +5399,38 @@ public class CommonCodeMaintService {
             responseDto.setTransactId(gtTranlog.getTransactId());
             responseDto.setLoginId(gtTranlog.getLoginId());
             responseDto.setOperation(gtTranlog.getOperation());
-            System.out.println("----" + GTransactLogResponseDTO.clobToString(gtTranlog.getRequest()) + "...." + GTransactLogResponseDTO.clobToString(gtTranlog.getResponse()));
             responseDto.setRequest(GTransactLogResponseDTO.clobToString(gtTranlog.getRequest()));
             responseDto.setResponse(GTransactLogResponseDTO.clobToString(gtTranlog.getResponse()));
             responseDto.setSourceKey(gtTranlog.getSourceKey());
             responseDto.setTransactDate(gtTranlog.getTransactDate());
             responseDto.setUserType(gtTranlog.getUserType());
+            responseDto.setvNumber(gtTranlog.getvNumber());
+            responseDto.setSiteCode(gtTranlog.getSiteCode());
+            responseDto.setModuleType(gtTranlog.getModuleType());
+            responseDto.setSequenceNumber(gtTranlog.getSequenceNumber());
+            responseDto.setRevision(gtTranlog.getRevision());
+            responseDto.setEventType(gtTranlog.getEventType());
+            responseDto.setForm(gtTranlog.getForm());
+            responseDto.setFilename(gtTranlog.getFilename());
+            responseDto.setYearMonth(gtTranlog.getYearMonth());
+            responseDto.setAtSn(gtTranlog.getAtSn());
+            responseDto.setExportLicense(gtTranlog.getExportLicense());
+            responseDto.setExportDateValid(gtTranlog.getExportDateValid());
+            responseDto.setExportClassificationUs(gtTranlog.getExportClassificationUs());
+            responseDto.setExportClassificationUk(gtTranlog.getExportClassificationUk());
+            responseDto.setConnectionIp(gtTranlog.getConnectionIp());
+            responseDto.setAttachmentGrp(gtTranlog.getAttachmentGrp());
+            responseDto.setProprietary(gtTranlog.getProprietary());
+            responseDto.setPoNumber(gtTranlog.getPoNumber());
+            responseDto.setPoLine(gtTranlog.getPoLine());
             gttranslist.add(responseDto);
 
         }
-//List<GTransactLog> transList = new ArrayList<GTransactLog>();
-
-// for (Object object : gttrans) {
-// GTransactLog gTransactLog = new GTransactLog();
-//Map row = (Map)object;
-// java.sql.Clob clobValue = (java.sql.Clob) row.get("REQUEST");
-// String crequest = clobValue.getSubString(1, (int) clobValue.length());
-// java.sql.Clob clobValue1 = (java.sql.Clob) row.get("RESPONSE");
-// String cresponse = clobValue.getSubString(1, (int) clobValue.length());
-// log.info("Status->:" + crequest.toString());
-// PropertyHelper.copyProperties(transactLog, gTransactLog);
-// Clob clob;
-// clob = new javax.sql.rowset.serial.SerialClob(transactLog.getRequest().toCharArray());
-// transactLog.setRequest(clob);
-// clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
-// transactLog.setResponse(clob);
-//
-// transList.add(gTransactLog);
-// }
         response.setGtransactLogList(gttranslist);
         System.out.println("" + response.getGtransactLogList());
 
         return response;
 
-// response.setGtransactLogList(transList);
-// return response;
     }
 
     public RepairOrderCloseCheckResponseDTO checkRepairOrderClose(RepairOrderCloseCheckRequestDTO req){
