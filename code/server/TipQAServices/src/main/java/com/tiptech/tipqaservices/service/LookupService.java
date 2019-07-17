@@ -1,4 +1,4 @@
-// LINT_TAG A230D308AF8FA630AD3A0B9A2A10AC5F94B71E5E1F1C7AB9BD49971C9616587D
+// LINT_TAG 858169BDD0B8C1734B4D4CDEB57E7DFA9C1EEAA8B5B5E351C9F2EE2489465BBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -628,9 +628,13 @@ public class LookupService {
 
     public FindFormLoginIdResponseDTO getLoginIdList(FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
-        //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<String> businessUnits = new ArrayList<>();
-        businessUnits.add(req.getBusinessUnit());
+        List<String> businessUnits = new ArrayList();
+        if(req.isIncludeMBURecord()) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
+        
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
         response.setLoginIdList(loginIdList);
         return response;

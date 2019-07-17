@@ -1,4 +1,4 @@
-// LINT_TAG BC5BE44E1F3D1B378E9F3E1C9580DB35F70C6971307FB721F4437161C3512D14
+// LINT_TAG 8FD354EECC4386A5F2220E915C4EF5F1321EE6E12A803468801876DE3679AF81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
     private String countryCode;
     private String supervisor;
     private String securityGroup;
+    private boolean includeMBURecord;
 
     public FindFormLoginIdRequestDTO() {
     }
@@ -85,6 +86,14 @@ public class FindFormLoginIdRequestDTO extends BaseRequestDTO{
 
     public void setSecurityGroup(String securityGroup) {
         this.securityGroup = securityGroup;
+    }
+
+    public void setIncludeMBURecord(boolean includeMBURecord) {
+        this.includeMBURecord = includeMBURecord;
+    }
+
+    public boolean isIncludeMBURecord() {
+        return includeMBURecord;
     }
     
     @Override
