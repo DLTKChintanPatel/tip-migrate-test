@@ -98,10 +98,11 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public SrPartNumberStatus getPartStatusRecord(String partNumber) {
+    public SrPartNumberStatus getPartStatusRecord(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPartNumberStatus.class);
         cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         try {
             return (SrPartNumberStatus) cr.uniqueResult();

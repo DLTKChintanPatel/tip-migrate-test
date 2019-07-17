@@ -1938,26 +1938,15 @@ public class InterfaceToTipQaDAO {
 //        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
 //                "Started ASL");
         List<StgAsl> stgASL = stgAslDAO.getList(businessUnit);
+        List<AgentLogDTO> logs = new ArrayList<>();
 
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent ASL");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent ASL", logs);
             for (StgAsl asl : stgASL) {
-//                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer " +
-//                        "record: " + asl.getId());
 
                 try {
                     if (!Objects.isNull(asl.getCommodityCode())) {
-//                if COMMODITY is not null then
-//                        table = SR_COMMODITY_STATUS
-//                key field name = COMM_REF_NUM
-                        SrCommodityStatus b = srCommodityStatusDAO.getCommodityStatus(asl.getCommodityCode());
-
-//                    agentLog.pushAgentLogDetail(
-//                            logId, agentInfo,
-//                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-//                            String.format("%s record %d", agentInfo, asl.getId())
-//                    );
+                        SrCommodityStatus b = srCommodityStatusDAO.getCommodityStatus(asl.getCommodityCode(), agentInfo.getBusinessUnit());
 
                         SrCommodityStatus b1 = new SrCommodityStatus();
                         if (null == b) {
@@ -1967,23 +1956,19 @@ public class InterfaceToTipQaDAO {
                             b1.setSupplierStatus("A");
                             b1.setWhoModified("SYSTEM");
                             b1.setDateModified(new Date());
-                            srCommodityStatusDAO.saveObject(b1);
+                            srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
                         } else {
                             //old
                             copyProperties(asl, b);
-                            b1.setCommRefNum(asl.getCommodityCode());
-                            b1.setSupplierStatus("U");
-                            b1.setWhoModified("SYSTEM");
-                            b1.setDateModified(new Date());
+                            b.setCommRefNum(asl.getCommodityCode());
+                            b.setSupplierStatus("U");
+                            b.setWhoModified("SYSTEM");
+                            b.setDateModified(new Date());
 
-                            srCommodityStatusDAO.saveOrUpdate(b1);
+                            srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
                         }
                     } else {
-                        //else //part status
-                        //			table = SR_PART_NUMBER_STATUS
-                        //			key field name = PART_NUMBER
-                        //			EFFECTIVE_FROM and EFFECTIVE_TO are applicable with part status
-                        SrPartNumberStatus b = srPartNumberStatusDAO.getPartStatusRecord(asl.getPartNumber());
+                        SrPartNumberStatus b = srPartNumberStatusDAO.getPartStatusRecord(asl.getPartNumber(), asl.getBusinessUnit());
                         SrPartNumberStatus b1 = new SrPartNumberStatus();
                         if (null == b) {
                             // new
@@ -1991,14 +1976,14 @@ public class InterfaceToTipQaDAO {
                             b1.setSupplierStatus("A");
                             b1.setWhoModified("SYSTEM");
                             b1.setDateModified(new Date());
-                            srPartNumberStatusDAO.saveObject(b1);
+                            srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
                         } else {
                             //old
                             copyProperties(asl, b);
-                            b1.setSupplierStatus("U");
-                            b1.setWhoModified("SYSTEM");
-                            b1.setDateModified(new Date());
-                            srPartNumberStatusDAO.saveOrUpdate(b1);
+                            b.setSupplierStatus("U");
+                            b.setWhoModified("SYSTEM");
+                            b.setDateModified(new Date());
+                            srCommodityStatusDAO.saveOrUpdateSingleObject(b);
                         }
                     }
                     asl.setrStatus("C");
@@ -2009,28 +1994,33 @@ public class InterfaceToTipQaDAO {
                     logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Error Saving ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber()));
                     ErrorHandler.handleError(ErrorHandler.getStat(false), ex.getMessage(), asl);
                 }
-                stgAslDAO.update(asl);
+                try {
+                    stgAslDAO.update(asl);
+                } catch (Exception e) {
+                    logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Error Saving StgASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber()));
+                    ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), asl);
+                }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo,
-                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage(), logs);
+        } finally {
+//            processAgentASLStatus(businessUnit, agentInfo, logId, logs);
+            agentLog.addAgentLogDetails(logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL", logs);
+            agentLog.pushAgentLog(logs, true);
         }
-        processAgentASLStatus(businessUnit, agentInfo, logId);
     }
     
-    public Boolean processAgentASLStatus(String businessUnit, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
+    public Boolean processAgentASLStatus(String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
 
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status", logs);
 
             List<StgAslStatus> stgAslStatusList = stgAslStatusDAO.getList(businessUnit);
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "ASL Status record record: " + stgAslStatus.getSupplierStatus()));
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "ASL Status record: " + stgAslStatus.getSupplierStatus()));
                 SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(), stgAslStatus.getSupplierStatus(), businessUnit);
                 Boolean newRecord = !(validStatus.getSrValidStatusPk()> 0L);
                 if ("A".equals(validStatus.getRStatus())) {
@@ -2067,11 +2057,10 @@ public class InterfaceToTipQaDAO {
                 }
             }
             response = true;
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs);
         }
         return response;
     }

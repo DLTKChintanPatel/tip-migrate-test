@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Repository;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 
 
@@ -29,6 +31,9 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
 
     @Autowired
     private AgentLog agentLog;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     @Autowired
     public StgAslDAO(SessionFactory factory) {
@@ -76,52 +81,45 @@ public class StgAslDAO implements StgDao<StgAsl, SrPartNumberStatus> {
 
     public Boolean saveASL(StgAsl asl, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        Transaction tx = null;
-
-
+        
         Session s = factory.getCurrentSession();
         try {
-            validateAsl(asl, logId, agentInfo);
+            validateAsl(asl, logId, agentInfo, logs);
             if (asl.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = s.beginTransaction();
-                tx.setTimeout(1000);
-
                 if (isNewRecord) {
                     s.save(asl);
                 } else {
                     s.update(asl);
                 }
-
-                tx.commit();
-                s.close();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved asl: " + asl.getId()));
+                response = true;
             }
-            response = true;
         } catch (Exception e) {
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved asl: " + asl.getSupplierNumber() + asl.getPartNumber() + asl.getCommodityCode() + asl.getSiteCode()
-                            + "; Exception: " + e.getMessage()));
-            if (tx != null) {
-                tx.rollback();
-            }
-            s.close();
-            throw e;
+            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(),
+                                    String.format("Error in ASL Agent: (%s, %s, %s, %s); %s",
+                                            asl.getSiteCode(),
+                                            asl.getCommodityCode(),
+                                            asl.getPartNumber(),
+                                            asl.getSupplierNumber(),
+                                            e.getMessage()
+                                    )));
         }
 
         return response;
     }
 
-    private void validateAsl(StgAsl stgAsl, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
-        stgAsl.setSupplierNumber(stgAsl.validate("SUPPLIER_NUMBER", stgAsl.getSupplierNumber(), 30, true, logId, agentInfo, agentLog));
-        stgAsl.setSiteCode(stgAsl.validate("SITE_CODE", stgAsl.getSiteCode(), 15, false, logId, agentInfo, agentLog));
-        stgAsl.setPartNumber(stgAsl.validate("PART_NUMBER", stgAsl.getPartNumber(), 50, true, logId, agentInfo, agentLog));
-        stgAsl.setTransactionType(stgAsl.validate("TRANSACTION_TYPE", stgAsl.getTransactionType(), 1, true, logId, agentInfo, agentLog));
-        stgAsl.setrStatus(stgAsl.validate("R_STATUS", stgAsl.getrStatus(), 1, true, logId, agentInfo, agentLog));
-        stgAsl.setBusinessUnit(stgAsl.validate("BUSINESS_UNIT", stgAsl.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-        stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 7, false, logId, agentInfo, agentLog));
-        stgAsl.setHostOrganization(stgAsl.validate("HOST_ORGANIZATION", stgAsl.getHostOrganization(), 7, false, logId, agentInfo, agentLog));
+    private void validateAsl(StgAsl stgAsl, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        stgAsl.setSupplierNumber(stgAsl.validate("SUPPLIER_NUMBER", stgAsl.getSupplierNumber(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setSiteCode(stgAsl.validate("SITE_CODE", stgAsl.getSiteCode(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setPartNumber(stgAsl.validate("PART_NUMBER", stgAsl.getPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setTransactionType(stgAsl.validate("TRANSACTION_TYPE", stgAsl.getTransactionType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setrStatus(stgAsl.validate("R_STATUS", stgAsl.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setBusinessUnit(stgAsl.validate("BUSINESS_UNIT", stgAsl.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgAsl.setHostOrganization(stgAsl.validate("HOST_ORGANIZATION", stgAsl.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 }
 
