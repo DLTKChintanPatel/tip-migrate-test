@@ -1,4 +1,4 @@
-// LINT_TAG 62B0A9DF8A1DACFBB7F3FDA927C15CDFC2A0C53140A43A8D74BCB2E5B5571D7
+// LINT_TAG BADB9A254D25DB09280D8CA9335634E2CD2BFE14B213A1E42C4ED23B7DB6960B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -41,6 +41,9 @@ class scheduleController extends configurationInterface {
         });
         $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
             this.saveScheduleData();
+        });
+        $scope.$on('AGENT_STATUS_CHANGED', () => {
+            this.refreshDataFields();
         });
     }
 
@@ -153,6 +156,7 @@ class scheduleController extends configurationInterface {
                     lodash.merge(this.queryData, data.agentInfo);
                     this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
                     this.setScheduleTime();
+                    this.getResults();
                 }
             });
     }

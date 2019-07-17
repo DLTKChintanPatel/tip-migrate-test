@@ -38,7 +38,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-change="vm.scheduledTypesShowhide(select)" ng-disabled="vm.screenIsViewOnly"
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly"
                         ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.valueChanged()">
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>

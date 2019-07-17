@@ -1,4 +1,4 @@
-// LINT_TAG 222C0BBF6E8ACCE6A13DDB8E92235BA062D988389AEF9455E31A6719D250603A
+// LINT_TAG CB292026201FE977C92C50122492CFFE38FD551987EFF5BC2D0BD378C39522FC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -61,6 +61,16 @@ class configurationInterfaceController extends ComponentController {
         this.dataService.getAgentsInfo(params).then(data => {
             if (data.data.agentInfoList) {
                 this.domain.originalGridData = data.data.agentInfoList;
+                for (let i = 0; i < this.domain.originalGridData.length; ++i) {
+                    this.domain.originalGridData[i].agentStatusValue = 'Stopped';
+                    if (this.domain.originalGridData[i].agentStatus == 'Active' || this.domain.originalGridData[i].agentStatus == 'Running') {
+                        this.domain.originalGridData[i].agentStatusValue = 'Active';
+                    }
+                }
+                if (!this.objectIsEmpty(this.domain.currentSelectedAgent)) {
+                    let agnt = this.domain.originalGridData.filter(row => row.agentStatusPk == this.domain.currentSelectedAgent.agentStatusPk)[0];
+                    this.clickAgent(agnt);
+                }
             } else {
                 this.domain.originalGridData = [];
             }
@@ -135,7 +145,7 @@ class configurationInterfaceController extends ComponentController {
     changeAgentStatus(agent) {
         let params = {
             "agentStatusPk":    agent.agentStatusPk,
-            "status":           agent.agentStatus,
+            "status":           agent.agentStatusValue,
             "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,
             "scheduleType":     agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
@@ -149,7 +159,10 @@ class configurationInterfaceController extends ComponentController {
             .then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
+                } else {
+                    this.Scope.$broadcast('AGENT_STATUS_CHANGED');
                 }
+                this.getResults();
             });
     }
 
