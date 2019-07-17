@@ -1,4 +1,4 @@
-// LINT_TAG DFBD775D95016065B2BCF0B252DB2370846DBD1711815BA9B67EE03BA1248F5C
+// LINT_TAG 79297EB5DD16880B14706190538EDF7B0E1AE2161B5F3CFE0A1CB9726DC8D6A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -81,7 +81,7 @@ class CaListController extends CorrectiveActionController {
         this.domain.setIsStateFromCaUIConfig( false );
         this.applyMenuItemAccess ();
 
-        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 ) {
+        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getCurrentGridResults();
             this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
