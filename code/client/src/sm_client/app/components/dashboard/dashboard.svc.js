@@ -1,4 +1,4 @@
-// LINT_TAG 59CED0512E4EF86ABBF3BC193D041D8E99682C9D8FFD6EE5164F6F09E541D94A
+// LINT_TAG 89F5AAE4A4843EAE2A2F4BC835056905769E1C6135B41222B3A95C6CE8E85FCC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -172,7 +172,7 @@ class DashboardService {
                             })
                             .appendTo(container);
                     } else {
-                        container.append(options.data.ncCount);
+                        container.append(options.data.ncTaskCount);
                     }
                 }
             },
@@ -256,7 +256,7 @@ class DashboardService {
                             })
                             .appendTo(container);
                     } else {
-                        container.append(options.data.caCount);
+                        container.append(options.data.caTaskCount);
                     }
                 }
             },
