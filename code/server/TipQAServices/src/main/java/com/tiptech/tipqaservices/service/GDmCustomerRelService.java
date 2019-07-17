@@ -1,4 +1,4 @@
-// LINT_TAG 8732C0169759AE121A9762B51A2102D547D226DE9DD6CD33B1130B3392DBC201
+// LINT_TAG AD2ADBA1DBADC80766FD36A658B993C47D206A473142267F90F5313BD41E0207
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,8 +77,8 @@ public class GDmCustomerRelService {
             }
 
             gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(req.getDmDocumentPk(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getgCustomerPk(), gDmCustomerRelObj.getBusinessUnit());
-            if (gDmCustomerRel != null && gDmCustomerRelObj.getgCustomerPk()== 0) {
-                response.setMessage("DUPLICATE_CUSTOMER");
+            if (gDmCustomerRel != null && gDmCustomerRelObj.getDmDocumentPk()== 0) {
+                response.setMessage("WARRING_DUPLICATE_CUSTOMER_RECORD");
                 return response;
             } 
             

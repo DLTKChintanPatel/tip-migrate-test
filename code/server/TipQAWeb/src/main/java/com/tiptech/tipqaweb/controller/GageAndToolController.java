@@ -1,4 +1,4 @@
-// LINT_TAG 7BA3E8227D4FBF25C46E9314D7EF3DD51DF42BF296003F34E936ECF4FF7F2E2F
+// LINT_TAG 8EE68AB2994695194177EBCBD1F31F93B8C6A2A36D36C6BD6C2C90000B4D2457
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
