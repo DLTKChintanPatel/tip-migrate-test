@@ -1,4 +1,4 @@
-// LINT_TAG DC160FF357B7AF7DCC0E102F3837DB90E5C3E25FAE888D9E6B71D0813B941FA6
+// LINT_TAG 64161CF4BE00506926D72E63968927AAB055E143BA5BE9FF092ACB584DB330E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,10 @@ public class AgentInfoDTO {
     private String interfaceOptionsString;
     private String agentOptionsString;
 
+    public AgentInfoDTO() {
+
+    }
+
     public AgentInfoDTO(Object[] queryResult) throws SQLException, IOException {
         this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
         this.agentServersPk = ((BigDecimal)queryResult[1]).longValue();
@@ -95,7 +99,7 @@ public class AgentInfoDTO {
         }
     }
 
-    private <T> T jsonToTypeOptions(Class<T> classType, String options) throws IOException, SQLException {
+    public  <T> T jsonToTypeOptions(Class<T> classType, String options) throws IOException, SQLException {
         T response = null;
         if (!StringHelper.isNullorEmpty(options)) {
             //System.out.println(clobToString(obj));

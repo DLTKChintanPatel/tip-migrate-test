@@ -224,7 +224,85 @@ public class StgBomDAO {
 
         return stgBomUpper;
     }
+    
+    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo) {
 
+        StgBomUpper stgBomUpper = new StgBomUpper();
+
+        stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[4]));
+        stgBomUpper.setWorkOrder(queryResult[5] == null ? null: queryResult[5].toString());
+        stgBomUpper.setHostOrganization(queryResult[3].toString());
+        stgBomUpper.setUlPartNumber((String) queryResult[6]);
+        String ulPartRev = (String) queryResult[8];
+
+        if (ulPartRev == null) {
+            ulPartRev = "N/A";
+        }
+        stgBomUpper.setUlPartRev(ulPartRev);
+        stgBomUpper.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgBomUpper.setAttachmentGrp(0);
+        stgBomUpper.setHostLastImportDate(dateUtils.getDateTime());
+        stgBomUpper.setHostMrpType(agentInfo.getMrpType());
+        stgBomUpper.setrStatus("A");
+
+        return stgBomUpper;
+    }
+    
+    public StgBomLower getStgWoBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
+        StgBomLower stgBomLower = new StgBomLower();
+        BigDecimal componentConfigId = (BigDecimal) queryResult[15];
+        BigDecimal llOrder = BigDecimal.ZERO;
+
+        if (componentConfigId != null) {
+            String llComponentBomConfigId = componentConfigId.toString();
+            stgBomLower.setLlComponentBomConfigId(llComponentBomConfigId);
+
+            if (llComponentBomConfigId.length()>7) {
+                llComponentBomConfigId = llComponentBomConfigId.substring(0, 7) + "." + llComponentBomConfigId.substring(7, Math.min(13, llComponentBomConfigId.length()));
+            }
+            llOrder = new BigDecimal(llComponentBomConfigId);
+
+        }
+
+        stgBomLower.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgBomLower.setLlOrder(llOrder);
+        stgBomLower.setLlPartNumber((String) queryResult[11]);
+        stgBomLower.setLlPartRev((String) queryResult[12]);
+        stgBomLower.setLlComponentFindNumber(queryResult[9] == null ? null: queryResult[9].toString());
+        stgBomLower.setLlQuantity(queryResult[13] == null ? null: (BigDecimal) queryResult[13]);
+        String llComments = (String) queryResult[19];
+        stgBomLower.setLlComponentReleaseDate((Date) queryResult[17]);
+        stgBomLower.setLlEffectStartDate((Date) queryResult[16]);
+        stgBomLower.setLlEffectEndDate((Date) queryResult[18]);
+        stgBomLower.setLlRefDesignator((String) queryResult[20]);
+        stgBomLower.setLlQtyType(queryResult[21] == null ? null: queryResult[21].toString());
+        stgBomLower.setAttachmentGrp(0);
+        stgBomLower.setItemType("F");
+        stgBomLower.setLlComponentRelease("T");
+        stgBomLower.setrStatus("A");
+        stgBomLower.setSoftwareRequired("F");
+        stgBomLower.setSoftwareType("F");
+        stgBomLower.setTimeControlledItem("F");
+        stgBomLower.setTraceByDateCode("F");
+        stgBomLower.setTraceByHeatCode("F");
+        stgBomLower.setTraceByLotCode("F");
+        stgBomLower.setTraceByReceiverNumber("F");
+        stgBomLower.setTraceBySerialNumber("F");
+        stgBomLower.setTraceByShelfLife("F");
+        stgBomLower.setTraceByUid("F");
+        stgBomLower.setTraceByWorkOrder("F");
+
+
+        if (llComments != null) {
+            ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
+            long mtsn = zNextIdForMemoText.getNextId();
+            mtsn = memosDAO.updateMemo("SN", llComments, agentInfo.getBusinessUnit() , mtsn);
+            stgBomLower.setLlCustMtsn(mtsn);
+        }
+
+        return stgBomLower;
+    }
+    
     public StgBomLower getStgBomLower(Object[] queryResult, AgentInfoDTO agentInfo) {
         StgBomLower stgBomLower = new StgBomLower();
         BigDecimal componentConfigId = (BigDecimal) queryResult[11];

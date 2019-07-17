@@ -1,6 +1,7 @@
-// LINT_TAG 5AE593EDF215C1054590BBCED30C531CE8C2FA52CEF4384520E5679458907154
+// LINT_TAG 6A1C8DDD266E7B20AB56E89297D548F2972E2F818A52DE24901EF72661736FF5
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -32,7 +33,6 @@ import com.tiptech.tipqaservices.service.UserInfo;
 //import com.tiptech.tipqaservices.service.SrAgentService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqaservices.dto.ValidatePasswordRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
 import com.tiptech.tipqaweb.security.TipUser;
@@ -220,7 +220,7 @@ public class LoginController {
         logger.info("response: "+ response);
         return response;
    }
-    @Loggable
+    @LoggableAccess
     @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
         UserLoginResponseDTO response = new UserLoginResponseDTO();
@@ -261,7 +261,6 @@ public class LoginController {
         return response;
    }
     
-   @Loggable
    @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -398,8 +397,9 @@ public class LoginController {
         PropertyUtil.resetLoadedUIStrings();
         return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
     }
+    
     //mob: Added logout to cleanup GAudit
-
+    @LoggableAccess
     @RequestMapping(value = "/iframe/logout", method = RequestMethod.PUT)
     public UserLoginResponseDTO iframeLogout(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         UserLoginResponseDTO response = null;

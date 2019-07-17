@@ -1,4 +1,4 @@
-// LINT_TAG 43C7F9EF4D59FB64A495E1D74B814787F4B96654CB36C0DF77B7F5CB2C3029CD
+// LINT_TAG 77C352589CFDF909110FBC7FE9F8B6F2B8085AEB1A3EB7AE6BFEEFA6E0AFF082
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ public class AgentLogDTO extends BaseDTO {
     private Date logDate;
     private int logLevel;
     private String logTrace;
+    private long agentLogDetailId;
 
     public AgentLogDTO() {
     }
@@ -53,6 +54,13 @@ public class AgentLogDTO extends BaseDTO {
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
     }
     
+    public AgentLogDTO(long logId, int logLevel, String logTrace, Date logDate) {
+        this.logId = logId;
+        this.logLevel = logLevel;
+        this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
+        this.logDate = logDate;
+    }
+    
     public AgentLogDTO(Object[] queryResult) throws SQLException, IOException {
         this.logId = ((BigDecimal)queryResult[0]).longValue();
         this.serviceType = (String)queryResult[1];
@@ -63,6 +71,7 @@ public class AgentLogDTO extends BaseDTO {
         this.logLevel = ((BigDecimal)queryResult[6]).intValue();
         String lTrace = (String)queryResult[7];
         this.logTrace = (!StringHelper.isNullorEmpty(lTrace) && (lTrace.length() > 255)) ? lTrace.substring(0, 254) : lTrace;
+        this.agentLogDetailId = (queryResult[8] == null ? 0: ((BigDecimal)queryResult[8]).longValue());
     }
 
     public long getLogId() {
@@ -129,6 +138,14 @@ public class AgentLogDTO extends BaseDTO {
         this.logTrace = logTrace;
     }
 
+    public long getAgentLogDetailId() {
+        return agentLogDetailId;
+    }
+
+    public void setAgentLogDetailId(long agentLogDetailId) {
+        this.agentLogDetailId = agentLogDetailId;
+    }
+   
     @Override
     public String toString() {
         return "AgentLogDTO{" + "logId=" + logId + ", serviceType=" + serviceType + ", processType=" + processType + ", agentType=" + agentType + ", businessUnit=" + businessUnit + ", logDate=" + logDate + ", logLevel=" + logLevel + ", logTrace=" + logTrace + '}';

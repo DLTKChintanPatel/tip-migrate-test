@@ -1,7 +1,6 @@
-// LINT_TAG 62BB9EF3EB287BF68CB1480A5B15496AF3F046B2D14F281BE547A355900EBED
+// LINT_TAG F6AAE58DC330D64FEBD3251597223BDA12BCF3AD0317579ACCBCB86040105A51
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
@@ -20,7 +19,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 @ResponseBody
 @RequestMapping(value = "label")
-@Loggable
 public class LabelController {
     private final TCMWORelationsService woRelationService;
     private final TCMInventoryMasterService inventoryService;

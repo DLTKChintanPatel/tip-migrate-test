@@ -79,5 +79,17 @@
     <property name="connectionIp" type="string">
       <column length="45" name="CONNECTION_IP"/>
     </property>
+    <property name="attachmentGrp" type="long">
+      <column precision="10" scale="0" name="ATTACHMENT_GRP"/>
+    </property>
+    <property name="proprietary" type="string">
+      <column length="1" name="PROPRIETARY"/>
+    </property>
+    <property name="poNumber" type="string">
+      <column length="20" name="PO_NUMBER"/>
+    </property>
+    <property name="poLine" type="long">
+      <column precision="10" scale="0" name="PO_LINE"/>
+    </property>
   </class>
 </hibernate-mapping>

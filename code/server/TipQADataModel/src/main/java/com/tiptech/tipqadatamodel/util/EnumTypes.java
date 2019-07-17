@@ -1,4 +1,4 @@
-// LINT_TAG 87916989B3B4F2516E5CE0C8260FD3B83875A86E014E054636EBA4550BABFBEC
+// LINT_TAG 7413B0025064339E874A2F0AB03211A34E0C864AA7E6A7BA278FCF8CA69F4ECF
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -269,6 +269,8 @@ public final class EnumTypes {
         TIPQA ("TIPQA");
 
         private final String value;
+        private static final Map<String, MRP_TYPE> ENUM_MAP;
+
         private MRP_TYPE(String value) {
             this.value = value;
         }
@@ -276,10 +278,18 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-        
-        //public MRP_TYPE getType(String value) {
-        //    return this;
-        //}
+
+        static {
+            Map<String, MRP_TYPE> map = new ConcurrentHashMap<String, MRP_TYPE>();
+            for (MRP_TYPE instance : MRP_TYPE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static MRP_TYPE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
     };
     
     public static enum INTERFACE_TYPE {
@@ -480,6 +490,20 @@ public final class EnumTypes {
             this.value = value;
         }
 
+        public String getValue() {
+            return value;
+        }
+    };
+
+    public static enum WO_SUBAGENT_LOTCODE {
+        DEFAULT_ASSIGN_OPERATION ("ASSIGN"),
+        DEFAULT_REASSIGN_OPERATION ("REASSIGN"),
+        DEFAULT_UNASSIGN_OPERATION ("UNASSIGN");
+
+        private final String value;
+        private WO_SUBAGENT_LOTCODE(String value) {
+            this.value = value;
+        }
         public String getValue() {
             return value;
         }

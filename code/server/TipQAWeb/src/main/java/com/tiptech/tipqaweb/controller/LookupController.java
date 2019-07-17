@@ -1,4 +1,4 @@
-// LINT_TAG F654F4743C3B42B17EE8D1DF311A5B7A70220D038A85E05583FD672E5A16104A
+// LINT_TAG 8B085ECA446B1F6892CE4736B807FD9853A7D7ECC737C3DFB6E7D05BC752FD23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,7 +135,6 @@ import com.tiptech.tipqaservices.service.FracasIdentifierService;
 import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.LookupService;
 import com.tiptech.tipqaservices.service.ValidationService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListResponseDTO;
 import org.apache.logging.log4j.LogManager;
@@ -223,7 +222,7 @@ public class LookupController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/find/partNumberList", method = RequestMethod.PUT)
     public @ResponseBody FindPartNumberResponseDTO findPartNumbers(@RequestBody FindPartNumberRequestDTO req) throws Exception{
         FindPartNumberResponseDTO response = null;
@@ -255,7 +254,7 @@ public class LookupController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/find/Assignee", method = RequestMethod.PUT)
     public @ResponseBody FindAssigneeResponseDTO findAssigneeList(@RequestBody FindAssigneeRequestDTO req) throws Exception {
         FindAssigneeResponseDTO response = null;
@@ -303,7 +302,6 @@ public class LookupController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/find/getLocationCodesBasedOnModule", method = RequestMethod.PUT)
     public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;

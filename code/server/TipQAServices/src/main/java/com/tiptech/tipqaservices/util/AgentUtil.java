@@ -1,4 +1,4 @@
-// LINT_TAG 285E2E09C7256046263E27B46E2B8707D31B892A22128D600AE00F579CC94C85
+// LINT_TAG 856577F1CF5F99DF64EE8926163EB45B24A31F12F00E1F46354BB4F9B9010CCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
 
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -36,70 +35,65 @@ public class AgentUtil {
     }
 
     /**
-     * @param nextScheduledTime next scheduled time
+     * @param nextStartTimeStamp next Start time in timeStamp
      * @param type             schedule type
      * @param interval         schedule interval
      * @return AgentScheduleDTO
      */
     public static AgentScheduleDTO calculateSchedule(
-            long nextScheduledTime,
+            long nextStartTimeStamp,
             String type,
-            String interval) throws ParseException {
+            String interval) {
         // time calculator
         // returns long delay, long initial delay, TimeUnit timeUnit
-        long currentTime = new Date().getTime();
-        // long nextScheduledTime = agent.getNextStartTime().getTime();
-        // schedule is updated if lapse > 0
-        long l;
-        long lapse = 0L;
-        long delay = 0L;
-        Date parsedDate;
+
+        long currentTimeStamp = new Date().getTime();
+
+        // both lapse and delay has been calculated in seconds
+        long delay = 60L;
 
         // calculate agent schedule
+        long lapse = nextStartTimeStamp - currentTimeStamp;
         switch (type) {
             case "Minutes":
-                l = currentTime + parseInt(interval) * 60000; // 1 * 60 * 1000
-                lapse = Math.abs(nextScheduledTime - l);
-                // in minutes
-                delay = parseLong(interval);
-
+                delay *= parseLong(interval);
                 break;
+
+            case "Hours":
+                delay *= parseLong(interval) * 60L ;
+                break;
+
             case "Daily":
-                // 04:35:51PM
-                parsedDate = new SimpleDateFormat("hh:mm:ss a")
-                        .parse(interval);
-                l = parsedDate.getTime();
-                lapse = Math.abs(nextScheduledTime - l);
-                // in minutes
-                delay = 1440L;
-
+                delay *= 60L * 24L;
                 break;
+
             case "Weekly":
-                // 2:04:36:09PM
-                parsedDate = new SimpleDateFormat("u:hh:mm:ss a")
-                        .parse(interval);
-                l = parsedDate.getTime();
-                lapse = Math.abs(nextScheduledTime - l);
-                // in minutes
-                delay = 10080L;
-
+                delay *= 60L * 24L * 7L;
                 break;
+
+
+            case "Monthly":
+                delay *= 60L * 24L * 30L;
+                break;
+
             default:
                 break;
 
         }
+        long unitToSecond = 1000;
+        lapse = (lapse + unitToSecond - 1)/unitToSecond;
 
         return new AgentScheduleDTO(
                 lapse,
                 delay,
-                TimeUnit.MINUTES);
+                TimeUnit.SECONDS);
     }
 
     /**
      * @param lastRunTime Last time it was run or null
      * @param scheduleType             schedule type
      * @param scheduleInterval         schedule interval
-     * @return AgentScheduleDTO
+     * @return nextStartTime
      */
     public static Date calculateNextRunTime(Date lastRunTime, String scheduleType, String scheduleInterval) throws Exception {
         if (lastRunTime == null) {

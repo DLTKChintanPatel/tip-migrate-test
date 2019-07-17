@@ -1,4 +1,4 @@
-// LINT_TAG 191B0358F0A6667C525B94E3BA89D1F4AC250B46542D9D2FF45F6FD7B7F44439
+// LINT_TAG 81E75840FEAC1561ECAAE5CE57526952E0B216764468F441733DA8E668172E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,8 +17,10 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -97,7 +99,24 @@ public class SrReceiverDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
+    public List<SrReceiver> getSrReceiverByHostOrderNumber(String hostOrderNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrReceiver.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        return (List<SrReceiver>)cr.list();
+    }
+
+    public SrReceiver getReciverById(long receiverId, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrReceiver.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("srReceiverId",receiverId ));
+        return (SrReceiver) cr.uniqueResult();
+    }
+
+
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {
 //        StringBuilder sql = new StringBuilder(2048);
 //        sql.append("delete from SR_DELIVERY ");
@@ -110,6 +129,6 @@ public class SrReceiverDAO extends BaseDAO {
 //        query.executeUpdate();
 //        return true;
 //    } 
-    
+
     
 }

@@ -1,7 +1,8 @@
-// LINT_TAG 388B75F443E133F6536421C84BD43A5908DA94B74D62DCAA0F1DA1CA1A9F9693
+// LINT_TAG 4576CEE81FFC6346A5826F60934633A35E428FE94EB3CE68D4560F533267727A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
@@ -71,7 +72,6 @@ import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
@@ -122,6 +122,7 @@ public class IPInspectionController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping(value = "ip/inspectDetail", method = RequestMethod.PUT)
     public IPInspectionResponseDTO getIPInspectDetail(@RequestBody IPInspectDetailRequestDTO req) {
         IPInspectionResponseDTO response = null;
@@ -452,7 +453,7 @@ public class IPInspectionController {
         }
         return resp;
     }
-    @Loggable
+    
     @RequestMapping(value = "ip/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     IpPwAdminResponseDTO getPwAdmin() {

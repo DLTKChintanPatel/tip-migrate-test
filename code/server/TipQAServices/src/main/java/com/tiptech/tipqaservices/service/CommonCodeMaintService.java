@@ -1,4 +1,4 @@
-// LINT_TAG 534389A9810B4460E0D79DA8B26273454ADD02D2E9ACC764EE98F182DFCC6CBE
+// LINT_TAG 66A61CD332A550D8E17049CA2C294C8585E851CD9B6A82801FE93C4B05446C2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1754,19 +1754,13 @@ public class CommonCodeMaintService {
 
     public CustomerSitesResponseDTO getCustomerSites(CustomerSitesRequestDTO request) {
         CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
-        List<CustomerPartNumberRelDTO> res = new ArrayList();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
 
-        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), businessUnitList);
-        List<GCustomerParts> customerPartNumRel = customerDAO.getCustomerPartNumRel(request.getCustomerNumber(), request.getBusinessUnit());
-        for(GCustomerParts rel : customerPartNumRel) {
-            CustomerPartNumberRelDTO obj = new CustomerPartNumberRelDTO();
-            PropertyHelper.copyProperties(rel, obj);
-            GItemMaster gItemMaster = itemDAO.getGItemMaster(rel.getPartNumber(), rel.getBusinessUnit());
-            obj.setPartDesc(gItemMaster.getPartDesc());
-            res.add(obj);
-        }
-        response.setCustomerPartNumberRel(res);
+        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), buList);
+        List<CustomerPartNumberRelDTO> custPartRelList = customerDAO.getCustomerPartRelList(request.getCustomerNumber(), buList);
+        
+        response.setCustomerPartNumberRel(custPartRelList);
         response.setCustomerSitesData(customerSitesList);
 
         return response;
@@ -3567,19 +3561,23 @@ public class CommonCodeMaintService {
         }
         //get existing tool criteria
         if(req.getGtsn() != null) {
-            response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn()));
+            response.setToolCriteria(transformToolCriteriaResults(businessUnits, req.getGtsn(), true));
         }
        
         return response;
     }
     
-    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn) throws SQLException{
+    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws SQLException, Exception{
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
+        if(isGetToolData && !isNull(gtsn) && (isNull(critList) || critList.isEmpty())){
+            gageAndToolService.addMeasurmentRowsCauseItDoesnotExist(gtsn, businessUnits);
+            critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
+        }
         for(gtToolCriteriaDTO crit : critList){
             
             //get Common or Specific Criteria
             if(("C").equals(crit.getCritType())){
-                GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(businessUnits, crit.getCritRev(), crit.getCritSn());
+                GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
                 crit.setSpecMin(calHist.getSpecMin());
@@ -3595,8 +3593,8 @@ public class CommonCodeMaintService {
                 crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 
-            } else if(("S").equals(crit.getCritType())){
-                GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(businessUnits, crit.getCritRev(), crit.getCritCode());
+            } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
+                GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritCode());
                 crit.setCritDesc(calHist.getCritDesc());
                 crit.setInstructionMtsn(calHist.getInstMtsn());
                 crit.setSpecMin(calHist.getSpecMin());
@@ -5401,41 +5399,38 @@ public class CommonCodeMaintService {
             responseDto.setTransactId(gtTranlog.getTransactId());
             responseDto.setLoginId(gtTranlog.getLoginId());
             responseDto.setOperation(gtTranlog.getOperation());
-            System.out.println("----" + GTransactLogResponseDTO.clobToString(gtTranlog.getRequest()) + "...." + GTransactLogResponseDTO.clobToString(gtTranlog.getResponse()));
             responseDto.setRequest(GTransactLogResponseDTO.clobToString(gtTranlog.getRequest()));
             responseDto.setResponse(GTransactLogResponseDTO.clobToString(gtTranlog.getResponse()));
             responseDto.setSourceKey(gtTranlog.getSourceKey());
             responseDto.setTransactDate(gtTranlog.getTransactDate());
             responseDto.setUserType(gtTranlog.getUserType());
+            responseDto.setvNumber(gtTranlog.getvNumber());
+            responseDto.setSiteCode(gtTranlog.getSiteCode());
+            responseDto.setModuleType(gtTranlog.getModuleType());
+            responseDto.setSequenceNumber(gtTranlog.getSequenceNumber());
+            responseDto.setRevision(gtTranlog.getRevision());
+            responseDto.setEventType(gtTranlog.getEventType());
+            responseDto.setForm(gtTranlog.getForm());
+            responseDto.setFilename(gtTranlog.getFilename());
+            responseDto.setYearMonth(gtTranlog.getYearMonth());
+            responseDto.setAtSn(gtTranlog.getAtSn());
+            responseDto.setExportLicense(gtTranlog.getExportLicense());
+            responseDto.setExportDateValid(gtTranlog.getExportDateValid());
+            responseDto.setExportClassificationUs(gtTranlog.getExportClassificationUs());
+            responseDto.setExportClassificationUk(gtTranlog.getExportClassificationUk());
+            responseDto.setConnectionIp(gtTranlog.getConnectionIp());
+            responseDto.setAttachmentGrp(gtTranlog.getAttachmentGrp());
+            responseDto.setProprietary(gtTranlog.getProprietary());
+            responseDto.setPoNumber(gtTranlog.getPoNumber());
+            responseDto.setPoLine(gtTranlog.getPoLine());
             gttranslist.add(responseDto);
 
         }
-//List<GTransactLog> transList = new ArrayList<GTransactLog>();
-
-// for (Object object : gttrans) {
-// GTransactLog gTransactLog = new GTransactLog();
-//Map row = (Map)object;
-// java.sql.Clob clobValue = (java.sql.Clob) row.get("REQUEST");
-// String crequest = clobValue.getSubString(1, (int) clobValue.length());
-// java.sql.Clob clobValue1 = (java.sql.Clob) row.get("RESPONSE");
-// String cresponse = clobValue.getSubString(1, (int) clobValue.length());
-// log.info("Status->:" + crequest.toString());
-// PropertyHelper.copyProperties(transactLog, gTransactLog);
-// Clob clob;
-// clob = new javax.sql.rowset.serial.SerialClob(transactLog.getRequest().toCharArray());
-// transactLog.setRequest(clob);
-// clob = new javax.sql.rowset.serial.SerialClob(response.toCharArray());
-// transactLog.setResponse(clob);
-//
-// transList.add(gTransactLog);
-// }
         response.setGtransactLogList(gttranslist);
         System.out.println("" + response.getGtransactLogList());
 
         return response;
 
-// response.setGtransactLogList(transList);
-// return response;
     }
 
     public RepairOrderCloseCheckResponseDTO checkRepairOrderClose(RepairOrderCloseCheckRequestDTO req){

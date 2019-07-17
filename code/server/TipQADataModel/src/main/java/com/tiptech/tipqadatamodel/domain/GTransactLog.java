@@ -1,4 +1,4 @@
-// LINT_TAG 1EE685EA4F0D6A2FF2BE60830D531445056D76E0506387BF0F7E81EF2D02A29D
+// LINT_TAG 43BBB8D0395AC87B00D31D57C1716CBC1AFA506ABCBA55EACF02D741B94AB112
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,12 +45,16 @@ public class GTransactLog extends DomainBase {
     private String form;
     private String filename;
     private String yearMonth;
-    private String atSn;
+    private long atSn;
     private String exportLicense;
     private Date exportDateValid;
     private String exportClassificationUs;
     private String exportClassificationUk;
     private String connectionIp;
+    private String proprietary;
+    private long attachmentGrp;
+    private String poNumber;
+    private long poLine;
 
     public GTransactLog(Object[] element) {
        this.transactId = ((Number)element[0]).longValue();
@@ -62,6 +66,25 @@ public class GTransactLog extends DomainBase {
         this.operation = (String)element[6];
         this.userType = (String)element[7];
         this.sourceKey = (String)element[8];
+        this.vNumber = (String)element[9];
+        this.siteCode = (String)element[10];
+        this.moduleType = (String)element[11];
+        this.sequenceNumber = ((Number)element[12]).longValue();
+        this.revision = (String)element[13];
+        this.eventType = (String)element[14];
+        this.form = (String)element[15];
+        this.filename = (String)element[16];
+        this.yearMonth = (String)element[17];
+        this.atSn = ((Number)element[18]).longValue();
+        this.exportLicense = (String)element[19];
+        this.exportDateValid = (Date)element[20];
+        this.exportClassificationUs = (String)element[21];
+        this.exportClassificationUk = (String)element[22];
+        this.connectionIp = (String)element[23];
+        this.attachmentGrp = ((Number)element[24]).longValue();
+        this.proprietary = (String)element[25];
+        this.poNumber = (String)element[26];
+        this.poLine = ((Number)element[27]).longValue();
     }
 
     public GTransactLog() {
@@ -211,14 +234,6 @@ public class GTransactLog extends DomainBase {
         this.yearMonth = yearMonth;
     }
 
-    public String getAtSn() {
-        return atSn;
-    }
-
-    public void setAtSn(String atSn) {
-        this.atSn = atSn;
-    }
-
     public String getExportLicense() {
         return exportLicense;
     }
@@ -258,4 +273,45 @@ public class GTransactLog extends DomainBase {
     public void setConnectionIp(String connectionIp) {
         this.connectionIp = connectionIp;
     }
+
+    public long getAtSn() {
+        return atSn;
+    }
+
+    public void setAtSn(long atSn) {
+        this.atSn = atSn;
+    }
+
+    public String getProprietary() {
+        return proprietary;
+    }
+
+    public void setProprietary(String proprietary) {
+        this.proprietary = proprietary;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(long poLine) {
+        this.poLine = poLine;
+    }
+   
 }

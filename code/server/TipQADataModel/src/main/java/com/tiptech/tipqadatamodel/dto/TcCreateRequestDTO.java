@@ -1,10 +1,11 @@
+// LINT_TAG 8625E700910ACADED734AE0BE269F4A680D2C5236F00C9B536203DEF04DBB5D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -33,6 +34,7 @@ public class TcCreateRequestDTO {
     private boolean skipSerialPartValidation;
     private List<String> serialListToSkipValidation;
     private boolean onlyCreateSNUpper;
+    private String receiverNum;
 
     public String getWorkOrder() {
         return workOrder;
@@ -200,6 +202,14 @@ public class TcCreateRequestDTO {
 
     public void setOnlyCreateSNUpper(boolean onlyCreateSNUpper) {
         this.onlyCreateSNUpper = onlyCreateSNUpper;
+    }
+
+    public String getReceiverNum() {
+        return receiverNum;
+    }
+
+    public void setReceiverNum(String receiverNum) {
+        this.receiverNum = receiverNum;
     }
     
     public boolean validate() throws Exception {

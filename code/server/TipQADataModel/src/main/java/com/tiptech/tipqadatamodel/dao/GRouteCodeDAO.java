@@ -1,4 +1,4 @@
-// LINT_TAG B0C14418E488E6230BB3119AE8983FAF3D6255570271A8A3F5B4E882BA6D96D1
+// LINT_TAG 497750E00A1753402528110ECE23B834ED585A16AA9F9FFB5272E62D599E2B10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,25 +148,25 @@ public class GRouteCodeDAO {
     }
     
     public Boolean saveOrUpdateRouteCode(GRouteCode gRouteCode, boolean isNew) {
-        Transaction tx = null;
+//        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+//            tx = session.beginTransaction(); 
+//            tx.setTimeout(1000); 
             if(isNew){
                 session.save(gRouteCode);
             }
             else{
                 session.update(gRouteCode);
             }
-            tx.commit(); 
+//            tx.commit(); 
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
+//            if (tx != null) { 
+//                tx.rollback(); 
+//            } 
             session.close(); 
             isSuccess = false;
             throw e; 

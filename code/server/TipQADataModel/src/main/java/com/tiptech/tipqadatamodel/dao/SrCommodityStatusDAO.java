@@ -101,15 +101,31 @@ public class SrCommodityStatusDAO extends BaseDAO {
         }
         return isSuccess;
     }
+    
+    public Boolean saveOrUpdateSingleObject(Object object) {
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
 
-    public SrCommodityStatus getCommodityStatus(String commRefNum) {
+    public SrCommodityStatus getCommodityStatus(String commRefNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrCommodityStatus.class);
         cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         try {
             return (SrCommodityStatus) cr.uniqueResult();
         } catch (Exception e) {
-            return null;
+            throw e;
         }
     }
 

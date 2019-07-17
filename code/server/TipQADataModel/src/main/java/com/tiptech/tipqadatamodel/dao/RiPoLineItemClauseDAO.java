@@ -1,3 +1,4 @@
+// LINT_TAG DB58752B8D7BD347627CF97F31AF19C6AF5B2C7B694346C577513621B2FA9390
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.sun.org.apache.xpath.internal.operations.Bool;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import java.util.List;
 import org.hibernate.Criteria;

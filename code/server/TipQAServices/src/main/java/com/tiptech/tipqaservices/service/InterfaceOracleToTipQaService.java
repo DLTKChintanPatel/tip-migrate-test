@@ -1,4 +1,4 @@
-// LINT_TAG 427ED8A89D38CCF0B3C5A06A70D35F173C2FFFEACCC48BEA13FE976DB067490A
+// LINT_TAG A09F32BA4D7EB80E2E4ECD03F9D8D5863B289C2AF96B79279B3A07B0903CC480
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,15 +15,15 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import com.tiptech.tipqaservices.util.AgentUtil;
 
-import java.util.Date;
 
-import static java.lang.Integer.parseInt;
 
 /**
  * @author mob
@@ -36,6 +36,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaService.class);
     @Autowired
     InterfaceDAO interfaceDAO;
+    @Autowired
+    InterfaceToTipQaService interfaceToTipQaService;
     @Autowired
     ProcessAgentService processAgentService;
     @Autowired
@@ -53,7 +55,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
 
         // TODO check if this condition is still valid
-        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
+        if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
             //processAgentService.processAgentSchedule(request, agentInfo);
             //response = true;
 
@@ -76,81 +78,72 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         InterfaceAgentOptions agentOptions;
         agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
 
-        if ("Active".equals(status.getAgentStatus())) {
-            long l = agentInfo.getNextStartTime().getTime();
-            switch (agentOptions.scheduleType) {
-                case "Minutes":
-                    status.setNextStartTime(
-                            new Date(l + parseInt(agentOptions.scheduleInterval) * 60000)
-                    );
-                    break;
-                case "Daily":
-                    status.setNextStartTime(
-                            new Date(l + 1440 * 60000)
-                    );
-                    break;
-                case "Weekly":
-                    status.setNextStartTime(
-                            new Date(l + 10080 * 60000)
-                    );
-                    break;
-                default:
-                    break;
-            }
+        if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+            return false;
+        }
 
+        if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
+            status.setLastRunTime(new Date());
+            status.setNextStartTime(AgentUtil.calculateNextRunTime(null, agentOptions.scheduleType, agentOptions.scheduleInterval));
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
             agentStatusDAO.update(status);
         }
 
         Boolean response = false;
-        //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
 
-        switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
-            case BOM:
-                response = processAgentBom(agentInfo);
-                break;
-            case COMMODITY:
-                response = processAgentCommodity(agentInfo);
-                break;
-            case PROJECT:
-                response = processAgentProject(agentInfo);
-                break;
-            case CUSTOMER:
-                response = processAgentCustomer(agentInfo);
-                break;
-            case ITEM_MASTER:
-                response = processAgentItemMaster(agentInfo);
-                break;
-            case ROUTING:
-                response = processAgentRouting(agentInfo);
-                break;
-            case VENDOR:
-                response = processAgentVendor(agentInfo);
-                break;
+        try {
 
-            case WORK_ORDER:
-                response = processAgentWorkOrder(agentInfo);
-                break;
-            case ASL:
-                response = processAgentASL(agentInfo);
-                break;
-            case PO_LINE:
-                response = processAgentPoLine(agentInfo);
-                break;
-            case REPAIR_ORDER:
-                response = processAgentRepairOrder(agentInfo);
-                break;
-
-            default:
-                logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
-                break;
+            switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+                case BOM:
+                    response = processAgentBom(agentInfo);
+                    break;
+                case COMMODITY:
+                    response = processAgentCommodity(agentInfo);
+                    break;
+                case PROJECT:
+                    response = processAgentProject(agentInfo);
+                    break;
+                case CUSTOMER:
+                    response = processAgentCustomer(agentInfo);
+                    break;
+                case ITEM_MASTER:
+                    response = processAgentItemMaster(agentInfo);
+                    break;
+                case ROUTING:
+                    response = processAgentRouting(agentInfo);
+                    break;
+                case VENDOR:
+                    response = processAgentVendor(agentInfo);
+                    break;
+                case WORK_ORDER:
+                    response = processAgentWorkOrder(agentInfo);
+                    break;
+                case ASL:
+                    response = processAgentASL(agentInfo);
+                    break;
+                case PO_LINE:
+                    response = processAgentPoLine(agentInfo);
+                    break;
+                case REPAIR_ORDER:
+                    response = processAgentRepairOrder(agentInfo);
+                    break;
+                case RECEIVER:
+                    response = processAgentReceiver(agentInfo);
+                    break;
+                default:
+                    logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
+                    break;
         }
 
-        if ("Running".equals(status.getAgentStatus())) {
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
-            status.setLastRunTime(new Date());
-            agentStatusDAO.update(status);
+            response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
+
+        } finally {
+            if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+                agentStatusDAO.update(status);
+            }
         }
+
 
         return response;
     }
@@ -209,7 +202,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
         long logId = 0L;
         try {
             logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId);
+            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId, null);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentWorkOrder Exception: " + e.getMessage());
@@ -328,6 +321,21 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             logger.error(e.getMessage());
         }
 
+        return response;
+    }
+
+    private Boolean processAgentReceiver(AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            /* @TODO put the messages in language file */
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Receiver interface to staging");
+            response = interfaceOracleToTipQaDAO.processAgentReceiver(agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Receiver to staging");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentReceiver Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
         return response;
     }
 }
