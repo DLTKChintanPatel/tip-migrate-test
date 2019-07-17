@@ -1,4 +1,4 @@
-// LINT_TAG AB6A247B7FACD4CB40A9C0D78E58F335F81FD50DAC1389C7449460F5A531A03A
+// LINT_TAG AA08645FB5D49284C8BA859FE1CDA5BB58AEDD4F8EFE412188EF0A5A29355C99
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -665,7 +665,7 @@ public class CorrectiveActionService extends BaseDAO {
 
         //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
-        if(!request.getShowLine()) {
+        if(request.getShowLine() == null || !request.getShowLine()) {
             //Remove the Duplicates
             HashSet<Object> seen = new HashSet<>();
             caRecords.removeIf(e -> !seen.add(e.getCasn()));  
