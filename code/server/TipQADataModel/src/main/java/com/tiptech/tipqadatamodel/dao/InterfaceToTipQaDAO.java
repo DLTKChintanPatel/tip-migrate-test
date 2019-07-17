@@ -1,4 +1,4 @@
-// LINT_TAG 2DFC3DCC1B98FFF09B36ACBD97A520424CC100ABE0083245F4B0DC821C94EC0F
+// LINT_TAG A309708BB06D0BBEB61DBD37F16306537C1B8AC7239F11E8F512F16D6A7A56C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1558,7 +1558,7 @@ public class InterfaceToTipQaDAO {
             
             // Wo Operations
             if (agentOptions.activateWORouting == true) {
-                processSubAgentOperations(businessUnit, agentInfo, logId);
+                processSubAgentOperations(businessUnit, agentInfo, logId, logs);
             }
             
         } catch (Exception e) {
@@ -2596,17 +2596,16 @@ public class InterfaceToTipQaDAO {
         Boolean processRO = true;
         Boolean deleteRO = false;
         String[] propertiesToSkip = null;
-        
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing staging to tipqa");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
             for (StgRouting stgRouting : stgRoutingList) {
                 processRC = true;
                 processRO = true;
                 deleteRO = false;
 
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Routing record: " + stgRouting.getRouteCodeId()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getRouteCodeId(), logs);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit);
                 
@@ -2711,29 +2710,30 @@ public class InterfaceToTipQaDAO {
                     }
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing staging to tipqa");
+
             // Operations
-            processSubAgentOperations(businessUnit, agentInfo, logId);
-            
+            processSubAgentOperations(businessUnit, agentInfo, logId, logs);
+
+            response = true;
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
         }
         return response;
     }
     
-    private boolean processSubAgentOperations(String businessUnit, AgentInfoDTO agentInfo, long logId) throws SQLException, IOException {
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operations");
-        
+    private boolean processSubAgentOperations(String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException {
         String[] propertiesToSkip = null;
         boolean response = false;
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
             List<StgOperation> stgOperationList = stgOperationDAO.getOperationList(businessUnit);
             for (StgOperation stgOperation : stgOperationList) {
                 String errorMessage = null;
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationId());
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationId(), logs);
                 GOperation gOperation = stgOperationDAO.getGOperation( stgOperation.getOperationCode(), businessUnit);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
                 if ("A".equals(gOperation.getRStatus())) {
@@ -2798,12 +2798,11 @@ public class InterfaceToTipQaDAO {
                 }
                 response = true;
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operations");
-
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage());
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation Subagent", logs);
         }
         return response;
     }
