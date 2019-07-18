@@ -1,4 +1,4 @@
-// LINT_TAG BEDBCAD6A9FDB1F4939F82EC93D80D59317F81734FE173451406BE5D07BC1EB0
+// LINT_TAG D5A5669715892058DCAFA93195AC7BA954F025291FAC681CE8F3B4C415562FC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -440,8 +440,9 @@ public class InterfaceToTipQaDAO {
         srStatChange.setNewStatus("U");
         srStatChange.setSupplierStatus("U");
         srStatChange.setLoginid(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-        srStatChange.setSiteCode(sites.getSiteCode());
-        srStatChange.setCDatetime(new Date());
+        srStatChange.setVNumber(sites.getvNumber());
+        srStatChange.setCDatetime(dateUtils.getDateTime());
+        srStatChange.setBusinessUnit(sites.getBusinessUnit());;
         srStatChange.setCReason( newRecord ? "New Vendor / Site" : "'Vendor Address Change" );
         supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange);
     }
@@ -461,6 +462,9 @@ public class InterfaceToTipQaDAO {
         gHostVendorStatus.setVOverall3(gVendor.getVOverall3());
         gHostVendorStatus.setVOverall6(gVendor.getVOverall6());
         gHostVendorStatus.setVOverall12(gVendor.getVOverall12());
+        gHostVendorStatus.setBusinessUnit(gVendor.getBusinessUnit());
+        gHostVendorStatus.setCDatetime(dateUtils.getDateTime());
+        // transId is already in update method
 
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(gVendor.getBusinessUnit());
@@ -1971,7 +1975,7 @@ public class InterfaceToTipQaDAO {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "VendorSites record: " + stgSites.getvNumber(), logs);
 
-                    GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getHostSiteId(), true);
+                    GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getSiteCode(), false);
                     GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgSites.getvNumber());
 
                     String supStatus = gVendor.getVStatus();
