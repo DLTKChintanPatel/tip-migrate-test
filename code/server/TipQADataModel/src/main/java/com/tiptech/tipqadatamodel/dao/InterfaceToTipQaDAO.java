@@ -1,4 +1,4 @@
-// LINT_TAG D5A5669715892058DCAFA93195AC7BA954F025291FAC681CE8F3B4C415562FC6
+// LINT_TAG 5B46FAA006456C986B242F8F04196B5D97A50BDE12CA8284D9FE69DE773BFCA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -818,10 +818,13 @@ public class InterfaceToTipQaDAO {
                                        Map<String, String> missMatchProperties, String[] propertiesToSkip) throws IOException, SQLException {
         //Nothing to do for new record
         if (newRecord == true) {
-            logger.debug("Skipping overWriteSettings: Record is new");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
             return;
         }
         try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "InterfaceToTipQaDAO.applyOverwriteSettings Started");
             List<String> sourceObjectProperties = getObjectProperties(source);
             List<String> targetObjectProperties = getObjectProperties(target);
             List<String> mergedPropertiesToSkip = getMergedArrayList(propertiesToSkip);
@@ -866,23 +869,25 @@ public class InterfaceToTipQaDAO {
                 }
             }
 
+            /*missMatchProperties: Stg properties to base properties map*/
             if (missMatchProperties.isEmpty() == false) {
                 Map<String, String> mapTargetPropToDbCol = new HashMap<>();
                 for (String key: mapDbColToClassProp.keySet()) {
+                    /*recheck this code*/
                     mapTargetPropToDbCol.put(mapDbColToClassProp.get(key), key);
                 }
-                for (String key: missMatchProperties.keySet()) {
-                    String propName = missMatchProperties.get(key);
-                    Long allowType = getAllowType(overwriteSettings, propName);
-
+                for (String stgPropName: missMatchProperties.keySet()) {
+                    String basePropName = missMatchProperties.get(stgPropName);
+                    Long allowType = getAllowType(overwriteSettings, mapTargetPropToDbCol.get(basePropName));
+                    mergedPropertiesToSkip.add(stgPropName);
                     if (allowType == DO_NOT_ALLOW) {continue;}
 
                     if (allowType == ALLOW) {
-                        mapTargetPropToSetterMethod.get(propName).invoke(
-                                source, mapSourcePropToGetterMethod.get(key).invoke(source));
-                    } else if (allowType == ALLOW_EXCEPT_NULL && (mapSourcePropToGetterMethod.get(key).invoke(source) != null)) {
-                        mapTargetPropToSetterMethod.get(propName).invoke(
-                                source, mapSourcePropToGetterMethod.get(key).invoke(source));
+                        mapTargetPropToSetterMethod.get(basePropName).invoke(
+                                source, mapSourcePropToGetterMethod.get(stgPropName).invoke(source));
+                    } else if (allowType == ALLOW_EXCEPT_NULL && (mapSourcePropToGetterMethod.get(stgPropName).invoke(source) != null)) {
+                        mapTargetPropToSetterMethod.get(basePropName).invoke(
+                                source, mapSourcePropToGetterMethod.get(stgPropName).invoke(source));
 
                     }
                 }
@@ -892,6 +897,9 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());
+        } finally {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
         }
     }
 
@@ -928,7 +936,7 @@ public class InterfaceToTipQaDAO {
                     commodity.setHostMrpType(stgCommodity.getHostMrpType());
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
                     applyOverwriteSettings(logId, agentInfo, stgCommodity, commodity, newRecord,
-                            new HashMap<String, String>(), new String[1]);
+                            new HashMap<>(), new String[1]);
                     Boolean saveResult = false;
                     try {
                         saveResult = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
@@ -998,8 +1006,9 @@ public class InterfaceToTipQaDAO {
 
                     project.setAppliesToFracas("F");
                     project.setContractType(null);
-
-                    copyProperties(stgProject, project, getNullPropertyNames(stgProject));
+                    applyOverwriteSettings(logId, agentInfo, stgProject, project, newRecord,
+                            new HashMap<>(), getNullPropertyNames(stgProject));
+//                    copyProperties(stgProject, project, getNullPropertyNames(stgProject));
 
                     Boolean saveResult = false;
                     try {
@@ -1032,7 +1041,9 @@ public class InterfaceToTipQaDAO {
                     projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     projectTask.setDateModified(dateUtils.getDateTime());
 
-                    copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
+                    applyOverwriteSettings(logId, agentInfo, stgProject, projectTask, newRecord,
+                            new HashMap<>(), getNullPropertyNames(stgProject));
+//                    copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
 
                     Boolean saveResult = false;
                     try {
@@ -1094,7 +1105,9 @@ public class InterfaceToTipQaDAO {
                     
                     repairOrder.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     repairOrder.setDateModified(dateUtils.getDateTime());
-                    copyProperties(stgRepairOrder, repairOrder, getNullPropertyNames(stgRepairOrder));
+                    applyOverwriteSettings(logId, agentInfo, stgRepairOrder, repairOrder, newRecord,
+                            new HashMap<>(), getNullPropertyNames(stgRepairOrder));
+//                    copyProperties(stgRepairOrder, repairOrder, getNullPropertyNames(stgRepairOrder));
 
                     Boolean saveResult = false;
                     try {
@@ -1178,7 +1191,9 @@ public class InterfaceToTipQaDAO {
                                     .toArray(String[]::new);
                         }
 
-                        copyProperties(stgItemMaster, itemMaster, propertiesToSkip);
+                        applyOverwriteSettings(logId, agentInfo, stgItemMaster, itemMaster, newRecord,
+                                new HashMap<>(), propertiesToSkip);
+//                        copyProperties(stgItemMaster, itemMaster, propertiesToSkip);
 
 
                         try {
@@ -1290,8 +1305,10 @@ public class InterfaceToTipQaDAO {
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                     .toArray(String[]::new);
                     }
-                    
-                    copyProperties(stgWorkOrder, workOrder, propertiesToSkip);
+
+                    applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord,
+                            new HashMap<>(), propertiesToSkip);
+//                    copyProperties(stgWorkOrder, workOrder, propertiesToSkip);
                     
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
@@ -1629,7 +1646,9 @@ public class InterfaceToTipQaDAO {
                         snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
                     }
 
-                    copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
+                    applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
+                            new HashMap<>(), propertiesToSkip);
+//                    copyProperties(stgBomUpper, snBomUpper, propertiesToSkip);
                     snBomUpper.setRStatus("P");
                     try {
                         response = itemDAO.saveOrUpdate(snBomUpper);
@@ -1938,7 +1957,9 @@ public class InterfaceToTipQaDAO {
                         gVendor.setHostOrganization(stgVendor.getHostOrganization());
 
 
-                        copyProperties(stgVendor, gVendor, propertiesToSkip);
+                        applyOverwriteSettings(logId, agentInfo, stgVendor, gVendor, newRecord,
+                                new HashMap<>(), propertiesToSkip);
+//                        copyProperties(stgVendor, gVendor, propertiesToSkip);
 
                         Boolean saveResult = false;
                         String errorMessage = null;
@@ -2036,7 +2057,9 @@ public class InterfaceToTipQaDAO {
                             propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                     .toArray(String[]::new);
                         }
-                        copyProperties(stgSites, vendorSites, propertiesToSkip);
+                        applyOverwriteSettings(logId, agentInfo, stgSites, vendorSites, newRecord,
+                                new HashMap<>(), propertiesToSkip);
+//                        copyProperties(stgSites, vendorSites, propertiesToSkip);
                         Boolean saveResult = false;
                         try {
                             saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
@@ -2153,7 +2176,9 @@ public class InterfaceToTipQaDAO {
                             srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
                         } else {
                             //old
-                            copyProperties(asl, b);
+                            applyOverwriteSettings(logId, agentInfo, asl, b, false,
+                                    new HashMap<>(), new String[1]);
+//                            copyProperties(asl, b);
                             b.setCommRefNum(asl.getCommodityCode());
                             b.setSupplierStatus("U");
                             b.setWhoModified("SYSTEM");
@@ -2173,7 +2198,9 @@ public class InterfaceToTipQaDAO {
                             srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
                         } else {
                             //old
-                            copyProperties(asl, b);
+                            applyOverwriteSettings(logId, agentInfo, asl, b, false,
+                                    new HashMap<>(), new String[1]);
+//                            copyProperties(asl, b);
                             b.setSupplierStatus("U");
                             b.setWhoModified("SYSTEM");
                             b.setDateModified(new Date());
@@ -2309,7 +2336,9 @@ public class InterfaceToTipQaDAO {
                                 .toArray(String[]::new);
                     }
 
-                    copyProperties(stgCustomer, gCustomer, propertiesToSkip);
+                    applyOverwriteSettings(logId, agentInfo, stgCustomer, gCustomer, newRecord,
+                            new HashMap<>(), propertiesToSkip);
+//                    copyProperties(stgCustomer, gCustomer, propertiesToSkip);
 
                     Boolean saveResult = true;
                     try {
@@ -2473,7 +2502,9 @@ public class InterfaceToTipQaDAO {
                         } else {
                             gClauseCode.setAttachmentGrp(0);
                         }
-                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
+                        applyOverwriteSettings(logId, agentInfo, stgClauseCode, gClauseCode, newRecord,
+                                new HashMap<>(), getNullPropertyNames(stgClauseCode));
+//                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
                         Boolean saveResult = true;
                         try {
                             gClauseCodeDAO.updateSaveClauseCode(gClauseCode, newRecord);
@@ -2674,7 +2705,9 @@ public class InterfaceToTipQaDAO {
                                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                                         .toArray(String[]::new);
 
-                                copyProperties(stgRouting, gRouting, propertiesToSkip);
+                                applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
+                                        new HashMap<>(), propertiesToSkip);
+//                                copyProperties(stgRouting, gRouting, propertiesToSkip);
                                 
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
                             }
@@ -2806,7 +2839,9 @@ public class InterfaceToTipQaDAO {
                                 .toArray(String[]::new);
                     }
 
-                    copyProperties(stgOperation, gOperation, propertiesToSkip);
+                    applyOverwriteSettings(logId, agentInfo, stgOperation, gOperation, newRecord,
+                            new HashMap<>(), propertiesToSkip);
+//                    copyProperties(stgOperation, gOperation, propertiesToSkip);
 
                         Boolean saveResult = true;
                         try {
@@ -2939,7 +2974,9 @@ public class InterfaceToTipQaDAO {
                     propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
                             .toArray(String[]::new);
                 }
-                copyProperties(stgLocationCode, gLocationCodes, propertiesToSkip);
+                applyOverwriteSettings(logId, agentInfo, stgLocationCode, gLocationCodes, newRecord,
+                        new HashMap<>(), propertiesToSkip);
+//                copyProperties(stgLocationCode, gLocationCodes, propertiesToSkip);
                 gLocationCodes.setLocateCode(stgLocationCode.getLocationCode());
                 if(!Objects.isNull(stgLocationCode.getLocationCodeDesc())) {
                     gLocationCodes.setLocateCodeDesc(stgLocationCode.getLocationCodeDesc());
@@ -3290,7 +3327,9 @@ public class InterfaceToTipQaDAO {
                 riRecord.setInspRequired(stgReceiver.getInspRequired());
                 riRecord.setReceiverNum(stgReceiver.getReceiverNum());
 
-                copyProperties(stgReceiver, riRecord, getNullPropertyNames(stgReceiver));
+                applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord,
+                        new HashMap<>(), getNullPropertyNames(stgReceiver));
+//                copyProperties(stgReceiver, riRecord, getNullPropertyNames(stgReceiver));
 
                 Boolean saveResult = true;
                 try {
