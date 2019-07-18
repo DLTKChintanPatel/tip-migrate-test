@@ -1,4 +1,4 @@
-// LINT_TAG 7728478783244ED46BC93324EEB0DB1785B3E7A5E0D96D5811A4E2B52148F457
+// LINT_TAG 4F7870EF3E27A71380A7E78D329AE1B40ED4792B4992EBB481935E3C2CCE2778
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,11 +81,7 @@ public class EmailService {
         AcIds loginRecord;
         List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
         // key functionality from TSharedData.RecordEmailInfo that was missed.. 
-        //  Don't send emails to ourselves, we already know we processed the record
-        if (whoResp.equals(loginId)  && !"SPC".equalsIgnoreCase(module)) {
-            return;
-        }
-            
+                  
         if (!isApprovalGroup(whoResp)) {
             loginRecord = getLoginInfo(whoResp, module);
             
@@ -229,11 +225,14 @@ public class EmailService {
         
         
         if (canSendPrimaryEmail || canSendCCEmail) {
-            writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+            //  Don't send emails to ourselves, we already know we processed the record
+            if (!whoResp.equals(loginId) || "SPC".equalsIgnoreCase(module)) {   //NOPMD
+                writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+            }
         }
         
         for(String recipient : extraRecipients) {
-            writeEmailRecord(session, recipient, "U", module, messageText, recipient, "", businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+            writeEmailRecord(session, recipient, "U", module, messageText, recipient, "", businessUnit, "", docSn, mtsn, true, "", null, false, null, null);
         }
     }
     

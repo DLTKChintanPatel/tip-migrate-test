@@ -1,4 +1,4 @@
-// LINT_TAG 61DE3CB102FB149F673DBEFDD9AF2CB8272E2A8B3DD8A5F269337C851E74C32E
+// LINT_TAG 2EFE58F07C0AA32429A5877652E24BF5E8556FC747807056CBD5C096D47DC216
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
-import static java.util.Collections.list;
 import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -18,7 +17,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Session;
-import static org.hibernate.annotations.common.util.StringHelper.root;
 import org.springframework.stereotype.Repository;
 
 /**
