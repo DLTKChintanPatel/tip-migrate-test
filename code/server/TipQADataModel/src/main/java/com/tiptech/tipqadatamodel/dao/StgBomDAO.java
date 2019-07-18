@@ -1,4 +1,4 @@
-// LINT_TAG 6900B63D1708913506AD2ABEF5DB3941B2D93A727CBD362A820310C560E04F11
+// LINT_TAG 8C82427AF11268747619EF58A6710F8E3C174F0FFDA4729C3AEA393869B9947D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,10 +65,9 @@ public class StgBomDAO {
         return response;
     }
 
-    public Boolean saveBomUpper(StgBomUpper bomUpper, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
+    public Boolean saveBomUpper(StgBomUpper bomUpper, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        
-        
+
         Session session = sessionFactory.openSession();
         try {
             validateBomUpper(bomUpper, logId, agentInfo, logs);
@@ -76,25 +75,23 @@ public class StgBomDAO {
 
                 if (isNewRecord) {
                     session.save(bomUpper);
-                }
-                else{
+                } else {
                     session.update(bomUpper);
                 }
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved bomUpper: " + bomUpper.getUlPartNumber(), logs);
 
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), 
-                        "Saved bomUpper: " + bomUpper.getUlPartNumber()));
             }
             response = true;
-        } 
-        catch (Exception e) {
+        } catch (Exception e) {
             bomUpper.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(), 
-                    "Saved bomUpper: " + bomUpper.getUlPartNumber() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved bomUpper: " + bomUpper.getUlPartNumber() + "; Exception: " + e.getMessage(), logs);
             throw e;
         } finally {
             session.close();
         }
-        
+
         return response;
     }
 
@@ -141,13 +138,15 @@ public class StgBomDAO {
                 else{
                     session.update(bomLower);
                 }
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Saved bomLower: " + bomLower.getLlPartNumber()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
             }
             response = true;
         }
         catch (Exception e) {
             bomLower.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(), "Saved bomLower: " + bomLower.getLlPartNumber() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved bomLower: " + bomLower.getLlPartNumber() + "; Exception: " + e.getMessage(), logs);
            
             throw e;
         } finally {
