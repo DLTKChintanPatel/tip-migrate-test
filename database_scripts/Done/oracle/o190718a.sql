@@ -18,5 +18,7 @@ create table MATERIAL_EXPIR_SUP_OVERRIDE (
   WHO_APPROVED varchar2(8 char) not null,
   DATE_APPROVED date not null,
   BUSINESS_UNIT varchar2(3 char) not null,
-  OVERRIDDEN_FOR varchar2(8 char),
+  OVERRIDDEN_FOR varchar2(8 char)
 );
+
+Insert Into SQL_UPDATE values ('o190718a', '7.10.10', SYSDATE, SYSDATE);
