@@ -1,4 +1,4 @@
-// LINT_TAG 9F5ECBCF855EF430A2B7FFB773C4C31FBA85D3462764AF585F4EC69A98CC08F4
+// LINT_TAG 1D81729CBB8D3FAD66805B5DC948577B54A557D82405A8AD16615A238B982594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2485,8 +2485,8 @@ public class InterfaceOracleToTipQaDAO {
     public Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 //            if (agentOptions.custSitePhoneType.isEmpty()) {
@@ -2543,7 +2543,8 @@ public class InterfaceOracleToTipQaDAO {
 
                     List<Object[]> hostCustomer = query.list();
                     for (Object[] queryResult : hostCustomer) {
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Customer record: " + queryResult[1]));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Customer record: " + queryResult[1], logs);
                         hostRecordDate = (Date) queryResult[6];
 
                         StgCustomer stgCustomer = new StgCustomer();
@@ -2564,17 +2565,17 @@ public class InterfaceOracleToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customers");
 
             // CUSTOMER SITES
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites");
-            logs = new ArrayList<>();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
             lastRan = hostDateObj.getDateModified();
@@ -2602,7 +2603,7 @@ public class InterfaceOracleToTipQaDAO {
                     currentDate = lastRan;
                     List<Object[]> hostCustomerSites = query.list();
                     for (Object[] queryResult : hostCustomerSites) {
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Customer Sites record: " + queryResult[2]));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2], logs);
 
                         hostRecordDate = (Date) queryResult[20];
 
@@ -2635,17 +2636,19 @@ public class InterfaceOracleToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
                 } finally {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites", logs);
+
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites");
 
             // CUSTOMER SITE CONTACTS
-            logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract", logs);
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE_CONTACT");
             lastRan = hostDateObj.getDateModified();
@@ -2694,7 +2697,10 @@ public class InterfaceOracleToTipQaDAO {
                         stgCustomerSiteContacts.setLastName((String) queryResult[8]);
                         stgCustomerSiteContacts.setFirstName((String) queryResult[9]);
                         stgCustomerSiteContacts.setEmailAddress((String) queryResult[10]);
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() + " Host Contract: " + stgCustomerSiteContacts.getHostContactId()));
+
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() +
+                                        " Host Contract: " + stgCustomerSiteContacts.getHostContactId(), logs);
 
                         if (viewPhoneType.equals(agentOptions.custSiteContactPhoneType)) {
                             stgCustomerSiteContacts.setPhoneNumber((String) queryResult[11]);
@@ -2707,16 +2713,23 @@ public class InterfaceOracleToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
                 } finally {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contact", logs);
+
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contacts");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCustomerSite Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Completed Customer");
         }
         return response;
     }
