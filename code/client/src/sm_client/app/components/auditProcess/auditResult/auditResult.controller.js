@@ -1,4 +1,4 @@
-// LINT_TAG 8268BA0043C4C31B94D8E6BB60CC5E882BDB1EA42E55494FF13317E10EC872A3
+// LINT_TAG E66E7697FCB5791E6CCA4F6FD63D1F0E2F5A366ABF36A17FCFEAE58D1D743946
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -502,11 +502,17 @@ class AuditResultController extends AuditProcessController {
     }
 
     drilldownStandaloneRevisedBy() {
-        this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownCompletedBy() {
-        this.viewInfoDrilldown(this.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     saveCriteriaRow(modifiedData, rowData, key) {
@@ -1953,18 +1959,21 @@ class AuditResultController extends AuditProcessController {
     }
 
     reassignAmPrompt() {
-        if ( !this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0 ) {
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMess').modal('show');
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            if ( !this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0 ) {
+                if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.uiDataSource.auditType, this, "AM");
+                }
             } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.uiDataSource.auditType, this, "AM");
+                this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+                angular.element('#warningMess').modal('show');
             }
-        } else {
-            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
-            angular.element('#warningMess').modal('show');
-        }
+        }, 0);
     }
 
     reassignAm(toWho) {
@@ -2011,13 +2020,16 @@ class AuditResultController extends AuditProcessController {
     }
 
     drilldownRevisedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let datagrid = getGridInstance(this.gridContainer);
+            let key = datagrid.getKeyByRowIndex(index);
+            if (key) {
+                datagrid.byKey(key).then(data => {
+                    this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                });
+            }
+        }, 0);
     }
 
     canMarkApproved() {

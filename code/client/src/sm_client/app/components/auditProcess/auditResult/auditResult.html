@@ -275,7 +275,7 @@
 </div>
 
 <!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform>
 
 <!-- Unsaved Data Warning -->
 <div class="modal" id="unsavedDataWarning" tabindex="-1" role="dialog" data-backdrop="static">
@@ -293,6 +293,6 @@
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 <!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>

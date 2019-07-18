@@ -1,4 +1,4 @@
-// LINT_TAG 2EB81F7C7366D6A618A226A94478F86BB28215DA866A98E45CE5D4301589738E
+// LINT_TAG 7A80D85AB9ABF409579D8B53EA4BF88FCC1327A79E01314D0971BB549204AE39
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -16,6 +16,7 @@ class AuditProcessController extends ComponentController {
         this.dataService = dataService;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
@@ -56,7 +57,10 @@ class AuditProcessController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     setHeaderInfo(rowData, thisScope) {
@@ -727,10 +731,13 @@ class AuditProcessController extends ComponentController {
 
     /**Called when user click on Add Data segment from AM Type setup */
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "AM"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {
+                "appliesTo": "AM"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     /**Called when user click on Ok button in data segment find form*/
