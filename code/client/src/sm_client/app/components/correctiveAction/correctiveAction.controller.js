@@ -1,4 +1,4 @@
-// LINT_TAG C9F79FACDFAD73E376EB041A176AC003673C256FCA8F7BAC9C6409D564E4EDF7
+// LINT_TAG A9F00AFA213ADDF8D85BA07880185BEC49E2CBD85C121778EFC4F733C3D730D5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1691,7 +1691,7 @@ class CorrectiveActionController extends ComponentController {
                     this.displayErrorMessage( this.warningMessage );
                 } else {
                     if ( data.customElementsData ) {
-                        this.assignCustomDataToElement( data.customElementsData );
+                        this.assignCustomDataToElement( data.customElementsData, false, caLetter );
                     }
                 }
             } );
@@ -1739,10 +1739,13 @@ class CorrectiveActionController extends ComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb, validationOnly ) {
+    assignCustomDataToElement ( dataFromDb, validationOnly, caLetter ) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
+                if ( caLetter && caLetter != dataFromDb[i].caLetter ) {
+                    continue;
+                }
                 for ( let key in this.lookUpUIElementById ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
                         switch ( this.lookUpUIElementById[key].elementType ) {
