@@ -1,4 +1,4 @@
-// LINT_TAG 7AB07DEDE0E2162F05EE6346870D21306255A60CB0F9548DCB248A4E33A20B3C
+// LINT_TAG FC3677C7B92E685ED9A318A691BAE53EBD1B29F94948B66A8A1097D4F2A8FB2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -194,7 +194,7 @@ class AmTypeController extends ComponentController {
             "vupdateResults":            'M',
             "lockFactoryFld":            'F',
             "lockProjectFld":            'F',
-            "resetEscIfReassign":        'F',
+            "resetEscIfReassign":        'T',
             "allowCompleteWithoutCa":    'N',
             "attachmentGrp":             0,
             "typeCostPopup":             'N',
@@ -206,8 +206,8 @@ class AmTypeController extends ComponentController {
             "clearProject":              'F',
             "clearLocation":             'F',
             "clearFactory":              'F',
-            "programValidate":           'F',
-            "customerValidate":          'F',
+            "programValidate":           'O',
+            "customerValidate":          'O',
             "lockSiteCode":              'F',
             "clearSiteCode":             'F',
             "reqSupSiteCode":            'F',
@@ -217,8 +217,16 @@ class AmTypeController extends ComponentController {
             "showAuditScoring":          'O',
             "activateScheduleComments":  'F',
             "reqApprovalBeforeComplete": 'F',
-            "fracasValidate":            'F',
-            "siteCodeValidate":          'F',
+            "fracasValidate":            'O',
+            "siteCodeValidate":          'O',
+            "locationValidate":          'O',
+            "supplierValidate":          'O',
+            "projectValidate":           'O',
+            "processValidate":           'O',
+            "factoryValidate":           'O',
+            "commodityValidate":         'O',
+            "partgroupValidate":         'O',
+            "pnValidate":                'O',
             "showTabProcessCode":        'T',
             "showTabCommCode":           'T',
             "showTabPartGroup":          'T',

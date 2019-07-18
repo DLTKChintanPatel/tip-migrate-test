@@ -722,15 +722,24 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownRcaPerformedBy () {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownPcaPerformedBy () {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     loadCaData () {
@@ -993,7 +1002,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "mtsn":         this.caLineItem.causeMtsn,
             "businessUnit": this.userData.businessUnit
         };
-
         if ( causeMemoReqDto.mtsn != null && causeMemoReqDto.mtsn != 0 ) {
             let causeMemoText = this.domain.getMemoText( causeMemoReqDto.mtsn );
 
@@ -1002,8 +1010,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
                     .then( data => {
+                        if (causeMemoReqDto.mtsn == this.caLineItem.causeMtsn) { //Update only if that was last requested
                         this.caLineItem.causeDescription = data.text;
                         this.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1016,7 +1026,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "mtsn":         this.caLineItem.correctMtsn,
             "businessUnit": this.userData.businessUnit
         };
-
         if ( correctMemoReqDto.mtsn != null && correctMemoReqDto.mtsn != 0 ) {
             let correctMemoText = this.domain.getMemoText( correctMemoReqDto.mtsn );
 
@@ -1025,8 +1034,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( correctMemoReqDto )
                     .then( data => {
+                        if (correctMemoReqDto.mtsn == this.caLineItem.correctMtsn) { //Update only if that was last requested
                         this.caLineItem.correctiveActionDescription = data.text;
                         this.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1048,8 +1059,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( preventMemoReqDto )
                     .then( data => {
+                        if (preventMemoReqDto.mtsn == this.caLineItem.preventMtsn) { //Update only if that was last requested
                         this.caLineItem.preventiveActionDescription = data.text;
                         this.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1378,8 +1391,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }
             } else {
                 if ( data.isCreateApprovalGroup ) {
+                    this.findFormLoaded.reassign = true;
+                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                     openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+                    }, 0);
                 } else {
                     this.caData.caResults = data.caRecord;
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;

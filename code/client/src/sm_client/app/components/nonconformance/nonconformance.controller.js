@@ -24,6 +24,7 @@ class NonconformanceController extends ComponentController {
         this.$compile = $compile;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -738,38 +739,40 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "businessUnit":  ncRecord.businessUnit,
-                "manufacturer":  ncRecord.manufacturer,
-                "ncContract":    ncRecord.ncContract,
-                "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode": ncRecord.ncFactoryCode,
-                "ncLn":          ncRecord.ncLn,
-                "ncLocation":    ncRecord.ncLocation,
-                "ncLotQty":      ncRecord.ncLotQty,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncPnRev":       ncRecord.ncPnRev,
-                "ncPo":          ncRecord.ncPo,
-                "ncProject":     ncRecord.ncProject,
-                "ncQtyNc":       ncRecord.ncQtyNc,
-                "ncRev":         ncRecord.ncRev,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "ncType":        ncRecord.ncType,
-                "ncTypeRev":     ncRecord.ncTypeRev,
-                "ncWhoResp":     ncRecord.ncWhoResp,
-                "operationCode": ncRecord.operationCode,
-                "stepOrder":     ncRecord.stepOrder,
-                "stepOrderSub":  ncRecord.stepOrderSub,
-                "workCenter":    ncRecord.workCenter,
-                "workOrder":     ncRecord.workOrder,
-                "ncsn":          ncRecord.ncsn,
-                "releaseNum":    ncRecord.releaseNum,
-                "siteCode":      ncRecord.siteCode,
-                "ncCommodity":   ncRecord.ncCommodity,
-                "isNcViewOnly":  false
+                "businessUnit":   ncRecord.businessUnit,
+                "manufacturer":   ncRecord.manufacturer,
+                "ncContract":     ncRecord.ncContract,
+                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode":  ncRecord.ncFactoryCode,
+                "ncLn":           ncRecord.ncLn,
+                "ncLocation":     ncRecord.ncLocation,
+                "ncLotQty":       ncRecord.ncLotQty,
+                "ncNumber":       ncRecord.ncnumber,
+                "ncPartNumber":   ncRecord.ncPn,
+                "ncPnRev":        ncRecord.ncPnRev,
+                "ncPo":           ncRecord.ncPo,
+                "ncProject":      ncRecord.ncProject,
+                "ncQtyNc":        ncRecord.ncQtyNc,
+                "ncRev":          ncRecord.ncRev,
+                "ncStatus":       ncRecord.ncStatus,
+                "ncSummary":      ncRecord.ncSummary,
+                "ncSupplier":     ncRecord.ncSupplier,
+                "ncType":         ncRecord.ncType,
+                "ncTypeRev":      ncRecord.ncTypeRev,
+                "ncWhoResp":      ncRecord.ncWhoResp,
+                "operationCode":  ncRecord.operationCode,
+                "stepOrder":      ncRecord.stepOrder,
+                "stepOrderSub":   ncRecord.stepOrderSub,
+                "workCenter":     ncRecord.workCenter,
+                "workOrder":      ncRecord.workOrder,
+                "ncsn":           ncRecord.ncsn,
+                "releaseNum":     ncRecord.releaseNum,
+                "siteCode":       ncRecord.siteCode,
+                "ncCommodity":    ncRecord.ncCommodity,
+                "isNcViewOnly":   false,
+                "workCenterDesc": ncRecord.workCenterDesc,
+                "ncInspector":    ncRecord.ncInspector
             };
             let ncList = this.domain.getNcList();
             let index = ncList.indexOf(this.domain.getSelectedListRow());
@@ -786,38 +789,40 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "businessUnit":  ncRecord.businessUnit,
-                "manufacturer":  ncRecord.manufacturer,
-                "ncContract":    ncRecord.ncContract,
-                "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode": ncRecord.ncFactoryCode,
-                "ncLn":          ncRecord.ncLn,
-                "ncLocation":    ncRecord.ncLocation,
-                "ncLotQty":      ncRecord.ncLotQty,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncPnRev":       ncRecord.ncPnRev,
-                "ncPo":          ncRecord.ncPo,
-                "ncProject":     ncRecord.ncProject,
-                "ncQtyNc":       ncRecord.ncQtyNc,
-                "ncRev":         ncRecord.ncRev,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "ncType":        ncRecord.ncType,
-                "ncTypeRev":     ncRecord.ncTypeRev,
-                "ncWhoResp":     ncRecord.ncWhoResp,
-                "operationCode": ncRecord.operationCode,
-                "stepOrder":     ncRecord.stepOrder,
-                "stepOrderSub":  ncRecord.stepOrderSub,
-                "workCenter":    ncRecord.workCenter,
-                "workOrder":     ncRecord.workOrder,
-                "ncsn":          ncRecord.ncsn,
-                "releaseNum":    ncRecord.releaseNum,
-                "siteCode":      ncRecord.siteCode,
-                "ncCommodity":   ncRecord.ncCommodity,
-                "isNcViewOnly":  false
+                "businessUnit":   ncRecord.businessUnit,
+                "manufacturer":   ncRecord.manufacturer,
+                "ncContract":     ncRecord.ncContract,
+                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode":  ncRecord.ncFactoryCode,
+                "ncLn":           ncRecord.ncLn,
+                "ncLocation":     ncRecord.ncLocation,
+                "ncLotQty":       ncRecord.ncLotQty,
+                "ncNumber":       ncRecord.ncnumber,
+                "ncPartNumber":   ncRecord.ncPn,
+                "ncPnRev":        ncRecord.ncPnRev,
+                "ncPo":           ncRecord.ncPo,
+                "ncProject":      ncRecord.ncProject,
+                "ncQtyNc":        ncRecord.ncQtyNc,
+                "ncRev":          ncRecord.ncRev,
+                "ncStatus":       ncRecord.ncStatus,
+                "ncSummary":      ncRecord.ncSummary,
+                "ncSupplier":     ncRecord.ncSupplier,
+                "ncType":         ncRecord.ncType,
+                "ncTypeRev":      ncRecord.ncTypeRev,
+                "ncWhoResp":      ncRecord.ncWhoResp,
+                "operationCode":  ncRecord.operationCode,
+                "stepOrder":      ncRecord.stepOrder,
+                "stepOrderSub":   ncRecord.stepOrderSub,
+                "workCenter":     ncRecord.workCenter,
+                "workOrder":      ncRecord.workOrder,
+                "ncsn":           ncRecord.ncsn,
+                "releaseNum":     ncRecord.releaseNum,
+                "siteCode":       ncRecord.siteCode,
+                "ncCommodity":    ncRecord.ncCommodity,
+                "isNcViewOnly":   false,
+                "workCenterDesc": ncRecord.workCenterDesc,
+                "ncInspector":    ncRecord.ncInspector
             };
             let ncList = this.domain.getNcList();
             ncList.push(row);
@@ -988,8 +993,11 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.ncType, this, "NC");
+                }, 0);
             }
         }
     }
@@ -2195,27 +2203,39 @@ class NonconformanceController extends ComponentController {
     }
 
     drilldownAssignedTo() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownRevisedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     openLoginIdFindForm(rowIndex) {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
+            this.findFormLoaded.loginId = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.loginIdRowIndex = rowIndex;
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
+            }, 0);
         }
     }
 
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         let findFormParams = {
             "appliesTo": "NC"
         };
         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {
@@ -2450,13 +2470,17 @@ class NonconformanceController extends ComponentController {
                                     if (validationOnly) {
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
+                                        this.customElementMemoUpdating = true;
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                             customElementData[dataFromDb[i].elementId] = data.text;
                                             this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                            this.customElementMemoUpdating = true;
                                         });
+                                        this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }
                                 } else {
                                     customElementData[dataFromDb[i].elementId] = "";
+                                    this.lookUpUIElementById[key].memoTextOriginal = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
@@ -2649,7 +2673,7 @@ class NonconformanceController extends ComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal && !this.customElementMemoUpdating && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
@@ -2809,7 +2833,10 @@ class NonconformanceController extends ComponentController {
             params.allowLetterSelect = false;
             params.defaultLine = this.domain.ncData.nclines[0];
         }
+        this.findFormLoaded.linkedCaCreation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         openLinkedCaCreationPrompt( this, params);
+        }, 0);
     }
 
     allowCopyToClipboard() {

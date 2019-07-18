@@ -1,4 +1,4 @@
-// LINT_TAG 3E5BD7437E5812F1AD0A05C20F12AD46795141573EE7B06F12B2EE7EBF5E1EC4
+// LINT_TAG 56B6AC543194F2110A1600A468270303308DF2D764C39B86A4E13FE8E5707CE7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -50,7 +50,7 @@ class AuditObjectiveCommentsController extends ComponentController {
             if (self.domain.recordChanged) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                angular.element('#aocSaveWarningModal').modal('show');
             }
         });
     }
@@ -108,7 +108,7 @@ class AuditObjectiveCommentsController extends ComponentController {
     }
 
     addObjectiveComment() {
-        let params = {}
+        let params = {};
         params.isNew = true;
         this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform', params, { "reload": 'app.auditobjectivecomments.auditobjectivecommentsform' });
         this.relationScope.$broadcast('AOC_RECORD_CREATE');

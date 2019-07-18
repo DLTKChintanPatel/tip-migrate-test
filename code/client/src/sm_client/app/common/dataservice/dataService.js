@@ -4214,12 +4214,12 @@ class DataService {
         let key = JSON.stringify(params);
         if (this.customElementIdCache[key]) {
             return new Promise((resolve, reject) => {
-                resolve(this.customElementIdCache[key]);
+                resolve(angular.copy(this.customElementIdCache[key]));
             });
         } else {
             return this.doPut('dataCapture/getAllElements', params).then(result => {
                 if (!result.data.message) {
-                    this.customElementIdCache[key] = result;
+                    this.customElementIdCache[key] = angular.copy(result);
                 }
                 return result;
             });

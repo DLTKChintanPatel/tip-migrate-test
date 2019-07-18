@@ -297,7 +297,10 @@ class NcApprovalsController extends NonconformanceController {
     }
     addRequirement () {
         this.addApprovalGrp = true;
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+        }, 0);
     }
 
     saveCommentAttachments ( attachmentGrp ) {
@@ -1039,7 +1042,10 @@ class NcApprovalsController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

@@ -257,8 +257,11 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     addRequirement () {
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.addApprovalGrp = true;
         openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+        }, 0);
     }
 
     createCAApprovalGroup ( newWhoResp ) {
@@ -859,7 +862,10 @@ class CaApprovalsController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

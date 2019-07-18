@@ -588,6 +588,7 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     updateMemoText ( rowData ) {
+        if ( !(rowData.isTaskPlanTextRevised == 'T') ) {
         let taskPlanTextReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
@@ -605,7 +606,10 @@ class NcTaskPlanController extends NonconformanceController {
         } else {
             this.taskPlanText = '';
         }
-
+        } else {
+            this.taskPlanText = rowData.taskPlanText;
+        }
+        if (!(rowData.isResultTextRevised == 'T')) {
         let resultTextReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
@@ -622,6 +626,9 @@ class NcTaskPlanController extends NonconformanceController {
                 } );
         } else {
             this.resultsText = '';
+        }
+        } else {
+            this.resultsText = rowData.resultsText;
         }
 
         // let row = this.getSelectedRow();
@@ -1310,11 +1317,14 @@ class NcTaskPlanController extends NonconformanceController {
         openZoomMemoForm( this );
     }
     openLoginIdFindForm (rowIndex) {
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
         let tpsn = datagrid.getKeyByRowIndex(rowIndex);
         this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK (rows) {
