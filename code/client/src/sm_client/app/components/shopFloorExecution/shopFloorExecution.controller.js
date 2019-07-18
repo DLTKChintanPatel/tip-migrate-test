@@ -1,4 +1,4 @@
-// LINT_TAG 13B33825CA5FC77721B794B3E2DD9B2C64C79125A11E61489DF47614FF3098B4
+// LINT_TAG C11BD06B1257485765FA938E714C4E872A34794D3CE084923ABD9C5D9D7F170
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5485,6 +5485,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.tccData.dateCode = '';
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
+        if (this.snSetup && this.snSetup.operationValidate == 'V') {
+            this.lookUpUIElementById.tccOperationCode.isRequired = true;
+        }
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
         } else {
@@ -5654,7 +5657,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.failedSerialList = [];
             if ( data.message ) {
                 if ( data.message == "INVALID_OPERATION_CODE" ) {
-                    if ( self.snSetup.operationValidate === 'V' /* || self.snSetup.operationValidate === 'N' */ ) {
+                    if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
                         self.validationWarningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
                         self.tccData.operationCode = "";
                         self.operationCodeField = true;
@@ -5789,7 +5792,7 @@ class ShopFloorExecutionController extends ComponentController {
     getTccTop () {
         let tccTopView = [
             {
-                "id":               "operationCode",
+                "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "OPERATION_CODE",
                 "isVisible":        true,
