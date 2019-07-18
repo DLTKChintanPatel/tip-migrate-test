@@ -1,4 +1,4 @@
-// LINT_TAG EBD619323405984D5F7A1F0DB107000D2E64FD0BFE80C1455403F4864729815B
+// LINT_TAG 5D7DE15407933DF1C7B742FEF8758268736D513932B05FC43DE147357C3D0E1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -552,6 +552,8 @@ public class InterfaceDAO {
                 return GCommCode.class;
             case "Customer":
                 return GCustomer.class;
+            case "Project":
+
             case "Contract":
                 return GProject.class;
             case "ItemMaster":
