@@ -1,4 +1,4 @@
-// LINT_TAG 662F257ACDE7D59C59D136654936D62737C2B6E96AA608D8A67D69A1F79BC661
+// LINT_TAG 738323E44FF7943E5B73970E6BD9F4A308B781B1D5FAF34CACC33430D157DDE5
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -752,7 +752,7 @@ class TraceableResultController extends RIResultController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder =  this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : 'N/A';
         this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
-        // this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        this.tccData.partRevision = this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When only one row is selected
         if ( selectedRows.length == 1 && selectedRows[0].beginningSn ) {
@@ -774,6 +774,7 @@ class TraceableResultController extends RIResultController {
         this.tccData.dateCode = '';
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
+        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
@@ -818,7 +819,7 @@ class TraceableResultController extends RIResultController {
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev );
+                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1%", this.configurationPartRev );
                     angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
@@ -892,29 +893,29 @@ class TraceableResultController extends RIResultController {
     }
 
     createTCConfig () {
-        if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
-            let params = {
-                "workOrder":    this.tccData.workOrder,
-                "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.tccData.partNumber
-            };
-            this.traceableResultService.getTraceableBOMUpper( params ).then ( ( data ) => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    if ( data.snBOMUpperList.length > 0 ) {
-                        this.snBOMUpperList = data.snBOMUpperList;
-                        this.bomPartRevExits = true;
-                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    } else {
-                        this.createConfig();
-                    }
-                }
-            } );
-        } else {
-            this.createConfig();
-        }
+        // if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
+        //     let params = {
+        //         "workOrder":    this.tccData.workOrder,
+        //         "businessUnit": this.userData.businessUnit,
+        //         "partNumber":   this.tccData.partNumber
+        //     };
+        //     this.traceableResultService.getTraceableBOMUpper( params ).then ( ( data ) => {
+        //         if ( data.message ) {
+        //             this.warningMessage = data.message;
+        //             angular.element( '#warningMess' ).modal( 'show' );
+        //         } else {
+        //             if ( data.snBOMUpperList.length > 0 ) {
+        //                 this.snBOMUpperList = data.snBOMUpperList;
+        //                 this.bomPartRevExits = true;
+        //                 angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+        //             } else {
+        //                 this.createConfig();
+        //             }
+        //         }
+        //     } );
+        // } else {
+        this.createConfig();
+        // }
     }
 
     createConfig ( useTraceableBomConfirmed ) {

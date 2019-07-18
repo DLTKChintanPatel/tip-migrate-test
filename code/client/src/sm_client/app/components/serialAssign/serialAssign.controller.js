@@ -1,4 +1,4 @@
-// LINT_TAG 187DDE4F4605AF7B10EE87AFD50C621905ABEB1F7D2F735DA9EAE6F6130E2201
+// LINT_TAG 2DEA7FE066D9490EB2303432724C0F0BF0F0C6CFC01C98405DBCF47D53B20EB9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -596,7 +596,7 @@ class SerialAssignController extends ComponentController {
     getTccTop () {
         this.tccTopView = [
             {
-                "id":               "operationCode",
+                "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "OPERATION_CODE",
                 "isVisible":        true,
@@ -1768,7 +1768,7 @@ class SerialAssignController extends ComponentController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
-        //this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When qty = 1 and workOrdser is serialized
         if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
@@ -1788,6 +1788,7 @@ class SerialAssignController extends ComponentController {
         this.tccData.dateCode = '';
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
+        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
             this.lookUpUIElementById.tccLotCode.isReadOnly = true;
@@ -1796,11 +1797,11 @@ class SerialAssignController extends ComponentController {
             this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
             this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
         } else {
-            this.lookUpUIElementById.tccLotCode.isReadOnly = true;
-            this.lookUpUIElementById.tccDateCode.isReadOnly = true;
-            this.lookUpUIElementById.tccHeatCode.isReadOnly = true;
-            this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
-            this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
+            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+            this.lookUpUIElementById.tccReceiverNum.isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
@@ -1833,7 +1834,7 @@ class SerialAssignController extends ComponentController {
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1", this.configurationPartRev );
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1%", this.configurationPartRev );
                     angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
