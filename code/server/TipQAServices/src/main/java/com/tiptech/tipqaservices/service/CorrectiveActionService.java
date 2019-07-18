@@ -1,4 +1,4 @@
-// LINT_TAG AA08645FB5D49284C8BA859FE1CDA5BB58AEDD4F8EFE412188EF0A5A29355C99
+// LINT_TAG 7437B8C93D9E32A9FF31F9C862198B7121B47E5FEF0B4EDFF622532F97D690B7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2177,7 +2177,7 @@ public class CorrectiveActionService extends BaseDAO {
             calineDUpdate.setContainMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getContainmentText(), calineDUpdate.getContainMtsn()));
         }
         if (calineDUpdate.getIsRiskTextRevised().equalsIgnoreCase("T")) {
-            calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getRiskMtsn()));
+            calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getRiskAssessmentText(), calineDUpdate.getRiskMtsn()));
         }
     }
 
