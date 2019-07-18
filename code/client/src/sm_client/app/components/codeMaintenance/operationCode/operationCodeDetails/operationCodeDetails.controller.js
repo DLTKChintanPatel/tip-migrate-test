@@ -1,4 +1,4 @@
-// LINT_TAG 9F60422280D489EFC8D7BB05E32481C2D2BA61BEF0F1D3788745C9D1A0F7F270
+// LINT_TAG 83E00B5D86C7ADC4941EA3587BE385C27F1038C00D4CFA39B7FEEC6A45CC3904
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -486,7 +486,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.saveDataDisable = true;
         this.domain.deleteDisable = false;
         this.domain.createNewDisable = false;
-        this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
+        this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.isNew = false;
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.screenIsViewOnly = true;
@@ -527,7 +527,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
-                            this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
+                            this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();
                             this.requiredToolsList = data.requiredToolsList;
                             this.domain.currentSelectedOperationRecord = this.operationRecord;

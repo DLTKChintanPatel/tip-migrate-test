@@ -1,4 +1,4 @@
-// LINT_TAG 5F2276F1532832945AA511A743A7450455188C21C236FC5D543B664D60A44114
+// LINT_TAG 87B0984D35B6B0FAE049AA1488A94D9DD0C2633304CFC177121E82B99AB19CFA
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -16,7 +16,7 @@ class mdRoutingRouteController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         if ( this.domain.routingData ) {
             this.routeCode = this.domain.routingData.routeCode;
-            this.routeCode.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
+            this.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
         } else {
             this.routeCode = [];
         }
@@ -30,11 +30,12 @@ class mdRoutingRouteController extends mdRoutingController {
         var self = this;
         $scope.$on( 'ROUTING_CHANGED', function ( event, arg ) {
             self.routeCode = self.domain.routingData.routeCode;
-            self.routeCode.dateModified = self.dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
+            self.routeCode.dateModifiedValue = self.dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
         } );
 
         $scope.$on( 'ROUTING_CREATE', function ( event, arg ) {
             self.routeCode = self.domain.routingData.routeCode;
+            self.routeCode.dateModifiedValue = self.dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
         } );
 
         $scope.$on( 'ROUTING_SAVE', function ( event, arg ) {
@@ -131,6 +132,7 @@ class mdRoutingRouteController extends mdRoutingController {
                         angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                     }
                 } else {
+                    //data.data.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data.data.routeCode.dateModified);
                     if ( this.domain.newRecord == true ) {
                         this.domain.routingList.push( data.data.routeCode );
                         this.domain.selectedRouting = data.data.routeCode;
@@ -143,6 +145,7 @@ class mdRoutingRouteController extends mdRoutingController {
                     this.routeCode = data.data.routeCode;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
+                    this.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
                     this.openMassUpdate();
                 }
             } );

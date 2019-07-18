@@ -1,4 +1,4 @@
-// LINT_TAG 1F8288B3F00FD83FA40AB8BDADB50D722167C5028FA9092CFBE981EFCC7DF9A
+// LINT_TAG 9A1F725E5697803BB0BDA1D343328FA9EA4B245F30DEC40E80619010B4704527
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -176,7 +176,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.isCreatingNewSpecificInstruction = false;
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
-        this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDate( this.specificInstructionRecord.dateModified ) : null;
+        this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
         this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
         this.originalRStatus = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
@@ -463,6 +463,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.saveDataDisable = true;
                         this.domain.isCopyHeaderDisable = false;
                         this.specificInstructionRecord = data.snSpecificInstruction;
+                        this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
                         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );

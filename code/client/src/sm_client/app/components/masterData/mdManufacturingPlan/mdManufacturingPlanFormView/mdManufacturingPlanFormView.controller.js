@@ -1,4 +1,4 @@
-// LINT_TAG 84A8EF6868B8486FAEE7500441D104978CC5A29461CFD59547F7094378B43234
+// LINT_TAG 679D39F5CB2AD55E18875E2024EF56F8FA3D0E5BAE50D21C13644D2F4E170A9D
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -24,6 +24,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         $scope.name = 'mdManufacturingPlanFromView';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
 
         let self = this;
 
@@ -50,15 +51,18 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.loadSummeryChanges();
 
         this.scope.$on('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
+            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
             this.saveData();
         });
 
         this.scope.$on('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
+            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
         });
 
         this.scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', (event, arg) => {
+            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
         });
