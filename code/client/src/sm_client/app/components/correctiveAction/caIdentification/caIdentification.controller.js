@@ -1,4 +1,4 @@
-// LINT_TAG EFC29B3EBA1CDED5735F39F95E57095B86188C7790A4156963F88E6105A4252C
+// LINT_TAG 7791104E6C473F82D223A03954DCC2D16A9DB24555307CF20120C2CD1C4145AC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1589,6 +1589,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.setSelectedListRow(this.caRecord);
                                         this.domain.caData.caResults = this.caRecord;
                                         // this.eraseRedBorders();
+                                        this.saveCustomElementsData();
                                         this.updateViews();
                                     } else {
                                         this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
@@ -1603,6 +1604,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.caData.subtierSuppliers = data.subtierSuppliers;
                                         this.caData.caCategories = data.caCategories;
                                         // this.eraseRedBorders();
+                                        this.saveCustomElementsData();
                                         this.updateViews();
                                         this.setIsStatusViewOnly(false);
 
@@ -1613,7 +1615,6 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.setCaRecord(this.caRecord);
                                         this.domain.setSelectedListRow(this.caRecord);
                                     }
-                                    this.saveCustomElementsData();
 
                                     if (coRecordParams.isCaCreating) {
                                         if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) || this.userData.menuAccessMap.CAtsDiscrepancy336 == 'N') {
