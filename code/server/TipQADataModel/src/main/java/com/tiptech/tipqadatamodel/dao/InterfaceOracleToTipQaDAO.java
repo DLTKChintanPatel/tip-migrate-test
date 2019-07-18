@@ -1,4 +1,4 @@
-// LINT_TAG 66450DA64E0E31035920650A72809A29831E3C4737556C2DA56E4A6B857C70EF
+// LINT_TAG 605E28B0CD888B5E04DE3334A77E01E2DFC85012C419AA2D92074E979A0A01A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -285,10 +285,10 @@ public class InterfaceOracleToTipQaDAO {
             throws Exception {
         Boolean response = false;
         StgBomUpper lastStgUpperProcessed = new StgBomUpper();
-
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+           
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             Date lastRan = null;
@@ -297,7 +297,7 @@ public class InterfaceOracleToTipQaDAO {
 
 
             if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Attachment Organization Codes' is empty");
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Attachment Organization Codes' is empty", logs);
                 return false;
             }
 
@@ -322,7 +322,7 @@ public class InterfaceOracleToTipQaDAO {
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
                         String viewName = !isMainViewPresent ? "TIPQA_MBOM_V" : "TIPQA_MBOM_RDES_V";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing");
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing", logs);
                         session.close();
                         return false;
                     }
@@ -397,7 +397,14 @@ public class InterfaceOracleToTipQaDAO {
 
 
                         if (shouldInsertUpper && !isAlreadyInserted) {
-                            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+                            try {
+                                response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+                            } catch (Exception e) {
+                                response = false;
+                                //errorMessage = e.getMessage();
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                            }
                             lastStgUpperProcessed = stgBomUpper;
                         }
 
@@ -409,7 +416,13 @@ public class InterfaceOracleToTipQaDAO {
                         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
                         if (!shouldSkipLower) {
-                            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+                            try {
+                                response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+                            } catch (Exception e) {
+                                response = false;
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                            }
                         }
 
                         if (hostRecordDate.after(currentDate)) {
@@ -421,11 +434,13 @@ public class InterfaceOracleToTipQaDAO {
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+           
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom", logs);
+            agentLog.pushAgentLog(logs, true);
         }
         return response;
     }
