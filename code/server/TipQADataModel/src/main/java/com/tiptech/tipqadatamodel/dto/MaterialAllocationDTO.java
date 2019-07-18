@@ -1,4 +1,4 @@
-// LINT_TAG B4A5FAF53D9F5907B0230854A4EE648223FDC2E40B0DC00265FC9F72590A1B49
+// LINT_TAG CFAF5369A77A74FBECCB8DB3A23327A1B2438EBF5D5C46362AA66C289BFED063
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -27,6 +27,7 @@ public class MaterialAllocationDTO {
     private String container;
     private Date shelfLifeExpirationDate;
     private long remainingRoomMinutes;
+    private Date shelfLifeWipExpirationDate;
     
     //G_WORK_ORDER
     private String partNumber;

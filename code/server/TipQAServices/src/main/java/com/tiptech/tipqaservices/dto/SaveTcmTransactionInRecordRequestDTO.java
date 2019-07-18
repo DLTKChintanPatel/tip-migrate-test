@@ -1,6 +1,7 @@
-// LINT_TAG B38074DE97CEA27598B71C27AA79C4BD6A989D7AC5107A64D7876AA5BDC5D321
+// LINT_TAG F966989987CF4443FD7E1F572435E94436B34C4EA3B5F980135474064592BF86
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import java.util.List;
@@ -19,7 +20,7 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
     private String containerTransacCB;
     private String transactionType;
     private String storageType;
-
+    private List<MaterialExpirSupOverride> materialExpirSupOverrides;
 
     
     public SaveTcmTransactionInRecordRequestDTO() {
@@ -119,6 +120,14 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
 
     public void setStorageType(String storageType) {
         this.storageType = storageType;
+    }
+
+    public List<MaterialExpirSupOverride> getMaterialExpirSupOverrides() {
+        return materialExpirSupOverrides;
+    }
+
+    public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
+        this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
     
 }

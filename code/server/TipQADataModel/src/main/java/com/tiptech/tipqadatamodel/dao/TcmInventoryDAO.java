@@ -1,10 +1,12 @@
-// LINT_TAG 44B665BBDA7E19297DADE7FA8E8F21B651A3835F5190593EA6F0125EF843FC01
+// LINT_TAG 953144DFF60B2B38C7D9089EF682E5E0897E6470408BA27596C3FB0E76880661
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
+import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.RiRecordExt;
 import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -610,7 +612,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       G_ITEM_MASTER.PART_DESC, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
-        sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED ");
+        sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
+        sql.append("       TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -650,10 +653,26 @@ public class TcmInventoryDAO extends BaseDAO{
             newRecord.setShelfLifeExpirationDate((Date) element[i++]);
             newRecord.setWhoModified((String) element[i++]);
             newRecord.setDateModified((Date) element[i++]);
+            newRecord.setShelfLifeWipExpirationDate((Date) element[i++]);
             response.add(newRecord);
         };
         
         return response;
+    }
+    
+    @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocations(String wordOrder, String inventoryItemNumber, String whoModified, Date dateModified, String businessUnit, Long elementId) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", wordOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "whoModified", whoModified));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dateModified", dateModified));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(elementId != null){
+            conditions.add(new QueryCondition(ConditionType.EQ, "elementId", elementId));
+        }
+        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        return inventory;
     }
     
     @Transactional
@@ -1147,6 +1166,87 @@ public class TcmInventoryDAO extends BaseDAO{
         if(data[0] != null) {
             response.setAttachmentGrp(((BigDecimal) data[0]).longValue());
         }
+        return response;
+    }
+    
+    @Transactional
+    public TcmInventoryHist getTCMInvetoryHistoryRecord(String inventoryItemNumber, String businessUnit){
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("SELECT TCM_INVENTORY_HIST.TCM_INVENTORY_HIST_PK, ");
+        sql.append("       TCM_INVENTORY_HIST.REVISION, ");
+        sql.append("       TCM_INVENTORY_HIST.BUSINESS_UNIT, ");
+        sql.append("       TCM_INVENTORY_HIST.DATE_REVISED, ");
+        sql.append("       TCM_INVENTORY_HIST.INVENTORY_ITEM_NUMBER ");
+        sql.append(" FROM TCM_INVENTORY_HIST ");
+        sql.append(" WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND REVISION = ");
+        sql.append(" ( SELECT MAX(REVISION) FROM TCM_INVENTORY_HIST WHERE INVENTORY_ITEM_NUMBER = :inventoryItemNumber AND BUSINESS_UNIT = :businessUnit ) ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("businessUnit", businessUnit);
+        
+        List<Object[]> queryResponse = query.list();
+        TcmInventoryHist result = new TcmInventoryHist();
+        Object[] element = queryResponse.get(0);
+        
+        int i = 0;
+        result.setTcmInventoryHistPk(((Number)element[i++]).longValue());
+        result.setRevision(((Number)element[i++]).longValue());
+        result.setBusinessUnit((String) element[i++]);
+        result.setDateRevised((element[i] != null) ? (Date)element[i] : null);
+        i++;
+        result.setInventoryItemNumber((String) element[i++]);
+        
+        return result;
+    }
+    
+    @Transactional
+    public Boolean saveMaterialExpirSubOverrideObjects(List<MaterialExpirSupOverride> records){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (MaterialExpirSupOverride object: records) {
+                session.save(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+    
+    @Transactional
+    public List<ImMaterialAllocation> getMaterialAllocationByElementId(long matAllocSnsn, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "elementId", matAllocSnsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ImMaterialAllocation> response = new ArrayList<>();
+        response.addAll(queryList(ImMaterialAllocation.class, conditions));
+        return response;
+    }
+    
+    @Transactional
+    public List<MaterialExpirSupOverride> getMaterialExpirSupOverrideList(List<Long> modLinkPks, String key, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "modLinkPk", modLinkPks));
+        conditions.add(new QueryCondition(ConditionType.EQ, "modLinkFrom", key));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<MaterialExpirSupOverride> response = new ArrayList<>();
+        response.addAll(queryList(MaterialExpirSupOverride.class, conditions));
         return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 44AB7DBDBC0B77FA51EE1198F014A2BF431633CFEFFFAFBC0BB033B4455E7242
+// LINT_TAG 585DE810F2581BA5E87AE186560DDCB406D8EE97313196CA3641FF62A19EFBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,8 @@ import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
@@ -391,6 +393,21 @@ public class TCMInventoryMasterController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/getMaterialExpirSupOverrideList", method = RequestMethod.PUT)
+    public MaterialExpirSupOverrideResponseListDTO getMaterialExpirSupOverrideList(@RequestBody MaterialExpirSupOverrideRequestDTO request) throws Throwable {
+        MaterialExpirSupOverrideResponseListDTO response = new MaterialExpirSupOverrideResponseListDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = tcmInventoryMasterService.getMaterialExpirSupOverrideList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

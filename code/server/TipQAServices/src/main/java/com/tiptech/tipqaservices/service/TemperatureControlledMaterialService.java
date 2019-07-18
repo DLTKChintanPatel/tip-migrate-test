@@ -1,4 +1,4 @@
-// LINT_TAG D7260DD580F35F1063B8C02B920F4B3886D9ED1CC2FB7633A54635A310BE1409
+// LINT_TAG DAAB53D8DF8BA977BDC500711BFAAC2DCF40615B0962813BDADB64E8EDCA4010
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
+import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
@@ -52,6 +53,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -211,6 +213,11 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(true);
                     response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
+                
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW");
+                }
                 GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
                 TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventory(buList, record.getInventoryItemNumber());
                 if(inventoryRecord !=null && inventoryRecord.getRemainingRoomMinutes()!= null && gItemMasterExtRecord != null && gItemMasterExtRecord.getRoomLifeWarningMinutes()!= null
@@ -232,6 +239,7 @@ public class TemperatureControlledMaterialService {
         List<IMInventoryTransactionRecordDTO> records = req.getInventoryList();
         List<String> completedInventoryRecords = new ArrayList<>();
         List<Long> transactionSnList = new ArrayList<>();
+        List<MaterialExpirSupOverride> materialExpirSupOverrides = req.getMaterialExpirSupOverrides();
         for(IMInventoryTransactionRecordDTO record : records) {
             
             TcmInventory inventoryRecord = tcmInventoryDAO.getTCMInventoryRecord(buList, record.getInventoryItemNumber(), "A");
@@ -306,8 +314,27 @@ public class TemperatureControlledMaterialService {
                 
                 temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                 completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber());
+                
+                TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
+                MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getInventoryItemNumber().equals(inventoryHistRecord.getInventoryItemNumber())
+                        && item.getModLinkPk() == null
+                        && item.getModLinkRev() == null)
+                        .findFirst()
+                        .orElse(null);
+                if(expirSupOverride != null) {
+                    if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                        long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                        expirSupOverride.setOverrideMtsn(mtsn);
+                    }
+                    expirSupOverride.setModLinkPk(inventoryHistRecord.getTcmInventoryHistPk());
+                    expirSupOverride.setModLinkRev(inventoryHistRecord.getRevision());
+                    expirSupOverride.setBusinessUnit(inventoryHistRecord.getBusinessUnit());
+                    expirSupOverride.setDateApproved(inventoryHistRecord.getDateRevised());
+                }
             }
         }
+        
+        tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         return new TcmTransactionSnListResponseDTO(transactionSnList);
     }
     
@@ -396,6 +423,10 @@ public class TemperatureControlledMaterialService {
                     response.setTakeConfirmation(true);
                     response.setMessage("THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE");
                 }
+                if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(compareDate.getTime()) == -1) {
+                    response.setTakeConfirmation(true);
+                    response.setMessage("ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW");
+                }
                 GItemMasterExt gItemMasterExtRecord= itemDAO.getItemMasterExt(record.getPartNumber(), buList);
                 List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByWorkOrder(record.getWorkOrder(), req.getBusinessUnit());
                 for(ImMaterialAllocation allocRecord : materialAllocations){
@@ -422,6 +453,7 @@ public class TemperatureControlledMaterialService {
         
         String transactionTypeToUpdateMaterialAllocation = "WorkOrder";
         String storageTypeToUpdateMaterialAllocation = "COOLER";
+        List<MaterialExpirSupOverride> materialExpirSupOverrides = req.getMaterialExpirSupOverrides();
         
         for(IMInventoryTransactionRecordDTO record : records) {
             
@@ -496,8 +528,26 @@ public class TemperatureControlledMaterialService {
                 saveObjectList.add(transactionOutRecord);
                 temperatureControlledMaterialDAO.saveOrUpdateObjects(saveObjectList);
                 completedInventoryRecords.add(inventoryRecord.getInventoryItemNumber());
+                
+                TcmInventoryHist inventoryHistRecord = tcmInventoryDAO.getTCMInvetoryHistoryRecord(inventoryRecord.getInventoryItemNumber(), inventoryRecord.getBusinessUnit());
+                MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getInventoryItemNumber().equals(inventoryHistRecord.getInventoryItemNumber())
+                        && item.getModLinkPk() == null
+                        && item.getModLinkRev() == null)
+                        .findFirst()
+                        .orElse(null);
+                if(expirSupOverride != null) {
+                    if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                        long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                        expirSupOverride.setOverrideMtsn(mtsn);
+                    }
+                    expirSupOverride.setModLinkPk(inventoryHistRecord.getTcmInventoryHistPk());
+                    expirSupOverride.setModLinkRev(inventoryHistRecord.getRevision());
+                    expirSupOverride.setBusinessUnit(inventoryHistRecord.getBusinessUnit());
+                    expirSupOverride.setDateApproved(inventoryHistRecord.getDateRevised());
+                }
             }
         }
+        tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         return new TcmTransactionSnListResponseDTO(transactionSnList);
     }
     

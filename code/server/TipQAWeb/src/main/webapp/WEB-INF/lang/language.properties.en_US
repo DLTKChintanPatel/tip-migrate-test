@@ -8651,3 +8651,11 @@ UPPER_LEVEL_SERIAL_NUMBER =  Upper Level Serial Number
 LOWER_LEVEL_COMPONENT_PART_NUMBER =  Lower Level Component Part Number
 MISSING_TRACEABLE_ELEMENTS = Missing traceable elements
 LOWER_LEVEL_INVENTORY_ITEM_NUMBER = Lower Level Inventory Item Number
+
+ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number %1% Shelf Life WIP Expiration Date has expired as listed below
+ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number %1% Shelf Life Days Expiration Date has expired as listed below
+ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number %1% Room Life Days Expiration Date has expired as listed below
+OVERRIDE = Override
+SHELF_LIFE_WIP_EXPIRATION_DATE = Shelf Life WIP Expiration Date
+EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE = Expired Material Authorization Override
+VIEW_OVERRIDE = View Override

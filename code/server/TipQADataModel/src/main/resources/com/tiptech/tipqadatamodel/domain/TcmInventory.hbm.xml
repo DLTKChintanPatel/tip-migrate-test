@@ -103,5 +103,8 @@ and open the template in the editor.
     <property name="workOrder" type="string">
       <column name="WORK_ORDER" length="50"/>
     </property>
+    <property name="shelfLifeWipExpirationDate" type="timestamp">
+      <column name="SHELF_LIFE_WIP_EXPIRATION_DATE" length="8"/>
+    </property>
   </class>
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG 21840454745B07BE411508D73DE45DDB3F8216EB9453953ECED55F68667AF6A8
+// LINT_TAG 87EE8E20239157902832E65B587AC7C358887780BBFDC18FCA510D10947AB879
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -74,7 +74,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("        TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
         sql.append("        TCM_INVENTORY.PRE_RELEASE_NUMBER, ");
         sql.append("        TCM_INVENTORY.BUSINESS_UNIT, ");
-        sql.append("        G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS ");
+        sql.append("        G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
+        sql.append("        TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE ");
         sql.append(" FROM   TCM_INVENTORY ");
         sql.append("        LEFT JOIN RI_PO_LINE_ITEM ");
         sql.append("               ON ( RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER ");

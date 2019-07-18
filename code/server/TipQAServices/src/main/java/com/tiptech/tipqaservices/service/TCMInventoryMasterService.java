@@ -1,4 +1,4 @@
-// LINT_TAG 1F306C1B37631A00E1EE959521CC5B13C9AF118FCDCAB058F1F9C4298EAD3803
+// LINT_TAG FCDB613ADD726F8ECD850448C5BD938524D665F6BDD8300B23D6BC7761470CB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
+import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
@@ -65,6 +66,8 @@ import com.tiptech.tipqaservices.dto.CureMaterialAllocationRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
@@ -290,6 +293,34 @@ public class TCMInventoryMasterService {
             }).collect(Collectors.toList());
             
             tcmInventoryDAO.saveOrUpdateObjects(materialAllocations);
+            List<MaterialExpirSupOverride> materialExpirSupOverrides = request.getMaterialExpirSupOverrides();
+            List<Long> savedPk = new ArrayList();
+            List<ImMaterialAllocation> newSavedMaterialAllocations = new ArrayList<>();
+            for(MaterialExpirSupOverride item : materialExpirSupOverrides){
+                newSavedMaterialAllocations.addAll(tcmInventoryDAO.getMaterialAllocations(item.getWorkOrder(), item.getInventoryItemNumber(), 
+                        userInfo.getLoginId(), currentDate, request.getBusinessUnit(), null));
+            }
+            
+            for(ImMaterialAllocation record : newSavedMaterialAllocations){
+                if(savedPk.stream().filter(item -> record.getImMaterialAllocationPk() == item).collect(Collectors.toList()).size() == 0) {
+                    MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getWorkOrder().equals(record.getWorkOrder())
+                            && item.getInventoryItemNumber().equals(record.getInventoryItemNumber())
+                            && item.getModLinkPk() == null)
+                            .findFirst()
+                            .orElse(null);
+                    if(expirSupOverride != null) {
+                        if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                            long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                            expirSupOverride.setOverrideMtsn(mtsn);
+                        }
+                        expirSupOverride.setModLinkPk(record.getImMaterialAllocationPk());
+                        expirSupOverride.setBusinessUnit(record.getBusinessUnit());
+                        expirSupOverride.setDateApproved(currentDate);
+                        savedPk.add(record.getImMaterialAllocationPk());
+                    }
+                }
+            }
+            tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         }
     }
     
@@ -371,6 +402,8 @@ public class TCMInventoryMasterService {
         List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
         saveMaterialAllocationListForDataSegment(request, true);
         List<Object> saveObjectList = new ArrayList<>();
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<MaterialExpirSupOverride> materialExpirSupOverrides = request.getMaterialExpirSupOverrides();
         for(MaterialAllocationDTO record: materialAllocationList) {
             ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
             if(allocationRecord == null) {
@@ -381,12 +414,41 @@ public class TCMInventoryMasterService {
             }
             allocationRecord.setIsCured("T");
             allocationRecord.setCureLoginId(userInfo.getLoginId());
-            allocationRecord.setDateCured(dateUtils.getCurrentDBDate());
+            allocationRecord.setDateCured(currentDate);
             allocationRecord.setElementId(request.getElementId());
             allocationRecord.setOvenAutoclave(request.getOvenAutoclave());
             saveObjectList.add(allocationRecord);
         }
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+        
+        List<ImMaterialAllocation> newSavedMaterialAllocations = new ArrayList<>();
+        List<Long> savedPk = new ArrayList();
+        for(MaterialExpirSupOverride item : materialExpirSupOverrides){
+            newSavedMaterialAllocations.addAll(tcmInventoryDAO.getMaterialAllocations(item.getWorkOrder(), item.getInventoryItemNumber(), 
+                    userInfo.getLoginId(), currentDate, request.getBusinessUnit(), request.getElementId()));
+        }
+
+        for(ImMaterialAllocation record : newSavedMaterialAllocations){
+            if(savedPk.stream().filter(item -> record.getImMaterialAllocationPk() == item).collect(Collectors.toList()).isEmpty()) {
+                MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getWorkOrder().equals(record.getWorkOrder())
+                        && item.getInventoryItemNumber().equals(record.getInventoryItemNumber())
+                        && item.getModLinkPk() == null)
+                        .findFirst()
+                        .orElse(null);
+                if(expirSupOverride != null) {
+                    if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                        long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                        expirSupOverride.setOverrideMtsn(mtsn);
+                    }
+                    expirSupOverride.setModLinkPk(record.getImMaterialAllocationPk());
+                    expirSupOverride.setBusinessUnit(record.getBusinessUnit());
+                    expirSupOverride.setDateApproved(record.getDateModified());
+                    savedPk.add(record.getImMaterialAllocationPk());
+                }
+            }
+        }
+        
+        tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         return new BaseDTO();
     }
     
@@ -397,6 +459,8 @@ public class TCMInventoryMasterService {
         List<MaterialAllocationDTO> materialAllocationList = request.getMaterialAllocationList();
         List<MaterialAllocationDTO> deleted = request.getDeletedList();
         List<Object> saveObjectList = new ArrayList<>();
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<MaterialExpirSupOverride> materialExpirSupOverrides = request.getMaterialExpirSupOverrides();
         if(onlyDelete == false) {
             for(MaterialAllocationDTO record: materialAllocationList) {
                 ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
@@ -404,6 +468,7 @@ public class TCMInventoryMasterService {
                     continue;
                 }
                 allocationRecord.setElementId(request.getElementId());
+                allocationRecord.setDateModified(currentDate);
                 saveObjectList.add(allocationRecord);
             }
         }
@@ -416,6 +481,37 @@ public class TCMInventoryMasterService {
             saveObjectList.add(allocationRecord);
         }
         tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+        
+        if(onlyDelete == false){
+            List<ImMaterialAllocation> newSavedMaterialAllocations = new ArrayList<>();
+            List<Long> savedPk = new ArrayList();
+            for(MaterialExpirSupOverride item : materialExpirSupOverrides){
+                newSavedMaterialAllocations.addAll(tcmInventoryDAO.getMaterialAllocations(item.getWorkOrder(), item.getInventoryItemNumber(), 
+                        userInfo.getLoginId(), currentDate, request.getBusinessUnit(), request.getElementId()));
+            }
+
+            for(ImMaterialAllocation record : newSavedMaterialAllocations){
+                if(savedPk.stream().filter(item -> record.getImMaterialAllocationPk() == item).collect(Collectors.toList()).isEmpty()) {
+                    MaterialExpirSupOverride expirSupOverride = materialExpirSupOverrides.stream().filter(item -> item.getWorkOrder().equals(record.getWorkOrder())
+                            && item.getInventoryItemNumber().equals(record.getInventoryItemNumber())
+                            && item.getModLinkPk() == null)
+                            .findFirst()
+                            .orElse(null);
+                    if(expirSupOverride != null) {
+                        if(!StringHelper.isNullorEmpty(expirSupOverride.getComments())) {
+                            long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
+                            expirSupOverride.setOverrideMtsn(mtsn);
+                        }
+                        expirSupOverride.setModLinkPk(record.getImMaterialAllocationPk());
+                        expirSupOverride.setBusinessUnit(record.getBusinessUnit());
+                        expirSupOverride.setDateApproved(record.getDateModified());
+                        savedPk.add(record.getImMaterialAllocationPk());
+                    }
+                }
+            }
+
+            tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
+        }
         return new BaseDTO();
     }
 
@@ -595,4 +691,14 @@ public class TCMInventoryMasterService {
         return response;
     }
     
+    public MaterialExpirSupOverrideResponseListDTO getMaterialExpirSupOverrideList(MaterialExpirSupOverrideRequestDTO request) throws SQLException {
+        MaterialExpirSupOverrideResponseListDTO response = new MaterialExpirSupOverrideResponseListDTO();
+        List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByElementId(request.getMatAllocSnsn(), request.getBusinessUnit());
+        List<Long> materialAllocationPkList = new ArrayList<>();
+        materialAllocationPkList.addAll(materialAllocations.stream().map(item -> item.getImMaterialAllocationPk()).collect(Collectors.toList()));
+        if(materialAllocationPkList != null && materialAllocationPkList.size() > 0){
+            response.setMaterialExpirSupOverrideList(tcmInventoryDAO.getMaterialExpirSupOverrideList(materialAllocationPkList, request.getModLinkFrom(), request.getBusinessUnit()));
+        }
+        return response;
+    }
 }

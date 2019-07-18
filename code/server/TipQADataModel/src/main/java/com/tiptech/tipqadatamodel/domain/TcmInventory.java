@@ -1,4 +1,4 @@
-// LINT_TAG 81F959740DEEC4B0106BF956217B0827C006554C13A49FFCCF44859146367CA4
+// LINT_TAG C583AA0EC1AF1D6B58FE88C59CB7B2C4B9A5102A1CE14E25B970C3D8428584E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,10 @@ public class TcmInventory extends DomainBase {
     private String containerOpened;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date dateContainerOpened;
+    private Date dateContainerOpened;    
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date shelfLifeWipExpirationDate;
 
     public TcmInventory() {
     }
@@ -342,5 +345,13 @@ public class TcmInventory extends DomainBase {
 
     public void setDateContainerOpened(Date dateContainerOpened) {
         this.dateContainerOpened = dateContainerOpened;
+    }
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
     }
 }

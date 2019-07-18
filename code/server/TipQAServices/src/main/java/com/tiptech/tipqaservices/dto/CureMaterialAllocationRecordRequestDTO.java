@@ -1,6 +1,7 @@
-// LINT_TAG 15A3B5555B4D27B0DDB7E95A3BC3AF0F604C7A54B053D0D353B09B58F60C6C4A
+// LINT_TAG 7E11172175CEE8C31C2992A3A91A61F79666F52ECBDB9AD19ED08AB5D0CE5AD9
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import java.util.List;
@@ -11,7 +12,8 @@ public class CureMaterialAllocationRecordRequestDTO extends BaseRequestDTO {
     private List<MaterialAllocationDTO> deletedList;
     private String ovenAutoclave;
     private Long elementId;
-
+    private List<MaterialExpirSupOverride> materialExpirSupOverrides;
+    
     public List<MaterialAllocationDTO> getMaterialAllocationList() {
         return materialAllocationList;
     }
@@ -42,5 +44,13 @@ public class CureMaterialAllocationRecordRequestDTO extends BaseRequestDTO {
 
     public void setDeletedList(List<MaterialAllocationDTO> deletedList) {
         this.deletedList = deletedList;
+    }
+
+    public List<MaterialExpirSupOverride> getMaterialExpirSupOverrides() {
+        return materialExpirSupOverrides;
+    }
+
+    public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
+        this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
 }

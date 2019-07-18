@@ -1,6 +1,7 @@
-// LINT_TAG B9A07817B2F8DACC1AB7AA1AB0A920CF9DD747F1160D422F6715F4295F4101B8
+// LINT_TAG 37D147D3107D1389CA3CB898668658ED7939E2D399F5F74BA71F472DAF8010F7
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import java.util.List;
@@ -17,6 +18,7 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private String locationCode;
     private String toolNum;
     private String containerTransacCB;
+    private List<MaterialExpirSupOverride> materialExpirSupOverrides;
 
     public GetInventoryRecordForTransactionOutResponseDTO() {
     }
@@ -99,6 +101,14 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
 
     public void setContainerTransacCB(String containerTransacCB) {
         this.containerTransacCB = containerTransacCB;
+    }
+
+    public List<MaterialExpirSupOverride> getMaterialExpirSupOverrides() {
+        return materialExpirSupOverrides;
+    }
+
+    public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
+        this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
     
 }

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride" optimistic-lock="version" table="MATERIAL_EXPIR_SUP_OVERRIDE">
+        
+        <composite-id>
+          <key-property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+              <comment>Business Unit</comment>
+            </column>
+          </key-property>
+        </composite-id>
+        <property name="dateApproved" type="timestamp">
+          <column length="7" name="DATE_APPROVED" not-null="true">
+            <comment>Date Approved</comment>
+          </column>
+        </property>
+        <property name="whoApproved" type="string">
+            <column length="8" name="WHO_APPROVED" not-null="true">
+              <comment>Who Approved</comment>
+            </column>
+        </property>
+        <property name="overriddenFor" type="string">
+            <column length="8" name="OVERRIDDEN_FOR" not-null="true">
+              <comment>For whom skill was overridden</comment>
+            </column>
+        </property>
+        <property name="modLinkFrom" type="string">
+            <column length="20" name="MOD_LINK_FROM" not-null="true">
+              <comment>Mod Link From</comment>
+            </column>
+        </property>
+        <property name="modLinkPk" type="long">
+            <column name="MOD_LINK_PK" precision="10" scale="0" not-null="true">
+              <comment>Mod Link Pk</comment>
+            </column>
+        </property>
+        <property name="modLinkRev" type="long">
+            <column name="MOD_LINK_REV" precision="10" scale="0" not-null="false">
+              <comment>Mod Link Rev</comment>
+            </column>
+        </property>
+        <property name="overrideMtsn" type="long">
+            <column name="OVERRIDE_MTSN" precision="10" scale="0" not-null="true">
+              <comment>Override Mtsn</comment>
+            </column>
+        </property>
+        <property name="overrideAttachmentGrp" type="long">
+            <column name="OVERRIDE_ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
+              <comment>Override Mtsn</comment>
+            </column>
+        </property>
+    </class>
+</hibernate-mapping>
