@@ -1,4 +1,4 @@
-// LINT_TAG F68CFEBAFAEBA86E531DCCC30786F45D1E04F97EB50447FA1BAE16C2A7E67F7D
+// LINT_TAG 7A25CD2E6C9B6BDB195311CF80D5DC1AEDEB6623F58518E62B99A7B61A631E68
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1016,11 +1016,11 @@ class AppController extends ComponentController {
 
     userCanViewPageForGt(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return (!this.objectIsEmpty(this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].menuItem != 'N');
+        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].menuItem != 'N');
     }
 
     userCanEditPageForGt(menuItem) {
-        return (!this.objectIsEmpty(this.userData.gtData.gtAccessMap[menuItem])
+        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap[menuItem])
             && this.userData.gtData.gtAccessMap[menuItem].accessType == 'E');
     }
 
