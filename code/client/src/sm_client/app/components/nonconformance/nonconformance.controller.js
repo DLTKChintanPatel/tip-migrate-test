@@ -1,4 +1,4 @@
-// LINT_TAG 6C7AA9F34EF3BD38B36EDBE09C4B72506626F09028472591B1AED8F7D9C20838
+// LINT_TAG 387B94CF1BDEB932D173C9D916E022A248D883C0B2471D19BC6D4FD049F2BE8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2425,9 +2425,11 @@ class NonconformanceController extends ComponentController {
                                     if (validationOnly) {
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
+                                        this.customElementMemoUpdating = true;
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                             customElementData[dataFromDb[i].elementId] = data.text;
                                             this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                            this.customElementMemoUpdating = true;
                                         });
                                         this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }
@@ -2626,7 +2628,7 @@ class NonconformanceController extends ComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) {
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal && !this.customElementMemoUpdating && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
