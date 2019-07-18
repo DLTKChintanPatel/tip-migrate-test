@@ -1,4 +1,4 @@
-// LINT_TAG 621B221DFDE8D508D6B2DD2897E14FC9F11BABE37CBB7C65F9A973CB2AA01C20
+// LINT_TAG 9F5ECBCF855EF430A2B7FFB773C4C31FBA85D3462764AF585F4EC69A98CC08F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2513,9 +2513,11 @@ public class InterfaceOracleToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_CUSTOMER_V ");
             sql.append("where 1=1 ");
-            //TODO Set filter
+            if (!agentOptions.organizationID.isEmpty()) {
+                sql.append("and ORG_ID in (:operatingUnits) ");
+            }
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             Date hostRecordDate = null;
@@ -2527,7 +2529,10 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    //TODO Set filter
+                    if (!agentOptions.organizationID.isEmpty()) {
+                        List<String> operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                        query.setParameterList("operatingUnits", operatingUnits);
+                    }
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {

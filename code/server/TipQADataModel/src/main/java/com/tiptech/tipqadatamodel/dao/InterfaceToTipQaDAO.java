@@ -1,4 +1,4 @@
-// LINT_TAG A309708BB06D0BBEB61DBD37F16306537C1B8AC7239F11E8F512F16D6A7A56C3
+// LINT_TAG C721FFE0C15208650E1776E193D2B61F850C5FE3638A314520F0294FC907E80E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2324,6 +2324,7 @@ public class InterfaceToTipQaDAO {
             // SITES
             List<StgCustomerSites> stgCustomerSites = stgCustomerDAO.getCustomerSites(businessUnit);
             for (StgCustomerSites stgSites : stgCustomerSites) {
+                propertiesToSkip = null;
                 String errorMessage = null;
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "CustomerSites record: " + stgSites.getCustomerSitesId()));
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit, stgSites.getCustomerNumber(), stgSites.getHostAddressId());
@@ -2333,17 +2334,19 @@ public class InterfaceToTipQaDAO {
                         gCustomerSites.setRStatus("I");
                     }
 
-                    String[] nullPropertyNames = getNullPropertyNames(stgSites);
+                    propertiesToSkip = getNullPropertyNames(stgSites);
                     if (newRecord) {
                         gCustomerSites.setSiteId(1L);
                     }
                     else{
                         String[] defaultProperties = {"siteId"};
-                        propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                        propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip), Arrays.stream(defaultProperties))
                                 .toArray(String[]::new);
                     }
 
                     copyProperties(stgSites, gCustomerSites, propertiesToSkip);
+                    long maxSiteId = stgCustomerDAO.getMaxSiteIdOfCustomerSite(stgSites.getCustomerNumber(), businessUnit);
+                    gCustomerSites.setSiteId(maxSiteId + 1L);
 
                     Boolean saveResult = true;
                     try {
@@ -2397,11 +2400,11 @@ public class InterfaceToTipQaDAO {
 
             response = true;
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer");
 
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+                    "InterfaceToTipQaDAO.processAgentCustomer Exception: " + e.getMessage());
         }
         return response;
     }

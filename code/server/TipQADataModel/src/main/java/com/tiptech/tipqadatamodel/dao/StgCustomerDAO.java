@@ -1,4 +1,4 @@
-// LINT_TAG 79D044E92AFD741064B0B650D87317D5FAA64316371C2B7E88A6DD2C1886E665
+// LINT_TAG BE4C9C008A8A6123606D4326830F13123999B9192F0317BBC6E953A671095CBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -236,6 +238,28 @@ public class StgCustomerDAO {
             throw e;
         }
         return response;
+    }
+
+    public long getMaxSiteIdOfCustomerSite(String customerNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+//        DetachedCriteria maxSiteId = DetachedCriteria.forClass(GCustomerSites.class);
+//        maxSiteId.add(Restrictions.eq("customerNumber", customerNumber));
+//        maxSiteId.setProjection(Projections.max("siteId"));
+
+        Criteria cr = session.createCriteria(GCustomerSites.class);
+        cr.setProjection(Projections.property("siteId"));
+        cr.add(Restrictions.eq("customerNumber", customerNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Property.forName("siteId").eq(maxSiteId));
+        cr.addOrder(Order.desc("siteId"));
+        cr.setMaxResults(1);
+
+        Long siteId = (Long) cr.uniqueResult();
+        if(Objects.isNull(siteId)) {
+            return 0L;
+        }
+        return siteId.longValue();
     }
     
     
