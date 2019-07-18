@@ -1,4 +1,4 @@
-// LINT_TAG 746D0D9C9D9B83EC3F9D813E0D88B126A335D1CFC0482921ACBB56D52152B4A
+// LINT_TAG 595E406324451B98643E463BA1891257F8D8F672DE101D62CD3F9628CA9B68AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -715,15 +715,16 @@ public class InterfaceToTipQaDAO {
                     if (snBomLower != null && snBomLower.getLlQuantity() != null && (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()))) {
                         String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
                         snBomLower.setLlRefDesignator(llRefDesignator);
-                        snBomLower.setSnBomLowerPk(0);
+ 
 
                         int llQuantity = snBomLower.getLlQuantity().intValue();
 
                         if (llQuantity > 1 && llQuantity > numberOfAddedLower) {
                             int numberOfLowerToAdd = llQuantity - numberOfAddedLower;
                             for (int addingLowerNo = 0; addingLowerNo < numberOfLowerToAdd; addingLowerNo++) {
+                                SnBomLower newSnBomLower = new SnBomLower();
+                                copyProperties(snBomLower, newSnBomLower, new String[]{"snBomLowerPk"});
                                 snBomLower.setLlsn(itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN").getNextId());
-
                                 try {
                                     stgBomDAO.saveOrUpdateWithoutTransaction(snBomLower);
                                 } catch (Exception e) {
