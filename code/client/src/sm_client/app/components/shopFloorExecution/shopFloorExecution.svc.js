@@ -1,4 +1,4 @@
-// LINT_TAG 1B553A0EEA849183B85F97E9F1C174D5FB8172C0BB5602A2B0EA241E11A7DE26
+// LINT_TAG AEF6A2EFD5D7B5F911CDB86BD60EBCC1A5846AAF852BA9D8E6AD6E49CA37041
 'use strict';
 import $log from 'hlog';
 
@@ -511,6 +511,28 @@ class ShopFloorExecutionService {
     getAllCustomElements(params) {
         $log.info("getAllCustomElements");
         return this.dataService.getAllCustomElements(params).then(result => result.data);
+    }
+
+    getMaterialExpirViewOverrideGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoApproved',
+                "caption":   lang.LOGINID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateApproved',
+                "dataType":  'date',
+                "caption":   lang.DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'comments',
+                "caption":   lang.COMMENTS
+            },
+        ];
+        return columns;
     }
 
     static factory(dataService) {

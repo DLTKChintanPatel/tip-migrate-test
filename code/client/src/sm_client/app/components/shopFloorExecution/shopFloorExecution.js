@@ -1,4 +1,4 @@
-// LINT_TAG F941D42283AB02FDC2DFA740765D5CFDB46820D4F43F78FB1E27B06007C9E642
+// LINT_TAG 11FEDD2D904B8355CE9C9717AA01B0C786298F314FC7819366B43EDE03B43559
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -33,6 +33,7 @@ import spcPastResultDetailsStandalone from '../statisticalProcessControl/spcProc
 import 'angular-ui-sortable';
 import tipqaUi from '../common/tipqaui/tipqaUi';
 import { NotificationService } from './../../common/notification/notification.svc';
+import materialExpirationWarningMessagesModule from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'ui.router',
@@ -57,7 +58,8 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     'zoommemoform',
     'sfeclock',
     spcPastResultDetailsStandalone.name,
-    tipqaUi.name
+    tipqaUi.name,
+    materialExpirationWarningMessagesModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

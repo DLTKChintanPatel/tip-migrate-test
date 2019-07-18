@@ -1,4 +1,4 @@
-// LINT_TAG 9AD2FBD573C5C76ECF34BC77B42937F3A1AAE868E5231EAF0051DA58566D090A
+// LINT_TAG C2FB63E8241975199AD1FF3D032791AA100666C68E1B3F2D98696A9757C06B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7787,8 +7787,12 @@ class DataService {
         return this.doPut('/sm/getPartStatusRecord', params);
     }
 
-    getTraceabilityValidationResult(params){
+    getTraceabilityValidationResult(params) {
         return this.doPut('sfe/getTraceabilityValidationResult', params);
+    }
+
+    getMaterialExpirViewOverrideList(params) {
+        return this.doPut('tcm/getMaterialExpirSupOverrideList', params);
     }
 
     static factory($q, $http, restService) {

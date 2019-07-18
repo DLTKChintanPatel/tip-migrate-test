@@ -320,7 +320,7 @@
 
 
 <!-- Skill Level Warning Modal -->
-<div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -589,6 +589,7 @@
                                     </div>
                                     <div class="row margin-btn-rows" ng-show="element.elementType === 'timeControlled'">
                                         <div class='col-xs-12 text-right'>
+                                            <button class="btn btn-primary" ng-click="vm.getMaterialExpirViewOverrideList()">{{vm.vari[0].VIEW_OVERRIDE}}</button>
                                             <button class="btn" title="New" ng-click="vm.initiateInventoryGrid(element)"
                                                 ng-disabled="!vm.canAddDataSegmentInvRecord(element)"><i
                                                     class="glyphicon glyphicon-plus noMargin"></i>
@@ -1320,3 +1321,31 @@
 <tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
+<tipmaterialexpirationwarningmessages lang="vm.vari[0]" pagescope="vm"></tipmaterialexpirationwarningmessages>
+
+<!-- Material Expiration View Override Modal -->
+<div class="modal" id="materialExpirViewOverrideModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].VIEW_OVERRIDE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid gridcontainer="vm.materialExpirViewOverrideGridContainer"
+                            gridconfig="vm.materialExpirViewOverrideGridConfig" 
+                            results="vm.materialExpirViewOverrideGridData"
+                            stategenericname="vm.materialExpirViewOverrideGridGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.materialExpirViewOverrideGridContainer]"
+                            lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

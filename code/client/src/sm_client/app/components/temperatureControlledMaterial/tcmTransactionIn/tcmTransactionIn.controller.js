@@ -1,4 +1,4 @@
-// LINT_TAG CD920E37AC03140A084839ACA27C74EFA5A4F2CD4E42E2FEDFAA898582360252
+// LINT_TAG 12793641DFF1EADAC65B3BC178B9A8BA0022CEF89E5DD3D831BF51B7D558A892
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -10,6 +10,7 @@ import {
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 import { openAssetNumberFindForm } from './../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openMaterialExpirationWarningMessages } from './../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 
 class TcmTransactionInController extends ComponentController {
     constructor(tcmTransactionInService, tcmTransactionInDomain, $timeout, messageDialogBoxService,
@@ -54,6 +55,25 @@ class TcmTransactionInController extends ComponentController {
         this.getInventoryStatusByStatusType();
         this.getAllocationStatusList();
         this.resetScreen();
+        this.initAttachmentBars();
+        this.tempInventoryGridData = [];
+        this.materialExpirSupOverrides = [];
+    }
+
+    initAttachmentBars() {
+        this.resultsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars(this.resultsAttachSettings);
     }
 
     getUserAccessTypeValue(key) {
@@ -337,13 +357,20 @@ class TcmTransactionInController extends ComponentController {
                         this.setFocusToMainField();
                     });
                 } else if (data.message && data.takeConfirmation) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.appendGridData(data.inventoryList);
-                        } else {
-                            this.setFocusToMainField();
-                        }
-                    });
+                    if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW") {
+                        this.tempInventoryGridData = data.inventoryList;
+                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
+                        expireWarining = expireWarining.replace('%1%', params.inventoryItemNumber);
+                        openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.appendGridData(data.inventoryList);
+                            } else {
+                                this.setFocusToMainField();
+                            }
+                        });
+                    }
                 } else {
                     this.appendGridData(data.inventoryList);
                 }
@@ -563,6 +590,85 @@ class TcmTransactionInController extends ComponentController {
                     }
                 }
             }
+        }
+    }
+
+    cancelClickedFromWarnModal() {
+        this.tempInventoryGridData = [];
+        this.materialExpirSupOverrideFlag = false;
+        this.setFocus('tcm-itemnumber');
+    }
+
+    openMaterialExpirSupervisorOverrideModal() {
+        this.errorMessageShow = false;
+        this.supervisorLoginId = this.userData.supervisor;
+        this.supervisorPassword = "";
+        this.overrideComments = "";
+        this.supervisorAuthenticateSuccess = false;
+        this.resultsAttachSettings.attachmentGrp = 0;
+        this.drawRedBorder = false;
+        this.materialExpirSupOverrideFlag = true;
+        angular.element("#supervisorOverride").modal("show");
+    }
+
+    validateSupervisor() {
+        if (this.supervisorLoginId && this.supervisorPassword) {
+            let params = {
+                "loginId":  this.supervisorLoginId,
+                "password": this.supervisorPassword
+            };
+            this.dataService.supervisorAuthenticate(params).then(data => {
+                if (data.data.message == "INVALID_LOGIN_PASS") {
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                    this.errorMessageShow = true;
+                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.errorMessageShow = true;
+                } else if (data.data.message) {
+                    this.authenticateWarningMessage = data.data.message;
+                    this.errorMessageShow = true;
+                } else {
+                    this.errorMessageShow = false;
+                    this.supervisorAuthenticateSuccess = true;
+                    this.resultsAttachSettings.isViewOnly = false;
+                }
+            });
+        } else {
+            this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
+            this.errorMessageShow = true;
+        }
+    }
+
+    performOverride() {
+        if (this.overrideComments && this.materialExpirSupOverrideFlag == true) {
+            let params = {
+                "modLinkFrom":           "TCM_INVENTORY",
+                "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
+                "whoApproved":           this.supervisorLoginId,
+                "overriddenFor":         this.userData.loginId,
+                "businessUnit":          this.userData.businessUnit,
+                "comments":              this.overrideComments,
+                "inventoryItemNumber":   this.tempInventoryGridData[0].inventoryItemNumber
+            };
+            let flag = true;
+            for (item of this.materialExpirSupOverrides) {
+                if (item.inventoryItemNumber === params.inventoryItemNumber) {
+                    item = params;
+                    flag = false;
+                }
+            }
+            if (flag) {
+                this.materialExpirSupOverrides.push(params);
+            }
+            this.appendGridData(this.tempInventoryGridData);
+            this.tempInventoryGridData = [];
+            this.drawRedBorder = false;
+            this.materialExpirSupOverrideFlag = false;
+            angular.element("#supervisorOverride").modal("hide");
+        } else {
+            this.drawRedBorder = true;
+            let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
+            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }

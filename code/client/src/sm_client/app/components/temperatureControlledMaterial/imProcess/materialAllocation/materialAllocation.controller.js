@@ -1,4 +1,4 @@
-// LINT_TAG 12AC6190EDE3FE8D4174453AE7F8B82BB9EBAE9DCB049D5642FA6D407636FB1D
+// LINT_TAG 6329C6DCA3460FF1D4D592F424AC849E1E013D1A0C2E65FC0E936CFE1E8B2DB3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -13,6 +13,7 @@ import {
 } from '../../../grid/grid.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
+import { openMaterialExpirationWarningMessages } from './../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
 
 class MaterialAllocationController extends ComponentController {
     constructor(materialAllocationService, dataService, $state, materialAllocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -39,6 +40,24 @@ class MaterialAllocationController extends ComponentController {
         self.init();
         self.upperGridConfig = self.getListUpperGridConfig(this);
         self.lowerGridConfig = self.getListLowerGridConfig(this);
+        self.tempInventoryGridData = {};
+        self.materialExpirSupOverrides = [];
+    }
+
+    initAttachmentBars() {
+        this.resultsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars(this.resultsAttachSettings);
     }
 
     openInventoryItemNumberFindForm() {
@@ -59,6 +78,7 @@ class MaterialAllocationController extends ComponentController {
     init() {
         this.cancelAllChanges();
         this.getAllocationStatusList();
+        this.initAttachmentBars();
     }
 
     cancelAllChanges() {
@@ -310,16 +330,10 @@ class MaterialAllocationController extends ComponentController {
                             this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
-                                let warningMessage = this.vari[0].THE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_EXPIRATION_DATE_HAS_EXPIRED_OR_IS_NEAR_EXPIRATION_DO_YOU_WISH_TO_CONTINUE;
-                                this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                        result.materialAllocation.isNew = true;
-                                        result.materialAllocation.key = this.domain.allocCount++;
-                                        this.domain.lowerGridData.push(result.materialAllocation);
-                                        this.domain.canSubmit = true;
-                                    }
-                                    this.focusId('invItemNumberMaterialAllocation');
-                                });
+                                this.tempInventoryGridData = result.materialAllocation;
+                                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
+                                warningMessage = warningMessage.replace("%1%", params.inventoryItemNumber);
+                                openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
                             } else {
                                 result.materialAllocation.isNew = true;
                                 result.materialAllocation.key = this.domain.allocCount++;
@@ -418,8 +432,9 @@ class MaterialAllocationController extends ComponentController {
             });
 
             let params = {
-                "materialAllocationList": newAllocList,
-                "businessUnit":           this.userData.businessUnit
+                "materialAllocationList":    newAllocList,
+                "businessUnit":              this.userData.businessUnit,
+                "materialExpirSupOverrides": this.materialExpirSupOverrides
             };
 
             this.materialAllocationService.saveData(params).then(result => {
@@ -620,6 +635,80 @@ class MaterialAllocationController extends ComponentController {
                     }
                 }
             }
+        }
+    }
+
+    cancelClickedFromWarnModal() {
+        this.tempInventoryGridData = {};
+        this.materialExpirSupOverrideFlag = false;
+        this.focusId('invItemNumberMaterialAllocation');
+    }
+
+    openMaterialExpirSupervisorOverrideModal() {
+        this.errorMessageShow = false;
+        this.supervisorLoginId = this.userData.supervisor;
+        this.supervisorPassword = "";
+        this.overrideComments = "";
+        this.supervisorAuthenticateSuccess = false;
+        this.resultsAttachSettings.attachmentGrp = 0;
+        this.drawRedBorder = false;
+        this.materialExpirSupOverrideFlag = true;
+        angular.element("#supervisorOverride").modal("show");
+    }
+
+    validateSupervisor() {
+        if (this.supervisorLoginId && this.supervisorPassword) {
+            let params = {
+                "loginId":  this.supervisorLoginId,
+                "password": this.supervisorPassword
+            };
+            this.dataService.supervisorAuthenticate(params).then(data => {
+                if (data.data.message == "INVALID_LOGIN_PASS") {
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                    this.errorMessageShow = true;
+                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.errorMessageShow = true;
+                } else if (data.data.message) {
+                    this.authenticateWarningMessage = data.data.message;
+                    this.errorMessageShow = true;
+                } else {
+                    this.errorMessageShow = false;
+                    this.supervisorAuthenticateSuccess = true;
+                    this.resultsAttachSettings.isViewOnly = false;
+                }
+            });
+        } else {
+            this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
+            this.errorMessageShow = true;
+        }
+    }
+
+    performOverride() {
+        if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
+            let params = {
+                "modLinkFrom":           "TCM_MAT_ALLOC",
+                "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
+                "whoApproved":           this.supervisorLoginId,
+                "overriddenFor":         this.userData.loginId,
+                "businessUnit":          this.userData.businessUnit,
+                "comments":              this.overrideComments,
+                "workOrder":             this.tempInventoryGridData.workOrder,
+                "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
+            };
+            this.materialExpirSupOverrides.push(params);
+            this.tempInventoryGridData.isNew = true;
+            this.tempInventoryGridData.key = this.domain.allocCount++;
+            this.domain.lowerGridData.push(this.tempInventoryGridData);
+            this.domain.canSubmit = true;
+            this.tempInventoryGridData = {};
+            this.drawRedBorder = false;
+            this.materialExpirSupOverrideFlag = false;
+            angular.element("#supervisorOverride").modal("hide");
+        } else {
+            this.drawRedBorder = true;
+            let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
+            this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }
