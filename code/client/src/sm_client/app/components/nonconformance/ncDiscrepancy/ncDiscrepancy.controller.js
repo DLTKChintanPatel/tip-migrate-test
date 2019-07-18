@@ -1,4 +1,4 @@
-// LINT_TAG 7C0CECC1F7723AB28E51EFAD5C0B7C971912EA8D5FB828394C4F63018F3080BC
+// LINT_TAG E634E069B09E580342484A873C9379448D8898D4FFA74005E0B7DD9BD39E171C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1142,29 +1142,29 @@ class ncDiscrepancyController extends NonconformanceController {
     validateNclinesData () {
         // $log.info("validateNclinesData");
         let deferred = this.$q.defer();
-        this.saveCustomElementsData(this.ncLineItem.ncLetter).then(() => {
-            this.origIdx = this.scope.currentNumber;
-            let promise1 = this.preloadAllMemos();
-            let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclines);
-            Promise.all( [ promise1, promise2 ] ).then( () => {
-                this.validateNclinesRequired( 0, deferred );
-            }, () => {
-                deferred.reject( "nclines not valid" );
-            } );
-        });
+        // this.saveCustomElementsData(this.ncLineItem.ncLetter).then(() => {
+        this.origIdx = this.scope.currentNumber;
+        let promise1 = this.preloadAllMemos();
+        let promise2 = this.loadCustomElementsDataForValidation(this.ncData.nclines);
+        Promise.all( [ promise1, promise2 ] ).then( () => {
+            this.validateNclinesRequired( 0, deferred );
+        }, () => {
+            deferred.reject( "nclines not valid" );
+        } );
+        // });
         return deferred.promise;
     }
 
     validateNclinesDataWithoutMemos () {
         let deferred = this.$q.defer();
-        this.saveCustomElementsData(this.ncLineItem.ncLetter).then(() => {
-            this.origIdx = this.scope.currentNumber;
-            setTimeout( () => {
-                this.validateNclinesRequired( 0, deferred );
-            }, () => {
-                deferred.reject( "nclines not valid" );
-            }, 1 );
-        });
+        // this.saveCustomElementsData(this.ncLineItem.ncLetter).then(() => {
+        this.origIdx = this.scope.currentNumber;
+        setTimeout( () => {
+            this.validateNclinesRequired( 0, deferred );
+        }, () => {
+            deferred.reject( "nclines not valid" );
+        }, 1 );
+        // });
         return deferred.promise;
     }
 
