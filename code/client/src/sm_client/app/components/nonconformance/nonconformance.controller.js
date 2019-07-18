@@ -1,4 +1,4 @@
-// LINT_TAG 629A2C2DC9883EDB91A7653CB4A0881A999B5348B41500D9CC43CC640001B69
+// LINT_TAG F0904D01C668289577D635F8315A3F05AFB541278A0EB3A7AE87DD96511F1C26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3258,12 +3258,18 @@ class NonconformanceController extends ComponentController {
 
     stepOrderFindHold() {
         this.workFlowStepFind = "hold";
-        openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        }, 0);
     }
 
     stepOrderFindRework() {
         this.workFlowStepFind = "rework";
-        openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        }, 0);
     }
 
     stepOrderFindFormGridClickOK(selectedRow) {

@@ -1,4 +1,4 @@
-// LINT_TAG AA5A1E1210BA8DADD0B1206836430A2622B5FF84A0301609AFC4724C9EC0363A
+// LINT_TAG 70A88D4575776413D3961CF73EE9E51311D20D623B19F01C8E8207EF269BDEF3
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -4121,8 +4121,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openBinLocationFindForm() {
-        angular.element('#binLocationQuery').modal('show');
-        openBinLocationFindForm(this, this.ncRecord.ncLocation);
+        this.findFormLoaded.binLocation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#binLocationQuery').modal('show');
+            openBinLocationFindForm(this, this.ncRecord.ncLocation);
+        }, 0);
     }
 
     binLocFindFormGridClickOK(selectedRows) {
@@ -4309,7 +4312,10 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openStepOrderFindForm() {
-        openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        }, 0);
     }
 
     stepOrderFindFormGridClickOK(selectedRow) {
