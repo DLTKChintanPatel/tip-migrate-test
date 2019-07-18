@@ -1,4 +1,4 @@
-// LINT_TAG FA627F7CC7797D3925FBD4726FFF3A256F3C52B7067257D812924D86EBA379F3
+// LINT_TAG 926B1112E0711B57B052412BA0BDDA477AF9F622C5190094398A5DF6CDFB7694
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3745,12 +3745,8 @@ public class CommonCodeMaintService {
     public GtProcessResponseListDTO queryGtProcess(QueryRequestDTO req) throws Throwable {
         GtProcessResponseListDTO response = new GtProcessResponseListDTO();
 
-        List<String> buList = new ArrayList();
-        buList.add(userInfo.getBusinessUnit());
-        if(userInfo.getMasterBusinessUnit() != null) {
-            buList.add(userInfo.getMasterBusinessUnit());
-        }
-
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        
         List<GtAllowPairDTO> pairs = securityDao.getGtAllowedPairs(userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
 
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
