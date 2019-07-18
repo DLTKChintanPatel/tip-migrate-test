@@ -585,6 +585,7 @@ public class InterfaceDAO {
                 return "COMM_REF_NUM";
             case "Customer":
                 return "CUSTOMER_NUMBER";
+            case "Project":
             case "Contract":
                 return "PROJECT";
             case "ItemMaster":
