@@ -144,10 +144,10 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
-<tipreceiverfindform lang='vm.vari[0]' pagescope='vm'></tipreceiverfindform>
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;" ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
+<tipreceiverfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.receiver"></tipreceiverfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.poNumber"></tipponumberfindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.supplier"></tipsupplierfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.location"></tiplocationfindform>
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.warehouse"></tipwarehousefindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.factory"></tipfactoryfindform>
