@@ -1,4 +1,4 @@
-// LINT_TAG D83E48420797A055F5C6A81EEEF8413248F7388A72789B127180A567FC015036
+// LINT_TAG D6F5A8533783E63CCDA5FA16052FC35A5E2113B7CF6B11A68C44CB9E73EBDA91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtAllowPairDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
@@ -4117,6 +4119,13 @@ public class GageAndToolService {
         gtNumResult.setDisplayNumber( displayNum );
         
         gtProcessDAO.saveGtNumResult( gtNumResult );
+    }
+    
+     public GetCalRecordResponseDTO getCalRecord(GetCalRecordRequestDTO request) throws SQLException{
+        GetCalRecordResponseDTO response = new GetCalRecordResponseDTO();
+        GtCalRecord calRec = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
+        response.setGtCalRecord(calRec);
+        return response;
     }
     
 }

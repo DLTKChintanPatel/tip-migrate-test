@@ -1,4 +1,4 @@
-// LINT_TAG DD377908755AD042B8DE2DB62D4C0F29613D9D9A43A3988BF4F5A73163E081F0
+// LINT_TAG FCCE39DF829287B83F51B20C3E683273F1C871E626E05576582C25D15EC09EF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,20 +6,34 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
+import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
+import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -53,6 +67,18 @@ public class GtReportService {
     
     @Autowired
     private GtReportsDAO gtReportsDAO;
+    
+    @Autowired
+    private GtToolCriteriaDAO gtToolCriteriaDAO;
+    
+    @Autowired
+    private GtCommCritDAO gtCommCritDAO;
+    
+    @Autowired
+    private GtCalCriteriaSpecificCalibrationDAO gtCalCriteriaSpecificDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -122,6 +148,100 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO generateCertificationLetter(GtCertificationLetterDTO req) throws JRException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtCertificationLetter" + File.separator + "gtCertificationLetter.jasper";
+        response = this.fillCertificationLetter(compiledReportFilePath, req);
+        return response;
+    }
+    
+    public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException { 
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);      
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Certificate Of Calibration");
+        parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
+        parameters.put("toolNum", gtsnRecord.getToolNum());
+        parameters.put("toolDesc", gtsnRecord.getToolNumDesc());
+        parameters.put("modelNumber", gtsnRecord.getModelNum());
+        parameters.put("manufacturer", gtsnRecord.getManufacturer());
+        //Currently do not know where this should be populated from spoke with jmw and he was also unclear
+        //parameters.put("drawingNumber", gtsnRecord.get());
+        parameters.put("poNumber", gtsnRecord.getPoNumber());
+        parameters.put("performedBy", gtsnRecord.getLoginId());
+        parameters.put("calibrationDate", gtsnRecord.getCompleteDate());
+        parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
+        parameters.put("certNumber", gtsnRecord.getGtsn());
+        parameters.put("gType", gtsnRecord.getgType());
+        parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
+        parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
+        parameters.put("temperature", gtsnRecord.getTempature());
+        parameters.put("humidity", gtsnRecord.getHumidity());
+        parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+        byte dearr[] = userInfo.getReportHeaderImage();
+        if(dearr != null && req.isShowImage()){
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        if(!isNull(gtsnRecord)){
+            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
+            for(gtToolCriteriaDTO crit : resultList){
+                //get Common or Specific Criteria
+                if(("C").equals(crit.getCritType())){
+                    GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
+                    crit.setCritDesc(calHist.getCritDesc());
+                    crit.setInstructionMtsn(calHist.getInstMtsn());
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                    crit.setMeasurementReq(calHist.getMeasurementReq());
+                    crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
+                    crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                    crit.setUnits2(calHist.getUnits2());
+                    crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                    crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                    crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                    crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                    crit.setPassFailRequired(calHist.getPassFailRequired());
+
+                } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
+                    GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritCode());
+                    crit.setCritDesc(calHist.getCritDesc());
+                    crit.setInstructionMtsn(calHist.getInstMtsn());
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                    crit.setMeasurementReq(calHist.getMeasurementReq());
+                    crit.setComponentPartNumber(calHist.getComponentPartNumber());
+                    crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
+                    crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                    crit.setUnits2(calHist.getUnits2());
+                    crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                    crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                    crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                    crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                    crit.setPassFailRequired(calHist.getPassFailRequired());
+                } else {
+                    //blank criteria 
+                    //crit.setCritDesc("INFO");
+                    crit.setPreloadQtyType("1");
+                    crit.setInstructionMtsn(crit.getBlankInstMtsn());
+                }
+            }
+            //List<GtCalResult> resultList = gtProcessDAO.getGtCalResultList(req.getBusinessUnit(), req.getGtsn());
+            JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(resultList);
+            parameters.put("relationData", relationDataSource);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Certificate Of Calibration.pdf");
         return response;
     }
 }

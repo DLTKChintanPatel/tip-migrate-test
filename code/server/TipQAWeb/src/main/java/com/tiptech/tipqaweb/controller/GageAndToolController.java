@@ -1,4 +1,4 @@
-// LINT_TAG 8EE68AB2994695194177EBCBD1F31F93B8C6A2A36D36C6BD6C2C90000B4D2457
+// LINT_TAG 48475112D3011C8A4A7628C37641BFA7D7801A30F43AA94984EA4201B1A4BFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,10 @@ import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
@@ -802,6 +805,52 @@ public class GageAndToolController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/gtCertificationLetter", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> gtCertificationLetter(@ModelAttribute GtCertificationLetterDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+
+                ReportResponseDTO attachment = gtReportService.generateCertificationLetter(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getCalRecord", method = RequestMethod.PUT)
+    public GetCalRecordResponseDTO getCalRecord(@RequestBody GetCalRecordRequestDTO request){
+        GetCalRecordResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = gageAndToolService.getCalRecord(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetCalRecordResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

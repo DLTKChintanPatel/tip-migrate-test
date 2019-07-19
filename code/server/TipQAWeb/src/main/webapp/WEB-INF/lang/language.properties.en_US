@@ -8050,3 +8050,4 @@ YEAR_MONTH=Year Month
 AT_SN=AT_SN
 EXPORT_CLASSIFICATION_US=Export Classification US
 EXPORT_CLASSIFICATION_UK=Export Classification UK
+ENTER_VALID_CLOSED_GTSN = The Calibration Sequence Number entered needs to have an inspection status of 'Closed'.

@@ -1,4 +1,4 @@
-// LINT_TAG BF6152D3E9F6FD9397A3AFF57C1163C7701BA5F58DE625F7B171D3818F46F382
+// LINT_TAG 503F57E4A7705CCC5B42274A9DAB8B00D42DE5C08D32F248F22264770E60A49F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
+import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -274,5 +276,32 @@ public class GtReportsDAO {
             sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'I' \n");
         }
         return sql;
+    }
+    
+    public CertificationLetterDTO certificationLetter(GtCertificationLetterDTO req, List<String> businuessUnitList){
+        StringBuilder sql = new StringBuilder(1024);
+        
+        sql.append(" SELECT  GT_CAL_RECORD.GTSN, GT_CAL_RECORD.TOOL_NUM, GT_CAL_RECORD.END_LOGINID, \n");
+        sql.append(" GT_CAL_RECORD.CAL_RECORD_MTSN, GT_CAL_RECORD.COMPLETE_DATE, \n");
+        sql.append(" GT_CAL_RECORD.TEMPERATURE, GT_CAL_RECORD.HUMIDITY, GT_CAL_RECORD.CAL_PASS_FAIL, \n");
+        sql.append(" GT_CAL_RECORD.CAL_ADJ_REQ, GT_MASTER.MODEL_NUM, GT_MASTER.MANUFACTURER_SN, \n");
+        sql.append(" GT_MASTER.TOOL_NUM_DESC, GT_MASTER.INV_REF_DOC, GT_MASTER.PO_NUMBER, \n");
+        sql.append(" GT_MASTER.CATEGORY, GT_MASTER.UNIT_OF_MEASURE, GT_CAL_RECORD.COMM_REF_NUM, \n");
+        sql.append(" GT_MASTER.MANUFACTURER, GT_TYPE.CERT_REPORT_MTSN, GT_TYPE.GTYPE  FROM  GT_CAL_RECORD LEFT JOIN \n");
+        sql.append(" GT_MASTER ON  (GT_CAL_RECORD.TOOL_NUM=GT_MASTER.TOOL_NUM)  AND   \n");
+        sql.append(" (GT_CAL_RECORD.BUSINESS_UNIT=GT_MASTER.BUSINESS_UNIT)  LEFT JOIN GT_TYPE ON   \n");
+        sql.append(" (GT_MASTER.GTYPE=GT_TYPE.GTYPE)  AND  (GT_MASTER.BUSINESS_UNIT=GT_TYPE.BUSINESS_UNIT)   \n");
+        sql.append(" WHERE (GT_CAL_RECORD.GTSN IS NOT NULL) \n");
+        sql.append(" AND  (GT_CAL_RECORD.GTSN = :gtsn) \n");
+        sql.append(" AND  (GT_CAL_RECORD.BUSINESS_UNIT IN (:businessUnitList)) \n");        
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businuessUnitList);
+        query.setParameter("gtsn", req.getGtsn());
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        CertificationLetterDTO response = new CertificationLetterDTO(queryResponse);
+        return response;
     }
 }
