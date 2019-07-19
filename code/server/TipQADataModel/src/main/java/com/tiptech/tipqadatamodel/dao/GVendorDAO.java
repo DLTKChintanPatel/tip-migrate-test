@@ -1,4 +1,4 @@
-// LINT_TAG 95A73D2BDF0C3D89FD1C88B540285DF521C087E15A118CA08EAE2EA84507DFF9
+// LINT_TAG 9A2773D2B123C86084A265E153E7E84083BF3F5DE1F497190AA17552F7EB8800
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,6 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.type.IntegerType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -216,22 +215,14 @@ public class GVendorDAO {
         return cnt;
     }
 
-    @Transactional
     public Boolean updateSmRecord(GVendor smRecord) throws Exception{
-        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            session.saveOrUpdate(smRecord); 
-            tx.commit(); 
+        try {
+            session.saveOrUpdate(smRecord);
             session.close(); 
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
+        } catch (Exception e) {
             session.close();
             throw e; 
         } 

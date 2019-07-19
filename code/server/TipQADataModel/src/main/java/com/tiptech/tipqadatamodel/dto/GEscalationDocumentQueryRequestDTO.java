@@ -1,4 +1,4 @@
-// LINT_TAG C5254E25AABB5BA1FC079CA15D3427C0B5646ABE53FDDFF8E1C2ACD904CE4B59
+// LINT_TAG 66380C94B3466EEF75A025A5355A24BD05C572DCEAEB912AFFB3DA58368C195B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,8 @@ public class GEscalationDocumentQueryRequestDTO {
     
      private List<String> dmStatusList;
      private List<String> dmTypeList;
+    
+    private String loginId;
 
     public long getDmDocumentPk() {
         return dmDocumentPk;
@@ -727,7 +729,14 @@ public class GEscalationDocumentQueryRequestDTO {
     public void setDmTypeList(List<String> dmTypeList) {
         this.dmTypeList = dmTypeList;
     }
-   
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

@@ -1,4 +1,4 @@
-// LINT_TAG 621B221DFDE8D508D6B2DD2897E14FC9F11BABE37CBB7C65F9A973CB2AA01C20
+// LINT_TAG 605E28B0CD888B5E04DE3334A77E01E2DFC85012C419AA2D92074E979A0A01A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -285,10 +285,10 @@ public class InterfaceOracleToTipQaDAO {
             throws Exception {
         Boolean response = false;
         StgBomUpper lastStgUpperProcessed = new StgBomUpper();
-
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+           
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             Date lastRan = null;
@@ -297,7 +297,7 @@ public class InterfaceOracleToTipQaDAO {
 
 
             if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Attachment Organization Codes' is empty");
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Attachment Organization Codes' is empty", logs);
                 return false;
             }
 
@@ -322,7 +322,7 @@ public class InterfaceOracleToTipQaDAO {
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
                         String viewName = !isMainViewPresent ? "TIPQA_MBOM_V" : "TIPQA_MBOM_RDES_V";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing");
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing", logs);
                         session.close();
                         return false;
                     }
@@ -397,7 +397,14 @@ public class InterfaceOracleToTipQaDAO {
 
 
                         if (shouldInsertUpper && !isAlreadyInserted) {
-                            response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+                            try {
+                                response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+                            } catch (Exception e) {
+                                response = false;
+                                //errorMessage = e.getMessage();
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                            }
                             lastStgUpperProcessed = stgBomUpper;
                         }
 
@@ -409,7 +416,13 @@ public class InterfaceOracleToTipQaDAO {
                         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
                         if (!shouldSkipLower) {
-                            response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+                            try {
+                                response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
+                            } catch (Exception e) {
+                                response = false;
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                            }
                         }
 
                         if (hostRecordDate.after(currentDate)) {
@@ -421,11 +434,13 @@ public class InterfaceOracleToTipQaDAO {
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom");
+           
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom", logs);
+            agentLog.pushAgentLog(logs, true);
         }
         return response;
     }
@@ -667,10 +682,10 @@ public class InterfaceOracleToTipQaDAO {
     public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
             throws Exception {
         Boolean response = false;
-
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
+
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -789,7 +804,8 @@ public class InterfaceOracleToTipQaDAO {
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
                         
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "WorkOrder record: " + stgWorkOrder.getWorkOrder()));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
+
                         response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
                         
                         // Process WO as LotCode subagent
@@ -801,28 +817,28 @@ public class InterfaceOracleToTipQaDAO {
                         }
                     }
                 } catch (Exception ex) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage());
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
                 }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
                 }
-                agentLog.pushAgentLog(logs, true);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
+
 
            // WO Pick List
             if (agentOptions.activateWorkOrderPickList != null && agentOptions.activateWorkOrderPickList == true && isNull(subAgentWorkOrder)) {
-                processSubAgentWoPicklist(agentInfo, logId);
+                processSubAgentWoPicklist(agentInfo, logId, logs);
             }
 
             //WO Customer
             if (agentOptions.activateWOCustomer != null && agentOptions.activateWOCustomer == true) {
-                response = processWorkOrderCustomerAgent(agentOptions, agentInfo, logId, orgIds, response);
+                response = processWorkOrderCustomerAgent(agentOptions, agentInfo, logId, orgIds, response, logs);
             }
 
             // WO Routing
             if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true) {
-                logs = new ArrayList<>();
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
                 lastRan = null;
                 hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
                 lastRan = hostDateObj.getDateModified();
@@ -882,7 +898,7 @@ public class InterfaceOracleToTipQaDAO {
                             curHeader[1] = routeCode;
                             curHeader[2] = workOrder;
 
-                            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Work Order Routing record: " + queryResult[3].toString()));
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString(), logs);
 
                             StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();
                             
@@ -940,10 +956,9 @@ public class InterfaceOracleToTipQaDAO {
                     } finally {
                         interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                         session.close();
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Routing", logs);
                     }
                 }
-                agentLog.pushAgentLog(logs, true);
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Routing");
             }
             
             // WO Operations
@@ -952,33 +967,35 @@ public class InterfaceOracleToTipQaDAO {
             }
             
             if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1) {
-                processSerialNumberForWorkOrderWipOperation(agentInfo, logId);
+                processSerialNumberForWorkOrderWipOperation(agentInfo, logId, logs);
             }
             
             /*Work Order BOM*/
             if (agentOptions.activateWOBOM == true && isNull(subAgentWorkOrder) ) {
-                response = processAgentWorkOrderBom(agentInfo, logId, agentOptions);
+                response = processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
             }
             }
         } catch (Exception ex) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
         }
         return response;
     }
 
-    public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions) throws Exception {
+    public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
         try {
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
 
             Date lastRan = hostDateObj.getDateModified();
 
             if (agentOptions.attachmentOrganization == null || agentOptions.attachmentOrganization.isEmpty()) {
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM filter 'Attachment Organization Codes' is empty");
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM filter 'Attachment Organization Codes' is empty", logs);
                 return false;
             }
 
@@ -1050,7 +1067,7 @@ public class InterfaceOracleToTipQaDAO {
                         String businessUnit = agentInfo.getBusinessUnit();
                         
                         if (workOrderDAO.getGWorkOrder(workOrder, businessUnit) != null) {
-                            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order");
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
                             continue;
                         }
                         
@@ -1062,7 +1079,7 @@ public class InterfaceOracleToTipQaDAO {
                         stgBomUpper.setTransType(transType);
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Work Order Bom record: " + stgBomUpper.getUlPartNumber()));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
                         Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord) && "A".equals(transType));
                         Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
@@ -1090,13 +1107,12 @@ public class InterfaceOracleToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
         }
         return response;
     }
@@ -1196,8 +1212,8 @@ public class InterfaceOracleToTipQaDAO {
         return true;
     }
 
-    public boolean processSerialNumberForWorkOrderWipOperation(AgentInfoDTO agentInfo, long logId) throws SQLException, IOException, IOException {
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign");
+    public boolean processSerialNumberForWorkOrderWipOperation(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException, IOException {
+        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
@@ -1308,10 +1324,10 @@ public class InterfaceOracleToTipQaDAO {
                 saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList);
             }
             interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentDBDate(), lastRan);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception: " + e.getMessage(), logs);
         } finally {
             session.close();
         }
@@ -1725,10 +1741,11 @@ public class InterfaceOracleToTipQaDAO {
         }
     }
 
-    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId) throws Exception {
+    public Boolean processSubAgentWoPicklist(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = new ArrayList<>();
-        
+
+        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
+
         Date lastRan = null;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST");
         lastRan = hostDateObj.getDateModified();
@@ -1792,7 +1809,7 @@ public class InterfaceOracleToTipQaDAO {
                         prevWorkOrder = currentWorkOrder;
                     }
 
-                    logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Work Order Picklist record: " + queryResult[3].toString()));
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Picklist record: " + queryResult[3].toString(), logs);
 
                     StgWoPickList stgWoPickList = new StgWoPickList();
 
@@ -1831,10 +1848,9 @@ public class InterfaceOracleToTipQaDAO {
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 session.close();
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
             }
         }
-        agentLog.pushAgentLog(logs, true);
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList");
         
         return response;
     }
@@ -2485,8 +2501,8 @@ public class InterfaceOracleToTipQaDAO {
     public Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            List<AgentLogDTO> logs = new ArrayList<>();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 //            if (agentOptions.custSitePhoneType.isEmpty()) {
@@ -2513,9 +2529,11 @@ public class InterfaceOracleToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * from TIPQA_CUSTOMER_V ");
             sql.append("where 1=1 ");
-            //TODO Set filter
+            if (!agentOptions.organizationID.isEmpty()) {
+                sql.append("and ORG_ID in (:operatingUnits) ");
+            }
             if (!isNull(lastRan)) {
-                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("and (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             Date hostRecordDate = null;
@@ -2527,7 +2545,10 @@ public class InterfaceOracleToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    //TODO Set filter
+                    if (!agentOptions.organizationID.isEmpty()) {
+                        List<String> operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                        query.setParameterList("operatingUnits", operatingUnits);
+                    }
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
@@ -2538,7 +2559,8 @@ public class InterfaceOracleToTipQaDAO {
 
                     List<Object[]> hostCustomer = query.list();
                     for (Object[] queryResult : hostCustomer) {
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Customer record: " + queryResult[1]));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Customer record: " + queryResult[1], logs);
                         hostRecordDate = (Date) queryResult[6];
 
                         StgCustomer stgCustomer = new StgCustomer();
@@ -2559,17 +2581,17 @@ public class InterfaceOracleToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customers");
 
             // CUSTOMER SITES
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites");
-            logs = new ArrayList<>();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
             lastRan = hostDateObj.getDateModified();
@@ -2597,7 +2619,7 @@ public class InterfaceOracleToTipQaDAO {
                     currentDate = lastRan;
                     List<Object[]> hostCustomerSites = query.list();
                     for (Object[] queryResult : hostCustomerSites) {
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Customer Sites record: " + queryResult[2]));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer Sites record: " + queryResult[2], logs);
 
                         hostRecordDate = (Date) queryResult[20];
 
@@ -2630,17 +2652,19 @@ public class InterfaceOracleToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
                 } finally {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites", logs);
+
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites");
 
             // CUSTOMER SITE CONTACTS
-            logs = new ArrayList<>();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract");
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract", logs);
             lastRan = null;
             hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE_CONTACT");
             lastRan = hostDateObj.getDateModified();
@@ -2689,7 +2713,10 @@ public class InterfaceOracleToTipQaDAO {
                         stgCustomerSiteContacts.setLastName((String) queryResult[8]);
                         stgCustomerSiteContacts.setFirstName((String) queryResult[9]);
                         stgCustomerSiteContacts.setEmailAddress((String) queryResult[10]);
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() + " Host Contract: " + stgCustomerSiteContacts.getHostContactId()));
+
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Customer Site Contacts record: " + stgCustomerSiteContacts.getCustomerNumber() +
+                                        " Host Contract: " + stgCustomerSiteContacts.getHostContactId(), logs);
 
                         if (viewPhoneType.equals(agentOptions.custSiteContactPhoneType)) {
                             stgCustomerSiteContacts.setPhoneNumber((String) queryResult[11]);
@@ -2702,16 +2729,23 @@ public class InterfaceOracleToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
                 } finally {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contact", logs);
+
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contacts");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCustomerSite Exception: " + e.getMessage());
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Completed Customer");
         }
         return response;
     }
@@ -3330,11 +3364,11 @@ public class InterfaceOracleToTipQaDAO {
         return response;
     }
 
-    private boolean processWorkOrderCustomerAgent(OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId, List<String> orgIds, boolean response) throws Exception {
+    private boolean processWorkOrderCustomerAgent(OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId, List<String> orgIds, boolean response, List<AgentLogDTO> logs) throws Exception {
         try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Customer", logs);
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            
-            List<AgentLogDTO> logs = new ArrayList<>();
+
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_CUSTOMER");
             lastRan = hostDateObj.getDateModified();
@@ -3373,7 +3407,7 @@ public class InterfaceOracleToTipQaDAO {
                     for (Object[] queryResult : hostWoCustomer) {
                         hostRecordDate = (Date) queryResult[0];
 
-                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Work Order record: " + (String) queryResult[3]));
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + (String) queryResult[3], logs);
 
                         StgWoCustomer stgWoCustomer = new StgWoCustomer();
 
@@ -3396,12 +3430,13 @@ public class InterfaceOracleToTipQaDAO {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer", logs);
                 }
             }
-            agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer");
             return  response;
         } catch (Exception ex) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
             throw ex;
         }
     }

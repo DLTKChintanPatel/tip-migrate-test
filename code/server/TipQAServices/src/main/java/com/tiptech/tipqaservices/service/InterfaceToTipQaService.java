@@ -1,4 +1,4 @@
-// LINT_TAG D533A728B0191832B3712267ABB05053C1AB7CDF03A960D64D2D27D13620901F
+// LINT_TAG D758B2297F2DD18E9C8987D791B0A5A3B12E591736572E73240785C926A1566E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,7 +112,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface staging to TipQa");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentBom Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

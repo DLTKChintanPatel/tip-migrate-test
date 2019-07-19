@@ -1,4 +1,4 @@
-// LINT_TAG 7275DA16B8E930CFE10E945E66DE7B38392114F780A244C009B2AB692D5C7620
+// LINT_TAG 1C0475AFD7C55F119F59CA28FF5B05F660BD8575AF78AE01815C61C96947B445
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1342,7 +1342,7 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(workOrder)) {
             cr.add(Restrictions.eq("workOrder", workOrder));
         }
-        if(!isNullorEmpty(workOrder)) {
+        if(!isNullorEmpty(partRev)) {
             cr.add(Restrictions.eq("ulPartRev", partRev));
         }
         cr.add(Restrictions.eq("RStatus", "A"));

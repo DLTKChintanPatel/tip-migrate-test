@@ -1,4 +1,4 @@
-// LINT_TAG 4F2C2D31762031DF8EBC6320B2CDB5084E4DFA24A6BC53D2AF79AEB61BC9FC2D
+// LINT_TAG 4F0D73C067F52D5757393027E8CC9BFC36B339BADC43369D341ED1352C701D4D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -15,12 +15,9 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
@@ -133,15 +130,17 @@ public class StgVendorDAO {
                     session.update(stgVendorSites);
                 }
 //                tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: "
+                                + stgVendorSites.getSiteCode(),logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgVendorSites.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " + stgVendorSites.getSiteCode() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " +
+                            stgVendorSites.getSiteCode() + "; Exception: " + e.getMessage(), logs);
 //            if (tx != null) {
 //                tx.rollback();
 //            }
@@ -158,7 +157,7 @@ public class StgVendorDAO {
         Criteria cr = session.createCriteria(GVendorSites.class);
         cr.add(Restrictions.eq("VNumber", vNumber));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(isSiteId) {
+        if(!isSiteId) {
             cr.add(Restrictions.eq("siteCode", siteCodeOrHostSiteId));
         } else {
             cr.add(Restrictions.eq("hostSiteId", siteCodeOrHostSiteId));

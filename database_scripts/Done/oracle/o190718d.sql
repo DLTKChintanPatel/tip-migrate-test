@@ -1,0 +1,20 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: mwi
+       date: 07/17/2019
+    versions: 7.10.10
+      issue: 35655
+       desc: Add new Export Classification table
+*/
+
+Create Table AC_EXPORT_CLASSIFICATION (
+  EXPORT_CLASSIFICATION VARCHAR2(50 char) NOT NULL,
+  EXPORT_CLASSIFICATION_DESC VARCHAR2(255 char),
+  R_STATUS VARCHAR2(1 char) NOT NULL,
+  BUSINESS_UNIT VARCHAR2(3 char) NOT NULL
+);
+
+ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT);
+
+Insert Into SQL_UPDATE values ('o190718d', '7.10.10', SYSDATE, SYSDATE);

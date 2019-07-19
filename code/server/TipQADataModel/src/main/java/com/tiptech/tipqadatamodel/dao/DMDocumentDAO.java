@@ -1,4 +1,4 @@
-// LINT_TAG C8F189119FE5F0E7DB2FF1B6D7CFB9806E465D192264A7FCA47B1EEB2C32D8A4
+// LINT_TAG 32A34FBBEE1475046E233394E6CEB94FF381A16ABC4AE2CAB1D72AB3B1A0AB0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
@@ -21,8 +22,10 @@ import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
+import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
@@ -47,8 +50,10 @@ import java.util.List;
 import java.util.Map;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Path;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -81,6 +86,9 @@ public class DMDocumentDAO extends BaseDAO {
      
     @Autowired
     private AgingDAO agingDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -1617,8 +1625,72 @@ public class DMDocumentDAO extends BaseDAO {
         DmDocument dmDocument =(DmDocument) session.createQuery(criteria).uniqueResult();
         return dmDocument;
     }
+    
+    public Predicate filterByProject(CriteriaBuilder builder, CriteriaQuery<DmDocument> criteria, Path<String> project, String loginId, String businessUnit) {
+        AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBum( loginId, businessUnit);
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( businessUnit );
+
+        if ( userBuInfo == null || busUnit == null ) {
+            throw new IllegalArgumentException("Invalid loginId: " + loginId + " businessUnit: " + businessUnit + " combination");
+        }
         
-    public List<DmDocument> getDmEscalationList(String dmTypeCode, Long dmsn, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedStatus, List<String> businessUnitList) {
+        if(!"T".equals(busUnit.getActivateProjAccs())) {
+            return builder.and();
+        }
+
+        Long leftSignificantDigits = busUnit.getSigNumOfPrjCh();
+        if ( leftSignificantDigits == null ) {
+            leftSignificantDigits = Long.valueOf(0L);
+        }
+        
+        String includeNull = busUnit.getInclNullProjects();
+        String accessType = userBuInfo.getProjectAccess();
+
+        Subquery<String> sub = criteria.subquery(String.class);
+        Root<GProjectIdRel> subRoot = sub.from(GProjectIdRel.class);
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subRoot.get("loginid"), loginId));
+        subPredicates.add(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        if (leftSignificantDigits.intValue() == 0) {
+            sub.select(subRoot.get("project"));
+        } else {
+            sub.select(builder.substring(subRoot.get("project"), 0, leftSignificantDigits.intValue()));
+        }
+        sub.where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
+        if (!"A".equals(accessType)) {
+            if ("T".equals(includeNull)) {
+                if (leftSignificantDigits.intValue() == 0) {
+                    return builder.or(builder.not(builder.in(project).value(sub)), builder.isNull(project));
+                } else {
+                    return builder.or(builder.not(builder.in(builder.substring(project, 0, leftSignificantDigits.intValue())).value(sub)), builder.isNull(project));
+                }
+            } else {
+                if (leftSignificantDigits.intValue() == 0) {
+                    return builder.not(builder.in(project).value(sub));
+                } else {
+                    return builder.not(builder.in(builder.substring(project, 0, leftSignificantDigits.intValue())).value(sub));
+                }
+            }
+        } else {
+            if ("T".equals(includeNull)) {
+                if (leftSignificantDigits.intValue() == 0) {
+                    return builder.or(builder.in(project).value(sub), builder.isNull(project));
+                } else {
+                    return builder.or(builder.in(builder.substring(project, 0, leftSignificantDigits.intValue())).value(sub), builder.isNull(project));
+                }
+            } else {
+                if (leftSignificantDigits.intValue() == 0) {
+                    return builder.in(project).value(sub);
+                } else {
+                    return builder.in(builder.substring(project, 0, leftSignificantDigits.intValue())).value(sub);
+                }
+            }
+        }
+    }
+    
+    public List<DmDocument> getDmEscalationList(String dmTypeCode, Long dmsn, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedStatus, List<String> businessUnitList, String loginId, String businessUnit) {
+                
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
@@ -1626,6 +1698,8 @@ public class DMDocumentDAO extends BaseDAO {
 
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        
+        predicates.add(filterByProject(builder, criteria, root.get("project"), loginId, businessUnit));
 
         if (!StringHelper.isNullorEmpty(dmTypeCode)) {
             if (dmTypeCode.contains("%") || dmTypeCode.contains("_")) {
@@ -1658,19 +1732,22 @@ public class DMDocumentDAO extends BaseDAO {
         predicates.add(builder.in(root.get("dmTypeCode")).value(typeList));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("dmsn")));
         List<DmDocument> dmEscalationList = session.createQuery(criteria).getResultList();
+        
         return dmEscalationList;
     }
     
     public List<DmDocument> getDmVoidDocumentList(GEscalationDocumentQueryRequestDTO req) {
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();      
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<DmDocument> criteria = builder.createQuery(DmDocument.class);
         Root<DmDocument> root = criteria.from(DmDocument.class);
-
+        
         List<Predicate> predicates = new ArrayList<>();
-
+                
         predicates.add(builder.equal(root.get("businessUnit"), req.getBusinessUnit()));
-
+        
+        predicates.add(filterByProject(builder, criteria, root.get("project"), req.getLoginId(), req.getBusinessUnit()));
+        
         if (req.getDmsn() != null) {
             predicates.add(builder.equal(root.get("dmsn"), req.getDmsn()));
         }
@@ -1745,6 +1822,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("dmsn")));
         List<DmDocument> dmEscalationList = session.createQuery(criteria).getResultList();
+        
         return dmEscalationList;
     }
     
