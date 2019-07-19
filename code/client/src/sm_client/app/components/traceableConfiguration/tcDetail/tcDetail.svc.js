@@ -1,4 +1,4 @@
-// LINT_TAG 566117F6D716D0FDE74826DCAFA5E01FDF07202E853751B763A83D0DAD4E693A
+// LINT_TAG F38A2BA52D654FE0716982109F8E5D842ABA661C00EA181A60638BDE3E69115E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -765,7 +765,7 @@ class tcDetailService {
     getTccTop () {
         let tccTopView = [
             {
-                "id":               "operationCode",
+                "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "OPERATION_CODE",
                 "isVisible":        true,

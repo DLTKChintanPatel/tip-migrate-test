@@ -4571,6 +4571,12 @@ div.camera-modal > div.modal-dialog {
   overflow-y: auto;
 }
 
+.dx-datagrid-filter-row,
+.dx-datagrid-filter-row .dx-editor-cell .dx-texteditor-input
+{
+    background-color: skyblue;
+}
+
 .agent-sidenav li .row {
     /* border-top: 2px solid #ebebe0; */
     cursor: pointer;

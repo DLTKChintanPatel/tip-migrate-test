@@ -21,6 +21,7 @@ class CorrectiveActionController extends ComponentController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListConfigGenericName = 'catypelist';
         this.dataService = dataService;
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -808,8 +809,11 @@ class CorrectiveActionController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCa' ).modal( 'show' );
             } else {
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 angular.element( '#reassignModel' ).modal( 'show' );
                 openReassignModal( this.caType, this, "CA" );
+                }, 0);
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
@@ -896,11 +900,17 @@ class CorrectiveActionController extends ComponentController {
     }
 
     drilldownAssignedTo() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownRevisedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     setRecord(record, scope) {
@@ -948,10 +958,13 @@ class CorrectiveActionController extends ComponentController {
 
     /**Called when user click on Add Data segment from CA Type setup */
     addDataSegment() {
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         let findFormParams = {
             "appliesTo": "CA"
         };
         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     /**Called when user click on Ok button in data segment find form*/
@@ -1618,9 +1631,12 @@ class CorrectiveActionController extends ComponentController {
 
     openLoginIdFindForm (rowIndex) {
         if (!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
+            this.findFormLoaded.loginId = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.loginIdRowIndex = rowIndex;
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
+            }, 0);
         }
     }
 
@@ -1665,6 +1681,8 @@ class CorrectiveActionController extends ComponentController {
                 "caLetter":     caLetter,
                 "businessUnit": this.domain.getCaRecord().businessUnit
             };
+            /** Clear the custom data element values before loading them from DB and setting them. */
+            this.clearCustomDataElementValues(elementIdList);
             return this.dataService.getSavedCustomElementDataForCa( params ).then( data => {
                 data = data.data;
                 let message = data.message;
@@ -1673,18 +1691,61 @@ class CorrectiveActionController extends ComponentController {
                     this.displayErrorMessage( this.warningMessage );
                 } else {
                     if ( data.customElementsData ) {
-                        this.assignCustomDataToElement( data.customElementsData );
+                        this.assignCustomDataToElement( data.customElementsData, false, caLetter );
                     }
                 }
             } );
         }
     }
 
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key in this.lookUpUIElementById) {
+                if (elementIdList[i] == this.lookUpUIElementById[key].elementId) {
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+
+                            this.customElementData[elementIdList[i]] = "";
+                            if (this.lookUpUIElementById[key].attachmentSettings) {
+                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            }
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb, validationOnly ) {
+    assignCustomDataToElement ( dataFromDb, validationOnly, caLetter ) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
+                if ( caLetter && caLetter != dataFromDb[i].caLetter ) {
+                    continue;
+                }
                 for ( let key in this.lookUpUIElementById ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
                         switch ( this.lookUpUIElementById[key].elementType ) {

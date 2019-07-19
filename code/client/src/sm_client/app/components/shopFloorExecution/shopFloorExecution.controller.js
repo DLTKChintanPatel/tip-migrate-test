@@ -1,4 +1,4 @@
-// LINT_TAG 13B33825CA5FC77721B794B3E2DD9B2C64C79125A11E61489DF47614FF3098B4
+// LINT_TAG 875AC31C8C0C2FDC7B06FD30F9858DE067C4B88BC79415B66E63290421B92D5D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5463,7 +5463,7 @@ class ShopFloorExecutionController extends ComponentController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : 'N/A';
         this.tccData.partNumber = this.domain.selectedWorkOrderData.partNumber;
-        // this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        this.tccData.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When only one row is selected
         if ( selectedRows.length == 1 && selectedRows[0].serialNum ) {
@@ -5485,6 +5485,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tccData.dateCode = '';
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
+        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
         } else {
@@ -5528,7 +5529,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev );
+                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1%", this.configurationPartRev );
                     angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
@@ -5602,29 +5603,29 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     createTCConfig () {
-        if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
-            let params = {
-                "workOrder":    this.tccData.workOrder,
-                "businessUnit": this.domain.selectedWorkOrderData.businessUnit,
-                "partNumber":   this.tccData.partNumber
-            };
-            this.getTraceableBOMUpper( params ).then ( ( data ) => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    if ( data.snBOMUpperList.length > 0 ) {
-                        this.snBOMUpperList = data.snBOMUpperList;
-                        this.bomPartRevExits = true;
-                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    } else {
-                        this.createConfig();
-                    }
-                }
-            } );
-        } else {
-            this.createConfig();
-        }
+        // if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
+        //     let params = {
+        //         "workOrder":    this.tccData.workOrder,
+        //         "businessUnit": this.domain.selectedWorkOrderData.businessUnit,
+        //         "partNumber":   this.tccData.partNumber
+        //     };
+        //     this.getTraceableBOMUpper( params ).then ( ( data ) => {
+        //         if ( data.message ) {
+        //             this.warningMessage = data.message;
+        //             angular.element( '#warningMess' ).modal( 'show' );
+        //         } else {
+        //             if ( data.snBOMUpperList.length > 0 ) {
+        //                 this.snBOMUpperList = data.snBOMUpperList;
+        //                 this.bomPartRevExits = true;
+        //                 angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+        //             } else {
+        //                 this.createConfig();
+        //             }
+        //         }
+        //     } );
+        // } else {
+        this.createConfig();
+        // }
     }
 
     createConfig ( useTraceableBomConfirmed ) {
@@ -5654,7 +5655,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.failedSerialList = [];
             if ( data.message ) {
                 if ( data.message == "INVALID_OPERATION_CODE" ) {
-                    if ( self.snSetup.operationValidate === 'V' /* || self.snSetup.operationValidate === 'N' */ ) {
+                    if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
                         self.validationWarningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
                         self.tccData.operationCode = "";
                         self.operationCodeField = true;
@@ -5789,7 +5790,7 @@ class ShopFloorExecutionController extends ComponentController {
     getTccTop () {
         let tccTopView = [
             {
-                "id":               "operationCode",
+                "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "OPERATION_CODE",
                 "isVisible":        true,

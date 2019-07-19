@@ -1,4 +1,4 @@
-// LINT_TAG 19B1CCDA2613933063F17B101FBB5EBB548164BCDF31D6E1B95E743BF94AF1A0
+// LINT_TAG C5C798097334A46AB168D9F98467DCA05CD9A40998ED190791555A7B1EF839AC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3475,6 +3475,12 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.department.departmentquery",
                                         "isVisible":  this.userCanViewPage('ACfrmGDepartments330'),
                                         "accessType": this.userData.menuAccessMap.ACfrmGDepartments330 ? this.userData.menuAccessMap.ACfrmGDepartments330.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.EXPORT_CLASSIFICATION,
+                                        "url":        "app.codemaintenance.exportclassification.exportclassificationquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmExportClassification330'),
+                                        "accessType": this.userData.menuAccessMap.ACfrmExportClassification330 ? this.userData.menuAccessMap.ACfrmExportClassification330.accessType : "N"
                                     },
                                     {
                                         "name":       lang.EXPORT_LICENSE,

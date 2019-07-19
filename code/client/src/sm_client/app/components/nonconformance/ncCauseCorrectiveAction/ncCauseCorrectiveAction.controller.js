@@ -196,7 +196,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -836,7 +839,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     if ( data.isCreateApprovalGroup ) {
                         self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+                        self.findFormLoaded.reassign = true;
+                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            openPersonApprovalGroupModal( self, "NC_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "ncnumber":       data.ncRecord.ncnumber,
@@ -988,6 +994,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
+        }
+        if (this.ncRecord) {
+            if ( this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA' ) {
+                this.domain.setProcessEnabled( true );
+            } else if ( this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA' ) {
+                this.domain.setProcessEnabled( false );
+    }
         }
     }
 

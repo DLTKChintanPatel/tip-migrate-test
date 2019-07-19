@@ -1,4 +1,4 @@
-// LINT_TAG 1EBEE34919EE07E980442330E301A6C6385DC38D99691963F91942B74C91EB3F
+// LINT_TAG 5409C4499A53F74B9B05064188DFAE369C8A1FDAE5DFDF11748E115EECD865AB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -246,7 +246,10 @@ class ncClosureController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -372,9 +375,12 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
         this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
-
-        if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' ) {
-            this.domain.setProcessEnabled( true );
+        if (this.ncRecord) {
+            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' ) {
+                this.domain.setProcessEnabled( true );
+            } else if ( this.ncPwAdmin.allowProcWcl != 'T' && this.ncRecord.ncStatus == 'WCL' ) {
+                this.domain.setProcessEnabled( false );
+            }
         }
     }
 

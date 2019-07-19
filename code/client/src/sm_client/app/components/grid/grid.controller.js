@@ -16,7 +16,7 @@ export function getGridInstance ( containerName ) {
     return $( '#' + containerName ).dxDataGrid( 'instance' );
 }
 
-export function activatePivotGrid ( thisGrid, lang ) {
+export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
     let pivotbutton = {
         "location": "after",
         "widget":   "dxButton",
@@ -24,6 +24,10 @@ export function activatePivotGrid ( thisGrid, lang ) {
             "hint":    lang.PIVOT_GRID,
             "icon":    "toolbox",
             "onClick": function ( e ) {
+                if (findFormLoaded) {
+                    findFormLoaded.pivotGrid = true;
+                }
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                 angular.element( '#pivotGrid' ).modal( 'show' );
                 var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
                 let dataSource = pivotGridInstance.getDataSource();
@@ -33,6 +37,7 @@ export function activatePivotGrid ( thisGrid, lang ) {
                         pivotGridInstance.getFieldChooserPopup().show();
                     }
                 }, 250 );
+                }, 0);
             }
         }
     };

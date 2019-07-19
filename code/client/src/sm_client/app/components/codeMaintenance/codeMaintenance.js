@@ -1,4 +1,4 @@
-// LINT_TAG 9BB05F9EED3CD52598FD0CD20E31B1F19B876A85E3ECCFA1693F5839773811A7
+// LINT_TAG C0AD352C7D173A7A29706FFD43CCC0C111A30865EFB206449AECF35F600ADBC5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,6 +43,7 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
+import exportClassification from './exportClassification/exportClassification';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 import dmTaskCode from './dmTaskCode/dmTaskCode';
@@ -121,6 +122,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     locationCode.name,
     partGroup.name,
     exportLicense.name,
+    exportClassification.name,
     assetStatus.name,
     keyword.name,
     assetCategory.name,

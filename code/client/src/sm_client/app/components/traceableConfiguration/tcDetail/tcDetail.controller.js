@@ -1,4 +1,4 @@
-// LINT_TAG 525B3F03DA06B867A8E70189200857DC66D197D27E05559D80D333D18FE18520
+// LINT_TAG 3285F8E1F3A2A17926C9494EE916B0BD8E469D3EF63EB2345188AD9002201D07
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2199,7 +2199,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.newTcRecord.loginId = this.userData.loginId;
         this.ulPartRevFromServer = null;
         this.isTraceBomConfirmed = false;
-        this.specifyUseTraceBom = false;
+        this.specifyUseTraceBom = true;
         this.newTcRecord.popLowerLvlUsingWoPickList = this.userData.businessUnitObj.usePickListCreateConfig == "T" ? true : false;
         this.itemMasterRec = {};
         angular.element("#tcCreateModal").modal("show");
@@ -2386,6 +2386,12 @@ class TcDetailController extends TraceableConfigurationController {
         this.isTraceBomConfirmed = true;
         angular.element( '#warningMessageYesNoModal2' ).modal( 'hide' );
         this.createIndependentTc(  );
+    }
+
+    specifyUseTraceBomChanged () {
+        if (!this.specifyUseTraceBom) {
+            this.isTraceBomConfirmed = false;
+        }
     }
 
     createTcConfigValidate() {
@@ -2673,7 +2679,9 @@ class TcDetailController extends TraceableConfigurationController {
             this.dataService.getItemMaster(params, true).then(data => {
                 if (!data.data.message && data.data.itemMaster) {
                     this.itemMasterRec = data.data.itemMaster;
-                    this.newTcRecord.traceBomPartRev = this.itemMasterRec.partRevision;
+                    if (this.snSetupObj.revFromBomRecv == 'R') {
+                        this.newTcRecord.traceBomPartRev = this.itemMasterRec.partRevision;
+                    }
                 }
             });
         }

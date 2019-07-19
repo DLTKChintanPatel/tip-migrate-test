@@ -328,11 +328,23 @@ class ReassigneeFindFormController {
         }
     }
 
+    getModuleForScreenName(moduleScreenName) {
+        let result = "";
+        switch (moduleScreenName) {
+            case "NC_TYPE_FIELD":
+                result = 'NC';
+                break;
+            default:
+                result = moduleScreenName;
+        }
+        return result;
+    }
+
     getAppIds() {
         let params = {
             "approvalGroup": this.appGroup.approvalGroup,
             "businessUnit":  this.userData.businessUnit,
-            "module":        funcModule,
+            "module":        this.getModuleForScreenName(funcModule),
             "approval":      isApproval
         };
         this.dataService.getApprGroupsIds(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG FC89BECE0C9ADD25CA1B693421570E42FD0630350823DDC8CCE83FD98ABD8611
+// LINT_TAG FF7B619328A3D5DF706A0929B3F620829D4A5D894675164D793EF92004E52423
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4214,12 +4214,12 @@ class DataService {
         let key = JSON.stringify(params);
         if (this.customElementIdCache[key]) {
             return new Promise((resolve, reject) => {
-                resolve(this.customElementIdCache[key]);
+                resolve(angular.copy(this.customElementIdCache[key]));
             });
         } else {
             return this.doPut('dataCapture/getAllElements', params).then(result => {
                 if (!result.data.message) {
-                    this.customElementIdCache[key] = result;
+                    this.customElementIdCache[key] = angular.copy(result);
                 }
                 return result;
             });
@@ -5526,6 +5526,14 @@ class DataService {
 
     saveUpdateExportLicenseData(params) {
         return this.doPut('exportLicense/update', params);
+    }
+
+    getExportClassificationForCodeMaintenance(params) {
+        return this.doPut('cm/getExportClassificationForCodeMaintenance', params);
+    }
+
+    saveOrUpdateExportClassificationForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateExportClassificationForCodeMaintenance', params);
     }
 
     getAllLowerLevelPartList(params) {

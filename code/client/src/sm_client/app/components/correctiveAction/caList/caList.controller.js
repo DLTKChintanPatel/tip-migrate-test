@@ -81,7 +81,7 @@ class CaListController extends CorrectiveActionController {
         this.domain.setIsStateFromCaUIConfig( false );
         this.applyMenuItemAccess ();
 
-        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 ) {
+        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getCurrentGridResults();
             this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
@@ -279,7 +279,7 @@ class CaListController extends CorrectiveActionController {
             };
             e.toolbarOptions.items.push( mr );
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.caListGridData );
+            activatePivotGrid( e, this.vari[0], this.findFormLoaded );
         };
         return gridConfig;
     }

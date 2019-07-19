@@ -1,4 +1,4 @@
-// LINT_TAG E093BC4EFCD948834AAE003F06F069082882C522D59DC5179C45F05CFC896A70
+// LINT_TAG BB71844A5F6AF458880B216A347D5AFB9BF03F0F6BC4427161651C57C942C590
 'use strict';
 
 class TraceableResultService {
@@ -252,7 +252,7 @@ class TraceableResultService {
     getTccTop () {
         let tccTopView = [
             {
-                "id":               "operationCode",
+                "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "OPERATION_CODE",
                 "isVisible":        true,

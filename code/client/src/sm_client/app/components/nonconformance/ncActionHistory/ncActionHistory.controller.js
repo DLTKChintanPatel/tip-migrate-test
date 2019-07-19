@@ -1,4 +1,4 @@
-// LINT_TAG A224F6A5535F7C3AF59504843002F0AB574BC2A1E56A93DFD9327F74B39F49CE
+// LINT_TAG 8FB02F8DEF0E6AE054680138450D2CF73545DBE804EE756182C81FAE94F81E4A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -129,7 +129,10 @@ class NcActionHistoryController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
