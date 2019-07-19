@@ -1,4 +1,4 @@
-// LINT_TAG 6CB8090E4E94EC4CC7CFCAF1F40B4B8E9F009FB3BDB1B8D60682D87162028339
+// LINT_TAG 181C68146F9E756BEAE8158B6A989AEDF66E653044AFDB30BB128E29FB3D172F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
@@ -32,6 +33,7 @@ import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
+import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -60,6 +62,9 @@ public class InterfaceController {
 
     @Autowired
     private InterfaceToTipQaService interfaceToTipQaService;
+
+    @Autowired
+    private TipQaCommodityAgent tipQaCommodityAgent;
 
     @Autowired
     private AgentLog agentLog;
@@ -366,14 +371,16 @@ public class InterfaceController {
     public @ResponseBody
     BaseDTO processAgent(@RequestBody AgentProcessRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Boolean result = true;
         try {
-            if (request != null && request.validate() && (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()))) {
-                if (interfaceOracleToTipQaService.processAgent(request)) {
-                //if (processAgentService.processAgent(request)) {
+            if (request != null && request.validate()) { 
+                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                    result = (interfaceOracleToTipQaService.processAgent(request));
+                }    
+                if (result) {
                     response.setMessage("processed Agent successfully!");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                }
-                else {
+                } else {
                     response.setMessage("Error processing agent " + request.getAgentType());
                 }
             }
@@ -406,6 +413,30 @@ public class InterfaceController {
         return response;
     }
 
+    //for debugging only!
+    @RequestMapping(value = "/interface/processAgentSAP", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO processAgentSAP(@RequestBody SAPAgentProcessRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        Boolean result = true;
+        try {
+            if (request != null && request.validate()) { 
+                if (request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())) {
+                    result = (tipQaCommodityAgent.processCommodity(request));
+                }    
+                if (result) {
+                    response.setMessage("processed Agent successfully!");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                } else {
+                    response.setMessage("Error processing agent " + request.getAgentType());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Error processing agent " + request.getAgentType() + ": "+ e.getMessage());
+        }
+        return response;
+    }
 
     //for debugging
     @RequestMapping(value = "/interface/getProfileBu", method = RequestMethod.PUT)

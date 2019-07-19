@@ -1,4 +1,4 @@
-// LINT_TAG E7E7DD581E2298FA98D52B4580643C93133B7F77F79B7B40A0ECD9A4E8FEED8C
+// LINT_TAG 32CDA9AB29DC0C4A422D90B29BAC3A55C71A3A70D08374711C3E86B5926360BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +16,13 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
+import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
  * @author mob
  */
+@XmlRootElement(name = "StgBase")
 public class StgBase extends DomainBase {
  
     private EnumTypes.AGENT_STAT agentStat;

@@ -1,4 +1,4 @@
-// LINT_TAG 9874CF04A2DDDA5A4F2622A637B01B53BB8FACE39782051EC63B0F91D794888
+// LINT_TAG 6B80773A8C3A58DA0E612D3C225E8B771CD8A44ECF3B7F6CE85DC8F4DE295404
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,11 +7,13 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
+import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
  * @author mob
  */
+@XmlRootElement(name = "CommodityHost")
 public class StgMasterBase extends StgBase {
 
 

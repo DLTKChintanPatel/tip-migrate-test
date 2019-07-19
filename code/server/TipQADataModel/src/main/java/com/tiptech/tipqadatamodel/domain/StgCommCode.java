@@ -1,4 +1,4 @@
-// LINT_TAG AEBE2C5EFFB6C51C4FBC25C9526BFA25C443E879C369F61BA5B8C88A54C0C426
+// LINT_TAG 708467088467E31AC45E35EC0376667C85BE3372A6B0749B1292499409A3BC90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlRootElement;
 /**
  *
  * @author mob
  */
+@XmlRootElement(name = "Commodity")
 public class StgCommCode extends StgMasterBase {
     
     private long commCodeId;
@@ -41,6 +44,7 @@ public class StgCommCode extends StgMasterBase {
         return commRefNum;
     }
 
+    @XmlElement
     public void setCommRefNum(String commRefNum) {
         this.commRefNum = commRefNum;
     }
@@ -49,6 +53,7 @@ public class StgCommCode extends StgMasterBase {
         return commDesc;
     }
 
+    @XmlElement
     public void setCommDesc(String commDesc) {
         this.commDesc = commDesc;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 5087C8B82F7DD5DEAE37DB860ABAB6868966F838F1CD38038E6DCA4E5D6A48A1
+// LINT_TAG A92A0A98AC4B94439AFB2AB795AF5A32EEB0350B71BDBCB94384027D61854B0D
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -20,13 +20,16 @@ public class InterfaceOptions {
     @JsonProperty("TOracleToQAOptions.Data")
     public OracleToQAOptions oracleToQAOptions;
     
-    @JsonProperty("THostToQAOptions.Data")
-    public HostToQAOptions hostToQAOptions;
-
     //Public property only; don't generate getter/setter
     //Create only a separate getter getQAToOracleOptionsData property (see below)
     @JsonProperty("TQAToOracleOptions.Data")
     public QAToOracleOptions qaToOracleOptions;
+
+    @JsonProperty("TSAPOptions.Data")
+    public SAPOptions sapOptions;
+
+    @JsonProperty("THostToQAOptions.Data")
+    public HostToQAOptions hostToQAOptions;
 
     public InterfaceOptions() {
     }
