@@ -1,4 +1,4 @@
-// LINT_TAG 9F1089F77A67213589CF4276F56970303CDB959889D8553FBF563E829247B75D
+// LINT_TAG D492A7362782D33955486926F6CE92C9C1C02AEC5554EE828DC8E4DED680E5A8
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -108,7 +108,9 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
     manageScreenAccess() {
         this.isScreenReadOnlyGrid = false;
         // this.domain.accessType != "E"
-        if (!this.domain.currentSelectedRecord || this.domain.accessType != "E"  || this.domain.currentSelectedRecord.rstatus != "A" || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
+        if (!this.domain.currentSelectedRecord || this.domain.accessType != "E"  || this.domain.currentSelectedRecord.rstatus != "A" || 
+        this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||
+        !(this.userData.menuAccessMap.ACtsPartNumber746 && this.userData.menuAccessMap.ACtsPartNumber746.accessType == "E")) {
             this.isScreenReadOnlyGrid = true;
         }
         this.gridCanEdit = !this.isScreenReadOnlyGrid;

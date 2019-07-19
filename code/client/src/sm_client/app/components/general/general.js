@@ -1,4 +1,4 @@
-// LINT_TAG 8A9BF57F480BA1F274D8B6BE561D6CC2E792E9D2C6297C9687E64B999BF3167
+// LINT_TAG 2D5524782A6536279F71F659236222139694C640F01D8D04DC7F801AD4B5DF29
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -42,44 +42,46 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
+import exportClassification from './exportClassification/exportClassification';
 import 'angular-ui-sortable';
 
 let general = angular.module('app.general', [
-        'ui.router',
-        'ui.bootstrap',
-        capabilityCode.name,
-        qualitativeIndicator.name,
-        supplierStatus.name,
-        supplierType.name,
-        surveyApproval.name,
-        specificInstruction.name,
-        binLocation.name,
-        causeCode.name,
-        correctiveActionCode.name,
-        designAuthority.name,
-        defectCode.name,
-        dispositionCode.name,
-        defectLocation.name,
-        standardClosure.name,
-        standardDisposition.name,
-        taskCode.name,
-        complaintCode.name,
-        customerMaster.name,
-        workCenter.name,
-        workOrderType.name,
-        programCode.name,
-        titleOccupation.name,
-        department.name,
-        subscriptionIdentifier.name,
-        workShift.name,
-        countryCode.name,
-        recordLock.name,
-        warehouse.name,
-        factoryCode.name,
-        commodityCode.name,
-        locationCode.name,
-        partGroup.name,
-        exportLicense.name
+    'ui.router',
+    'ui.bootstrap',
+    capabilityCode.name,
+    qualitativeIndicator.name,
+    supplierStatus.name,
+    supplierType.name,
+    surveyApproval.name,
+    specificInstruction.name,
+    binLocation.name,
+    causeCode.name,
+    correctiveActionCode.name,
+    designAuthority.name,
+    defectCode.name,
+    dispositionCode.name,
+    defectLocation.name,
+    standardClosure.name,
+    standardDisposition.name,
+    taskCode.name,
+    complaintCode.name,
+    customerMaster.name,
+    workCenter.name,
+    workOrderType.name,
+    programCode.name,
+    titleOccupation.name,
+    department.name,
+    subscriptionIdentifier.name,
+    workShift.name,
+    countryCode.name,
+    recordLock.name,
+    warehouse.name,
+    factoryCode.name,
+    commodityCode.name,
+    locationCode.name,
+    partGroup.name,
+    exportLicense.name,
+    exportClassification.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
@@ -87,7 +89,7 @@ let general = angular.module('app.general', [
         $stateProvider
             .state('app.general', {
                 abstract: true,
-                url: '/general',
+                url:      '/general',
                 template: '<general></general>'
             });
     })

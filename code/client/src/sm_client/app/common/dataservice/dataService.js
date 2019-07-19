@@ -1,4 +1,4 @@
-// LINT_TAG 13CE4B26BC53F0BB7CBA64CDD9563B911CCDE1BC127F858904127A13F3D11EB7
+// LINT_TAG FF7B619328A3D5DF706A0929B3F620829D4A5D894675164D793EF92004E52423
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5526,6 +5526,14 @@ class DataService {
 
     saveUpdateExportLicenseData(params) {
         return this.doPut('exportLicense/update', params);
+    }
+
+    getExportClassificationForCodeMaintenance(params) {
+        return this.doPut('cm/getExportClassificationForCodeMaintenance', params);
+    }
+
+    saveOrUpdateExportClassificationForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateExportClassificationForCodeMaintenance', params);
     }
 
     getAllLowerLevelPartList(params) {
