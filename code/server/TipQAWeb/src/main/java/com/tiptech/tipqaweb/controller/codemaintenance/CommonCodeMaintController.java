@@ -1,4 +1,4 @@
-// LINT_TAG 1C91586137344265C4331F939537EDA0ACE5453BF5DAFC8453F17E9B58865CB
+// LINT_TAG F13B81C341C484FFA3E4DB93B537E9729C4749D7FB52E6B81CED8140CC11972E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,10 @@ import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRe
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
@@ -3679,6 +3683,34 @@ public class CommonCodeMaintController {
             response.setMessage(e.getMessage());
             return response;
 
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getExportClassificationForCodeMaintenance", method = RequestMethod.PUT)
+    public AcExportClassificationResponseDTO getExportClassifactionForCodeMaintenance(@RequestBody AcExportClassificationRequestDTO request) {
+        AcExportClassificationResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getExportClassifications(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcExportClassificationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/saveOrUpdateExportClassificationForCodeMaintenance", method = RequestMethod.PUT)
+    public AcExportClassificationSaveResponeDTO saveOrUpdateExportClassificationForCodeMaintenance(@RequestBody AcExportClassificationSaveRequestDTO request) {
+        AcExportClassificationSaveResponeDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateExportClassificationRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AcExportClassificationSaveResponeDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

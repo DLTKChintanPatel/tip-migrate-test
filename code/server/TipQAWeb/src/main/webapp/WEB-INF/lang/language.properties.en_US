@@ -8050,3 +8050,5 @@ YEAR_MONTH=Year Month
 AT_SN=AT_SN
 EXPORT_CLASSIFICATION_US=Export Classification US
 EXPORT_CLASSIFICATION_UK=Export Classification UK
+EXPORT_CLASSIFICATION=Export Classification
+ENTER_EXPORT_CLASSIFICATION=Please enter an Export Classification before continuing.

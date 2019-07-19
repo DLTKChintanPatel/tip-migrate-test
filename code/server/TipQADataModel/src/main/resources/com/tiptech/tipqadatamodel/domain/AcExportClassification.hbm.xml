@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.AcExportClassification" optimistic-lock="version" table="AC_EXPORT_CLASSIFICATION">
+    <comment>AC Export Classification table.</comment>
+    <composite-id>
+      <key-property column="EXPORT_CLASSIFICATION" length="50" name="exportClassification" type="string"/>
+      <key-property column="BUSINESS_UNIT" length="3" name="businessUnit" type="string"/>
+    </composite-id>
+    <property name="exportClassificationDesc" type="string">
+      <column length="255" name="EXPORT_CLASSIFICATION_DESC"/>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+  </class>
+</hibernate-mapping>

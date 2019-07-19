@@ -1,4 +1,4 @@
-// LINT_TAG 66A61CD332A550D8E17049CA2C294C8585E851CD9B6A82801FE93C4B05446C2A
+// LINT_TAG 14AC24D9C2983DAA4E4BDB556D05318EC6E8890F759B374775E93549A8CB39AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,11 @@ import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.AcExportClassification;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -5467,6 +5472,38 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GWorkOrders> woList = workOrderDAO.getGWorkOrderRepairNumList(req.getRepairNumber(), businessUnits);
         response.setWorkOrderList(woList);
+        return response;
+    }
+    
+    public AcExportClassificationResponseDTO getExportClassifications(AcExportClassificationRequestDTO request) {
+        AcExportClassificationResponseDTO response = new AcExportClassificationResponseDTO();
+        List<String> businessUnitList = null;
+        if(request.isIncludeChild()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+
+        List<AcExportClassification> exportClassificationList = accessControlDAO.getExportClassifications(request.getExportClassification(), request.getExportClassificationDesc(), request.getrStatus(), businessUnitList);
+        response.setExportClassificationList(exportClassificationList);
+
+        return response;
+    }
+
+    public AcExportClassificationSaveResponeDTO saveOrUpdateExportClassificationRecord(AcExportClassificationSaveRequestDTO request) throws Exception {
+        AcExportClassificationSaveResponeDTO response = new AcExportClassificationSaveResponeDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getExportClassificationRecord().getBusinessUnit());
+        AcExportClassification exportClassification = accessControlDAO.getExportClassification(request.getExportClassificationRecord().getExportClassification(), businessUnits);
+        if(exportClassification != null && request.isIsNew() == true) {
+            if(exportClassification.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_RECORD_EXIST");
+            } else {
+                response.setMessage("DUPLICATE_RECORD");
+            }
+        } else {
+            AcExportClassification exportClassificationRecord = accessControlDAO.saveOrUpdateExportClassificationRecord(request.getExportClassificationRecord(), request.isIsNew());
+            response.setExportClassificationRecord(exportClassificationRecord);
+        }
         return response;
     }
 }
