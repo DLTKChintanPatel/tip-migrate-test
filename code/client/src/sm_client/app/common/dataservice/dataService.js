@@ -1,4 +1,4 @@
-// LINT_TAG 13CE4B26BC53F0BB7CBA64CDD9563B911CCDE1BC127F858904127A13F3D11EB7
+// LINT_TAG FC89BECE0C9ADD25CA1B693421570E42FD0630350823DDC8CCE83FD98ABD8611
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6028,6 +6028,10 @@ class DataService {
     }
     getgtProcessData(params) {
         return this.doPut("gt/gtProcessData", params);
+    }
+
+    getCalRecord(params) {
+        return this.doPut("gt/getCalRecord", params);
     }
 
     listTransactionOut(params) {
