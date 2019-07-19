@@ -1,4 +1,4 @@
-// LINT_TAG 70A88D4575776413D3961CF73EE9E51311D20D623B19F01C8E8207EF269BDEF3
+// LINT_TAG 76B293AC39284EF98F177ADD5E31D4380382A4CD636CA08978888C5B260D5CEB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -200,7 +200,16 @@ class RiDefaultCriteriaController extends ComponentController {
     classCodeChanged () {
         // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         if ( this.critRecord.planCode == "1916" ) {
-            this.dependentListPopulateDefault();
+            if ( this.critRecord.classification && this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
+                this.getAqlSampleListByPlanCode();
+                this.enableDisableBasedOnPlanCode();
+                this.dependentListPopulateDefault();
+            } else {
+                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                this.okExecute = "methodReset";
+                angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
+                this.enableDisableBasedOnPlanCode();
+            }
         }
         this.dataChanged();
     }
@@ -372,6 +381,7 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
+                this.enableDisableBasedOnPlanCode();
                 return;
             }
         }
@@ -437,19 +447,25 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.inspectionLevelDisable = false;
             }
         } else if ( this.critRecord.planCode == "1916" ) {
-            let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.aqlDisable = true;
-                    this.percentageQtyDisable = true;
-                    break;
-                default:
-                    this.aqlDisable = false;
-                    this.percentageQtyDisable = false;
-                    break;
+            if ( !this.critRecord.classification || !this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
+                this.aqlDisable = true;
+                this.inspectionLevelDisable = true;
+                this.percentQtyDisable = true;
+            } else {
+                let cls = this.critRecord.classification;
+                let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
+                switch (level) {
+                    case 'Minor':
+                    case 'Major':
+                    case 'Critical':
+                        this.aqlDisable = true;
+                        this.percentageQtyDisable = true;
+                        break;
+                    default:
+                        this.aqlDisable = false;
+                        this.percentageQtyDisable = false;
+                        break;
+                }
             }
         }
     }
@@ -707,6 +723,31 @@ class RiDefaultCriteriaController extends ComponentController {
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riDefaultCriteriaHistoryList );
         };
         return gridConfig;
+    }
+
+    warnClickOK () {
+        switch ( this.okExecute ) {
+            case "methodReset":
+                this.resetMethod();
+                break;
+            default:
+                break;
+        }
+        this.okExecute = null;
+    }
+
+    resetMethod () {
+        let sampMethod = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
+        $log.info( "resetMethod: ", sampMethod );
+        this.critRecord.planCode = sampMethod;
+        this.critRecord.percentQty = null;
+        this.critRecord.aql = null;
+        this.getAqlSampleListByPlanCode();
+        if (this.critRecord.planCode != '1916') {
+            this.enableDisableBasedOnPlanCode();
+        }
+        this.dependentListPopulateDefault();
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 }
 
