@@ -1,4 +1,4 @@
-// LINT_TAG 5944933A4F7F88CCF71BD736174C1AB4419243537753789FF0949A55776A7EC8
+// LINT_TAG 94A16EB22281EB46ECC5C19EC7AB56C5FAAC9BF86E18E39F87690828F1FC9AFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -292,10 +292,15 @@ public class RoutingCodeService {
                 "A");
         routeOld.setRStatus("I");
         saveObjectList.add(routeOld);
-
+        
+        GRouteCode routeLatest = routeCodeDAO.getLatestRouteCode(req.getRouteCode().getRouteCode(),
+                req.getRouteCode().getRouteNumber(),
+                businessUnitList,
+                req.getRouteCode().getRoutingSequenceId());
+        
         GRouteCode routeNew = req.getRouteCode();
         routeNew.setDateModified(now);
-        routeNew.setRouteRev(routeNew.getRouteRev() + 1);
+        routeNew.setRouteRev(routeLatest.getRouteRev() + 1);
         routeNew.setGRouteCodePk(0);
         saveObjectList.add(routeNew);
 

@@ -1,4 +1,4 @@
-// LINT_TAG C65CA6081EE3CA18BBAC926CD157240103BE81E12CA1D914BEEE1F19D4C0B17
+// LINT_TAG 96BB7278558F478181303AF89CBF860012C9C2010CD6737CA0E1CFFFC3EB435D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -724,5 +724,25 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         
         return queryList(GRouteOperationSteps.class, conditions);
+    }
+    
+    public GRouteCode getLatestRouteCode(String routeCode, Long routeNumber, List<String> businessUnitList, Long routingSequenceNum) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TOP 1 * FROM G_ROUTE_CODE");
+        sql.append("        WHERE ROUTE_CODE = :routeCode");
+        sql.append("        AND ROUTE_NUMBER = :routeNumber");
+        sql.append("        AND ROUTING_SEQUENCE_ID = :routingSequenceNum");
+        sql.append("        AND BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        ORDER BY ROUTE_REV DESC");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), GRouteCode.class);
+        
+        query.setParameter("routeCode", routeCode);
+        query.setParameter("routeNumber", routeNumber);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("routingSequenceNum", routingSequenceNum);
+        
+        return (GRouteCode) query.uniqueResult();
     }
 }
