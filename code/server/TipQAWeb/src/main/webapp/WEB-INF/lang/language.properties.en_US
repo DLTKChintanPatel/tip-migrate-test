@@ -1374,7 +1374,7 @@ LINE_SEPARATOR=Line Separator
 ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS=Enable Configuration Updates from Inspection Transactions
 PREDISPOSITION_CODE=Predisposition Code
 WORK_ORDER_PART_NUMBER=Work Order Part Number
-REQUIRE_A_SUPPLIER_SITE_CODE_TO_BE_ENTERED_WHEN_INITIATING_AN_AUDIT_ON_THE_AUDIT_PROCESS_SCREEN=Required a Supplier Site Code to be entered when initiating an Audit on the Audit Process Screen
+REQUIRE_A_SUPPLIER_SITE_CODE_TO_BE_ENTERED_WHEN_INITIATING_AN_AUDIT_ON_THE_AUDIT_PROCESS_SCREEN=Require a Supplier Site Code to be entered when initiating an Audit on the Audit Process Screen
 PRIMARY_CA_EMAIL_RECIPIENT=Primary CA Email Recipient
 INTERFACE_REASON_CD_DESTROY=Destroyed
 A_DUPLICATE_COMMON_CRITERIA_RELATION_ALREADY_EXISTS_IN_THE_DATABASE=A duplicate Common Criteria Relation already exists in the database. Please re-enter
@@ -7983,3 +7983,4 @@ USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL = The Currently Logged in user is 
 IMPORT_CRITERIA_RESULTS=Import Criteria Results
 WORK_CENTER_DESCRIPTION = Work Center Description
 SPLIT_FROM_NC_NUMBER = Split from NC number
+
