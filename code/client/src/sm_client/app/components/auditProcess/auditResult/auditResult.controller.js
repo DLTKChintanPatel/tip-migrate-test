@@ -495,7 +495,7 @@ class AuditResultController extends AuditProcessController {
                 "isReadOnly":              true,
                 "dataSourceName":          "uiDataSource",
                 "bindValue":               "completedByName",
-                "isDrilldown":             true,
+                "isDrilldown":             false,
                 "drilldownClickEventName": 'drilldownCompletedBy'
             }
         ];
@@ -989,11 +989,29 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 }
             } else {
-                this.continueComplete();
+                if (this.validateCritStatus()) {
+                    this.continueComplete();
+                }
             }
         } else {
-            this.continueComplete();
+            if (this.validateCritStatus()) {
+                this.continueComplete();
+            }
         }
+    }
+
+    validateCritStatus() {
+        let isValid = true;
+        if (this.auditCriteriaAndDetails.amType.statusRequired == 'T') {
+            let offendingRecords = [];
+            offendingRecords = this.auditCriteriaGridData.filter(row => !row.amResult.operationStatus ).map(row => row.amResult.critCode);
+            if (offendingRecords.length > 0) {
+                this.warningMessage = this.getVariMessage('PLEASE_ENTER_CRIT_STATUS_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
+                angular.element('#warningMess').modal('show');
+                isValid = false;
+            }
+        }
+        return isValid;
     }
 
     continueComplete () {
@@ -1081,6 +1099,7 @@ class AuditResultController extends AuditProcessController {
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
         amRecord.dateCompleted = this.dateToFrmtDate(new Date());
+        amRecord.inspBy = this.userData.loginId;
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let totalPossible = 0;
             let totalScore = 0;
