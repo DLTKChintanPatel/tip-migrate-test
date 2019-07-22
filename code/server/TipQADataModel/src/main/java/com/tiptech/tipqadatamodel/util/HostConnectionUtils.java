@@ -62,8 +62,18 @@ public final class HostConnectionUtils {
             try {
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
                     Properties prop = new Properties();
-                    prop.setProperty("dialect", "org.hibernate.dialect.SQLServerDialect");
-                    prop.setProperty("hibernate.connection.driver_class", "com.microsoft.sqlserver.jdbc.SQLServerDriver");
+                    String dialect = null;
+                    String driverClass = null;
+
+                    if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                        dialect = "org.hibernate.dialect.OracleDialect";
+                        driverClass = "oracle.jdbc.driver.OracleDriver";
+                    } else if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                        dialect = "org.hibernate.dialect.SQLServerDialect";//todo add support for deltek with oracle
+                        driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+                    }
+                    prop.setProperty("dialect", dialect);
+                    prop.setProperty("hibernate.connection.driver_class", driverClass);
                     prop.setProperty("hibernate.connection.url", interfaceProfile.getDbConnUrl());
                     prop.setProperty("hibernate.connection.username", interfaceProfile.getSchemaName());
                     prop.setProperty("hibernate.connection.password", interfaceProfile.getSchemaPassword());
