@@ -1,4 +1,4 @@
-// LINT_TAG 595E406324451B98643E463BA1891257F8D8F672DE101D62CD3F9628CA9B68AD
+// LINT_TAG 95AE709052497F250C43C8CCC344D92547A9472A32A16ED6BEEDE4D4766B814F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
 import java.io.IOException;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
 
@@ -769,10 +770,10 @@ public class InterfaceToTipQaDAO {
         try {
             String dbField;
             for (String prop: objectProperties) {
-                try{
-                dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
-                result.put(dbField, prop);
-                }catch(Exception e){
+                try {
+                    dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
+                    result.put(dbField, prop);
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
             }
@@ -786,16 +787,14 @@ public class InterfaceToTipQaDAO {
     public List<String> getObjectProperties(Object obj) {
         List<String> result = new ArrayList<>();
         try {
-
-            for (Method method : obj.getClass().getDeclaredMethods()) {
-                String methodName = method.getName();
-                if (methodName.startsWith("set")) {
-                    String name = methodName.substring(3);
-                    name = name.substring(0, 1).toLowerCase() + name.substring(1);
-                    result.add(name);
+            Class curClass = obj.getClass();
+            while (!curClass.getSimpleName().equals("Object")) {
+                Field[] fields = curClass.getDeclaredFields();
+                for (Field field: fields) {
+                    result.add(field.getName());
                 }
+                curClass = curClass.getSuperclass();
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -867,6 +866,7 @@ public class InterfaceToTipQaDAO {
                                        Map<String, String> missMatchProperties, String[] propertiesToSkip) throws IOException, SQLException {
         //Nothing to do for new record
         if (newRecord == true) {
+            copyProperties(source, target);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
             return;
@@ -908,17 +908,22 @@ public class InterfaceToTipQaDAO {
                 mergedPropertiesToSkip.add(propertyName);
 
                 Long allowType = settings.getOverwriteSetting();
+
+                if (allowType == DO_NOT_ALLOW) {
+                    continue;
+                }
                 
-                //@TODO set null
-                Object value = mapSourcePropToGetterMethod.get(propertyName).invoke(source);
-                
-                if (allowType == DO_NOT_ALLOW) {continue;}
-                
-                if (allowType == ALLOW && value != null) {
-                   mapTargetPropToSetterMethod.get(propertyName).invoke(target,value );
+                else if (allowType == ALLOW) {
+                   if (mapSourcePropToGetterMethod.get(propertyName).invoke(source) == null) {
+                       mapTargetPropToSetterMethod.get(propertyName).invoke(target, (Object)null);
+                   }
+                   else {
+                       mapTargetPropToSetterMethod.get(propertyName).invoke(
+                               target, mapSourcePropToGetterMethod.get(propertyName).invoke(source));
+                   }
                 } else if (allowType == ALLOW_EXCEPT_NULL && (mapSourcePropToGetterMethod.get(propertyName).invoke(source) != null)) {
                     mapTargetPropToSetterMethod.get(propertyName).invoke(
-                            target, value);
+                            target, mapSourcePropToGetterMethod.get(propertyName).invoke(source));
                 }
             }
 
@@ -933,20 +938,24 @@ public class InterfaceToTipQaDAO {
                     String basePropName = missMatchProperties.get(stgPropName);
                     Long allowType = getAllowType(overwriteSettings, mapTargetPropToDbCol.get(basePropName));
                     mergedPropertiesToSkip.add(stgPropName);
-                    if (allowType == DO_NOT_ALLOW) {continue;}
-                    Object value = mapSourcePropToGetterMethod.get(stgPropName).invoke(source);
-                    if (allowType == ALLOW && value != null) {
-                        
-                        mapTargetPropToSetterMethod.get(basePropName).invoke(
-                                source, value);
+                    if (allowType == DO_NOT_ALLOW) {
+                        continue;
+                    }
+                    else if (allowType == ALLOW) {
+                        if (mapSourcePropToGetterMethod.get(stgPropName).invoke(source) == null) {
+                            mapTargetPropToSetterMethod.get(basePropName).invoke(target, (Object)null);
+                        }
+                        else {
+                            mapTargetPropToSetterMethod.get(basePropName).invoke(
+                                    target, mapSourcePropToGetterMethod.get(stgPropName).invoke(source));
+                        }
                     } else if (allowType == ALLOW_EXCEPT_NULL && (mapSourcePropToGetterMethod.get(stgPropName).invoke(source) != null)) {
                         mapTargetPropToSetterMethod.get(basePropName).invoke(
-                                source, value);
+                                target, mapSourcePropToGetterMethod.get(stgPropName).invoke(source));
 
                     }
                 }
             }
-
             copyProperties(source, target, mergedPropertiesToSkip.toArray(new String[mergedPropertiesToSkip.size()]));
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -991,7 +1000,7 @@ public class InterfaceToTipQaDAO {
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
                     applyOverwriteSettings(logId, agentInfo, stgCommodity, commodity, newRecord,
                             new HashMap<>(), null);
-                    copyProperties(stgCommodity, commodity, getNullPropertyNames(stgCommodity));
+//                    copyProperties(stgCommodity, commodity, getNullPropertyNames(stgCommodity));
                     Boolean saveResult = false;
                     try {
                         saveResult = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
@@ -2244,9 +2253,9 @@ public class InterfaceToTipQaDAO {
                             srCommodityStatusDAO.saveOrUpdateSingleObject(b1);
                         } else {
                             //old
-                            applyOverwriteSettings(logId, agentInfo, asl, b, false,
-                                    new HashMap<>(), null);
-//                            copyProperties(asl, b);
+//                            applyOverwriteSettings(logId, agentInfo, asl, b, false,
+//                                    new HashMap<>(), null);
+                            copyProperties(asl, b);
                             b.setSupplierStatus("U");
                             b.setWhoModified("SYSTEM");
                             b.setDateModified(new Date());
@@ -2381,9 +2390,9 @@ public class InterfaceToTipQaDAO {
                         propertiesToSkip = defaultProperties;
                     }
 
-                    applyOverwriteSettings(logId, agentInfo, stgCustomer, gCustomer, newRecord,
-                            new HashMap<>(), propertiesToSkip);
-//                    copyProperties(stgCustomer, gCustomer, propertiesToSkip);
+//                    applyOverwriteSettings(logId, agentInfo, stgCustomer, gCustomer, newRecord,
+//                            new HashMap<>(), propertiesToSkip);
+                    copyProperties(stgCustomer, gCustomer, propertiesToSkip);
 
                     Boolean saveResult = true;
                     try {
@@ -2612,8 +2621,8 @@ public class InterfaceToTipQaDAO {
 
 
                        
-                        applyOverwriteSettings(logId, agentInfo, stgPoLineItem, riPoLineItem, newRecord,
-                            new HashMap<>(), null);
+//                        applyOverwriteSettings(logId, agentInfo, stgPoLineItem, riPoLineItem, newRecord,
+//                            new HashMap<>(), null);
                         copyProperties(stgPoLineItem, riPoLineShipment, getNullPropertyNames(stgPoLineItem));
 
                         Boolean saveResult = true;
@@ -2749,8 +2758,8 @@ public class InterfaceToTipQaDAO {
                                 
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
                             }
-                            applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
-                                        new HashMap<>(), propertiesToSkip);
+//                            applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
+//                                        new HashMap<>(), propertiesToSkip);
                             Boolean saveResult = gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
 
                             stgRouting.setrStatus(saveResult ? "C" : "E");
@@ -3361,8 +3370,8 @@ public class InterfaceToTipQaDAO {
                 riRecord.setInspRequired(stgReceiver.getInspRequired());
                 riRecord.setReceiverNum(stgReceiver.getReceiverNum());
 
-                applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord,
-                        new HashMap<>(), null);
+//                applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord,
+//                        new HashMap<>(), null);
 //                copyProperties(stgReceiver, riRecord, getNullPropertyNames(stgReceiver));
 
                 Boolean saveResult = true;
