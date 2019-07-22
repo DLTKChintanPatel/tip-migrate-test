@@ -1,4 +1,4 @@
-// LINT_TAG DB17C0674BD63C23076C786376DEC0825147FC0DEED24E83CEEBB171B2ACBCC5
+// LINT_TAG AD24FD2B4662B074C026AB9E1ED6DC70DCE7C86BA18F9C5C5910C503920FFC4D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -372,8 +372,21 @@ class ShopFloorExecutionController extends ComponentController {
             "viewingDoc":          false
         };
 
+        this.viewOverrideAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
         this.setupAttachBars(this.resultsAttachSettings);
         this.setupAttachBars(this.witnessCommentAttachSettings);
+        this.setupAttachBars(this.viewOverrideAttachSettings);
     }
 
     disableSubMenu(thisScope) {
@@ -1356,10 +1369,16 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    cancelClickedFromSkillLevelWarnModal() {
+        if (this.materialExpirSupOverrideFlag === true) {
+            this.currentElement.disableStartTime = true;
+        }
+    }
+
     cancelClickedFromWarnModal() {
         this.tempInventoryGridData = {};
         this.materialExpirSupOverrideFlag = false;
-        // this.disableStartTime(); //TODO:
+        this.currentElement.disableStartTime = true;
     }
 
     openMaterialExpirSupervisorOverrideModal() {
@@ -1464,6 +1483,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.tempInventoryGridData = {};
             this.drawRedBorder = false;
             this.materialExpirSupOverrideFlag = false;
+            this.currentElement.disableStartTime = false;
             angular.element("#supervisorOverride").modal("hide");
         } else {
             this.drawRedBorder = true;
@@ -1893,9 +1913,11 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.messageDialogBoxService.show(res.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.materialExpirViewOverrideGridData = res.data.materialExpirSupOverrideList;
-                this.materialExpirViewOverrideGridData.forEach(item => {
-                    this.loadViewOverrideMemoText(item);
-                });
+                if (this.materialExpirViewOverrideGridData && this.materialExpirViewOverrideGridData.length > 0) {
+                    this.materialExpirViewOverrideGridData.forEach(item => {
+                        this.loadViewOverrideMemoText(item);
+                    });
+                }
                 angular.element('#materialExpirViewOverrideModal').modal('show');
             }
         });
@@ -1928,6 +1950,12 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         };
+
+        gridConfig.onRowClick = (e) => {
+            this.viewOverrideAttachSettings.attachmentGrp = e.data.overrideAttachmentGrp;
+            this.currentSelectedViewOverrideRecord = e.data;
+        };
+
         return gridConfig;
     }
 
@@ -4555,6 +4583,7 @@ class ShopFloorExecutionController extends ComponentController {
     // Inventory allocation record integration on start stamp
 
     initiateInventoryGrid(element, fromStartTimeStamp) {
+        this.currentElement = element;
         if (element.requireInventoryItems == 'T') {
             let params = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,

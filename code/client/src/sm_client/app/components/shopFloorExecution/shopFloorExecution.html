@@ -357,7 +357,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelClickedFromSkillLevelWarnModal()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.performOverride()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
@@ -589,7 +589,7 @@
                                     </div>
                                     <div class="row margin-btn-rows" ng-show="element.elementType === 'timeControlled'">
                                         <div class='col-xs-12 text-right'>
-                                            <button class="btn btn-primary" ng-click="vm.getMaterialExpirViewOverrideList()">{{vm.vari[0].VIEW_OVERRIDE}}</button>
+                                            <button class="btn btn-primary" ng-disabled="element.requireInventoryItems != 'T'" ng-click="vm.getMaterialExpirViewOverrideList()">{{vm.vari[0].VIEW_OVERRIDE}}</button>
                                             <button class="btn" title="New" ng-click="vm.initiateInventoryGrid(element)"
                                                 ng-disabled="!vm.canAddDataSegmentInvRecord(element)"><i
                                                     class="glyphicon glyphicon-plus noMargin"></i>
@@ -1340,6 +1340,7 @@
                             selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.materialExpirViewOverrideGridContainer]"
                             lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
                         </tipgrid>
+                        <attachmentbar class="dropdown" settings="vm.viewOverrideAttachSettings"></attachmentbar>
                     </div>
                 </div>
             </div>
