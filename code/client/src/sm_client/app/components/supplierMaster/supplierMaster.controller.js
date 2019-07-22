@@ -1,27 +1,28 @@
-// LINT_TAG CC3FFB98604C985B52F2057F4ADB9FAE93C7EF82585BD942CACFE110328A7BDA
+// LINT_TAG 8CBAAEEAA20ADEDF778D0E724309B1B4188FC85178E1A13A59E2CFBBE34742FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
-class SupplierMasterController extends ComponentController{
-    constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout){
+class SupplierMasterController extends ComponentController {
+    constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout) {
         super(name, dataService, $state, $q, $scope);
-        this.domain = suppliermasterdomain; 
-    //    this.domain.smRecords.smResults = {};       
+        this.domain = suppliermasterdomain;
+        //    this.domain.smRecords.smResults = {};
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
-        this.dataService = dataService;   
-        this.vari = this.dataService.returnLanguage(); 
-        if (!this.vari){
+        this.dataService = dataService;
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari) {
             this.initLanguage($timeout);
-        }  
+        }
         this.$state = $state;
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
-        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.buildAccessMap();
 
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
 
@@ -44,86 +45,85 @@ class SupplierMasterController extends ComponentController{
         this.moveToFirstSiteCode = () => {
             $log.info('clickFirst');
             let index = this.getCurrentIndex();
-            if(index <= 0){
+            if (index <= 0) {
                 return;
-            }else{
+            } else {
                 this.selectSiteCodeByIndex(0, $element);
             }
-        }
-    
+        };
+
         this.moveToPrevSiteCode = () => {
             $log.info('clickPrev');
             let index = this.getCurrentIndex();
-            if(index <= 0){
+            if (index <= 0) {
                 return;
-            }else{
-                this.selectSiteCodeByIndex(index-1, $element);
+            } else {
+                this.selectSiteCodeByIndex(index - 1, $element);
             }
-        }
-        
+        };
+
         this.moveToNextSiteCode = () => {
             $log.info('clickNext');
             let index = this.getCurrentIndex();
-            if(index >= this.siteCodes.length-1){
+            if (index >= this.siteCodes.length - 1) {
                 return;
-            }else{
-                this.selectSiteCodeByIndex(index+1, $element);
+            } else {
+                this.selectSiteCodeByIndex(index + 1, $element);
             }
-        }
-    
+        };
+
         this.moveToLastSiteCode = () => {
             $log.info('clickLast');
             let index = this.getCurrentIndex();
-            if(index >= this.siteCodes.length-1){
+            if (index >= this.siteCodes.length - 1) {
                 return;
-            }else{
+            } else {
                 this.selectSiteCodeByIndex(this.siteCodes.length - 1, $element);
             }
-        }  
-        
+        };
+
         this.getSuppliers();
         this.moveToFirstSupplier = () => {
             $log.info('clickFirstSupplier');
             let index = this.getSupplierCurrentIndex();
-            if(index <= 0){
+            if (index <= 0) {
                 return;
-            }else{
+            } else {
                 this.selectSupplierByIndex(0, $element);
             }
-        }
-    
+        };
+
         this.moveToPrevSupplier = () => {
             $log.info('clickPrevSupplier');
             let index = this.getSupplierCurrentIndex();
-            if(index <= 0){
+            if (index <= 0) {
                 return;
-            }else{
-                this.selectSupplierByIndex(index-1, $element);
+            } else {
+                this.selectSupplierByIndex(index - 1, $element);
             }
-        }
-        
+        };
+
         this.moveToNextSupplier = () => {
             $log.info('clickNextSupplier');
             let index = this.getSupplierCurrentIndex();
-            if(index >= this.domain.supplierList.length-1){
+            if (index >= this.domain.supplierList.length - 1) {
                 return;
-            }else{
-                this.selectSupplierByIndex(index+1, $element);
+            } else {
+                this.selectSupplierByIndex(index + 1, $element);
             }
-        }
-    
+        };
+
         this.moveToLastSupplier = () => {
             $log.info('clickLastSupplier');
             let index = this.getSupplierCurrentIndex();
-            if(index >= this.domain.supplierList.length-1){
+            if (index >= this.domain.supplierList.length - 1) {
                 return;
-            }else{
+            } else {
                 this.selectSupplierByIndex(this.domain.supplierList.length - 1, $element);
             }
-        }
-        
+        };
+
         this.getPwadmin();
-   
     }
 
     buildAccessMap() {
@@ -174,7 +174,7 @@ class SupplierMasterController extends ComponentController{
     selectSupplierByIndex(index, element) {
         this.domain.currentRecordIndex = index;
         let newSup = this.domain.supplierList[index];
-        this.domain.setCurrentSupplier(newSup);  
+        this.domain.setCurrentSupplier(newSup);
         this.domain.setCurrentSiteCode(newSup.siteCode);
         this.setHeaderInfo(newSup);
         this.scope.$broadcast('SUPPLIER_CHANGED');
@@ -192,12 +192,11 @@ class SupplierMasterController extends ComponentController{
         }
         return out;
     }
-    
 
-    getSuppliers(){
-        if(this.domain.smRecords){
+    getSuppliers() {
+        if (this.domain.smRecords) {
             let selectedRows = this.domain.getSmRecord();
-            if(selectedRows && !this.domain.suppliers){
+            if (selectedRows && !this.domain.suppliers) {
                 /* let params = {
                     supplierNumber: selectedRows.supplier,
                     businessUnit: this.userData.businessUnit,
@@ -208,21 +207,21 @@ class SupplierMasterController extends ComponentController{
                         $log.info('Received: ', data);
                         this.domain.setSupplierList(data.data.supplierList);
                         if(data.data.supplierList.length > 0){
-                            this.domain.setCurrentSupplier(data.data.supplierList[0]);                        
+                            this.domain.setCurrentSupplier(data.data.supplierList[0]);
                         }
                     }); */
             }
         }
     }
 
-    //Set the header information using jQuery. 
-    setHeaderInfo(smRecord) { 
+    //Set the header information using jQuery.
+    setHeaderInfo(smRecord) {
         var supplierText = '';
-        
+
         // if (smRecord.supplier != null) {
         //     supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
         // }
-        
+
         $("#headerMrpStatus").text(smRecord.mrp_Status);
         $("#headerSuppStatus").text(smRecord.supplierStatus);
         $("#headerBusinessUnit").text(smRecord.businessUnit);
@@ -230,8 +229,7 @@ class SupplierMasterController extends ComponentController{
         // $("#headerSupplierCode").text(smRecord.siteCode);
         $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
     }
-        
-            
+
     navigateToFirstAvailable(params) {
         if ( this.domain.accessMap.tsGeneralInfo7 ) {
             this.$state.go('app.suppliermaster.smgeneral', params);
@@ -244,45 +242,45 @@ class SupplierMasterController extends ComponentController{
         } else {
             this.$state.go('app.suppliermaster.smqualitativeanalysis', params);
         }
-        // if a perm is added for qualitative analysis, this will have to be built out for the following 
-        // tabs as well 
+        // if a perm is added for qualitative analysis, this will have to be built out for the following
+        // tabs as well
     }
 
-    processSm(params){
-        return this.dataService.processSm(params).then(result => result.data)
+    processSm(params) {
+        return this.dataService.processSm(params).then(result => result.data);
     }
 
     getCurrentIndex() {
         this.currentSiteCode = this.domain.getCurrentSiteCode();
         this.siteCodes = this.domain.getSiteCodeList();
-        if(this.siteCodes && this.siteCodes.length > 0){
-            return this.siteCodes.indexOf(this.currentSiteCode)
+        if (this.siteCodes && this.siteCodes.length > 0) {
+            return this.siteCodes.indexOf(this.currentSiteCode);
         }
         return 0;
     }
 
     selectSiteCodeByIndex(index, element) {
-        this.domain.setCurrentSiteCode(this.domain.siteCodes[index]? this.domain.siteCodes[index] : null);
+        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : null);
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
     //TODO remove supplier site retrieval
-    getSupplierSites(){
-        if(this.domain.smRecords){
+    getSupplierSites() {
+        if (this.domain.smRecords) {
             let selectedRows = this.domain.getSmRecord();
-            if(selectedRows && !this.domain.siteCodes){ //If site code is already exist in domain, then don't call server to get sitecode every time we go to different tab in supplier master
+            if (selectedRows && !this.domain.siteCodes) { //If site code is already exist in domain, then don't call server to get sitecode every time we go to different tab in supplier master
                 // if(selectedRows){
-                    let params = {
-                    supplierNumber: selectedRows.supplier,
-                    businessUnit: selectedRows.businessUnit,
-                    loginId: this.userData.loginId,
-                }
+                let params = {
+                    "supplierNumber": selectedRows.supplier,
+                    "businessUnit":   selectedRows.businessUnit,
+                    "loginId":        this.userData.loginId,
+                };
                 this.dataService.getSupplierSites(params)
                     .then(data => {
                         $log.info('Received: ', data);
                         this.domain.setSiteCodeList(data.data.siteCodeList ? data.data.siteCodeList : []);
                         this.domain.setCurrentSiteCode(selectedRows.siteCode);
-                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode() : "";                    
+                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : "";
                     });
             }
         }
@@ -297,21 +295,21 @@ class SupplierMasterController extends ComponentController{
     }
 
     reactivateSupplier(confirmed) {
-        if(confirmed){
+        if (confirmed) {
             let params = {
-                supplierNumber: this.domain.getCurrentSupplier().supplier,
-                businessUnit: this.domain.getCurrentSupplier().businessUnit
-            }
+                "supplierNumber": this.domain.getCurrentSupplier().supplier,
+                "businessUnit":   this.domain.getCurrentSupplier().businessUnit
+            };
             this.dataService.reactivateSupplier(params).then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.$state.go('error', { data: this.warningMessage });     
+                    this.$state.go('error', { "data": this.warningMessage });
                 } else {
                     this.domain.getCurrentSupplier().rstatus = 'A';
                     this.scope.$broadcast('SUPPLIER_CHANGED');
-                }            
-            })
-        }else{
+                }
+            });
+        } else {
             angular.element('#confirmMess').modal('show');
         }
     }
@@ -334,9 +332,9 @@ class SupplierMasterController extends ComponentController{
             } );
     }
 
-    createSupplier(){
+    createSupplier() {
         this.domain.isCreating = true;
-        if(this.$state.current.name.includes('smgeneral')){
+        if (this.$state.current.name.includes('smgeneral')) {
             this.domain.dataEdited = true;
             this.scope.$broadcast('SR_RECORD_CREATE');
         } else {
@@ -345,21 +343,19 @@ class SupplierMasterController extends ComponentController{
         }
     }
 
-    saveChanges(){
+    saveChanges() {
         this.scope.$broadcast('SR_RECORD_SAVE');
     }
 
-    cancelChanges(){
+    cancelChanges() {
         this.domain.dataEdited = false;
         this.domain.isCreating = false;
-        if(this.domain.supplierSelected){
+        if (this.domain.supplierSelected) {
             this.scope.$broadcast('SR_RECORD_CANCEL');
         } else {
             this.$state.go("app.suppliermaster.supplierquery");
         }
-        
     }
-
 }
 
 export default SupplierMasterController;
