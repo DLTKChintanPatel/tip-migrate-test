@@ -61,14 +61,14 @@
 			</div>
 			<div class="col-sm-3" ng-if="!vm.element.dataSource[vm.element.bindValue2]">
 				<span>
-					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startStampClickEvent(vm.element)">
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || vm.element.disableStartTime" ng-click="vm.element.startStampClickEvent(vm.element)">
 						{{vm.lang.STAMP}}
 					</button>
 				</span>			
 			</div>
 			<div class="col-sm-3" ng-if="vm.element.dataSource[vm.element.bindValue2]">
 				<span>
-					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startStampClickEvent(vm.element)">
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || vm.element.disableStartTime" ng-click="vm.element.startStampClickEvent(vm.element)">
 						{{vm.lang.UN_STAMP}}
 					</button>
 				</span>			
