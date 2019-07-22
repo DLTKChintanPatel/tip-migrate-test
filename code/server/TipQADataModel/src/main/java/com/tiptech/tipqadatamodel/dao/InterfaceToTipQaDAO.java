@@ -542,7 +542,6 @@ public class InterfaceToTipQaDAO {
             for (StgBomUpper stgBomUpper : stgBomUppers) {
 
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Bom record: " + stgBomUpper.getUlPartNumber()));
-                String[] propertiesToSkip = null;
                 String errorMessage = null;
 
                 SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
@@ -553,11 +552,7 @@ public class InterfaceToTipQaDAO {
                     if ("D".equals(stgBomUpper.getTransType()) && !newRecord) {
                         snBomUpper.setRStatus("I");
                     }
-                    String[] nullPropertyNames = getNullPropertyNames(stgBomUpper);
                     String[] defaultProperties = {"attachmentGrp", "RStatus"};
-
-                    propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
-                            .toArray(String[]::new);
 
                     GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
 
@@ -878,6 +873,8 @@ public class InterfaceToTipQaDAO {
             List<String> mergedPropertiesToSkip = propertiesToSkip == null?
                     new ArrayList<>(): getMergedArrayList(propertiesToSkip);
 
+            mergedPropertiesToSkip.add("rStatus");
+            mergedPropertiesToSkip.add("RStatus");
 
             List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
                     agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
@@ -957,8 +954,9 @@ public class InterfaceToTipQaDAO {
             }
             copyProperties(source, target, mergedPropertiesToSkip.toArray(new String[mergedPropertiesToSkip.size()]));
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());
+            //todo uncomment log after testing
+            /*agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());*/
         } finally {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
@@ -988,10 +986,6 @@ public class InterfaceToTipQaDAO {
                      */
                     if ("D".equals(stgCommodity.getTransType()) && !newRecord) {
                         commodity.setRStatus("I");  //Inactivate the commodity in main table
-                    }
-
-                    if ((newRecord) || (!StringHelper.isNullorEmpty(stgCommodity.getCommDesc()) && !(stgCommodity.getCommDesc().equals(commodity.getCommDesc())))) {
-                        commodity.setCommDesc(stgCommodity.getCommDesc());
                     }
 
                     commodity.setHostLastImportDate(stgCommodity.getHostLastImportDate());
