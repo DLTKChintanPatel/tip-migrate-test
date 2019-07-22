@@ -1,4 +1,4 @@
-// LINT_TAG 9F2E47E4AB4A3696634BC532193694534C8E3468B67CC3051A95A55B5628BAF8
+// LINT_TAG 61AA2647C2832179E43EFE2092C0050A7BDC6FAA022174916C183CDA98A6242C
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -46,6 +46,15 @@ public class QAToDeltekOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonProperty("OrganizationID")
+    public String organizationID;
+
+    @JsonProperty("WarehouseOrganizationID")
+    public String warehouseOrganizationID;
+    
+    @JsonProperty("NumberOfLeftMostCharacters")
+    public Integer numberOfLeftMostCharacters;
 
     @Override
     public String toString() {
