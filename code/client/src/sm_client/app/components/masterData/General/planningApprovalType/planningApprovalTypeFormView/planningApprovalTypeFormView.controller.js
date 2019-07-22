@@ -1,4 +1,4 @@
-// LINT_TAG C7257F861B62B14FA525979D5237E0C095E0AD4F2F69FE16FBF8592E47562B16
+// LINT_TAG D5556691A966F9EAE54F205FFD7EEE902D485C227C926BEE2E13C552DB709F45
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -691,7 +691,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     openFindForm(index) {
-        openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE");
+        openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE", true, false);
     }
 
     approvalGroupClickOk(data) {
