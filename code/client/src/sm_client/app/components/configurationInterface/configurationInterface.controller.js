@@ -1,4 +1,4 @@
-// LINT_TAG CB292026201FE977C92C50122492CFFE38FD551987EFF5BC2D0BD378C39522FC
+// LINT_TAG 50E6F22A42FE015E795E0328696A23996E92AE72EE766A483E4ADB61E5E66D71
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -102,26 +102,31 @@ class configurationInterfaceController extends ComponentController {
     }
 
     clickAgent(agent) {
-        let params = agent;
-        this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
-        let nameToUrl = {
-            "agentLog":          'app.configurationinterface.agentlog',
-            "schedule":          'app.configurationinterface.schedule',
-            "options":           'app.configurationinterface.options',
-            "maintainence":      'app.configurationinterface.maintainence',
-            "overwriteSettings": 'app.configurationinterface.overwritesettings',
-            "hostMapping":       'app.configurationinterface.hostmapping',
-        };
-        const url = nameToUrl[this.domain.currentScreenName];
-        this.$state.go(url, {
-            'listData':  this.domain.originalGridDataFromInterface,
-            'agentData': params
-        });
+        if (!this.domain.recordEdited) {
+            let params = agent;
+            this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
+            let nameToUrl = {
+                "agentLog":          'app.configurationinterface.agentlog',
+                "schedule":          'app.configurationinterface.schedule',
+                "options":           'app.configurationinterface.options',
+                "maintainence":      'app.configurationinterface.maintainence',
+                "overwriteSettings": 'app.configurationinterface.overwritesettings',
+                "hostMapping":       'app.configurationinterface.hostmapping',
+            };
+            const url = nameToUrl[this.domain.currentScreenName];
+            this.$state.go(url, {
+                'listData':  this.domain.originalGridDataFromInterface,
+                'agentData': params
+            });
+        } else {
+            this.showWarningMessage('SAVE_DATA_WARNING');
+        }
     }
 
     redirectToSchedule(agent) {
         let params = agent;
-        this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
+        this.domain.currentSelectedAgent = this.domain.originalGridData
+            .filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
         //    let base_url = location.href;
         //     console.log(base_url);
         //     console.log(typeof base_url);

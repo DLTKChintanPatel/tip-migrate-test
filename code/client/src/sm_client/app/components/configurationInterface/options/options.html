@@ -1,5 +1,5 @@
 <div class="white-bk">
-    <div class="row">
+    <div class="row" ng-if="vm.queryData.mrpType == 'ORACLE'">
         <div class="col-sm-8 col-md-8">
             <!-- <div class="col-md-3" style="text-align:right">
                      <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ORGANIZATION_CODE}}">{{vm.vari[0].ORGANIZATION_CODE}}</label>
@@ -362,6 +362,135 @@
                         </fieldset>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-if="vm.queryData.mrpType == 'DELTEK'">
+        <div class="col-md-12">
+            <div ng-if="vm.queryData.agentType == 'Vendor'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].DELTEK_SUPPLIER_SITE_CODE_FOR_TIPQA_REPORTING}}</label>
+                        <input
+                            class="form-control" 
+                            type="text"
+                            ng-attr-title="{{vm.vari[0].DELTEK_SUPPLIER_SITE_CODE_FOR_TIPQA_REPORTING}}"
+                            ng-model="vm.interfaceAgentOptionsData.SiteCodeUFR"
+                            ng-disabled="vm.screenIsViewOnly"
+                            ng-change="vm.valueChanged()"
+                        />
+                    </div>
+                </div>
+            </div>
+            <div ng-if="vm.queryData.agentType == 'ItemMaster'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label
+                            ng-attr-title="{{vm.vari[0].DELTEK_REVISION_CONTROL_IN_USE}}">
+                            {{vm.vari[0].DELTEK_REVISION_CONTROL_IN_USE}}
+                            <input
+                                type="checkbox"
+                                ng-attr-title="{{vm.vari[0].DELTEK_REVISION_CONTROL_IN_USE}}"
+                                ng-model="vm.interfaceAgentOptionsData.RevisionControl"
+                                ng-disabled="vm.screenIsViewOnly"
+                                ng-change="vm.valueChanged()"
+                            />
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div ng-if="vm.queryData.agentType == 'POLine'">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label
+                        ng-attr-title="{{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}">
+                        {{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}
+                        </label>
+                        <input
+                            class="form-control" 
+                            type="text"
+                            ng-attr-title="{{vm.vari[0].PO_LINE_TYPES_TO_BE_IMPORTED_BY_THE_INTERFACE_SEPARATE_WITH_SEMICOLON_IE_GPSM}}"
+                            ng-model="vm.interfaceAgentOptionsData.POLineTypes"
+                            ng-disabled="vm.screenIsViewOnly"
+                            ng-change="vm.valueChanged()"
+                        />
+                    </div>
+                </div>
+            </div>
+            <div ng-if="vm.queryData.agentType == 'WorkOrder'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].WORK_ORDER_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                ng-attr-title="{{vm.vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}">
+                                {{vm.vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].ACTIVATE_WORK_ORDER_PICK_LIST}}"
+                                    ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderPickList"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div ng-if="vm.queryData.agentType == 'Receiver'">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].ITEM_RELATED_SETTINGS}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                ng-attr-title="{{vm.vari[0].SUBSTITUTE_VALUE_WHEN_ITEM_NUMBER_IS_NOT_PROVIDED_ON_A_RECEIVER}}">
+                                {{vm.vari[0].SUBSTITUTE_VALUE_WHEN_ITEM_NUMBER_IS_NOT_PROVIDED_ON_A_RECEIVER}}
+                            </label>
+                            <input
+                                class="form-control" 
+                                type="text"
+                                ng-attr-title="{{vm.vari[0].SUBSTITUTE_VALUE_WHEN_ITEM_NUMBER_IS_NOT_PROVIDED_ON_A_RECEIVER}}"
+                                ng-model="vm.interfaceAgentOptionsData.SubstitutePartNumber"
+                                ng-disabled="vm.screenIsViewOnly"
+                                ng-change="vm.valueChanged()"
+                            />
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vm.vari[0].RECEIPT_PO_RELATED}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                ng-attr-title="{{vm.vari[0].DELTEK_RECEIPT_START_DATE}}">
+                                {{vm.vari[0].DELTEK_RECEIPT_START_DATE}}
+                            </label>
+                            <input
+                                class="form-control" 
+                                type="date"
+                                ng-attr-title="{{vm.vari[0].DELTEK_RECEIPT_START_DATE}}"
+                                ng-model="vm.StartDateForDeltek"
+                                ng-disabled="vm.screenIsViewOnly"
+                                ng-change="vm.valueChanged()"
+                            />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label
+                                ng-attr-title="{{vm.vari[0].USE_UNIT_OF_MEASURE_CONVERSION_IN_RECEIVERS}}">
+                                {{vm.vari[0].USE_UNIT_OF_MEASURE_CONVERSION_IN_RECEIVERS}}
+                                <input
+                                    type="checkbox"
+                                    ng-attr-title="{{vm.vari[0].USE_UNIT_OF_MEASURE_CONVERSION_IN_RECEIVERS}}"
+                                    ng-model="vm.interfaceAgentOptionsData.UnitOfMeasureControl"
+                                    ng-disabled="vm.screenIsViewOnly"
+                                    ng-change="vm.valueChanged()"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
     </div>
