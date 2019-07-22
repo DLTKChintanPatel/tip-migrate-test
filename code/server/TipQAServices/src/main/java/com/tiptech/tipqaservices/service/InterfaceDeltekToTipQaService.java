@@ -1,4 +1,4 @@
-// LINT_TAG 1E8CDA4EA4EC161896406AC6AFA22B04EB7597A010FCB560CE2D29D125B0E108
+// LINT_TAG 6F0F43D42E5FC44CB68AFEABE16546AE865274116FC35AAB751D363E03D7EA94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -228,7 +228,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             response = interfaceDeltekToTipQaDAO.processAgentItemMaster(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface to staging");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

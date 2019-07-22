@@ -1,4 +1,4 @@
-// LINT_TAG 4DB304D7C0F7F1EBC0FB8E2511CC7A54636EEC5E2885EB90D519473F09A8366F
+// LINT_TAG B42808B349CD78EA7B36E45C458E1B885DAB782C3271C2FE57BD9C01497927C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -228,7 +228,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             response = interfaceOracleToTipQaDAO.processAgentItemMaster(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface to staging");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

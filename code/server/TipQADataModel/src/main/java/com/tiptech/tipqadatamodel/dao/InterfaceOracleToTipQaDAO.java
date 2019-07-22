@@ -1,4 +1,4 @@
-// LINT_TAG 605E28B0CD888B5E04DE3334A77E01E2DFC85012C419AA2D92074E979A0A01A1
+// LINT_TAG E1E0889ABE4762649A76CD4E37A216F42672F3B92565654A99E3BB16CF49A7F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -643,7 +643,6 @@ public class InterfaceOracleToTipQaDAO {
                         stgItemMaster.setPrvntWoCloseIncompConfig("F");
                         stgItemMaster.setPrvntWoCloseDeviceConfig("F");
                         stgItemMaster.setPrvntWoCloseRoutedQty("F");
-                        stgItemMaster.setTraceByShelfLife("F");
                         stgItemMaster.setTimeControlledItem("F");
                         stgItemMaster.setSoftwareRequired("F");
                         stgItemMaster.setHazmatControlled("F");
