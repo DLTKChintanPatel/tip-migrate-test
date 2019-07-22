@@ -1,4 +1,4 @@
-// LINT_TAG 4DB304D7C0F7F1EBC0FB8E2511CC7A54636EEC5E2885EB90D519473F09A8366F
+// LINT_TAG 631BC04221DFEBC10B63121894C34B19DCCA25B1BF036731F3C6E60B0D1110E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,7 +139,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 case COMMODITY:
                     response = processAgentCommodity(agentInfo);
                     break;
-                case PROJECT:
+                case CONTRACT:
                     response = processAgentProject(agentInfo);
                     break;
                 case CUSTOMER:
