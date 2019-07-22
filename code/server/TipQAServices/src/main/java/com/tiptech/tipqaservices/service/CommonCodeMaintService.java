@@ -1,4 +1,4 @@
-// LINT_TAG F3A76484E3C9DFCD1BCD112501B37FB94E5B38770E3FCAC3B7A987818F5FE6F8
+// LINT_TAG C0F16790B81C2B674E9A193BAB19478446EFF3C08B6C0AE74B59282B879F0173
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5556,7 +5556,7 @@ public class CommonCodeMaintService {
     }
 
     public BaseDTO saveUpdateGPlanApprTypeApprGrp(SaveUpdateGPlanApprTypeApprGrpRequestDTO request) throws SQLException{
-        BaseDTO response = null;
+        BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GPlanApprTypeApprGrp> gPlanApprTypeApprGrpList = request.getPlanApprTypeApprGrpList();
         if(gPlanApprTypeApprGrpList != null && gPlanApprTypeApprGrpList.size() > 0) {
