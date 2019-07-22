@@ -1,4 +1,4 @@
-// LINT_TAG FF7B619328A3D5DF706A0929B3F620829D4A5D894675164D793EF92004E52423
+// LINT_TAG F7E8A8EAF3C3814CC154AF98B067123FDD906C9848A29DA6D6C590B83E5FF7AF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -268,7 +268,7 @@ class DataService {
 
     forceHideLoadingModal() {
         this.xhr = 0;
-        this.updateReponses(true);
+        this.updateReponses(false);
     }
 
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
