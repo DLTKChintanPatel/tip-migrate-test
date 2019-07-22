@@ -1,4 +1,4 @@
-// LINT_TAG 1E8CDA4EA4EC161896406AC6AFA22B04EB7597A010FCB560CE2D29D125B0E108
+// LINT_TAG 1E28A0922B04B113C1449AB25AB288AD60712915E41842880807F6831D1587D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,13 +61,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         int reConnectTry = 0;
         boolean canOpen = false;
         while (reConnectTry < 3) {
-            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            canOpen = canConnectionOpen(sessionFactoryORA);
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            canOpen = canConnectionOpen(sessionFactoryDel);
             if(canOpen) {
                 break;
             }
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to ORACLE host database. Trying To Reconnect");
+                    "Can not Connect to ORACLE host database. Trying To Reconnect");
             Thread.sleep(5000);
             reConnectTry++;
         }
@@ -77,12 +77,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             return  false;
         }
 
-        // TODO check if this condition is still valid
         if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
-            //processAgentService.processAgentSchedule(request, agentInfo);
-            //response = true;
-
-//            response = processAgentService.processAgentRunOnce(request, agentInfo);
             GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
             agentStatusDAO.update(status);
@@ -95,9 +90,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private Boolean canConnectionOpen(SessionFactory sessionFactoryORA) {
-        Session session = sessionFactoryORA.openSession();
-        SQLQuery query = session.createSQLQuery("SELECT 1 FROM dual");
+    private Boolean canConnectionOpen(SessionFactory sessionFactory) {
+        Session session = sessionFactory.openSession();
+        //todo fix for both oracle and mssql
+        SQLQuery query = session.createSQLQuery("SELECT GETDATE()");
         boolean response = true;
         try {
             query.uniqueResult();
