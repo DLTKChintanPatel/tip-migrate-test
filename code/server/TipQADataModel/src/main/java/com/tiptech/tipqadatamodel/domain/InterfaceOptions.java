@@ -1,4 +1,4 @@
-// LINT_TAG A92A0A98AC4B94439AFB2AB795AF5A32EEB0350B71BDBCB94384027D61854B0D
+// LINT_TAG F6D1534AC50E01BE615DB051C956CC575B6D2DE1C10BD9E502D1F0E3B03B4ABB
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -30,6 +30,12 @@ public class InterfaceOptions {
 
     @JsonProperty("THostToQAOptions.Data")
     public HostToQAOptions hostToQAOptions;
+    
+    @JsonProperty("TDeltekToQAOptions.Data")
+    public DeltekToQAOptions deltekToQAOptions;
+    
+    @JsonProperty("TQAToDeltekOptions.Data")
+    public QAToDeltekOptions qAToDeltekOptions;
 
     public InterfaceOptions() {
     }
