@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.*;
@@ -21,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.*;
 
@@ -38,6 +42,15 @@ public class InterfaceDeltekToTipQaDAO {
 
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private AgentLog agentLog;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    @Autowired
+    private StgProjectDAO stgProjectDAO;
 
     private List<String> organizationIds;
     private List<String> operatingUnits;
@@ -177,6 +190,76 @@ public class InterfaceDeltekToTipQaDAO {
     public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+
+            Date lastRan = null;
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_PROJECT_V ");
+            if (!isNull(lastRan)) {
+                sql.append("where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryORA)) {
+                Session session = sessionFactoryORA.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostProjects = query.list();
+                    for (Object[] queryResult : hostProjects) {
+                        hostRecordDate = (Date) queryResult[0];
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Project record: " + (String) queryResult[3] + "; Task: " + (String) queryResult[7], logs);
+                        StgProject stgProject = new StgProject();
+                        stgProject.setTransType("A");
+                        stgProject.setrStatus("A");
+                        stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
+//                        stgProject.setHostOrganization(queryResult[1].toString());
+                        stgProject.setHostLastImportDate(dateUtils.getDateTime());
+                        stgProject.setHostMrpType(agentInfo.getMrpType());
+                        stgProject.setHostLastModifiedDate(hostRecordDate);
+
+                        response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+
+                    }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+                }
+                finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+
+        }
+        catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+        }
+        finally{
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+        }
         return response;
     }
 
