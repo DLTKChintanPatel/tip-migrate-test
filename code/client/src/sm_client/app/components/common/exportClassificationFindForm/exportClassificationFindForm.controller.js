@@ -1,0 +1,115 @@
+// LINT_TAG 842D9E4031D4A003C8DDB4B78630A32EEADA8D7A6EA8F0B95C9943446D762BD2
+
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+
+class ExportClassificationFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
+        this.name = 'exportClassificationFindForm';
+        this.dataService = dataService;
+        this.exportClassificationListGridContainer = 'exportClassificationListGridContainer';
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.initialize();
+    }
+
+    initialize() {
+        this.exportClassificationListGridData = [];
+        this.findForm = {};
+    }
+
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    findExportClassification() {
+        angular.element('#fexportClassificationResult').trigger('click');
+        this.exportClassificationListGridData = [];
+        let params = {
+            "exportClassification":     this.findForm.exportClassification ? this.findForm.exportClassification.toUpperCase() : "",
+            "exportClassificationDesc": this.findForm.description,
+            "rStatus":                  "A",
+            "businessUnit":             this.userData.businessUnit 
+        };
+        this.dataService.getExportClassificationList(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.exportClassificationListGridConfig = this.getExportClassificationListGridConfig();
+                this.exportClassificationListGridData = data.data.exportClassificationList;
+            }
+        });
+    }
+
+    getExportClassificationListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig[ 'columns' ] = this.getExportClassificationListGridColumns(this.vari[0]);
+        gridConfig[ 'height' ] = 320;
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.exportClassificationListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+                this.exportClassificationRowData = e.component.getSelectedRowsData(0)[0];
+            }
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.exportClassificationRowData = e.data;
+        };
+        return gridConfig;
+    }
+
+    getExportClassificationListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassification',
+                "caption":   lang.EXPORT_CLASSIFICATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassificationDesc',
+                "caption":   lang.DESCRIPTION
+            }
+        ];
+
+        return columns;
+    }
+
+    exportClassificationGridClickOK() {
+        let dataGrid = getGridInstance(this.exportClassificationListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+
+        parentScope.exportClassificationFindFormGridClickOK(selectedRows);
+    }
+
+    exportClassificationGridClickCancel() {
+        this.clearFields();
+        if ( parentScope.exportClassificationFindFormClickCancel ) {
+            parentScope.exportClassificationFindFormClickCancel();
+        }
+    }
+
+    clearFields() {
+        this.findForm = {};
+        this.exportClassificationRowData = {};
+    }
+}
+
+export function openExportClassificationFindForm(pageScope) {
+    angular.element('#fexportClassificationQuery').trigger('click');
+    parentScope = pageScope;
+}
+
+export default ExportClassificationFindFormController;
