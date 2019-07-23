@@ -1085,9 +1085,10 @@ class AuditResultController extends AuditProcessController {
                             angular.element('#warningMess').modal('show');
                         }
                         this.domain.amRecord = data1.auditIdentificationData.amRecord;
-                        this.auditCriteriaAndDetails.auditRecord = this.domain.auditRecord;
+                        this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
                         this.setHeaderInfo(this.domain.amRecord, this.parentScope);
                         this.updateResultSection(this.domain.amRecord);
+                        this.applyMenuItemAccess();
                         if (this.auditCriteriaAndDetails.amType.freqNumber > 0) {
                             this.createFutureAmRecord(angular.copy(this.domain.amRecord),
                                 angular.copy(data.amAuditToCommCodeTabDTO),
@@ -1105,7 +1106,7 @@ class AuditResultController extends AuditProcessController {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
-        amRecord.dateCompleted = this.dateToFrmtDate(new Date());
+        amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
         amRecord.inspBy = this.userData.loginId;
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let totalPossible = 0;
@@ -1201,7 +1202,7 @@ class AuditResultController extends AuditProcessController {
             "auditTypeRev":  amRecord.auditTypeRev,
             "revision":      1,
             "whoModified":   'system',
-            "dateModified":  this.dateToFrmtDate(new Date(currentDate)),
+            "dateModified":  this.frmtDateDetailedToDate(new Date(currentDate), true),
             "auditStatus":   'W',
             "toBeAudited":   amRecord.toBeAudited,
             "assignedTo":    amRecord.assignedTo,
