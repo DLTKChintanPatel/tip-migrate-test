@@ -1,4 +1,4 @@
-// LINT_TAG 181C68146F9E756BEAE8158B6A989AEDF66E653044AFDB30BB128E29FB3D172F
+// LINT_TAG EEBC9DAFC3A468F371C3D5D4D37F6E1B146E4D2C999A8835ED5B5FFE36F6F44D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
+import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
 import com.tiptech.tipqaservices.service.InterfaceService;
 import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
 import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
@@ -59,6 +60,9 @@ public class InterfaceController {
 
     @Autowired
     private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
+
+    @Autowired
+    private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
 
     @Autowired
     private InterfaceToTipQaService interfaceToTipQaService;
@@ -376,7 +380,9 @@ public class InterfaceController {
             if (request != null && request.validate()) { 
                 if (request.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
                     result = (interfaceOracleToTipQaService.processAgent(request));
-                }    
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                    result = (interfaceDeltekToTipQaService.processAgent(request));
+                }
                 if (result) {
                     response.setMessage("processed Agent successfully!");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
