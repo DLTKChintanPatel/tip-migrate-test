@@ -1,4 +1,4 @@
-// LINT_TAG 32F17EA460370C466335A9363006496DB3C519A6E5DD9AE990A105B5D5139E18
+// LINT_TAG 4623864D7B2860FCF04C55967F2508B80F501FEC507FB5860E65C3AFFC7A63E
 'use strict';
 import $log from 'hlog';
 
@@ -8,6 +8,21 @@ class DataSegmentDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.retrievalMethods = [
+            {
+                "method": "Entry"
+            },
+            {
+                "method": "Formula"
+            },
+            {
+                "method": "Polling"
+            },
+            {
+                "method": "Static"
+            }
+        ];
+        this.customDataCalcGridData = [];
     }
 
     clear () {

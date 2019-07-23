@@ -1,4 +1,4 @@
-// LINT_TAG E4FDB408766C224959FA99130C80DEECB5373885A040BC0AB85397CF34239366
+// LINT_TAG EC00019B1C22129B30686C0F7219A62E0DF61117654D496011F2655CF5132EFE
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -68,6 +68,11 @@ class DataSegmentDetailController extends DataSegmentController {
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true
         };
+
+        //Custom Data Calculation
+        this.customDataCalcGridContainer = "dataSegmentCustomDataGridContainer";
+        this.editCustomDataRow = false;
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
     }
 
     getListInvItemNumberGridConfig(self) {
@@ -195,6 +200,11 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToIP = ((this.domain.currentSelectedDataSegment.appliesToIP == true || this.domain.currentSelectedDataSegment.appliesToIP == 'T') ? true : false);
             this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
             this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
+            if (this.segmentRecord.elementType == "customDataCalculation") {
+                this.domain.customDataCalcGridData = this.segmentRecord.customGrid ? this.segmentRecord.customGrid : [];
+                this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
+                this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
+            }
             this.updatePreviewElement();
             this.methodChanged();
         } else {
@@ -250,10 +260,12 @@ class DataSegmentDetailController extends DataSegmentController {
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInserting = false;
+        this.domain.customDataCalcGridData = [];
     }
 
     dataModified() {
         this.domain.saveDataDisable = false;
+        this.segmentRecord.dataCaptureLevel = this.selectedElementType.id == 'customDataCalculatoin' ? 'O' : this.segmentRecord.dataCaptureLevel;
     }
 
     cancelChanges() {
@@ -514,6 +526,25 @@ class DataSegmentDetailController extends DataSegmentController {
             customAttributes.ovenAutoclaveNeeded = this.segmentRecord.ovenAutoclaveNeeded ? this.segmentRecord.ovenAutoclaveNeeded : 'F';
         }
 
+        //Attributes for custom data calculation
+        if (this.selectedElementType.id == "customDataCalculation" && this.domain.customDataCalcGridData && this.domain.customDataCalcGridData.length > 0) {
+            let index = 0;
+            for (; index < this.domain.customDataCalcGridData.length ;) {
+                let row = this.domain.customDataCalcGridData[index];
+                if (row.retrievalMethod == "Formula" && row.formula == "") {
+                    let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
+                    warningMessage = warningMessage.replace("%1%", this.segmentRecord.label);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {
+                        });
+                    return;
+                } else {
+                    index++;
+                }
+            }
+            customAttributes.customGrid = this.domain.customDataCalcGridData;
+        }
+
         params.attributes = JSON.stringify(customAttributes);
         //create clob---End
         params.businessUnit = this.userData.businessUnit;
@@ -547,6 +578,9 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                     }
                     this.newRecord = false;
+                    this.editCustomDataRow = false;
+                    this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
+                    this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
                 }
                 this.domain.saveDataDisable = true;
                 //Redirect to previsous state when needed
@@ -573,7 +607,8 @@ class DataSegmentDetailController extends DataSegmentController {
                                 this.selectedElementType.id == 'timeControlled' ||
                                 this.selectedElementType.id == 'sectionHeader' ||
                                 this.selectedElementType.id == 'radiogroup' ||
-                                this.selectedElementType.id == 'spcDataEntry');
+                                this.selectedElementType.id == 'spcDataEntry' ||
+                                this.selectedElementType.id == 'customDataCalculatoin');
     }
 
     openAuditTrailModal() {
@@ -631,7 +666,7 @@ class DataSegmentDetailController extends DataSegmentController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!this.domain.saveDataDisable) {
+                if (!this.domain.saveDataDisable || this.editCustomDataRow) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element('#warningModal').modal('show');
@@ -773,6 +808,207 @@ class DataSegmentDetailController extends DataSegmentController {
                 }
             }
         }
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'displayOrder',
+                "allowEditing": true,
+                "caption":      lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'valueDesc',
+                "caption":   lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": "retrievalMethod",
+                "caption":   lang.RETRIEVAL_METHOD,
+                "lookup":    {
+                    "dataSource":  this.domain.retrievalMethods,
+                    "valueExpr":   "method",
+                    "displayExpr": "method"
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deviceId',
+                "caption":   lang.DEVICE_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMin',
+                "caption":   lang.TOLERANCE_MIN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMax',
+                "caption":   lang.TOLERANCE_MAX
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'formula',
+                "caption":   lang.FORMULA
+            }
+        ];
+        return columns;
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.onContentReady = ( e ) => {
+            var dataGrid = getGridInstance(this.customDataCalcGridContainer);
+            this.customDataCalcGridInstance = e.component;
+        };
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.finalChekbox == "F") {
+                    if (e.dataField == "retrievalMethod") {
+                        e.editorOptions.readOnly = false;
+                    } else if (e.dataField == "deviceId") {
+                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
+                            e.editorOptions.readOnly = true;
+                        } else {
+                            e.editorOptions.readOnly = false;
+                        }
+                    } else if (e.dataField == "formula") {
+                        if (e.row.data.retrievalMethod != "Formula") {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
+                } else {
+                    e.row.data.retrievalMethod = "Formula";
+                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId") {
+                        e.editorOptions.readOnly = true;
+                    } else if (e.dataField == "formula") {
+                        e.editorOptions.readOnly = false;
+                    }
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+            self.editCustomDataRow = true;
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    addNewRowToCustomDataCalc() {
+        this.newCustomRowData = {};
+        var gridData = this.domain.customDataCalcGridData;
+        var highestIdentifier = 0;
+        if (gridData && gridData.length > 0) {
+            gridData.sort((a, b)=>{
+                if (a.identifier < b.identifer) {
+                    return -1;
+                }
+                if (a.identifier > b.identifier) {
+                    return 1;
+                }
+                return 0;
+            });
+            highestIdentifier = gridData[gridData.length - 1].identifier.substring(2);
+            this.domain.customDataCalcGridData[this.domain.customDataCalcGridData.length - 1].finalChekbox = "F";
+            this.domain.customDataCalcGridData[this.domain.customDataCalcGridData.length - 1].valueDesc = "";
+        }
+        highestIdentifier = Number(highestIdentifier) + 1;
+        this.newCustomRowData.identifier = "CH" + highestIdentifier;
+        this.newCustomRowData.displayOrder = highestIdentifier;
+        this.newCustomRowData.finalChekbox = "T";
+        this.newCustomRowData.retrievalMethod = "Formula";
+        this.newCustomRowData.valueDesc = "Custom Data Calculation";
+        this.editCustomDataRow = true;
+        this.newCustomRowData.formula = "";
+        this.domain.customDataCalcGridData.push(this.newCustomRowData);
+    }
+
+    clickDelete() {
+        let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
+        let self = this;
+        if (rowKeys.length > 0) {
+            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        angular.forEach(rowKeys, (row, key) => {
+                            $log.info('clickDelete row', row);
+                            let index = self.domain.customDataCalcGridData.indexOf(row);
+                            if (index == self.domain.customDataCalcGridData.length - 1 && self.domain.customDataCalcGridData.length > 1) {
+                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].finalChekbox = "T";
+                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].retrievalMethod = "Formula";
+                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].valueDesc = "Custom Data Calculation";
+                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].formula = "";
+                            }
+                            self.domain.customDataCalcGridData.splice(index, 1);
+                            self.deleteRow(index);
+                        });
+                    }
+                });
+        }
+    }
+
+    deleteRow(index) {
+        if (index >= this.numOfCurrentCustomRows) {
+            return; //no API call needed as the row is still not saved in DB
+        }
+        this.addCustomElement();
+    }
+
+    cancelCustomDataChanges() {
+        this.domain.customDataCalcGridData = angular.copy(this.currentCustomGrid);
+        this.editCustomDataRow = false;
+    }
+
+    saveCustomDataChanges() {
+        this.addCustomElement();
+    }
+
+    disableCustomDataOp() {
+        return !this.domain.currentSelectedDataSegment;
     }
 }
 
