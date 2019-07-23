@@ -8082,3 +8082,7 @@ USE_TLS = Use TLS
 USE_SMTP_AUTHENTICATION = Use SMTP Authentication
 TEST_CONNECTION = Test Connection
 SMTP_PORT = SMTP Port
+ENTER_VALID_CLOSED_GTSN = The Calibration Sequence Number entered needs to have an inspection status of 'Closed'.
+FIND_EXPORT_CLASSIFICATION=Find Export Classification
+INVALID_EXPORT_CLASSIFICATION_US=Export Classification US (%1%) is invalid. Please re-enter.
+INVALID_EXPORT_CLASSIFICATION_UK=Export Classification UK (%1%) is invalid. Please re-enter.
