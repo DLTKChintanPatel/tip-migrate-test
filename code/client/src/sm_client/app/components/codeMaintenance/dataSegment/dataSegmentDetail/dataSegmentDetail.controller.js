@@ -1,4 +1,4 @@
-// LINT_TAG EC00019B1C22129B30686C0F7219A62E0DF61117654D496011F2655CF5132EFE
+// LINT_TAG 8920ED80C7FCE0D4FC5213ABB2C9F833E4DB581FFE4548E1A49D304C25366E1A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -261,6 +261,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInserting = false;
         this.domain.customDataCalcGridData = [];
+        this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
     }
 
     dataModified() {
