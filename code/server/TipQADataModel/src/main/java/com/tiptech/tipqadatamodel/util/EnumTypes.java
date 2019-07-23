@@ -401,7 +401,7 @@ public final class EnumTypes {
         ERROR ("Errors"),
         WARNING ("Warnings"),
         DETAIL ("Detailed"),
-        DEBUG ("All Msgs");
+        DEBUG ("Debugging");
 
         private final String value;
 
@@ -439,7 +439,7 @@ public final class EnumTypes {
                 case "Detailed":
                     response = 5;
                     break;
-                case "All Msgs":
+                case "Debugging":
                     response = 6;
                     break;
                 default:
