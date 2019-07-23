@@ -1,4 +1,4 @@
-// LINT_TAG D2A2728DDA9198C158D6C0078FCE598A26CBA7B522C930819AC07C0062CA3D5E
+// LINT_TAG 958CE278F3BB2AC07C69F9C5F02E3B0CF99399CDCC8F13C85DA56D06AE2AA91B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -72,6 +72,8 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
@@ -1018,4 +1020,22 @@ public class IPInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ip/getCustomDataCalcRunTimeData", method = RequestMethod.PUT)
+
+    public GetCustomDataCalcRunTimeDataResponseDTO getCustomDataCalcRunTimeData(@RequestBody GetCustomDataCalcRunTimeDataRequestDTO request) {
+        GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
+        try{
+            if(request != null){
+                response = inspectionService.getCustomDataCalcRunTimeData(request);
+            }
+        } catch(Throwable e) {
+            logger.error("Service failed due to unexpected exception: " + e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+        
+
 }

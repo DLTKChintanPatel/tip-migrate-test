@@ -8667,4 +8667,7 @@ TOLERANCE_MIN = Tolerance-Min
 TOLERANCE_MAX = Tolerance-Max
 FORMULA = Formula
 CUSTOM_DATA_CALCULATION = Custom Data Calculation
+A_FORMULA_HAS_NOT_BEEN_ENTERED_FOR_THE_IDENTIFIER_ROW =A Formula has not been entered for the Identifier row %1%. Do you wish to continue?
+CUSTOM = Custom
+CHARACTERISTIC_DESCRIPTION = Characteristic Description
 A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD =  A Formula is missing on the Custom Data Collection record for the value %1%

@@ -1,4 +1,4 @@
-// LINT_TAG 3F0045D3F49EBA0E4CD239E11EF0314F3BF53886EDA4C88A4FA8FE6540E62C8E
+// LINT_TAG 7749F49F52902524BB5D8BB8E2E208A7B027F748DC720AF308C4B13D77EF5A09
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
@@ -39,11 +40,15 @@ import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
+import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpMaster;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
@@ -136,6 +141,8 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 //import com.tiptech.tipqaservices.dto.GetIpCriteriaAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
@@ -158,6 +165,7 @@ import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCustomDataDTO;
 import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
@@ -184,6 +192,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.math.RoundingMode;
 import java.security.InvalidParameterException;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.List;
@@ -331,6 +340,9 @@ public class InspectionService {
     
     @Autowired
     private QIFService qifService;
+    
+    @Autowired
+    private CustomElementDAO customElementDAO;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -1553,6 +1565,63 @@ public class InspectionService {
             ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
             critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
         }
+        //Checking for associated custom data calculation
+        long critPk = 0;
+        long critRev = 0;
+        String moduleName = "";
+        String screenName = "";
+        boolean isCustomDataAssociated = false;
+        if(dto.getCritSN() > 0) {
+            //This is  a specific criteria
+            IpCriteria specificCriteria = inspectionDAO.getIpCriteriaByCritSn(dto.getCritSN(), dto.getBusinessUnit());
+            if(specificCriteria != null) {
+                critPk = specificCriteria.getIpCriteriaPk();
+                critRev = specificCriteria.getCritRev();
+            }
+            moduleName = "IPS";
+            screenName = "specificCriteriaDetail";
+            
+        } else {
+            //This is a common criteria
+            IpCommCrit commonCriteria = inspectionDAO.getIpCommonCriteriaByCritCode(dto.getCritCode(),dto.getBusinessUnit());
+            if(commonCriteria != null) {
+                critPk = commonCriteria.getIpCommCritPk();
+                critRev = commonCriteria.getCritRev();
+            }
+            moduleName = "IPC";
+            screenName = "ipCommonCriteriaDetail";
+        }
+        
+        GUiCustomRecords guiCustomRecord = customElementDAO.getLatestCustomRecord(critPk,critRev,moduleName);
+        long customRecordPk = (guiCustomRecord != null) ?  guiCustomRecord.getGUiCustomRecordsPk() : 0;
+        List<GUiRecordsToElements> recordsToElements = customElementDAO.getElementsByCustomRecord(customRecordPk,screenName);
+        if(recordsToElements != null && recordsToElements.size() > 0) {
+            for(GUiRecordsToElements record: recordsToElements) {
+                long uiElementPk = record.getGUiElementsPk();
+                GUiElements guiElement = customElementDAO.getUiElementByPk(uiElementPk);
+                if(!isNullorEmpty(guiElement.getElementType()) && guiElement.getElementType().equals("customDataCalculation")) {
+                    IpCustomData ipCustomData = new IpCustomData();
+                    ipCustomData.setIpCustomDataPk(0);
+                    ipCustomData.setIpsn(critPk);
+                    ipCustomData.setGUiElementsFk(uiElementPk);
+                    ipCustomData.setDateModified(dateUtils.getCurrentDBDate());
+                    ipCustomData.setWhoModified(inputInspectionCriteriaDTO.getLoginID());
+                    ipCustomData.setCustomDataCalc(guiElement.getAttributes());
+                    ipCustomData.setRevision(1);
+                    ipCustomData.setElementId(guiElement.getElementId());
+                    ipCustomData.setBusinessUnit(dto.getBusinessUnit());
+                    ipCustomData.setTextMtsn(0);
+                    ipCustomData.setAttachmentGrp(0);
+                    customElementDAO.saveObject(ipCustomData);
+                    isCustomDataAssociated = true;
+                }
+            }
+        }
+        if(isCustomDataAssociated) {
+            IpNumResult additionalIpNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
+            critList.add( mergeBackIpNumResult( dto, additionalIpNumResult ) );
+        }
+        
         return critList;
     }
     
@@ -5161,5 +5230,64 @@ public class InspectionService {
 
         return response;
         
+    }
+    
+    public GetCustomDataCalcRunTimeDataResponseDTO getCustomDataCalcRunTimeData(GetCustomDataCalcRunTimeDataRequestDTO req) throws Exception {
+        GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
+        long critPk = 0;
+        long critRev = 0;
+        String moduleName = "";
+        String screenName = "";
+        if(req.getCritSn() > 0) {
+            //This is  a specific criteria
+            IpCriteria specificCriteria = inspectionDAO.getIpCriteriaByCritSn(req.getCritSn(), req.getBusinessUnit());
+            if(specificCriteria != null) {
+                critPk = specificCriteria.getIpCriteriaPk();
+                critRev = specificCriteria.getCritRev();
+            }
+            moduleName = "IPS";
+            screenName = "specificCriteriaDetail";
+            
+        } else {
+            //This is a common criteria
+            IpCommCrit commonCriteria = inspectionDAO.getIpCommonCriteriaByCritCode(req.getCritCode(),req.getBusinessUnit());
+            if(commonCriteria != null) {
+                critPk = commonCriteria.getIpCommCritPk();
+                critRev = commonCriteria.getCritRev();
+            }
+            moduleName = "IPC";
+            screenName = "ipCommonCriteriaDetail";
+        }
+        
+        GUiCustomRecords guiCustomRecord = customElementDAO.getLatestCustomRecord(critPk,critRev,moduleName);
+        long customRecordPk = (guiCustomRecord != null) ?  guiCustomRecord.getGUiCustomRecordsPk() : 0;
+        List<GUiRecordsToElements> recordsToElements = customElementDAO.getElementsByCustomRecord(customRecordPk,screenName);
+        if(recordsToElements != null && recordsToElements.size() > 0) {
+            for(GUiRecordsToElements record: recordsToElements) {
+                long uiElementPk = record.getGUiElementsPk();
+                GUiElements guiElement = customElementDAO.getUiElementByPk(uiElementPk);
+                if(!isNullorEmpty(guiElement.getElementType()) && guiElement.getElementType().equals("customDataCalculation")) {
+                    long elementId = guiElement.getElementId();
+                    IpCustomData ipCustomData = customElementDAO.getAlreadyIpSavedDataForElement(elementId, critPk, req.getBusinessUnit());
+                    if(ipCustomData != null) {
+                        IpCustomDataDTO ipCustomDto = new IpCustomDataDTO();
+                        String[] propertiesToIgnore = {"attributes"};
+                        copyProperties(ipCustomData, ipCustomDto, propertiesToIgnore);
+                        if(ipCustomData.getCustomDataCalc() != null){
+                            Clob clobObject = ipCustomData.getCustomDataCalc();
+                            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                            ipCustomDto.setCustomDataCalc(clobString);
+                        }
+                        response.setCustomData(ipCustomDto);
+                    } else 
+                    {
+                        response = null;
+                    }
+                }
+            }
+        } else {
+            response = null;
+        }
+        return response;
     }
 }

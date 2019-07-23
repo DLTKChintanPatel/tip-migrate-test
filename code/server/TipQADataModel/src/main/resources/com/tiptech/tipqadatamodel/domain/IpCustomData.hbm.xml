@@ -55,5 +55,8 @@
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>
         </property>
+        <property name="customDataCalc" type="clob">
+            <column name="CUSTOM_DATA_CALC" />
+        </property>
     </class>
 </hibernate-mapping>
