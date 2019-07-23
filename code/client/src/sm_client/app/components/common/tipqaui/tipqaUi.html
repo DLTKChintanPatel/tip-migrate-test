@@ -303,7 +303,7 @@
 			<div style="float: right;" ng-if="!vm.element.typeCodeSetup">
 				<span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
 			</div>
- 			<textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></textarea>
+ 			<textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
 		</div>
 	</div>
 </div>

@@ -1,10 +1,11 @@
-// LINT_TAG 521DAE23FC61800344EE08D0ADB9D499B6593D0F01F737D4F6428C96EC767DD9
+// LINT_TAG 225B624A5B40DA7BEF71E12AE2F6C9EAF961C59B7CEC398513A547F4E3A63D01
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openExportClassificationFindForm } from '../../../common/exportClassificationFindForm/exportClassificationFindForm.controller';
 
 class ExportLicenseFormViewController extends ExportLicenseController {
     constructor(exportLicenseFormViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice) {
@@ -330,6 +331,16 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 "alignment": 'center',
                 "dataField": 'isLicenseDeleted',
                 "caption":   lang.IS_LICENSE_DELETED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassificationUs',
+                "caption":   lang.EXPORT_CLASSIFICATION_US
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassificationUk',
+                "caption":   lang.EXPORT_CLASSIFICATION_UK
             }
         ];
         return columns;
@@ -644,6 +655,38 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
+        }
+    }
+
+    openExportClassificationUsFind() {
+        this.findFormLoaded.exportClassification = true;
+        this.findClassificationUs = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#exportClassificationQuery').modal('show');
+            openExportClassificationFindForm(this);
+        }, 0);
+    }
+
+    openExportClassificationUkFind() {
+        this.findFormLoaded.exportClassification = true;
+        this.findClassificationUk = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#exportClassificationQuery').modal('show');
+            openExportClassificationFindForm(this);
+        }, 0);
+    }
+    
+    exportClassificationFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#exportClassificationQuery' ).modal( 'hide' );
+        if (selectedRow && selectedRow[0].exportClassification) {
+            if (this.findClassificationUs) {
+                this.domain.currentSelectedRecord.exportClassificationUs = selectedRow[0].exportClassification;
+                this.findClassificationUs = false;
+            } else if (this.findClassificationUk) {
+                this.domain.currentSelectedRecord.exportClassificationUk = selectedRow[0].exportClassification;
+                this.findClassificationUk = false;
+            }
+            this.dataChanged();
         }
     }
 

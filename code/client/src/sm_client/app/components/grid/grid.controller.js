@@ -1,4 +1,4 @@
-// LINT_TAG 3DBDBD63969B04514C9A08311451D5FF20204E94B0DAE396396DE12700B0589E
+// LINT_TAG C080A4A75D0918EAB2F51558313DFB8BC6D36CCE3D61C261598732BC4D087903
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -28,15 +28,15 @@ export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
                     findFormLoaded.pivotGrid = true;
                 }
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                angular.element( '#pivotGrid' ).modal( 'show' );
-                var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
-                let dataSource = pivotGridInstance.getDataSource();
-                //Hold execution until pivot grid popup open completely
-                setTimeout( function () {
-                    if ( dataSource._data.rows.length == 0 ) {
-                        pivotGridInstance.getFieldChooserPopup().show();
-                    }
-                }, 250 );
+                    angular.element( '#pivotGrid' ).modal( 'show' );
+                    var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
+                    let dataSource = pivotGridInstance.getDataSource();
+                    //Hold execution until pivot grid popup open completely
+                    setTimeout( function () {
+                        if ( dataSource._data.rows.length == 0 ) {
+                            pivotGridInstance.getFieldChooserPopup().show();
+                        }
+                    }, 250 );
                 }, 0);
             }
         }
@@ -289,7 +289,7 @@ class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
         this.gridDefaultConfig = null;
-        $("#recordNumInfo").hide();
+        $(".recordNumInfoSelector").hide();
     }
 
     getGridDefaultConfig () {
@@ -369,8 +369,9 @@ class GridController {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );
                 }
-                $("#recordNumInfo").show();
-                $("#recordNum").val( e.component.totalCount());
+                const gridContainer = e.element[0].id;
+                $(".recordNumInfoSelector").show();
+                $("#" + gridContainer + "recordNum").val(e.component.totalCount());
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {

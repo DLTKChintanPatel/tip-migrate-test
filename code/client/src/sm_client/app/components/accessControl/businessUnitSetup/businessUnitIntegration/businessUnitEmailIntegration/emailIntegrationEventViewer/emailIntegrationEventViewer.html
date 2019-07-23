@@ -1,0 +1,63 @@
+<div class="row margin-btn-rows">
+    <div class="col-md-12 col-sm-12">
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-2">
+                <label style="float:right"> {{vm.vari[0].AGENT_SERVER }} </label>
+            </div>
+            <div class="col-md-2 col-sm-2">
+                <span>
+                    <select class="form-control" ng-model="vm.agentServer">
+                        <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
+                    </select>
+                </span>
+            </div>
+            <div class="col-md-6 col-sm-6"></div>
+            <div class="col-md-2 col-sm-2">
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    {{vm.vari[0].CANCEL}}
+                </button>
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}">
+                    {{vm.vari[0].SAVE}}
+                </button>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-2">
+                <label style="float:right"> {{vm.vari[0].ADMINISTRATOR }} </label>
+            </div>
+            <div class="col-md-2 has-feedback">
+                <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
+                    ng-model="vm.adminLoginId" autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
+                    ng-click="vm.lookupAssignedTo()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-2 col-md-2" style="text-align:right; padding-top:8px">
+                <label class="wrap-lablel" style="width:170px;"
+                    ng-attr-title="{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
+            </div>
+            <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                <div dx-number-box="{min:1, max:999, bindingOptions: { disabled: 'vm.screenIsViewOnly'} }"></div>
+            </div>
+            <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
+                <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+            </div>
+        </div>
+        <br>
+        <div class="row margin-btn-rows">
+            <div class="col-md-12">
+                <tipgrid
+                    gridcontainer="vm.eventViewerEmailRecordGridContainer"
+                    gridconfig="vm.eventViewerEmailRecordGridConfig"
+                    results="vm.eventViewerEmailRecords"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.eventViewerEmailRecordGridContainer]"
+                    lang="vm.vari[0]"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

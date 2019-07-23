@@ -1,4 +1,4 @@
-// LINT_TAG EEAD5157081FC327AFB6A9FA825B6EF6077DFF03D6FFF90024492E41A8614B43
+// LINT_TAG A36869E4DC6AC323FE35CF1783F3FF4EEB8C6B3B9A7BC2757DBD6E3F79B2FC7D
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -66,6 +66,9 @@ class agentLogController extends configurationInterface {
     }
 
     getAgentLog() {
+        if (this.objectIsEmpty(this.queryData)) {
+            return;
+        }
         let params = {
             "businessUnit": this.userData.businessUnit,
             "serviceType":  this.queryData.mrpType,

@@ -1,5 +1,5 @@
 <div class="white-bk">
-    <div class="sidenav agent-sidenav" style="padding: 5px">
+    <div class="sidenav agent-sidenav" style="padding: 5px; max-height: 85%; overflow-y:auto">
         <div class="row">
             <div class="col-md-12 text-right">
                 <i ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION_MAPPING}}" ng-disabled="vm.domain.recordEdited"
@@ -20,7 +20,7 @@
                 <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                     <div class="col-md-12">
                         <div ng-click="vm.clickAgent(agents)"
-                            class="row {{vm.domain.currentSelectedAgent.agentType == agents.agentType ? 'selectedAgent':''}}">
+                            class="row {{(vm.domain.currentSelectedAgent.agentType == agents.agentType && vm.domain.currentSelectedAgent.interfaceType == agents.interfaceType) ? 'selectedAgent':''}}">
                             <div class="col-md-8">
                                 <a >{{agents.agentType}}</a>
                             </div> 
@@ -43,7 +43,7 @@
                  <!-- <li ng-repeat="agents in vm.domain.originalGridData"> -->
                      <div class="col-md-12">
                          <div ng-click="vm.clickAgent(agents)"
-                            class="row {{vm.domain.currentSelectedAgent.agentType == agents.agentType ? 'selectedAgent':''}}">
+                            class="row {{(vm.domain.currentSelectedAgent.agentType == agents.agentType && vm.domain.currentSelectedAgent.interfaceType == agents.interfaceType) ? 'selectedAgent':''}}">
                              <div class="col-md-8">
                                  <a >{{agents.agentType}}</a>
                              </div> 

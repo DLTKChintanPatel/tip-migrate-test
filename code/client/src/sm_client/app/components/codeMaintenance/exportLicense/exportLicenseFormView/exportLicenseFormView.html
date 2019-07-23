@@ -24,6 +24,34 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_US}}">{{vm.vari[0].EXPORT_CLASSIFICATION_US}}</label>
+                <input type="text" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
+                    ng-model="vm.domain.currentSelectedRecord.exportClassificationUs"  capitalize="true"
+                    name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUsFind()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                    class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}">{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}</label>
+                <input type="text" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
+                    ng-model="vm.domain.currentSelectedRecord.exportClassificationUk"  capitalize="true"
+                    name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUkFind()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                    class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}">{{vm.vari[0].DATE_PREPARED}}</label>
             <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDatePrepared" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
@@ -222,6 +250,8 @@
 </div>
 
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+
+<tipexportclassificationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.exportClassification"></tipexportclassificationfindform>
 
 <!-- Warning Modal -->
 <div class="modal3" id="warningModalFromView" tabindex="-1" role="dialog" data-backdrop="static">

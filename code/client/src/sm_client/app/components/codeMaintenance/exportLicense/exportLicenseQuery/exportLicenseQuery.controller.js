@@ -1,4 +1,4 @@
-// LINT_TAG 11FAE339C909D3A68A0FA8DE24D820FC4F062CAF2FDA44EE9417658AF671A504
+// LINT_TAG 219B6CE9765BFA442F19D26F6D6850C77804A1ED0B7A8002A3A4F1279FABD4C1
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -17,14 +17,14 @@ class ExportLicenseQueryController extends ExportLicenseController {
         this.userData = this.dataService.getUser().getUserData();
         super.activate();
         this.domain = exportlicensedomain;
-        if(!$state.previousState.name.includes("app.exportlicense")){
+        if (!$state.previousState.name.includes("app.exportlicense")) {
             this.domain.clear();
         }
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
-        this.warningMessage = ""
-        let self1= this;
+        this.warningMessage = "";
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
         });
@@ -46,7 +46,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
         this.clearQuery();
     }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {};
         this.domain.queryData.exportDatePreparedFrom = null;
@@ -58,23 +58,24 @@ class ExportLicenseQueryController extends ExportLicenseController {
         this.domain.active = true;
     }
 
-
-    performQuery(){
+    performQuery() {
         $log.info( 'queryData' );
         let params = {
-            exportLicense: this.domain.queryData.exportLicense,
-            exportLicenseDesc: this.domain.queryData.exportLicenseDesc,
-            exportAgency: this.domain.queryData.exportAgency,
-            exportDestCountry: this.domain.queryData.exportDestCountry,
-            exportDatePreparedFrom: this.domain.queryData.exportDatePreparedFrom ? this.dateToFrmtDate(this.domain.queryData.exportDatePreparedFrom ) : null,
-            exportDatePreparedTo: this.domain.queryData.exportDatePreparedTo ? this.dateToFrmtDate(this.domain.queryData.exportDatePreparedTo ) : null,
-            exportDateValidTo: this.domain.queryData.exportDateValidTo  ? this.dateToFrmtDate(this.domain.queryData.exportDateValidTo ) : null,
-            exportDateValidFrom: this.domain.queryData.exportDateValidFrom ? this.dateToFrmtDate(this.domain.queryData.exportDateValidFrom ) : null,
-            exportType: this.domain.queryData.exportType,
-            pmddtcCode: this.domain.queryData.pmddtcCode,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            includeChildBU: this.domain.queryData.includeChildBU
+            "exportLicense":          this.domain.queryData.exportLicense,
+            "exportLicenseDesc":      this.domain.queryData.exportLicenseDesc,
+            "exportAgency":           this.domain.queryData.exportAgency,
+            "exportDestCountry":      this.domain.queryData.exportDestCountry,
+            "exportDatePreparedFrom": this.domain.queryData.exportDatePreparedFrom ? this.dateToFrmtDate(this.domain.queryData.exportDatePreparedFrom ) : null,
+            "exportDatePreparedTo":   this.domain.queryData.exportDatePreparedTo ? this.dateToFrmtDate(this.domain.queryData.exportDatePreparedTo ) : null,
+            "exportDateValidTo":      this.domain.queryData.exportDateValidTo  ? this.dateToFrmtDate(this.domain.queryData.exportDateValidTo ) : null,
+            "exportDateValidFrom":    this.domain.queryData.exportDateValidFrom ? this.dateToFrmtDate(this.domain.queryData.exportDateValidFrom ) : null,
+            "exportType":             this.domain.queryData.exportType,
+            "pmddtcCode":             this.domain.queryData.pmddtcCode,
+            "RStatus":                this.domain.active == true ? "A" : "I",
+            "businessUnit":           this.userData.businessUnit,
+            "includeChildBU":         this.domain.queryData.includeChildBU,
+            "exportClassificationUs": this.domain.queryData.exportClassificationUs,
+            "exportClassificationUk": this.domain.queryData.exportClassificationUk
         };
         this.dataService.getExportLicenseQueryResult( params )
             .then( data => {
@@ -88,8 +89,7 @@ class ExportLicenseQueryController extends ExportLicenseController {
                     this.navToListTab();
                 }
             } );
-    } 
-  
+    }
 }
 
 export default ExportLicenseQueryController;
