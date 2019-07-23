@@ -1,4 +1,4 @@
-// LINT_TAG 864FAFAA749D28715D26CE5E54BF60BA6C553557718137CC983949447A41DDDF
+// LINT_TAG 165BA32569C2E4EF44E68B54784952AB272B456B78C2D4671AD43C887BA8A0FA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -40,10 +40,10 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             this.record.reportOption = "P";
             this.record.orderBy = "D";
             this.record.useToolFilter = true;
-            this.record.dateCreatedTo = new Date();
-            let fromDate = new Date();
-            fromDate.setDate(fromDate.getDate() - 365);
-            this.record.dateCreatedFrom = fromDate;
+            this.record.dateCreatedFrom = new Date();
+            let toDate = new Date();
+            toDate.setDate(toDate.getDate() + 30);
+            this.record.dateCreatedTo = toDate;
             this.siteCodeList = [];
         }
     }
@@ -59,7 +59,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(month);
-        if (month > 0) {
+        if (month >= 0) {
             this.downloadReport();
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
