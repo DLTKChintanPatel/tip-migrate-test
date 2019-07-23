@@ -1,4 +1,4 @@
-// LINT_TAG EA07BA03A4AE6E5544292AE0AF2DFC73D52219631F0DCFEA46A174692D94B3E0
+// LINT_TAG 7D446C9E1BD4676D17DF11B5C2C7888936F85046F959320B017A21357629F103
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -42,6 +42,8 @@ public class AcExportLicenseAudit  extends DomainBase {
      private String RStatus;
      private String isLicenseDeleted;
      private Long acExportLicensePk;
+     private String exportClassificationUs;
+     private String exportClassificationUk;
 
     public AcExportLicenseAudit() {
     }
@@ -58,7 +60,10 @@ public class AcExportLicenseAudit  extends DomainBase {
         this.RStatus = RStatus;
         this.isLicenseDeleted = isLicenseDeleted;
     }
-    public AcExportLicenseAudit(long acExportLicenseAuditPk, long elsn, String exportLicense, String exportLicenseDesc, String businessUnit, String exportAgency, String exportDestCountry, String exportType, Date exportDatePrepared, Date exportDateValid, String pmddtcCode, Date dateModified, String whoModified, long revision, Long exportCommentMtsn, long attachmentGrp, String RStatus, String isLicenseDeleted, Long acExportLicensePk) {
+    public AcExportLicenseAudit(long acExportLicenseAuditPk, long elsn, String exportLicense, String exportLicenseDesc, String businessUnit, String exportAgency, 
+            String exportDestCountry, String exportType, Date exportDatePrepared, Date exportDateValid, String pmddtcCode, Date dateModified, String whoModified, 
+            long revision, Long exportCommentMtsn, long attachmentGrp, String RStatus, String isLicenseDeleted, Long acExportLicensePk, String exportClassificationUs, 
+            String exportClassificationUk) {
        this.acExportLicenseAuditPk = acExportLicenseAuditPk;
        this.elsn = elsn;
        this.exportLicense = exportLicense;
@@ -78,6 +83,8 @@ public class AcExportLicenseAudit  extends DomainBase {
        this.RStatus = RStatus;
        this.isLicenseDeleted = isLicenseDeleted;
        this.acExportLicensePk = acExportLicensePk;
+       this.exportClassificationUs = exportClassificationUs;
+       this.exportClassificationUk = exportClassificationUk;
     }
    
     public long getAcExportLicenseAuditPk() {
@@ -214,8 +221,21 @@ public class AcExportLicenseAudit  extends DomainBase {
         this.acExportLicensePk = acExportLicensePk;
     }
 
+    public String getExportClassificationUs() {
+        return exportClassificationUs;
+    }
 
+    public void setExportClassificationUs(String exportClassificationUs) {
+        this.exportClassificationUs = exportClassificationUs;
+    }
 
+    public String getExportClassificationUk() {
+        return exportClassificationUk;
+    }
+
+    public void setExportClassificationUk(String exportClassificationUk) {
+        this.exportClassificationUk = exportClassificationUk;
+    }
 
 }
 

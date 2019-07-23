@@ -1,7 +1,9 @@
-// LINT_TAG 26E8987B4F0E71269A15182EE313DD024E96688E8E8FEC0E79D8B01FCF7A9E1A
+// LINT_TAG 8D9A15B1A8BC51D0373B020737370F6F730E85BF8B3E7D8DD8247BFA357BB2E6
 package com.tiptech.tipqaweb.aspect;
 
+import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
@@ -23,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorReportSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AmRecordAndDescriptionDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
@@ -38,6 +41,7 @@ import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRecoveryRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginResponseDTO;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import java.sql.Clob;
@@ -63,6 +67,9 @@ public class LoggingAspect {
     private UserInfo userInfo;
     
     @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
     TransactionLogService transactionLogService;
     
     @Autowired
@@ -70,6 +77,9 @@ public class LoggingAspect {
     
     @Autowired
     private GSetupDAO gSetupDAO;
+    
+    @Autowired
+    private ExportLicenseDAO exportLicenseDAO;
 
     @Around("@annotation(com.tiptech.tipqadatamodel.aspect.Loggable)")
     public Object loggingControllerAdviceAroundLoggable(ProceedingJoinPoint joinPoint) throws Throwable {
@@ -381,8 +391,6 @@ public class LoggingAspect {
         logData.setRevision(Long.toString(amRecordInfo.getRevision()));
         logData.setForm("Identification");
         
-        //TODO - set export license info 
-              
         return logData;
     }
     
@@ -400,8 +408,6 @@ public class LoggingAspect {
         logData.setRevision(Long.toString(amRecordInfo.getRevision()));
         logData.setForm("Results");
         
-        //TODO - set export license info 
-              
         return logData;
     }
     
@@ -418,7 +424,16 @@ public class LoggingAspect {
         logData.setSequenceNumber(caInfo.getCasn());
         logData.setRevision(Long.toString(caInfo.getRevision()));
         
-        //TODO - set export license info 
+        if (!isNullorEmpty(caInfo.getCaPn())) {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            List<AcExportLicense> exportLicenseList = exportLicenseDAO.getAspectLoggingExportLicense(businessUnits, caInfo.getCaPn());
+            if(!exportLicenseList.isEmpty()) {
+                logData.setExportLicense(exportLicenseList.get(0).getExportLicense());
+                logData.setExportDateValid(exportLicenseList.get(0).getExportDateValid());
+                logData.setExportClassificationUs(exportLicenseList.get(0).getExportClassificationUs());
+                logData.setExportClassificationUk(exportLicenseList.get(0).getExportClassificationUk());
+            }
+        }
               
         return logData;
     }
@@ -434,8 +449,6 @@ public class LoggingAspect {
         logData.setSequenceNumber(chInfo.getChsn());
         logData.setRevision(Long.toString(chInfo.getRevision()));
         
-        //TODO - set export license info 
-              
         return logData;
     }
     
@@ -450,8 +463,6 @@ public class LoggingAspect {
         logData.setSequenceNumber(dmInfo.getDmsn());
         logData.setRevision(Long.toString(dmInfo.getRevision()));
         
-        //TODO - set export license info 
-              
         return logData;
     }
     
@@ -466,7 +477,16 @@ public class LoggingAspect {
         logData.setSequenceNumber(ipInfo.getIpsn());
         logData.setRevision(Long.toString(ipInfo.getRevision()));
         
-        //TODO - set export license info 
+        if (!isNullorEmpty(ipInfo.getPartNumber())) {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            List<AcExportLicense> exportLicenseList = exportLicenseDAO.getAspectLoggingExportLicense(businessUnits, ipInfo.getPartNumber());
+            if(!exportLicenseList.isEmpty()) {
+                logData.setExportLicense(exportLicenseList.get(0).getExportLicense());
+                logData.setExportDateValid(exportLicenseList.get(0).getExportDateValid());
+                logData.setExportClassificationUs(exportLicenseList.get(0).getExportClassificationUs());
+                logData.setExportClassificationUk(exportLicenseList.get(0).getExportClassificationUk());
+            }
+        } 
               
         return logData;
     }
@@ -484,7 +504,16 @@ public class LoggingAspect {
         logData.setSequenceNumber(ncInfo.getNcsn());
         logData.setRevision(Long.toString(ncInfo.getRevision()));
         
-        //TODO - set export license info 
+        if (!isNullorEmpty(ncInfo.getNcPn())) {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            List<AcExportLicense> exportLicenseList = exportLicenseDAO.getAspectLoggingExportLicense(businessUnits, ncInfo.getNcPn());
+            if(!exportLicenseList.isEmpty()) {
+                logData.setExportLicense(exportLicenseList.get(0).getExportLicense());
+                logData.setExportDateValid(exportLicenseList.get(0).getExportDateValid());
+                logData.setExportClassificationUs(exportLicenseList.get(0).getExportClassificationUs());
+                logData.setExportClassificationUk(exportLicenseList.get(0).getExportClassificationUk());
+            }
+        } 
         
         return logData;
     }
@@ -502,7 +531,16 @@ public class LoggingAspect {
         logData.setSequenceNumber(siInfo.getRisn());
         logData.setRevision(Long.toString(siInfo.getRevision()));
         
-        //TODO - set export license info 
+        if (!isNullorEmpty(siInfo.getPartNumber())) {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            List<AcExportLicense> exportLicenseList = exportLicenseDAO.getAspectLoggingExportLicense(businessUnits, siInfo.getPartNumber());
+            if(!exportLicenseList.isEmpty()) {
+                logData.setExportLicense(exportLicenseList.get(0).getExportLicense());
+                logData.setExportDateValid(exportLicenseList.get(0).getExportDateValid());
+                logData.setExportClassificationUs(exportLicenseList.get(0).getExportClassificationUs());
+                logData.setExportClassificationUk(exportLicenseList.get(0).getExportClassificationUk());
+            }
+        }  
         
         return logData;
     }

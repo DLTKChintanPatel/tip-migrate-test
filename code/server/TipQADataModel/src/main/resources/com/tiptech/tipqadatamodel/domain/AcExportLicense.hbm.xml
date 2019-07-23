@@ -92,5 +92,11 @@
     <property name="isLicenseDeleted" type="string">
       <column length="1" name="IS_LICENSE_DELETED" not-null="true"/>
     </property>
+    <property name="exportClassificationUs" type="string">
+      <column length="50" name="EXPORT_CLASSIFICATION_US" not-null="true"/>
+    </property>
+    <property name="exportClassificationUk" type="string">
+      <column length="50" name="EXPORT_CLASSIFICATION_UK" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>
