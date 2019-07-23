@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2019-07-17T13:50:55 -->
+<!-- 2019-07-19T15:04:59 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationScheduleObjreport" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="NoPages" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -27,91 +27,96 @@
 	<field name="calSatus" class="java.lang.String"/>
 	<field name="gtStatusCode" class="java.lang.String"/>
 	<field name="statusCodeLogin" class="java.lang.String"/>
+	<field name="count" class="java.lang.Long"/>
+	<variable name="subCount" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{count}]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="16" splitType="Immediate">
-			<textField>
-				<reportElement x="0" y="0" width="150" height="14" uuid="143de3f6-86ea-473c-bcaa-1555b23a4408"/>
+		<band height="19" splitType="Immediate">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="150" height="14" uuid="143de3f6-86ea-473c-bcaa-1555b23a4408"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="150" y="0" width="100" height="14" uuid="f2ef6795-407e-44ad-8b2c-8abbada377ca"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="150" y="0" width="100" height="14" uuid="f2ef6795-407e-44ad-8b2c-8abbada377ca"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolNumDesc} == null ? " " : $F{toolNumDesc}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="250" y="0" width="50" height="14" uuid="c34a345b-d0c9-4bf0-af22-daa0f37595d8"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="250" y="0" width="50" height="14" uuid="c34a345b-d0c9-4bf0-af22-daa0f37595d8"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{category} == null ? " " : $F{category}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="300" y="0" width="70" height="14" uuid="5bfef337-dc23-4597-9a4e-2d8ec66df435"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="300" y="0" width="70" height="14" uuid="5bfef337-dc23-4597-9a4e-2d8ec66df435"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{commRefNum} == null ? " " : $F{commRefNum}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="370" y="0" width="60" height="14" uuid="85126095-92ef-4449-8f72-5ba34b92d27c"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="370" y="0" width="60" height="14" uuid="85126095-92ef-4449-8f72-5ba34b92d27c"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calStandard}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="430" y="0" width="80" height="14" uuid="6e8bcd4d-b7b9-4ea1-8dee-9e427c5df41b"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="430" y="0" width="80" height="14" uuid="6e8bcd4d-b7b9-4ea1-8dee-9e427c5df41b"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calDueDate}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="510" y="0" width="50" height="14" uuid="a3519205-eaaa-4ada-bc9a-02e13952f789"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="510" y="0" width="50" height="14" uuid="a3519205-eaaa-4ada-bc9a-02e13952f789"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calIntOrExt}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="560" y="0" width="60" height="14" uuid="56a1de97-7807-4d44-aef2-101ff2b9f725"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="560" y="0" width="60" height="14" uuid="56a1de97-7807-4d44-aef2-101ff2b9f725"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{frequency} == null ? " " : $F{frequency}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="620" y="0" width="40" height="14" uuid="fcfcc75e-6b5c-41fa-b42f-5cfaff66e262"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="620" y="0" width="40" height="14" uuid="fcfcc75e-6b5c-41fa-b42f-5cfaff66e262"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calUses}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="660" y="0" width="60" height="14" uuid="20f56e17-f4f7-4357-b8fc-ae0cbe6e229d"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="660" y="0" width="60" height="14" uuid="20f56e17-f4f7-4357-b8fc-ae0cbe6e229d"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calSatus}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="720" y="0" width="40" height="14" uuid="a56fc9f0-844b-4a70-b300-9a4cce2e54be"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="720" y="0" width="40" height="14" uuid="a56fc9f0-844b-4a70-b300-9a4cce2e54be"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{gtStatusCode} == null ? " " : $F{gtStatusCode}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="760" y="0" width="50" height="14" uuid="324b6ca2-c13b-4428-95a6-95208fbe8676"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="760" y="0" width="50" height="14" uuid="324b6ca2-c13b-4428-95a6-95208fbe8676"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
@@ -119,4 +124,12 @@
 			</textField>
 		</band>
 	</detail>
+	<columnFooter>
+		<band height="50">
+			<textField>
+				<reportElement x="0" y="10" width="100" height="21" uuid="7c2efedd-0c2e-4a0b-996f-d8746c8dfc4b"/>
+				<textFieldExpression><![CDATA["Sub Count: " + $V{subCount}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
 </jasperReport>
