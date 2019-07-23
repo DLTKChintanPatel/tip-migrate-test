@@ -21,6 +21,7 @@ public class SaveAuditRequestDTO {
     private String auditRemarksText;
     private long attachmentGrp;
     private boolean memoChanged;
+    private String passFailCode;
 
     public String getLoginId() {
         return loginId;
@@ -90,6 +91,16 @@ public class SaveAuditRequestDTO {
         
         return result;
     }
+
+    public String getPassFailCode() {
+        return passFailCode;
+    }
+
+    public void setPassFailCode(String passFailCode) {
+        this.passFailCode = passFailCode;
+    }
+    
+    
 
     @Override
     public String toString() {
