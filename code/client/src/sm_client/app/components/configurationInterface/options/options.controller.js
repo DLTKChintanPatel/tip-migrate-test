@@ -1,4 +1,4 @@
-// LINT_TAG F9E7DA84E0A47B884F56E136DDE85BB4249799FE4810C9863387C4961D1512E7
+// LINT_TAG 59C5F3D2B5753F651E36DDEF07EA8F0060D2547F81DCC3218F25634CA84EAFF1
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -100,7 +100,7 @@ class optionsController extends configurationInterface {
     }
 
     saveOptionsData() {
-        if (this.queryData.agentType == 'Vendor') {
+        if (this.queryData.agentType == 'Vendor' && this.queryData.mrpType == 'ORACLE') {
             return this.saveVendor();
         }
         let agentOptionsString = this.queryData.interfaceOptionsString;
@@ -120,6 +120,9 @@ class optionsController extends configurationInterface {
                 });
                 return newObj;
             });
+            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
+        }
+        if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
         if (!this.objectIsEmpty(this.outboundAgentOptionsData)) {

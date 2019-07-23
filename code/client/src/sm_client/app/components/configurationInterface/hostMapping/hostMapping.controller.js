@@ -1,7 +1,8 @@
-// LINT_TAG F9502046030A1A807A1CDA0420A68344467ED5635B4E08CCE0F770B08CE73D28
+// LINT_TAG 3A6D76DD3C6D786D024D0F326B3C68176E5490F21CEC234CC826E952ABEEAF64
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
+import GridController from '../../grid/grid.controller';
 
 class hostMappingController extends configurationInterface {
     constructor(hostMappingService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -19,40 +20,162 @@ class hostMappingController extends configurationInterface {
         $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
             this.saveOrganizationId();
         });
+        this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
+        this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
+        this.gridAgentOrganizationIdContainer = this.enums.GRID_AGENT_ORGANIZATION_ID_CONTAINER;
+        this.gridAgentWarehouseIdContainer = this.enums.GRID_AGENT_WAREHOUSE_ID_CONTAINER;
+        this.mrpType = '';
+        if (this.domain.originalGridData && this.domain.originalGridData.length) {
+            this.getMappingKeyForOptions(this.domain.originalGridData[0]);
+        }
         this.getOrganizationId();
     }
 
-    getOrganizationId() {
-        let uniqueOrganizations = new Set();
-        this.domain.originalGridData.forEach(agent => {
-            let options = {};
-            if (agent.interfaceType.includes('TOQA')) {
-                options = agent.interfaceOptions.oracleToQAOptionsData;
-            } else {
-                options = agent.interfaceOptions['TQAToOracleOptions.Data'];
-            }
-            uniqueOrganizations.add(options.OrganizationID);
-        });
-        if (uniqueOrganizations.size == 1) {
-            uniqueOrganizations.forEach(org => {
-                this.hostOrganization = org;
-            });
+    getMappingKeyForOptions(agent) {
+        this.mrpType = agent.mrpType;
+        switch (agent.mrpType) {
+            case 'ORACLE':
+                this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
+                this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
+                break;
+            case 'DELTEK':
+                this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
+                this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
+                break;
+            default:
+                break;
         }
+    }
+
+    getOrganizationId() {
+        const agent = this.domain.originalGridData[0];
+        let options = {};
+        if (agent.interfaceOptions[this.inboundOptionsDataKey]) {
+            options = agent.interfaceOptions[this.inboundOptionsDataKey];
+        } else if (agent.interfaceOptions[this.outboundOptionsDataKey]) {
+            options = agent.interfaceOptions[this.outboundOptionsDataKey];
+        }
+        this.hostOrganization = options.OrganizationID;
+        this.NumberOfLeftMostCharacters = options.NumberOfLeftMostCharacters;
+        this.WarehouseID = options.WarehouseID;
+        this.CompanyID = options.CompanyID;
+        if (agent.mrpType == 'DELTEK') {
+            this.loadGridForDeltek(options);
+        }
+    }
+
+    loadGridForDeltek() {
+        this.hostOrganization = this.hostOrganization ? this.hostOrganization : '';
+        this.WarehouseID = this.WarehouseID ? this.WarehouseID : '';
+        this.organizationList = this.hostOrganization == '' ? [] : this.hostOrganization.split(';').map(org => {
+            return {
+                "organization": org,
+            };
+        });
+        this.warehouseList = this.WarehouseID == '' ? [] : this.WarehouseID.split(';').map(warehouse => {
+            return {
+                "warehouse": warehouse,
+            };
+        });
+        this.gridAgentOrganizationConfig = this.getGridAgentOrganizationConfig();
+        this.gridAgentWarehouseConfig = this.getGridAgentWarehouseConfig();
+    }
+
+    setDataFromGridForDeltek() {
+        this.hostOrganization = this.organizationList.map(row => row.organization).join(';');
+        this.WarehouseID = this.warehouseList.map(row => row.warehouse).join(';');
+    }
+
+    setDataForOracle(agent) {
+        let agentOptionsString = agent.interfaceOptionsString;
+        let agentOptionsJson = JSON.parse(agentOptionsString);
+        if (agent.interfaceType.includes('TOQA')) {
+            agentOptionsJson["TOracleToQAOptions.Data"].OrganizationID = this.hostOrganization;
+        } else if (agent.interfaceType.includes('QATO')) {
+            agentOptionsJson["TQAToOracleOptions.Data"].OrganizationID = this.hostOrganization;
+        }
+
+        return {
+            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsString": JSON.stringify(agentOptionsJson)
+        };
+    }
+
+    setDataForDeltek(agent) {
+        this.setDataFromGridForDeltek();
+        let agentOptionsString = agent.interfaceOptionsString;
+        let agentOptionsJson = JSON.parse(agentOptionsString);
+        let agentOption = {};
+        if (agentOptionsJson[this.inboundOptionsDataKey]) {
+            agentOption = agentOptionsJson[this.inboundOptionsDataKey];
+        } else if (agentOptionsJson[this.outboundOptionsDataKey]) {
+            agentOption = agentOptionsJson[this.outboundOptionsDataKey];
+        }
+        agentOption.OrganizationID = this.hostOrganization;
+        agentOption.WarehouseID = this.WarehouseID;
+        agentOption.CompanyID = this.CompanyID;
+        agentOption.NumberOfLeftMostCharacters = this.NumberOfLeftMostCharacters;
+
+        return {
+            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsString": JSON.stringify(agentOptionsJson)
+        };
+    }
+
+    getGridAgentOrganizationConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = [ { "dataField": 'organization', "caption": this.vari[0].ORGANIZATION_ID } ];
+        gridConfig.height = 200;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": !this.screenIsViewOnly,
+            "allowAdding":   !this.screenIsViewOnly,
+            "allowDeleting": !this.screenIsViewOnly
+        };
+        gridConfig.onRowInserted = () => {
+            this.domain.recordEdited = true;
+        };
+        gridConfig.onRowRemoved = () => {
+            this.domain.recordEdited = true;
+        };
+        gridConfig.onRowUpdated = () => {
+            this.domain.recordEdited = true;
+        };
+        return gridConfig;
+    }
+
+    getGridAgentWarehouseConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = [ {
+            "dataField": 'warehouse',
+            "caption":   this.vari[0].WAREHOUSE_ID
+        } ];
+        gridConfig.height = 200;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": !this.screenIsViewOnly,
+            "allowAdding":   !this.screenIsViewOnly,
+            "allowDeleting": !this.screenIsViewOnly
+        };
+        gridConfig.onRowInserted = () => {
+            this.domain.recordEdited = true;
+        };
+        gridConfig.onRowRemoved = () => {
+            this.domain.recordEdited = true;
+        };
+        gridConfig.onRowUpdated = () => {
+            this.domain.recordEdited = true;
+        };
+        return gridConfig;
     }
 
     saveOrganizationId() {
         let paramList = this.domain.originalGridData.map(agent => {
-            let agentOptionsString = agent.interfaceOptionsString;
-            let agentOptionsJson = JSON.parse(agentOptionsString);
-            if (agent.interfaceType.includes('TOQA')) {
-                agentOptionsJson["TOracleToQAOptions.Data"].OrganizationID = this.hostOrganization;
-            } else if (agent.interfaceType.includes('QATO')) {
-                agentOptionsJson["TQAToOracleOptions.Data"].OrganizationID = this.hostOrganization;
+            if (this.mrpType == 'ORACLE') {
+                return this.setDataForOracle(agent);
+            } else if (this.mrpType == 'DELTEK') {
+                return this.setDataForDeltek(agent);
             }
-            return {
-                "interfaceOptionsPk":     agent.interfaceOptionsPk,
-                "interfaceOptionsString": JSON.stringify(agentOptionsJson)
-            };
         });
 
         let keySet = new Set();

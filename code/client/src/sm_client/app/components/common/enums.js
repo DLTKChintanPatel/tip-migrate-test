@@ -1,4 +1,4 @@
-// LINT_TAG 46655B9C7DE9EED10DC667B1D905A593AEF79AD3769633BC3AF5F3B015C36D34
+// LINT_TAG 603924D6F9081698DDDB21DF107EF314CF051DD59ED688DF45F81385FD3CD2B
 'use strict';
 
 class Enums {
@@ -1113,6 +1113,8 @@ class Enums {
         this.LL_BOM_DISP_LIST_GRID_CONTAINER = 'llBomDispListGridContainer';
         this.LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName';
         this.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER = 'failedRiCompleteInventoryGridContainer';
+        this.GRID_AGENT_ORGANIZATION_ID_CONTAINER = 'gridAgentOrganizationIdContainer';
+        this.GRID_AGENT_WAREHOUSE_ID_CONTAINER = 'gridAgentwarehouseIdContainer';
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
