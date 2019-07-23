@@ -499,7 +499,28 @@ class AuditResultController extends AuditProcessController {
                 "bindValue":               "completedByName",
                 "isDrilldown":             false,
                 "drilldownClickEventName": 'drilldownCompletedBy'
-            }
+            },
+            {
+                "id":             11,
+                "elementType":    "input",
+                "displayLabelID": "DATE_STARTED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "uiDataSource",
+                "bindValue":      "dateStarted",
+            },
+            {
+                "id":                      12,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "PERFORMED_BY",
+                "isVisible":               true,
+                // "isReadOnly":              true,
+                "dataSourceName":          "uiDataSource",
+                "bindValue":               "auditPerformedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": 'drilldownStandalonePerfromedBy',
+                "ngChangeEventName":       "recChanged",
+            },
         ];
     }
 
@@ -507,6 +528,13 @@ class AuditResultController extends AuditProcessController {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+
+    drilldownStandalonePerfromedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.uiDataSource.auditPerformedBy, this.vari[0].PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -647,6 +675,7 @@ class AuditResultController extends AuditProcessController {
                     this.lookUpUIElementById[5].isReadOnly = true;
                     this.auditorsRemarksAttachSettings.isViewOnly = true;
                     this.lookUpUIElementById[6].isReadOnly = true;
+                    this.lookUpUIElementById[12].isReadOnly = true;
                 }
                 if (this.internalUser) {
                     this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
@@ -718,7 +747,8 @@ class AuditResultController extends AuditProcessController {
                     "inspMtsn":         self2.uiDataSource.inspMtsn,
                     "auditRemarksText": '',
                     "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp,
-                    "passFailCode":     self2.uiDataSource.passFail
+                    "passFailCode":     self2.uiDataSource.passFail,
+                    "auditPerformedBy": self2.uiDataSource.auditPerformedBy
                 };
 
                 if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
@@ -918,6 +948,8 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.completedByName = auditRecord.completedByName;
         this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
+        this.uiDataSource.auditPerformedBy = auditRecord.auditPerformedBy;
+        this.uiDataSource.dateStarted = auditRecord.dateStarted;
         this.uiDataSource.revisedBy = auditRecord.whoModified;
         this.uiDataSource.totalPossible = auditRecord.totalPossible;
         this.uiDataSource.totalScore = auditRecord.totalScore;
@@ -1108,6 +1140,7 @@ class AuditResultController extends AuditProcessController {
         amRecord.nextEscDate = null;
         amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
         amRecord.inspBy = this.userData.loginId;
+        amRecord.auditPerformedBy = this.uiDataSource.auditPerformedBy || this.userData.loginId;
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let totalPossible = 0;
             let totalScore = 0;
