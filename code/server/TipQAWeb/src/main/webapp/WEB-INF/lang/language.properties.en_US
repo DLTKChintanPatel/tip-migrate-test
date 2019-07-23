@@ -8086,3 +8086,7 @@ ENTER_VALID_CLOSED_GTSN = The Calibration Sequence Number entered needs to have 
 FIND_EXPORT_CLASSIFICATION=Find Export Classification
 INVALID_EXPORT_CLASSIFICATION_US=Export Classification US (%1%) is invalid. Please re-enter.
 INVALID_EXPORT_CLASSIFICATION_UK=Export Classification UK (%1%) is invalid. Please re-enter.
+DELTEK_COMPANY_ID = Deltek Company ID
+ORGANIZATIONS = Organizations
+WAREHOUSES = Warehouses
+NUMBER_OF_LEFTMOST_CHARACTERS_FOR_ORGANIZATION_ID_FILTER = Number of leftmost characters for Organization ID filter
