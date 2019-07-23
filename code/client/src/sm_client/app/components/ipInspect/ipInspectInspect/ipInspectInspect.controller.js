@@ -1,4 +1,4 @@
-// LINT_TAG 38C7CB6D82B4CB83E324EBBEC33529233F1A0097401858D889DBFC82280C8211
+// LINT_TAG 318DFD510CE2E6CC6E3F36CF8D2AD51B40F65D779FB91B6440BA4AA9B57A77E9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -105,6 +105,23 @@ class IpInspectInspectController extends IpInspectController {
             self.unlockIP( false );
             self.getData();
         } );
+
+        this.retrievalMethods = [
+            {
+                "Method": "Entry"
+            },
+            {
+                "Method": "Formula"
+            },
+            {
+                "Method": "Polling"
+            },
+            {
+                "Method": "Static"
+            }
+        ];
+        this.customDataCalcGridContainer = "ipInspectCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
     }
 
     activate () {
@@ -2177,6 +2194,227 @@ class IpInspectInspectController extends IpInspectController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang.VARIABLE_ACTUAL,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.measure;
+                    if ( options.data.retrievalMethod == 'Formula' ) {
+                        container.addClass('readonly');
+                        container.css('background-color', 'white');
+                    } else {
+                        container.css('background-color', '#ffef00');
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": "retrievalMethod",
+                "caption":   lang.RETRIEVAL_METHOD,
+                "lookup":    {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "Method",
+                    "displayExpr": "Method"
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deviceId',
+                "caption":   lang.DEVICE_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMin',
+                "caption":   lang.TOLERANCE_MIN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMax',
+                "caption":   lang.TOLERANCE_MAX
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'formula',
+                "caption":   lang.FORMULA
+            }
+        ];
+        return columns;
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        gridConfig['selection'] = { "mode": 'singlep' };
+        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.onContentReady = ( e ) => {
+            var dataGrid = getGridInstance(this.customDataCalcGridContainer);
+            self.customDataCalcGridInstance = e.component;
+        };
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                if (e.row.data.finalChekbox == "F") {
+                    if (e.dataField == "retrievalMethod") {
+                        e.editorOptions.readOnly = false;
+                    } else if (e.dataField == "deviceId") {
+                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
+                            e.editorOptions.readOnly = true;
+                        } else {
+                            e.editorOptions.readOnly = false;
+                        }
+                    } else if (e.dataField == "formula") {
+                        if (e.row.data.retrievalMethod != "Formula") {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
+                } else {
+                    e.row.data.retrievalMethod = "Formula";
+                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId" || e.dataField == "toleranceMin"
+                    || e.dataField == "toleranceMax") {
+                        e.editorOptions.readOnly = true;
+                    } else if (e.dataField == "formula") {
+                        e.editorOptions.readOnly = false;
+                    }
+                }
+                if (e.row.data.retrievalMethod == "Formula") {
+                    if (e.dataField == "measure") {
+                        e.editorOptions.readOnly = true;
+                    }
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+            self.editCustomDataRow = true;
+        };
+
+        // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        // gridConfig.onToolbarPreparing = (e) => {
+        //     getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        // };
+
+        return gridConfig;
+    }
+
+    cancelCustomDataChanges() {
+        this.customDataCalcGridData = angular.copy(this.currentCustomGrid);
+        this.editCustomDataRow = false;
+    }
+
+    saveCustomDataChanges() {
+        let index = this.numOfCurrentCustomRows;
+        for (; index < this.customDataCalcGridData.length ; index++) {
+            let row = this.customDataCalcGridData[index];
+            if (row.retrievalMethod == "Formula" && row.formula == "") {
+                let warningMessage = this.vari[0].A_FORMULA_HAS_NOT_BEEN_ENTERED_FOR_THE_IDENTIFIER_ROW;
+                warningMessage = warningMessage.replace("%1%", row.identifier);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        //Continue
+                        } else {
+                            return;
+                        }
+                    });
+            }
+        }
+        this.editCustomDataRow = false;
+        //API Calls For save
+    }
+
+    disableCustomDataOp() {
+        return !this.critRecord;
+    }
+
+    disableCustomButton() {
+        let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+        return !(row[0].measurementType == 'V' && row[0].toleranceType == 'C');
+    }
+
+    customDataCalc() {
+        this.editCustomDataRow = false;
+        this.customDataCalcGridData = [];
+        this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+        let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+        this.critCodeDesc = rows[0].critDesc;
+        let params = {
+            "critCode":     rows[0].critCode,
+            "critSn":       rows[0].critSN,
+            "businessUnit": rows[0].businessUnit
+        };
+        this.ipInspectService.getCustomDataCalcRunTimeData(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let customData = data.customData.customDataCalc;
+                let gridData = JSON.parse(customData).customGrid;
+                var i = 0;
+                if (gridData && gridData.length > 0) {
+                    gridData.sort((a, b)=>{
+                        if (a.displayOrder < b.displayOrder) {
+                            return -1;
+                        }
+                        if (a.displayOrder > b.displayOrder) {
+                            return 1;
+                        }
+                        return 0;
+                    });
+                }
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = rows[0].measure;
+                        gridData[i].toleranceMin = rows[0].specMin;
+                        gridData[i].toleranceMax = rows[0].specMax;
+                    } else {
+                        gridData[i].measure = "";
+                    }
+                }
+                this.customDataCalcGridData = gridData;
+                angular.element('#ipCustomModal').modal('show');
+            }
+        });
     }
 }
 

@@ -11,6 +11,7 @@
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.ipRecordToolsClick()" data-toggle="modal" data-target="#ipRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="!vm.canEditIP() || vm.ipType.activateFaiButton == 'F' || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
                <!-- <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || !vm.domain.inspectDetails.ipRec.inspStatus == 'S'" ng-click="vm.importIpCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button> -->
+               <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableCustomButton()" ng-click="vm.customDataCalc()"> {{ vm.vari[0].CUSTOM }}</button>
             </div>
         </div>
         <div class="row">
@@ -292,6 +293,60 @@
         </div>
     </div>
 </div>
+
+
+<!-- Custom Modal -->
+<div class="modal fade" id="ipCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content" style="width: 1050px;">
+            <div class="modal-header">
+                <div class="row">
+                    <div class = "col-md-3">
+                        <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
+                    </div>
+                    <div class = "col-md-3">
+                        <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class = "col-md-2"></div>
+                    <div class = "col-mid-4">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="" ng-click="">
+                            <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="" ng-click="">
+                            <i class="glyphicon glyphicon-backward noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="" ng-click="">
+                            <i class="glyphicon glyphicon-forward noMargin"></i>
+                        </button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="" ng-click="">
+                            <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                        </button>
+                        <button class="btn" title="Save" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow" ng-click="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                    </div>
+                    
+                </div>
+
+            </div>
+            <div class="modal-body">
+                <tipgrid gridcontainer="vm.customDataCalcGridContainer"
+                gridconfig="vm.customDataCalcGridConfig"
+                results="vm.customDataCalcGridData"
+                lang= "vm.vari[0]"
+                pagescope= "vm"></tipgrid>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <!-- Common Criteria Find Form -->
 <tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
