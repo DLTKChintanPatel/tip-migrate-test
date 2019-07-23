@@ -462,13 +462,15 @@ class AuditResultController extends AuditProcessController {
                 "ngChangeEventName":       "recChanged",
                 "zoomMemoEventName":       "openZoomMemoForm"
             }, {
-                "id":             6,
-                "elementType":    "input",
-                "displayLabelID": "PASS_OR_FAIL",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "uiDataSource",
-                "bindValue":      "passFail",
+                "id":                6,
+                "elementType":       "dropdown",
+                "displayLabelID":    "PASS_OR_FAIL",
+                "isVisible":         true,
+                // "isReadOnly":        true,
+                "dataSourceName":    "uiDataSource",
+                "bindValue":         "passFail",
+                "dropdownselection": "fracasIdentifierList",
+                "ngChangeEventName": "recChanged",
             }, {
                 "id":             8,
                 "elementType":    "input",
@@ -644,6 +646,7 @@ class AuditResultController extends AuditProcessController {
                 if (this.isRecordViewOnly) {
                     this.lookUpUIElementById[5].isReadOnly = true;
                     this.auditorsRemarksAttachSettings.isViewOnly = true;
+                    this.lookUpUIElementById[6].isReadOnly = true;
                 }
                 if (this.internalUser) {
                     this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
@@ -714,7 +717,8 @@ class AuditResultController extends AuditProcessController {
                     "amSn":             self2.uiDataSource.amsn,
                     "inspMtsn":         self2.uiDataSource.inspMtsn,
                     "auditRemarksText": '',
-                    "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp
+                    "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp,
+                    "passFailCode":     self2.uiDataSource.passFail
                 };
 
                 if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
@@ -723,6 +727,7 @@ class AuditResultController extends AuditProcessController {
                     params.memoChanged = true;
                     if (cleanup) {
                         self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                        self2.clearRecordChanged();
                     } else {
                         self2.auditResultService.saveAuditRecord(params).then(data => {
                             if (data.message) {
@@ -734,8 +739,9 @@ class AuditResultController extends AuditProcessController {
                     }
                 } else {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                    self2.clearRecordChanged();
                 }
-                this.saveCustomElementsData();
+                self2.saveCustomElementsData();
             }
             self2.unsavedDataIsOk = true;
         });
@@ -920,6 +926,7 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.pcntMaxWeighted = auditRecord.pcntMaxWeighted;
         this.uiDataSource.totalPassed = auditRecord.totalPassed;
         this.uiDataSource.totalFailed = auditRecord.totalFailed;
+        this.uiDataSource.fracasIdentifierList = [ '', 'P', 'F' ];
         this.clearRecordChanged();
     }
 
