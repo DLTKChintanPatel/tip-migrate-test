@@ -1,10 +1,11 @@
-// LINT_TAG A2055D3A861E6E3541B17335D1FC2DBFEA66FA39D4F6B8244BD8D806D1A686A8
+// LINT_TAG CFCE41A09ADB4018D3497E223B1FC08DA6829FBF923C16115C5B7812BA79FACC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout) {
@@ -65,6 +66,10 @@ class SupplierCategoryController extends ComponentController {
         this.ncScaleGridCanEdit = this.gridCanEdit;
 
         this.errorWindowDirector = null;
+
+        this.findFormLoaded = {};
+        this.loginIdFindFromData = '';
+        this.selectedTab = '';
 
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
@@ -1474,6 +1479,26 @@ class SupplierCategoryController extends ComponentController {
                 this.viewInfoDrilldown(data.defaultInternalContact2, this.vari[0].INTERNAL_CONTACT2, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    openLoginIdFindForm(findFromData, selectedTab) {
+        this.loginIdFindFromData = findFromData;
+        this.selectedTab = selectedTab;
+
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this, false);
+        }, 0);
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this[this.loginIdFindFromData] = selectedRowsData[0].loginId;
+        }
+
+        $('#' + this.selectedTab).trigger('click');
     }
 }
 
