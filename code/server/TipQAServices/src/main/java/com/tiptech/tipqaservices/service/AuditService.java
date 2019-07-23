@@ -1165,6 +1165,7 @@ public class AuditService {
            amRecord.setAttachmentGrp(request.getAttachmentGrp());
         }
         
+        amRecord.setAuditPerformedBy(request.getAuditPerformedBy());
         amRecord.setPassFail(request.getPassFailCode());
         amRecord.setRevision(amRecord.getRevision() + 1);        
         amRecord.setWhoModified(userInfo.getLoginId());
