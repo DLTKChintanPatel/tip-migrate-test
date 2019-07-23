@@ -1,0 +1,266 @@
+// LINT_TAG EA72C3215F470D2D592ACED5D16DF028D79438C5E34950EFD2D36583D4C14E21
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+import com.tiptech.tipqadatamodel.util.*;
+import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
+import java.sql.SQLException;
+import java.util.*;
+
+import static java.util.Objects.isNull;
+
+
+/**
+ * @author muntasir
+ */
+@Repository(value = "InterfaceDeltekToTipQaDAO")
+@Transactional
+public class InterfaceDeltekToTipQaDAO {
+
+    final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private AgentLog agentLog;
+
+    @Autowired
+    private StgCommCodeDAO stgCommCodeDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
+
+    private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
+
+    @PostConstruct
+    public void getDeltekEBSConnection() throws SQLException {
+
+        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(MRP_TYPE.DELTEK);
+
+        for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
+            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile)) {
+                logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
+            }
+        }
+    }
+
+    public Boolean isViewPresent(SessionFactory sessionFactoryDeltek, String viewName) {
+        Session session = sessionFactoryDeltek.openSession();
+
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * ");
+        sql.append(" FROM sys.views ");
+        //todo add schema name for sql also
+        sql.append(" WHERE object_id=OBJECT_ID(:viewName) ");
+
+        //todo add support for oracle view check
+        /*sql.append(" FROM user_views ");
+        sql.append(" WHERE view_name = :viewName ");*/
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("viewName", viewName);
+        
+        List<Object[]> viewList = query.list();
+
+        Boolean isPresent = true;
+        if (viewList.size() == 0) {
+            isPresent = false;
+        }
+        session.close();
+        return isPresent;
+    }
+
+    public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
+        if (!isNull(lastRan)) {
+            sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");  
+        }
+        return sql;
+    }
+
+    @PreDestroy
+    public void destroy() {
+        HostConnectionUtils.destroyConnectionFactories();
+    }
+
+    public Boolean processAgentBom(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        return response;
+    }
+
+    public Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
+
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "COMMODITY");
+            lastRan = hostDateObj.getDateModified();
+
+            String viewName = "TIPQA_COMM_CODE_V";
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * FROM ");
+            sql.append(viewName);
+            if (!isNull(lastRan)) {
+                sql.append(" WHERE (TIME_STAMP > :lastRan)");
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDeltek)) {
+                Session session = sessionFactoryDeltek.openSession();
+                try {
+
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDeltek, viewName);
+
+                    if (!isMainViewPresent) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity View: " + viewName + " is missing", logs);
+                        session.close();
+                        return false;
+                    }
+
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostCommodities = query.list();
+                    for (Object[] queryResult : hostCommodities) {
+
+                        String commRefNum = (String) queryResult[0];
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + commRefNum, logs);
+
+
+                        StgCommCode stgCommodity = new StgCommCode();
+                        stgCommodity.setCommDesc((String) queryResult[1]);
+                        stgCommodity.setHostOrganization((String) queryResult[2]);
+                        hostRecordDate = (Date) queryResult[3];
+                        stgCommodity.setTransType("A");
+                        stgCommodity.setrStatus("A");
+                        stgCommodity.setCommRefNum(commRefNum);
+                        stgCommodity.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgCommodity.setHostLastImportDate(dateUtils.getDateTime());
+                        stgCommodity.setHostMrpType(agentInfo.getMrpType());
+
+                        stgCommodity.setHostLastModifiedDate(hostRecordDate);
+
+
+                        response = stgCommCodeDAO.saveCommodityCode(stgCommodity, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
+        }
+        return response;
+    }
+
+    public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        return response;
+    }
+
+    public Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId, String subAgentWorkOrder)      // subAgentWorkOrder is not null if its run from its subagent
+            throws Exception {
+        Boolean response = false;
+        return response;
+    }
+
+    public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+        boolean isSuccessful = false;
+
+        return isSuccessful;
+
+    }
+
+    public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        return response;
+    }
+
+    public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        return response;
+    }
+
+
+    public Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        return response;
+    }
+
+    public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+
+        Boolean response = false;
+        return response;
+    }
+
+    public Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId)
+            throws  Exception {
+        Boolean response = false;
+        return response;
+    }
+
+    public Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+
+        return response;
+    }
+
+
+    public Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId)
+            throws Exception{
+        Boolean response = false;
+        return  response;
+    }
+
+}
