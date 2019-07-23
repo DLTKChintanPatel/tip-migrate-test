@@ -1,4 +1,4 @@
-// LINT_TAG CD61EBCE650F872217C1C81D858EBF0B04B0961514885944B0234D313070A827
+// LINT_TAG 4386C2AC9F227628E2157C0AC9A687D15EACEE7B069AE2833A2AD7FCBBF6F048
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -9,6 +9,7 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 class SpecificCriteriaDetailController extends SpecificCriteriaController {
     constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService, $compile ) {
         super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
@@ -149,6 +150,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
 
         console.log(`this.specificcriteriadomain.accessType: ${this.specificcriteriadomain.accessType}`);
+        this.timeout = $timeout;
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
@@ -931,6 +933,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
+        } else if (this.critRecord.toleranceType == "C") {
+            this.specMinDisable = false;
+            this.specMaxDisable = false;
+            // this.bilateralToleranceDisable = true;
+            // this.positiveToleranceDisable = true;
+            // this.negativeToleranceDisable = true;
+            // this.targetDisable = true;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
@@ -1227,6 +1236,47 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.componentPartNumber = rowData[0].partNumber;
             this.dataChanged();
         }
+    }
+
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "IP"
+        };
+        openDataSegmentFindForm(this, true, findFormParams, this.timeout);
+    }
+
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements && selectedElements.length > 0) {
+            this.saveRecord();
+            this.updateRecordsToElementsRelation(selectedElements[0]);
+        }
+    }
+
+    updateRecordsToElementsRelation(selectedElement) {
+        let elementIds = {};
+        elementIds[selectedElement.elementId] = "T";
+        let params = {
+            "enableDataCapture": true,
+            "moduleFk":          this.critRecord.ipCriteriaPk,
+            "moduleRev":         this.critRecord.critRev,
+            "moduleName":        "IPS",
+            "loginId":           this.userData.loginId,
+            "elementIds":        elementIds,
+            "screenName":        this.name,
+            "businessUnit":      this.userData.businessUnit
+        };
+        this.dataService.updateRecordsToElementsRelation(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningMessNc').modal('show');
+            }
+        });
+    }
+
+    disableCustomFunction() {
+        return this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
     }
 }
 
