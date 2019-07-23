@@ -121,13 +121,13 @@ public class InterfaceDeltekToTipQaDAO {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "COMMODITY");
             lastRan = hostDateObj.getDateModified();
 
-            String viewName = " TIPQA_COMM_CODE_V ";
+            String viewName = "TIPQA_COMM_CODE_V";
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append("select * FROM ");
             sql.append(viewName);
             if (!isNull(lastRan)) {
-                sql.append(" WHERE (LAST_UPDATE_DATE > :lastRan)");
+                sql.append(" WHERE (TIME_STAMP > :lastRan)");
             }
 
             Date hostRecordDate = null;
@@ -166,7 +166,7 @@ public class InterfaceDeltekToTipQaDAO {
                         StgCommCode stgCommodity = new StgCommCode();
                         stgCommodity.setCommDesc((String) queryResult[1]);
                         stgCommodity.setHostOrganization((String) queryResult[2]);
-                        hostRecordDate = (Date) queryResult[4];
+                        hostRecordDate = (Date) queryResult[3];
                         stgCommodity.setTransType("A");
                         stgCommodity.setrStatus("A");
                         stgCommodity.setCommRefNum(commRefNum);
