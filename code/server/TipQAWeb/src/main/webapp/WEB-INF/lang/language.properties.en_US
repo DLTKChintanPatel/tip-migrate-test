@@ -7985,5 +7985,6 @@ WORK_CENTER_DESCRIPTION = Work Center Description
 SPLIT_FROM_NC_NUMBER = Split from NC number
 
 PLEASE_ENTER_CRIT_STATUS_BEFORE_COMPLETING = Please enter Criteria Status for Criteria(s) (%1%) before completing.
-EXCLUDE_POS_WITH_THIS_BUYER = Exclude POs with this Buyer
+EXCLUDE_POS_WLOGIN_EXPIRED_RELOGINITH_THIS_BUYER = Exclude POs with this Buyer
 PN_ASL_STATUS = PN ASL STATUS
+NEW_USER_DETECT_NEED_RELOGIN = New session with different login id is detected. Please close this tab or login again.
