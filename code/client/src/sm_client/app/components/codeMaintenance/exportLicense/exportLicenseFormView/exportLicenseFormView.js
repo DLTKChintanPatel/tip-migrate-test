@@ -1,4 +1,4 @@
-// LINT_TAG 61795C5CDD3602F0ADD907DB2322C5176433AA15BFE84E6E32B535E5E0A52E26
+// LINT_TAG E5AFE389004D020708F7F02F142AE1326ECD5944B86515480B3FE346313ED3F0
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,21 +9,22 @@ import * as dx from 'DevExpress';
 import Grid from './../../../grid/grid';
 import exportLicenseFormViewComponent from './exportLicenseFormView.component';
 import exportLicenseFormViewService from './exportLicenseFormView.svc';
-import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm'
+import ExportClassificationFindForm from '../../../common/exportClassificationFindForm/exportClassificationFindForm';
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let exportLicenseFormView = angular.module('exportLicenseFormView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'infodrilldownform', ExportClassificationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.exportlicense.exportlicenseformview', {
-                url: '/exportlicenseformview',
-                template: '<exportlicenseformview></exportlicenseformview>'
+                "url":      '/exportlicenseformview',
+                "template": '<exportlicenseformview></exportlicenseformview>'
             });
     })
-.directive('exportlicenseformview', exportLicenseFormViewComponent)
-.factory('exportLicenseFormViewService', exportLicenseFormViewService.factory);
+    .directive('exportlicenseformview', exportLicenseFormViewComponent)
+    .factory('exportLicenseFormViewService', exportLicenseFormViewService.factory);
 
 export default exportLicenseFormView;
