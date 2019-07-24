@@ -1,4 +1,4 @@
-// LINT_TAG B20BE470D412E834BDBB7F8B4C8A710073AC60BB1F6619265B4374B58C611F06
+// LINT_TAG CA64CD9C3553E1FF5C3EC448D1A35BCAA74AEABEEB96188B839B49F14E4F6486
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -308,6 +308,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).put(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -364,6 +365,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doGet2 Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).get(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -400,6 +402,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPost Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).post(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -7562,6 +7565,14 @@ class DataService {
 
     getFullSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getFullSampleMethodList', params);
+    }
+
+    detectNewUserLogin() {
+        let firstLoginUser =  window.localStorage.getItem('loginId');
+
+        if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
+            $('#newuserDetectMessage').modal('show');
+        }
     }
 
     static factory($q, $http, restService) {
