@@ -1,4 +1,4 @@
-// LINT_TAG 2494154A8258F06943F728F19CC10E94EED786FDBBBAD7D7BAADEE9AD81F44E4
+// LINT_TAG 3954D915A0D4DDBF3A2580B246537F7AC02768D9E9B7CC43F774510FA8F18164
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -1147,7 +1147,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             const promise = this.saveRecord();
             if (promise) {
                 promise.then(() => {
-                    if (isNullOrEmpty(this.warningMessage)) {
+                    if (this.isNullOrEmpty(this.warningMessage)) {
                         this.updateRecordsToElementsRelation(selectedElements[0]);
                     }
                 });
