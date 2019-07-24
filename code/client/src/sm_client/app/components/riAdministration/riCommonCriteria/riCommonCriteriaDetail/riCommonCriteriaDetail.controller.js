@@ -1,4 +1,4 @@
-// LINT_TAG A1E4F6924C590DA6A6F85D6F4F424460CDE446348C0C221E398A45C691B38678
+// LINT_TAG 2494154A8258F06943F728F19CC10E94EED786FDBBBAD7D7BAADEE9AD81F44E4
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -9,6 +9,7 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     constructor ( riCommonCriteriaDetailService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
@@ -26,7 +27,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
         var self = this;
-
+        this.timeout = $timeout;
         this.searchOnAssetType = "assetNumber";
 
         this.requiredToolsEdit = false;
@@ -778,6 +779,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
+        } else if (this.domain.selectedListRow.toleranceType == "C") {
+            this.specMinDisable = false;
+            this.specMaxDisable = false;
+            // this.bilateralToleranceDisable = true;
+            // this.positiveToleranceDisable = true;
+            // this.negativeToleranceDisable = true;
+            // this.targetDisable = true;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
@@ -1123,6 +1131,54 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
+    }
+
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "RI"
+        };
+        openDataSegmentFindForm(this, true, findFormParams, this.timeout);
+    }
+
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements && selectedElements.length > 0) {
+            this.warningMessage = '';
+            const promise = this.saveRecord();
+            if (promise) {
+                promise.then(() => {
+                    if (isNullOrEmpty(this.warningMessage)) {
+                        this.updateRecordsToElementsRelation(selectedElements[0]);
+                    }
+                });
+            }
+        }
+    }
+
+    updateRecordsToElementsRelation(selectedElement) {
+        let elementIds = {};
+        elementIds[selectedElement.elementId] = "T";
+        let params = {
+            "enableDataCapture": true,
+            "moduleFk":          this.domain.selectedListRow.riCommCritPk,
+            "moduleRev":         this.domain.selectedListRow.critRev,
+            "moduleName":        "RIC",
+            "loginId":           this.userData.loginId,
+            "elementIds":        elementIds,
+            "screenName":        this.name,
+            "businessUnit":      this.userData.businessUnit
+        };
+        this.dataService.updateRecordsToElementsRelation(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningMessNc').modal('show');
+            }
+        });
+    }
+
+    disableCustomFunction() {
+        return this.domain.selectedListRow.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
     }
 }
 

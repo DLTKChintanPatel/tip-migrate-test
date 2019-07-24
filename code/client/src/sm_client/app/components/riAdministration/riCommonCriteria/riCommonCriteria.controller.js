@@ -1,4 +1,4 @@
-// LINT_TAG 661288D64F382B54BE20FF6AE03321796C32314F0207E126392B5E5AC43F53C4
+// LINT_TAG 1609DD2D1B8EB0ED75C598FE6291B13A74E81F769E85A1EAB58586CBC47EB9EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -123,7 +123,7 @@ class RiCommonCriteriaController extends ComponentController {
                 return;
             }
             // this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
+            return this.saveDataToDb();
         }
     }
 
@@ -205,7 +205,7 @@ class RiCommonCriteriaController extends ComponentController {
             "isReactivating":    isReactivating ? true : false,
             "useHistory":        useHistory ? true : false
         };
-        this.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
+        return this.dataService.saveUpdateDeleteRiCommonCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
                 if ( data.data.message == "ACTIVE_RI_COMM_CRIT_EXIST" ) {
