@@ -22,6 +22,7 @@ public class SaveAuditRequestDTO {
     private long attachmentGrp;
     private boolean memoChanged;
     private String passFailCode;
+    private String auditPerformedBy;
 
     public String getLoginId() {
         return loginId;
@@ -98,6 +99,14 @@ public class SaveAuditRequestDTO {
 
     public void setPassFailCode(String passFailCode) {
         this.passFailCode = passFailCode;
+    }
+
+    public String getAuditPerformedBy() {
+        return auditPerformedBy;
+    }
+
+    public void setAuditPerformedBy(String auditPerformedBy) {
+        this.auditPerformedBy = auditPerformedBy;
     }
     
     
