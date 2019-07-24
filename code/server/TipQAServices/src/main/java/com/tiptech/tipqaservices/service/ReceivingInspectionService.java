@@ -3300,7 +3300,9 @@ public class ReceivingInspectionService {
         if(StringUtils.isEmpty(riSetup.getZ14StopSampling())) {
             riSetup.setZ14StopSampling("T");
         }
-
+        if(StringUtils.isEmpty(riSetup.getEnableRiCriteriaImport())) {
+            riSetup.setEnableRiCriteriaImport("F");
+        }
     }
 
     @Transactional

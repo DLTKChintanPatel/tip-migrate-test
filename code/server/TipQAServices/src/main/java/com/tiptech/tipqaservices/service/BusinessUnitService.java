@@ -745,6 +745,7 @@ public class BusinessUnitService {
         ipSetup.setLockoutZCritInspLevel("T");
         ipSetup.setReqNewCritReadyAppr("F");
         ipSetup.setSkipactive("F");
+        ipSetup.setEnableIpCriteriaImport("F");
     }
 
 }
