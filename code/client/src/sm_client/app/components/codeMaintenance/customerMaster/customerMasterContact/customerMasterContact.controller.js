@@ -1,13 +1,13 @@
-// LINT_TAG 90536D5839ACDC50118CA37FFD450DA1D0E1FDD15AA0282F76466EB667B633BA
+// LINT_TAG 3DFCC21711A4F90D8C9118CDE7DC9025C7C88917D75F721C94F08E1F97C406AD
 'use strict';
 import $log from 'hlog';
-import CustomerMasterController from '../customerMaster.controller'
+import CustomerMasterController from '../customerMaster.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance } from './../../../grid/grid.controller';
 
-class CustomerMasterFormViewController extends CustomerMasterController {
-    constructor(customerMasterContactService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
-        super(customerMasterContactService, dataService, $state, customermasterdomain, $stateParams, $q, $scope)
+class CustomerMasterContactController extends CustomerMasterController {
+    constructor(customerMasterContactService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice, messageDialogBoxService) {
+        super('customerMasterContact', customerMasterContactService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -18,6 +18,10 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.domain = customermasterdomain;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        this.accessType = this.userData.menuAccessMap.MDtsGCustContact964.accessType;
+        this.screenViewOnly = (this.accessType != 'E');
+
         this.contactDataEdited = false;
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
@@ -86,18 +90,17 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         angular.element('#yesNoContactWarningModal').modal('show');
     }
 
-
     modelClickYes() {
         this.deleteContactData();
     }
 
     deleteContactData() {
         let params = {
-            GCustomerSiteContactsPk: this.selectedAddress.GCustomerSiteContactsPk,
-            siteId: this.selectedContactListGrid.siteId,
-            customerNumber: this.selectedContactListGrid.customerNumber,
-            RStatus: this.domain.currentSelectedRecord.RStatus,
-            businessUnit: this.userData.businessUnit
+            "GCustomerSiteContactsPk": this.selectedAddress.GCustomerSiteContactsPk,
+            "siteId":                  this.selectedContactListGrid.siteId,
+            "customerNumber":          this.selectedContactListGrid.customerNumber,
+            "RStatus":                 this.domain.currentSelectedRecord.RStatus,
+            "businessUnit":            this.userData.businessUnit
         };
         this.dataService.deleteCustomerContact(params).then(data => {
             if (data.data.message) {
@@ -126,8 +129,8 @@ class CustomerMasterFormViewController extends CustomerMasterController {
                 this.selectedContact.gCustomerSiteContactsPk = 0;
             }
             let params = {
-                gcustomerSiteContacts: this.selectedContact
-            }
+                "gcustomerSiteContacts": this.selectedContact
+            };
 
             this.dataService.saveUpdateCustomerContact(params)
                 .then(data => {
@@ -153,14 +156,13 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         }
     }
 
-
     getCustomerSiteContactData() {
         $log.info('getCustomerSiteContactData');
         let params = {
-            siteId: this.selectedContactListGrid.siteId,
-            customerNumber: this.selectedContactListGrid.customerNumber,
-            RStatus: this.domain.currentSelectedRecord.RStatus,
-            businessUnit: this.userData.businessUnit
+            "siteId":         this.selectedContactListGrid.siteId,
+            "customerNumber": this.selectedContactListGrid.customerNumber,
+            "RStatus":        this.domain.currentSelectedRecord.RStatus,
+            "businessUnit":   this.userData.businessUnit
         };
         this.dataService.getCustomerSiteContactData(params)
             .then(data => {
@@ -210,7 +212,7 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             $log.info('onSelectionChanged', e);
             // self.selectedContactListGridIndex = self.contactDataObj.indexOf(e.selectedRowsData[0]);
             // self.selectedContactListGrid = self.contactDataObj[self.contactDataObj.indexOf(e.selectedRowsData[0])];
-            // self.getCustomerSiteContactData();           
+            // self.getCustomerSiteContactData();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -225,74 +227,74 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'institution',
-               caption: lang.INSTITUTION
+                "alignment": 'center',
+                "dataField": 'institution',
+                "caption":   lang.INSTITUTION
             },
             {
-                alignment: 'center',
-                dataField: 'address1',
-                caption: lang.ADDRESS_1
+                "alignment": 'center',
+                "dataField": 'address1',
+                "caption":   lang.ADDRESS_1
             },
             {
-                alignment: 'center',
-                dataField: 'address2',
-                caption: lang.ADDRESS_2
+                "alignment": 'center',
+                "dataField": 'address2',
+                "caption":   lang.ADDRESS_2
             },
             {
-                alignment: 'center',
-                dataField: 'address3',
-                caption: lang.ADDRESS_3
+                "alignment": 'center',
+                "dataField": 'address3',
+                "caption":   lang.ADDRESS_3
             },
             {
-                alignment: 'center',
-                dataField: 'address4',
-                caption: lang.ADDRESS_4
+                "alignment": 'center',
+                "dataField": 'address4',
+                "caption":   lang.ADDRESS_4
             },
             {
-                alignment: 'center',
-                dataField: 'city',
-                caption: lang.CITY
+                "alignment": 'center',
+                "dataField": 'city',
+                "caption":   lang.CITY
             },
             {
-                alignment: 'center',
-                dataField: 'state',
-                caption: lang.STATE
+                "alignment": 'center',
+                "dataField": 'state',
+                "caption":   lang.STATE
             },
             {
-                alignment: 'center',
-                dataField: 'county',
-                caption: lang.COUNTY
+                "alignment": 'center',
+                "dataField": 'county',
+                "caption":   lang.COUNTY
             },
             {
-                alignment: 'center',
-                dataField: 'province',
-                caption: lang.PROVINCE
+                "alignment": 'center',
+                "dataField": 'province',
+                "caption":   lang.PROVINCE
             },
             {
-                alignment: 'center',
-                dataField: 'country',
-                caption: lang.COUNTRY
+                "alignment": 'center',
+                "dataField": 'country',
+                "caption":   lang.COUNTRY
             },
             {
-                alignment: 'center',
-                dataField: 'postalCode',
-                caption: lang.ZIP_CODE
+                "alignment": 'center',
+                "dataField": 'postalCode',
+                "caption":   lang.ZIP_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'location',
-                caption: lang.LOCATION
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang.LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'hostAddressId',
-                caption: lang.HOST_ADDRESS_ID
+                "alignment": 'center',
+                "dataField": 'hostAddressId',
+                "caption":   lang.HOST_ADDRESS_ID
             }
-        ]
+        ];
         return columns;
     }
-    
+
     //navigation
     prevRecord() {
         if (this.contactRecordsObj && this.contactRecordsObj.length > 1 && this.selectedContactIndex > 0) {
@@ -306,7 +308,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             this.selectedContactIndex++;
             this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
         }
-
     }
 
     firstRecord() {
@@ -314,7 +315,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             this.selectedContactIndex = 0;
             this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
         }
-
     }
 
     lastRecord() {
@@ -361,7 +361,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         }
         return result;
     }
-
 }
 
-export default CustomerMasterFormViewController;
+export default CustomerMasterContactController;

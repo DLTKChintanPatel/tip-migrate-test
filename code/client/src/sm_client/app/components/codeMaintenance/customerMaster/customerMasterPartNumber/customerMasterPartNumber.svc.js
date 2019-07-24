@@ -1,9 +1,17 @@
-// LINT_TAG 3B1104BB1F10796B01A5C87DE9A4C8F1BBCCA5861C784A1F0AFD0A8A4182E573
+// LINT_TAG 9A156BC588A68161BB2831B893CB2FC513A80C333AF35EBE93283856B691E098
 'use strict';
 
 class customerMasterPartNumberService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    getItemMaster(params) {
+        return this.dataService.getItemMaster(params).then(result => result.data);
+    }
+
+    saveUpdateCustomerPartRel(params) {
+        return this.dataService.saveUpdateCustomerPartRel(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

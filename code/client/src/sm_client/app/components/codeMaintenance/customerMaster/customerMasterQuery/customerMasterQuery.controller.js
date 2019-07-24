@@ -1,11 +1,11 @@
-// LINT_TAG 224FB8858823D495743591491A7AD6658FFB266EE984D393A7087D4BC8079123
+// LINT_TAG EAFD60DA0445E4CB6A31B9701E6946ED8E5C6E5800A9CF0B437E7B6DEC2626DC
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
 
 class CustomerMasterQueryController extends CustomerMasterController {
-    constructor(customerMasterQueryService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
-        super(customerMasterQueryService, dataService, $state, customermasterdomain, $stateParams, $q, $scope);
+    constructor(customerMasterQueryService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice, messageDialogBoxService) {
+        super('customerMasterQuery', customerMasterQueryService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

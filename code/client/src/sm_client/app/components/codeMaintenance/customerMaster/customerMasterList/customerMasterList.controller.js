@@ -1,13 +1,13 @@
-// LINT_TAG A87041CEA425A64D43AAEC9AADFD36B1F50F6D0BD0A78390C40B1CC433FFD36F
+// LINT_TAG 25D81DBB1C020CF51A1581241C3CB5631FE363FCE89D836F608A907E463CDE
 'use strict';
 import $log from 'hlog';
-import CustomerMasterController from '../customerMaster.controller'
+import CustomerMasterController from '../customerMaster.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class CustomerMasterListController extends CustomerMasterController {
-    constructor(customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
-        super(customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope)
+    constructor(customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice, messageDialogBoxService) {
+        super('customerMasterList', customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class CustomerMasterListController extends CustomerMasterController {
 
         let self = this;
 
-        this.customerListGridData = []
-        if(this.domain.customerListGridData){
+        this.customerListGridData = [];
+        if (this.domain.customerListGridData) {
             this.customerListGridData = this.domain.customerListGridData;
         }
 
@@ -45,17 +45,16 @@ class CustomerMasterListController extends CustomerMasterController {
                 this.springlogout();
             }
         });
-/*    
+        /*
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } ); */
+    }
 
-    } 
-
-   updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -69,14 +68,14 @@ class CustomerMasterListController extends CustomerMasterController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.customerListGridData.length > 0){
+            if (self.domain.customerListGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.customerListGridData && self.domain.customerListGridData.length > 0) ? self.domain.customerListGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.customerListGridData && self.domain.customerListGridData.length > 0) ? self.domain.customerListGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -85,15 +84,15 @@ class CustomerMasterListController extends CustomerMasterController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(e.selectedRowsData[0])];
-            self.loadCustomerSiteData(false);           
+            self.loadCustomerSiteData(false);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                if(e.data){
+                if (e.data) {
                     self.loadCustomerSiteData(true);
                 }
             } else {
@@ -104,53 +103,52 @@ class CustomerMasterListController extends CustomerMasterController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'customerNumber',
-               caption: lang.CUSTOMER
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'customerName',
-                caption: lang.CUSTOMER_NAME
+            {
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER
             },
-            {            
-                alignment: 'center',
-                dataField: 'enterpriseIdentifier',
-                caption: lang.ENTERPRISE_IDENTIFIER
+            {
+                "alignment": 'center',
+                "dataField": 'customerName',
+                "caption":   lang.CUSTOMER_NAME
             },
-            {            
-                alignment: 'center',
-                dataField: 'hostCustomerId',
-                caption: lang.HOST_CUSTOMER_ID
+            {
+                "alignment": 'center',
+                "dataField": 'enterpriseIdentifier',
+                "caption":   lang.ENTERPRISE_IDENTIFIER
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToFracas',
-                caption: lang.APPLIES_TO_FRACAS
+            {
+                "alignment": 'center',
+                "dataField": 'hostCustomerId',
+                "caption":   lang.HOST_CUSTOMER_ID
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateLastLogin',
-                caption: lang.LAST_CUSTOMER_LOGIN_DATE,
-                dataType : 'date'
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToFracas',
+                "caption":   lang.APPLIES_TO_FRACAS
             },
-            {            
-                alignment: 'center',
-                dataField: 'issuingAgencyCode',
-                caption: lang.ISSUING_AGENCY_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'dateLastLogin',
+                "caption":   lang.LAST_CUSTOMER_LOGIN_DATE,
+                "dataType":  'date'
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'issuingAgencyCode',
+                "caption":   lang.ISSUING_AGENCY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default CustomerMasterListController;
