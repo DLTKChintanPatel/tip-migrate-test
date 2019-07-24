@@ -1,4 +1,4 @@
-// LINT_TAG 503F57E4A7705CCC5B42274A9DAB8B00D42DE5C08D32F248F22264770E60A49F
+// LINT_TAG 90C5B7628C209F2F9CC4EBC72A0A21D4A19917DF203B98405630E0FD4E114EA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,9 @@ import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -41,9 +44,9 @@ public class GtReportsDAO {
         sql.append(" SELECT DISTINCT \n");
         //Select proper group by fields
         if("T".equals(req.getGroupBy())) {
-            sql.append(" GT_MASTER.TECHNICIAN as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");     
+            sql.append(" ISNULL(GT_MASTER.TECHNICIAN,'') as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");     
         } else {
-            sql.append(" GT_MASTER.LOCATION as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc, \n");
+            sql.append(" ISNULL(GT_MASTER.LOCATION,'') as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc, \n");
         }
         //Keeping all joins in because it does they may be used by conditions and does not hurt if no conditions are present
         sql.append(" GT_MASTER.GTYPE,  GT_MASTER.STOCK_ROOM \n");
@@ -104,14 +107,14 @@ public class GtReportsDAO {
         sql.append(" WHERE GT_MASTER.r_status = 'A' AND GT_MASTER.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(calibrationScheduleConditions(req));
         if("T".equals(req.getGroupBy())) {
-            if(isNull(groupBy)){
-                sql.append(" AND GT_MASTER.TECHNICIAN IS NULL \n");
+            if(isNullorEmpty(groupBy)){
+                sql.append(" AND (GT_MASTER.TECHNICIAN IS NULL OR GT_MASTER.TECHNICIAN = '') \n");
             } else {
                 sql.append(" AND GT_MASTER.TECHNICIAN = :groupBy \n");
             }
         } else {
-            if(isNull(groupBy)){
-                sql.append(" AND GT_MASTER.LOCATION IS NULL \n");
+            if(isNullorEmpty(groupBy)){
+                sql.append(" AND (GT_MASTER.LOCATION IS NULL OR GT_MASTER.LOCATION = '') \n");
             } else {
                 sql.append(" AND GT_MASTER.LOCATION = :groupBy  \n");
             } 
@@ -143,7 +146,7 @@ public class GtReportsDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businuessUnitList);
-        if(!isNull(groupBy)){
+        if(!isNullorEmpty(groupBy)){
             query.setParameter("groupBy", groupBy);
         }
         query.setParameter("groupByToolType", groupByToolType);
@@ -303,5 +306,275 @@ public class GtReportsDAO {
         Object[] queryResponse = (Object[]) query.uniqueResult();
         CertificationLetterDTO response = new CertificationLetterDTO(queryResponse);
         return response;
+    }
+    
+    public List<PmScheduleDTO> pmScheduleGroup(GtPmScheduleDTO req, List<String> businuessUnitList){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT DISTINCT \n");
+        sql.append(" GT_MASTER.GTYPE, \n");
+        sql.append(" GT_MASTER.STOCK_ROOM, \n");
+        sql.append(" ISNULL(GT_MASTER.LOCATION,'') as location, GT_LOCATION.LOCATION_DESC \n");
+        sql.append(" FROM  GT_MASTER LEFT \n");
+        //Keeping all joins in because it does they may be used by conditions and does not hurt if no conditions are present
+        sql.append(" JOIN GT_LOCATION ON  (GT_MASTER.LOCATION=GT_LOCATION.LOCATION)  AND  \n");
+        sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_LOCATION.BUSINESS_UNIT)  AND \n");
+        sql.append(" (GT_MASTER.GTYPE=GT_LOCATION.GTYPE)  AND \n");
+        sql.append(" (GT_MASTER.STOCK_ROOM=GT_LOCATION.STOCK_ROOM)  LEFT JOIN GT_PREVENT_MAINTENANCE ON \n");
+        sql.append(" (GT_MASTER.TOOL_NUM=GT_PREVENT_MAINTENANCE.TOOL_NUM)  AND \n");
+        sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_PREVENT_MAINTENANCE.BUSINESS_UNIT)  LEFT JOIN GT_TOOL_USE \n");
+        sql.append(" ON  (GT_MASTER.TOOL_NUM=GT_TOOL_USE.TOOL_NUM)  AND \n");
+        sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_TOOL_USE.BUSINESS_UNIT)  AND \n");
+        sql.append(" (GT_MASTER.GTYPE=GT_TOOL_USE.GTYPE)  LEFT JOIN GT_STATUS ON \n");
+        sql.append(" (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE)  AND (GT_STATUS.BUSINESS_UNIT IN \n");
+        sql.append(" (:businessUnitList))  \n");
+        //add in conditions
+        sql.append("WHERE GT_MASTER.r_status = 'A' \n");
+        sql.append(" AND  (GT_MASTER.BUSINESS_UNIT = :businessUnit ) \n");
+        sql.append(pmScheduleConditions(req));
+        sql.append(" and GT_PREVENT_MAINTENANCE.PM_TYPE in (:typeList) \n");
+        
+        List<String> typeList = new ArrayList<>();
+        if(req.getFilterArticle()) {
+            typeList.add("New Article");
+        }
+        if(req.getFilterWeekly()) {
+            typeList.add("Weekly");
+        }
+        if(req.getFilterMonthly()) {
+            typeList.add("Monthly");
+        }
+        if(req.getFilterQuarterly()) {
+            typeList.add("Quarterly");
+        }
+        if(req.getFilterSemiAnnual()) {
+            typeList.add("Semi-Annual");
+        }
+        if(req.getFilterAnnual()) {
+            typeList.add("Annual");
+        }
+        if(req.getFilterUses()) {
+            typeList.add("Uses");
+        }
+        if(req.getFilterInterval()) {
+            typeList.add("Interval");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameterList("businessUnitList", businuessUnitList);
+        query.setParameterList("typeList", typeList);
+        //create return object
+        List<Object[]> queryResponse = query.list();
+        List<PmScheduleDTO> response = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            PmScheduleDTO tmp = new PmScheduleDTO(item);
+            response.add(tmp);
+        }
+        return response;
+    }
+    
+    public List<PmScheduleObjDTO> pmScheduleObj(GtPmScheduleDTO req, List<String> businuessUnitList, String stockRoom, String groupByToolType, String groupByStockRoom){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT cast(count(*) as numeric(32,8)) AS COUNT, GT_MASTER.GTYPE, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.PM_TYPE, GT_MASTER.STOCK_ROOM, GT_MASTER.TOOL_NUM, \n");
+        sql.append(" GT_MASTER.CATEGORY, GT_MASTER.LOCATION, GT_MASTER.BUSINESS_UNIT, \n");
+        sql.append(" GT_MASTER.LOCATION_CODE, GT_MASTER.TOOL_NUM_DESC, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.COMM_REF_NUM, GT_PREVENT_MAINTENANCE.PM_due_date, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, GT_MASTER.GT_STATUS_CODE, \n");
+        sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.PM_FREQUENCY, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, GT_MASTER.PM_STATUS as MasterStatus, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.PM_STATUS as PMStatus, GT_LOCATION.LOCATION_DESC, \n");
+        sql.append(" GT_TOOL_USE.WORK_CENTER, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where \n");
+        sql.append(" (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As STAT_CODE_LOGIN_FULLNAME , \n");
+        sql.append(" GT_STATUS.PREVENT_TOOLS_FROM_REPORT FROM  GT_MASTER LEFT \n");
+        sql.append(" JOIN GT_LOCATION ON  (GT_MASTER.LOCATION=GT_LOCATION.LOCATION)  AND   \n");
+        sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_LOCATION.BUSINESS_UNIT)  AND \n");
+        sql.append(" (GT_MASTER.GTYPE=GT_LOCATION.GTYPE)  AND \n");
+        sql.append(" (GT_MASTER.STOCK_ROOM=GT_LOCATION.STOCK_ROOM)  LEFT JOIN GT_PREVENT_MAINTENANCE ON \n");
+        sql.append(" (GT_MASTER.TOOL_NUM=GT_PREVENT_MAINTENANCE.TOOL_NUM)  AND \n");
+        sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_PREVENT_MAINTENANCE.BUSINESS_UNIT)  LEFT JOIN GT_TOOL_USE \n");
+        sql.append(" ON  (GT_MASTER.TOOL_NUM=GT_TOOL_USE.TOOL_NUM)  AND \n");
+        sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_TOOL_USE.BUSINESS_UNIT)  AND \n");
+        sql.append(" (GT_MASTER.GTYPE=GT_TOOL_USE.GTYPE)  LEFT JOIN GT_STATUS ON  \n");
+        sql.append(" (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE)  AND (GT_STATUS.BUSINESS_UNIT IN \n");
+        sql.append(" (:businessUnitList))  WHERE GT_MASTER.r_status = 'A'  \n");
+        sql.append(" AND  (GT_MASTER.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append(" AND GT_MASTER.GTYPE = :groupByToolType \n");
+        sql.append(" AND GT_MASTER.STOCK_ROOM = :groupByStockRoom \n");
+        if(isNullorEmpty(stockRoom)){
+            sql.append(" AND (GT_MASTER.LOCATION IS NULL OR GT_MASTER.LOCATION = '') \n");
+        } else {
+            sql.append(" AND GT_MASTER.LOCATION = :stockRoom  \n");
+        } 
+        //add in conditions
+        sql.append(pmScheduleConditions(req));
+        
+        sql.append(" and GT_PREVENT_MAINTENANCE.PM_TYPE in (:typeList) \n");
+        
+        //Group By
+        sql.append(" Group By GT_MASTER.GTYPE, GT_PREVENT_MAINTENANCE.PM_TYPE, GT_MASTER.STOCK_ROOM, \n");
+        sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.CATEGORY, GT_MASTER.LOCATION, GT_MASTER.BUSINESS_UNIT, \n");
+        sql.append(" GT_MASTER.LOCATION_CODE, GT_MASTER.TOOL_NUM_DESC, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.COMM_REF_NUM, GT_PREVENT_MAINTENANCE.PM_due_date, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, GT_MASTER.GT_STATUS_CODE, \n");
+        sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.PM_STATUS, GT_PREVENT_MAINTENANCE.PM_STATUS, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, GT_PREVENT_MAINTENANCE.PM_FREQUENCY, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, GT_LOCATION.LOCATION_DESC, \n");
+        sql.append(" GT_TOOL_USE.WORK_CENTER \n");
+        sql.append(" , GT_STATUS.GT_STATUS_CODE, GT_STATUS.PREVENT_TOOLS_FROM_REPORT \n");
+        
+        //Order
+        sql.append(" ORDER BY GT_MASTER.LOCATION, GT_MASTER.GTYPE, GT_MASTER.STOCK_ROOM, \n");
+        if("D".equals(req.getOrderBy())){
+           sql.append(" GT_PREVENT_MAINTENANCE.PM_due_date, \n");  
+        } else if ("A".equals(req.getOrderBy())){
+            sql.append(" GT_MASTER.TOOL_NUM, \n");
+        } else if ("G".equals(req.getOrderBy())){
+            sql.append(" GT_MASTER.STATUS_CODE_LOGIN, \n");
+        }
+        sql.append(" GT_PREVENT_MAINTENANCE.INTERVAL_TYPE \n");
+        
+        List<String> typeList = new ArrayList<>();
+        if(req.getFilterArticle()) {
+            typeList.add("New Article");
+        }
+        if(req.getFilterWeekly()) {
+            typeList.add("Weekly");
+        }
+        if(req.getFilterMonthly()) {
+            typeList.add("Monthly");
+        }
+        if(req.getFilterQuarterly()) {
+            typeList.add("Quarterly");
+        }
+        if(req.getFilterSemiAnnual()) {
+            typeList.add("Semi-Annual");
+        }
+        if(req.getFilterAnnual()) {
+            typeList.add("Annual");
+        }
+        if(req.getFilterUses()) {
+            typeList.add("Uses");
+        }
+        if(req.getFilterInterval()) {
+            typeList.add("Interval");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNullorEmpty(stockRoom)){
+            query.setParameter("stockRoom", stockRoom);
+        }
+        query.setParameter("groupByToolType", groupByToolType);
+        query.setParameter("groupByStockRoom", groupByStockRoom);
+        query.setParameterList("businessUnitList", businuessUnitList);
+        query.setParameterList("typeList", typeList);
+        //create return object
+        List<Object[]> queryResponse = query.list();
+        List<PmScheduleObjDTO> response = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            PmScheduleObjDTO tmp = new PmScheduleObjDTO(item);
+            response.add(tmp);
+        }
+        return response;
+    }
+    
+    public StringBuilder pmScheduleConditions(GtPmScheduleDTO req) {
+        StringBuilder sql = new StringBuilder(1024);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        if(!isNull(req.getDateCreatedFrom())){
+            sql.append(" AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE >= '"+ df.format(req.getDateCreatedFrom()) +"') \n");
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            sql.append(" AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE < '"+ df.format(req.getDateCreatedTo())+"') \n");
+        }
+        if(!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND  (GT_MASTER.STOCK_ROOM LIKE '" + req.getStockRoom() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.STOCK_ROOM = '" + req.getStockRoom() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sql.append(" AND  (GT_MASTER.TOOL_NUM LIKE '" + req.getToolNum() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.TOOL_NUM = '" + req.getToolNum() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getCategory())) {
+            if(req.getCategory().contains("%")){
+                sql.append(" AND  (GT_MASTER.CATEGORY LIKE '" + req.getCategory() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.CATEGORY = '" + req.getCategory() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getLocation())) {
+            if(req.getLocation().contains("%")){
+                sql.append(" AND  (GT_MASTER.LOCATION LIKE '" + req.getLocation() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.LOCATION = '" + req.getLocation() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getLocationCode())) {
+            if(req.getLocationCode().contains("%")){
+                sql.append(" AND  (GT_MASTER.LOCATION_CODE LIKE '" + req.getLocationCode() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.LOCATION_CODE = '" + req.getLocationCode() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getGtStatusCode())) {
+            if(req.getGtStatusCode().contains("%")){
+                sql.append(" AND  (GT_MASTER.GT_STATUS_CODE LIKE '" + req.getGtStatusCode() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.GT_STATUS_CODE = '" + req.getGtStatusCode() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getCommRefNum())) {
+            if(req.getCommRefNum().contains("%")){
+                sql.append(" AND  (GT_MASTER.COMM_REF_NUM LIKE '" + req.getCommRefNum() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.COMM_REF_NUM = '" + req.getCommRefNum() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sql.append(" AND  (GT_MASTER.GTYPE LIKE '" + req.getGtype() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.GTYPE = '" + req.getGtype() + "') \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getWorkCenter())) {
+            if(req.getWorkCenter().contains("%")){
+                sql.append(" AND  (GT_MASTER.WORK_CENTER LIKE '" + req.getWorkCenter() + "') \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.WORK_CENTER = '" + req.getWorkCenter() + "') \n");
+            }
+            
+        }
+        if(req.getUseToolFilter()){
+            sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
+        }
+        if("P".equals(req.getReportSelection())) {
+            String date = new SimpleDateFormat("dd-MM-yyyy").format(new Date());
+            sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
+        }
+        if(("E").equals(req.getReportOption())) {
+            sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'E' \n");
+        } else if("I".equals(req.getReportOption())) {
+            sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'I' \n");
+        }
+        return sql;
     }
 }

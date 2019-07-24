@@ -1,4 +1,4 @@
-// LINT_TAG FCCE39DF829287B83F51B20C3E683273F1C871E626E05576582C25D15EC09EF3
+// LINT_TAG 26FE0053030CCFD46099FB2655ABDDFDD0589A68747BF105BB35428EAB68521A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,10 @@ import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -242,6 +246,72 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "Certificate Of Calibration.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO gtPmSchedule(GtPmScheduleDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtPmSchedule" + File.separator + "gtPmSchedule.jasper";
+        response = this.fillPmSchedule(compiledReportFilePath, req);
+        return response;
+    }
+    
+    public ReportResponseDTO fillPmSchedule(String compiledReportFilePath, GtPmScheduleDTO req) throws JRException { 
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(req.getDateCreatedTo());
+        String dateFrom = df.format(req.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<PmScheduleListDTO> reportList = new ArrayList<>();
+        List<PmScheduleDTO> scheduleGroups = gtReportsDAO.pmScheduleGroup(req, businessUnitList);
+        Long totalCount = 0L;
+        for(PmScheduleDTO grp : scheduleGroups){
+            PmScheduleListDTO tmp = new PmScheduleListDTO(grp.getLocation(), grp.getLocationDesc(), grp.getgType(), grp.getStockRoom());
+            List<PmScheduleObjDTO> objList = gtReportsDAO.pmScheduleObj(req, businessUnitList, grp.getLocation(), grp.getgType(), grp.getStockRoom());
+            Long subCount = 0L;
+            for(PmScheduleObjDTO obj : objList) {
+                subCount = subCount + obj.getCount();
+            }
+            tmp.setSubCount(subCount);
+            totalCount = totalCount + subCount;
+            tmp.setPmScheduleObj(objList);
+            reportList.add(tmp);
+        }
+        
+        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);  
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Preventive Maintenance Schedule");
+        parameters.put("relationData", relationDataSource);
+        parameters.put("dateRange", dateRange);
+        parameters.put("totalCount", totalCount);
+        if("P".equals(req.getReportSelection())){
+            parameters.put("reportSelection", "PM Schedule Overdue");
+        } else {
+            parameters.put("reportSelection", "Date Scheduled");
+        }
+        if("E".equals(req.getReportOption())){
+            parameters.put("reportOption", "GT Calibrated Ext");
+        } else if("I".equals(req.getReportOption())){
+            parameters.put("reportOption", "GT Calibrated Int");
+        } else {
+            parameters.put("reportOption", "PM All Gages Tools");
+        }
+        if("G".equals(req.getOrderBy())){
+            parameters.put("orderBy", "GT Login Id");
+        } else if("A".equals(req.getOrderBy())){
+            parameters.put("orderBy", "Asset Number");
+        } else {
+            parameters.put("orderBy", "Date Calibration Due");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
         return response;
     }
 }
