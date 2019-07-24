@@ -1,4 +1,4 @@
-// LINT_TAG EA72C3215F470D2D592ACED5D16DF028D79438C5E34950EFD2D36583D4C14E21
+// LINT_TAG F94C4261C69A6B1FA021A11D6F5A871F483CDD3A204F604B7616ABBF1F654A62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 
 import org.apache.logging.log4j.LogManager;
@@ -21,10 +20,12 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import java.sql.SQLException;
 import java.util.*;
 
 import static java.util.Objects.isNull;
@@ -35,7 +36,7 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "InterfaceDeltekToTipQaDAO")
 @Transactional
-public class InterfaceDeltekToTipQaDAO {
+public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
 
@@ -54,15 +55,8 @@ public class InterfaceDeltekToTipQaDAO {
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
 
     @PostConstruct
-    public void getDeltekEBSConnection() throws SQLException {
-
-        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(MRP_TYPE.DELTEK);
-
-        for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
-            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile)) {
-                logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
-            }
-        }
+    public void getEBSConnection() throws Exception {
+        super.getEBSConnection(MRP_TYPE.DELTEK);
     }
 
     public Boolean isViewPresent(SessionFactory sessionFactoryDeltek, String viewName) {
