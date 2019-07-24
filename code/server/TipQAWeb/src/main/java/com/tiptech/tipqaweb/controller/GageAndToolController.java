@@ -1,4 +1,4 @@
-// LINT_TAG 48475112D3011C8A4A7628C37641BFA7D7801A30F43AA94984EA4201B1A4BFD
+// LINT_TAG 97B6C559419939C94669A153DC44AB153BFF617EC4AA5A632B8E862913CA79F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
@@ -816,6 +817,36 @@ public class GageAndToolController {
             if (req != null) {
 
                 ReportResponseDTO attachment = gtReportService.generateCertificationLetter(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/gtPmSchedule", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> gtPmSchedule(@ModelAttribute GtPmScheduleDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+
+                ReportResponseDTO attachment = gtReportService.gtPmSchedule(req);
 
                 byte[] contents = attachment.getAttachment();
 

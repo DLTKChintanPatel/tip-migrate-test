@@ -67,13 +67,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 break;
             }
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to ORACLE host database. Trying To Reconnect");
+                    "Can not Connect to host database. Trying To Reconnect");
             Thread.sleep(5000);
             reConnectTry++;
         }
         if(!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to ORACLE host database. Tried 3 times");
+                    "Cant not Connect to host database. Tried 3 times");
             return  false;
         }
 

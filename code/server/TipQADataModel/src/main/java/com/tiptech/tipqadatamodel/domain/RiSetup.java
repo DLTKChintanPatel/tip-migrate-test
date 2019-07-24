@@ -207,6 +207,7 @@ public class RiSetup  extends DomainBase {
      private Long riBadDays1916;
      private Long riGoodDays1916;
      private String promptToAssociateInventory;
+     private String enableRiCriteriaImport;
 
     public RiSetup() {
         super();
@@ -1513,6 +1514,14 @@ public class RiSetup  extends DomainBase {
 
     public void setPromptToAssociateInventory(String promptToAssociateInventory) {
         this.promptToAssociateInventory = promptToAssociateInventory;
+    }
+
+    public String getEnableRiCriteriaImport() {
+        return enableRiCriteriaImport;
+    }
+
+    public void setEnableRiCriteriaImport(String enableRiCriteriaImport) {
+        this.enableRiCriteriaImport = enableRiCriteriaImport;
     }
 }
 
