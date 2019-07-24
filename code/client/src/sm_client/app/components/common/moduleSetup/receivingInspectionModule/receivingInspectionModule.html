@@ -20,6 +20,12 @@
                                 {{vm.vari[0].ALLOW_TO_RECORD_SOURCE_INSPECTION}}
                             </label>
                         </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowRiCriteriaImport"></div>
+                                {{vm.vari[0].ALLOW_USERS_TO_IMPORT_SPECIFIC_CRITERIA}}
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
 
@@ -135,6 +141,12 @@
                             <label>
                                 <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowConfigUpdate"></div>
                                 {{vm.vari[0].ALLOW_USER_TO_UPDATE_A_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.receivingInspection.allowRiResultsImport"></div>
+                                {{vm.vari[0].ALLOW_USERS_TO_IMPORT_CRITERIA_RESULTS}}
                             </label>
                         </div>
                     </div>
