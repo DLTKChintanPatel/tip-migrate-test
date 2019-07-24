@@ -1,4 +1,4 @@
-// LINT_TAG CBE00AE698F515B278C4456C1925588BC174A03341E97CE09BA3C0C0A326FF57
+// LINT_TAG 9E8DC3E1BB62C929D751F9901DF0FA6F792FBEA61DE8DFE49FFAE475DC0EFDB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3392,7 +3392,7 @@ public class NonconformanceService {
         boolean doSave= true;
         switch (finalStatus) {
             case SPR:
-                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
                 break;
             case WCA:
                 nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -3505,11 +3505,17 @@ public class NonconformanceService {
         return fetched;
     }
 
-    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {
+    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, NcProcessToNextStatusRequestDTO request) throws Exception {
         //TODO all other tasks to get to SPR
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             aNonconformance.setNcStatus("SPR");
-            aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            if(!isNullorEmpty(request.getNcWhoResp())){
+                aNonconformance.setNcWhoResp(request.getNcWhoResp());
+            }
+            else {
+                aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            }
+            
             //Set next escalation date
             if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifySpr()!= null){
                 aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit()));
