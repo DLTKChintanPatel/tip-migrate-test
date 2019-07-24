@@ -1,4 +1,4 @@
-// LINT_TAG 741C1D170B945ECEB2E68B7018AF788AAEB7107EE88E13376490EF004A6444A3
+// LINT_TAG 5FAE948788B7182124729AAA844A4373946CFF46A41D3FD22A30E9744B0D5F82
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -196,7 +196,9 @@ public class ExportLicenseDAO extends BaseDAO {
             Date exportDateValidTo,
             String exportType,
             String pmddtcCode,
-            String rStatus) {
+            String rStatus,
+            String exportClassificationUs,
+            String exportClassificationUk) {
 
         List<AcExportLicense> approvalGroupsList = null;
         try {
@@ -269,6 +271,20 @@ public class ExportLicenseDAO extends BaseDAO {
             }
             if(exportDateValidTo != null){
                 predicates.add(builder.lessThanOrEqualTo(root.<Date>get("exportDateValid"), exportDateValidTo));
+            }
+            if (!isNullorEmpty(exportClassificationUs)) {
+                if (exportClassificationUs.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("exportClassificationUs"), exportClassificationUs.toUpperCase()));
+                } else {
+                    predicates.add(builder.equal(root.get("exportClassificationUs"), exportClassificationUs.toUpperCase()));
+                }
+            }
+            if (!isNullorEmpty(exportClassificationUk)) {
+                if (exportClassificationUk.contains("%")) {
+                    predicates.add(builder.like(root.<String>get("exportClassificationUk"), exportClassificationUk.toUpperCase()));
+                } else {
+                    predicates.add(builder.equal(root.get("exportClassificationUk"), exportClassificationUk.toUpperCase()));
+                }
             }
             /** Build Predicate List Ends */
             criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -421,5 +437,43 @@ public class ExportLicenseDAO extends BaseDAO {
         BeanUtils.copyProperties(exportLicenseRelation, exportLicenseDetailHist);
         session.save(exportLicenseDetailHist);
         return true;
+    }
+    
+    public List<AcExportLicense> getAspectLoggingExportLicense(List<String> businessUnits, String partNumber) {
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select ACL.EXPORT_LICENSE, ACL.EXPORT_DATE_VALID, ACL.EXPORT_CLASSIFICATION_US, ACL.EXPORT_CLASSIFICATION_UK ");
+        sql.append(" from AC_EXPORT_LICENSE ACL, AC_EXPORT_LICENSE_DETAIL ACLD ");
+        sql.append("where ACL.BUSINESS_UNIT in :businessUnits ");
+        sql.append("and ACL.ELSN = ACLD.ELSN "); 
+        sql.append("and ACL.BUSINESS_UNIT = ACLD.BUSINESS_UNIT ");
+        sql.append("and ACL.R_STATUS = 'A' ");
+        sql.append("and ACL.EXPORT_DATE_VALID IS NOT NULL ");
+        sql.append("and ACLD.PART_NUMBER = :partNumber ");
+        sql.append("ORDER BY ACL.EXPORT_DATE_VALID ASC");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnits", businessUnits);
+        query.setParameter("partNumber", partNumber);
+
+        AcExportLicense tempObj = null;
+        List<Object[]> templist =  query.list();  
+        List<AcExportLicense> acExportLicenseList = new ArrayList();
+        Date currentDate = new Date();
+
+        for(Object[] record : templist){
+            if(currentDate.before((Date) record[1])){
+                tempObj = new AcExportLicense();
+                tempObj.setExportLicense((String) record[0]);
+                tempObj.setExportDateValid((Date) record[1]);
+                tempObj.setExportClassificationUs((String) record[2]);
+                tempObj.setExportClassificationUk((String) record[3]);
+                acExportLicenseList.add(tempObj);
+            }
+        }
+        
+        return acExportLicenseList;        
     }
 }
