@@ -1,4 +1,4 @@
-// LINT_TAG 70D11DE076649D0911155718A4F3F7091E83783FB94D67027CD0B1EBA4173BF5
+// LINT_TAG 77E3C88986D56556F48F397C2E3DDFB28B214ACC5154D60EC64418F6A3591CCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,7 +68,8 @@ public class AgentScheduleExecutor implements Runnable {
             if (!StringHelper.isNullorEmpty(serverName)) {
                 agents = interfaceDAO.getAgentsInfoByServer(
                         EnumTypes.MRP_TYPE.ORACLE,
-                        serverName
+                        serverName,
+                        null
                 );
             }
 
