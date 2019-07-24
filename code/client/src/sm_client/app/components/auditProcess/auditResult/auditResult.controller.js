@@ -462,13 +462,15 @@ class AuditResultController extends AuditProcessController {
                 "ngChangeEventName":       "recChanged",
                 "zoomMemoEventName":       "openZoomMemoForm"
             }, {
-                "id":             6,
-                "elementType":    "input",
-                "displayLabelID": "PASS_OR_FAIL",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "uiDataSource",
-                "bindValue":      "passFail",
+                "id":                6,
+                "elementType":       "dropdown",
+                "displayLabelID":    "PASS_OR_FAIL",
+                "isVisible":         true,
+                // "isReadOnly":        true,
+                "dataSourceName":    "uiDataSource",
+                "bindValue":         "passFail",
+                "dropdownselection": "fracasIdentifierList",
+                "ngChangeEventName": "recChanged",
             }, {
                 "id":             8,
                 "elementType":    "input",
@@ -495,9 +497,30 @@ class AuditResultController extends AuditProcessController {
                 "isReadOnly":              true,
                 "dataSourceName":          "uiDataSource",
                 "bindValue":               "completedByName",
-                "isDrilldown":             true,
+                "isDrilldown":             false,
                 "drilldownClickEventName": 'drilldownCompletedBy'
-            }
+            },
+            {
+                "id":             11,
+                "elementType":    "input",
+                "displayLabelID": "DATE_STARTED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "uiDataSource",
+                "bindValue":      "dateStarted",
+            },
+            {
+                "id":                      12,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "PERFORMED_BY",
+                "isVisible":               true,
+                // "isReadOnly":              true,
+                "dataSourceName":          "uiDataSource",
+                "bindValue":               "auditPerformedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": 'drilldownStandalonePerfromedBy',
+                "ngChangeEventName":       "recChanged",
+            },
         ];
     }
 
@@ -505,6 +528,13 @@ class AuditResultController extends AuditProcessController {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+
+    drilldownStandalonePerfromedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.uiDataSource.auditPerformedBy, this.vari[0].PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -644,6 +674,8 @@ class AuditResultController extends AuditProcessController {
                 if (this.isRecordViewOnly) {
                     this.lookUpUIElementById[5].isReadOnly = true;
                     this.auditorsRemarksAttachSettings.isViewOnly = true;
+                    this.lookUpUIElementById[6].isReadOnly = true;
+                    this.lookUpUIElementById[12].isReadOnly = true;
                 }
                 if (this.internalUser) {
                     this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
@@ -714,7 +746,9 @@ class AuditResultController extends AuditProcessController {
                     "amSn":             self2.uiDataSource.amsn,
                     "inspMtsn":         self2.uiDataSource.inspMtsn,
                     "auditRemarksText": '',
-                    "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp
+                    "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp,
+                    "passFailCode":     self2.uiDataSource.passFail,
+                    "auditPerformedBy": self2.uiDataSource.auditPerformedBy
                 };
 
                 if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
@@ -723,6 +757,7 @@ class AuditResultController extends AuditProcessController {
                     params.memoChanged = true;
                     if (cleanup) {
                         self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                        self2.clearRecordChanged();
                     } else {
                         self2.auditResultService.saveAuditRecord(params).then(data => {
                             if (data.message) {
@@ -734,8 +769,9 @@ class AuditResultController extends AuditProcessController {
                     }
                 } else {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                    self2.clearRecordChanged();
                 }
-                this.saveCustomElementsData();
+                self2.saveCustomElementsData();
             }
             self2.unsavedDataIsOk = true;
         });
@@ -912,6 +948,8 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.completedByName = auditRecord.completedByName;
         this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
+        this.uiDataSource.auditPerformedBy = auditRecord.auditPerformedBy;
+        this.uiDataSource.dateStarted = auditRecord.dateStarted;
         this.uiDataSource.revisedBy = auditRecord.whoModified;
         this.uiDataSource.totalPossible = auditRecord.totalPossible;
         this.uiDataSource.totalScore = auditRecord.totalScore;
@@ -920,6 +958,7 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.pcntMaxWeighted = auditRecord.pcntMaxWeighted;
         this.uiDataSource.totalPassed = auditRecord.totalPassed;
         this.uiDataSource.totalFailed = auditRecord.totalFailed;
+        this.uiDataSource.fracasIdentifierList = [ '', 'P', 'F' ];
         this.clearRecordChanged();
     }
 
@@ -989,11 +1028,29 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 }
             } else {
-                this.continueComplete();
+                if (this.validateCritStatus()) {
+                    this.continueComplete();
+                }
             }
         } else {
-            this.continueComplete();
+            if (this.validateCritStatus()) {
+                this.continueComplete();
+            }
         }
+    }
+
+    validateCritStatus() {
+        let isValid = true;
+        if (this.auditCriteriaAndDetails.amType.statusRequired == 'T') {
+            let offendingRecords = [];
+            offendingRecords = this.auditCriteriaGridData.filter(row => !row.amResult.operationStatus ).map(row => row.amResult.critCode);
+            if (offendingRecords.length > 0) {
+                this.warningMessage = this.getVariMessage('PLEASE_ENTER_CRIT_STATUS_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
+                angular.element('#warningMess').modal('show');
+                isValid = false;
+            }
+        }
+        return isValid;
     }
 
     continueComplete () {
@@ -1060,9 +1117,10 @@ class AuditResultController extends AuditProcessController {
                             angular.element('#warningMess').modal('show');
                         }
                         this.domain.amRecord = data1.auditIdentificationData.amRecord;
-                        this.auditCriteriaAndDetails.auditRecord = this.domain.auditRecord;
+                        this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
                         this.setHeaderInfo(this.domain.amRecord, this.parentScope);
                         this.updateResultSection(this.domain.amRecord);
+                        this.applyMenuItemAccess();
                         if (this.auditCriteriaAndDetails.amType.freqNumber > 0) {
                             this.createFutureAmRecord(angular.copy(this.domain.amRecord),
                                 angular.copy(data.amAuditToCommCodeTabDTO),
@@ -1080,7 +1138,9 @@ class AuditResultController extends AuditProcessController {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
-        amRecord.dateCompleted = this.dateToFrmtDate(new Date());
+        amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
+        amRecord.inspBy = this.userData.loginId;
+        amRecord.auditPerformedBy = this.uiDataSource.auditPerformedBy || this.userData.loginId;
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
             let totalPossible = 0;
             let totalScore = 0;
@@ -1175,7 +1235,7 @@ class AuditResultController extends AuditProcessController {
             "auditTypeRev":  amRecord.auditTypeRev,
             "revision":      1,
             "whoModified":   'system',
-            "dateModified":  this.dateToFrmtDate(new Date(currentDate)),
+            "dateModified":  this.frmtDateDetailedToDate(new Date(currentDate), true),
             "auditStatus":   'W',
             "toBeAudited":   amRecord.toBeAudited,
             "assignedTo":    amRecord.assignedTo,
