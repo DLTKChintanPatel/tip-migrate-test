@@ -270,15 +270,22 @@ public class InterfaceDeltekToTipQaDAO {
                     for (Object[] queryResult : hostProjects) {
                         hostRecordDate = (Date) queryResult[0];
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Project record: " + (String) queryResult[3] + "; Task: " + (String) queryResult[7], logs);
+                                "Project record: " + (String) queryResult[3], logs);
                         StgProject stgProject = new StgProject();
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
-//                        stgProject.setHostOrganization(queryResult[1].toString());
+                        stgProject.setHostOrganization(queryResult[7].toString());
                         stgProject.setHostLastImportDate(dateUtils.getDateTime());
                         stgProject.setHostMrpType(agentInfo.getMrpType());
                         stgProject.setHostLastModifiedDate(hostRecordDate);
+
+                        stgProject.setProject((String) queryResult[3]);
+                        stgProject.setContract((String) queryResult[4]);
+                        stgProject.setPriorityRating((String) queryResult[5]);
+                        stgProject.setProjectDesc((String) queryResult[8]);
+
+                        stgProject.setUseProjMrbAppr("F");
 
                         response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
@@ -288,7 +295,7 @@ public class InterfaceDeltekToTipQaDAO {
                     }
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+                            "InterfaceDeltekToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
                 }
                 finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -299,7 +306,7 @@ public class InterfaceDeltekToTipQaDAO {
         }
         catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
         }
         finally{
             agentLog.pushAgentLog(logs, true);
