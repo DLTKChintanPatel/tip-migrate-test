@@ -8671,3 +8671,6 @@ A_FORMULA_HAS_NOT_BEEN_ENTERED_FOR_THE_IDENTIFIER_ROW =A Formula has not been en
 CUSTOM = Custom
 CHARACTERISTIC_DESCRIPTION = Characteristic Description
 A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD =  A Formula is missing on the Custom Data Collection record for the value %1%
+SEGMENT_NAME_REQUIRED = Please select Segment Name before continuing
+FIRST_DATA_SEGMENT_DATE_TIME = A Date & Time data Segment is required for row 1 before continuing
+AT_LEAST_ONE_TIME_DURATION = At lease one Time Duration Data Segment is required to be entered before continuing

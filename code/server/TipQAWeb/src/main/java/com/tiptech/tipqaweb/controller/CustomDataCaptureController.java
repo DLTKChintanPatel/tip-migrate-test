@@ -49,6 +49,8 @@ import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
@@ -478,4 +480,18 @@ public class CustomDataCaptureController {
         return response;
     }
 
+    @RequestMapping(value = "/dataCapture/getCustomElementsByPkList", method = RequestMethod.PUT)
+    public @ResponseBody GetCustomElementsResponseDTO getCustomElementsByPkList(@RequestBody GetCustomElementRequestDTO request) {
+        GetCustomElementsResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getCustomElementsByPkList(request);
+            }
+        } catch (Throwable e) {
+            response = new GetCustomElementsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

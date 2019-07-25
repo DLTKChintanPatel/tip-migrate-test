@@ -87,6 +87,8 @@ import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
@@ -964,7 +966,13 @@ public class CustomDataCaptureService {
         uiElement.setRevision(1);
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         CustomElementDTO elementDto = new CustomElementDTO();
-        PropertyHelper.copyProperties(uiElement, elementDto);
+        String[] propertiesToIgnore = {"attributes"};
+        PropertyHelper.copyProperties(uiElement, elementDto, propertiesToIgnore);
+        if (uiElement.getAttributes() != null) {
+            Clob clobObject = uiElement.getAttributes();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            elementDto.setAttributes(clobString);
+        }
         response.setElement(elementDto);
         response.setSuccess(success);
     }
@@ -990,7 +998,13 @@ public class CustomDataCaptureService {
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         CustomElementDTO elementDto = new CustomElementDTO();
-        PropertyHelper.copyProperties(uiElement, elementDto);
+        String[] propertiesToIgnore = {"attributes"};
+        PropertyHelper.copyProperties(uiElement, elementDto, propertiesToIgnore);
+        if (uiElement.getAttributes() != null) {
+            Clob clobObject = uiElement.getAttributes();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            elementDto.setAttributes(clobString);
+        }
         response.setElement(elementDto);
         response.setSuccess(success);
     }
@@ -1935,5 +1949,24 @@ public class CustomDataCaptureService {
             success = customElementDao.saveOrUpdateCustomData(customData);
         }
         return success;
+    }
+    
+    public GetCustomElementsResponseDTO getCustomElementsByPkList(GetCustomElementRequestDTO request) throws SQLException{
+        GetCustomElementsResponseDTO response = new GetCustomElementsResponseDTO();
+        List<GUiElements> elements = customElementDao.getAllElementsByPk(request.getCustomElementPkList());
+        List<CustomElementDTO> customElementsDto = new ArrayList<>();
+        for(GUiElements element : elements){
+            CustomElementDTO customElementDto = new CustomElementDTO();
+            String[] propertiesToIgnore = {"attributes"};
+            PropertyHelper.copyProperties(element, customElementDto, propertiesToIgnore);
+            if(element.getAttributes() != null){
+                Clob clobObject = element.getAttributes();
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                customElementDto.setAttributes(clobString);
+            }
+            customElementsDto.add(customElementDto);
+        }
+        response.setElements(customElementsDto);
+        return response;
     }
 }
