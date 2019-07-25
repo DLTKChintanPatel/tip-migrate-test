@@ -9,5 +9,6 @@
  New Fields: Make the following fields Nullable
 */
 
--- Make TASK_NAME field of G_PROJECT_TASK nullable
-ALTER TABLE G_PROJECT_TASK MODIFY TASK_NAME varchar2(60 char) NULL;
+ALTER TABLE G_PROJECT_TASK ALTER COLUMN TASK_NAME nvarchar(60) NULL;
+
+Insert Into SQL_UPDATE values ('m190725a', '7.10.10', GETDATE(), GETDATE());
