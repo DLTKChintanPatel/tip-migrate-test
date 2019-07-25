@@ -1,4 +1,4 @@
-// LINT_TAG 5409C4499A53F74B9B05064188DFAE369C8A1FDAE5DFDF11748E115EECD865AB
+// LINT_TAG EB2E48DA3C9C617D896C0240DA3BC603B3D0F28A7A72F3D6C92E57667D3996A8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -529,37 +529,7 @@ class ncClosureController extends NonconformanceController {
 
     processToNextNcStatus () {
         let self = this;
-        if ( this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase() ) {
-            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
-            this.processToNextStatus();
-        } else if ( this.ncType.dfltApprGrpWcl ) {
-            let params = {
-                "businessUnit":  this.userData.businessUnit,
-                "approvalGroup": this.ncType.dfltApprGrpWcl
-            };
-            this.ncClosureService.getApprovalData( params )
-                .then( data => {
-                    if ( data.message ) {
-                        if (self.vari[0][data.message]) {
-                            self.warningMessage = self.vari[0][data.message];
-                        } else {
-                            self.warningMessage = data.message;
-                        }
-                        angular.element( '#warningMessNcClose' ).modal( 'show' );
-                    } else {
-                        this.loginIdGridData = data.loginIdList;
-                        if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
-                            this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            angular.element( '#loginIdModal' ).modal( 'show' );
-                        } else {
-                            this.ncRecord.ncWhoResp = data.approvalGroup;
-                            this.processToNextStatus();
-                        }
-                    }
-                } );
-        } else {
-            this.processToNextStatus();
-        }
+        this.processToNextStatus();
     }
 
     loginIdModalClickOk () {
