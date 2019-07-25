@@ -1,4 +1,4 @@
-// LINT_TAG D8EF72DDFF04867A4B49E6D5C85247BB701B2B77BE8FBF4D45F1E9C0DB9BE2AA
+// LINT_TAG 7D4D3756C7D368D34B240BB0E0243D0F425E2019EE59433D66B6319ECBC886A3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -80,6 +80,15 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     private String firstarticle;
     private Long spcCritSn;
     private String inspectionLevel;
+    private long ipNumResultPk;
+
+    public long getIpNumResultPk() {
+        return ipNumResultPk;
+    }
+
+    public void setIpNumResultPk(long ipNumResultPk) {
+        this.ipNumResultPk = ipNumResultPk;
+    }
 
     public byte[] getAttachment() {
         return attachment;

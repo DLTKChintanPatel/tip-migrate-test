@@ -1,4 +1,4 @@
-// LINT_TAG C569D3FFA4BA1FA07AEA8C823AEE28EF59442707C4D3C65BB4F173A7ED7E5D6E
+// LINT_TAG F27CA8991146B4E1846D25D367F87BA76D3BDE01F7237EDED47323390528162F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,34 +6,16 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
-public class GetCustomDataCalcRunTimeDataRequestDTO extends BaseDTO{
-    private String critCode;
-    private long critSn;
-    private String businessUnit;
+public class GetCustomDataCalcRunTimeDataRequestDTO extends BaseRequestDTO {
+    private long ipNumResultPk;
 
-    public String getCritCode() {
-        return critCode;
+    public void setIpNumResultPk(long ipNumResultPk) {
+        this.ipNumResultPk = ipNumResultPk;
     }
 
-    public void setCritCode(String critCode) {
-        this.critCode = critCode;
-    }
-
-    public long getCritSn() {
-        return critSn;
-    }
-
-    public void setCritSn(long critSn) {
-        this.critSn = critSn;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
+    public long getIpNumResultPk() {
+        return ipNumResultPk;
     }
 }

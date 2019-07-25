@@ -1,4 +1,4 @@
-// LINT_TAG 2F34B6E2938FBE1DFDE019A40EE613B3EA8F983E19F331924A753D80FCDD96D8
+// LINT_TAG 1547330A849EE81AA876A7269D30D907A8147B22BF820AD7BDCE9A2A516F1529
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -9,12 +9,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
 
 /**
  *
@@ -45,11 +40,6 @@ public class IpCustomData {
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
-    
-    @Lob 
-    @Basic(fetch = FetchType.EAGER) 
-    @Column(name="CUSTOM_DATA_CALC", columnDefinition="CLOB", nullable=true)
-    private Clob customDataCalc;
 
     public long getIpCustomDataPk() {
         return IpCustomDataPk;
@@ -177,14 +167,6 @@ public class IpCustomData {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
-    }
-    
-    public Clob getCustomDataCalc() {
-        return customDataCalc;
-    }
-
-    public void setCustomDataCalc(Clob customDataCalc) {
-        this.customDataCalc = customDataCalc;
     }
     
 }

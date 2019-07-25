@@ -1,4 +1,4 @@
-// LINT_TAG 958CE278F3BB2AC07C69F9C5F02E3B0CF99399CDCC8F13C85DA56D06AE2AA91B
+// LINT_TAG 33767ADC4040DF1D40863A521263CB8C2470AADF580690D514986181DA09200C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -81,6 +81,8 @@ import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
+import com.tiptech.tipqaservices.dto.SaveIpNumCustomDataCalcHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpNumCustomDataCalcHistResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
@@ -1022,11 +1024,10 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/getCustomDataCalcRunTimeData", method = RequestMethod.PUT)
-
     public GetCustomDataCalcRunTimeDataResponseDTO getCustomDataCalcRunTimeData(@RequestBody GetCustomDataCalcRunTimeDataRequestDTO request) {
         GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
         try{
-            if(request != null){
+            if(request != null && request.validate()){
                 response = inspectionService.getCustomDataCalcRunTimeData(request);
             }
         } catch(Throwable e) {
@@ -1036,6 +1037,19 @@ public class IPInspectionController {
         }
         return response;
     }
-        
-
+    
+    @RequestMapping(value = "ip/saveIpNumCustomDataCalcHist", method = RequestMethod.PUT)
+    public SaveIpNumCustomDataCalcHistResponseDTO saveIpNumCustomDataCalcHist(@RequestBody SaveIpNumCustomDataCalcHistRequestDTO request) {
+        SaveIpNumCustomDataCalcHistResponseDTO response = new SaveIpNumCustomDataCalcHistResponseDTO();
+        try{
+            if(request != null && request.validate()) {
+                response = inspectionService.saveIpNumCustomDataCalcHist(request);
+            }
+        } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

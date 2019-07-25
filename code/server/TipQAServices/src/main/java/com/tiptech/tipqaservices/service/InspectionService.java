@@ -1,4 +1,4 @@
-// LINT_TAG 7749F49F52902524BB5D8BB8E2E208A7B027F748DC720AF308C4B13D77EF5A09
+// LINT_TAG B3EB4A094B775BDECA69434418443A58D4414D8FEC30C2C8DC5472EB7E37F6B6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -48,9 +48,9 @@ import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
-import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpMaster;
+import com.tiptech.tipqadatamodel.domain.IpNumCustomDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
@@ -165,7 +165,7 @@ import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
-import com.tiptech.tipqaservices.dto.IpCustomDataDTO;
+import com.tiptech.tipqaservices.dto.IpNumCustomDataCalcHistDTO;
 import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordsByDpmSnRequestDTO;
 import com.tiptech.tipqaservices.dto.IpReverseRequestDTO;
@@ -181,6 +181,8 @@ import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpNumCustomDataCalcHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpNumCustomDataCalcHistResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -1527,6 +1529,7 @@ public class InspectionService {
                 case "1":
                     ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
                     critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
+                    addNewIpNumCustomDataCalc(dto, ipNumResult);
                     break;
                 case "M":
                     numRows = sampleSize;
@@ -1540,6 +1543,7 @@ public class InspectionService {
                         }
                         ipNumResult = appendMeasurement( dto, serialnum, ipsn, i, displayNum++ );
                         critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
+                        addNewIpNumCustomDataCalc(dto, ipNumResult);
                     }
                     break;
                 case "S":
@@ -1555,6 +1559,7 @@ public class InspectionService {
                         for ( int j = 1; j <= numRows; j++ ) {
                             ipNumResult = appendMeasurement( dto, serialnum, ipsn, i, displayNum++ );
                             critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
+                            addNewIpNumCustomDataCalc(dto, ipNumResult);
                         }
                     }
                     break;
@@ -1564,64 +1569,8 @@ public class InspectionService {
         } else if ( inputInspectionCriteriaDTO.getCritType().equals( "X" ) ) {
             ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
             critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
+            addNewIpNumCustomDataCalc(dto, ipNumResult);
         }
-        //Checking for associated custom data calculation
-        long critPk = 0;
-        long critRev = 0;
-        String moduleName = "";
-        String screenName = "";
-        boolean isCustomDataAssociated = false;
-        if(dto.getCritSN() > 0) {
-            //This is  a specific criteria
-            IpCriteria specificCriteria = inspectionDAO.getIpCriteriaByCritSn(dto.getCritSN(), dto.getBusinessUnit());
-            if(specificCriteria != null) {
-                critPk = specificCriteria.getIpCriteriaPk();
-                critRev = specificCriteria.getCritRev();
-            }
-            moduleName = "IPS";
-            screenName = "specificCriteriaDetail";
-            
-        } else {
-            //This is a common criteria
-            IpCommCrit commonCriteria = inspectionDAO.getIpCommonCriteriaByCritCode(dto.getCritCode(),dto.getBusinessUnit());
-            if(commonCriteria != null) {
-                critPk = commonCriteria.getIpCommCritPk();
-                critRev = commonCriteria.getCritRev();
-            }
-            moduleName = "IPC";
-            screenName = "ipCommonCriteriaDetail";
-        }
-        
-        GUiCustomRecords guiCustomRecord = customElementDAO.getLatestCustomRecord(critPk,critRev,moduleName);
-        long customRecordPk = (guiCustomRecord != null) ?  guiCustomRecord.getGUiCustomRecordsPk() : 0;
-        List<GUiRecordsToElements> recordsToElements = customElementDAO.getElementsByCustomRecord(customRecordPk,screenName);
-        if(recordsToElements != null && recordsToElements.size() > 0) {
-            for(GUiRecordsToElements record: recordsToElements) {
-                long uiElementPk = record.getGUiElementsPk();
-                GUiElements guiElement = customElementDAO.getUiElementByPk(uiElementPk);
-                if(!isNullorEmpty(guiElement.getElementType()) && guiElement.getElementType().equals("customDataCalculation")) {
-                    IpCustomData ipCustomData = new IpCustomData();
-                    ipCustomData.setIpCustomDataPk(0);
-                    ipCustomData.setIpsn(critPk);
-                    ipCustomData.setGUiElementsFk(uiElementPk);
-                    ipCustomData.setDateModified(dateUtils.getCurrentDBDate());
-                    ipCustomData.setWhoModified(inputInspectionCriteriaDTO.getLoginID());
-                    ipCustomData.setCustomDataCalc(guiElement.getAttributes());
-                    ipCustomData.setRevision(1);
-                    ipCustomData.setElementId(guiElement.getElementId());
-                    ipCustomData.setBusinessUnit(dto.getBusinessUnit());
-                    ipCustomData.setTextMtsn(0);
-                    ipCustomData.setAttachmentGrp(0);
-                    customElementDAO.saveObject(ipCustomData);
-                    isCustomDataAssociated = true;
-                }
-            }
-        }
-        if(isCustomDataAssociated) {
-            IpNumResult additionalIpNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
-            critList.add( mergeBackIpNumResult( dto, additionalIpNumResult ) );
-        }
-        
         return critList;
     }
     
@@ -1972,6 +1921,7 @@ public class InspectionService {
 
 //                    inspectionCriteriaWithMeasurementDTO.setRowOrder(ipNumResult.getDisplayNumber() == null ? rowOrder :ipNumResult.getDisplayNumber());
                     inspectionCriteriaWithMeasurementDTO.setRowOrder( rowOrder++ );
+                    inspectionCriteriaWithMeasurementDTO.setIpNumResultPk(ipNumResult.getIpNumResultPk());
                     criteriaAndMeasurementCombinedList.add( inspectionCriteriaWithMeasurementDTO );
                 }
             }
@@ -5234,60 +5184,99 @@ public class InspectionService {
     
     public GetCustomDataCalcRunTimeDataResponseDTO getCustomDataCalcRunTimeData(GetCustomDataCalcRunTimeDataRequestDTO req) throws Exception {
         GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
+        IpNumCustomDataCalcHist ipNumCustom =  inspectionDAO.getLatestRevisionIpNumCustomDataCalcHistByIpNumResultFk(req.getIpNumResultPk());
+        if(ipNumCustom != null){
+            IpNumCustomDataCalcHistDTO responseDto = new IpNumCustomDataCalcHistDTO();
+            String[] propertiesToIgnore = {"customDataCalc"};
+            copyProperties(ipNumCustom,responseDto, propertiesToIgnore);
+            Clob clobObject = ipNumCustom.getCustomDataCalc();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            responseDto.setCustomDataCalc(clobString);
+            response.setCustomData(responseDto);
+        } else {
+            response = null;
+        }
+        return response;
+    }
+    
+    public SaveIpNumCustomDataCalcHistResponseDTO saveIpNumCustomDataCalcHist(SaveIpNumCustomDataCalcHistRequestDTO req) throws Exception {
+        SaveIpNumCustomDataCalcHistResponseDTO response = new SaveIpNumCustomDataCalcHistResponseDTO();
+        IpNumCustomDataCalcHistDTO ipNumCustomDto = req.getIpNumCustomDataCalc();
+        IpNumCustomDataCalcHist newIpNumCustom = new IpNumCustomDataCalcHist();
+        String[] propertiesToIgnore = {"customDataCalc","ipNumCustomDataCalcHistPk","revision","dateModified","whoModified"};
+        copyProperties(ipNumCustomDto, newIpNumCustom, propertiesToIgnore);
+        newIpNumCustom.setIpNumCustomDataCalcHistPk(0);
+        newIpNumCustom.setRevision(ipNumCustomDto.getRevision()+1);
+        newIpNumCustom.setWhoModified(userInfo.getLoginId());
+        newIpNumCustom.setDateModified(dateUtils.getCurrentDBDate());
+        IpNumCustomDataCalcHist responseIpNumCustom = inspectionDAO.saveIpNumCustomDataCalcHist(newIpNumCustom,ipNumCustomDto.getCustomDataCalc());
+        if(responseIpNumCustom != null) {
+            IpNumCustomDataCalcHistDTO responseDto = new IpNumCustomDataCalcHistDTO();
+            String[] propertiesToIgnoreUp = {"customDataCalc"};
+            copyProperties(responseIpNumCustom,responseDto,propertiesToIgnoreUp);
+            Clob clobObject = responseIpNumCustom.getCustomDataCalc();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            responseDto.setCustomDataCalc(clobString);
+            response.setIpNumCustomDataCalcHist(responseDto);
+        } else {
+            response = null;
+        }
+        return response;
+    }
+    
+    
+    public void addNewIpNumCustomDataCalc(InspectionCriteriaDTO dto, IpNumResult ipNumResult) throws SQLException, Exception {
+        
         long critPk = 0;
-        long critRev = 0;
         String moduleName = "";
         String screenName = "";
-        if(req.getCritSn() > 0) {
+        if(dto.getCritSN() > 0) {
             //This is  a specific criteria
-            IpCriteria specificCriteria = inspectionDAO.getIpCriteriaByCritSn(req.getCritSn(), req.getBusinessUnit());
+            IpCriteria specificCriteria = inspectionDAO.getIpCriteriaByCritSn(dto.getCritSN(), dto.getBusinessUnit());
             if(specificCriteria != null) {
                 critPk = specificCriteria.getIpCriteriaPk();
-                critRev = specificCriteria.getCritRev();
             }
             moduleName = "IPS";
             screenName = "specificCriteriaDetail";
             
         } else {
             //This is a common criteria
-            IpCommCrit commonCriteria = inspectionDAO.getIpCommonCriteriaByCritCode(req.getCritCode(),req.getBusinessUnit());
+            IpCommCrit commonCriteria = inspectionDAO.getIpCommonCriteriaByCritCode(dto.getCritCode(),dto.getBusinessUnit());
             if(commonCriteria != null) {
                 critPk = commonCriteria.getIpCommCritPk();
-                critRev = commonCriteria.getCritRev();
             }
             moduleName = "IPC";
             screenName = "ipCommonCriteriaDetail";
         }
         
-        GUiCustomRecords guiCustomRecord = customElementDAO.getLatestCustomRecord(critPk,critRev,moduleName);
+        GUiCustomRecords guiCustomRecord = customElementDAO.getLatestCustomRecord(critPk, moduleName);
         long customRecordPk = (guiCustomRecord != null) ?  guiCustomRecord.getGUiCustomRecordsPk() : 0;
-        List<GUiRecordsToElements> recordsToElements = customElementDAO.getElementsByCustomRecord(customRecordPk,screenName);
+        List<GUiRecordsToElements> recordsToElements = customElementDAO.getElementsByCustomRecord(customRecordPk, screenName);
         if(recordsToElements != null && recordsToElements.size() > 0) {
+            List<Object> objectsToSave = new ArrayList();
             for(GUiRecordsToElements record: recordsToElements) {
                 long uiElementPk = record.getGUiElementsPk();
                 GUiElements guiElement = customElementDAO.getUiElementByPk(uiElementPk);
                 if(!isNullorEmpty(guiElement.getElementType()) && guiElement.getElementType().equals("customDataCalculation")) {
-                    long elementId = guiElement.getElementId();
-                    IpCustomData ipCustomData = customElementDAO.getAlreadyIpSavedDataForElement(elementId, critPk, req.getBusinessUnit());
-                    if(ipCustomData != null) {
-                        IpCustomDataDTO ipCustomDto = new IpCustomDataDTO();
-                        String[] propertiesToIgnore = {"attributes"};
-                        copyProperties(ipCustomData, ipCustomDto, propertiesToIgnore);
-                        if(ipCustomData.getCustomDataCalc() != null){
-                            Clob clobObject = ipCustomData.getCustomDataCalc();
-                            String clobString = clobObject.getSubString(1, (int) clobObject.length());
-                            ipCustomDto.setCustomDataCalc(clobString);
-                        }
-                        response.setCustomData(ipCustomDto);
-                    } else 
-                    {
-                        response = null;
-                    }
+                    IpNumCustomDataCalcHist ipNumCustom = new IpNumCustomDataCalcHist();
+                    ipNumCustom.setIpNumCustomDataCalcHistPk(0);
+                    ipNumCustom.setWhoModified(dto.getLoginID());
+                    ipNumCustom.setDateModified(dateUtils.getCurrentDBDate());
+                    ipNumCustom.setCritFk(critPk);
+                    ipNumCustom.setRevision(1);
+                    ipNumCustom.setgUiElementsFk(uiElementPk);
+                    ipNumCustom.setElementId(guiElement.getElementId());
+                    ipNumCustom.setBusinessUnit(dto.getBusinessUnit());
+                    ipNumCustom.setCustomDataCalc(guiElement.getAttributes());
+                    ipNumCustom.setIpNumResultFk(ipNumResult.getIpNumResultPk());
+                    ipNumCustom.setModuleName(moduleName);
+                    objectsToSave.add(ipNumCustom);
                 }
             }
-        } else {
-            response = null;
+            if(objectsToSave.size() > 0) {
+                customElementDAO.saveOrUpdateObjects(objectsToSave);
+            }
         }
-        return response;
     }
+    
 }

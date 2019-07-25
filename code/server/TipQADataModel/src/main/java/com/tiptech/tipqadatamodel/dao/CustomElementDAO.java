@@ -1,4 +1,4 @@
-// LINT_TAG A2D2349FF5756D64D556FD00F1C7C2B341382974F26EFFB694415A43FF8E1EA0
+// LINT_TAG 21C5F07CF2DB5089F336B3C411A3521D577D4F6372896D70678C1E2F52384033
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -970,5 +970,25 @@ public class CustomElementDAO extends BaseDAO {
             session.close();
         }
         return success;
+    }
+    
+    public GUiCustomRecords getLatestCustomRecord(long moduleFk, String moduleName) {
+        Session session = sessionFactory.getCurrentSession();
+        return getLatestCustomRecord(session, moduleFk, moduleName);
+    }
+    
+    public GUiCustomRecords getLatestCustomRecord(Session session, long moduleFk, String moduleName) {
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
+        maxRevisionQuery.add(Restrictions.eq("moduleName", moduleName));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(GUiCustomRecords.class);
+        cr.add(Restrictions.eq("moduleFk", moduleFk));
+        cr.add(Restrictions.eq("moduleName", moduleName));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
+        return result;
     }
 }
