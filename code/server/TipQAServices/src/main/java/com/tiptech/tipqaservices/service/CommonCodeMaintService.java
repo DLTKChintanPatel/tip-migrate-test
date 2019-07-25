@@ -1,4 +1,4 @@
-// LINT_TAG 14AC24D9C2983DAA4E4BDB556D05318EC6E8890F759B374775E93549A8CB39AC
+// LINT_TAG F7106991F30BC141102648495712780ACC70F2297AA698E4DE5DD47838C703F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
-import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
@@ -132,10 +131,6 @@ import com.tiptech.tipqadatamodel.domain.GCommCodeToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GCustomerParts;
-import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
-import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -261,24 +256,6 @@ import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteAddressRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterDeleteContactRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterDeletePartNumberRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterInactivateCustomerRequestDTO;
-import com.tiptech.tipqadatamodel.dto.InactiveOrActiveCustomerResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveAddressResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveContactRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterSaveGeneralResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerMasterSavePartNumberRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerPartNumberRelDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerSiteContactRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerSiteContactResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
@@ -635,9 +612,6 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CountryCodeDAO countryCodeDAO;
-
-    @Autowired
-    private CustomerDAO customerDAO;
 
     @Autowired
     private CustomerTypeDAO customerTypeDAO;
@@ -1747,30 +1721,6 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public CustomerMasterQueryResponseDTO getCustomerMasterQueryResult(CustomerMasterQueryRequestDTO request) {
-        CustomerMasterQueryResponseDTO response = new CustomerMasterQueryResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-
-        List<GCustomer> customerList = customerDAO.getCustomerInfo(request, businessUnitList);
-        response.setCustomerMasterQueryList(customerList);
-
-        return response;
-    }
-
-    public CustomerSitesResponseDTO getCustomerSites(CustomerSitesRequestDTO request) {
-        CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
-        
-        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-
-        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), buList);
-        List<CustomerPartNumberRelDTO> custPartRelList = customerDAO.getCustomerPartRelList(request.getCustomerNumber(), buList);
-        
-        response.setCustomerPartNumberRel(custPartRelList);
-        response.setCustomerSitesData(customerSitesList);
-
-        return response;
-    }
-
     public GetWarehouseListResponseDTO getWarehouseQueryResult(GetWarehouseListRequestDTO request) {
         GetWarehouseListResponseDTO response = new GetWarehouseListResponseDTO();
         List<String> businessUnitList = null;
@@ -1817,134 +1767,6 @@ public class CommonCodeMaintService {
         } else {
             response.setSuccess(false);
         }
-        return response;
-    }
-
-    public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(CustomerMasterSaveGeneralRequestDTO request) {
-        CustomerMasterSaveGeneralResponseDTO response = new CustomerMasterSaveGeneralResponseDTO();
-
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getgCustomer().getBusinessUnit());
-        GCustomer aRecord = customerDAO.getCustomerRecord(request.getgCustomer().getCustomerNumber(), businessUnitList);
-        if(isNull(aRecord)) {
-            customerDAO.saveGeneralCustomerData(request.getgCustomer());
-            GCustomer customerData = customerDAO.getGeneralCustomerData(request.getgCustomer());
-            response.setgCustomer(customerData);
-        } else {
-            response.setMessage("WARRING_DUPLICATE_CUSTOMER_RECORD");
-        }
-        return response;
-    }
-
-    public CustomerMasterSaveAddressResponseDTO saveUpdateCustomerAddress(CustomerMasterSaveAddressRequestDTO request) {
-        CustomerMasterSaveAddressResponseDTO response = new CustomerMasterSaveAddressResponseDTO();
-
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getgCustomerSites().getBusinessUnit());
-
-        List<GCustomerSites> customerSites = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
-        long numberOfCustomers = ((customerSites != null && !customerSites.isEmpty()) ? customerSites.size() : 0L);
-
-        request.getgCustomerSites().setSiteId(numberOfCustomers + 1);
-        customerDAO.saveAddressCustomerData(request.getgCustomerSites());
-        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
-        response.setgCustomerSites(customerSitesList);
-        return response;
-    }
-
-    public CustomerMasterSaveAddressResponseDTO deleteCustomerAddress(CustomerMasterDeleteAddressRequestDTO request) {
-        CustomerMasterSaveAddressResponseDTO response = new CustomerMasterSaveAddressResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        customerDAO.deleteCustomerAddress(request.getGCustomerSitesPk());
-        List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getCustomerNumber(), request.getRStatus(), businessUnitList);
-        response.setgCustomerSites(customerSitesList);
-        return response;
-    }
-
-    public CustomerSiteContactResponseDTO getCustomerSiteContactData(CustomerSiteContactRequestDTO request) {
-        CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
-        List<GCustomerSiteContacts> customerContacts = customerDAO.getCustomerSiteContactData(request.getSiteId(), request.getRStatus(), request.getCustomerNumber(), request.getBusinessUnit());
-        response.setCustomerSiteContactsData(customerContacts);
-        return response;
-    }
-
-    public CustomerSiteContactResponseDTO deleteCustomerContact(CustomerMasterDeleteContactRequestDTO request) {
-        CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
-        customerDAO.deleteCustomerContact(request.getGCustomerSiteContactsPk());
-        List<GCustomerSiteContacts> customerContacts = customerDAO.getCustomerSiteContactData(request.getSiteId(), request.getRStatus(), request.getCustomerNumber(), request.getBusinessUnit());
-        response.setCustomerSiteContactsData(customerContacts);
-        return response;
-    }
-
-    public CustomerSiteContactResponseDTO saveUpdateCustomerContact(CustomerMasterSaveContactRequestDTO request) {
-        CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
-        List<GCustomerSiteContacts> contacts = customerDAO.getCustomerSiteContactData(request.getgCustomerSiteContacts().getSiteId(), request.getgCustomerSiteContacts().getRStatus(), request.getgCustomerSiteContacts().getCustomerNumber(), request.getgCustomerSiteContacts().getBusinessUnit());
-        long numberOfContacts;
-        if(contacts.size() > 0) {
-            numberOfContacts = contacts.size();
-        } else {
-            numberOfContacts = 0;
-        }
-        request.getgCustomerSiteContacts().setContactId(numberOfContacts + 1);
-        customerDAO.saveUpdateCustomerContact(request.getgCustomerSiteContacts());
-        List<GCustomerSiteContacts> contactsList = customerDAO.getCustomerSiteContactData(request.getgCustomerSiteContacts().getSiteId(), request.getgCustomerSiteContacts().getRStatus(), request.getgCustomerSiteContacts().getCustomerNumber(), request.getgCustomerSiteContacts().getBusinessUnit());
-        response.setCustomerSiteContactsData(contactsList);
-        return response;
-    }
-
-    public CustomerSitesResponseDTO saveUpdateCustomerPartRel(CustomerMasterSavePartNumberRelRequestDTO request) {
-        CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
-        List<CustomerPartNumberRelDTO> res = new ArrayList();
-
-        for(CustomerPartNumberRelDTO customerPartNumberRel : request.getgCustomerPartsRel()) {
-            GItemMaster gItemMaster = itemDAO.getGItemMaster(customerPartNumberRel.getPartNumber(), customerPartNumberRel.getBusinessUnit());
-            if(!isNull(gItemMaster)) {
-                if(request.getOldRecordKey() != 0) {
-                    customerDAO.deleteCustomerPartRel(request.getOldRecordKey());
-                }
-                GCustomerParts gCustomerParts = new GCustomerParts();
-                PropertyHelper.copyProperties(customerPartNumberRel, gCustomerParts);
-                customerDAO.saveUpdateCustomerPartRel(gCustomerParts);
-
-                List<GCustomerParts> customerPartNumRel = customerDAO.getCustomerPartNumRel(request.getgCustomerPartsRel().get(0).getCustomerNumber(), request.getgCustomerPartsRel().get(0).getBusinessUnit());
-                for(GCustomerParts rel : customerPartNumRel) {
-                    CustomerPartNumberRelDTO obj = new CustomerPartNumberRelDTO();
-                    PropertyHelper.copyProperties(rel, obj);
-                    obj.setPartDesc(gItemMaster.getPartDesc());
-                    res.add(obj);
-                }
-                response.setCustomerPartNumberRel(res);
-            } else {
-                response.setMessage("ENTER_VALID_PART_NUMBER");
-            }
-
-        }
-        return response;
-    }
-
-    public CustomerSitesResponseDTO deleteCustomerPartRel(CustomerMasterDeletePartNumberRelRequestDTO request) {
-        CustomerSitesResponseDTO response = new CustomerSitesResponseDTO();
-        List<CustomerPartNumberRelDTO> res = new ArrayList();
-        customerDAO.deleteCustomerPartRel(request.getGCustomerPartsPk());
-        List<GCustomerParts> customerPartNumRel = customerDAO.getCustomerPartNumRel(request.getCustomerNumber(), request.getBusinessUnit());
-        for(GCustomerParts rel : customerPartNumRel) {
-            GItemMaster gItemMaster = itemDAO.getGItemMaster(rel.getPartNumber(), rel.getBusinessUnit());
-            CustomerPartNumberRelDTO obj = new CustomerPartNumberRelDTO();
-            PropertyHelper.copyProperties(rel, obj);
-            obj.setPartDesc(gItemMaster.getPartDesc());
-            res.add(obj);
-        }
-        response.setCustomerPartNumberRel(res);
-
-        return response;
-    }
-
-    public InactiveOrActiveCustomerResponseDTO inactivateOrActiveCustomer(CustomerMasterInactivateCustomerRequestDTO request) {
-        InactiveOrActiveCustomerResponseDTO response = new InactiveOrActiveCustomerResponseDTO();
-        List<String> buList = new ArrayList();
-        String bu = request.getBusinessUnit();
-        buList.add(bu);
-        GCustomer gCustomer = customerDAO.getCustomerRecord(request.getCustomerNumber(), buList);
-        gCustomer.setRStatus(request.getCustomerNumber());
-        customerDAO.saveUpdateCustomerData(gCustomer);
         return response;
     }
 

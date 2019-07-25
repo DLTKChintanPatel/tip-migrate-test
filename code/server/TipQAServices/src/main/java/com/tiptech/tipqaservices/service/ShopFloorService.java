@@ -1,4 +1,4 @@
-// LINT_TAG A1A5D5ABDD25CB209F78ECAE5AFFE27D83CDA308B46335F57BC29867465AEDDC
+// LINT_TAG 7104BA6B6818C0F86545210D540C2C4039CF6D6D7AD2FB4C5116271AF08E0FCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
@@ -32,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
@@ -189,6 +191,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -281,6 +284,9 @@ public class ShopFloorService {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private UtilDAO utilDAO;
+    
     @Autowired
     private WOStatusDAO woStatusDAO;
 
@@ -1242,9 +1248,24 @@ public class ShopFloorService {
         if (request.isAutoAssigned()) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), buList, session);
             List<GSerialAssignDTO> serialList = request.getSerialAssignments();
+            GSerialAssignDTO lastDto = null;
             if (serialList.size() > 0) {
-                gItemMaster.setLastSerialNumberUsed(serialList.get(serialList.size() - 1).getSerialNum());
+                lastDto = serialList.get(serialList.size() - 1);
+                gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
                 itemDAO.updateItemMaster(gItemMaster);
+            }
+            
+            if(lastDto != null && StringUtils.isNotEmpty(lastDto.getCustSerialNumber()) && wo != null && StringUtils.isNotEmpty(wo.getCustomerId())) {
+                GCustomerParts cp = customerDAO.getCustomerPartRel(session, wo.getCustomerId(), gItemMaster.getPartNumber(), wo.getBusinessUnit());
+                if(cp != null) {
+                    if(StringUtils.isEmpty(cp.getPartFamily())) {
+                        cp.setLastSerialNumberUsed(lastDto.getCustSerialNumber());
+                        session.update(cp);
+                    } else {
+                        GItemMaster gItemMasterFam = itemDAO.getItemMaster(cp.getPartNumber(), buList, session);
+                        gItemMasterFam.setLastSerialNumberUsed(lastDto.getCustSerialNumber());
+                    }
+                }
             }
         }
         GetWorkOrderOperationStepsForMassUpdateRequestDTO workOrderUpdateDTO = new GetWorkOrderOperationStepsForMassUpdateRequestDTO();
@@ -1348,6 +1369,95 @@ public class ShopFloorService {
         }
         return response;
     }
+    
+    @Transactional
+    public boolean autoAssignCustSerialNumbers(SerialAssignRequestDTO req) throws Exception {
+        List<GSerialAssignDTO> slist = req.getSerialAssignments();
+        int ssize = slist.size();
+        
+        Session session = sessionFactory.getCurrentSession();
+        // get gCustomerParts
+        GCustomerParts custPartRel = customerDAO.getCustomerPartRel(session, req.getCustomerNumber(), req.getPartNumber(), req.getBusinessUnit());
+        
+        GItemMaster gItemMasterCust = null;
+        SerialNumberRangeRequestDTO custRangeDTO = null;
+        SerialNumberRangeResponseDTO custResponse = null;
+        boolean custRemoveStarting = false;
+        if (custPartRel != null) {
+            if ("F".equals(custPartRel.getSerialNumberUniqueness()) || StringUtils.isNotEmpty(custPartRel.getPartFamily())) {
+                List<String> buList = businessUnitService.getBusinessUnitList( session, req.getBusinessUnit() );
+                gItemMasterCust = itemDAO.getItemMaster(custPartRel.getPartFamily(), buList, session);
+                if(gItemMasterCust != null) {
+                    custRangeDTO = new SerialNumberRangeRequestDTO();
+                    custRangeDTO.setCheckDupPnSn("P");
+                    custRangeDTO.setModuleType("GCUST");
+                    custRangeDTO.setSerialPattern(gItemMasterCust.getPatternNumber());
+                    if(StringUtils.isNotEmpty(gItemMasterCust.getLastSerialNumberUsed())) {
+                        custRangeDTO.setStartingSerial(gItemMasterCust.getLastSerialNumberUsed());
+                        custRemoveStarting = true;
+                    } else {
+                        custRangeDTO.setStartingSerial(gItemMasterCust.getStartingSerialNumber());
+                        custRemoveStarting = false;
+                    }
+                    custRangeDTO.setSnUniqueOrSnPn("F");
+                    custRangeDTO.setPartNumber(req.getPartNumber());
+                }
+            } else {
+                custRangeDTO = new SerialNumberRangeRequestDTO();
+                custRangeDTO.setCheckDupPnSn("P");
+                custRangeDTO.setModuleType("GCUST");
+                custRangeDTO.setSerialPattern(custPartRel.getPatternNumber());
+                if(StringUtils.isNotEmpty(custPartRel.getLastSerialNumberUsed())) {
+                    custRangeDTO.setStartingSerial(custPartRel.getLastSerialNumberUsed());
+                    custRemoveStarting = true;
+                } else {
+                    custRangeDTO.setStartingSerial(custPartRel.getStartingSerialNumber());
+                    custRemoveStarting = false;
+                }
+                custRangeDTO.setSnUniqueOrSnPn("P");
+                custRangeDTO.setPartNumber(custPartRel.getPartNumber());
+            }
+            if(custRangeDTO != null) {
+                if (custRemoveStarting) {
+                    custRangeDTO.setQuantity(ssize + 1);
+                } else {
+                    custRangeDTO.setQuantity(ssize);
+                }
+                custRangeDTO.setBusinessUnit(req.getBusinessUnit());
+                custResponse = serialNumberRangeService.getSerialNumberRange(session, custRangeDTO);
+                if (custResponse.getSerialNumbers().size() > 0) {
+                    if (custRemoveStarting ) {
+                        custResponse.getSerialNumbers().remove(0);
+                    }
+                } else {
+                    custResponse = null;
+                }
+            }
+            
+            if(custResponse != null && custResponse.getSerialNumbers() != null && !custResponse.getSerialNumbers().isEmpty()) {
+                List<String> newsn = custResponse.getSerialNumbers();
+                int nsize = newsn.size();
+                for(int i = 0; i < ssize && i < nsize; i++) {
+                    GSerialAssignDTO dto = slist.get(i);
+                    GSerialAssign snasn = gSerialAssignDAO.getGSerialAssignRecord(dto.getSerialNum(), dto.getPartNumber(), dto.getBusinessUnit());
+                    snasn.setCustSerialNumber(newsn.get(i));
+                    snasn.setRevision( ( snasn.getRevision() + 1 ) );
+                    Date now = utilDAO.getDBCurrentDate(session);
+                    snasn.setDateModified( now );
+                    snasn.setWhoModified(userInfo.getLoginId());
+                    gSerialAssignDAO.updateGSerialAssign(session, snasn);
+                }
+                if(gItemMasterCust != null) {
+                    gItemMasterCust.setLastSerialNumberUsed(newsn.get(nsize - 1));
+                } else {
+                    custPartRel.setLastSerialNumberUsed(newsn.get(nsize - 1));
+                }
+            }
+            
+            session.flush();
+        }
+        return true;
+    }
 
     private SerialAssignResponseDTO setupAutoGenerateSerialNumbers( List<String> buList, String snUniqueOrSnPn, SerialAssignRequestDTO request, Session session) throws Exception {
         SerialAssignResponseDTO result = new SerialAssignResponseDTO();
@@ -1357,6 +1467,7 @@ public class ShopFloorService {
         String serialPattern = "";
         String startingSerial = "";
         boolean removeStarting = false;
+        boolean custRemoveStarting = false;
 
         // Validate required data to be able to Auto Assign Serials
         if (isNull(gItemMaster)) {
@@ -1389,6 +1500,66 @@ public class ShopFloorService {
         }
 
         // Validation passed, try to build the serial numbers
+        GCustomerParts custPartRel = null;
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
+        if (wo != null && StringUtils.isNotEmpty(wo.getCustomerId()) ) {
+            custPartRel = customerDAO.getCustomerPartRel(session, wo.getCustomerId(), gItemMaster.getPartNumber(), wo.getBusinessUnit());
+            if ( custPartRel == null || !"S".equals(custPartRel.getAutoGenSerialNumber()) || !"T".equals(custPartRel.getAutoAssignSerial()) ) {
+                custPartRel = null;
+            }
+        }
+        SerialNumberRangeRequestDTO custRangeDTO = null;
+        SerialNumberRangeResponseDTO custResponse = null;
+        if (custPartRel != null) {
+            if ("F".equals(custPartRel.getSerialNumberUniqueness()) || StringUtils.isNotEmpty(custPartRel.getPartFamily())) {
+                GItemMaster gItemMasterCust = itemDAO.getItemMaster(gItemMaster.getPartFamily(), buList, session);
+                if(gItemMasterCust != null) {
+                    custRangeDTO = new SerialNumberRangeRequestDTO();
+                    custRangeDTO.setCheckDupPnSn("P");
+                    custRangeDTO.setModuleType("GCUST");
+                    custRangeDTO.setSerialPattern(gItemMasterCust.getPatternNumber());
+                    if(StringUtils.isNotEmpty(gItemMasterCust.getLastSerialNumberUsed())) {
+                        custRangeDTO.setStartingSerial(gItemMasterCust.getLastSerialNumberUsed());
+                        custRemoveStarting = true;
+                    } else {
+                        custRangeDTO.setStartingSerial(gItemMasterCust.getStartingSerialNumber());
+                        custRemoveStarting = false;
+                    }
+                    custRangeDTO.setSnUniqueOrSnPn("F");
+                    custRangeDTO.setPartNumber(request.getPartNumber());
+                }
+            } else {
+                custRangeDTO = new SerialNumberRangeRequestDTO();
+                custRangeDTO.setCheckDupPnSn("P");
+                custRangeDTO.setModuleType("GCUST");
+                custRangeDTO.setSerialPattern(custPartRel.getPatternNumber());
+                if(StringUtils.isNotEmpty(custPartRel.getLastSerialNumberUsed())) {
+                    custRangeDTO.setStartingSerial(custPartRel.getLastSerialNumberUsed());
+                    custRemoveStarting = true;
+                } else {
+                    custRangeDTO.setStartingSerial(custPartRel.getStartingSerialNumber());
+                    custRemoveStarting = false;
+                }
+                custRangeDTO.setSnUniqueOrSnPn("P");
+                custRangeDTO.setPartNumber(custPartRel.getPartNumber());
+            }
+            if(custRangeDTO != null) {
+                if (custRemoveStarting) {
+                    custRangeDTO.setQuantity(request.getLotQuantity().intValue() + 1);
+                } else {
+                    custRangeDTO.setQuantity(request.getLotQuantity().intValue());
+                }
+                custResponse = serialNumberRangeService.getSerialNumberRange(session, custRangeDTO);
+                if (custResponse.getSerialNumbers().size() > 0) {
+                    if (custRemoveStarting ) {
+                        custResponse.getSerialNumbers().remove(0);
+                    }
+                } else {
+                    custResponse = null;
+                }
+            }
+        }
+        
         SerialNumberRangeRequestDTO rangeDTO = new SerialNumberRangeRequestDTO();
         rangeDTO.setCheckDupPnSn("P");
         rangeDTO.setModuleType("G");
@@ -1403,7 +1574,7 @@ public class ShopFloorService {
             rangeDTO.setQuantity(request.getLotQuantity().intValue());
         }
 
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(rangeDTO);
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(session, rangeDTO);
         if (response.getSerialNumbers().size() > 0) {
             if (removeStarting ) {
                 response.getSerialNumbers().remove(0);
@@ -1412,10 +1583,16 @@ public class ShopFloorService {
             List<GSerialAssignDTO> serialList = new ArrayList<>();
             //String lastSn = null;
             
-            for (String serialNum : response.getSerialNumbers() ) {
+            for (int i = 0; i < response.getSerialNumbers().size(); i++ ) {
+                String serialNum = response.getSerialNumbers().get(i);
+                String custSerialNum = null;
+                if(custResponse != null && custResponse.getSerialNumbers().size() > i) {
+                    custSerialNum = custResponse.getSerialNumbers().get(i);
+                }
                 GSerialAssignDTO gSerialAssignDTO = new GSerialAssignDTO();
                 BeanUtils.copyProperties(request, gSerialAssignDTO);
                 gSerialAssignDTO.setSerialNum(serialNum);
+                gSerialAssignDTO.setCustSerialNumber(custSerialNum);
                 serialList.add(gSerialAssignDTO);
                 //lastSn = serialNum;
             }
