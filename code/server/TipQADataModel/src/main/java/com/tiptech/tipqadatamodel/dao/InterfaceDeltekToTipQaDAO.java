@@ -1,4 +1,4 @@
-// LINT_TAG 76CBDA7D73917E6F713570DCED82EDF8E1793ADE2BCE3CAB9F8DB1C9EA00E07C
+// LINT_TAG 9EBC67A30B2735EFC0A3565876E19B5BBB4CD4FE0557B7E5CE90721437B9E7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
@@ -57,6 +58,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgItemMasterDAO stgItemMasterDAO;
+
+    @Autowired
+    private StgProjectDAO stgProjectDAO;
 
     @Autowired
     private StgAslDAO stgAslDAO;
@@ -663,6 +667,88 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+
+            Date lastRan = null;
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
+            lastRan = hostDateObj.getDateModified();
+
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            String mainViewName = "TIPQA_PROJECT_V";
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from ");
+            sql.append(mainViewName);
+            if (!isNull(lastRan)) {
+                sql.append(" where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            if (!isNull(sessionFactoryDeltek)) {
+                Session session = sessionFactoryDeltek.openSession();
+                try {
+                    boolean mainViewExists = isViewPresent(sessionFactoryDeltek, mainViewName);
+                    if (!mainViewExists) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project View:" + mainViewName + " is missing");
+                        session.close();
+                        return false;
+                    }
+                    String lastRanString =  lastRunDateFormat.format(lastRan);
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRanString);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostProjects = query.list();
+                    for (Object[] queryResult : hostProjects) {
+                        hostRecordDate = (Date) queryResult[0];
+                        String project = (String) queryResult[3];
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Project record: " + project, logs);
+                        StgProject stgProject = new StgProject();
+                        stgProject.setTransType("A");
+                        stgProject.setrStatus("A");
+                        stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgProject.setHostOrganization(queryResult[7].toString());
+                        stgProject.setHostLastImportDate(dateUtils.getDateTime());
+                        stgProject.setHostMrpType(agentInfo.getMrpType());
+                        stgProject.setHostLastModifiedDate(hostRecordDate);
+
+                        stgProject.setProject(project);
+                        stgProject.setContract((String) queryResult[4]);
+                        stgProject.setPriorityRating((String) queryResult[5]);
+                        stgProject.setProjectDesc((String) queryResult[8]);
+
+                        stgProject.setUseProjMrbAppr("F");
+
+                        response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+        }
+        catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+        }
+        finally{
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+        }
         return response;
     }
 

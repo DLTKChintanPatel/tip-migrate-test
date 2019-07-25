@@ -1,4 +1,4 @@
-// LINT_TAG 9E3DB2D6F1951E8F01B60C6C79440FB60115640B82A193C4991BBAF6B765E20B
+// LINT_TAG B7B06C327BCF9ECE38E20262AFAAF144A97A17C573264C4CBFB4D3CF31A0571B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1080,45 +1080,46 @@ public class InterfaceToTipQaDAO {
                     stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
                 }
 
-                errorMessage = null;
-                GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit,stgProject.getProject(), stgProject.getTaskId());
-                newRecord = !(projectTask.getgProjectTaskPK() > 0L);
-                if ("A".equals(projectTask.getrStatus())) {
+                if (!Objects.isNull(stgProject.getTaskNumber())) {
+                    errorMessage = null;
+                    GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit, stgProject.getProject(), stgProject.getTaskId());
+                    newRecord = !(projectTask.getgProjectTaskPK() > 0L);
+                    if ("A".equals(projectTask.getrStatus())) {
 
-                    if ("D".equals(stgProject.getTransType()) && !newRecord) {
-                        projectTask.setrStatus("I");  //Inactivate the commodity in main table
-                    }
+                        if ("D".equals(stgProject.getTransType()) && !newRecord) {
+                            projectTask.setrStatus("I");  //Inactivate the commodity in main table
+                        }
 
-                    projectTask.setHostLastImportDate(stgProject.getHostLastImportDate());
-                    projectTask.setHostMrpType(stgProject.getHostMrpType());
-                    projectTask.setHostOrganization(stgProject.getHostOrganization());
-                    projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    projectTask.setDateModified(dateUtils.getDateTime());
+                        projectTask.setHostLastImportDate(stgProject.getHostLastImportDate());
+                        projectTask.setHostMrpType(stgProject.getHostMrpType());
+                        projectTask.setHostOrganization(stgProject.getHostOrganization());
+                        projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        projectTask.setDateModified(dateUtils.getDateTime());
 
 
-                    copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
+                        copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
 
-                    Boolean saveResult = false;
-                    try {
-                        saveResult = projectDAO.updateSaveProjectTask(projectTask, newRecord);
-                    } catch (Exception ex) {
-                        errorMessage = ex.getMessage();
-                    }
+                        Boolean saveResult = false;
+                        try {
+                            saveResult = projectDAO.updateSaveProjectTask(projectTask, newRecord);
+                        } catch (Exception ex) {
+                            errorMessage = ex.getMessage();
+                        }
 
-                    stgProject.setrStatus(saveResult ? "C" : "E");
-                    if (errorFound) {
-                        String joinedErrorMessage = stgProject.getErrorMsg() == null ?
-                                errorMessage : errorMessage == null ?
-                                stgProject.getErrorMsg() : stgProject.getErrorMsg() + errorSeparator + errorMessage;
-                        ErrorHandler.handleError(ErrorHandler.getStat(false), joinedErrorMessage, stgProject);
-                    }
-                    else {
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
-                    }
-                    try {
-                        stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
-                    } catch (Exception e){
-                        // do nothing
+                        stgProject.setrStatus(saveResult ? "C" : "E");
+                        if (errorFound) {
+                            String joinedErrorMessage = stgProject.getErrorMsg() == null ?
+                                    errorMessage : errorMessage == null ?
+                                    stgProject.getErrorMsg() : stgProject.getErrorMsg() + errorSeparator + errorMessage;
+                            ErrorHandler.handleError(ErrorHandler.getStat(false), joinedErrorMessage, stgProject);
+                        } else {
+                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
+                        }
+                        try {
+                            stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
+                        } catch (Exception e) {
+                            // do nothing
+                        }
                     }
                 }
             }
