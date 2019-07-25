@@ -1,4 +1,4 @@
-// LINT_TAG A292EF7450DB0A5B222D8A003243A4200203857790E47A1CBF98003189242F30
+// LINT_TAG 76CBDA7D73917E6F713570DCED82EDF8E1793ADE2BCE3CAB9F8DB1C9EA00E07C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
@@ -63,6 +63,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     private DateUtils dateUtils;
 
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
+
+    private SimpleDateFormat lastRunDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -131,7 +133,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("select * FROM ");
             sql.append(viewName);
             if (!isNull(lastRan)) {
-                sql.append(" WHERE (TIME_STAMP > :lastRan)");
+                sql.append(" WHERE (LAST_UPDATE_DATE > :lastRan)");
             }
 
             Date hostRecordDate = null;
@@ -153,7 +155,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
+                        String lastRanString =  lastRunDateFormat.format(lastRan);
+                        query.setParameter("lastRan", lastRanString);
                     } else {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
