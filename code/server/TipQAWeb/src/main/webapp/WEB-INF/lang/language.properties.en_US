@@ -8113,3 +8113,7 @@ WORK_ORDER_NOT_FOUND=Work Order not found
 WORK_ORDER_NO_CUSTOMER=Work Order not associated with a Customer
 WORK_ORDER_NO_PART=Work Order not associated with a Part
 CUSTOMER_SERIAL_NUMBER_FAIL_BE_ASSIGNED=Customer Serial Numbers failed to be assigned for this work order.
+LOGGED_IN_USERS = Logged In Users
+LOGIN_ID = Login Id
+CONNECT_TIME = Connect Time
+LAST_ACTIVE = Last Active
