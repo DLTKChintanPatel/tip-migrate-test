@@ -1,4 +1,4 @@
-// LINT_TAG 76CBDA7D73917E6F713570DCED82EDF8E1793ADE2BCE3CAB9F8DB1C9EA00E07C
+// LINT_TAG 9EBC67A30B2735EFC0A3565876E19B5BBB4CD4FE0557B7E5CE90721437B9E7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,20 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
-
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -30,6 +38,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
+import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -37,7 +46,6 @@ import java.util.ArrayList;
 import java.util.StringJoiner;
 
 import static java.util.Objects.isNull;
-
 
 /**
  * @author muntasir
@@ -55,13 +63,22 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     private AgentLog agentLog;
 
     @Autowired
-    private StgCommCodeDAO stgCommCodeDAO;
+    private StgItemMasterDAO stgItemMasterDAO;
+
+    @Autowired
+    private StgProjectDAO stgProjectDAO;
 
     @Autowired
     private StgAslDAO stgAslDAO;
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private StgVendorDAO stgVendorDAO;
+
+    @Autowired
+    private StgCommCodeDAO stgCommCodeDAO;
 
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
 
@@ -209,6 +226,144 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+
+            String organizationFilter = agentOptions.companyID;
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            String viewName =  "TIPQA_ITEM_MASTER_V";
+            sql.append("select * from ");
+            sql.append(viewName);
+            sql.append(" WHERE 1=1 ");
+            if (!agentOptions.companyID.isEmpty()) {
+                sql.append(" AND HOST_ORGANIZATION = :hostOrganizationFilter ");
+            }
+            if (!isNull(lastRan)) {
+                sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDel)) {
+                Session session = sessionFactoryDel.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+
+                    if (!isMainViewPresent) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master View: " + viewName + " is missing", logs);
+                        return false;
+                    }
+
+                    if (!agentOptions.companyID.isEmpty()) {
+                        query.setParameter("hostOrganizationFilter", organizationFilter);
+                    }
+                    if (!isNull(lastRan)) {
+                        String lastRanString = lastRunDateFormat.format(lastRan);
+                        query.setParameter("lastRan", lastRanString);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostItemMasters = query.list();
+                    for (Object[] queryResult : hostItemMasters) {
+
+                        String partNumber = (String) queryResult[4];
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "ItemMaster record: " + partNumber, logs);
+
+                        StgItemMaster stgItemMaster = new StgItemMaster();
+                        stgItemMaster.setHostOrganization(queryResult[28].toString());
+                        stgItemMaster.setPartNumber(partNumber);
+                        hostRecordDate = (Date) queryResult[0];
+                        int fieldNo = 5;
+                        stgItemMaster.setPartPlanner((String) queryResult[fieldNo++]);
+                        stgItemMaster.setClassCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setPartRevision((String) queryResult[fieldNo++]);
+                        stgItemMaster.setPartDesc((String) queryResult[fieldNo++]);
+                        fieldNo++;
+                        stgItemMaster.setPartBuyer((String) queryResult[fieldNo++]);
+                        stgItemMaster.setProdGroup((String) queryResult[fieldNo++]);
+
+                        stgItemMaster.setCommRefNum((String) queryResult[fieldNo++]);
+                        BigDecimal partStdCost = (BigDecimal) queryResult[fieldNo++];
+                        stgItemMaster.setPartStdCost(partStdCost);
+                        stgItemMaster.setInvCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setFactoryCode((String) queryResult[fieldNo++]);
+                        Short selfLife = (Short) queryResult[fieldNo++];
+                        stgItemMaster.setShelfLife(selfLife.longValue());
+                        stgItemMaster.setTraceBySerialNumber((String) queryResult[fieldNo++]);
+                        stgItemMaster.setTraceByLotCode((String) queryResult[fieldNo++]);
+                        stgItemMaster.setTraceByDateCode(queryResult[fieldNo++].toString());
+                        stgItemMaster.setTraceByShelfLife("F");  // default F
+                        stgItemMaster.setTraceByReceiverNumber(queryResult[fieldNo++].toString());
+                        stgItemMaster.setUnitOfMeasure(queryResult[fieldNo++].toString());
+                        stgItemMaster.setModelNumber((String) queryResult[fieldNo++]);
+                        stgItemMaster.setItemMake((String) queryResult[fieldNo++]);
+                        stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
+                        stgItemMaster.setInspRequired( (String) queryResult[fieldNo++]);
+                        stgItemMaster.setRiPlanningRequired((String) queryResult[fieldNo++]);
+
+                        stgItemMaster.setTransType("A");
+                        stgItemMaster.setrStatus("A");
+                        stgItemMaster.setTraceByHeatCode("F");
+                        stgItemMaster.setTraceByTraceCode("F");
+                        stgItemMaster.setAutoGenSerialNumber("O");
+                        stgItemMaster.setItemCfeGfe("F");
+                        stgItemMaster.setProprietary("F");
+                        stgItemMaster.setTraceByUid("F");
+                        stgItemMaster.setTraceByWorkOrder("F");
+                        stgItemMaster.setConfigurationRequired("F");
+                        stgItemMaster.setPrvntWoCloseOpenIp("F");
+                        stgItemMaster.setPrvntWoCloseOpenNc("F");
+                        stgItemMaster.setPrvntWoCloseMissingConfig("F");
+                        stgItemMaster.setPrvntWoCloseIncompConfig("F");
+                        stgItemMaster.setPrvntWoCloseDeviceConfig("F");
+                        stgItemMaster.setPrvntWoCloseRoutedQty("F");
+                        stgItemMaster.setTimeControlledItem("F");
+                        stgItemMaster.setSoftwareRequired("F");
+                        stgItemMaster.setHazmatControlled("F");
+                        stgItemMaster.setItemType("E");
+                        stgItemMaster.setSoftwareType("N");
+                        stgItemMaster.setLineReplaceableUnit("N");
+                        stgItemMaster.setMslLevel("1");
+                        stgItemMaster.setCotsItem("F");
+                        stgItemMaster.setExternallyManaged("F");
+                        stgItemMaster.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgItemMaster.setHostLastImportDate(dateUtils.getDateTime());
+                        stgItemMaster.setHostMrpType(agentInfo.getMrpType());
+                        stgItemMaster.setHostLastModifiedDate(hostRecordDate);
+
+                        response = stgItemMasterDAO.saveItemMaster(stgItemMaster, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+        }
         return response;
     }
 
@@ -317,15 +472,268 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         return isSuccessful;
     }
 
+    private StringBuilder getVendorViewSql(String viewName, Date lastRan) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("select * from " );
+        sql.append(viewName);
+        sql.append(" where ( upper(HOST_ORGANIZATION) in :hostOrganizations or  upper(HOST_ORGANIZATION) is NULL ) ");
+        if(!isNull(lastRan)) {
+            sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
+        }
+        return sql;
+    }
+
     public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        try {
+            response = processVendor(agentInfo, logId);
+            response = processSubAgentVendorSites(agentInfo, logId) && response;
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+        }
         return response;
+    }
+
+    private Boolean processVendor(AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR");
+        lastRan = hostDateObj.getDateModified();
+        Date hostRecordDate = null;
+        Date currentDate = null;
+        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+        SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        final String viewName = "TIPQA_VENDOR_V";
+        if(!isNull(sessionFactoryDel)) {
+            Session session = sessionFactoryDel.openSession();
+            try {
+                StringBuilder sql = getVendorViewSql(viewName, lastRan);
+                Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+                if(!isMainViewPresent) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor View: " + viewName + " is missing", logs);
+                    return false;
+                }
+
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                String[] hostOrganizations = agentOptions.organizationID.split(";");
+                query.setParameterList("hostOrganizations" ,hostOrganizations);
+                if (!isNull(lastRan)) {
+                    String lastRanString = lastRunDateFormat.format(lastRan);
+                    query.setParameter("lastRan", lastRanString);
+                } else {
+                    lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                }
+                currentDate = lastRan;
+                List<Object[]> hostVendor = query.list();
+                for (Object[] queryResult : hostVendor) {
+                    hostRecordDate = (Date) queryResult[0];
+                    String vNumber = (String) queryResult[1];
+                    String vType = (String) queryResult[3];
+                    String vName = (String) queryResult[2];
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Vendor record: vNumber " + vNumber,logs);
+                    StgVendor stgVendor = new StgVendor();
+                    stgVendor.setTransType("A");
+                    stgVendor.setvNumber(vNumber);
+                    stgVendor.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgVendor.setvName(vName);
+                    stgVendor.setvType(vType);
+                    stgVendor.setSubtierType("P");
+                    stgVendor.setrStatus("A");
+                    stgVendor.setHostLastModifiedDate(hostRecordDate);
+                    stgVendor.setHostLastImportDate(dateUtils.getDateTime());
+                    stgVendor.setHostMrpType(agentInfo.getMrpType());
+                    stgVendor.setHostOrganization(queryResult[7].toString());
+                    response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
+                    if (hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                session.close();
+                agentLog.pushAgentLog(logs, true);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
+
+            }
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentVendorSites(AgentInfoDTO agentInfo, long logId) throws Exception {
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Sites");
+        Date lastRan = null;
+        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "VENDOR_SITE");
+        lastRan = hostDateObj.getDateModified();
+        Date hostRecordDate = null;
+        Date currentDate = null;
+        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+        SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        final String viewName = "TIPQA_VENDOR_SITES_V";
+        if (!isNull(sessionFactoryDel)) {
+            Session session = sessionFactoryDel.openSession();
+            try {
+                StringBuilder sql = getVendorViewSql(viewName, lastRan);
+                Boolean viewPresent = isViewPresent(sessionFactoryDel, viewName);
+                if (!viewPresent) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Vendor Sites View: " + viewName + " is missing", logs);
+                    return false;
+                }
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                String[] hostOrganizations = agentOptions.organizationID.split(";");
+                query.setParameterList("hostOrganizations", hostOrganizations);
+                if (!isNull(lastRan)) {
+                    String lastRanString = lastRunDateFormat.format(lastRan);
+                    query.setParameter("lastRan", lastRanString);
+                } else {
+                    lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                }
+                currentDate = lastRan;
+                List<Object[]> hostVendorSites = query.list();
+                for (Object[] queryResult : hostVendorSites) {
+                    hostRecordDate = (Date) queryResult[22];
+                    StgVendorSites vendorSites = new StgVendorSites();
+                    vendorSites.setTransType("A");
+                    int index = 0;
+                    String vNumber = (String) queryResult[index++];
+                    String siteCode = (String) queryResult[index++];
+                    vendorSites.setvNumber(vNumber);
+                    vendorSites.setSiteCode(siteCode);
+                    vendorSites.setAdd1((String) queryResult[index++]);
+                    vendorSites.setAdd2((String) queryResult[index++]);
+                    vendorSites.setAdd3((String) queryResult[index++]);
+                    vendorSites.setCity((String) queryResult[index++]);
+                    vendorSites.setState((String) queryResult[index++]);
+                    vendorSites.setZip((String) queryResult[index++]);
+                    vendorSites.setProvince((String) queryResult[index++]);
+                    vendorSites.setCounty((String) queryResult[index++]);
+                    vendorSites.setCountry((String) queryResult[index++]);
+                    vendorSites.setPhone((String) queryResult[index++]);
+                    vendorSites.setFax((String) queryResult[index++]);
+                    vendorSites.setWww((String) queryResult[index++]);
+                    vendorSites.setContact1((String) queryResult[index++]);
+                    vendorSites.setContact1Phone((String) queryResult[index++]);
+                    vendorSites.setContact1Email((String) queryResult[index++]);
+                    vendorSites.setContact2((String) queryResult[index++]);
+                    vendorSites.setContact2Phone((String) queryResult[index++]);
+                    vendorSites.setContact2Email((String) queryResult[index++]);
+                    String usageForReport = (String) queryResult[index++];
+                    vendorSites.setUseForReports(isNull(usageForReport) ? "F" : usageForReport);
+                    vendorSites.setBusinessUnit(agentInfo.getBusinessUnit());
+                    vendorSites.setTransType("A");
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Vendor Site Record: vNumber :" + vNumber + " Site Code : " + siteCode, logs);
+
+                    vendorSites.setrStatus("A");
+                    response = stgVendorDAO.saveVendorSites(vendorSites, true, logId, agentInfo, logs);
+                    if (hostRecordDate.after(currentDate)) {
+                        currentDate = hostRecordDate;
+                    }
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                session.close();
+                agentLog.pushAgentLog(logs, true);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Sites");
+            }
+        }
+        return  response;
     }
 
     public Boolean processAgentProject(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+
+            Date lastRan = null;
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
+            lastRan = hostDateObj.getDateModified();
+
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            String mainViewName = "TIPQA_PROJECT_V";
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from ");
+            sql.append(mainViewName);
+            if (!isNull(lastRan)) {
+                sql.append(" where (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            if (!isNull(sessionFactoryDeltek)) {
+                Session session = sessionFactoryDeltek.openSession();
+                try {
+                    boolean mainViewExists = isViewPresent(sessionFactoryDeltek, mainViewName);
+                    if (!mainViewExists) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project View:" + mainViewName + " is missing");
+                        session.close();
+                        return false;
+                    }
+                    String lastRanString =  lastRunDateFormat.format(lastRan);
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRanString);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostProjects = query.list();
+                    for (Object[] queryResult : hostProjects) {
+                        hostRecordDate = (Date) queryResult[0];
+                        String project = (String) queryResult[3];
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Project record: " + project, logs);
+                        StgProject stgProject = new StgProject();
+                        stgProject.setTransType("A");
+                        stgProject.setrStatus("A");
+                        stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgProject.setHostOrganization(queryResult[7].toString());
+                        stgProject.setHostLastImportDate(dateUtils.getDateTime());
+                        stgProject.setHostMrpType(agentInfo.getMrpType());
+                        stgProject.setHostLastModifiedDate(hostRecordDate);
+
+                        stgProject.setProject(project);
+                        stgProject.setContract((String) queryResult[4]);
+                        stgProject.setPriorityRating((String) queryResult[5]);
+                        stgProject.setProjectDesc((String) queryResult[8]);
+
+                        stgProject.setUseProjMrbAppr("F");
+
+                        response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+        }
+        catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+        }
+        finally{
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
+        }
         return response;
     }
 

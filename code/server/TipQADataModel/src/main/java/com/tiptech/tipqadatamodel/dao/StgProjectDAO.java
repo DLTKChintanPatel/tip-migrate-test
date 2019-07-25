@@ -1,4 +1,4 @@
-// LINT_TAG E49D1BD302FC9FFD0B179DBAC26F08E77D7428A3AB64BC6A7E3C0ACA0E749A89
+// LINT_TAG 4B496221DC04A187000D0AD4A025FE37210F08C48611DD0C3D5CA05696DF05E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,7 +106,7 @@ public class StgProjectDAO {
         project.setHostOrganization(project.validate("HOST_ORGANIZATION", project.getHostOrganization(), 10, true, logId, agentInfo, agentLog, currentTime, list));
         project.setProject(project.validate("PROJECT", project.getProject(), 50, true, logId, agentInfo, agentLog, currentTime, list));
         project.setProjectDesc(project.validate("PROJECT_DESC", project.getProjectDesc(), 60, false, logId, agentInfo, agentLog, currentTime, list));
-        project.setTaskNumber(project.validate("TASK_NUMBER", project.getTaskNumber(), 30, true, logId, agentInfo, agentLog, currentTime, list));
+        project.setTaskNumber(project.validate("TASK_NUMBER", project.getTaskNumber(), 30, false, logId, agentInfo, agentLog, currentTime, list));
         project.setTaskName(project.validate("TASK_NAME", project.getTaskName(), 60, false, logId, agentInfo, agentLog, currentTime, list));
     }
 
