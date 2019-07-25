@@ -1,4 +1,4 @@
-// LINT_TAG E1E0889ABE4762649A76CD4E37A216F42672F3B92565654A99E3BB16CF49A7F9
+// LINT_TAG 86596B8189BB13E308C1BD0EBF12B11F5770E670F2311F14E6E58968BB3C87C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3660,7 +3660,7 @@ public class InterfaceOracleToTipQaDAO {
             viewName = "TIPQA_INTERNAL_RECEIVER_V";
         } else {
             tableName = "RECEIVER" ;
-            viewName = "TIPQA_RECEIVER_V";
+            viewName = "F";
         }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();

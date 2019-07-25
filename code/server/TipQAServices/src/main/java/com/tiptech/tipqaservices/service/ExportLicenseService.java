@@ -1,4 +1,4 @@
-// LINT_TAG 298B07CB9786B25CFC708215C20553B5DC1382764C383E420D657A4B3BF56132
+// LINT_TAG 413D66EC792F92BB479BF022D048DB31C0B8DEFD1D1F54481A5E91CF1A9BAE8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,13 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -18,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ExportLicenseAuditTrailListResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
@@ -79,6 +82,9 @@ public class ExportLicenseService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     private long elsn = 0L;
     private boolean hasParts = false;
@@ -300,7 +306,10 @@ public class ExportLicenseService {
              businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
        
-        List<AcExportLicense> licenseList = exportLicenseDAO.getExportLicenseQueryResult(businessUnitList, request.getExportLicense(), request.getExportLicenseDesc(), request.getExportAgency(), request.getExportDestCountry(), request.getExportDatePreparedFrom(), request.getExportDatePreparedTo(), request.getExportDateValidFrom(), request.getExportDateValidTo(), request.getExportType(), request.getPmddtcCode(), request.getRStatus());
+        List<AcExportLicense> licenseList = exportLicenseDAO.getExportLicenseQueryResult(businessUnitList, request.getExportLicense(), request.getExportLicenseDesc(), 
+                request.getExportAgency(), request.getExportDestCountry(), request.getExportDatePreparedFrom(), request.getExportDatePreparedTo(), 
+                request.getExportDateValidFrom(), request.getExportDateValidTo(), request.getExportType(), request.getPmddtcCode(), request.getRStatus(),
+                request.getExportClassificationUs(), request.getExportClassificationUk());
         response.setExportLicenseList(licenseList);
         return response;
     }
@@ -366,6 +375,10 @@ public class ExportLicenseService {
         }
         //Return if there is any invalid data
         if(!request.isIsReactivate() && !this.validateExportLicenseRelations(businessUnitList, request.getExportLicenseRelations(), response)) {
+            return response;
+        }
+        if(!request.isIsReactivate() && !this.validateExportLicenseClassification(businessUnitList, request.getExportLicenseRecord().getExportClassificationUs(), 
+                request.getExportLicenseRecord().getExportClassificationUk(), response)) {
             return response;
         }
         AcExportLicense exportLicenseDto = request.getExportLicenseRecord();
@@ -477,6 +490,31 @@ public class ExportLicenseService {
                     break;
             }
         }
+        return true;
+    }
+    
+    private boolean validateExportLicenseClassification(List<String> businessUnitList, String exportClassificationUs, String exportClassificationUk, ExportLicenseUpdateResponseDTO response) {
+        //Validate Data
+        List<AcExportClassification> exportClassificationList = new ArrayList(); 
+        
+        if (!isNullorEmpty(exportClassificationUs)) {
+            exportClassificationList = accessControlDAO.getExportClassifications(exportClassificationUs, null, "A", businessUnitList);
+            if (exportClassificationList.isEmpty()) {
+                response.setMessage("INVALID_EXPORT_CLASSIFICATION_US");
+                response.setInvalidData(exportClassificationUs);
+                return false;
+            }
+        }
+        
+        if (!isNullorEmpty(exportClassificationUk)) {
+            exportClassificationList = accessControlDAO.getExportClassifications(exportClassificationUk, null, "A", businessUnitList);
+            if (exportClassificationList.isEmpty()) {
+                response.setMessage("INVALID_EXPORT_CLASSIFICATION_UK");
+                response.setInvalidData(exportClassificationUk);
+                return false;
+            }
+        }
+            
         return true;
     }
     

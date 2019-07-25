@@ -1,4 +1,4 @@
-// LINT_TAG DAC375A5DF6F6261BF7C05C5C4B1B88D609961A6FD6F1879BA89D1368F953B60
+// LINT_TAG 37F39AD44A3CEB0E96FE43D0CD39F7A9ACF34690F1C0C9A5433C2A16DCD8A4E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,8 @@ import com.tiptech.tipqaservices.interfaces.TipQaCommodity;
 //import javax.annotation.PreDestroy;
 import javax.jws.WebService;
 import javax.servlet.ServletContext;
+import javax.ws.rs.Consumes;
+import javax.ws.rs.Produces;
 //import javax.xml.ws.Endpoint;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -85,6 +87,8 @@ public class TipQaCommodityAgent implements TipQaCommodity {
 //        }
 //    }
 
+    @Produces("application/xml")
+    @Consumes("application/xml")
     @Override
     public Boolean processCommodity(StgCommCode commodity) throws Exception {
         logger.info(commodity.toString());

@@ -1104,5 +1104,8 @@
         <comment>Prompt User To Associate Inventory Master Records with Receiving Inspection</comment>
       </column>
     </property>
+    <property name="enableRiCriteriaImport" type="string">
+      <column length="1" name="ENABLE_RI_CRITERIA_IMPORT"/>
+    </property>
   </class>
 </hibernate-mapping>

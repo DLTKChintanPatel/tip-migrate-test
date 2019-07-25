@@ -1,4 +1,4 @@
-// LINT_TAG 882D8265F3C2F022BED1B6FC0634642A3442C43914689BD49B8FB2E899D7F380
+// LINT_TAG 9F8B75F48071AF607E7EAE1DBB38C653E9D8FE8C4D51D9DBB15C44AF749FD09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -745,6 +745,7 @@ public class BusinessUnitService {
         ipSetup.setLockoutZCritInspLevel("T");
         ipSetup.setReqNewCritReadyAppr("F");
         ipSetup.setSkipactive("F");
+        ipSetup.setEnableIpCriteriaImport("F");
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 3804DEC718EAAC00B6DB81B2024A009634396EC13E8DEF4CC7D5E7C743720401
+// LINT_TAG 156F2A628E9BAA25BD7AB6B5F5746FB154B215825A7B7FF9217E504A7E81004B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,8 +62,18 @@ public final class HostConnectionUtils {
             try {
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
                     Properties prop = new Properties();
-                    prop.setProperty("dialect", "org.hibernate.dialect.OracleDialect");
-                    prop.setProperty("hibernate.connection.driver_class", "oracle.jdbc.driver.OracleDriver");
+                    String dialect = null;
+                    String driverClass = null;
+
+                    if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                        dialect = "org.hibernate.dialect.OracleDialect";
+                        driverClass = "oracle.jdbc.driver.OracleDriver";
+                    } else if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
+                        dialect = "org.hibernate.dialect.SQLServerDialect";//todo add support for deltek with oracle
+                        driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+                    }
+                    prop.setProperty("dialect", dialect);
+                    prop.setProperty("hibernate.connection.driver_class", driverClass);
                     prop.setProperty("hibernate.connection.url", interfaceProfile.getDbConnUrl());
                     prop.setProperty("hibernate.connection.username", interfaceProfile.getSchemaName());
                     prop.setProperty("hibernate.connection.password", interfaceProfile.getSchemaPassword());

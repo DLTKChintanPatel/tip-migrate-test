@@ -1,4 +1,4 @@
-// LINT_TAG 7413B0025064339E874A2F0AB03211A34E0C864AA7E6A7BA278FCF8CA69F4ECF
+// LINT_TAG 93E59C31261F290BEB1F6553D656FBBF895475AC51D61D3C7C4AC1404EE7EA2B
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -401,7 +401,7 @@ public final class EnumTypes {
         ERROR ("Errors"),
         WARNING ("Warnings"),
         DETAIL ("Detailed"),
-        DEBUG ("All Msgs");
+        DEBUG ("Debugging");
 
         private final String value;
 
@@ -439,7 +439,7 @@ public final class EnumTypes {
                 case "Detailed":
                     response = 5;
                     break;
-                case "All Msgs":
+                case "Debugging":
                     response = 6;
                     break;
                 default:

@@ -1,4 +1,4 @@
-// LINT_TAG 5C4D76347DB9E9AD2660191DB3ABF97BCF7D1ADB2AD25EF8325F01FA8FA318B5
+// LINT_TAG 337FE7C0170B4439F1F835F6214D72E57B7A3132872A006986EE2EA51B5E0B7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3300,7 +3300,9 @@ public class ReceivingInspectionService {
         if(StringUtils.isEmpty(riSetup.getZ14StopSampling())) {
             riSetup.setZ14StopSampling("T");
         }
-
+        if(StringUtils.isEmpty(riSetup.getEnableRiCriteriaImport())) {
+            riSetup.setEnableRiCriteriaImport("F");
+        }
     }
 
     @Transactional

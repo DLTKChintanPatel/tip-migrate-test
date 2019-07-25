@@ -1,7 +1,9 @@
-// LINT_TAG 22B4E29DAD377706B714319EAEFF597B8CA9F255BE20DDBC911805CAD4405EA7
+// LINT_TAG E46DB0C7B0FF14939779EC6D5870D95517BB2012A283CFAECFF28A299B862BF3
 
 package com.tiptech.tipqadatamodel.domain;
 
+
+import java.math.BigDecimal;
 
 public class StgItemMaster extends StgMasterBase {
     private long itemMasterId;
@@ -10,7 +12,7 @@ public class StgItemMaster extends StgMasterBase {
     private String warehouse;
     private String commRefNum;
     private String partDesc2;
-    private long partStdCost;
+    private BigDecimal partStdCost;
     private String classCode;
     private String invCode;
     private String partBuyer;
@@ -116,11 +118,11 @@ public class StgItemMaster extends StgMasterBase {
         this.partDesc2 = partDesc2;
     }
 
-    public long getPartStdCost() {
+    public BigDecimal getPartStdCost() {
         return partStdCost;
     }
 
-    public void setPartStdCost(long partStdCost) {
+    public void setPartStdCost(BigDecimal partStdCost) {
         this.partStdCost = partStdCost;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6F0F43D42E5FC44CB68AFEABE16546AE865274116FC35AAB751D363E03D7EA94
+// LINT_TAG 9DBA6004E2D8D67B5F0D790EFA1DAB196EE893FF442C841A7B8BA93F8B78A92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,28 +61,23 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         int reConnectTry = 0;
         boolean canOpen = false;
         while (reConnectTry < 3) {
-            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            canOpen = canConnectionOpen(sessionFactoryORA);
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            canOpen = canConnectionOpen(sessionFactoryDel);
             if(canOpen) {
                 break;
             }
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to ORACLE host database. Trying To Reconnect");
+                    "Can not Connect to host database. Trying To Reconnect");
             Thread.sleep(5000);
             reConnectTry++;
         }
         if(!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to ORACLE host database. Tried 3 times");
+                    "Cant not Connect to host database. Tried 3 times");
             return  false;
         }
 
-        // TODO check if this condition is still valid
         if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
-            //processAgentService.processAgentSchedule(request, agentInfo);
-            //response = true;
-
-//            response = processAgentService.processAgentRunOnce(request, agentInfo);
             GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
             agentStatusDAO.update(status);
@@ -95,9 +90,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private Boolean canConnectionOpen(SessionFactory sessionFactoryORA) {
-        Session session = sessionFactoryORA.openSession();
-        SQLQuery query = session.createSQLQuery("SELECT 1 FROM dual");
+    private Boolean canConnectionOpen(SessionFactory sessionFactory) {
+        Session session = sessionFactory.openSession();
+        //todo fix for both oracle and mssql
+        SQLQuery query = session.createSQLQuery("SELECT GETDATE()");
         boolean response = true;
         try {
             query.uniqueResult();
