@@ -1,4 +1,4 @@
-// LINT_TAG 7A25CD2E6C9B6BDB195311CF80D5DC1AEDEB6623F58518E62B99A7B61A631E68
+// LINT_TAG F3378858F438684F91E32519410166E9B86946017FF4A754550AC9D0500D78B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1643,7 +1643,7 @@ class AppController extends ComponentController {
                 break;
             }
             case 'Favorites': {
-                this.getUserFavorites();
+                this.waitForUserData();
                 $log.info("selectedFavoriteMenu: ", this.selectedFavoriteMenu);
                 this.isMegaMenu = false;
                 this.isFavorite = true;
