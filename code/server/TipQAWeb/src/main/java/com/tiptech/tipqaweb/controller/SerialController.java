@@ -1,7 +1,9 @@
-// LINT_TAG 87AF91D5D870B486DD277B22339A9D6CBBDB5A7C4CBDA5B570556E53B6F794EF
+// LINT_TAG 8F1AB547C552DA239FD795DCF498C0DAF508B5A5984C9C2343102017BBDB00D9
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GSerialAssignListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignRequestDTO;
@@ -53,4 +55,17 @@ public class SerialController {
         return response;
     }
     
+    @RequestMapping(value = "serial/assignCustomerSerial", method = RequestMethod.PUT)
+    public GSerialAssignListResponseDTO assignCustomerSerial ( @RequestBody WorkOrderRequestDTO req ) {
+        GSerialAssignListResponseDTO response = null;
+        try {
+            response = serialService.assignCustomerSerial(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GSerialAssignListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

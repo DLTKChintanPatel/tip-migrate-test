@@ -1,4 +1,4 @@
-// LINT_TAG DB95F4D66499231533C2D04C4DD22A0B2298361AB986D32D6E2B74677CCF2617
+// LINT_TAG 2A7C67637944CB30D14078E8C651F33B4B2B5DF6FCAA781BC55A310F8853CB8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -191,6 +191,31 @@ public class ShopFloorController {
             System.out.println(request.toString());
             logger.error(e.getMessage(), e);
             response = new SerialAssignResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/autoAssignCustSerialNumbers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO autoAssignCustSerialNumbers(@RequestBody SerialAssignRequestDTO request) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                boolean success = shopFloorService.autoAssignCustSerialNumbers(request);
+                if (success == true) {
+                    WorkOrderRequestDTO req = new WorkOrderRequestDTO();
+                    req.setWorkOrder(request.getWorkOrder());
+                    req.setBusinessUnit(request.getBusinessUnit());
+                    response = shopFloorService.getAssignedSerialNumberForWO(req);
+                } else {
+                    
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
         }
         return response;

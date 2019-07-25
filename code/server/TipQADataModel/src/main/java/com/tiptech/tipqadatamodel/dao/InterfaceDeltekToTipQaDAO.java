@@ -1,4 +1,4 @@
-// LINT_TAG EA72C3215F470D2D592ACED5D16DF028D79438C5E34950EFD2D36583D4C14E21
+// LINT_TAG A292EF7450DB0A5B222D8A003243A4200203857790E47A1CBF98003189242F30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -22,12 +24,19 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.Date;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.StringJoiner;
 
 import static java.util.Objects.isNull;
 
@@ -51,15 +60,8 @@ public class InterfaceDeltekToTipQaDAO {
     private DateUtils dateUtils;
 
     @Autowired
-    private StgProjectDAO stgProjectDAO;
+    private DateUtils dateUtils;
 
-    @Autowired
-    private StgCommCodeDAO stgCommCodeDAO;
-
-
-    private List<String> organizationIds;
-    private List<String> operatingUnits;
-    
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
 
     @PostConstruct
@@ -222,8 +224,121 @@ public class InterfaceDeltekToTipQaDAO {
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isSuccessful = false;
 
-        return isSuccessful;
+        Date lastRan;
+        Date hostRecordDate;
+        Date currentDate = null;
 
+        DeltekToQAOptions agentOptions;
+        GHostTableDates hostDate;
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
+
+            String viewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
+            StringJoiner b = new StringJoiner(" ");
+            b.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [TIME_STAMP], [HOST_ORGANIZATION]")
+                    .add("FROM ")
+                    .add(viewName)
+                    .add("WHERE 1=1");
+
+            agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            String organizationID = agentOptions.companyID;
+            String[] organizationFilter = organizationID.split(";");
+
+            if (agentOptions.companyID != null && !agentOptions.companyID.isEmpty()) {
+                b.add("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
+            }
+
+            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
+            lastRan = hostDate.getDateModified();
+            if (!isNull(lastRan)) {
+                b.add("AND (TIME_STAMP > :lastRan)");
+            }
+
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDel)) {
+
+                Session session = sessionFactoryDel.openSession();
+                try {
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+
+                    if (!isMainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL View: " + viewName + " is missing");
+                        session.close();
+                        return false;
+                    }
+
+                    SQLQuery query = session.createSQLQuery(b.toString());
+
+                    if (agentOptions.companyID != null && !agentOptions.companyID.isEmpty()) {
+                        query.setParameterList("hostOrganizationFilter", organizationFilter);
+                    }
+
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostASLs = query.list();
+
+                    try {
+                        if (hostASLs.size() < 1) {
+                            session.close();
+                            return true;
+                        }
+                        for (Object[] queryResult : hostASLs) {
+
+                            hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
+
+                            StgAsl asl = new StgAsl();
+                            asl.setSupplierNumber(StringHelper.getStringValueFromQueryResult(queryResult[0]));
+                            asl.setPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
+                            asl.setStatus((StringHelper.getStringValueFromQueryResult(queryResult[2])));
+                            asl.setSiteCode(StringHelper.setNotApplicableForNullString(StringHelper.getStringValueFromQueryResult(queryResult[3])));
+                            asl.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+                            asl.setBusinessUnit(agentInfo.getBusinessUnit());
+                            asl.setHostImportedAt(new Date());
+                            asl.setHostMrpType(agentInfo.getMrpType());
+                            asl.setrStatus("A");
+                            asl.setTransactionType("A");
+
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("ASL Record: (%s, %s, %s, %s)",
+                                    asl.getSiteCode(),
+                                    asl.getCommodityCode(),
+                                    asl.getPartNumber(),
+                                    asl.getSupplierNumber()
+                            ), logs);
+
+                            isSuccessful = stgAslDAO.saveASL(asl, true, logId, agentInfo, logs);
+
+                            if (isSuccessful && hostRecordDate.after(currentDate)) {
+                                currentDate = hostRecordDate;
+                            }
+                        }
+                    } catch (Exception e) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "Error in ASL Agent: " + e.getMessage(), logs);
+                    }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "Error in ASL Agent: " + e.getMessage(), logs);
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
+                    session.close();
+                }
+            }
+        } catch (Exception ex) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs);
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
+            agentLog.pushAgentLog(logs, true);
+        }
+        return isSuccessful;
     }
 
     public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
