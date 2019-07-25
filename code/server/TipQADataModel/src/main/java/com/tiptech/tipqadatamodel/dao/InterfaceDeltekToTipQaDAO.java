@@ -6,20 +6,21 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -226,7 +227,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
             lastRan = hostDateObj.getDateModified();
 
-
             StringBuilder sql = new StringBuilder(1024);
             String viewName =  "TIPQA_ITEM_MASTER_V";
             sql.append("select * from ");
@@ -260,7 +260,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         query.setParameter("hostOrganizationFilter", organizationFilter);
                     }
                     if (!isNull(lastRan)) {
-                        String lastRanString =  new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(lastRan);
+                        String lastRanString = lastRunDateFormat.format(lastRan);
                         query.setParameter("lastRan", lastRanString);
                     } else {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
@@ -535,7 +535,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 String[] hostOrganizations = agentOptions.organizationID.split(";");
                 query.setParameterList("hostOrganizations" ,hostOrganizations);
                 if (!isNull(lastRan)) {
-                    String lastRanString =  new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(lastRan);
+                    String lastRanString = lastRunDateFormat.format(lastRan);
                     query.setParameter("lastRan", lastRanString);
                 } else {
                     lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
@@ -603,7 +603,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 String[] hostOrganizations = agentOptions.organizationID.split(";");
                 query.setParameterList("hostOrganizations", hostOrganizations);
                 if (!isNull(lastRan)) {
-                    String lastRanString = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(lastRan);
+                    String lastRanString = lastRunDateFormat.format(lastRan);
                     query.setParameter("lastRan", lastRanString);
                 } else {
                     lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
