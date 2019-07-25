@@ -1,4 +1,4 @@
-// LINT_TAG FE8E334C312DDE6255AFB53060A385675B8013594330FF1A5D3512631228785C
+// LINT_TAG 5022599C0A7138D03C6A9F000A8A4D5DF7C5D274FA95E15A301678BB09A4EA3F
 
 'use strict';
 import $log from 'hlog';
@@ -366,7 +366,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "bindValue":               "defectLocation",
                 "dropdownselection":       "caLocationCode",
                 "codePropertyName":        "defectLocation",
-                "descriptionPropertyName": "defectLocation",
+                "descriptionPropertyName": "defectLocDesc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,

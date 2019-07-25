@@ -1,4 +1,4 @@
-// LINT_TAG 7791104E6C473F82D223A03954DCC2D16A9DB24555307CF20120C2CD1C4145AC
+// LINT_TAG CFC82EE7B5EBA456BCE9D02D77AF27BCB6D35373F7ACC198E8456F084C99E643
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1983,63 +1983,65 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     enableDisableFields() {
-        this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
-        this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F");
-        this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");
-        this.setElementState("caDrawNum", "F", this.caType.drawingNumValidate, "F");
-        this.setElementState("caDrawRev", "F", this.caType.drawingRevValidate, "F");
-        this.setElementState("caEndItemSn", "F", this.caType.enditemSnValidate, "F");
-        this.setElementState("caFactoryCode", "F", this.caType.factryCdValidate, "F");
-        this.setElementState("caLocation", this.caType.lockLocationFld, this.caType.locationValidate, "F");
-        this.setElementState("caPartCriticality", "F", this.caType.partCriticalityValidate, "F");
-        this.setElementState("caPn", this.caType.lockPnFld, this.caType.pnValidate, "F");
-        this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F");
-        this.setElementState("caSummary", "F", "O", this.caType.forceCaSummary);
-        this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F");
-        this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
-        this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F");
-        this.setElementState("customerNumber", this.caType.lockCustomerNumber, this.caType.customerNumberValidate, "F");
-        this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified);
-        this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F");
-        this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
-        this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
-        this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
-        this.setElementState("planner", this.caType.lockPlannerFld, this.caType.plannerValidate, "F");
-        this.setElementState("productGroup", "F", this.caType.productGroupValidate, "F");
-        this.setElementState("productSubgroup", "F", this.caType.productSubGroupValidate, "F");
-        this.setElementState("caProgramcode", this.caType.lockProgramFld, this.caType.programValidate, "F");
-        this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F");
-        this.setElementState("salesOrderLineNumber", "F", this.caType.salesOrdLineNumValidate, "F");
-        this.setElementState("salesOrderNumber", "F", this.caType.salesOrdNumValidate, "F");
-        this.setElementState("workCenter", this.caType.lockWorkCntrFld, this.caType.wcValidate, "F");
-        this.setElementState("workOrder", "F", this.caType.woValidate, "F");
-        this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
-        this.setElementState("dateResponseReceived", "F", "F", "F");
-        this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F");
-        this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F");
-        this.setElementState("dateIdentified", "F", "F", "F");
-        let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? caType.costValidate : "D";
-        this.setElementState("partStdCost", "T", canViewCost, "F");
-        this.setElementState("workOrderCost", "T", canViewCost, "F");
+        if (this.caType) {
+            this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
+            this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F");
+            this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");
+            this.setElementState("caDrawNum", "F", this.caType.drawingNumValidate, "F");
+            this.setElementState("caDrawRev", "F", this.caType.drawingRevValidate, "F");
+            this.setElementState("caEndItemSn", "F", this.caType.enditemSnValidate, "F");
+            this.setElementState("caFactoryCode", "F", this.caType.factryCdValidate, "F");
+            this.setElementState("caLocation", this.caType.lockLocationFld, this.caType.locationValidate, "F");
+            this.setElementState("caPartCriticality", "F", this.caType.partCriticalityValidate, "F");
+            this.setElementState("caPn", this.caType.lockPnFld, this.caType.pnValidate, "F");
+            this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F");
+            this.setElementState("caSummary", "F", "O", this.caType.forceCaSummary);
+            this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F");
+            this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
+            this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F");
+            this.setElementState("customerNumber", this.caType.lockCustomerNumber, this.caType.customerNumberValidate, "F");
+            this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified);
+            this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F");
+            this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
+            this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
+            this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
+            this.setElementState("planner", this.caType.lockPlannerFld, this.caType.plannerValidate, "F");
+            this.setElementState("productGroup", "F", this.caType.productGroupValidate, "F");
+            this.setElementState("productSubgroup", "F", this.caType.productSubGroupValidate, "F");
+            this.setElementState("caProgramcode", this.caType.lockProgramFld, this.caType.programValidate, "F");
+            this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F");
+            this.setElementState("salesOrderLineNumber", "F", this.caType.salesOrdLineNumValidate, "F");
+            this.setElementState("salesOrderNumber", "F", this.caType.salesOrdNumValidate, "F");
+            this.setElementState("workCenter", this.caType.lockWorkCntrFld, this.caType.wcValidate, "F");
+            this.setElementState("workOrder", "F", this.caType.woValidate, "F");
+            this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
+            this.setElementState("dateResponseReceived", "F", "F", "F");
+            this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F");
+            this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F");
+            this.setElementState("dateIdentified", "F", "F", "F");
+            let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? caType.costValidate : "D";
+            this.setElementState("partStdCost", "T", canViewCost, "F");
+            this.setElementState("workOrderCost", "T", canViewCost, "F");
 
-        // Quantity related fields use the same Validate rule
-        this.setElementState("caLotQty", this.caType.lockCaLotQty, this.caType.quantityValidate, this.caType.forceLotQty);
-        this.setElementState("caQtyInsp", this.caType.lockCaQtyInsp, this.caType.quantityValidate, "F", this.caType.forceInspectQty);
-        this.setElementState("caQtyNc", this.caType.lockCaQtyNc, this.caType.quantityValidate, "F", this.caType.forceNcQty);
+            // Quantity related fields use the same Validate rule
+            this.setElementState("caLotQty", this.caType.lockCaLotQty, this.caType.quantityValidate, this.caType.forceLotQty);
+            this.setElementState("caQtyInsp", this.caType.lockCaQtyInsp, this.caType.quantityValidate, "F", this.caType.forceInspectQty);
+            this.setElementState("caQtyNc", this.caType.lockCaQtyNc, this.caType.quantityValidate, "F", this.caType.forceNcQty);
 
-        // PO related fields use the same Validate rule
-        this.setElementState("caPo", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
-        this.setElementState("caLn", this.caType.lockPoLineFld, this.caType.poNumberValidate, "F");
-        this.setElementState("releaseNum", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
+            // PO related fields use the same Validate rule
+            this.setElementState("caPo", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
+            this.setElementState("caLn", this.caType.lockPoLineFld, this.caType.poNumberValidate, "F");
+            this.setElementState("releaseNum", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
 
-        //  Per discussion w/Jim on clarifying the requirements for Site Code:
-        //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
-        //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
-        //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
-        //  siteCode validate is "O" (because it's not D)
-        this.setElementState("caSupplier", this.caType.lockSupplierFld, this.caType.snValidate, "F");
-        let siteValidate = (this.caType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.caType.siteCodeValidate : this.caType.snValidate;
-        this.setElementState("siteCode", this.caType.lockSiteCode, siteValidate, "F");
+            //  Per discussion w/Jim on clarifying the requirements for Site Code:
+            //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
+            //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
+            //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
+            //  siteCode validate is "O" (because it's not D)
+            this.setElementState("caSupplier", this.caType.lockSupplierFld, this.caType.snValidate, "F");
+            let siteValidate = (this.caType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.caType.siteCodeValidate : this.caType.snValidate;
+            this.setElementState("siteCode", this.caType.lockSiteCode, siteValidate, "F");
+        }
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -2553,7 +2555,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     showCaLinkedDocuments () {
-        if (!this.isFromCaUIConfig && this.caRecord.casn) {
+        if (!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn) {
             if (!this.caLinkedDocumentGridConfig) {
                 this.caLinkedDocumentGridConfig = this.getCaLinkedDocumentGridConfig();
             }
@@ -2755,12 +2757,12 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+            return !this.caLinkedDocumentModified && this.caRecord && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
         }
     }
 
     canDeleteCaLinkedDocument() {
-        if (!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
+        if (!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if (row) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
@@ -2776,7 +2778,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig) {
             return false;
         } else {
-            return this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+            return this.caRecord && this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
         }
     }
 
