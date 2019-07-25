@@ -1962,7 +1962,7 @@ public class AuditDAO extends BaseDAO{
             AmObjComments temp = new AmObjComments();
             temp.setUniquesn(((Number)item[0]).longValue());
             temp.setShortDesc((String)item[1]);
-            temp.setObjCommentMtsn(((Number)item[2]).longValue());
+            temp.setObjCommentMtsn(item[2] != null ? ((Number)item[2]).longValue() : 0L);
             temp.setWhoModified((String)item[3]);
             temp.setDateModified((Date)item[4]);
             temp.setBusinessUnit((String)item[5]);

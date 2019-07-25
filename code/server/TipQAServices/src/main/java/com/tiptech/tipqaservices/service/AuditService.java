@@ -2208,6 +2208,7 @@ public class AuditService {
             isNew = true;
             rec.setBusinessUnit(userInfo.getBusinessUnit());
             rec.setrStatus("A");
+            rec.setObjCommentMtsn(0L);
         }
 
         if(req.isCommentChanged()) {
