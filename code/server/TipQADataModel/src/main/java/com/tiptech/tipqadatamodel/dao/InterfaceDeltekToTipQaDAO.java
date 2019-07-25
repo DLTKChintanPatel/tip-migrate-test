@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.text.SimpleDateFormat;
@@ -233,24 +234,19 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             String viewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
             StringJoiner b = new StringJoiner(" ");
-            b.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [TIME_STAMP], [HOST_ORGANIZATION]")
+            b.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [LAST_UPDATE_DATE], [HOST_ORGANIZATION]")
                     .add("FROM ")
                     .add(viewName)
                     .add("WHERE 1=1");
 
-            agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-            String organizationID = agentOptions.companyID;
-            String[] organizationFilter = organizationID.split(";");
+            agentOptions = getDeltekOptions(agentInfo);
+            String[] organizationFilter = getOrganizationIDFilters(agentOptions);
 
-            if (agentOptions.companyID != null && !agentOptions.companyID.isEmpty()) {
-                b.add("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
-            }
+            addHostOrganizationFilter(agentOptions, b);
 
             hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
             lastRan = hostDate.getDateModified();
-            if (!isNull(lastRan)) {
-                b.add("AND (TIME_STAMP > :lastRan)");
-            }
+            setLastUpdateDateFilter(lastRan, b);
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
@@ -268,57 +264,41 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     SQLQuery query = session.createSQLQuery(b.toString());
 
-                    if (agentOptions.companyID != null && !agentOptions.companyID.isEmpty()) {
-                        query.setParameterList("hostOrganizationFilter", organizationFilter);
-                    }
+                    addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
 
-                    if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    } else {
-                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
-                    }
-
-                    currentDate = lastRan;
+                    currentDate = AgentUtil.setLastRanQueryParam(query, lastRan);
 
                     List<Object[]> hostASLs = query.list();
 
-                    try {
-                        if (hostASLs.size() < 1) {
-                            session.close();
-                            return true;
+                    if (hostASLs.size() < 1) {
+                        session.close();
+                        return true;
+                    }
+
+                    for (Object[] queryResult : hostASLs) {
+
+                        hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
+
+                        StgAsl asl = new StgAsl();
+                        asl.setSupplierNumber(StringHelper.getStringValueFromQueryResult(queryResult[0]));
+                        asl.setPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
+                        asl.setStatus((StringHelper.getStringValueFromQueryResult(queryResult[2])));
+                        asl.setSiteCode(StringHelper.setNotApplicableForNullString(StringHelper.getStringValueFromQueryResult(queryResult[3])));
+                        asl.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+                        asl.setDefaultValues(agentInfo);
+
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("ASL Record: (%s, %s, %s, %s)",
+                                asl.getSiteCode(),
+                                asl.getCommodityCode(),
+                                asl.getPartNumber(),
+                                asl.getSupplierNumber()
+                        ), logs);
+
+                        isSuccessful = stgAslDAO.saveASL(asl, true, logId, agentInfo, logs);
+
+                        if (isSuccessful && hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
                         }
-                        for (Object[] queryResult : hostASLs) {
-
-                            hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
-
-                            StgAsl asl = new StgAsl();
-                            asl.setSupplierNumber(StringHelper.getStringValueFromQueryResult(queryResult[0]));
-                            asl.setPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
-                            asl.setStatus((StringHelper.getStringValueFromQueryResult(queryResult[2])));
-                            asl.setSiteCode(StringHelper.setNotApplicableForNullString(StringHelper.getStringValueFromQueryResult(queryResult[3])));
-                            asl.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[5]));
-                            asl.setBusinessUnit(agentInfo.getBusinessUnit());
-                            asl.setHostImportedAt(new Date());
-                            asl.setHostMrpType(agentInfo.getMrpType());
-                            asl.setrStatus("A");
-                            asl.setTransactionType("A");
-
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("ASL Record: (%s, %s, %s, %s)",
-                                    asl.getSiteCode(),
-                                    asl.getCommodityCode(),
-                                    asl.getPartNumber(),
-                                    asl.getSupplierNumber()
-                            ), logs);
-
-                            isSuccessful = stgAslDAO.saveASL(asl, true, logId, agentInfo, logs);
-
-                            if (isSuccessful && hostRecordDate.after(currentDate)) {
-                                currentDate = hostRecordDate;
-                            }
-                        }
-                    } catch (Exception e) {
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "Error in ASL Agent: " + e.getMessage(), logs);
                     }
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -382,5 +362,33 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         return  response;
     }
+
+    private String[] getOrganizationIDFilters(DeltekToQAOptions agentOptions) {
+        String organizationID = agentOptions.companyID;
+        return organizationID.split(";");
+    }
+
+    private DeltekToQAOptions getDeltekOptions(AgentInfoDTO agentInfo) {
+        return agentInfo.getInterfaceOptions().deltekToQAOptions;
+    }
+
+    private void setLastUpdateDateFilter(Date lastRan, StringJoiner str) {
+        if (!isNull(lastRan)) {
+            str.add("AND (LAST_UPDATE_DATE > :lastRan)");
+        }
+    }
+
+    private void addHostOrganizationFilter(DeltekToQAOptions agentOptions, StringJoiner str) {
+        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
+            str.add("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
+        }
+    }
+
+    private void addOrganizationQueryParamValue(DeltekToQAOptions agentOptions, SQLQuery query, String[] organizationFilter) {
+        if (!StringHelper.isNullorEmpty(agentOptions.companyID)) {
+            query.setParameterList("hostOrganizationFilter", organizationFilter);
+        }
+    }
+
 
 }
