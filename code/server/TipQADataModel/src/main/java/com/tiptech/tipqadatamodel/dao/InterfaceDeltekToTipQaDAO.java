@@ -1,15 +1,16 @@
-// LINT_TAG 629F251157868CDB91B5B378F7BD8B9C9653B6D3E9F4A417AF99C5DF1A0D6653
+// LINT_TAG 76CBDA7D73917E6F713570DCED82EDF8E1793ADE2BCE3CAB9F8DB1C9EA00E07C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dao;
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -30,11 +31,12 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.math.BigDecimal;
-import java.sql.SQLException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.StringJoiner;
+
 import static java.util.Objects.isNull;
 
 /**
@@ -42,7 +44,7 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "InterfaceDeltekToTipQaDAO")
 @Transactional
-public class InterfaceDeltekToTipQaDAO {
+public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
 
@@ -56,6 +58,9 @@ public class InterfaceDeltekToTipQaDAO {
     private StgItemMasterDAO stgItemMasterDAO;
 
     @Autowired
+    private StgAslDAO stgAslDAO;
+
+    @Autowired
     private DateUtils dateUtils;
 
     @Autowired
@@ -66,16 +71,11 @@ public class InterfaceDeltekToTipQaDAO {
 
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
 
+    private SimpleDateFormat lastRunDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+
     @PostConstruct
-    public void getDeltekEBSConnection() throws SQLException {
-
-        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(MRP_TYPE.DELTEK);
-
-        for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
-            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile)) {
-                logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
-            }
-        }
+    public void getEBSConnection() throws Exception {
+        super.getEBSConnection(MRP_TYPE.DELTEK);
     }
 
     public Boolean isViewPresent(SessionFactory sessionFactoryDeltek, String viewName) {
@@ -140,7 +140,7 @@ public class InterfaceDeltekToTipQaDAO {
             sql.append("select * FROM ");
             sql.append(viewName);
             if (!isNull(lastRan)) {
-                sql.append(" WHERE (TIME_STAMP > :lastRan)");
+                sql.append(" WHERE (LAST_UPDATE_DATE > :lastRan)");
             }
 
             Date hostRecordDate = null;
@@ -162,7 +162,8 @@ public class InterfaceDeltekToTipQaDAO {
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
+                        String lastRanString =  lastRunDateFormat.format(lastRan);
+                        query.setParameter("lastRan", lastRanString);
                     } else {
                         lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
                     }
@@ -365,8 +366,121 @@ public class InterfaceDeltekToTipQaDAO {
     public Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
         boolean isSuccessful = false;
 
-        return isSuccessful;
+        Date lastRan;
+        Date hostRecordDate;
+        Date currentDate = null;
 
+        DeltekToQAOptions agentOptions;
+        GHostTableDates hostDate;
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Agent", logs);
+
+            String viewName = "TIPQA_APPROVED_SUPPLIER_LIST_V";
+            StringJoiner b = new StringJoiner(" ");
+            b.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [TIME_STAMP], [HOST_ORGANIZATION]")
+                    .add("FROM ")
+                    .add(viewName)
+                    .add("WHERE 1=1");
+
+            agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            String organizationID = agentOptions.companyID;
+            String[] organizationFilter = organizationID.split(";");
+
+            if (agentOptions.companyID != null && !agentOptions.companyID.isEmpty()) {
+                b.add("AND HOST_ORGANIZATION IN :hostOrganizationFilter");
+            }
+
+            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ASL");
+            lastRan = hostDate.getDateModified();
+            if (!isNull(lastRan)) {
+                b.add("AND (TIME_STAMP > :lastRan)");
+            }
+
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDel)) {
+
+                Session session = sessionFactoryDel.openSession();
+                try {
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+
+                    if (!isMainViewPresent) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL View: " + viewName + " is missing");
+                        session.close();
+                        return false;
+                    }
+
+                    SQLQuery query = session.createSQLQuery(b.toString());
+
+                    if (agentOptions.companyID != null && !agentOptions.companyID.isEmpty()) {
+                        query.setParameterList("hostOrganizationFilter", organizationFilter);
+                    }
+
+                    if (!isNull(lastRan)) {
+                        query.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostASLs = query.list();
+
+                    try {
+                        if (hostASLs.size() < 1) {
+                            session.close();
+                            return true;
+                        }
+                        for (Object[] queryResult : hostASLs) {
+
+                            hostRecordDate = DateUtils.getDateFromISOString(String.valueOf(queryResult[4]));
+
+                            StgAsl asl = new StgAsl();
+                            asl.setSupplierNumber(StringHelper.getStringValueFromQueryResult(queryResult[0]));
+                            asl.setPartNumber(StringHelper.getStringValueFromQueryResult(queryResult[1]));
+                            asl.setStatus((StringHelper.getStringValueFromQueryResult(queryResult[2])));
+                            asl.setSiteCode(StringHelper.setNotApplicableForNullString(StringHelper.getStringValueFromQueryResult(queryResult[3])));
+                            asl.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[5]));
+                            asl.setBusinessUnit(agentInfo.getBusinessUnit());
+                            asl.setHostImportedAt(new Date());
+                            asl.setHostMrpType(agentInfo.getMrpType());
+                            asl.setrStatus("A");
+                            asl.setTransactionType("A");
+
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, String.format("ASL Record: (%s, %s, %s, %s)",
+                                    asl.getSiteCode(),
+                                    asl.getCommodityCode(),
+                                    asl.getPartNumber(),
+                                    asl.getSupplierNumber()
+                            ), logs);
+
+                            isSuccessful = stgAslDAO.saveASL(asl, true, logId, agentInfo, logs);
+
+                            if (isSuccessful && hostRecordDate.after(currentDate)) {
+                                currentDate = hostRecordDate;
+                            }
+                        }
+                    } catch (Exception e) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "Error in ASL Agent: " + e.getMessage(), logs);
+                    }
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "Error in ASL Agent: " + e.getMessage(), logs);
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
+                    session.close();
+                }
+            }
+        } catch (Exception ex) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs);
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
+            agentLog.pushAgentLog(logs, true);
+        }
+        return isSuccessful;
     }
 
     private StringBuilder getVendorViewSql(String viewName, Date lastRan) {

@@ -1,4 +1,4 @@
-// LINT_TAG 722F3990F36C7C82AD2F9EAD4478C509FA49C7E9613DDA7984447B446A039B8C
+// LINT_TAG AAABFA21E5F97226DF0C652F397249D844F37CECAF2B7C5328B84BD1442066FD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -71,7 +71,7 @@ public class SerialNumberRangeTest {
         request.setEndingSerial( endSn );
         request.setSerialPattern( pattern );
         request.setQuantity( quantity );
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange( request );
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberList( request );
         if ( isNull( response.getSerialNumbers() ) ) {
             if ( quantity > 0 ) {  // if we were expecting 0 and got no serials, it's a passed test
                 assertEquals( message, true, false );
@@ -161,7 +161,7 @@ public class SerialNumberRangeTest {
         request.setEndingSerial( "RJW-010" );
         request.setQuantity( 20 );
         
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange( request );
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberList( request );
         assertEquals( true, response.getMessageCode() == 1 );
     }
 
@@ -174,7 +174,7 @@ public class SerialNumberRangeTest {
         request.setSerialPattern( "ABC-###" );
         request.setQuantity( 10 );
         
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange( request );
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberList( request );
         assertEquals( true, response.getMessageCode() == 2 );
     }
 
@@ -187,7 +187,7 @@ public class SerialNumberRangeTest {
         request.setSerialPattern( "RJW-###" );
         request.setQuantity( 10 );
 
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange( request );
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberList( request );
         assertEquals( true, response.getMessageCode() == 3 );
     }
 
@@ -199,7 +199,7 @@ public class SerialNumberRangeTest {
         request.setSerialPattern( "RJW-###" );
         request.setQuantity( 11 );  // we want it to be 1 greater than needed, since we're including last Serial # used
 
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange( request );
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberList( request );
         if ( response.getSerialNumbers().size() == 11 ) {
             response.getSerialNumbers().remove( 0 );
         }
@@ -215,7 +215,7 @@ public class SerialNumberRangeTest {
         request.setEndingSerial( "RJW-010" );
         request.setSerialPattern( "RJW-###" );
 
-        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange( request );
+        SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberList( request );
 
         assertEquals( true, response.getSerialNumbers().size() == 10 );
     }

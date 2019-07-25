@@ -1,4 +1,4 @@
-// LINT_TAG 7572CFE61403F35D47B17E695827C081A8640516F1D6565E58CC423CF3C1C992
+// LINT_TAG 2B7B2A9AC1610A625AE1487D6FEEE1C600957E4144AB04DC24BA0338AC9F70F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
 
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        interfaceDeltekToTipQaDAO.getDeltekEBSConnection();
+        interfaceDeltekToTipQaDAO.getEBSConnection();
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType());

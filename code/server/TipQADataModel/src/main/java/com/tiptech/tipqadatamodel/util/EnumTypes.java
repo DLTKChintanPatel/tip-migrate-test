@@ -1,4 +1,4 @@
-// LINT_TAG 93E59C31261F290BEB1F6553D656FBBF895475AC51D61D3C7C4AC1404EE7EA2B
+// LINT_TAG E1D2DF0613EC81BDBA0720AEAE08AB81323C1EF607F00787D64DF79F6A83108
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -519,4 +519,32 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public static enum INTERFACE_DB_TYPE {
+        MSSQL ("MSSQL"),
+        ORACLE ("Oracle");
+
+        private final String value;
+        private static final Map<String, INTERFACE_DB_TYPE> ENUM_MAP;
+
+        private INTERFACE_DB_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        static {
+            Map<String, INTERFACE_DB_TYPE> map = new ConcurrentHashMap<String, INTERFACE_DB_TYPE>();
+            for (INTERFACE_DB_TYPE instance : INTERFACE_DB_TYPE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static INTERFACE_DB_TYPE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
 }
