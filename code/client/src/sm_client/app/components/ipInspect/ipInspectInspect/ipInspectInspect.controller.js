@@ -1,4 +1,4 @@
-// LINT_TAG 318DFD510CE2E6CC6E3F36CF8D2AD51B40F65D779FB91B6440BA4AA9B57A77E9
+// LINT_TAG 4D62481ED7BDFC1BD09006BDF25CA7E6F4177961501BAFA529548E57A9ED5390
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2236,36 +2236,52 @@ class IpInspectInspectController extends IpInspectController {
                     container[0].innerText = options.data.measure;
                     if ( options.data.retrievalMethod == 'Formula' ) {
                         container.addClass('readonly');
-                        container.css('background-color', 'white');
                     } else {
                         container.css('background-color', '#ffef00');
+                    }
+                    if (options.data.toleranceMin && options.data.toleranceMax) {
+                        let measureVar = options.data.measure ? Number(options.data.measure) : 0;
+                        let minVar = Number(options.data.toleranceMin);
+                        let maxVar = Number(options.data.toleranceMax);
+                        if (measureVar >= minVar
+                            && measureVar <= maxVar) {
+                            container.css('background-color', 'green');
+                        } else {
+                            container.css('background-color', 'red');
+                        }
                     }
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": "retrievalMethod",
-                "caption":   lang.RETRIEVAL_METHOD,
-                "lookup":    {
+                "alignment":    'center',
+                "dataField":    "retrievalMethod",
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.RETRIEVAL_METHOD,
+                "lookup":       {
                     "dataSource":  this.retrievalMethods,
                     "valueExpr":   "Method",
                     "displayExpr": "Method"
                 },
             },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'deviceId',
+            //     "caption":   lang.DEVICE_ID
+            // },
             {
-                "alignment": 'center',
-                "dataField": 'deviceId',
-                "caption":   lang.DEVICE_ID
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MIN
             },
             {
-                "alignment": 'center',
-                "dataField": 'toleranceMin',
-                "caption":   lang.TOLERANCE_MIN
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'toleranceMax',
-                "caption":   lang.TOLERANCE_MAX
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MAX
             },
             {
                 "alignment": 'center',
@@ -2285,7 +2301,7 @@ class IpInspectInspectController extends IpInspectController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'true'
         };
-        gridConfig['selection'] = { "mode": 'singlep' };
+        gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
         gridConfig.onContentReady = ( e ) => {
             var dataGrid = getGridInstance(this.customDataCalcGridContainer);
@@ -2293,29 +2309,7 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig['onEditorPreparing'] = (e) => {
             if (e.row && e.row.data) {
-                if (e.row.data.finalChekbox == "F") {
-                    if (e.dataField == "retrievalMethod") {
-                        e.editorOptions.readOnly = false;
-                    } else if (e.dataField == "deviceId") {
-                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
-                            e.editorOptions.readOnly = true;
-                        } else {
-                            e.editorOptions.readOnly = false;
-                        }
-                    } else if (e.dataField == "formula") {
-                        if (e.row.data.retrievalMethod != "Formula") {
-                            e.editorOptions.readOnly = true;
-                        }
-                    }
-                } else {
-                    e.row.data.retrievalMethod = "Formula";
-                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId" || e.dataField == "toleranceMin"
-                    || e.dataField == "toleranceMax") {
-                        e.editorOptions.readOnly = true;
-                    } else if (e.dataField == "formula") {
-                        e.editorOptions.readOnly = false;
-                    }
-                }
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
                 if (e.row.data.retrievalMethod == "Formula") {
                     if (e.dataField == "measure") {
                         e.editorOptions.readOnly = true;
@@ -2344,7 +2338,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     saveCustomDataChanges() {
-        let index = this.numOfCurrentCustomRows;
+        let index = 0;
         for (; index < this.customDataCalcGridData.length ; index++) {
             let row = this.customDataCalcGridData[index];
             if (row.retrievalMethod == "Formula" && row.formula == "") {
@@ -2360,12 +2354,51 @@ class IpInspectInspectController extends IpInspectController {
                     });
             }
         }
-        this.editCustomDataRow = false;
-        //API Calls For save
-    }
-
-    disableCustomDataOp() {
-        return !this.critRecord;
+        let customDataCalc = {};
+        customDataCalc.customGrid = this.customDataCalcGridData;
+        let gridString = JSON.stringify(customDataCalc);
+        let ipNumCustomDataCalc = this.currentIpNumCustomData ? this.currentIpNumCustomData : null;
+        let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+        if (ipNumCustomDataCalc) {
+            ipNumCustomDataCalc.customDataCalc = gridString;
+        }
+        let params = {
+            "ipNumCustomDataCalc": ipNumCustomDataCalc,
+            "businessUnit":        this.userData.businessUnit
+        };
+        this.ipInspectService.saveIpNumCustomDataCalcHist(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.currentIpNumCustomData = data.ipNumCustomDataCalcHist;
+                let customData = data.ipNumCustomDataCalcHist.customDataCalc;
+                let gridData = JSON.parse(customData).customGrid;
+                var i = 0;
+                if (gridData && gridData.length > 0) {
+                    gridData.sort((a, b)=>{
+                        if (a.displayOrder < b.displayOrder) {
+                            return -1;
+                        }
+                        if (a.displayOrder > b.displayOrder) {
+                            return 1;
+                        }
+                        return 0;
+                    });
+                }
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = rows[0].measure;
+                        gridData[i].toleranceMin = rows[0].specMin;
+                        gridData[i].toleranceMax = rows[0].specMax;
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData = gridData;
+                this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+                this.editCustomDataRow = false;
+            }
+        });
     }
 
     disableCustomButton() {
@@ -2380,14 +2413,14 @@ class IpInspectInspectController extends IpInspectController {
         let rows = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
         this.critCodeDesc = rows[0].critDesc;
         let params = {
-            "critCode":     rows[0].critCode,
-            "critSn":       rows[0].critSN,
-            "businessUnit": rows[0].businessUnit
+            "ipNumResultPk": rows[0].ipNumResultPk,
+            "businessUnit":  rows[0].businessUnit
         };
         this.ipInspectService.getCustomDataCalcRunTimeData(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                this.currentIpNumCustomData = data.customData;
                 let customData = data.customData.customDataCalc;
                 let gridData = JSON.parse(customData).customGrid;
                 var i = 0;
@@ -2408,13 +2441,34 @@ class IpInspectInspectController extends IpInspectController {
                         gridData[i].toleranceMin = rows[0].specMin;
                         gridData[i].toleranceMax = rows[0].specMax;
                     } else {
-                        gridData[i].measure = "";
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
                     }
                 }
                 this.customDataCalcGridData = gridData;
+                this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
                 angular.element('#ipCustomModal').modal('show');
             }
         });
+    }
+
+    customModalClickOk() {
+        if (this.editCustomDataRow) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        } else {
+            let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+            let finalRow = {};
+            var i = 0;
+            for (;i < this.customDataCalcGridData.length ; i++) {
+                if (this.customDataCalcGridData[i].finalChekbox == "T") {
+                    finalRow = this.customDataCalcGridData[i];
+                }
+            }
+            row[0].measure = finalRow && finalRow.measure ? finalRow.measure : row[0].measure;
+            this.domain.setFlagChange(true);
+            angular.element('#ipCustomModal').modal('hide');
+        }
     }
 }
 

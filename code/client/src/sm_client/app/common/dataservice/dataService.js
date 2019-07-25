@@ -1,4 +1,4 @@
-// LINT_TAG 3C159F080B14A967B8BB8F2CA6F8EF9D40E9B47B19A1501CDC32416C1EFA138C
+// LINT_TAG EDA2EDAEF43296092B51BB49BDE76DE6481D78E30F3566A5D8AE0A4992F9900D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7797,6 +7797,10 @@ class DataService {
 
     getCustomDataCalcRunTimeData(params) {
         return this.doPut('ip/getCustomDataCalcRunTimeData', params);
+    }
+
+    saveIpNumCustomDataCalcHist(params) {
+        return this.doPut('ip/saveIpNumCustomDataCalcHist', params);
     }
 
     static factory($q, $http, restService) {

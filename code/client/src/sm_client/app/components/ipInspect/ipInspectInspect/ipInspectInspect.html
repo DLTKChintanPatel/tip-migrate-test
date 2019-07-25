@@ -298,7 +298,7 @@
 <!-- Custom Modal -->
 <div class="modal fade" id="ipCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content" style="width: 1050px;">
+        <div class="modal-content" style="width: 1000px;">
             <div class="modal-header">
                 <div class="row">
                     <div class = "col-md-3">
@@ -312,8 +312,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class = "col-md-2"></div>
-                    <div class = "col-mid-4">
+                    <div class = "col-md-1"></div>
+                    <div class = "col-mid-5">
                         <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="" ng-click="">
                             <i class="glyphicon glyphicon-step-backward noMargin"></i>
                         </button>
@@ -326,9 +326,9 @@
                         <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="" ng-click="">
                             <i class="glyphicon glyphicon-step-forward noMargin"></i>
                         </button>
-                        <button class="btn" title="Save" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                        <button class="btn" title="Cancel" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow" ng-click="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button type="button" class="btn btn-primary center-block" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                        <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow" ng-click="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
                     </div>
                     
                 </div>
