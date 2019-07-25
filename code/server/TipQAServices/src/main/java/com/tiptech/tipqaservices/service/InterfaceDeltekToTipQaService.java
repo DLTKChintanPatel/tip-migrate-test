@@ -1,4 +1,4 @@
-// LINT_TAG 9DBA6004E2D8D67B5F0D790EFA1DAB196EE893FF442C841A7B8BA93F8B78A92
+// LINT_TAG 7572CFE61403F35D47B17E695827C081A8640516F1D6565E58CC423CF3C1C992
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -273,7 +273,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             response = interfaceDeltekToTipQaDAO.processAgentVendor(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor interface to staging");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceDeltekToTipQaService.processAgentVendor Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processAgentVendor Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 
