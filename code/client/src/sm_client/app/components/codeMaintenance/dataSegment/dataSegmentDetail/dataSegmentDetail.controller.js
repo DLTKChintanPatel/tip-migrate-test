@@ -34,14 +34,14 @@ class DataSegmentDetailController extends DataSegmentController {
         this.methodDesc = '';
         super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-        this.loadData();
         this.redirectToState = $stateParams.redirectToState;
         let self = this;
         this.newRecord = false;
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
-        this.isTimeLapseRowInserting = false;
+        this.isTimeLapseRowInsertEditing = false;
         this.loadTimeLapseEventListGrid();
+        this.loadData();
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.segmentTypeList = self.dataSegmentService.getSegmentTypeList(self.vari[0]);
@@ -184,8 +184,13 @@ class DataSegmentDetailController extends DataSegmentController {
             //Convert String to JSON object
             if (this.segmentRecord.attributes) {
                 let lData = JSON.parse(this.segmentRecord.attributes);
-                for (var key in lData) {
-                    this.segmentRecord[key] = lData[key];
+                if(this.selectedElementType.id == 'timeLapseEvent'){
+                    this.loadTimeLapseGridData(lData);
+                }
+                else{
+                    for (var key in lData) {
+                        this.segmentRecord[key] = lData[key];
+                    }
                 }
             }
             this.segmentRecord.appliesToOperation = ((this.domain.currentSelectedDataSegment.appliesToOperation == true || this.domain.currentSelectedDataSegment.appliesToOperation == 'T') ? true : false);
@@ -259,7 +264,9 @@ class DataSegmentDetailController extends DataSegmentController {
         this.newRecord = true;
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
-        this.isTimeLapseRowInserting = false;
+        this.isTimeLapseRowInsertEditing = false;
+        this.domain.saveDataDisable = false;
+        this.timeLapseEventListData = [];
         this.domain.customDataCalcGridData = [];
         this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
     }
@@ -271,6 +278,7 @@ class DataSegmentDetailController extends DataSegmentController {
 
     cancelChanges() {
         this.domain.saveDataDisable = true;
+        this.selectedTimeLapseIndex = 0;
         this.loadData();
     }
 
@@ -409,6 +417,10 @@ class DataSegmentDetailController extends DataSegmentController {
                         this.$state.go(this.redirectToState);
                     }
                 }
+            });
+        } else if(this.selectedElementType.id == 'timeLapseEvent'){
+            this.saveTimeLapseGridChanges(true).done(() => {
+                this.insertTimeLapseRecord();
             });
         } else {
             this.continueCreateOrUpdateCustomElement();
@@ -583,6 +595,9 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
                     this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
                 }
+                // refresh timelapse grid lookup
+                this.loadTimeLapseEventListGrid();
+
                 this.domain.saveDataDisable = true;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
@@ -590,6 +605,109 @@ class DataSegmentDetailController extends DataSegmentController {
                 }
             }
         });
+    }
+
+    insertTimeLapseRecord(){
+        let newElement = {};
+        newElement.moduleName = "SN";
+        newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
+        newElement.loginId = this.userData.loginId;
+        newElement.elementType = this.selectedElementType.id;
+        newElement.label = this.segmentRecord.label;
+        newElement.isVisible = true;
+        newElement.canDelete = true;
+        newElement.mruCapable = this.segmentRecord.mruCapable;
+        newElement.appliesToOperation = ((this.segmentRecord.appliesToOperation == true || this.segmentRecord.appliesToOperation == 'T') ? 'T' : 'F');
+        newElement.appliesToAM = ((this.segmentRecord.appliesToAM == true || this.segmentRecord.appliesToAM == 'T') ? 'T' : 'F');
+        newElement.appliesToDM = ((this.segmentRecord.appliesToDM == true || this.segmentRecord.appliesToDM == 'T') ? 'T' : 'F');
+        newElement.appliesToGT = ((this.segmentRecord.appliesToGT == true || this.segmentRecord.appliesToGT == 'T') ? 'T' : 'F');
+        newElement.appliesToSN = ((this.segmentRecord.appliesToSN == true || this.segmentRecord.appliesToSN == 'T') ? 'T' : 'F');
+        newElement.appliesToCA = ((this.segmentRecord.appliesToCA == true || this.segmentRecord.appliesToCA == 'T') ? 'T' : 'F');
+        newElement.appliesToNC = ((this.segmentRecord.appliesToNC == true || this.segmentRecord.appliesToNC == 'T') ? 'T' : 'F');
+        newElement.appliesToCH = ((this.segmentRecord.appliesToCH == true || this.segmentRecord.appliesToCH == 'T') ? 'T' : 'F');
+        newElement.appliesToRI = ((this.segmentRecord.appliesToRI == true || this.segmentRecord.appliesToRI == 'T') ? 'T' : 'F');
+        newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
+        newElement.dataCaptureLevel = this.segmentRecord.dataCaptureLevel;
+        //Prepare data to send to server-- start
+        let params = angular.copy(newElement);
+        // insert grid rows as attribute-- start
+        let customAttributes = [];
+
+        if(!validateGridData(this)){
+            return;
+        }
+
+        var rows = this.timeLapseEventListData.sort((row1, row2) => {
+            return row1.id - row2.id;
+        });
+
+        var rowCounter = 0;
+        rows.forEach(row => {
+            let attribute = {};
+            attribute.rowId = rowCounter++;
+            attribute.elementsPk = row.elementsPk;
+            attribute.elementId = row.elementId;
+            attribute.warnMinutes = row.warnMinutes || null;
+            attribute.warnPriorToFailure = row.warnPriorToFailure ? true : false;
+            customAttributes.push(attribute);
+        });
+
+        params.attributes = JSON.stringify(customAttributes);
+        // insert grid rows as attribute-- end
+        params.businessUnit = this.userData.businessUnit;
+        //Prepare data to send to server-- end
+        this.dataSegmentService.createOrUpdateCustomElement(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningModal').modal('show');
+            } else {
+                if (data.element) {
+                    this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
+                    this.segmentRecord.dateModified = data.element.dateModified;
+                    this.segmentRecord.elementType = data.element.elementType;
+                    this.segmentRecord.whoModified = data.element.whoModified;
+                    this.segmentRecord.revision = data.element.revision;
+                    this.segmentRecord.attributes = data.element.attributes;
+                    this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                    let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
+                    this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
+                    this.domain.label = this.segmentRecord.label;
+                    if (this.newRecord) {
+                        this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];
+                        this.domain.originalGridData.push( this.domain.currentSelectedDataSegment );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
+                    }
+                    this.newRecord = false;
+                }
+                this.domain.saveDataDisable = true;
+                //Redirect to previsous state when needed
+                if (this.redirectToState) {
+                    this.$state.go(this.redirectToState);
+                }
+            }
+        });
+
+        function validateGridData(self){
+            var firstRow = self.timeLapseEventListData.find(r => r.id == 0);
+            var element = self.timeLapseRowLookUp.find(r => r.guiElementsPk == firstRow.elementsPk);
+            if (!firstRow || element.elementType != 'datetime') {
+                self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
+                angular.element('#warningModal').modal('show');
+                return false;
+            }
+            else if (self.timeLapseEventListData.length <= 1) {
+                self.warningMessage = self.vari[0].AT_LEAST_ONE_TIME_DURATION;
+                angular.element('#warningModal').modal('show');
+                return false;
+            }
+            else{
+                return true;
+            }
+        }
     }
 
     canChangeDataCaptureLevel() {
@@ -609,7 +727,8 @@ class DataSegmentDetailController extends DataSegmentController {
                                 this.selectedElementType.id == 'sectionHeader' ||
                                 this.selectedElementType.id == 'radiogroup' ||
                                 this.selectedElementType.id == 'spcDataEntry' ||
-                                this.selectedElementType.id == 'customDataCalculatoin');
+                                this.selectedElementType.id == 'customDataCalculatoin' ||
+                                this.selectedElementType.id == 'timeLapseEvent');
     }
 
     openAuditTrailModal() {
@@ -702,14 +821,14 @@ class DataSegmentDetailController extends DataSegmentController {
             "businessUnit":     this.userData.businessUnit,
             "dataCaptureLevel": ""
         };
-        this.dataSegmentDetailService.findCustomElement(params).then(data =>{
+        return this.dataSegmentDetailService.findCustomElement(params).then(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningModal").modal("show");
             } else {
                 if (data.customElements) {
                     this.timeLapseRowLookUp = data.customElements;
-                    this.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(this);
+                    this.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig();
                 }
             }
         });
@@ -728,51 +847,161 @@ class DataSegmentDetailController extends DataSegmentController {
             "mode":          'row',
             'allowUpdating': 'true'
         };
-        gridConfig.onInitNewRow = ( e ) => {
-            e.data.isFirstRow = this.isFirstTimeLapseRow;
-            e.data.id = this.isFirstTimeLapseRow ? 0 : this.nextTimeLapseId++;
-            this.isFirstTimeLapseRow = false;
+        gridConfig.sorting = {
+            "mode": "none"
         };
-        gridConfig.onRowInserting = ( e ) => {
-            if (e.data.label) {
-                let event = this.timeLapseRowLookUp.find(o => o.elementId === e.data.label);
-                e.data.elementId = e.data.label;
-                let eventAttributes = JSON.parse(event.attributes);
-                if (eventAttributes) {
-                    e.data.maxDuration = eventAttributes.maxDuration ? eventAttributes.maxDuration : null;
-                    e.data.minDuration = eventAttributes.minDuration ? eventAttributes.minDuration : null;
-                }
-            }
-            this.isTimeLapseRowUpdating = false;
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
         };
-        gridConfig.onEditorPreparing = function (e) {
+        gridConfig.allowColumnReordering = false;
+        gridConfig.onRowUpdating = (e) => {
+            this.isTimeLapseRowInsertEditing = false;
+            this.isTimeLapseNewRow = false;
+        };
+        gridConfig.onEditorPreparing =  (e) => {
             if (e.parentType === "dataRow" && e.dataField === "label") {
-                if (!e.row.inserted) {
-                    e.editorOptions.disabled = true;
-                }
+                e.editorOptions.readOnly = !this.isTimeLapseNewRow;
             }
-            if (e.parentType === "dataRow" && e.dataField === "warnPriorToFailure") {
-                if (e.row.data.isFirstRow || !e.row.data.maxDuration) {
-                    e.editorOptions.disabled = true;
-                }
+            else if (e.parentType === "dataRow" && e.dataField === "warnPriorToFailure") {
+                e.editorOptions.readOnly = e.row.data.isFirstRow || !e.row.data.maxDuration ? true : false;
+                var valueChangedSuper = e.editorOptions.onValueChanged;
+                e.editorOptions.onValueChanged =  (args) => {
+                    $log.info('onValueChanged', args);
+                    this.isTimeLapseRowInsertEditing = true;
+                    this.domain.saveDataDisable = false;
+                    valueChangedSuper(args);
+                };
             }
-            if (e.parentType === "dataRow" && e.dataField === "warnMinutes") {
-                e.editorOptions.disabled = e.row.data.isFirstRow;
+            else if (e.parentType === "dataRow" && e.dataField === "warnMinutes") {
+                e.editorOptions.readOnly = e.row.data.isFirstRow;
+                var valueChangedSuper = e.editorOptions.onValueChanged;
+                e.editorOptions.onValueChanged =  (args) => {
+                    $log.info('onValueChanged', args);
+                    this.isTimeLapseRowInsertEditing = true;
+                    this.domain.saveDataDisable = false;
+                    valueChangedSuper(args);
+                };
+            }
+        };
+        gridConfig.OnRowRemoved = (e) => {
+            this.domain.saveDataDisable = false;
+        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            // hiding the command column in row mode 
+            e.component.columnOption("command:edit", "visible", false);
+            this.selectTimeLapseGridDefaultIndex(e.component);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData.length > 0) {
+                this.selectedTimeLapseIndex = this.timeLapseEventListData.indexOf(e.selectedRowsData[0]);
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            if(e.rowIndex != this.selectedTimeLapseIndex){
+                e.cancel = true;
+                this.saveTimeLapseGridChanges().done(() => {
+                    this.selectedTimeLapseIndex = e.rowIndex;
+                    this.selectTimeLapseGridEditingIndex(e.component);
+                });
             }
         };
         gridConfig['height'] = 400;
         return gridConfig;
     }
 
+    saveTimeLapseGridChanges(){
+        var deferred = $.Deferred();
+        if(this.isTimeLapseRowInsertEditing){
+            this.validateCurrentTimeLapseGridChanges().done(() => {
+                var dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
+                dataGrid.saveEditData().done(() => {
+                    deferred.resolve();
+                });
+            })
+        }
+        else{
+            deferred.resolve();
+        }
+
+        return deferred.promise();
+    }
+
+    selectTimeLapseGridEditingIndex(dataGrid){
+        var index = this.selectedTimeLapseIndex;
+        if(index > -1){
+           dataGrid.selectRowsByIndexes(index);
+           dataGrid.editRow(index);
+        }
+    }
+
+    selectTimeLapseGridDefaultIndex(dataGrid){
+        if(this.timeLapseEventListData.length > 0) {
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && !this.selectedTimeLapseIndex) {
+                $log.info("Selecting First Row");
+                this.selectedTimeLapseIndex = 0;
+            } 
+            this.selectTimeLapseGridEditingIndex(dataGrid);
+        }
+    }
+
     addTimeLapseEvent() {
         $log.info("clickAddTimeLapseEvent");
-        this.isTimeLapseRowUpdating = true;
-        getGridInstance(this.timeLapseEventListGridConainer).addRow();
+        var self = this;
+        if(!this.isTimeLapseRowInsertEditing){
+            addNewRow();
+        }
+        else{
+            this.saveTimeLapseGridChanges().done(() => {
+                addNewRow();
+            });
+        }
+        
+        function addNewRow(){
+            var newRow = {
+                label: null,
+                isFirstRow: self.isFirstTimeLapseRow,
+                warnPriorToFailure: false,
+                warnMinutes: null,
+                minDuration: null,
+                maxDuration: null, 
+                elementsPk:  null,
+                elementId: null
+            };
+
+            newRow.id = self.isFirstTimeLapseRow ? 0 : self.nextTimeLapseId++;
+            self.timeLapseEventListData.push(newRow);
+            self.domain.saveDataDisable = false;
+            self.isTimeLapseRowInsertEditing  = true;
+            self.selectedTimeLapseIndex = self.timeLapseEventListData.length -1; 
+            self.isTimeLapseNewRow = true;
+            self.isFirstTimeLapseRow = false;
+        }
+    }
+
+    validateCurrentTimeLapseGridChanges(){
+        var deferred = $.Deferred();
+        var dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
+
+        var editRow = dataGrid.getVisibleRows()[this.selectedTimeLapseIndex];
+        if(editRow.data.label){
+                deferred.resolve();
+        }
+        else{
+            this.messageDialogBoxService.show(this.vari[0].SEGMENT_NAME_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                deferred.reject();
+            });
+        }
+
+        return deferred.promise();
     }
 
     canDeleteTimeLapseEvent() {
         let dataGrid = getGridInstance( this.timeLapseEventListGridConainer );
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys = dataGrid && dataGrid.getSelectedRowKeys();
         if ( !keys || keys.length == 0 ) {
             return false;
         }
@@ -782,12 +1011,13 @@ class DataSegmentDetailController extends DataSegmentController {
     deleteTimeLapseEvent() {
         $log.info("deleteTimeLapseEvent");
         let dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
-        let indices = dataGrid.getSelectedRowKeys().map(function(key) {
-            return dataGrid.getRowIndexByKey(key);
-        });
-        this.isFirstTimeLapseRow = dataGrid.getSelectedRowsData()[0].isFirstRow;
-        dataGrid.getSelectedRowsData()[0].isDeleted = true;
-        dataGrid.deleteRow(indices[0]);
+        if (dataGrid.getSelectedRowsData()[0].isFirstRow) {
+            this.isFirstTimeLapseRow = true;
+        }
+        this.timeLapseEventListData.splice(this.selectedTimeLapseIndex, 1);
+        this.isTimeLapseRowInsertEditing = false;
+        this.isTimeLapseNewRow = false;
+        this.domain.saveDataDisable = false;
     }
 
     readFromBarcode(barCodeString) {
@@ -807,6 +1037,54 @@ class DataSegmentDetailController extends DataSegmentController {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    loadTimeLapseGridData(list){
+        var self = this;
+        var elementKeyList = list.map((item) => {
+            return item.elementsPk;
+        });
+        var params = {
+            customElementPkList: elementKeyList,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.dataSegmentDetailService.getTimeLapseEventCustomElements(params).then(data => {
+            if(!this.newRecord){
+                loadData(data.elements);
+            }
+        });
+
+        function loadData(elementList){
+            var gridRows = [];
+            list.forEach(item => {
+                var row = {};
+                row.id = item.rowId;
+                row.elementsPk = item.elementsPk;
+                var segment = elementList.find(e => e.guiElementsPk == item.elementsPk);
+                row.label = item.elementsPk;
+                row.warnMinutes = item.warnMinutes;
+                row.warnPriorToFailure = item.warnPriorToFailure;
+                row.isFirstRow = row.id == 0;
+                if (segment && segment.attributes) {
+                    var attributes = JSON.parse(segment.attributes);
+                    if (attributes.maxDuration) {
+                        row.maxDuration = attributes.maxDuration;
+                    }
+                    if (attributes.minDuration) {
+                        row.minDuration = attributes.minDuration;
+                    }
+                }
+    
+                gridRows.push(row);
+            });
+
+            self.timeLapseEventListData = gridRows;
+            self.isFirstTimeLapseRow = false;
+            if(gridRows.length > 0){
+                self.nextTimeLapseId = gridRows[gridRows.length-1].id + 1;
             }
         }
     }

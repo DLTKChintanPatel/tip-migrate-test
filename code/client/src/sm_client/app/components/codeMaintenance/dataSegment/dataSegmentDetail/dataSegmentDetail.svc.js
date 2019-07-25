@@ -149,8 +149,22 @@ class dataSegmentDetailService {
                             "filter": options.data ? [ "elementType", "=", options.data.isFirstRow ? "datetime" : "timeControlled" ] : null
                         };
                     },
-                    "valueExpr":   "elementId",
+                    "valueExpr":   "guiElementsPk",
                     "displayExpr": "label"
+                }, 
+                "setCellValue": function(rowData, value){
+                    if(value){
+                        let event = timeLapseRowLookUp.find(o => o.guiElementsPk === value);
+                        rowData.elementsPk = value;
+                        rowData.elementId = event.elementId;
+                        rowData.warnPriorToFailure = false;
+                        let eventAttributes = JSON.parse(event.attributes);
+                        if (eventAttributes) {
+                            rowData.maxDuration = eventAttributes.maxDuration ? eventAttributes.maxDuration : null;
+                            rowData.minDuration = eventAttributes.minDuration ? eventAttributes.minDuration : null;
+                        }
+                    }
+                    this.defaultSetCellValue(rowData, value);
                 }
             },
             {
@@ -159,7 +173,7 @@ class dataSegmentDetailService {
                 "allowEditing":       false,
                 "caption":            lang.SEGMENT_TYPE,
                 "calculateCellValue": function (data) {
-                    let cellvalue = data.isFirstRow ? "Date & Time" : "Time Duration";
+                    let cellvalue = data.isFirstRow ? lang.DATE_AND_TIME : lang.TIME_CONTROLLED; //"Date & Time" : "Time Duration";
                     return cellvalue;
                 }
             },
@@ -195,6 +209,13 @@ class dataSegmentDetailService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'elementsPk',
+                "dataType":  'number',
+                "caption":   lang.ID,
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'elementId',
                 "dataType":  'number',
                 "caption":   lang.ID,
@@ -211,6 +232,10 @@ class dataSegmentDetailService {
             }
         ];
         return columns;
+    }
+
+    getTimeLapseEventCustomElements(params){
+        return this.dataService.getCustomElementsByPkList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

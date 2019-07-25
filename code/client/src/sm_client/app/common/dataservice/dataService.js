@@ -7803,6 +7803,10 @@ class DataService {
         return this.doPut('ip/saveIpNumCustomDataCalcHist', params);
     }
 
+    getCustomElementsByPkList(params){
+        return this.doPut('dataCapture/getCustomElementsByPkList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
