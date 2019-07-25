@@ -1,4 +1,4 @@
-// LINT_TAG 7D0CFC1D2F6A2CEFD8A841C680042F9BC27DD25C7E03C2C40DA8ABD8F3436C47
+// LINT_TAG 309B5027D0F9945FF28B432E03A03E7FE6C58AE230934BD15C1909283537D057
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,11 @@ public class ProjectDAO extends BaseDAO {
        Boolean response = true;
        
         try(Session session = sessionFactory.openSession()) {
-            session.save(project);
+            if (isNewRecord) {
+                session.save(project);
+            } else {
+                session.update(project);
+            }
         } catch (Exception e) {
             response = false;
             throw e;
