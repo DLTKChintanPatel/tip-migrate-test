@@ -124,7 +124,8 @@
                             <div class="row">
                                 <div class="col-xs-12">
                                     <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()" name="none" autocomplete="off"/>
-                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact1', 'generalTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact1, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact1', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -133,7 +134,8 @@
                             <div class="row">
                                 <div class="col-xs-12">
                                     <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()" name="none" autocomplete="off"/>
-                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact2', 'generalTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact2, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact2', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -628,7 +630,7 @@
                         <div class="row">
                             <div class="col-xs-12">
                                 <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off"/>
-                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"  ng-click="vm.openLoginIdFindForm('ratingAlertUser', 'reportingTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"  ng-click="vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>

@@ -54,7 +54,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
 
             this.setIsStatusViewOnly(true);
-            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
+            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
         }
 
         //Check if fromState is Ui configuration state, if it is, load data without data
@@ -115,6 +115,13 @@ class AuditIdentificationController extends AuditProcessController {
 
         $scope.$on('AM_REASSIGN', () => {
             self.reassignAmPrompt();
+        });
+
+        $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
+            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
+            self.domain.setAuditIdentificationParams(self.amTypeDomain.currentSelectedRecord);
+            self.setIsStatusViewOnly(true);
+            self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
         });
 
         var displayAdminPane = false;
@@ -337,7 +344,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateIsAmSchedulingDisabled () {
         this.isAmSchedulingDisabled = true;
-        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T' && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
+        if (!this.userData.restrictSupplier && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T' && (this.domain.isAuditReadOnly == false) && this.auditIdentificationData.amRecord.auditStatus == "W" ) {
             this.isAmSchedulingDisabled = false;
         }
     }
@@ -435,10 +442,14 @@ class AuditIdentificationController extends AuditProcessController {
 
     saveConfiguration() {
         //Get auditType eigther from audit record or domain
-        let auditType = this.auditIdentificationData.amRecord ? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
-        let auditTypeRev = this.auditIdentificationData.auditTypeRev ? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
-        this.updateRecordsToElementsRelation();
-        this.saveUILayout(auditType, auditTypeRev);
+        this.updateSaveAmType().then(success =>{
+            if (success) {
+                let auditType = this.auditIdentificationData.amRecord ? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
+                let auditTypeRev = this.auditIdentificationData.auditTypeRev ? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
+                this.updateRecordsToElementsRelation();
+                this.saveUILayout(auditType, auditTypeRev);
+            }
+        });
     }
 
     setFieldReadOnlyStatus() {
@@ -726,7 +737,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "elementType":             "date",
                 "displayLabelID":          "DATE_AUDIT_DUE",
                 "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus() || this.domain.getAmPwadmin().alwCreateSchedAudit != 'T',
+                "isReadOnly":              this.setFieldReadOnlyStatus() || !this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwCreateSchedAudit != 'T',
                 "dataSourceName":          "auditIdentificationData.amRecord",
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "scheduledDate",

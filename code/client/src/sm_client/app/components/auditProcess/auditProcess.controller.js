@@ -1059,6 +1059,46 @@ class AuditProcessController extends ComponentController {
         }
     }
 
+    updateSaveAmType() {
+        const params = {
+            "amType":         this.amTypeDomain.currentSelectedRecord,
+            "isDeleting":     false,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.amTypeDomain.memoText,
+            "memoTextEdited": this.amTypeDomain.memoTextEdited
+        };
+
+        return this.dataService.updateSaveAmTypeRecord(params)
+            .then(data => {
+                if (data.data.message) {
+                    // if (data.data.message === 'USE_AM_TYPE_HISTORY') {
+                    //     this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
+                    //     angular.element( '#amTypeYesNoParentWarningModal' ).modal( 'show' );
+                    // } else {
+                    this.warningMessage = this.vari[0][data.data.message] || data.data.message;
+                    angular.element('#warningMess').modal('show');
+                    // }
+                    return false;
+                } else {
+                    if (this.amTypeDomain.newRecord) {
+                        this.amTypeDomain.amTypeGridData = this.amTypeDomain.amTypeGridData.filter(row => row.amTypePk > 0);
+                        this.amTypeDomain.amTypeGridData.push(data.data.amType);
+                        this.amTypeDomain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                        this.amTypeDomain.currentRecordIndex = this.amTypeDomain.amTypeGridData.length - 1;
+                        this.amTypeDomain.currentSelectedRecord = data.data.amType;
+                    } else {
+                        this.amTypeDomain.amTypeGridData[this.amTypeDomain.currentRecordIndex] = data.data.amType;
+                        this.amTypeDomain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                        this.amTypeDomain.currentSelectedRecord = data.data.amType;
+                    }
+                    this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+                    this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
+                    this.amTypeDomain.clearFlags();
+                    return true;
+                }
+            });
+    }
+
     canClickDone() {
         if (this.domain.stateToReturn) {
             return true;
