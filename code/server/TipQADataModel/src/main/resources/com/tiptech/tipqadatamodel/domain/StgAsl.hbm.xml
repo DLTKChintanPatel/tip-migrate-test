@@ -23,6 +23,9 @@
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER" not-null="true"/>
         </property>
+        <property name="status" type="string">
+            <column length="20" name="STATUS"/>
+        </property>
         <!--common-->
         <!--transactionType-->
         <property name="transactionType" type="string">

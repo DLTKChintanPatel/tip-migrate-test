@@ -1,4 +1,4 @@
-// LINT_TAG 4DB304D7C0F7F1EBC0FB8E2511CC7A54636EEC5E2885EB90D519473F09A8366F
+// LINT_TAG 91874659C60480A2FA5DF10ED7B939F46A5AA833875E1F96C371FC25C53374D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     private InterfaceOracleToTipQaDAO interfaceOracleToTipQaDAO;
 
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        interfaceOracleToTipQaDAO.getOracleEBSConnection();
+        interfaceOracleToTipQaDAO.getEBSConnection();
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType());
@@ -228,7 +228,8 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
             response = interfaceOracleToTipQaDAO.processAgentItemMaster(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface to staging");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

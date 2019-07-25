@@ -1,4 +1,4 @@
-// LINT_TAG E23C7BFBF928E5E677147D2EA663D4971BDB3B73FBE7EAD0B2FC80C0805D7791
+// LINT_TAG 61FE0133965AA915CBFF5ED643265945E041789BD1ECF87DF9898734808EBFE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -218,7 +219,7 @@ public class CustomerDAO {
         cr.add(Restrictions.eq("RStatus", req.getRStatus()));
 
         if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
-            if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains(" ")) {
+            if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
                 detachedCr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
             } else {
                 detachedCr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
@@ -226,7 +227,7 @@ public class CustomerDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
-            if (req.getCustomerName().contains("%") || req.getCustomerName().contains(" ")) {
+            if (req.getCustomerName().contains("%") || req.getCustomerName().contains("_")) {
                 detachedCr.add(Restrictions.like("customerName2", req.getCustomerName()));
             } else {
                 detachedCr.add(Restrictions.eq("customerName2", req.getCustomerName()));
@@ -421,6 +422,53 @@ public class CustomerDAO {
         }
         
         return res;
+    }
+    
+    public GCustomerParts getCustomerPartRel(String customerNumber, String partNumber, String bu) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCustomerPartRel(session, customerNumber, partNumber, bu);
+    }
+    
+    public GCustomerParts getCustomerPartRel(Session session, String customerNumber, String partNumber, String bu) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerParts> criteria = builder.createQuery(GCustomerParts.class);
+        Root<GCustomerParts> root = criteria.from(GCustomerParts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("customerNumber"), customerNumber));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("businessUnit"), bu));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GCustomerParts> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        return list.get(0);
+    }
+    
+    
+    public GCustomerParts getCustomerPartRel(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCustomerPartRel(session, pk);
+    }
+    
+    public GCustomerParts getCustomerPartRel(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerParts> criteria = builder.createQuery(GCustomerParts.class);
+        Root<GCustomerParts> root = criteria.from(GCustomerParts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("GCustomerPartsPk"), pk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GCustomerParts> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        return list.get(0);
     }
 
     public List<GCustomerParts> getCustomerPartNumRel(String customerNumber, String bu) {

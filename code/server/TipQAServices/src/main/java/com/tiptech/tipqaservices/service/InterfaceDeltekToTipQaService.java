@@ -1,4 +1,4 @@
-// LINT_TAG 1E28A0922B04B113C1449AB25AB288AD60712915E41842880807F6831D1587D
+// LINT_TAG 2B7B2A9AC1610A625AE1487D6FEEE1C600957E4144AB04DC24BA0338AC9F70F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
 
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        interfaceDeltekToTipQaDAO.getDeltekEBSConnection();
+        interfaceDeltekToTipQaDAO.getEBSConnection();
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                 request.getMrpType(), request.getAgentType());
@@ -67,13 +67,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 break;
             }
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to ORACLE host database. Trying To Reconnect");
+                    "Can not Connect to host database. Trying To Reconnect");
             Thread.sleep(5000);
             reConnectTry++;
         }
         if(!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to ORACLE host database. Tried 3 times");
+                    "Cant not Connect to host database. Tried 3 times");
             return  false;
         }
 
@@ -224,7 +224,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             response = interfaceDeltekToTipQaDAO.processAgentItemMaster(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface to staging");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 
@@ -272,7 +273,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             response = interfaceDeltekToTipQaDAO.processAgentVendor(agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor interface to staging");
         } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceDeltekToTipQaService.processAgentVendor Exception: " + e.getMessage());
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processAgentVendor Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG F1B53EEF23DDFCBE422801284F9416AC61EC9EA59420112CB2EA360E5811B73E
+// LINT_TAG A1815612AF66914E5AEFCAF6711DE112CCBCE4ED3855BBF2A798B7FCA5D81447
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -32,12 +32,14 @@ public class IpPwadmin  extends DomainBase {
      private String allowEditClsInspCrit;
      private String allowConfigCreate;
      private String allowInspectReverse;
+     private String allowIpCriteriaImport;
+     private String allowIpResultsImport;
 
     public IpPwadmin() {
         super();                
     }
 
-    public void update(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse) {
+    public void update(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse, String allowIpCriteriaImport, String allowIpResultsImport) {
        this.ipPwadminPk = ipPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -60,6 +62,8 @@ public class IpPwadmin  extends DomainBase {
        this.allowEditClsInspCrit = allowEditClsInspCrit;
        this.allowConfigCreate = allowConfigCreate;
        this.allowInspectReverse = allowInspectReverse;
+       this.allowIpCriteriaImport = allowIpCriteriaImport;
+       this.allowIpResultsImport = allowIpResultsImport;
     }
    
     public long getIpPwadminPk() {
@@ -217,9 +221,25 @@ public class IpPwadmin  extends DomainBase {
         this.allowInspectReverse = allowInspectReverse;
     }
 
+    public String getAllowIpCriteriaImport() {
+        return allowIpCriteriaImport;
+    }
+
+    public void setAllowIpCriteriaImport(String allowIpCriteriaImport) {
+        this.allowIpCriteriaImport = allowIpCriteriaImport;
+    }
+
+    public String getAllowIpResultsImport() {
+        return allowIpResultsImport;
+    }
+
+    public void setAllowIpResultsImport(String allowIpResultsImport) {
+        this.allowIpResultsImport = allowIpResultsImport;
+    }
+
     @Override
     public String toString() {
-        return "IpPwadmin{" + "ipPwadminPk=" + ipPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", useTemplates=" + useTemplates + ", insertCriteria=" + insertCriteria + ", allowEditKeyData=" + allowEditKeyData + ", allowOffline=" + allowOffline + ", allowUnlockOffline=" + allowUnlockOffline + ", allowConfigUpdate=" + allowConfigUpdate + ", allowViewEditInspections=" + allowViewEditInspections + ", allowEditInspectBy=" + allowEditInspectBy + ", allowCompleteInspection=" + allowCompleteInspection + ", allowUncheckFaiComplete=" + allowUncheckFaiComplete + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowEditClsInspCrit=" + allowEditClsInspCrit + ", allowConfigCreate=" + allowConfigCreate + ", allowInspectReverse=" + allowInspectReverse + '}';
+        return "IpPwadmin{" + "ipPwadminPk=" + ipPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", useTemplates=" + useTemplates + ", insertCriteria=" + insertCriteria + ", allowEditKeyData=" + allowEditKeyData + ", allowOffline=" + allowOffline + ", allowUnlockOffline=" + allowUnlockOffline + ", allowConfigUpdate=" + allowConfigUpdate + ", allowViewEditInspections=" + allowViewEditInspections + ", allowEditInspectBy=" + allowEditInspectBy + ", allowCompleteInspection=" + allowCompleteInspection + ", allowUncheckFaiComplete=" + allowUncheckFaiComplete + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowEditClsInspCrit=" + allowEditClsInspCrit + ", allowConfigCreate=" + allowConfigCreate + ", allowInspectReverse=" + allowInspectReverse + ", allowIpCriteriaImport=" + allowIpCriteriaImport + ", allowIpResultsImport=" + allowIpResultsImport + '}';
     }
 
 

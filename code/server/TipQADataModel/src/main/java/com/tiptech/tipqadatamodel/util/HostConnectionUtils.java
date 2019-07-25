@@ -1,4 +1,4 @@
-// LINT_TAG 67EE3C081DF928453252476443F3D7B31CAC619BCB6C487A8445D9A99C05C385
+// LINT_TAG 6047A198C830C2C9AABA95A231FCFB7B5ECF5FBA9FC4AB51F8A50D4AEFD03594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,11 +65,11 @@ public final class HostConnectionUtils {
                     String dialect = null;
                     String driverClass = null;
 
-                    if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                    if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
                         dialect = "org.hibernate.dialect.OracleDialect";
                         driverClass = "oracle.jdbc.driver.OracleDriver";
-                    } else if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-                        dialect = "org.hibernate.dialect.SQLServerDialect";//todo add support for deltek with oracle
+                    } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+                        dialect = "org.hibernate.dialect.SQLServerDialect";
                         driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
                     }
                     prop.setProperty("dialect", dialect);

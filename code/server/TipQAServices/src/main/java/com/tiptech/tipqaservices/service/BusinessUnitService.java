@@ -1,4 +1,4 @@
-// LINT_TAG 882D8265F3C2F022BED1B6FC0634642A3442C43914689BD49B8FB2E899D7F380
+// LINT_TAG 425FDA35E3AB34E3F40292E49B6F782207E56D02217471527732AC4970B8EDE4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,8 +138,14 @@ public class BusinessUnitService {
     }
     
     /* If current BU is MBU and Security Group Param "Allow user to Query Local Business Unit data from the Master Business Unit" being enabled then return MBU as well as all CBU or only MBU. If current BU is CBU then return CBU and its MBU*/
+    @Transactional
     public List<String> getChildrenOrParentBusinessUnits(String businessUnit) {
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        return getChildrenOrParentBusinessUnits(session, businessUnit);
+    }
+        
+    public List<String> getChildrenOrParentBusinessUnits(Session session, String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
         List<String> businessUnitList = new ArrayList<>();
         
         if (gBusinessUnit != null) {
@@ -147,7 +153,7 @@ public class BusinessUnitService {
             if (gBusinessUnit.getParentBu() != null) {
                 if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
-                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
                         for (GBusinessUnit bu : childBusinessUnits) {
                             businessUnitList.add(bu.getBusinessUnit());
                         }
@@ -745,6 +751,7 @@ public class BusinessUnitService {
         ipSetup.setLockoutZCritInspLevel("T");
         ipSetup.setReqNewCritReadyAppr("F");
         ipSetup.setSkipactive("F");
+        ipSetup.setEnableIpCriteriaImport("F");
     }
 
 }

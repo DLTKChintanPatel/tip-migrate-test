@@ -1,4 +1,4 @@
-// LINT_TAG 5163DAA9CF18719E359587BFDEBA2F7A148FDAA8828E4DBAB6FCCDC5CF8354EE
+// LINT_TAG B6BF8B830E82ACC4E21AD57CD21D4F9E7FCC5D1B291FEB3B2D55FE70330B8122
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.sql.SQLException;
-import java.text.ParseException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -72,7 +71,8 @@ public class TipQaAgentScheduleExecutor implements Runnable {
             if (!StringHelper.isNullorEmpty(serverName)) {
                 agents = interfaceDAO.getAgentsInfoByServer(
                         EnumTypes.MRP_TYPE.ORACLE,
-                        serverName
+                        serverName,
+                        null
                 );
             }
 

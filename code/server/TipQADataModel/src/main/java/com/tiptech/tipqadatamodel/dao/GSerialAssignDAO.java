@@ -1,4 +1,4 @@
-// LINT_TAG D59C60D85215F136E80D86FA3F7D961448593A0CB83265C2EFAB024476B95A43
+// LINT_TAG 586D23D8C6076FBB19478AAE6B242C713B290076A72612E2BD12208976A719C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,10 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -162,12 +166,21 @@ public class GSerialAssignDAO {
         return response;
     }
 
-    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String businessUnit){
+    public List<GSerialAssign> getGSerialAssignRecords(String workOrder, String busUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSerialAssign.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        List<GSerialAssign> records = (List<GSerialAssign>) cr.list();
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSerialAssign> criteria = builder.createQuery(GSerialAssign.class);
+        Root<GSerialAssign> root = criteria.from(GSerialAssign.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GSerialAssign> records = session.createQuery(criteria).getResultList();
+
         gSerialAssignSort(records);
         
         return records;
@@ -284,33 +297,122 @@ public class GSerialAssignDAO {
 
         return transHistory;
     }
-
+    
     public boolean checkForDuplicateSerials(List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        
+        return checkForDuplicateSerials(session, serialNums, snUniqueOrSnPn, partNumber, businessUnit);
+    }
+
+    public boolean checkForDuplicateSerials(Session session, List<String> serialNums, String snUniqueOrSnPn, String partNumber, String businessUnit){
         StringBuilder sql = new StringBuilder(2048);
+        int ssize = serialNums.size();
         boolean includePart = (!isNullorEmpty(snUniqueOrSnPn) && "P".equals(snUniqueOrSnPn));
-        sql.append("SELECT SERIALNUM " +
-                    " FROM G_SERIAL_ASSIGN " +
-                    " WHERE SERIALNUM = :serialNum " +
-                    " AND (BUSINESS_UNIT = :businessUnit) ");
+        
+        sql.append("SELECT SERIALNUM \n");
+        sql.append("FROM G_SERIAL_ASSIGN \n");
+        
+        if(ssize > 1000) {
+            sql.append("WHERE SERIALNUM = :serialNum \n");
+        } else {
+            sql.append("WHERE SERIALNUM IN ( :serialNum ) \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         if (includePart) {
             sql.append(" AND PART_NUMBER = :partNumber ");
         }
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         if (includePart) {
             query.setParameter("partNumber", partNumber);
         }
         
-        for (String serialNum: serialNums) {
-            query.setParameter("serialNum", serialNum);
-            List<String> queryResult = query.list();
-            if (queryResult.size() > 0) {
-                return true;
+        if(ssize > 1000) {
+            for (String serialNum: serialNums) {
+                query.setParameter("serialNum", serialNum);
+                List<String> queryResult = query.list();
+                if (queryResult.size() > 0) {
+                    return true;
+                }
             }
+        } else {
+            query.setParameterList("serialNum", serialNums);
+            List<String> queryResult = query.list();
+                if (queryResult.size() > 0) {
+                    return true;
+                }
         }
 
+        return false;
+    }
+    
+    public boolean checkForDuplicateCustSerials(List<String> serialNums, String typeUnique, String partNumber, List<String> buList){
+        Session session = sessionFactory.getCurrentSession();
+        return checkForDuplicateCustSerials(session, serialNums, typeUnique, partNumber, buList);
+    }
+    
+    public boolean checkForDuplicateCustSerials(Session session, List<String> serialNums, String typeUnique, String partNumber, List<String> buList){
+        StringBuilder sql = new StringBuilder(2048);
+        int ssize = serialNums.size();
+        
+        NativeQuery query = null;
+        
+        switch (typeUnique) {
+            case "P": // part/serial number
+                sql.append("SELECT CUST_SERIAL_NUMBER \n");
+                sql.append("FROM G_SERIAL_ASSIGN \n");
+                sql.append("WHERE G_SERIAL_ASSIGN.BUSINESS_UNIT IN ( :buList ) \n");
+                sql.append("AND G_SERIAL_ASSIGN.PART_NUMBER = :partNum \n");
+                if (ssize > 1000) {
+                    sql.append("AND G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER = :serialNum ");
+                } else {
+                    sql.append("AND G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER IN ( :serialNum ) ");
+                }
+                
+                logger.debug(sql.toString());
+                query = session.createNativeQuery(sql.toString());
+                query.setParameter("partNum", partNumber);
+                break;
+            case "F":
+                sql.append("SELECT CUST_SERIAL_NUMBER \n");
+                sql.append("FROM G_SERIAL_ASSIGN \n");
+                sql.append("INNER JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_SERIAL_ASSIGN.PART_NUMBER \n");
+                sql.append("  AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+                sql.append("WHERE G_SERIAL_ASSIGN.BUSINESS_UNIT IN ( :buList ) \n");
+                sql.append("AND G_ITEM_MASTER.PART_FAMILY = :partFam \n");
+                if (ssize > 1000) {
+                    sql.append("AND G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER = :serialNum ");
+                } else {
+                    sql.append("AND G_SERIAL_ASSIGN.CUST_SERIAL_NUMBER IN ( :serialNum ) ");
+                }
+                
+                logger.debug(sql.toString());
+                query = session.createNativeQuery(sql.toString());
+                query.setParameter("partFam", partNumber);
+                break;
+            default:
+                return false;
+        }
+        
+        query.setParameterList("buList", buList);
+        
+        if(ssize > 1000) {
+            for (String serialNum: serialNums) {
+                query.setParameter("serialNum", serialNum);
+                List<String> queryResult = query.list();
+                if (queryResult.size() > 0) {
+                    return true;
+                }
+            }
+        } else {
+            query.setParameterList("serialNum", serialNums);
+            List<String> queryResult = query.list();
+                if (queryResult.size() > 0) {
+                    return true;
+                }
+        }
+        
         return false;
     }
     
@@ -333,25 +435,15 @@ public class GSerialAssignDAO {
     }
     
     public void updateGSerialAssign(GSerialAssign gSerialAssign) throws Exception  {  
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try{
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+        Session session = sessionFactory.getCurrentSession();
+        updateGSerialAssign(session, gSerialAssign);
+    }
+    
+    public void updateGSerialAssign(Session session, GSerialAssign gSerialAssign) throws Exception  {  
             GSerialAssignAudit gSerialAssignAudit = new GSerialAssignAudit();
             BeanUtils.copyProperties(gSerialAssign, gSerialAssignAudit);
             session.saveOrUpdate(gSerialAssign);
             session.save(gSerialAssignAudit);
-            tx.commit();
-            session.close();
-        }catch(Exception e){
-            if(tx != null){
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            session.close();
-        }
     }
     
     public void deleteGSerialAssign(GSerialAssign gSerialAssign) throws Exception  {  

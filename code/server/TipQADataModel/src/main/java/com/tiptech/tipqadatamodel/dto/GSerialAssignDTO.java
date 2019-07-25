@@ -1,3 +1,4 @@
+// LINT_TAG 414B9E57072EC64FED70F183B9866FEDA1209400CAAE3BE32DD6EC6DF52A4621
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,7 @@ import java.util.Date;
  * @author rjw
  */
 public class GSerialAssignDTO {
+    private long gSerialAssignPk;
     private String serialNum;
     private String partNumber;
     private String partRevision;
@@ -49,7 +51,17 @@ public class GSerialAssignDTO {
     private Long custSnMtsn;
     private Long custSnAttachmentGrp;
     private String isCustSnAttachmentRevised;
-    private String isCustSnTextRevised;    
+    private String isCustSnTextRevised;  
+    
+    public GSerialAssignDTO() {}
+
+    public long getgSerialAssignPk() {
+        return gSerialAssignPk;
+    }
+
+    public void setgSerialAssignPk(long gSerialAssignPk) {
+        this.gSerialAssignPk = gSerialAssignPk;
+    }
 
     public String getSerialNum() {
         return serialNum;

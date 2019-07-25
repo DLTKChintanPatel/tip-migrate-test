@@ -1,4 +1,4 @@
-// LINT_TAG 605E28B0CD888B5E04DE3334A77E01E2DFC85012C419AA2D92074E979A0A01A1
+// LINT_TAG FBAB0368AAD6FA18C74D26256003BE3E21EFA19D632316A40A18519094B98C38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,6 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -87,7 +86,7 @@ import org.hibernate.query.NativeQuery;
  */
 @Repository(value = "InterfaceOracleToTipQaDAO")
 @Transactional
-public class InterfaceOracleToTipQaDAO {
+public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaDAO.class);
     
@@ -187,15 +186,8 @@ public class InterfaceOracleToTipQaDAO {
 
 
     @PostConstruct
-    public void getOracleEBSConnection() throws SQLException {
-
-        List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfilesByMrp(MRP_TYPE.ORACLE);
-
-        for (InterfaceProfileToBuDTO interfaceProfile : interfaceProfiles) {
-            if (!HostConnectionUtils.generateConnectionFactories(interfaceProfile)) {
-                logger.error("Error generating connection factory for " + interfaceProfile.getSchemaName());
-            }
-        }
+    public void getEBSConnection() throws Exception {
+        super.getEBSConnection(MRP_TYPE.ORACLE);
     }
 
     public Boolean isViewPresent(SessionFactory sessionFactoryORA, String viewName) {
@@ -234,8 +226,8 @@ public class InterfaceOracleToTipQaDAO {
         SQLQuery q;
 
         try {
-            getOracleEBSConnection();
-        } catch (SQLException e) {
+            getEBSConnection();
+        } catch (Exception e) {
         }
 //        if (isNull(sessionFactoryORA)) {
 //            s = sessionFactoryORA.getCurrentSession();
@@ -643,7 +635,6 @@ public class InterfaceOracleToTipQaDAO {
                         stgItemMaster.setPrvntWoCloseIncompConfig("F");
                         stgItemMaster.setPrvntWoCloseDeviceConfig("F");
                         stgItemMaster.setPrvntWoCloseRoutedQty("F");
-                        stgItemMaster.setTraceByShelfLife("F");
                         stgItemMaster.setTimeControlledItem("F");
                         stgItemMaster.setSoftwareRequired("F");
                         stgItemMaster.setHazmatControlled("F");
@@ -3661,7 +3652,7 @@ public class InterfaceOracleToTipQaDAO {
             viewName = "TIPQA_INTERNAL_RECEIVER_V";
         } else {
             tableName = "RECEIVER" ;
-            viewName = "TIPQA_RECEIVER_V";
+            viewName = "F";
         }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();

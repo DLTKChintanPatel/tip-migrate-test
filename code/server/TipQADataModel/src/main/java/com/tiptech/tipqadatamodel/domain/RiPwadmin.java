@@ -1,4 +1,4 @@
-// LINT_TAG 8B9D57D97B087748E0C15FB1AD7D265EFDCF9FDEBA15702764A3EF67F4694A8
+// LINT_TAG 81DBBB728896FCE379975E5F2F5B75DAE7AA9A5F0F9E2B43C34D9B30FAD73F2E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -35,12 +35,14 @@ public class RiPwadmin  extends DomainBase {
      private String allowConfigUpdate;
      private String allowCheckFaiRecComplete;
      private String allowConfigCreate;
+     private String allowRiCriteriaImport;
+     private String allowRiResultsImport;
 
     public RiPwadmin() {
         super();
     }
 
-    public void update(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate) {
+    public void update(long riPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String recordSourceInsp, String editClosedQty, String editClosedSerial, String businessUnit, String alwInspReverse, String allowRtv, String allowScrap, String editQtysOnMaint, String allowEditKeyData, String insertCriteria, String allowMassUpdateMaster, String allowAddRemoveClause, String useTemplates, String allowDestroy, String allowReprocessAutomation, String allowNcr, String allowViewEditInspections, String allowConfigUpdate, String allowCheckFaiRecComplete, String allowConfigCreate, String allowRiCriteriaImport, String allowRiResultsImport) {
         this.riPwadminPk = riPwadminPk;
         this.securityGroup = securityGroup;
         this.modSpecificHlp = modSpecificHlp;
@@ -66,6 +68,8 @@ public class RiPwadmin  extends DomainBase {
         this.allowConfigUpdate = allowConfigUpdate;
         this.allowCheckFaiRecComplete = allowCheckFaiRecComplete;
         this.allowConfigCreate = allowConfigCreate;
+        this.allowRiCriteriaImport = allowRiCriteriaImport;
+        this.allowRiResultsImport = allowRiResultsImport;
     }
 
     public long getRiPwadminPk() {
@@ -244,14 +248,26 @@ public class RiPwadmin  extends DomainBase {
         this.allowConfigCreate = allowConfigCreate;
     }
 
-    @Override
-    public String toString() {
-        return "RiPwadmin{" + "riPwadminPk=" + riPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", recordSourceInsp=" + recordSourceInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", alwInspReverse=" + alwInspReverse + ", allowRtv=" + allowRtv + ", allowScrap=" + allowScrap + ", editQtysOnMaint=" + editQtysOnMaint + ", allowEditKeyData=" + allowEditKeyData + ", insertCriteria=" + insertCriteria + ", allowMassUpdateMaster=" + allowMassUpdateMaster + ", allowAddRemoveClause=" + allowAddRemoveClause + ", useTemplates=" + useTemplates + ", allowDestroy=" + allowDestroy + ", allowReprocessAutomation=" + allowReprocessAutomation + ", allowNcr=" + allowNcr + ", allowViewEditInspections=" + allowViewEditInspections + ", allowConfigUpdate=" + allowConfigUpdate + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowConfigCreate=" + allowConfigCreate + '}';
+    public String getAllowRiCriteriaImport() {
+        return allowRiCriteriaImport;
     }
 
+    public void setAllowRiCriteriaImport(String allowRiCriteriaImport) {
+        this.allowRiCriteriaImport = allowRiCriteriaImport;
+    }
 
+    public String getAllowRiResultsImport() {
+        return allowRiResultsImport;
+    }
 
+    public void setAllowRiResultsImport(String allowRiResultsImport) {
+        this.allowRiResultsImport = allowRiResultsImport;
+    }
 
+    @Override
+    public String toString() {
+        return "RiPwadmin{" + "riPwadminPk=" + riPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", recordSourceInsp=" + recordSourceInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", alwInspReverse=" + alwInspReverse + ", allowRtv=" + allowRtv + ", allowScrap=" + allowScrap + ", editQtysOnMaint=" + editQtysOnMaint + ", allowEditKeyData=" + allowEditKeyData + ", insertCriteria=" + insertCriteria + ", allowMassUpdateMaster=" + allowMassUpdateMaster + ", allowAddRemoveClause=" + allowAddRemoveClause + ", useTemplates=" + useTemplates + ", allowDestroy=" + allowDestroy + ", allowReprocessAutomation=" + allowReprocessAutomation + ", allowNcr=" + allowNcr + ", allowViewEditInspections=" + allowViewEditInspections + ", allowConfigUpdate=" + allowConfigUpdate + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowConfigCreate=" + allowConfigCreate + ", allowRiCriteriaImport=" + allowRiCriteriaImport + ", allowRiResultsImport=" + allowRiResultsImport + '}';
+    }
 }
 
 

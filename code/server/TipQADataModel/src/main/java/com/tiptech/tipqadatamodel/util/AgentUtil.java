@@ -6,17 +6,23 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import org.hibernate.SQLQuery;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 
 import static java.lang.Integer.parseInt;
 import static java.lang.Long.parseLong;
+import static java.util.Objects.isNull;
 
 /**
  * @author muntasir
  */
 public class AgentUtil {
+
+    private static String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
+
     /**
      * @param lastRunTime Last time it was run or null
      * @param scheduleType             schedule type
@@ -108,5 +114,14 @@ public class AgentUtil {
         nextStartTime = new Date(nextStartTimeStamp);
 
         return nextStartTime;
+    }
+
+    public static Date setLastRanQueryParam(SQLQuery query, Date lastRan) {
+        if (!isNull(lastRan)) {
+            query.setParameter("lastRan", lastRan);
+        } else {
+            lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+        }
+        return lastRan;
     }
 }
