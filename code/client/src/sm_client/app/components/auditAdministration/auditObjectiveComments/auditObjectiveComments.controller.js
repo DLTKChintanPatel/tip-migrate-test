@@ -100,7 +100,7 @@ class AuditObjectiveCommentsController extends ComponentController {
     createNewComment() {
         this.domain.currentAOCRecord = {};
         this.domain.currentAOCRecord.whoModified = this.userData.loginId;
-        this.domain.currentAOCRecord.dateModified = new Date();
+        // this.domain.currentAOCRecord.dateModified = new Date();
         this.domain.currentAOCRecord.businessUnit = this.userData.businessUnit;
         this.domain.currentAOCRecord.memoText = "";
         this.domain.setNotCurBU(this.domain.currentAOCRecord, this.userData.businessUnit);
