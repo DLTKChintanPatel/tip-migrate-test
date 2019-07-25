@@ -1189,9 +1189,11 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
-        String masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
+        String masterItemOrganization = null;
+        if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
+            masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
+        }
         List<AgentLogDTO> logs = new ArrayList<>();
-
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
 

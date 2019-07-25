@@ -25,7 +25,7 @@
     <property name="partDesc2" type="string">
       <column name="PART_DESC2" length="240"/>
     </property>
-    <property name="partStdCost" type="long">
+    <property name="partStdCost" type="big_decimal">
       <column name="PART_STD_COST" precision="15" scale="4"/>
     </property>
     <property name="classCode" type="string">
@@ -223,7 +223,6 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
-
   </class>
 </hibernate-mapping>
 

@@ -635,7 +635,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgItemMaster.setPrvntWoCloseIncompConfig("F");
                         stgItemMaster.setPrvntWoCloseDeviceConfig("F");
                         stgItemMaster.setPrvntWoCloseRoutedQty("F");
-                        stgItemMaster.setTraceByShelfLife("F");
                         stgItemMaster.setTimeControlledItem("F");
                         stgItemMaster.setSoftwareRequired("F");
                         stgItemMaster.setHazmatControlled("F");
@@ -3653,7 +3652,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewName = "TIPQA_INTERNAL_RECEIVER_V";
         } else {
             tableName = "RECEIVER" ;
-            viewName = "TIPQA_RECEIVER_V";
+            viewName = "F";
         }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();
