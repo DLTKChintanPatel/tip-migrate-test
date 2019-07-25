@@ -3436,6 +3436,13 @@ class AppController extends ComponentController {
                                     "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
                                 },
                                 {
+                                    "name":         lang.LOGGED_IN_USERS,
+                                    "url":          "app.accesscontrol.loggedinusers.loggedinuserslist",
+                                    /*TODO: Add menuAccessMap*/
+                                    "isVisible":    true,
+                                    "accessType":   "V"
+                                },
+                                {
                                     "name":       lang.TRANSACTION_LOG,
                                     "url":        "app.accesscontrol.transactionlog.transactionlogquery",
                                     "isVisible":  this.userData.consolidatedSecurityGroup.allowAccessSupplierAudit == "T",
