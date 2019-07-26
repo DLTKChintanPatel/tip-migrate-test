@@ -1,4 +1,4 @@
-// LINT_TAG A3098869EB049052B8E2464CA4D6559F6415BDB54B8FCB2E61266A12F2BBBB27
+// LINT_TAG EC9496DF16E8818CB767FFC4497F8BF8D91FA54049E4C8E3EBFBDDB5CADC5A4F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -337,7 +337,7 @@ class AuditListController extends AuditProcessController {
 
         let addon;
         if (self.auditListGridData && self.auditListGridData[0] && self.auditListGridData[0].additionalFields) {
-            addon = self.ncListGridData[0].additionalFields;
+            addon = self.auditListGridData[0].additionalFields;
         }
         if (!addon) {
             addon = [];
