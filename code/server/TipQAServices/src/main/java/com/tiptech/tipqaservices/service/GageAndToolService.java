@@ -1,4 +1,4 @@
-// LINT_TAG ADD1649136E52F777CFB3072A4A294ED33D6CF0C9AFF095424FDADD424E8636C
+// LINT_TAG E1DA9552437368BE0DFF7FE9EDC6AE47D865D5F9C57729776092A05AEE455271
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2642,6 +2642,10 @@ public class GageAndToolService {
         //generate toolCriteria a num results - on init find criteria else check for newly created
         if(req.isIsInit()){
             calRecord = generateGtCalRecord(gtMaster, req.getProcessInit());
+            if(isNull(calRecord)){
+                response.setMessage("NO_CRITERIA_ON_FILE");
+                return response;
+            }
         } else {
             if(!isNull(req.getToolCriteria())){
                 //updateToolCriteria(gtMaster, req.getToolCriteria());
@@ -2772,11 +2776,16 @@ public class GageAndToolService {
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
             
+            List<GtCriteriaDTO> calList = initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
+            if(calList.size() <= 0){
+                gtCalRecord = null;
+                return gtCalRecord;
+            }
+            
             //update GtMaster.CalStatus
             gtMaster.setCalStatus("S");
             gtProcessDAO.saveOrUpdate(gtMaster);
             
-            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
         }
         
         return gtCalRecord;
@@ -2936,11 +2945,13 @@ public class GageAndToolService {
             criteriaList = removeDuplicates(criteriaList);
         } else {
             GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
-            GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
-            copyProperties( dflt, gtCriteriaDTO );
-            gtCriteriaDTO.setCritType("D");
-            gtCriteriaDTO.setCritCodeOrder(0L);
-            criteriaList.add(gtCriteriaDTO);
+            if(!isNull(dflt)){
+                GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                copyProperties( dflt, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("D");
+                gtCriteriaDTO.setCritCodeOrder(0L);
+                criteriaList.add(gtCriteriaDTO);
+            }
         }
         
         if(!isPreviewCrit){
