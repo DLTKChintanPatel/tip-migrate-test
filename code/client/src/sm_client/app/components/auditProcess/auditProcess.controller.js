@@ -1,4 +1,4 @@
-// LINT_TAG 7A80D85AB9ABF409579D8B53EA4BF88FCC1327A79E01314D0971BB549204AE39
+// LINT_TAG 56B559947754AC2C5D2C9FE13C738F879795FE9AD0A68E0C2FEC1811B60D4E19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStat
 
 class AuditProcessController extends ComponentController {
     constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, auditprocessdomain);
         this.domain = auditprocessdomain;
         this.auditProcessService = auditprocessservice;
         this.amTypeListGridContainer = 'amTypeListGridContainer';
@@ -110,7 +110,7 @@ class AuditProcessController extends ComponentController {
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
                 if (!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()) {
                     if (params.alwDelStatWa == "T" && selectedRow.auditStatus == "W") {
-                        disableDelete = true;
+                        disableDelete = false;
                     }
                     if (params.alwDelStatAll == "T") {
                         disableDelete = false;
@@ -501,7 +501,11 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name != 'app.auditprocess.auditidentification') {
             return canView;
         }
-        if (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
+        if (
+            (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' 
+            && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 
+            && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
         }
         return canView;
@@ -592,7 +596,7 @@ class AuditProcessController extends ComponentController {
         if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
             if (this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null) {
                 if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
-                    if (this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S") {
+                    if (this.domain.getSelectedListRow().auditStatus == "C" ) { //|| this.domain.getSelectedListRow().auditStatus == "S"
                         canView = true;
                     }
                 }
