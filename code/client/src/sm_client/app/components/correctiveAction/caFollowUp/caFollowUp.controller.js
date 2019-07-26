@@ -1,4 +1,4 @@
-// LINT_TAG D262522C89698ADD882E1DBCDD46D65CA22CABB0FEC5D29B30901A88DDFD9FFF
+// LINT_TAG 9594092AF55E6ED708525F8C4009E35917E87B96DDDBD35E3F76BEC2680C2DB9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -652,9 +652,11 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     enableDisableFields () {
-        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
-        this.setElementState( "caFlwActionDue", "F", "O", this.caType.forceDateActionDue );
-        this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F" );
+        if (this.caType) {
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
+            this.setElementState( "caFlwActionDue", "F", "O", this.caType.forceDateActionDue );
+            this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F" );
+        }
     }
 
     /**Show task plan button if one or more ca line item has task planning enabled*/

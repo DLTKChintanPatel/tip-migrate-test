@@ -1,4 +1,4 @@
-// LINT_TAG 5022599C0A7138D03C6A9F000A8A4D5DF7C5D274FA95E15A301678BB09A4EA3F
+// LINT_TAG 18986BCA26FEBF3358DC2076558BE8715F420BEBA2F21AB7F5C28D3254494EC
 
 'use strict';
 import $log from 'hlog';
@@ -697,7 +697,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     forcedProcessCode () {
-        if ( this.caData.caTypes.forceProcessDis && this.lookUpUIElementById ) {
+        if ( this.caData.caTypes && this.caData.caTypes.forceProcessDis && this.lookUpUIElementById ) {
             this.lookUpUIElementById.processCode.isReadOnly = true;
             this.caLineItem.processCode = this.caData.caTypes.forceProcessDis;
         }
@@ -752,20 +752,21 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     enableDisableFields () {
         let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+        if (caType) {
+            caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
 
-        caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
-
-        this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
-        this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
-        this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
-        this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
-        this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
-        this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
-        if ( caType.containment === 'T' ) {
-            this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
-        }
-        if ( caType.useRiskAssessment === 'T' ) {
-            this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+            this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
+            this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
+            this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
+            this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
+            this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
+            this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
+            if ( caType.containment === 'T' ) {
+                this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
+            }
+            if ( caType.useRiskAssessment === 'T' ) {
+                this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+            }
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", "F", "O", "F" );

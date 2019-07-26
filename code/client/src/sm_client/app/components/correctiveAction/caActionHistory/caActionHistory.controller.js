@@ -1,4 +1,4 @@
-// LINT_TAG AB79C62590994D972CA49C39FAC69724F8C237976BB4DA8525B0ACE42DBEB52C
+// LINT_TAG B777CA4349F5E6CC5D0E900E9BF2E2DD1BEFE4D12C00E5949320FC9E393DAD13
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -96,7 +96,7 @@ class CaActionHistoryController extends CorrectiveActionController {
                 }
             } );
         } else {
-            log.info("loadData no row");
+            $log.info("loadData no row");
             this.caActionHistoryData = [];
         }
     }

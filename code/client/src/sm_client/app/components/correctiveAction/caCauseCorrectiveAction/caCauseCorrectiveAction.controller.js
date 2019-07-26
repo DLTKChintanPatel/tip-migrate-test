@@ -1,4 +1,4 @@
-// LINT_TAG 971BEB643453896418CF1F16B3BE78C39DF779CF2C25881D2962A40C8743749F
+// LINT_TAG 1F059FD8AA85B2C1F4FE808ECFB8FC0C74EFFA830979811429C43EF29176A368
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -821,20 +821,22 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     enableDisableFields () {
-        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
-        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
-        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
+        if (this.caType) {
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
 
-        this.setElementState( "detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
-        this.setElementState( "causeCode", "F", "O", "T" );
-        this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
-        this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
-        this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
-        let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
-        this.setElementState( "humanFactorCategory", lockThis, this.caType.validateHumanFactorCategory, "F" );
-        this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F" );
-        this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F" );
-        this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F" );
+            this.setElementState( "detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
+            this.setElementState( "causeCode", "F", "O", "T" );
+            this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
+            this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
+            this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
+            let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
+            this.setElementState( "humanFactorCategory", lockThis, this.caType.validateHumanFactorCategory, "F" );
+            this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F" );
+            this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F" );
+            this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F" );
+        }
         this.setElementState( "actionDueDate", "F", "O", "F" );
     }
 

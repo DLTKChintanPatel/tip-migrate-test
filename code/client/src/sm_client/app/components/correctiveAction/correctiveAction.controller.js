@@ -1899,7 +1899,7 @@ class CorrectiveActionController extends ComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         let dataToSave = this.createCustomElementDataDto();
-        if (this.domain.getCaRecord().casn) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
