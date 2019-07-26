@@ -1215,7 +1215,11 @@ class AuditIdentificationController extends AuditProcessController {
         $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier || this.isRecordLocked || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C") ) {
+        if (this.userData.restrictSupplier || this.isRecordLocked 
+            || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") 
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) 
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
         } else if (!this.userData.restrictSupplier) {
             // this.setScreenEdit
