@@ -1,4 +1,4 @@
-// LINT_TAG AB79C62590994D972CA49C39FAC69724F8C237976BB4DA8525B0ACE42DBEB52C
+// LINT_TAG 2689F429A3562AEA0A7F95529BADA395A14F7DDC821F73D6BD4C772EC6F04807
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -169,6 +169,32 @@ class CaActionHistoryController extends CorrectiveActionController {
                 }, 0);
             });
         }
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {
+                    super.unlockCa( this.domain.selectedListRow.casn );
+                    this.domain.setCaReturnState(null);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if ( this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {
+                    super.unlockCa(this.domain.selectedListRow.casn, true);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

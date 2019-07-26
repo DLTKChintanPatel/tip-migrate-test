@@ -1,4 +1,4 @@
-// LINT_TAG 8FB02F8DEF0E6AE054680138450D2CF73545DBE804EE756182C81FAE94F81E4A
+// LINT_TAG 9FEBF846CCA21CBCDFA9C1CECDA316B1AB492755C6B339E6EBFDE104E8476AD5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -135,6 +135,31 @@ class NcActionHistoryController extends NonconformanceController {
                 }, 0);
             });
         }
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.ncsn ) {
+                    super.unlockNc(this.domain.selectedListRow.ncsn, true);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if ( this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0 ) {
+                    super.unlockNc(this.domain.selectedListRow.ncsn, true);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
