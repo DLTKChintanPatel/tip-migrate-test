@@ -1,4 +1,4 @@
-// LINT_TAG C735068580A8EEFD79B6DA51E76084E1C6E0C7A2DFD9FD59957CD3354A6AD3E5
+// LINT_TAG 908356011CA4A6D435AED84800CDD4D3234AAFF803937FB3A718FE62E446149B
 /**
  * Base controller class
  */
@@ -35,7 +35,6 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
-
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             console.log("STATECHANGE", fromState.name, toState.name);
@@ -45,6 +44,17 @@ class ComponentController {
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
+
+        // $scope.$on('$viewContentLoaded', function() {
+        //     if (self.domain && self.userData) {
+        //         if (!self.domain.businessUnit || (self.domain.businessUnit && self.domain.businessUnit != self.userData.businessUnit)) {
+        //             self.domain.businessUnit = self.userData.businessUnit;
+        //             console.log("BEFORE", self.domain);
+        //             self.domain.constructor();
+        //             console.log("AFTER", self.domain);
+        //         }
+        //     }
+        // });
 
         //sets warning message
         $scope.$on('SET_WARNING_MESS', function (event, data) {

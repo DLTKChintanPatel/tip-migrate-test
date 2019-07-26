@@ -2,14 +2,13 @@
 'use strict';
 import $log from 'hlog';
 
-class SampleMethodToSampleSizeQueryService
-{
+class SampleMethodToSampleSizeQueryService {
     constructor (dataService) {
         this.dataService = dataService;
     }
 
-    getSampleMethodListForCodeMaintenance(params) {
-        return this.dataService.getSampleMethodListForCodeMaintenance(params).then(result => result.data);
+    getFullSampleMethodListForCodeMaintenance(params) {
+        return this.dataService.getFullSampleMethodListForCodeMaintenance(params).then(result => result.data);
     }
 
     static factory (dataService) {
@@ -17,7 +16,6 @@ class SampleMethodToSampleSizeQueryService
     }
 }
 
-SampleMethodToSampleSizeQueryService.factory.$inject = ['dataService'];
+SampleMethodToSampleSizeQueryService.factory.$inject = [ 'dataService' ];
 export default SampleMethodToSampleSizeQueryService;
 
-			

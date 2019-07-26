@@ -7563,6 +7563,10 @@ class DataService {
         return this.doPut("interface/processAgentToTipQa", params);
     }
 
+    getFullSampleMethodListForCodeMaintenance(params) {
+        return this.doPut('cm/getFullSampleMethodList', params);
+    }
+
     detectNewUserLogin() {
         let firstLoginUser =  window.localStorage.getItem('loginId');
 
