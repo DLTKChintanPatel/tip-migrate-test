@@ -1,4 +1,4 @@
-// LINT_TAG A9F00AFA213ADDF8D85BA07880185BEC49E2CBD85C121778EFC4F733C3D730D5
+// LINT_TAG FC36583F9ACFB22F339641437DEF368F2D073EF03986B73B289F7691F5B63965
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -384,7 +384,6 @@ class CorrectiveActionController extends ComponentController {
             .then( data => {
                 if ( data.caResults && (!data.message || data.messageType === 'INFO' )) {
                     this.updateDomainData( data, scope );
-                    this.lockCa( data.caResults.casn );
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );
