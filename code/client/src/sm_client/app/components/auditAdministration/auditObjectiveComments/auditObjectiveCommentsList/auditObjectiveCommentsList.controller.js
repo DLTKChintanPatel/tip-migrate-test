@@ -14,14 +14,15 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         this.auditObjectiveCommentsListService = auditObjectiveCommentsListService;
 
         this.aocListGridConfig = this.getGridConfig();
+        this.domain.aocListGridData = this.domain.aocListGridData || [];
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.aocListGridData,
-            paginate: false
+            "store":    this.domain.aocListGridData,
+            "paginate": false
         });
         this.gridcanedit = false;
 
-        var self = this
+        var self = this;
 
         $scope.$on('AOC_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -43,10 +44,10 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 500
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -56,13 +57,13 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if (filter) {
-                self.domain.currentAOCRecord = {}
+                self.domain.currentAOCRecord = {};
             }
             if (!self.isEmpty(self.domain.currentAOCRecord)) {
                 self.changeSelectedRow();
             } else {
                 e.component.selectRowsByIndexes(0);
-                self.domain.setCurrentAOC(e.component.getSelectedRowsData()[0], self.userData.businessUnit)
+                self.domain.setCurrentAOC(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
             }
             self.mapSource.filter(filter ? filter : null);
             self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -76,20 +77,19 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
                         self.domain.aocMapList = items;
                     });
             }
-
-        }
+        };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.setCurrentAOC(e.selectedRowsData[0], self.userData.businessUnit);
             self.changeSelectedRow();
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             self.domain.currentRecordIndex = e.rowIndex;
             if (gridDoubleClick(e)) {
                 this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform', {}, { "reload": 'app.auditobjectivecomments.auditobjectivecommentsform' });
             }
-        }
+        };
         return gridConfig;
     }
 
@@ -125,14 +125,18 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.aocListGridData = data.objectiveComments;
+                self.domain.aocListGridData = data.objectiveComments || [];
                 if (self.domain.aocListGridData && self.domain.aocListGridData.length) {
                     self.domain.currentRecordIndex = 0;
                     self.domain.setCurrentAOC(self.domain.aocListGridData[self.domain.currentRecordIndex]);
                 } else {
                     self.domain.currentRecordIndex = -1;
-                    self.domain.clearCurrent()
+                    self.domain.clearCurrent();
                 }
+                this.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.aocListGridData,
+                    "paginate": false
+                });
                 if (data.maxExceeded) {
                     let warningMessage = self.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -145,7 +149,6 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         this.domain.activeQuery = true;
         this.domain.descQuery = '';
     }
-
 }
 
 export default AuditObjectiveCommentsListController;

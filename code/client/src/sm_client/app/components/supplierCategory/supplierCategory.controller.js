@@ -1,4 +1,4 @@
-// LINT_TAG CFCE41A09ADB4018D3497E223B1FC08DA6829FBF923C16115C5B7812BA79FACC
+// LINT_TAG 8CFC9BF018934BC2C5FAFDB31BE2FA4844BDC618FD92F246A12A638C80A7E880
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1489,6 +1489,11 @@ class SupplierCategoryController extends ComponentController {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this, false);
+            angular.element('#loginIdQuery').on('hide.bs.modal', () => {
+                angular.element('#' + this.selectedTab).trigger('click');
+                angular.element('#loginIdQuery').on('hide.bs.modal', () => {
+                });
+            });
         }, 0);
     }
 
@@ -1498,7 +1503,7 @@ class SupplierCategoryController extends ComponentController {
             this[this.loginIdFindFromData] = selectedRowsData[0].loginId;
         }
 
-        $('#' + this.selectedTab).trigger('click');
+        angular.element('#' + this.selectedTab).trigger('click');
     }
 }
 

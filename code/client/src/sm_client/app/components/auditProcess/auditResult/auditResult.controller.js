@@ -42,7 +42,7 @@ class AuditResultController extends AuditProcessController {
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
-            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
+            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
         }
 
         var self = this;
@@ -151,7 +151,7 @@ class AuditResultController extends AuditProcessController {
             this.offlineStatus(this.params);
             this.loadCriteria(this.params);
         } else {
-            this.loadUILayout(this.params.auditTypeCode, this.params.auditTypeRev);
+            this.loadUILayout(this.params.auditTypeCode, this.params.typeRev);
         }
         this.selRowKey = null;
         this.selRowData = null;
@@ -197,6 +197,12 @@ class AuditResultController extends AuditProcessController {
 
         $scope.$on('AM_OFFLINE_AUDIT', () => {
             self.offlineAudit();
+        });
+
+        $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
+            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
+            self.uiDataSource = self.amTypeDomain.currentSelectedRecord;
+            self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
         });
 
         var displayAdminPane = false;
@@ -810,10 +816,14 @@ class AuditResultController extends AuditProcessController {
     }
 
     saveConfiguration() {
-        let auditType = this.uiDataSource.auditType ? this.uiDataSource.auditType : this.params.auditTypeCode;
-        let auditTypeRev = this.uiDataSource.auditTypeRev ? this.uiDataSource.auditTypeRev : this.params.auditTypeRev;
-        this.updateRecordsToElementsRelation();
-        this.saveUILayout(auditType, auditTypeRev);
+        this.updateSaveAmType().then(success =>{
+            if (success) {
+                let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
+                let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
+                this.updateRecordsToElementsRelation();
+                this.saveUILayout(auditType, auditTypeRev);
+            }
+        });
     }
 
     displayErrorMessage(message) {
@@ -824,7 +834,7 @@ class AuditResultController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ((this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "V") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I") || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)) {
+        if ((this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "V") || !this.auditCriteriaAndDetails || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I") || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)) {
             this.setScreenViewOnly();
         }
     }
