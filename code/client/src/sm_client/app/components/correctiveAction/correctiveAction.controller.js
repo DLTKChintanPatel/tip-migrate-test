@@ -1,4 +1,4 @@
-// LINT_TAG A9F00AFA213ADDF8D85BA07880185BEC49E2CBD85C121778EFC4F733C3D730D5
+// LINT_TAG F45BB4ED9D77A59EF66A25F28A0FF9B8E3545E395EF9EC5F9EFDBFA1EC804C08
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, correctiveactiondomain);
         this.domain = correctiveactiondomain;
         this.Scope = $scope.vm;
         this.timeout = $timeout;

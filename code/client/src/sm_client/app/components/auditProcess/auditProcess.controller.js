@@ -1,4 +1,4 @@
-// LINT_TAG 7A80D85AB9ABF409579D8B53EA4BF88FCC1327A79E01314D0971BB549204AE39
+// LINT_TAG 56B559947754AC2C5D2C9FE13C738F879795FE9AD0A68E0C2FEC1811B60D4E19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStat
 
 class AuditProcessController extends ComponentController {
     constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, auditprocessdomain);
         this.domain = auditprocessdomain;
         this.auditProcessService = auditprocessservice;
         this.amTypeListGridContainer = 'amTypeListGridContainer';

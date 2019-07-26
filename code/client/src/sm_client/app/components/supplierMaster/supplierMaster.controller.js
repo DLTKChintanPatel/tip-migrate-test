@@ -1,11 +1,11 @@
-// LINT_TAG 8CBAAEEAA20ADEDF778D0E724309B1B4188FC85178E1A13A59E2CFBBE34742FB
+// LINT_TAG B833F06A99053A2E3C32F12CB7B73BA0CF361F858281D79E08B61B355A46CC25
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class SupplierMasterController extends ComponentController {
     constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, suppliermasterdomain);
         this.domain = suppliermasterdomain;
         //    this.domain.smRecords.smResults = {};
         // this.$stateParams = $stateParams;
