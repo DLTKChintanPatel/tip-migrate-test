@@ -1,10 +1,10 @@
-// LINT_TAG 8DA9B19FF4B0EE2D5C208C54A9E3647700A853AE88BBEA9FA36910070F715CDC
+// LINT_TAG C2CEFFF43103D6CA5FA83F548C3C2FB0CE6640629EF875DC25AC02FF29ED778F
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
-import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,15 +39,15 @@ public class ItemMasterController {
     }
     
     @RequestMapping(value = "itemMaster/getPartFamilies", method = RequestMethod.PUT)
-    public @ResponseBody StringListResponseDTO getPartFamilies(@RequestBody BusinessUnitOnlyRequestDTO req) {
-        StringListResponseDTO response = null;
+    public @ResponseBody FindPartNumberResponseDTO getPartFamilies(@RequestBody FindPartNumberRequestDTO req) {
+        FindPartNumberResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                return itemMasterService.getPartFamilies( req );
+                response =  itemMasterService.getPartFamilies( req );
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new StringListResponseDTO();
+            response = new FindPartNumberResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
