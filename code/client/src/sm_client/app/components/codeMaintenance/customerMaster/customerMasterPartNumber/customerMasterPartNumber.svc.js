@@ -1,4 +1,4 @@
-// LINT_TAG 9A156BC588A68161BB2831B893CB2FC513A80C333AF35EBE93283856B691E098
+// LINT_TAG DD988DD20BA6DF810503DDF13CA8F36F55D76C8977988C9F606A6751DF53C541
 'use strict';
 
 class customerMasterPartNumberService {
@@ -8,6 +8,10 @@ class customerMasterPartNumberService {
 
     getItemMaster(params) {
         return this.dataService.getItemMaster(params).then(result => result.data);
+    }
+
+    getValidateSerialPattern(request) {
+        return this.dataService.getValidateSerialPattern(request).then(result => result.data);
     }
 
     saveUpdateCustomerPartRel(params) {

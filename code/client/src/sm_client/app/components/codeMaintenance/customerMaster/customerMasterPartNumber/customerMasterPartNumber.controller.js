@@ -1,4 +1,4 @@
-// LINT_TAG 7C78135142D15B691453C6159915BCEFB55D9893CD5F16C65CFFC70B13E9A745
+// LINT_TAG D049EBD98275878CC8AA494096309F76F3CDA4C62932F41F97C9ADF26E998691
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -99,6 +99,31 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.timeout(() => {
             this.scope.$apply();
         }, 0);
+        if (!this.dispData.ro) {
+            if (!this.curPart || this.curPart.partNumber != this.dispData.partNumber) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "partNumber":   this.dispData.partNumber
+                };
+                let promise = this.getPart(params);
+                promise.then( data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            // after OK actions
+                            $( '#custPartNum' ).focus();
+                        });
+                    } else if (!data.itemMaster) {
+                        let message = this.vari[0].INVALID_PN;
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            // after OK actions
+                            $( '#custPartNum' ).focus();
+                        });
+                    } else {
+                        this.curPart = data.itemMaster;
+                    }
+                });
+            }
+        }
     }
 
     setScreenData() {
@@ -124,8 +149,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             let promise = this.getPart(params);
             promise.then( data => {
                 if (data.message) {
-                    let message = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
                         $( '#custPartNum' ).focus();
                     });
@@ -153,19 +177,27 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     }
 
     checkPartFamily() {
-        if (this.dispData.partFamily) {
+        $log.info("curFamily: ", this.curFamily);
+        if (this.dispData.partFamily && (!this.curFamily || this.curFamily.partFamily != this.dispData.partFamily) ) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   this.dispData.partFamily
             };
-            let promise = getPart(params);
+            let promise = this.getPart(params);
             promise.then( data => {
+                $log.info("checkPartFamily: ", data);
                 if (data.message) {
-                    let message = this.vari[0].ENTER_VALID_PART_FAMILY;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
                         $( '#partFam' ).focus();
                     });
+                } else if (!data.itemMaster) {
+                    this.messageDialogBoxService.show("ENTER_VALID_PART_FAMILY", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        // after OK actions
+                        $( '#partFam' ).focus();
+                    });
+                } else {
+                    this.curFamily = data.itemMaster;
                 }
             });
         }
@@ -181,11 +213,14 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.dispData.customerNumber = this.domain.currentSelectedRecord.customerNumber;
         this.dispData.customerName = this.domain.currentSelectedRecord.customerName;
         this.dispData.autoAssignSerial = 'F';
-        this.dispData.autoGenSerialNumber = 'F';
+        this.dispData.autoGenSerialNumber = 'O';
+        this.dispData.serialNumberUniqueness = 'P';
         this.dispData.gCustomerPartsPk = 0;
         this.dataEdited = false;
         this.dispData.ro = (this.accessType != 'E');
-        angular.element('#custPartSerialForm').modal('show');
+        setTimeout(() => {
+            angular.element('#custPartSerialForm').modal('show');
+        }, 0);
     }
 
     savePartNumberRel() {
@@ -254,87 +289,184 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
             });
             return;
         }
-        if (this.dispData.autoGenSerialNumber != 'O' && !(this.dispData.partFamily || this.dispData.startingSerialNumber)) {
-            let warningMessage = this.vari[0].ENTER_START_CUST_SN;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                $( '#startSer' ).focus();
-            });
-            return;
-        }
-        if (this.dispData.autoGenSerialNumber != 'O' && !(this.dispData.partFamily || this.dispData.patternNumber)) {
-            let warningMessage = this.vari[0].ENTER_SN_FORMAT;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                $( '#patFormat' ).focus();
-            });
-            return;
-        }
-        if ( !this.dispData.partFamily && this.userData.businessUnitObj.activateSnSpecialChars == "T" && this.curPart.allowSnSpecialChars != 'T' ) {
-            // check against forbidden characters
-            let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
-            if ( regExp.test( this.dispData.patternNumber ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
-                let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                    $( '#patFormat' ).focus();
-                });
-                return;
-            }
-            if ( regExp.test( this.dispData.startingSerialNumber ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
-                let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+        if (this.dispData.autoGenSerialNumber != 'O') {
+            if (!(this.dispData.partFamily || this.dispData.startingSerialNumber)) {
+                let warningMessage = this.vari[0].ENTER_START_CUST_SN;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     $( '#startSer' ).focus();
                 });
                 return;
             }
-            if ( this.dispData.endingSerialNumber && regExp.test( this.dispData.endingSerialNumber ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
-                let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                    // after OK actions
-                    $( '#endSer' ).focus();
+            if (!(this.dispData.partFamily || this.dispData.patternNumber)) {
+                let warningMessage = this.vari[0].ENTER_SN_FORMAT;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    $( '#patFormat' ).focus();
                 });
                 return;
             }
-            if ( this.dispData.lastSerialNumberUsed && regExp.test( this.dispData.lastSerialNumberUsed ) ) {
-                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
-                let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                    // after OK actions
-                    $( '#lastSer' ).focus();
-                });
-                return;
-            }
-        }
-
-        // part family check
-        if (this.dispData.partFamily) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.dispData.partFamily
-            };
-            let promise = getPart(params);
-            promise.then( data => {
-                if (data.message) {
-                    let message = this.vari[0].ENTER_VALID_PART_FAMILY;
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        // after OK actions
-                        $( '#partFam' ).focus();
-                    });
+            if (this.dispData.partFamily) {
+                if (this.curFamily && this.curFamily.partFamily == this.dispData.partFamily) {
+                    this.doSave();
                 } else {
-                    // valid -> save
-                    this.savePartNumberRel();
-                    angular.element('#custPartSerialForm').modal('hide');
+                    let params = {
+                        "businessUnit": this.userData.businessUnit,
+                        "partNumber":   this.dispData.partFamily
+                    };
+                    let promise = this.getPart(params);
+                    promise.then( data => {
+                        if (data.message) {
+                            let message = this.vari[0].ENTER_VALID_PART_FAMILY;
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                // after OK actions
+                                $( '#partFam' ).focus();
+                            });
+                        } else {
+                            // valid -> save
+                            this.curFamily = data.itemMaster;
+                            this.doSave();
+                        }
+                    });
                 }
-            });
-        } else {
-            this.savePartNumberRel();
-            angular.element('#custPartSerialForm').modal('hide');
+            } else {
+                // not part family, do other validations
+                if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && this.curPart.allowSnSpecialChars != 'T' ) {
+                    // check against forbidden characters
+                    $log.info("special characters: ", this.userData.businessUnitObj.specialCharacters);
+                    let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
+                    if ( regExp.test( this.dispData.patternNumber ) ) {
+                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            $( '#patFormat' ).focus();
+                        });
+                        return;
+                    }
+                    if ( regExp.test( this.dispData.startingSerialNumber ) ) {
+                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            $( '#startSer' ).focus();
+                        });
+                        return;
+                    }
+                    if ( this.dispData.endingSerialNumber && regExp.test( this.dispData.endingSerialNumber ) ) {
+                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            // after OK actions
+                            $( '#endSer' ).focus();
+                        });
+                        return;
+                    }
+                    if ( this.dispData.lastSerialNumberUsed && regExp.test( this.dispData.lastSerialNumberUsed ) ) {
+                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            // after OK actions
+                            $( '#lastSer' ).focus();
+                        });
+                        return;
+                    }
+                } // end of special char check
+                let promarr = [];
+                if (this.dispData.patternNumber) {
+                    // start ser
+                    let params1 = {
+                        "startingSerial": this.dispData.startingSerialNumber,
+                        "serialPattern":  this.dispData.patternNumber
+                    };
+                    let p1 = this.customerMasterPartNumberService.getValidateSerialPattern(params1).then(data =>{
+                        if (data.message) {
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            p1.reject();
+                        } else if (data.messageText) {
+                            this.messageDialogBoxService.show(data.messageText, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                $( '#startSer' ).focus();
+                            });
+                            p1.reject();
+                        }
+                    });
+                    promarr.push(p1);
+
+                    // end ser
+                    if (this.dispData.endingSerialNumber) {
+                        let params2 = {
+                            "startingSerial": this.dispData.endingSerialNumber,
+                            "serialPattern":  this.dispData.patternNumber
+                        };
+                        let p2 = this.customerMasterPartNumberService.getValidateSerialPattern(params2).then(data =>{
+                            if (data.message) {
+                                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                p2.reject();
+                            } else if (data.messageText) {
+                                this.messageDialogBoxService.show(data.messageText, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                    $( '#endSer' ).focus();
+                                });
+                                p2.reject();
+                            }
+                        });
+                        promarr.push(p2);
+                    }
+
+                    // last ser
+                    if (this.dispData.lastSerialNumberUsed) {
+                        let params3 = {
+                            "startingSerial": this.dispData.lastSerialNumberUsed,
+                            "serialPattern":  this.dispData.patternNumber
+                        };
+                        let p3 = this.customerMasterPartNumberService.getValidateSerialPattern(params3).then(data =>{
+                            if (data.message) {
+                                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                p3.reject();
+                            } else if (data.messageText) {
+                                this.messageDialogBoxService.show(data.messageText, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                    $( '#endSer' ).focus();
+                                });
+                                p3.reject();
+                            }
+                        });
+                        promarr.push(p3);
+                    }
+                    Promise.all(promarr).then( () => {
+                        this.doSave();
+                    });
+                }
+            } // end of not part family checks
         }
     }
 
+    doSave() {
+        this.savePartNumberRel();
+        angular.element('#custPartSerialForm').modal('hide');
+    }
+
     regexFromCommaList(str) {
-        let reg = new RegExp(str.replace(/,/g, '|'));
+        let slist = str.split(",");
+        let pat = "";
+        for (let i = 0; i < slist.length; i++) {
+            let t = "";
+            slist[i] = slist[i].trim();
+            switch (slist[i]) {
+                case '$':
+                case '*':
+                case '.':
+                case '+':
+                case '^':
+                case '?':
+                case '|':
+                case '\\':
+                case '(':
+                case ')':
+                case '/':
+                    t = '\\' + slist[i];
+                    break;
+                default:
+                    t = slist[i];
+                    break;
+            }
+            pat = (pat ? pat + '|' : '') + t;
+        }
+        let reg = new RegExp(pat);
         return reg;
     }
 
@@ -554,7 +686,9 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
 
     partFamilyFindFormGridClickOK(rows) {
         angular.element('#partFamilyQuery').modal('hide');
+        this.curFamily = rows[0];
         this.dispData.partFamily = rows[0].partFamily;
+        this.partFamChanged();
     }
 }
 
