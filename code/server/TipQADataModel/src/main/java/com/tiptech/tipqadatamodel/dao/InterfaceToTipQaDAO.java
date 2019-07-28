@@ -1,4 +1,4 @@
-// LINT_TAG B7B06C327BCF9ECE38E20262AFAAF144A97A17C573264C4CBFB4D3CF31A0571B
+// LINT_TAG EBE1D57DE9363B037776071FD8D1D9DAF20F8BBE59091621365289A14C1926F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1566,7 +1566,7 @@ public class InterfaceToTipQaDAO {
                         }
                         
                         stgWorkOrderRouteHeader.setrStatus(saveResult? "C" : "E");
-                        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo);
+                        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
                         
                         List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
                         

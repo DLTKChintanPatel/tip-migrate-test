@@ -1,4 +1,4 @@
-// LINT_TAG 7DDA8959B5E9BE8A97B1BA456F87F94EFCDD70EFD5FEBFE4D81A744FED0B88C
+// LINT_TAG C48720261220F4738F0AEADDE28D81C25B3E245F7E605DABF26C6420E6386AE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,9 +12,11 @@ import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -37,7 +39,9 @@ public class StgOperationDAO {
 
     @Autowired
     private AgentLog agentLog;
-    
+    @Autowired
+    private DateUtils dateUtils;
+
     public List<StgOperation> getOperationList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgOperation.class);
@@ -80,7 +84,7 @@ public class StgOperationDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            validateOperation(stgOperation, logId, agentInfo);
+            validateOperation(stgOperation, logId, agentInfo, logs);
             if (stgOperation.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -93,15 +97,15 @@ public class StgOperationDAO {
                 }
 
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved Operation: " + stgOperation.getOperationId()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Operation: " + stgOperation.getOperationId(), logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgOperation.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }
@@ -113,12 +117,13 @@ public class StgOperationDAO {
         return response;
     }
     
-    public void validateOperation(StgOperation stgOperation, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
-        stgOperation.setBusinessUnit(stgOperation.validate("BUSINESS_UNIT", stgOperation.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-        stgOperation.setrStatus(stgOperation.validate("R_STATUS", stgOperation.getrStatus(), 1, true, logId, agentInfo, agentLog));
-        stgOperation.setTransType(stgOperation.validate("TRANS_TYPE", stgOperation.getTransType(), 1, true, logId, agentInfo, agentLog));
-        stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog));
-        stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, true, logId, agentInfo, agentLog));
-        stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, true, logId, agentInfo, agentLog));
+    public void validateOperation(StgOperation stgOperation, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        stgOperation.setBusinessUnit(stgOperation.validate("BUSINESS_UNIT", stgOperation.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgOperation.setrStatus(stgOperation.validate("R_STATUS", stgOperation.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgOperation.setTransType(stgOperation.validate("TRANS_TYPE", stgOperation.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, true, logId, agentInfo, agentLog, currentTime, logs));
     }
 }
