@@ -1,4 +1,4 @@
-// LINT_TAG 2B7B2A9AC1610A625AE1487D6FEEE1C600957E4144AB04DC24BA0338AC9F70F3
+// LINT_TAG CBD35A2D99F7C5041DFB1A19941C246576BF3E875E315804CABF21B8192268C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,13 +15,9 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -53,58 +49,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
-        Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType());
-
-        // 3 time while loop, how to determine connection is not available, and how to reconnect
-        int reConnectTry = 0;
-        boolean canOpen = false;
-        while (reConnectTry < 3) {
-            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            canOpen = canConnectionOpen(sessionFactoryDel);
-            if(canOpen) {
-                break;
-            }
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to host database. Trying To Reconnect");
-            Thread.sleep(5000);
-            reConnectTry++;
-        }
-        if(!canOpen) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to host database. Tried 3 times");
-            return  false;
-        }
-
-        if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
-            GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
-            agentStatusDAO.update(status);
-            response = processAgent(request, agentInfo);
-
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-            agentStatusDAO.update(status);
-        }
-
-        return response;
-    }
-
-    private Boolean canConnectionOpen(SessionFactory sessionFactory) {
-        Session session = sessionFactory.openSession();
-        //todo fix for both oracle and mssql
-        SQLQuery query = session.createSQLQuery("SELECT GETDATE()");
-        boolean response = true;
-        try {
-            query.uniqueResult();
-        } catch (Exception e) {
-            String errorMessage = e.getMessage();
-            if (errorMessage.contains("org.hibernate.exception.JDBCConnectionException")) {
-                response = false;
-            }
-        }
-        session.close();
-        return response;
+        return super.processAgent(request);
     }
 
     @Override

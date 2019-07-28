@@ -1,4 +1,4 @@
-// LINT_TAG 91874659C60480A2FA5DF10ED7B939F46A5AA833875E1F96C371FC25C53374D1
+// LINT_TAG F780369F6CA0C39EC9FF839D5725283F31E7BBD7753ACA47D0E0E36799C89A5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,12 +16,8 @@ import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.Date;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -53,62 +49,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
         interfaceOracleToTipQaDAO.getEBSConnection();
-        Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType());
-
-        // 3 time while loop, how to determine connection is not available, and how to reconnect
-        int reConnectTry = 0;
-        boolean canOpen = false;
-        while (reConnectTry < 3) {
-            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            canOpen = canConnectionOpen(sessionFactoryORA);
-            if(canOpen) {
-                break;
-            }
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to ORACLE host database. Trying To Reconnect");
-            Thread.sleep(5000);
-            reConnectTry++;
-        }
-        if(!canOpen) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Cant not Connect to ORACLE host database. Tried 3 times");
-            return  false;
-        }
-
-        // TODO check if this condition is still valid
-        if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
-            //processAgentService.processAgentSchedule(request, agentInfo);
-            //response = true;
-
-//            response = processAgentService.processAgentRunOnce(request, agentInfo);
-            GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
-            agentStatusDAO.update(status);
-            response = processAgent(request, agentInfo);
-
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-            agentStatusDAO.update(status);
-        }
-
-        return response;
-    }
-
-    private Boolean canConnectionOpen(SessionFactory sessionFactoryORA) {
-        Session session = sessionFactoryORA.openSession();
-        SQLQuery query = session.createSQLQuery("SELECT 1 FROM dual");
-        boolean response = true;
-        try {
-            query.uniqueResult();
-        } catch (Exception e) {
-            String errorMessage = e.getMessage();
-            if (errorMessage.contains("org.hibernate.exception.JDBCConnectionException")) {
-                response = false;
-            }
-        }
-        session.close();
-        return response;
+        return super.processAgent(request);
     }
 
     @Override
