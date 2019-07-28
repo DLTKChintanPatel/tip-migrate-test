@@ -635,7 +635,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgItemMaster.setPrvntWoCloseIncompConfig("F");
                         stgItemMaster.setPrvntWoCloseDeviceConfig("F");
                         stgItemMaster.setPrvntWoCloseRoutedQty("F");
-                        stgItemMaster.setTraceByShelfLife("F");
                         stgItemMaster.setTimeControlledItem("F");
                         stgItemMaster.setSoftwareRequired("F");
                         stgItemMaster.setHazmatControlled("F");
