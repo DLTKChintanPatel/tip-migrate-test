@@ -1795,7 +1795,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
 
-                    currentDate = AgentUtil.setLastRanQueryParam(query, lastRan);
+                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
+                    currentDate = lastRan;
 
                     List<Object[]> hostASLs = query.list();
 

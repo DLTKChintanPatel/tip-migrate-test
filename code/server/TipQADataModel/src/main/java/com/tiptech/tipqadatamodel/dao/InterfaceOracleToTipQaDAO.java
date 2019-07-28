@@ -3652,7 +3652,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewName = "TIPQA_INTERNAL_RECEIVER_V";
         } else {
             tableName = "RECEIVER" ;
-            viewName = "F";
+            viewName = "TIPQA_RECEIVER_V";
         }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();

@@ -139,7 +139,7 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
                 case COMMODITY:
                     response = processAgentCommodity(agentInfo);
                     break;
-                case PROJECT:
+                case CONTRACT:
                     response = processAgentProject(agentInfo);
                     break;
                 case CUSTOMER:
