@@ -1,4 +1,4 @@
-// LINT_TAG CE62745C22F405803C730FB79E304DFA37131400C836E47811AC3416DFF71E65
+// LINT_TAG F5A34E3567291A2001F87DF6664FCFCDA01AF70E58ECB12ABAD897329FDB9CFE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -321,11 +321,7 @@ class ReassigneeFindFormController {
         }
 
         angular.element('#reassignModel').modal('hide');
-        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
-            this.getAppIds();
-        } else {
-            this.reassign();
-        }
+        this.reassign();
     }
 
     getModuleForScreenName(moduleScreenName) {
