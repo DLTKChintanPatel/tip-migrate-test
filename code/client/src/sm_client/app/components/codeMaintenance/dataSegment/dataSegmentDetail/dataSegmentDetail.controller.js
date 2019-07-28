@@ -419,7 +419,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 }
             });
         } else if(this.selectedElementType.id == 'timeLapseEvent'){
-            this.saveTimeLapseGridChanges(true).done(() => {
+            this.saveTimeLapseGridChanges().done(() => {
                 this.insertTimeLapseRecord();
             });
         } else {
@@ -915,12 +915,18 @@ class DataSegmentDetailController extends DataSegmentController {
     saveTimeLapseGridChanges(){
         var deferred = $.Deferred();
         if(this.isTimeLapseRowInsertEditing){
-            this.validateCurrentTimeLapseGridChanges().done(() => {
-                var dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
+            var dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
+            var editRow = dataGrid.getVisibleRows()[this.selectedTimeLapseIndex];
+            if(editRow.data.label){
                 dataGrid.saveEditData().done(() => {
                     deferred.resolve();
                 });
-            })
+            }
+            else{
+                this.messageDialogBoxService.show(this.vari[0].SEGMENT_NAME_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    deferred.reject();
+                });
+            }
         }
         else{
             deferred.resolve();
@@ -982,23 +988,6 @@ class DataSegmentDetailController extends DataSegmentController {
         }
     }
 
-    validateCurrentTimeLapseGridChanges(){
-        var deferred = $.Deferred();
-        var dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
-
-        var editRow = dataGrid.getVisibleRows()[this.selectedTimeLapseIndex];
-        if(editRow.data.label){
-                deferred.resolve();
-        }
-        else{
-            this.messageDialogBoxService.show(this.vari[0].SEGMENT_NAME_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                deferred.reject();
-            });
-        }
-
-        return deferred.promise();
-    }
-
     canDeleteTimeLapseEvent() {
         let dataGrid = getGridInstance( this.timeLapseEventListGridConainer );
         let keys = dataGrid && dataGrid.getSelectedRowKeys();
@@ -1011,10 +1000,12 @@ class DataSegmentDetailController extends DataSegmentController {
     deleteTimeLapseEvent() {
         $log.info("deleteTimeLapseEvent");
         let dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
-        if (dataGrid.getSelectedRowsData()[0].isFirstRow) {
+        var selectRowData = dataGrid.getSelectedRowsData()[0];
+        if (selectRowData.isFirstRow) {
             this.isFirstTimeLapseRow = true;
         }
-        this.timeLapseEventListData.splice(this.selectedTimeLapseIndex, 1);
+        var index = this.timeLapseEventListData.indexOf(selectRowData);
+        this.timeLapseEventListData.splice(index, 1);
         this.isTimeLapseRowInsertEditing = false;
         this.isTimeLapseNewRow = false;
         this.domain.saveDataDisable = false;
