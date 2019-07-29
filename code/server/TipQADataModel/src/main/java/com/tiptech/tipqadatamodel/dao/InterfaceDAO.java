@@ -1,4 +1,4 @@
-// LINT_TAG AB89CDC6238275D7BFE061AE7B7F2C117E0C08B805827417F30E9ACBA0E88E51
+// LINT_TAG BDC1B5E1EB39E33D794C1C172A396F6519E1117C410E22F69094C2F967C50C17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -348,8 +348,13 @@ public class InterfaceDAO {
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
-            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
-            response.add(dto);
+
+            try {
+                AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+                response.add(dto);
+            } catch (Exception ex) {
+                logger.error(ex);
+            }
         }    
 
         return response;
