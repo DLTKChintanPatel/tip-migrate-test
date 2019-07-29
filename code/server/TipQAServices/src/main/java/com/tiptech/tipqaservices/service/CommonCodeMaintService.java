@@ -1,4 +1,4 @@
-// LINT_TAG F7106991F30BC141102648495712780ACC70F2297AA698E4DE5DD47838C703F4
+// LINT_TAG AB65C7138CC33BBA4825A835CACCB64E2D229D72303890B57D7BF3CA682497C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5293,25 +5293,6 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public SampleMethodListResponseDTO getFullSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
-        SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
-        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
-        List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
-        for(GSamplePlans tempLevel : samplePlans) {
-            GSamplePlansDTO tempDTO = new GSamplePlansDTO();
-            PropertyHelper.copyProperties(tempLevel, tempDTO);
-            if(tempDTO.getGSamplePlansPk() != 0) {
-                GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(tempDTO.getGSamplePlansPk(), tempDTO.getBusinessUnit());
-                if(ext != null) {
-                    tempDTO.setDateRevised(ext.getDateRevised());
-                    tempDTO.setRevisedBy(ext.getRevisedBy());
-                }
-            }
-            samplePlanDTO.add(tempDTO);
-        }
-        response.setSampleMethodList(samplePlanDTO);
-        return response;
-    }
     public AcExportClassificationResponseDTO getExportClassifications(AcExportClassificationRequestDTO request) {
         AcExportClassificationResponseDTO response = new AcExportClassificationResponseDTO();
         List<String> businessUnitList = null;
