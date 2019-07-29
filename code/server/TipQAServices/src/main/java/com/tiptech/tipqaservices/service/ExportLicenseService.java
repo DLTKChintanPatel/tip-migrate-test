@@ -1,4 +1,4 @@
-// LINT_TAG DF12AD047EC3CCEB595231282BAAEF2D5B7C770A57D45BD61726E0B4E013D225
+// LINT_TAG A35C46DA8E2398ED8F73C317A55843D4B4A27F4483E20DECFE6CD1B9BA06F71C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,13 +96,20 @@ public class ExportLicenseService {
     
     private WeakHashMap<String, List<String>> businessUnitMap = new WeakHashMap<>();
             
-    public boolean canPartBeDisplayed(String loginId, String partNumber, String businessUnit) {
+    public boolean exportRestricted(String partNumber, String countryCode, Boolean checkRestriction) {
+        String loginId = userInfo.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        
         boolean result = false;
         
-        if ((partNumber == null) || (partNumber.isEmpty())) {
-            throw new IllegalArgumentException("Part Number field cannot be NULL or Empty.");
-        }
         Map hm = exportLicense.getPartNumberMap();
+        
+        if ((partNumber == null) || (partNumber.isEmpty())) {
+            //throw new IllegalArgumentException("Part Number field cannot be NULL or Empty.");
+            //no part number not a good idea to throw exeption just make it no restricted
+            return Boolean.FALSE;
+        }
+        
         if (hm != null && hm.containsKey(partNumber)) {
             Object valueInMap = hm.get(partNumber);
             if (valueInMap != null) {
@@ -126,15 +133,15 @@ public class ExportLicenseService {
                 if (StringHelper.isNullorEmpty(gItemMaster.getCountryCode())) {  
                     //Item Master Proprietary / Restricted
                     if (!isItemMasterProprietaryOrRestricted) { 
-                        result = true;
+                        result = false;
                         hm.put(partNumber, result);
 
                     } else { 
                         //Export License Relation
                         if(isExportLicenseRelationValidAndExists) { 
-                                hm.put(partNumber, Boolean.TRUE);
-                            } else { 
                                 hm.put(partNumber, Boolean.FALSE);
+                            } else { 
+                                hm.put(partNumber, Boolean.TRUE);
                             }
                     }
                 } else { 
@@ -145,19 +152,19 @@ public class ExportLicenseService {
                         if(isItemMasterProprietaryOrRestricted) { 
                             //Export License Relation Relation
                             if(isExportLicenseRelationValidAndExists) { 
-                                hm.put(partNumber, Boolean.TRUE);
-                            } else {  
                                 hm.put(partNumber, Boolean.FALSE);
+                            } else {  
+                                hm.put(partNumber, Boolean.TRUE);
                             }
                         } else { 
-                            hm.put(partNumber, Boolean.TRUE);
+                            hm.put(partNumber, Boolean.FALSE);
                         }
                     } else { 
                         //Export License Relation Relation
                         if(isExportLicenseRelationValidAndExists) { 
-                                hm.put(partNumber, Boolean.TRUE);
-                            } else { 
                                 hm.put(partNumber, Boolean.FALSE);
+                            } else { 
+                                hm.put(partNumber, Boolean.TRUE);
                             }
                     }
                 }
@@ -166,42 +173,41 @@ public class ExportLicenseService {
                 if (isItemMasterProprietaryOrRestricted) {
                     // Security Group - Proprietary On
                     if(securityDAO.checkSecurityGroupProprietary(userInfo.getSecurityGroups(), "T", businessUnit)) {
-                        hm.put(partNumber, Boolean.TRUE);
-                    } else {
                         hm.put(partNumber, Boolean.FALSE);
+                    } else {
+                        hm.put(partNumber, Boolean.TRUE);
                     }
                 } else {
-                    hm.put(partNumber, Boolean.TRUE);
+                    hm.put(partNumber, Boolean.FALSE);
                 }
             }
             result = (Boolean) hm.get(partNumber);
         }
-        
         return result;
     }
     
-    public Boolean exportRestricted(String partNumber, String countryCode, Boolean checkRestriction) {
-        Boolean response;
-        
-        partNumber = StringUtils.trimToEmpty(partNumber); // remove control characters, whitespace & convert null to ""
-        // If ActivateExportControl is off and user has ProprietarySecurity, show part
-        if(!checkRestriction){
-            return false;
-        }
-        if (("".equals(partNumber)) || ((!exportLicense.getActivateExportControl()) && exportLicense.getAllowProprietary())) {
-            return false;
-        }
-        
-        Map hm = exportLicense.getPartNumberMap();
-        // if we've already found this part, don't bother checking again
-        if (hm.containsKey(partNumber)) {
-            response = (Boolean) hm.get(partNumber);
-        } else {
-            response = checkRestricted(partNumber, countryCode);
-            hm.put(partNumber, response);
-        }
-        return response;
-    }
+//    public Boolean exportRestricted(String partNumber, String countryCode, Boolean checkRestriction) {
+//        Boolean response;
+//        
+//        partNumber = StringUtils.trimToEmpty(partNumber); // remove control characters, whitespace & convert null to ""
+//        // If ActivateExportControl is off and user has ProprietarySecurity, show part
+//        if(!checkRestriction){
+//            return false;
+//        }
+//        if (("".equals(partNumber)) || ((!exportLicense.getActivateExportControl()) && exportLicense.getAllowProprietary())) {
+//            return false;
+//        }
+//        
+//        Map hm = exportLicense.getPartNumberMap();
+//        // if we've already found this part, don't bother checking again
+//        if (hm.containsKey(partNumber)) {
+//            response = (Boolean) hm.get(partNumber);
+//        } else {
+//            response = checkRestricted(partNumber, countryCode);
+//            hm.put(partNumber, response);
+//        }
+//        return response;
+//    }
     
     public Boolean exportRestricted(GItemMaster gItemMaster, String countryCode, Boolean checkRestriction) {
         Boolean response;
