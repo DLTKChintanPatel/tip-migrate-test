@@ -1,4 +1,4 @@
-// LINT_TAG CF133F6AF75EDE83294F769DFB2CC2F14B61E455C5CAE417A46D3DF15463144D
+// LINT_TAG 393AC8566C8802AF7F359CC8DCE6B4DE17FE5B6AA0150B47ADB4528FCD61E81B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -288,7 +288,7 @@ class SpecificCriteriaController extends ComponentController {
                 }
             }
             this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
+            return this.saveDataToDb();
         }
     }
 
@@ -385,7 +385,8 @@ class SpecificCriteriaController extends ComponentController {
             "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
-        this.dataService.saveIpCriteriaRecord( params ).then( data =>{
+        return this.dataService.saveIpCriteriaRecord( params ).then( data =>{
+            let isSuccess = false;
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
                 if ( data.data.message == "IP_CRIT_EXIST" ) {
@@ -400,6 +401,7 @@ class SpecificCriteriaController extends ComponentController {
                 }
             } else {
                 // this.domain.modifiedCritRecord = null;
+                isSuccess = true;
                 if ( params.isUpdating ) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else {
@@ -417,6 +419,7 @@ class SpecificCriteriaController extends ComponentController {
                 // }
                 this.setRecord( data.data.critRecord, this.Scope );
             }
+            return isSuccess;
         } );
     }
 

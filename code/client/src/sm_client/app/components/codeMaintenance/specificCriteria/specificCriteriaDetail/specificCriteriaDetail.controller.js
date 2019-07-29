@@ -1,4 +1,4 @@
-// LINT_TAG 4386C2AC9F227628E2157C0AC9A687D15EACEE7B069AE2833A2AD7FCBBF6F048
+// LINT_TAG EE30BC78F9F2520D4A23AB5DD783F180EFC561510673971840224C8410971D5F
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1248,8 +1248,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     dataSegmentFindFormGridClickOK(selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements && selectedElements.length > 0) {
-            this.saveRecord();
-            this.updateRecordsToElementsRelation(selectedElements[0]);
+            this.isDataModified = true;
+            this.warningMessage = '';
+            const promise = this.saveRecord();
+            if (promise) {
+                promise.then((isSuccess) => {
+                    if (isSuccess) {
+                        this.isDataModified = false;
+                        this.updateRecordsToElementsRelation(selectedElements[0]);
+                    }
+                });
+            }
         }
     }
 
