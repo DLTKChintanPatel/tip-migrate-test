@@ -1,4 +1,4 @@
-// LINT_TAG BABADF97B479714B6AE3531305FF29A76596A4ADBA2811401F9EEBBA59D7B64A
+// LINT_TAG 1A05495C1FC359C03356409E3F89EECF99E3BA05CD726AB8ACFE4CDD959146E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -240,14 +240,14 @@ public final class StringHelper {
         }
       }
       return isValidInteger;
-   }
+    }
 
-   public static String getStringValueFromQueryResult(Object queryResult) {
-        return queryResult == null ? null : (String) queryResult;
-   }
+    public static String getStringValueFromQueryResult(Object queryResult) {
+    return queryResult == null ? null : (String) queryResult;
+    }
 
-   public static String setNotApplicableForNullString(String result) {
-        return  result == null ? "N/A" : result;
-   }
+    public static String getStringValueFromQueryResult(Object queryResult, String replacedStr) {
+        return queryResult == null ? replacedStr : (String) queryResult;
+    }
 
 }
