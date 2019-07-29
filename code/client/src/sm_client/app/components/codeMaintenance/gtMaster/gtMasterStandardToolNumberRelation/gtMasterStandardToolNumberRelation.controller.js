@@ -23,6 +23,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         this.gridListGenericName = this.enums.GT_MASTER_STANDARD_GENERIC_NAME;
         this.gridStandardListConfig = this.getListGridConfigs(this);
         this.gridDataCopyBeforeInserting = [];
+        this.gridCanEdit = !this.domain.viewOnly;
 
         let self = this;
 
@@ -96,10 +97,12 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
         };
-
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit'
+        };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(self.gridStandardListContainer);
@@ -139,7 +142,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("stdToolNum", "allowEditing", false);
                 //e.component.columnOption("locationCode", "allowEditing", false);
@@ -645,21 +648,23 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     }
 
     openGridAssetNumberFindForm(index) {
-        this.multiSelectProgramFindForm = false;
-        let datagrid = getGridInstance(this.gridStandardListContainer);
-        this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-        // if (this.relationDataEdited && this.LocationGridkey != this.currentTestStationSelectedRecord) {
-        //     return;
-        // }
-        this.gridDataCopyBeforeInserting = angular.copy(this.standardToolNumListGridData);
-        this.oldRecord = this.LocationGridkey;
-        this.multiSelectProgramFindForm = false;
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                angular.element('#assetNumberQuery').modal('show');
-                openAssetNumberFindForm(this, false);
-            });
+        if (this.gridCanEdit) {
+            this.multiSelectProgramFindForm = false;
+            let datagrid = getGridInstance(this.gridStandardListContainer);
+            this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+            // if (this.relationDataEdited && this.LocationGridkey != this.currentTestStationSelectedRecord) {
+            //     return;
+            // }
+            this.gridDataCopyBeforeInserting = angular.copy(this.standardToolNumListGridData);
+            this.oldRecord = this.LocationGridkey;
+            this.multiSelectProgramFindForm = false;
+            let key = datagrid.getKeyByRowIndex(index);
+            if (key) {
+                datagrid.byKey(key).then(data => {
+                    angular.element('#assetNumberQuery').modal('show');
+                    openAssetNumberFindForm(this, false);
+                });
+            }
         }
     }
 

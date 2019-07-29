@@ -25,6 +25,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.preventiveMaintenanceGridContainer = this.enums.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
         this.preventiveMaintenanceGridGenericName = this.enums.GT_PREVENTIVE_MAINTENANCE_GENERIC_NAME;
         this.gridPreventiveMaintenanceConfig = this.getPreventiveMaintenanceGridConfigs(this);
+        this.gridCanEdit = !this.domain.viewOnly;
 
         let self = this;
 
@@ -78,10 +79,12 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
         };
-
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit'
+        };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
@@ -136,7 +139,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit) {
                 e.component.columnOption("pmType", "allowEditing", false);
                 e.component.columnOption("VNumber", "allowEditing", false);
                 e.component.columnOption("commRefNum", "allowEditing", false);
@@ -556,8 +559,10 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     openSupplierFindForm () {
-        angular.element( '#supplierQuery' ).modal( 'show' );
-        openSupplierFindForm( this );
+        if (this.gridCanEdit) {
+            angular.element( '#supplierQuery' ).modal( 'show' );
+            openSupplierFindForm( this );
+        }
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
@@ -575,8 +580,10 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     openProcedureCodeFindForm() {
-        angular.element('#ProcedureCodeQuery').modal('show');
-        openProcedureCodeFindForm(this);
+        if (this.gridCanEdit) {
+            angular.element('#ProcedureCodeQuery').modal('show');
+            openProcedureCodeFindForm(this);
+        }
     }
 
     procedureCodeFindFormGridClickOK(selectedRow) {
