@@ -1,4 +1,4 @@
-// LINT_TAG 9E8DC3E1BB62C929D751F9901DF0FA6F792FBEA61DE8DFE49FFAE475DC0EFDB
+// LINT_TAG 499800877AF6D56389A7883CD6B38E527FE54CC146006EF762D3ED40213CD8F5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2874,16 +2874,17 @@ public class NonconformanceService {
 
 //        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
         ncResponse.setNcRecord(nonconformance);
-        if(!aRequest.isIsNcViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                ncResponse.setRecordAlreadyLocked(true);
-                ncResponse.setMessage(lockResponse.getMessage());
-                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }else{
-                ncResponse.setRecordAlreadyLocked(false);
-            }
-        }
+        //Lock the record only if user is viewing on screen. Do not need to lock the record if user is in list screen
+//        if(!aRequest.isIsNcViewOnly()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                ncResponse.setRecordAlreadyLocked(true);
+//                ncResponse.setMessage(lockResponse.getMessage());
+//                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }else{
+//                ncResponse.setRecordAlreadyLocked(false);
+//            }
+//        }
 
         return ncResponse;
     }

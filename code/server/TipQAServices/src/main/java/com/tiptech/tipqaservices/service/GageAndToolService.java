@@ -1,4 +1,4 @@
-// LINT_TAG E1DA9552437368BE0DFF7FE9EDC6AE47D865D5F9C57729776092A05AEE455271
+// LINT_TAG 2CEFBB8F8E9F23749AF1BBE82F1ED1C7D2B2AADE777D72C1E95858507341636A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2766,6 +2766,13 @@ public class GageAndToolService {
             gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
             if(gtCalRecord == null){
                 gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum());
+                //preview criteria
+                List<GtCriteriaDTO> calList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);
+                if(calList.size() <= 0){
+                    gtCalRecord = null;
+                    return gtCalRecord;
+                }
+                
                 gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
             }
             initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, false);  
@@ -2774,13 +2781,14 @@ public class GageAndToolService {
         //calibration
         if(("C").equals(initObject.getCalType())){
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());
-            gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
-            
-            List<GtCriteriaDTO> calList = initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
+            List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
             if(calList.size() <= 0){
                 gtCalRecord = null;
                 return gtCalRecord;
             }
+            
+            gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
             
             //update GtMaster.CalStatus
             gtMaster.setCalStatus("S");
@@ -2887,12 +2895,14 @@ public class GageAndToolService {
             if(gtCalResultList.isEmpty()){
                 GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
-                copyProperties( dflt, gtCriteriaDTO );
-                gtCriteriaDTO.setCritType("D");
-                gtCriteriaDTO.setCritCodeOrder(0L);
-                criteriaList.add(gtCriteriaDTO);
-                if(!isPreviewCrit){
-                    createGtToolCriteria(gtCalRecord, criteriaList);
+                if(!isNull(dflt)) {
+                    copyProperties( dflt, gtCriteriaDTO );
+                    gtCriteriaDTO.setCritType("D");
+                    gtCriteriaDTO.setCritCodeOrder(0L);
+                    criteriaList.add(gtCriteriaDTO);
+                    if(!isPreviewCrit){
+                        createGtToolCriteria(gtCalRecord, criteriaList);
+                    }
                 }
             }
         }
