@@ -1,4 +1,4 @@
-// LINT_TAG C48720261220F4738F0AEADDE28D81C25B3E245F7E605DABF26C6420E6386AE2
+// LINT_TAG D5DC3CEA28F85AC9376F8B0F26B76A9944AA248C65ED4068998686B9CB5E43CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,7 +123,7 @@ public class StgOperationDAO {
         stgOperation.setrStatus(stgOperation.validate("R_STATUS", stgOperation.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgOperation.setTransType(stgOperation.validate("TRANS_TYPE", stgOperation.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
         stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, true, logId, agentInfo, agentLog, currentTime, logs));
     }
 }

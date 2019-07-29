@@ -1,4 +1,4 @@
-// LINT_TAG 4BC6EBB1998A2B879EA940EAECBE86AD97DE9AC3D0ABA205C521A36D34D3C86D
+// LINT_TAG F389915D02C131300EF23676AECF350E80BFCAB74E533EB57D40F045445453AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -93,6 +94,8 @@ public class StgWorkOrderRouteHeaderDAO {
         cr.add(Restrictions.in("transType", transType));
         cr.add(Restrictions.eq("hostOrganization", hostOrganization));
         cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.setMaxResults(1);
+        cr.addOrder(Order.desc("workOrderRouteHeaderId"));
         StgWorkOrderRouteHeader response = (StgWorkOrderRouteHeader) cr.uniqueResult();
         return response;
     }
