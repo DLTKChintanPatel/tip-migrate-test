@@ -366,7 +366,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "bindValue":               "defectLocation",
                 "dropdownselection":       "caLocationCode",
                 "codePropertyName":        "defectLocation",
-                "descriptionPropertyName": "defectLocation",
+                "descriptionPropertyName": "defectLocDesc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -697,7 +697,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     forcedProcessCode () {
-        if ( this.caData.caTypes.forceProcessDis && this.lookUpUIElementById ) {
+        if ( this.caData.caTypes && this.caData.caTypes.forceProcessDis && this.lookUpUIElementById ) {
             this.lookUpUIElementById.processCode.isReadOnly = true;
             this.caLineItem.processCode = this.caData.caTypes.forceProcessDis;
         }
@@ -752,7 +752,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     enableDisableFields () {
         let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
-
+        if (caType) {
         caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
 
         this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
@@ -766,6 +766,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         if ( caType.useRiskAssessment === 'T' ) {
             this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+        }
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", "F", "O", "F" );

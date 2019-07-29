@@ -821,6 +821,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     enableDisableFields () {
+        if (this.caType) {
         this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
         this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
         this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
@@ -835,6 +836,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F" );
         this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F" );
         this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F" );
+        }
         this.setElementState( "actionDueDate", "F", "O", "F" );
     }
 

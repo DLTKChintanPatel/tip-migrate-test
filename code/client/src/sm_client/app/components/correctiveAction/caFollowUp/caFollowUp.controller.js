@@ -652,9 +652,11 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     enableDisableFields () {
+        if (this.caType) {
         this.caType.typeStyle === 'T' ? this.lookUpUIElementById.effectivenessText.displayLabelID = "D7_EFFECTIVENESS_COMMENTS" : this.lookUpUIElementById.effectivenessText.displayLabelID = "EFFECTIVENESS_COMMENTS";
         this.setElementState( "caFlwActionDue", "F", "O", this.caType.forceDateActionDue );
         this.setElementState( "followupText", "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F" );
+    }
     }
 
     /**Show task plan button if one or more ca line item has task planning enabled*/

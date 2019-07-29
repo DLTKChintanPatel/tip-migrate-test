@@ -308,6 +308,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).put(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -364,6 +365,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doGet2 Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).get(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -400,6 +402,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPost Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).post(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -7614,6 +7617,18 @@ class DataService {
 
     runOnceAgentBackgroundProcess(params) {
         return this.doPut("interface/processAgentToTipQa", params);
+    }
+
+    getFullSampleMethodListForCodeMaintenance(params) {
+        return this.doPut('cm/getFullSampleMethodList', params);
+    }
+
+    detectNewUserLogin() {
+        let firstLoginUser =  window.localStorage.getItem('loginId');
+
+        if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
+            $('#newuserDetectMessage').modal('show');
+        }
     }
 
     saveMaterialAllocationListForDataSegment(params) {

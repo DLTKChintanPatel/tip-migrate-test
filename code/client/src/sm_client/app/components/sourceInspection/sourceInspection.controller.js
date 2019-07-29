@@ -1,4 +1,4 @@
-// LINT_TAG FAE667094D2CA772F352FD1BDAEF3B2802C84E65E77578671CF8E64E9E6024DC
+// LINT_TAG A0F1ECDCC5A87DE79DC701E1F586338572E17AFB647D1EEE4C4A62AC787424B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,7 +10,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 
 class SourceInspectionController extends ComponentController {
     constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, sourceinspectiondomain);
         this.domain = sourceinspectiondomain;
         this.dataService = dataService;
         this.sourceInspectionService = sourceinspectionservice;

@@ -92,12 +92,15 @@ class AmTypeController extends ComponentController {
                     }
                 } else {
                     if (this.domain.newRecord) {
+                        this.domain.amTypeGridData = this.domain.amTypeGridData.filter(row => row.amTypePk > 0);
                         this.domain.amTypeGridData.push(data.amType);
                         this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
                         this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
                         this.domain.currentSelectedRecord = data.amType;
                     } else {
                         this.domain.amTypeGridData[this.domain.currentRecordIndex] = data.amType;
+                        this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                        this.domain.currentSelectedRecord = data.amType;
                     }
                     this.domain.clearFlags();
                 }
