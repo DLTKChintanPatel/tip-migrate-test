@@ -1,4 +1,4 @@
-// LINT_TAG 21C5F07CF2DB5089F336B3C411A3521D577D4F6372896D70678C1E2F52384033
+// LINT_TAG BDA1A2DCE7EB77A4185AF6B95C992177A9A9E2383B590D4E92D54232BC4EF674
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
@@ -990,5 +991,13 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
         return result;
+    }
+    
+    public GUiElements getGUiElementOfSpecificRevision(long elementId, Long elementRev) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "elementId", elementId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", elementRev == null ? 0 : elementRev));
+        GUiElements response = querySingle(GUiElements.class, conditions);
+        return response;
     }
 }

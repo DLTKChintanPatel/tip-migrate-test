@@ -26,5 +26,8 @@
             <comment>Value will be 'T' if segment is selcted as required in operation code where segment is added.</comment>
           </column>
         </property>
+        <property name="gUiElementsRevision" type="java.lang.Long">
+            <column name="G_UI_ELEMENTS_REVISION" precision="10" scale="0"/>
+        </property>
     </class>
 </hibernate-mapping>

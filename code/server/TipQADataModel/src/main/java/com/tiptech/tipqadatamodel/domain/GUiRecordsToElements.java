@@ -1,4 +1,4 @@
-// LINT_TAG D1EC3148E1D5B30A40864A43D53E876AADF0E7F87A43BACFC882A65554C7B3AD
+// LINT_TAG 6643DFCB2FF35937C2ADC8EE7685AB0F02376029C0A29822B699AFDCD2BC3A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,15 +16,17 @@ public class GUiRecordsToElements extends DomainBase {
     private long GUiElementsPk;
     private String isRequired;
     private String screenName;
-
+    private Long gUiElementsRevision;
+    
     public GUiRecordsToElements() {
     }
 
-    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName) {
+    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision) {
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
         this.screenName = screenName;
+        this.gUiElementsRevision = gUiElementsRevision;
     }
 
     public long getGUiCustomRecordsPk() {
@@ -57,6 +59,14 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+    }
+
+    public Long getgUiElementsRevision() {
+        return gUiElementsRevision;
+    }
+
+    public void setgUiElementsRevision(Long gUiElementsRevision) {
+        this.gUiElementsRevision = gUiElementsRevision;
     }
 
     @Override

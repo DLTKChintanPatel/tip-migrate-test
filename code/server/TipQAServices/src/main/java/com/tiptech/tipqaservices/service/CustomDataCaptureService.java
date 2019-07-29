@@ -1,4 +1,4 @@
-// LINT_TAG 2BB7E61405F4A1358323A72F73E4F71E9F8A5D722D9AF6F3BF7DB25541DE1484
+// LINT_TAG 94CB0C6CD685A5438BA0C722E0436FC802FE5D0432B6AB68B10DEF0AE6F63D12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -553,7 +553,8 @@ public class CustomDataCaptureService {
             
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(long elmentId : request.getElementIds().keySet()) {
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName());
+                    long maxRev = customElementDao.getUiElementByElementId(elmentId).getRevision();
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                     
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
@@ -565,7 +566,8 @@ public class CustomDataCaptureService {
                 }
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName());
+                    long maxRev = customElementDao.getUiElementByElementId(element.getElementId()).getRevision();
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                 }
@@ -696,7 +698,8 @@ public class CustomDataCaptureService {
                 }
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(long elmentPk: allElementsPk) {
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementsMap.get(elmentPk).getIsRequired(), elementsMap.get(elmentPk).getScreenName());
+                    long maxRev = customElementDao.getUiElementByPk(elmentPk).getRevision();
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementsMap.get(elmentPk).getIsRequired(), elementsMap.get(elmentPk).getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
                 }
             }
