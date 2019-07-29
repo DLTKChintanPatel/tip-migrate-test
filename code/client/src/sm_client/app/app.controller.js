@@ -1,4 +1,4 @@
-// LINT_TAG C5C798097334A46AB168D9F98467DCA05CD9A40998ED190791555A7B1EF839AC
+// LINT_TAG EEACAAB667A26A18BD5F6DFDC6ECE5A105EAA83AAE9118B76B2BB87E75575111
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2952,6 +2952,12 @@ class AppController extends ComponentController {
                                         "name":       lang.NC_TYPE_SETUP,
                                         "url":        "app.nctypesetup.nctypesetupnctypelist",
                                         "accessType": this.userData.menuAccessMap.NCfrmNcType372 ? this.userData.menuAccessMap.NCfrmNcType372.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNotificationTemplate372') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.ncnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNotificationTemplate372 ? this.userData.menuAccessMap.NCfrmNotificationTemplate372.accessType : "N"
                                     }
                                 ]
                             }
