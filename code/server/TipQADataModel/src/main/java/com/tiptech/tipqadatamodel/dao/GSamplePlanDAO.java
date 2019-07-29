@@ -190,10 +190,10 @@ public class GSamplePlanDAO extends BaseDAO{
             query.setParameter("planName", planName);
         }
         if(!isNullorEmpty(appliesToRi)){
-            query.setParameter("samplForRiTrace", appliesToRi);
+            query.setParameter("appliesToRi", appliesToRi);
         }
         if(!isNullorEmpty(appliesToIp)){
-            query.setParameter("samplForIpTrace", appliesToIp);
+            query.setParameter("appliesToIp", appliesToIp);
         }
         List<Object[]> entries = query.list();
         List<GSamplePlans> response = new ArrayList<>();
