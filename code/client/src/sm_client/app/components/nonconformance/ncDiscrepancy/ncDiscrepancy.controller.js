@@ -789,7 +789,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
-                this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes;
+                this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
             }
 
             this.ncLineItem.ncPreDispCodes = [];
