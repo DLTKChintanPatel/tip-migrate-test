@@ -25,7 +25,7 @@ class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, ipinspectdomain );
         this.name = "ipInspect";
         this.dataService = dataService;
         this.domain = ipinspectdomain;

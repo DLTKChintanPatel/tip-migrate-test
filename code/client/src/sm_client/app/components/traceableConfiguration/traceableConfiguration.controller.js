@@ -1,12 +1,12 @@
-// LINT_TAG 284B78CE4127AE003F08AC6D506A218409CE0E6C482C0DF1DE35B13DF42C7845
+// LINT_TAG 9081A390E22E874D482AEB4789E8DD4E3E4A3A2F537AEB7454AF8606D41A7C5F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
-import { showFirstPane } from '../splitter/splitter'
+import { showFirstPane } from '../splitter/splitter';
 
 class TraceableConfigurationController extends ComponentController {
     constructor ( name, dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, traceableconfigurationdomain );
         this.domain = traceableconfigurationdomain;
         this.Scope = $scope.vm;
         // this.$stateParams = $stateParams;
@@ -18,8 +18,8 @@ class TraceableConfigurationController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
-        if($state.current.name.includes("app.shopfloorexecution.sfetraceableconfiguration.sfetclist")) {
+
+        if ($state.current.name.includes("app.shopfloorexecution.sfetraceableconfiguration.sfetclist")) {
             showFirstPane("ShopFloorSplitter");
         }
 

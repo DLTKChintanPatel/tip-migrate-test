@@ -1,4 +1,4 @@
-// LINT_TAG 7D21F4193ED63C25A66E3C4BB477D40FAFD81780E7BAAA71F9FA550B2821FDCA
+// LINT_TAG 64211B904E5758E59935F0B7605AE8D2C4FAB0C88536EEE052E0542D00FC6A83
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -358,30 +358,40 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName" );
-                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
-                // if(this.critRecord && this.critRecord.planCode) {
-                //     this.getInspectionLevelListByPlanCode();
-                // }
+                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
+                if (this.critRecord && this.critRecord.planCode) {
+                    this.getInspectionLevelListByPlanCode();
+                }
                 deferred.resolve();
             }
         } );
         return deferred.promise;
     }
 
-    // getInspectionLevelListByPlanCode() {
-    //     let filteredLevelList = [];
-    //     for (let level of this.levelList) {
-    //         if (this.critRecord && level.planCode == this.critRecord.planCode) {
-    //             filteredLevelList.push(level);
-    //         }
-    //     }
-    //     this.generateElementArrayFromObjects(filteredLevelList, this.inspectionLevelList, "inspectionLevel");
-    // }
+    getInspectionLevelListByPlanCode() {
+        let filteredLevelList = [];
+        for (let level of this.levelList) {
+            if (this.critRecord && level.planCode == this.critRecord.planCode) {
+                filteredLevelList.push(level);
+            }
+        }
+        this.generateElementArrayFromObjects(filteredLevelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
+    }
 
     classCodeChanged () {
         // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         if ( this.critRecord.planCode == "1916" ) {
-            this.dependentListPopulateDefault();
+            if ( this.critRecord.classification && this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
+                this.getAqlSampleListByPlanCode();
+                this.getInspectionLevelListByPlanCode();
+                this.enableDisableBasedOnPlanCode();
+                this.dependentListPopulateDefault();
+            } else {
+                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                this.okExecute = "methodReset";
+                angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                this.enableDisableBasedOnPlanCode();
+            }
         }
         this.dataChanged();
     }
@@ -397,12 +407,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                this.enableDisableBasedOnPlanCode();
                 return;
             }
         }
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
-        // this.getInspectionLevelListByPlanCode();
+        this.getInspectionLevelListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
         this.dataChanged();
@@ -420,6 +431,15 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let sampMethod = this.rispecificcriteriadomain.ipSetup.sampMthdDflt ? this.rispecificcriteriadomain.ipSetup.sampMthdDflt : "";
         $log.info( "resetMethod: ", sampMethod );
         this.critRecord.planCode = sampMethod;
+        this.critRecord.inspectionLevel = null;
+        this.critRecord.percentQty = null;
+        this.critRecord.aql = null;
+        this.getAqlSampleListByPlanCode();
+        this.getInspectionLevelListByPlanCode();
+        if (this.critRecord.planCode != '1916') {
+            this.enableDisableBasedOnPlanCode();
+        }
+        this.dependentListPopulateDefault();
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 
@@ -493,19 +513,25 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
             this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
-            let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
-            switch ( level ) {
-                case 'Minor':
-                case 'Major':
-                case 'Critical':
-                    this.aqlDisable = true;
-                    this.percentQtyDisable = true;
-                    break;
-                default:
-                    this.aqlDisable = false;
-                    this.percentQtyDisable = false;
-                    break;
+            if ( !this.critRecord.classification || !this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
+                this.aqlDisable = true;
+                this.inspectionLevelDisable = true;
+                this.percentQtyDisable = true;
+            } else {
+                let cls = this.critRecord.classification;
+                let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
+                switch (level) {
+                    case 'Minor':
+                    case 'Major':
+                    case 'Critical':
+                        this.aqlDisable = true;
+                        this.percentQtyDisable = true;
+                        break;
+                    default:
+                        this.aqlDisable = false;
+                        this.percentQtyDisable = false;
+                        break;
+                }
             }
         } else if ( this.critRecord.planCode == "AUTO") {
             this.percentQtyDisable = true;
@@ -756,7 +782,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.planCode ) {
             // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
-            // this.getInspectionLevelListByPlanCode();
+            this.getInspectionLevelListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }

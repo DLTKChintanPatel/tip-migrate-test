@@ -321,12 +321,8 @@ class ReassigneeFindFormController {
         }
 
         angular.element('#reassignModel').modal('hide');
-        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
-            this.getAppIds();
-        } else {
             this.reassign();
         }
-    }
 
     getModuleForScreenName(moduleScreenName) {
         let result = "";

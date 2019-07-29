@@ -168,12 +168,14 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            if (e.row && e.row.data && (e.row.data.tipDefault == 'T' || e.row.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.row.key != this.domain.currentSelectedSizeRecord))) {
-                e.cancel = true;
-            }
+            // if(e.row.data.tipDefault == 'T' || e.row.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.row.key != this.domain.currentSelectedSizeRecord)) {
+            //     e.cancel = true;
+            // }
         };
         gridConfig.onEditingStart = (e) => {
-
+            if (e.data.tipDefault == 'T' || e.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.data != this.domain.currentSelectedSizeRecord)) {
+                e.cancel = true;
+            }
         };
         gridConfig.onRowUpdating = (e) => {
             if (e.newData.sampleCode) {

@@ -170,6 +170,32 @@ class CaActionHistoryController extends CorrectiveActionController {
             });
         }
     }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {
+                    super.unlockCa( this.domain.selectedListRow.casn );
+                    this.domain.setCaReturnState(null);
+}
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if ( this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {
+                    super.unlockCa(this.domain.selectedListRow.casn, true);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default CaActionHistoryController;

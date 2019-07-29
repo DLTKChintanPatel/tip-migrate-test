@@ -1,30 +1,30 @@
-// LINT_TAG F6364B5ECAA669B40451553FF72A8657BA2B085E5F33DD99CB61AE875F8E7D38
+// LINT_TAG 1E6B0D7E93F9671621BDA6E7C4E4195BFACE066FEDFEB97510091E4C1261F8C7
 'use strict';
 import $log from 'hlog';
-import RiPriorityByProjectController from '../riPriorityByProject.controller'
-import {openProjectFindForm} from '../../../../common/projectFindForm/projectFindForm.controller';
+import RiPriorityByProjectController from '../riPriorityByProject.controller';
+import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 
 class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
     constructor(riPriorityByProjectQueryService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByProjectService, messageDialogBoxService) {
-        super("riPriorityByProjectQuery", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByProjectQuery", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByProjectQueryService = riPriorityByProjectQueryService;
         this.parentScope = $scope.$parent.$parent;
         this.projectMRUValues = this.dataService.getMRUList('projectMRU');
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.query = {};
     }
 
-    query(){
+    query() {
         $log.info( 'query' );
         let params = {
-            project: this.domain.query.project,
-            inspPriority: this.domain.query.inspPriority,
-            businessUnit: this.userData.businessUnit
+            "project":      this.domain.query.project,
+            "inspPriority": this.domain.query.inspPriority,
+            "businessUnit": this.userData.businessUnit
         };
         this.updateMRUs();
         this.riPriorityByProjectQueryService.getRiPriorityList( params )
@@ -48,14 +48,17 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
     }
 
     updateMRUs () {
-        if(this.domain.query.project) {
+        if (this.domain.query.project) {
             this.dataService.addMRUEntry('projectMRU', this.domain.query.project);
         }
     }
 
     openProjectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.findFormLoaded.project = true;
+        setTimeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRows) {
