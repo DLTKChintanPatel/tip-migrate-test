@@ -1,4 +1,4 @@
-// LINT_TAG D049EBD98275878CC8AA494096309F76F3CDA4C62932F41F97C9ADF26E998691
+// LINT_TAG 6B711398FE1E275B78B9F9B514A99050DEF7C25FA2892B08FC13192EBA17243E
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -18,6 +18,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         this.customerMasterPartNumberService = customerMasterPartNumberService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.customerMasterService = customermasterservice;
+        this.cancelling = false;
 
         this.aaa = 'flag for init';
 
@@ -138,7 +139,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     }
 
     checkPart() {
-        if (!this.dispData.partNumber) {
+        if (!this.dispData.partNumber || this.cancelling) {
             return;
         }
         if (!this.curPart || this.curPart.partNumber != this.dispData.partNumber) {
@@ -224,6 +225,9 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     }
 
     savePartNumberRel() {
+        if (this.dispData.partNumber) {
+            this.dispData.partNumber = this.dispData.partNumber.toUpperCase();
+        }
         let params = {
             "partNumberRel": this.dispData
         };
@@ -470,11 +474,16 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         return reg;
     }
 
+    setCancelling() {
+        this.cancelling = true;
+    }
+
     custPartSerialClickCancel() {
         angular.element('#custPartSerialForm').modal('hide');
         this.dataEdited = false;
         this.curPart = {};
         this.dispData = {};
+        this.cancelling = false;
     }
 
     getListGridConfigs() {

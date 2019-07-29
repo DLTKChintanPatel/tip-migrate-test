@@ -56,7 +56,7 @@
                                 <label>{{vm.vari[0].CUSTOMER_PART_NUMBER}}</label>
                             </div> 
                             <div class="col-sm-12">
-                                <input id="custPartNum" type="text" class="form-control" ng-model="vm.dispData.partNumber" maxlength="50" ng-blur="vm.checkPart()" ng-change="vm.dataChanged()" ng-disabled="vm.dispData.ro">
+                                <input id="custPartNum" type="text" class="form-control uppercase" ng-model="vm.dispData.partNumber" maxlength="50" ng-blur="vm.checkPart()" ng-change="vm.dataChanged()" ng-disabled="vm.dispData.ro">
                                 <span ng-click="vm.findPart()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" ng-if="!vm.dispData.ro" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -177,7 +177,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" ng-if="!vm.dispData.ro" ng-disabled="!vm.dataEdited" ng-click="vm.custPartSerialClickSave()">{{vm.vari[0].SAVE}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.custPartSerialClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-mousedown="vm.setCancelling()" ng-click="vm.custPartSerialClickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
