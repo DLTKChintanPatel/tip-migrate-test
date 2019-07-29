@@ -1,4 +1,4 @@
-// LINT_TAG DDDCFD8F54A1819075BFB9D611F002F34E1A8B126779FB37FF6427D604DAB691
+// LINT_TAG 214C6C76C2FC7150533C391C3B8A7C718CFEAF4EC3D148D5B7FF4344AC1146F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,11 +9,13 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
+import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -23,8 +25,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+
+import java.util.Date;
+
 /**
- *
  * @author muntasir
  */
 @Service(value = "InterfaceERPService")
@@ -57,7 +61,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         while (reConnectTry < 3) {
             SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             canOpen = canConnectionOpen(sessionFactory, agentInfo);
-            if(canOpen) {
+            if (canOpen) {
                 break;
             }
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -65,10 +69,10 @@ public class InterfaceERPService extends BaseBackgroundService {
             Thread.sleep(5000);
             reConnectTry++;
         }
-        if(!canOpen) {
+        if (!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Cant not Connect to host database. Tried 3 times");
-            return  false;
+            return false;
         }
 
         if ((EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agentInfo.getAgentStatus()))) {
@@ -110,5 +114,151 @@ public class InterfaceERPService extends BaseBackgroundService {
         session.close();
         return response;
     }
-    
+
+    @Override
+    public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        GAgentStatus status = null;
+
+        try {
+            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+            InterfaceAgentOptions agentOptions;
+            agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
+
+            if (EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) || EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(status.getAgentStatus())) {
+                return false;
+            }
+
+            if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
+                status.setLastRunTime(new Date());
+                status.setNextStartTime(AgentUtil.calculateNextRunTime(null, agentOptions.scheduleType, agentOptions.scheduleInterval));
+                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
+                agentStatusDAO.update(status);
+            }
+
+
+            response = processAgent(agentInfo);
+            response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
+
+        } catch (Exception e) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Failed to process Agent" + agentInfo.getAgentType());
+        } finally {
+            if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
+                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+                agentStatusDAO.update(status);
+            }
+        }
+
+
+        return response;
+    }
+
+    private Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
+
+        Boolean response = false;
+        long logId = 0L;
+
+        String agentType = agentInfo.getAgentType();
+
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " + agentType + " interface to staging");
+            switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
+                case ASL:
+                    response = processAgentASL(agentInfo, logId);
+                    break;
+                case BOM:
+                    response = processAgentBom(agentInfo, logId);
+                    break;
+                case COMMODITY:
+                    response = processAgentCommodity(agentInfo, logId);
+                    break;
+                case CONTRACT:
+                    response = processAgentProject(agentInfo, logId);
+                    break;
+                case CUSTOMER:
+                    response = processAgentCustomer(agentInfo, logId);
+                    break;
+                case ITEM_MASTER:
+                    response = processAgentItemMaster(agentInfo, logId);
+                    break;
+                case PO_LINE:
+                    response = processAgentPoLine(agentInfo, logId);
+                    break;
+                case RECEIVER:
+                    response = processAgentReceiver(agentInfo, logId);
+                    break;
+                case REPAIR_ORDER:
+                    response = processAgentRepairOrder(agentInfo, logId);
+                    break;
+                case ROUTING:
+                    response = processAgentRouting(agentInfo, logId);
+                    break;
+                case VENDOR:
+                    response = processAgentVendor(agentInfo, logId);
+                    break;
+                case WORK_ORDER:
+                    response = processAgentWorkOrder(agentInfo, logId);
+                    break;
+                default:
+                    logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
+                    break;
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed " + agentType + " interface to staging");
+
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Interface" + agentInfo.getMrpType() + "ToTipQaService.processAgent" + agentType + " Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+
+        return response;
+    }
+
+    Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentProject(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
 }
