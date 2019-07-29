@@ -51,6 +51,18 @@ public class GAqlSampleDAO extends BaseDAO{
         return repsonse;
     }
     
+    public List<GAqlSample> getAQLListByPlanCodeWithAQL(List<String> businessUnitList, String planCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GAqlSample.class);
+        ca.add(Restrictions.eq("planCode", planCode));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("rStatus", "A"));
+//        ca.add(Restrictions.isNotNull("aql"));
+//        ca.setProjection(Projections.distinct(Projections.property("aql")));
+        List<GAqlSample> repsonse = ca.list();
+        return repsonse;
+    }
+    
     public GAqlSample getGAqlSample(String busUnit, BigDecimal aql, String planCode, String sampleCode, String planType) {
         Session session = sessionFactory.getCurrentSession();
 

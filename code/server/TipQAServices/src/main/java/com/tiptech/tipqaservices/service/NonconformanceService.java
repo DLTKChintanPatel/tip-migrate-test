@@ -2885,16 +2885,17 @@ public class NonconformanceService {
 
 //        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
         ncResponse.setNcRecord(nonconformance);
-        if(!aRequest.isIsNcViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                ncResponse.setRecordAlreadyLocked(true);
-                ncResponse.setMessage(lockResponse.getMessage());
-                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }else{
-                ncResponse.setRecordAlreadyLocked(false);
-            }
-        }
+        //Lock the record only if user is viewing on screen. Do not need to lock the record if user is in list screen
+//        if(!aRequest.isIsNcViewOnly()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                ncResponse.setRecordAlreadyLocked(true);
+//                ncResponse.setMessage(lockResponse.getMessage());
+//                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }else{
+//                ncResponse.setRecordAlreadyLocked(false);
+//            }
+//        }
 
         return ncResponse;
     }
@@ -3403,7 +3404,7 @@ public class NonconformanceService {
         boolean doSave= true;
         switch (finalStatus) {
             case SPR:
-                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
                 break;
             case WCA:
                 nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -3516,11 +3517,17 @@ public class NonconformanceService {
         return fetched;
     }
 
-    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {
+    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, NcProcessToNextStatusRequestDTO request) throws Exception {
         //TODO all other tasks to get to SPR
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             aNonconformance.setNcStatus("SPR");
+            if(!isNullorEmpty(request.getNcWhoResp())){
+                aNonconformance.setNcWhoResp(request.getNcWhoResp());
+            }
+            else {
             aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            }
+            
             //Set next escalation date
             if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifySpr()!= null){
                 aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit()));

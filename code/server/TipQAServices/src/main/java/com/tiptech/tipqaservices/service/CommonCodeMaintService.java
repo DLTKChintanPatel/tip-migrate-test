@@ -3566,11 +3566,7 @@ public class CommonCodeMaintService {
     public GtProcessResponseListDTO queryGtProcess(QueryRequestDTO req) throws Throwable {
         GtProcessResponseListDTO response = new GtProcessResponseListDTO();
 
-        List<String> buList = new ArrayList();
-        buList.add(userInfo.getBusinessUnit());
-        if(userInfo.getMasterBusinessUnit() != null) {
-            buList.add(userInfo.getMasterBusinessUnit());
-        }
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         List<GtAllowPairDTO> pairs = securityDao.getGtAllowedPairs(userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
 
@@ -4777,11 +4773,11 @@ public class CommonCodeMaintService {
 
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
-//        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        List<String> businessUnitList = new ArrayList<>();
+//        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
-        List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCode(businessUnitList, request.getPlanCode());
+        List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCodeWithAQL(businessUnitList, request.getPlanCode());
         for(GAqlSample temp : aqlList) {
             GAqlSampleDTO mergedRecord = new GAqlSampleDTO();
             copyProperties(temp, mergedRecord);
@@ -5297,6 +5293,25 @@ public class CommonCodeMaintService {
         return response;
     }
     
+    public SampleMethodListResponseDTO getFullSampleMethodList(SampleMethodListRequestDTO request) throws Exception {
+        SampleMethodListResponseDTO response = new SampleMethodListResponseDTO();
+        List<GSamplePlans> samplePlans = gSamplePlanDAO.getFullSamplePlanList(request.getBusinessUnit(), request.getPlanCode(), request.getPlanName(), request.getPlanOrder(), request.getAppliesToRi(), request.getAppliesToIp());
+        List<GSamplePlansDTO> samplePlanDTO = new ArrayList<>();
+        for(GSamplePlans tempLevel : samplePlans) {
+            GSamplePlansDTO tempDTO = new GSamplePlansDTO();
+            PropertyHelper.copyProperties(tempLevel, tempDTO);
+            if(tempDTO.getGSamplePlansPk() != 0) {
+                GSamplePlansExt ext = gSamplePlanDAO.getSamplePlanExt(tempDTO.getGSamplePlansPk(), tempDTO.getBusinessUnit());
+                if(ext != null) {
+                    tempDTO.setDateRevised(ext.getDateRevised());
+                    tempDTO.setRevisedBy(ext.getRevisedBy());
+                }
+            }
+            samplePlanDTO.add(tempDTO);
+        }
+        response.setSampleMethodList(samplePlanDTO);
+        return response;
+    }
     public AcExportClassificationResponseDTO getExportClassifications(AcExportClassificationRequestDTO request) {
         AcExportClassificationResponseDTO response = new AcExportClassificationResponseDTO();
         List<String> businessUnitList = null;

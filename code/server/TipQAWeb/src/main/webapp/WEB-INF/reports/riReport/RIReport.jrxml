@@ -123,7 +123,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="120" y="1" width="300" height="20" backcolor="#A1A1A1" uuid="4ce07831-3777-46b5-a5a3-b9dc4faed366"/>
 				<textElement textAlignment="Center">
-					<font size="14" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
@@ -900,7 +900,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="188" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="8850539d-cb73-4abd-addf-cc5fb90a470c"/>
 				<textElement textAlignment="Center">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
 			</textField>
@@ -1024,14 +1024,14 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="181" y="1" width="160" height="16" backcolor="#A1A1A1" uuid="ddd2a2ed-375d-4324-bc6f-91588b27660e"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Purchasing Detail"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="3" y="22" width="550" height="19" backcolor="#A1A1A1" uuid="9f5ed08e-eda4-4481-a77e-f21a31ba99ab"/>
 				<textElement verticalAlignment="Middle">
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Purchase Order Line Notes"]]></textFieldExpression>
 			</textField>
@@ -1041,14 +1041,14 @@
 			<staticText>
 				<reportElement x="0" y="46" width="125" height="16" uuid="7927261d-a54d-4822-a9c3-c5be4fddf49b"/>
 				<textElement textAlignment="Right">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[NOTE TO SUPPLIER:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="3" y="62" width="122" height="16" uuid="41174f50-e893-427a-b6a5-8fd11d03d3e9"/>
 				<textElement textAlignment="Right">
-					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[NOTE TO RECEIVER:]]></text>
 			</staticText>

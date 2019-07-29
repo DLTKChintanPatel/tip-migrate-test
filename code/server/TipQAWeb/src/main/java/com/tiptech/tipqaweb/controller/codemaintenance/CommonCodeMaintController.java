@@ -3522,6 +3522,22 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/getFullSampleMethodList", method = RequestMethod.PUT)
+    public SampleMethodListResponseDTO getFullSampleMethodList(@RequestBody SampleMethodListRequestDTO request) {
+        SampleMethodListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getFullSampleMethodList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SampleMethodListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/cm/getExportClassificationForCodeMaintenance", method = RequestMethod.PUT)
     public AcExportClassificationResponseDTO getExportClassifactionForCodeMaintenance(@RequestBody AcExportClassificationRequestDTO request) {
         AcExportClassificationResponseDTO response = null;
