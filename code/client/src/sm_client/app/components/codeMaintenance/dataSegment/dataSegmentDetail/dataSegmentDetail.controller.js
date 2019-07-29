@@ -1,4 +1,4 @@
-// LINT_TAG 8920ED80C7FCE0D4FC5213ABB2C9F833E4DB581FFE4548E1A49D304C25366E1A
+// LINT_TAG 62A281A6726A11459AF05C5BEDF454A8C0821F90CD9581260A0E0C8EB1F825D3
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1158,6 +1158,19 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'true'
+        };
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
         };
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
