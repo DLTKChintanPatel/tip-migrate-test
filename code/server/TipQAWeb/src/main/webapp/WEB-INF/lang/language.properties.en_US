@@ -8127,3 +8127,4 @@ PLEASE_ENTER_A_FROM_EMAIL = Please enter a 'From Email'
 PLEASE_ENTER_NOTIFICATION_DESCRIPTION = Please enter 'Notification Description'
 A_DUPLICATE_NOTIFICATION_TEMPLATE_EXISTS_PLEASE_REENTER = A duplicate Notification Template exists. Please re-enter.
 NOTIFICATION_TEMPLATE = Notification Template
+NO_DATA_PROVIDED_FOR_REQUEST=No data provided for request
