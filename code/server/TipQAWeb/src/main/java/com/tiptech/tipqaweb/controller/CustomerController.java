@@ -1,4 +1,4 @@
-// LINT_TAG D4136C383C1FBBC3BB27172ED738A217684A2893B9387EBDDCA90AEBEBB76DE
+// LINT_TAG F907E8B3752ED4F41B00611982C5062A9DB4017D98B25534E86058FEBA2B31C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,7 +156,13 @@ public class CustomerController {
     public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) {
         CustomerSiteContactResponseDTO response = null;
         try {
-            response = customerService.saveUpdateCustomerContact(request);
+            if(request != null && request.validate()) {
+                response = customerService.saveUpdateCustomerContact(request);
+            } else {
+                response = new CustomerSiteContactResponseDTO();
+                response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerSiteContactResponseDTO();

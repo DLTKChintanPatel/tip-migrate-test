@@ -1,4 +1,4 @@
-// LINT_TAG 4576CEE81FFC6346A5826F60934633A35E428FE94EB3CE68D4560F533267727A
+// LINT_TAG EBBD1B238B745A4BA370E5635D0D667A3156ECB7D75C9BD7E2F7CE6047DEE730
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -78,6 +78,7 @@ import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
+import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -961,13 +962,13 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
-    public SaveIpCriteriaRequestDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
-        SaveIpCriteriaRequestDTO response = null;
+    public UploadIpCriteriaResponseDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
+        UploadIpCriteriaResponseDTO response = null;
         try {
             response = inspectionService.uploadIpCriteria(request);            
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
-            response = new SaveIpCriteriaRequestDTO();
+            response = new UploadIpCriteriaResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
