@@ -1,4 +1,4 @@
-// LINT_TAG 6D0005DA99AC7366AEC051F4A8DF0465E1D9A4A63814F1E2FDF33EFAADD3C099
+// LINT_TAG DA3EB3D4B5CE589215ADD4967EC8D676677C1C2621CF95A493C84C2D3F8EA26C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2111,7 +2111,8 @@ class AuditResultController extends AuditProcessController {
             return false;
         }
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' ||
+        this.params.auditApproved == 'T' || this.domain.isAuditReadOnly) {
             return false;
         }
         return true;
