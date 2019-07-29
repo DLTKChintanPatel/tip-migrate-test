@@ -1,4 +1,4 @@
-// LINT_TAG 6E5EBE8853B0D40B88818357D639333F90A1B505AD6E7902FA80086D3B480406
+// LINT_TAG 306C6CBC3A2833F9C67DB735212123AC24113D788514CCFBAB08108D4EC2A5DB
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -170,6 +170,7 @@ import './fracas/fracas';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
+import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -329,6 +330,7 @@ export default angular.module('app.components', [
     "app.traceconfigmassdataentry",
     "app.gagerr",
     riSkipLotGeneral.name,
-    "app.fracas"
+    "app.fracas",
+    ncNotificationTemplate.name
 ])
     .controller('ComponentController', ComponentController);
