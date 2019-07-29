@@ -766,16 +766,17 @@ public class CorrectiveActionService extends BaseDAO {
         response.setGPartCriticalityList(partCriticalityList);
         response.setCaHumanFactorCategoryList(humanFactorCategoryList);
 
-        if (!request.getIsCaViewOnly()) {
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getCasn(), "CA", request.getLoginId(), request.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setRecordAlreadyLocked(true);
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            } else {
-                response.setRecordAlreadyLocked(false);
-            }
-        }
+        //Lock the record only if user is viewing on screen. Do not need to lock the record if user is in list screen
+//        if (!request.getIsCaViewOnly()) {
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getCasn(), "CA", request.getLoginId(), request.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setRecordAlreadyLocked(true);
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            } else {
+//                response.setRecordAlreadyLocked(false);
+//            }
+//        }
         return response;
     }
 

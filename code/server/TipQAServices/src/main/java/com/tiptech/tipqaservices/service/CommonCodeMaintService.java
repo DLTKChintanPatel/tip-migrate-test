@@ -1,4 +1,4 @@
-// LINT_TAG F7106991F30BC141102648495712780ACC70F2297AA698E4DE5DD47838C703F4
+// LINT_TAG AB65C7138CC33BBA4825A835CACCB64E2D229D72303890B57D7BF3CA682497C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3566,11 +3566,7 @@ public class CommonCodeMaintService {
     public GtProcessResponseListDTO queryGtProcess(QueryRequestDTO req) throws Throwable {
         GtProcessResponseListDTO response = new GtProcessResponseListDTO();
 
-        List<String> buList = new ArrayList();
-        buList.add(userInfo.getBusinessUnit());
-        if(userInfo.getMasterBusinessUnit() != null) {
-            buList.add(userInfo.getMasterBusinessUnit());
-        }
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         List<GtAllowPairDTO> pairs = securityDao.getGtAllowedPairs(userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
 
@@ -4777,11 +4773,11 @@ public class CommonCodeMaintService {
 
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
-//        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+//        List<String> businessUnitList = new ArrayList<>();
+//        businessUnitList.add(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
-        List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCode(businessUnitList, request.getPlanCode());
+        List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCodeWithAQL(businessUnitList, request.getPlanCode());
         for(GAqlSample temp : aqlList) {
             GAqlSampleDTO mergedRecord = new GAqlSampleDTO();
             copyProperties(temp, mergedRecord);

@@ -596,7 +596,7 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "/getAqlSampleList", method = RequestMethod.PUT)
-    public GetAQLListResponseDTO saveFirstReceipt( @RequestBody GetAQLListRequestDTO req ) {
+    public GetAQLListResponseDTO getAqlSampleList( @RequestBody GetAQLListRequestDTO req ) {
         GetAQLListResponseDTO response = null;
         try {
             if ( req != null && req.validate() ) {
