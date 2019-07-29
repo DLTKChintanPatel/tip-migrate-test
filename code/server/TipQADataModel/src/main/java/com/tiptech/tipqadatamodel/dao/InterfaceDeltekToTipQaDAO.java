@@ -1,4 +1,4 @@
-// LINT_TAG 9EBC67A30B2735EFC0A3565876E19B5BBB4CD4FE0557B7E5CE90721437B9E7D
+// LINT_TAG EDA4E168EEDC249869CA07902B2CFD50731C011B07E272D8B07D7E11EDF34007
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,11 +30,6 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
@@ -86,7 +81,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
-        super.getEBSConnection(MRP_TYPE.DELTEK);
+        getEBSConnection(MRP_TYPE.DELTEK);
     }
 
     public Boolean isViewPresent(SessionFactory sessionFactoryDeltek, String viewName) {
@@ -755,13 +750,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId)
             throws  Exception {
         Boolean response = false;
-        return response;
-    }
-
-    public Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId)
-            throws Exception {
-        Boolean response = false;
-
         return response;
     }
 
