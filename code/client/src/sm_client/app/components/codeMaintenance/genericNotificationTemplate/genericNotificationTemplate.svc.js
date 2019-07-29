@@ -6,6 +6,30 @@ class genericNotificationTemplateService {
         this.dataService = dataService;
     }
 
+    getMemoText(params) {
+        return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    getInsertFieldList(moduleType) {
+        if (moduleType == 'NC') {
+            return [
+                'Record Link',
+                'NC Number',
+                'NC Type',
+                'NC Status',
+                'Date Created',
+                'Supplier Number',
+                'Supplier Name',
+                'Part Number',
+                'Work Order',
+                'Receiver Number',
+                'PO Number',
+                'Project',
+            ];
+        }
+        return [];
+    }
+
     getToolBarItems () {
         return [
             "undo",

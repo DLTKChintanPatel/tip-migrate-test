@@ -8,10 +8,11 @@
     </div>
     <div class="row" style="margin-top: 50px">
         <div class="col-md-8">
-            <ul class="list-group">
-                <li class="list-group-item" 
+            <div class="list-group">
+                <a  class="list-group-item {{vm.currentSelectedTemplate.description == template.description ? 'active': ''}}" 
                     style="padding-top:5px; padding-bottom:5px;line-height: 30px;"
                     class="form-group"
+                    ng-click="vm.clickOnTemplate(template)"
                     ng-repeat="template in vm.templateList track by template.description">
                     <div class="row">
                         <div class="col-xs-12 col-md-12">
@@ -27,8 +28,8 @@
                             </button>
                         </div>
                     </div>
-                </li>
-            </ul>
+                </a>
+            </div>
         </div>
     </div>
 </div>

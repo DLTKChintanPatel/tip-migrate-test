@@ -24,35 +24,49 @@ class genericNotificationTemplateController extends ComponentController {
         };
     }
 
+    clickOnTemplate(template) {
+        this.currentSelectedTemplate = cloneDeep(template);
+    }
+
     activate() {
         this.templateList = this.templateList ? this.templateList : [];
-        this.insertFieldList = this.insertFieldList ? this.insertFieldList : [];
+        this.insertFieldList = this.genericNotificationTemplateService.getInsertFieldList(this.moduleType);
         this.currentSelectedTemplate = {};
-        this.editorOptions = this.getEditorConfig();
         this.recordEdited = false;
         this.newRecord = false;
+        this.contentEdited = false;
+        this.getNotificationTemplates().then(() => {
+            this.editorOptions = this.getEditorConfig();
+        });
     }
 
     createNewTemplate() {
-        // TODO: may be set module type
-        this.currentSelectedTemplate = {
-            "description": '',
-            "content":     '',
-            "subject":     '',
-            "fromEmail":   ''
-        };
+        this.$timeout(() => {
+            this.currentSelectedTemplate = {
+                "description":  '',
+                "content":      '',
+                "subject":      '',
+                "fromEmail":    '',
+                "moduleType":   this.moduleType,
+                "businessUnit": this.userData.businessUnit
+            };
+        });
         this.newRecord = true;
         this.recordEdited = true;
+        this.contentEdited = true;
         angular.element('#editTemplateModal').modal('show');
     }
 
     copyTemplate() {
         this.currentSelectedTemplate = {
             ...this.currentSelectedTemplate,
-            "description": '',
+            "description":             '',
+            "contentMtsn":             0,
+            "gNotificationTemplatePk": 0,
         };
         this.newRecord = true;
         this.recordEdited = true;
+        this.contentEdited = true;
     }
 
     validateAllFields() {
@@ -74,10 +88,11 @@ class genericNotificationTemplateController extends ComponentController {
                     if (this.newRecord) {
                         this.$timeout(()=> {
                             this.templateList.push(updatedTemplate);
+                            this.currentSelectedTemplate = cloneDeep(updatedTemplate);
                         }, 0);
                     } else {
                         this.templateList.forEach(template => {
-                            if (template.description == updatedTemplate.description) {
+                            if (template.description == updatedTemplate.description && template.moduleType == updatedTemplate.moduleType) {
                                 merge(template, updatedTemplate);
                             }
                         });
@@ -112,6 +127,7 @@ class genericNotificationTemplateController extends ComponentController {
             } else {
                 instance.insertText(instance.getLength(), `<${this.selectedField}>`);
             }
+            this.contentEdited = true;
             this.valueChanged();
         }
     }
@@ -123,6 +139,7 @@ class genericNotificationTemplateController extends ComponentController {
     cancelEditTemplate() {
         this.recordEdited = false;
         this.newRecord = false;
+        this.contentEdited = false;
         angular.element('#editTemplateModal').modal('hide');
     }
 
@@ -147,6 +164,7 @@ class genericNotificationTemplateController extends ComponentController {
             let quillInstance = instance.getQuillInstance();
             quillInstance.on('text-change', function (delta, oldDelta, source) {
                 if (source == 'user') {
+                    self.contentEdited = true;
                     self.valueChanged();
                 }
             });
@@ -172,7 +190,14 @@ class genericNotificationTemplateController extends ComponentController {
         this.selectedField = '';
         this.newRecord = false;
         this.recordEdited = false;
+        this.contentEdited = false;
         angular.element('#editTemplateModal').modal('show');
+        this.getMemoText(this.currentSelectedTemplate.contentMtsn)
+            .then(memoHtml => {
+                this.$timeout(()=> {
+                    this.currentSelectedTemplate.content = memoHtml;
+                });
+            });
     }
 
     showWarningMessage(message) {
@@ -183,26 +208,111 @@ class genericNotificationTemplateController extends ComponentController {
         this.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WISH_TO_DELETE_THIS_NOTIFICATION_TEMPLATE'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO).then(pressedButton => {
             if (pressedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.checkIfTemplateAlreadyRelated(template)
-                    .then(({ alreadyRelated, moduleType, recordType })=> {
-                        if (alreadyRelated) {
-                            let message = 'THIS_NOTIFICATION_TEMPLATE_IS_USED_IN_THE_FOLLOWING_MODULETYPE_TYPES_RECORDTYPE_CANNOT_DELETE';
-                            message = this.getVariMessage(message);
-                            message = message.replace('%moduleType%', moduleType);
-                            message = message.replace('%recordType%', recordType);
-                            this.showWarningMessage(message);
-                        } else {
-                            this.deleteTemplateFromDb(template)
-                                .then(()=> {
-                                    // TODO: change it, delete by pk
-                                    this.templateList = this.templateList.filter(row => !angular.equals(row, template));
-                                }).catch(err => {
-                                    this.showWarningMessage(err);
-                                });
-                        }
+                this.deleteTemplateFromDb(template)
+                    .then(() => {
+                        this.$timeout(()=>{
+                            this.templateList = this.templateList.filter(row =>
+                                !(row.description == template.description
+                                    && row.moduleType == template.moduleType));
+                        }, 0);
                     }).catch(err => {
                         this.showWarningMessage(err);
                     });
+            }
+        });
+    }
+
+    deleteTemplateFromDb(template) {
+        if (!template.gNotificationTemplatePk) {
+            return Promise.resolve();
+        } else {
+            let params = {
+                "template":     template,
+                "businessUnit": this.userData.businessUnit
+            };
+            return new Promise((resolve, reject) => {
+                this.dataService.deleteNotificationTemplate(params)
+                    .then(result =>  result.data)
+                    .then(data => {
+                        if (data.message) {
+                            let message = this.getVariMessage(data.message);
+                            message = message.replace('%moduleType%', data.moduleType);
+                            message = message.replace('%recordType%', data.recordType);
+                            reject(message);
+                        } else {
+                            resolve();
+                        }
+                    });
+            });
+        }
+    }
+
+    saveTemplateInDb(template) {
+        let params = {
+            "template":     cloneDeep(template),
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.contentEdited) {
+            params.contentEdited = true;
+            params.content = template.content;
+        }
+        params.template.content = '';
+        return new Promise((resolve, reject) => {
+            this.dataService.saveNotificationTemplate(params)
+                .then(result => result.data)
+                .then(data => {
+                    if (data.message) {
+                        reject(data.message);
+                    } else {
+                        resolve(data.template);
+                    }
+                });
+        });
+    }
+
+    getNotificationTemplates() {
+        let params = {
+            "moduleType":   this.moduleType,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getNotificationTemplates(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                }
+            });
+    }
+
+    getMemoText(mtsn) {
+        if (!mtsn) {
+            return new Promise((resolve) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.currentSelectedTemplate) {
+                let memoTextRequestDTO = {
+                    "moduleType":   "G",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
+                    "businessUnit": this.currentSelectedTemplate.businessUnit
+                };
+                if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
+                    this.genericNotificationTemplateService.getMemoText(memoTextRequestDTO).then(data => {
+                        if (data.message) {
+                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                        } else {
+                            res(data.memoHtml);
+                        }
+                    });
+                } else {
+                    res('');
+                }
+            } else {
+                res('');
             }
         });
     }

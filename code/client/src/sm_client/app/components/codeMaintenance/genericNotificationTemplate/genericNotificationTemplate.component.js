@@ -11,12 +11,8 @@ let genericNotificationTemplateComponent = function() {
         "restrict":     'E',
         "controllerAs": 'vm',
         "scope":        {
-            'templateList':                  '<',
-            'readOnly':                      '<',
-            'insertFieldList':               '<',
-            'checkIfTemplateAlreadyRelated': '<',
-            'deleteTemplateFromDb':          '<',
-            'saveTemplateInDb':              '<',
+            'readOnly':   '<',
+            'moduleType': '<'
         },
         "bindToController": true
     };
