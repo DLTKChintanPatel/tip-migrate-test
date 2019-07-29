@@ -4113,9 +4113,12 @@ input:checked + .slider:before {
 /*Toggle switch ends */
 
 input[type=checkbox], input[type=radio] {
-  margin: 4px 0 0;
+  margin: 4px 10px 0;
   line-height: normal;
-  margin-right: 10px;
+}
+
+.radio-label {
+  margin-right: 10px
 }
 
 @font-face {

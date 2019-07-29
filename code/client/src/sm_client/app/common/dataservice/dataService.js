@@ -1,4 +1,4 @@
-// LINT_TAG F7E8A8EAF3C3814CC154AF98B067123FDD906C9848A29DA6D6C590B83E5FF7AF
+// LINT_TAG B106C9909A3DA6AD495780202E3AB3F1963A67BA55D07CDB9EE26D080188D7CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3718,6 +3718,10 @@ class DataService {
         return this.doPut('sf/autoGenerateSerialNumbers', params);
     }
 
+    autoAssignCustSerialNumbers(params) {
+        return this.doPut('sf/autoAssignCustSerialNumbers', params);
+    }
+
     reassignSerialNumbersToWO(params) {
         return this.doPut('sf/reassignSerialNumbersToWO', params);
     }
@@ -5436,6 +5440,10 @@ class DataService {
         return this.doPut("getToolForBuCreate", params);
     }
 
+    getCustomerPartRel(params) {
+        return this.doPut("customer/getCustomerPartRel", params);
+    }
+    
     saveUpdateCustomerPartRel(params) {
         return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
