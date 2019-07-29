@@ -1,4 +1,4 @@
-// LINT_TAG 3EAFD0886D74A528BCACDF735501B24C22629727CF58FFF344806FDACDA10AB1
+// LINT_TAG F3CA910541FC3AAB2425C4DC1C3C6EEDC1255A0E221B3FACE8363D8E168492A2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -211,12 +211,15 @@ class SerialAssignController extends ComponentController {
         let self = this;
         let ginst = getGridInstance(this.sfeSnAssignGridContainer);
         let rows = ginst.getSelectedRowsData();
+        // validate
         for (let i = 0; i < rows.length; i++) {
             if (rows[i].custSerialNumber) {
                 let message = "CUSTOMER_SERIAL_NUMBER_ALREADY_ASSIGNED";
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
             }
         }
+        // run
         let params = {
             "workOrder":         this.workOrderData.workOrder,
             "customerNumber":    this.workOrderData.customerId,
