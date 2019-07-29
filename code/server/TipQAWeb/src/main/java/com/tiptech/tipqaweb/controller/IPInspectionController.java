@@ -1,4 +1,4 @@
-// LINT_TAG 33767ADC4040DF1D40863A521263CB8C2470AADF580690D514986181DA09200C
+// LINT_TAG B59B36F92CD20059A9B3416BB353652428B532A681F4F878760A140088AD6941
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -81,8 +81,8 @@ import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
-import com.tiptech.tipqaservices.dto.SaveIpNumCustomDataCalcHistRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveIpNumCustomDataCalcHistResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
@@ -1039,11 +1039,11 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/saveIpNumCustomDataCalcHist", method = RequestMethod.PUT)
-    public SaveIpNumCustomDataCalcHistResponseDTO saveIpNumCustomDataCalcHist(@RequestBody SaveIpNumCustomDataCalcHistRequestDTO request) {
-        SaveIpNumCustomDataCalcHistResponseDTO response = new SaveIpNumCustomDataCalcHistResponseDTO();
+    public SaveIpNumCustDataCalcHistResponseDTO saveIpNumCustDataCalcHist(@RequestBody SaveIpNumCustDataCalcHistRequestDTO request) {
+        SaveIpNumCustDataCalcHistResponseDTO response = new SaveIpNumCustDataCalcHistResponseDTO();
         try{
             if(request != null && request.validate()) {
-                response = inspectionService.saveIpNumCustomDataCalcHist(request);
+                response = inspectionService.saveIpNumCustDataCalcHist(request);
             }
         } catch(Throwable e) {
             logger.error(e.getMessage(), e);

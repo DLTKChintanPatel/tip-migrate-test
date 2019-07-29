@@ -8674,3 +8674,4 @@ A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD =  A Formula is missin
 SEGMENT_NAME_REQUIRED = Please select Segment Name before continuing
 FIRST_DATA_SEGMENT_DATE_TIME = A Date & Time data Segment is required for row 1 before continuing
 AT_LEAST_ONE_TIME_DURATION = At lease one Time Duration Data Segment is required to be entered before continuing
+ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE = One or more Custom Data Calculations are not within tolerance for the Characteristic %1%. Please take the appropriate action

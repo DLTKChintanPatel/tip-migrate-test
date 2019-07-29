@@ -1,4 +1,4 @@
-// LINT_TAG 380462059408A15E6A8BFFF2D6B36EF496411E8F1014307213839B1545BF2DE9
+// LINT_TAG 581F833AA9E38F91FE19169AF59977D9EE4892093FC2B19B219A02E61AF6FC68
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -13,7 +13,7 @@ import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpMaster;
-import com.tiptech.tipqadatamodel.domain.IpNumCustomDataCalcHist;
+import com.tiptech.tipqadatamodel.domain.IpNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
@@ -63,13 +63,10 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -3048,32 +3045,39 @@ public class InspectionDAO extends BaseDAO {
         return response;
     }
     
-    public IpNumCustomDataCalcHist saveIpNumCustomDataCalcHist(IpNumCustomDataCalcHist ipNumCustomDataCalcHist, String customDataCalc) {
+    public IpNumCustDataCalcHist saveIpNumCustDataCalcHist(IpNumCustDataCalcHist ipNumCustDataCalcHist, String customDataCalc) {
         Session session = sessionFactory.getCurrentSession();
         Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
-        ipNumCustomDataCalcHist.setCustomDataCalc(clob);
-        boolean success = saveOrUpdate(ipNumCustomDataCalcHist);
+        ipNumCustDataCalcHist.setCustomDataCalc(clob);
+        boolean success = saveOrUpdate(ipNumCustDataCalcHist);
         if(success) {
-            return ipNumCustomDataCalcHist;
+            return ipNumCustDataCalcHist;
         } else {
             return null;
         }
     }
-    public IpNumCustomDataCalcHist getLatestRevisionIpNumCustomDataCalcHistByIpNumResultFk(long ipNumResultFk) {
+    public IpNumCustDataCalcHist getLatestRevisionIpNumCustDataCalcHistByIpNumResultFk(long ipNumResultFk) {
         Session session = sessionFactory.getCurrentSession();
-        return getLatestRevisionIpNumCustomDataCalcHistByIpNumResultFk(session, ipNumResultFk);
+        return getLatestRevisionIpNumCustDataCalcHistByIpNumResultFk(session, ipNumResultFk);
     }
     
-    public IpNumCustomDataCalcHist getLatestRevisionIpNumCustomDataCalcHistByIpNumResultFk(Session session, long ipNumResultFk) {
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(IpNumCustomDataCalcHist.class);
-        Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("ipNumResultFk", ipNumResultFk));
-        maxRevisionQuery.setProjection(proj);
-
-        Criteria cr = session.createCriteria(IpNumCustomDataCalcHist.class);
-        cr.add(Restrictions.eq("ipNumResultFk", ipNumResultFk));
-        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        IpNumCustomDataCalcHist result = (IpNumCustomDataCalcHist) cr.uniqueResult();
-        return result;
+    public IpNumCustDataCalcHist getLatestRevisionIpNumCustDataCalcHistByIpNumResultFk(Session session, long ipNumResultFk) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT A.* \n");
+        sql.append(" FROM IP_NUM_CUST_DATA_CALC_HIST A\n");
+        sql.append(" INNER JOIN (SELECT MAX(REVISION) AS MAX_REV\n");
+        sql.append(" FROM IP_NUM_CUST_DATA_CALC_HIST\n");
+        sql.append(" WHERE IP_NUM_RESULT_FK = :ipNumResultFk) AS B\n");
+        sql.append(" ON A.REVISION = B.MAX_REV\n");
+        sql.append(" WHERE A.IP_NUM_RESULT_FK = :ipNumResultFk\n");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(IpNumCustDataCalcHist.class);
+        
+        query.setParameter("ipNumResultFk", ipNumResultFk);
+        
+        IpNumCustDataCalcHist response = (IpNumCustDataCalcHist) query.uniqueResult();
+        
+        return response;
     }
 }

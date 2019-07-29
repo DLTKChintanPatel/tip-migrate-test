@@ -1,26 +1,21 @@
-// LINT_TAG CBF9D6DEBC1D855242A2D054C07072EF4F51979246CD6A64F4CE4E3B6DBF1BE9
+// LINT_TAG 41340AA8B8C0A4D285EA622AD6353586D65CCA32A172249EC4F8C67AFDF75663
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.domain;
+package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import java.sql.Clob;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
 
 
-public class IpNumCustomDataCalcHist extends DomainBase {
-    
-    private long ipNumCustomDataCalcHistPk;
+public class IpNumCustDataCalcHistDTO extends BaseDTO {
+    private long ipNumCustDataCalcHistPk;
     private String whoModified;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -30,19 +25,16 @@ public class IpNumCustomDataCalcHist extends DomainBase {
     private long gUiElementsFk;
     private long elementId;
     private String businessUnit;
-    @Lob
-    @Basic(fetch = FetchType.EAGER) 
-    @Column(name="CUSTOM_DATA_CALC", columnDefinition="CLOB", nullable=true)
-    private Clob customDataCalc;
+    private String customDataCalc;
     private long ipNumResultFk;
     private String moduleName;
 
-    public long getIpNumCustomDataCalcHistPk() {
-        return ipNumCustomDataCalcHistPk;
+    public long getIpNumCustDataCalcHistPk() {
+        return ipNumCustDataCalcHistPk;
     }
 
-    public void setIpNumCustomDataCalcHistPk(long ipNumCustomDataCalcHistPk) {
-        this.ipNumCustomDataCalcHistPk = ipNumCustomDataCalcHistPk;
+    public void setIpNumCustDataCalcHistPk(long ipNumCustDataCalcHistPk) {
+        this.ipNumCustDataCalcHistPk = ipNumCustDataCalcHistPk;
     }
 
     public String getWhoModified() {
@@ -101,11 +93,11 @@ public class IpNumCustomDataCalcHist extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    public Clob getCustomDataCalc() {
+    public String getCustomDataCalc() {
         return customDataCalc;
     }
 
-    public void setCustomDataCalc(Clob customDataCalc) {
+    public void setCustomDataCalc(String customDataCalc) {
         this.customDataCalc = customDataCalc;
     }
 
@@ -124,6 +116,4 @@ public class IpNumCustomDataCalcHist extends DomainBase {
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
     }
-    
-    
 }
