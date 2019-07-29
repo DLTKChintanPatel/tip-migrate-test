@@ -1,4 +1,4 @@
-// LINT_TAG 1A70BCC936BDB965502D229DEEF8CBE63805F250AC4FA6A9AFD9ABC90D285FC2
+// LINT_TAG BBA11BE1A198248DD6ED616C4727CBC0EEF80EDF04CB7499EBA52F41CC79F68
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -16,11 +16,8 @@ class SupplierStatusController extends CodeMaintenanceController {
         this.gridInstance = null;
         this.$scope = $scope;
         this.$compile = $compile;
-        this.isPnlAslStatusVisible = false;
-        this.checkPnlAslStatusVisiblity().then(() => {
-            this.gridConfig = this.getGridConfig(); //Load default config from Grid Component
-        });
-
+        this.isPnlAslStatusVisible = this.userData.businessUnitObj.interfaceType === 'DELTEK';
+        this.gridConfig = this.getGridConfig(); //Load default config from Grid Component
         this.insertDataRow = null; //saves row for reactivate
 
         /*Based on menu item access set following flag*/
@@ -306,25 +303,6 @@ class SupplierStatusController extends CodeMaintenanceController {
                 this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
-    }
-
-    checkPnlAslStatusVisiblity() {
-        let interfaceProfiles = [];
-        let params = {
-            'businessUnit': this.userData.businessUnit
-        };
-        return this.dataService.getInterFaceProfile(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-            } else {
-                interfaceProfiles = data.data.interfaceProfileToBuDTO;
-            }
-            let isCostPointBusinessUnit = false;
-            if (interfaceProfiles && interfaceProfiles.length > 0) {
-                isCostPointBusinessUnit = interfaceProfiles.find(element => element.profileName === 'DELTEK') ? true : false;
-            }
-            this.isPnlAslStatusVisible = isCostPointBusinessUnit;
-        });
     }
 }
 

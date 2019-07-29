@@ -1,4 +1,4 @@
-// LINT_TAG A9F00AFA213ADDF8D85BA07880185BEC49E2CBD85C121778EFC4F733C3D730D5
+// LINT_TAG 6F3E93A9E6B3E13483BAF866A43FACBBF7DF518731D6B00A6BD67660666A6505
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, correctiveactiondomain);
         this.domain = correctiveactiondomain;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
@@ -384,7 +384,6 @@ class CorrectiveActionController extends ComponentController {
             .then( data => {
                 if ( data.caResults && (!data.message || data.messageType === 'INFO' )) {
                     this.updateDomainData( data, scope );
-                    this.lockCa( data.caResults.casn );
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );

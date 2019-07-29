@@ -1,4 +1,4 @@
-// LINT_TAG 5230234BCF417D9EDC5CC55B32D7F39182654FFC3FD8AFD618E18FB39D5764C
+// LINT_TAG 12143054C0C85D89D6AB29DA9023452F7D7EE2F152E9BB36A149A1C1970D4DF4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -25,7 +25,7 @@ class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, ipinspectdomain );
         this.name = "ipInspect";
         this.dataService = dataService;
         this.domain = ipinspectdomain;

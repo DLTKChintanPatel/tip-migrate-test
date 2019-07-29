@@ -1,4 +1,4 @@
-// LINT_TAG 1F8B85499B3D3E6CDAAB64D90CBB9B099D999A3D0DE6A17251B7B7A11AD46C50
+// LINT_TAG F84AD942FEA5AC710E8CAE6ED8DD46A0AAF7E29359F3C269BCDB10CC18148F8F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1215,7 +1215,11 @@ class AuditIdentificationController extends AuditProcessController {
         $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier || this.isRecordLocked || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C") ) {
+        if (this.userData.restrictSupplier || this.isRecordLocked 
+            || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") 
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) 
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
         } else if (!this.userData.restrictSupplier) {
             // this.setScreenEdit

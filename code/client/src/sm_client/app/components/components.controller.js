@@ -1,4 +1,4 @@
-// LINT_TAG 908356011CA4A6D435AED84800CDD4D3234AAFF803937FB3A718FE62E446149B
+// LINT_TAG B67F1C4315C2511779DAE39F3D41F4AF89E9264A82E42F96E8A8CF5AB80C7DE7
 /**
  * Base controller class
  */
@@ -14,7 +14,7 @@ import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 class ComponentController {
-    constructor(name, dataService, $state, $q, $scope) {
+    constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
         MYSCOPE.set(this, $scope);
         this.result = {};
@@ -35,26 +35,27 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        //Added to clear domain on business Unit change
+        if (domain) {
+            this.userData = dataService.getUser().getUserData();
+            if (this.userData) {
+                if (!domain.businessUnit || (domain.businessUnit && domain.businessUnit != this.userData.businessUnit)) {
+                    domain.businessUnit = this.userData.businessUnit;
+                    domain.constructor();
+                }
+            }
+        }
+
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             console.log("STATECHANGE", fromState.name, toState.name);
             $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
+            self.buChanged = true;
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
-
-        // $scope.$on('$viewContentLoaded', function() {
-        //     if (self.domain && self.userData) {
-        //         if (!self.domain.businessUnit || (self.domain.businessUnit && self.domain.businessUnit != self.userData.businessUnit)) {
-        //             self.domain.businessUnit = self.userData.businessUnit;
-        //             console.log("BEFORE", self.domain);
-        //             self.domain.constructor();
-        //             console.log("AFTER", self.domain);
-        //         }
-        //     }
-        // });
 
         //sets warning message
         $scope.$on('SET_WARNING_MESS', function (event, data) {

@@ -1,4 +1,4 @@
-// LINT_TAG 79297EB5DD16880B14706190538EDF7B0E1AE2161B5F3CFE0A1CB9726DC8D6A
+// LINT_TAG F5D2A052F058BD5B6DCDF17A78210D2DC606BBA67A166F6F352AC3D4F6BF2A8C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -166,17 +166,24 @@ class CaListController extends CorrectiveActionController {
                 }
             }
         };
+
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
 
             $log.info( 'onContentReady', e );
             var dataGrid = getGridInstance(self.caListGridContainer);
-            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
+            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0 && self.firstLoad && dataGrid.pageSize() != 0) {
+                self.firstLoad = false;
+                dataGrid.option("paging.pageIndex", 0);
                 var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
@@ -197,6 +204,11 @@ class CaListController extends CorrectiveActionController {
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(false);
                 }
+            }
+            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -246,6 +258,7 @@ class CaListController extends CorrectiveActionController {
                     $log.info("single");
                     if (e.data) {
                         self.domain.setSelectedListRow(e.data);
+                        self.domain.currentCaRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                         self.caRowData = e.data;
                         self.caRowData.isCaViewOnly = true;
                         let defer = self.getCA(self.caRowData, true);
@@ -256,6 +269,7 @@ class CaListController extends CorrectiveActionController {
 
                             self.caRowData.isCaViewOnly = false;
                         });
+                        self.changeSelectedRow(false);
                     }
                 }, 400);
             }
@@ -323,6 +337,7 @@ class CaListController extends CorrectiveActionController {
                         "store":    this.caListGridData,
                         "paginate": false
                     } );
+                    self.firstLoad = true;
                     if (this.caListGridData && this.caListGridData.length == 1) {
                         this.domain.currentCaRecordIndex = 0;
                         this.domain.setSelectedListRow(this.caListGridData[0]);
@@ -414,7 +429,21 @@ class CaListController extends CorrectiveActionController {
 
     changeSelectedRow (preserve) {
         let dataGrid = getGridInstance( this.caListGridContainer );
+        if (dataGrid.pageSize() != 8) {
+            dataGrid.pageSize(8);
+        }
         dataGrid.selectRows( this.domain.selectedListRow, preserve );
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
+    }
+
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     cleanup(eventType, event) {

@@ -1,4 +1,4 @@
-// LINT_TAG A3AC91073F2F3992EB94C2B3668E7DE25BCF42D00C89D9BE129C1D69175B7447
+// LINT_TAG 3FA951CB1BF43A85E39C34A09402397932F3AC0CADC288F3D3642EA113A0837C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -147,34 +147,38 @@ class SmAddressController extends SupplierMasterController {
                 "ngChangeEventName": "dataModified",
             },
             {
-                "id":                "internalContact",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "INTERNAL_CONTACT",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "smRecord",
-                "bindValue":         "defaultInternalContact1",
-                "ngClickEventName":  "openLoginIdFindFormForPrimaryInternalContact",
-                "ngBlurEventName":   "validateInternalContact1",
-                "maxlength":         "8",
-                "ngChangeEventName": "dataModified",
+                "id":                      "internalContact",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "INTERNAL_CONTACT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "smRecord",
+                "bindValue":               "defaultInternalContact1",
+                "ngClickEventName":        "openLoginIdFindFormForPrimaryInternalContact",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownInternalContact1",
+                "ngBlurEventName":         "validateInternalContact1",
+                "maxlength":               "8",
+                "ngChangeEventName":       "dataModified",
             },
             {
-                "id":                "internalContact2",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "INTERNAL_CONTACT2",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "smRecord",
-                "bindValue":         "defaultInternalContact2",
-                "ngClickEventName":  "openLoginIdFindFormForSecondaryInternalContact",
-                "ngBlurEventName":   "validateInternalContact2",
-                "maxlength":         "8",
-                "ngChangeEventName": "dataModified",
+                "id":                      "internalContact2",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "INTERNAL_CONTACT2",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "smRecord",
+                "bindValue":               "defaultInternalContact2",
+                "ngClickEventName":        "openLoginIdFindFormForSecondaryInternalContact",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownInternalContact2",
+                "ngBlurEventName":         "validateInternalContact2",
+                "maxlength":               "8",
+                "ngChangeEventName":       "dataModified",
             },
             {
                 "id":                "hostSiteId",
@@ -915,6 +919,20 @@ class SmAddressController extends SupplierMasterController {
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.smRecord[this.loginIdFindFromData] = selectedRowsData[0].loginId;
         }
+    }
+
+    drilldownInternalContact1() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.smRecord.defaultInternalContact1, this.vari[0].INTERNAL_CONTACT, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
+    }
+
+    drilldownInternalContact2() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.smRecord.defaultInternalContact2, this.vari[0].INTERNAL_CONTACT2, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 }
 

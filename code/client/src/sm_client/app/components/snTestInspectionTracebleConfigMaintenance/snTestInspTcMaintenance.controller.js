@@ -1,3 +1,4 @@
+// LINT_TAG 34EC06EFE86F2A4544BA45EDB8D28CC7B78E23D253D34E286AD866CAEA7A377
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,10 +8,10 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 
 class SnTestInspTcMaintenanceController extends ComponentController {
     constructor ( name, dataService, sntestinsptcmaintenancedomain, sntestinsptcmaintenanceservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, sntestinsptcmaintenancedomain );
         this.domain = sntestinsptcmaintenancedomain;
         this.Scope = $scope.vm;
-        this.dataService = dataService 
+        this.dataService = dataService;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();

@@ -1,4 +1,4 @@
-// LINT_TAG 40FD3090E06463AE1DD30254B7CA5DA898BA4811E8590D37456567C157CDCE31
+// LINT_TAG 7B728536A326CB7A7FAE0A24F41F606587E948D378D20F574F12435042E939D6
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -13,7 +13,7 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 
 class dmProcessController extends ComponentController {
     constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, dmprocessdomain );
         this.dmProcessService = dmProcessService;
         this.domain = dmprocessdomain;
         this.dataService = dataService;

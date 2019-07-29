@@ -1,4 +1,4 @@
-// LINT_TAG CFC82EE7B5EBA456BCE9D02D77AF27BCB6D35373F7ACC198E8456F084C99E643
+// LINT_TAG F4DF4FFEEFB9E3B2EA2543406B00F952C889A2609BFDD286D7679AA971AD4A8A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -36,7 +36,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
         //if redirected from a ca-link
         let url = new URL(window.location.href);
-        if (url.searchParams.get("casn"))  {
+        if (url && url.searchParams && url.searchParams.get("casn"))  {
             let casn = url.searchParams.get("casn");
             if (casn) {
                 this.casn = casn;

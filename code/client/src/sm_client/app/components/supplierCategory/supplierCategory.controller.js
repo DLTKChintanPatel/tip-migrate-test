@@ -1,4 +1,4 @@
-// LINT_TAG 8CFC9BF018934BC2C5FAFDB31BE2FA4844BDC618FD92F246A12A638C80A7E880
+// LINT_TAG 97235F6E92DDF20652918494A9AB5405BBC2F47C287E6590696C836EB675E786
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.c
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout) {
-        super('supplierCategory', dataService, $state, $q, $scope);
+        super('supplierCategory', dataService, $state, $q, $scope, suppliercategorydomain);
 
         $("#list").css("display", "block");
         $("#listTab").addClass(" active").css("height", "40px");
