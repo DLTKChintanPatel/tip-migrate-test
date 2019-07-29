@@ -1,20 +1,16 @@
-// LINT_TAG 61E2BA99D4F392AEED0FA0ADC4A735673BE53756F5BF2356EA4973CF58409E04
-
+// LINT_TAG 8B1657BAEBCCC2B15A148E6AAB66C6FF4B8BD74277AA744C1EFD28005402DB6F
 package com.tiptech.tipqadatamodel.dto;
-
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  *
  * @author Anand
  */
-public class CustomerMasterDeleteContactRequestDTO {
+public class CustomerMasterDeleteContactRequestDTO extends RequestDTO {
+
     private long GCustomerSiteContactsPk;
-    private String customerNumber;
-    private long siteId;
-    @JsonProperty("RStatus")
-    private String RStatus;
-    private String businessUnit;
+
+    public CustomerMasterDeleteContactRequestDTO() {
+    }
 
     public long getGCustomerSiteContactsPk() {
         return GCustomerSiteContactsPk;
@@ -24,36 +20,13 @@ public class CustomerMasterDeleteContactRequestDTO {
         this.GCustomerSiteContactsPk = GCustomerSiteContactsPk;
     }
 
-    public String getCustomerNumber() {
-        return customerNumber;
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(getGCustomerSiteContactsPk() == 0) {
+            message = addMessage(message, "\nCustomer Site Contacts Pk : ");
+            message.append(getGCustomerSiteContactsPk());
+        }
+        return message;
     }
-
-    public void setCustomerNumber(String customerNumber) {
-        this.customerNumber = customerNumber;
-    }
-
-    public long getSiteId() {
-        return siteId;
-    }
-
-    public void setSiteId(long siteId) {
-        this.siteId = siteId;
-    }
-
-    public String getRStatus() {
-        return RStatus;
-    }
-
-    public void setRStatus(String RStatus) {
-        this.RStatus = RStatus;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-    
 }
