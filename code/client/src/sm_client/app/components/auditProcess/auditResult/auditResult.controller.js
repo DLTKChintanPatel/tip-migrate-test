@@ -1,4 +1,4 @@
-// LINT_TAG DA3EB3D4B5CE589215ADD4967EC8D676677C1C2621CF95A493C84C2D3F8EA26C
+// LINT_TAG 13CF76F9894523390CF34666DE1BA25B4AFF1371D22402BAFF370010DC91C015
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2144,7 +2144,8 @@ class AuditResultController extends AuditProcessController {
 
     canMarkUnapproved() {
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' ||
+        this.params.auditApproved != 'T' || this.domain.isAuditReadOnly) {
             return false;
         }
         return true;
