@@ -1,4 +1,4 @@
-// LINT_TAG F84AD942FEA5AC710E8CAE6ED8DD46A0AAF7E29359F3C269BCDB10CC18148F8F
+// LINT_TAG 72CD0E2F6E04D0C622477855BD6DC40314F71440C5B7EEFE977CA4D8208AC2B1
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1036,7 +1036,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     loadAuditIdentificationData(auditParams) {
-        this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly) ? true : false);
+        this.domain.isAuditReadOnly = ((auditParams && auditParams.isAuditViewOnly) ? true : this.domain.isAuditReadOnly);
         let request = {
             "amSn":          auditParams.amsn,
             "auditTypeRev":  auditParams.auditTypeRev,
@@ -1218,7 +1218,7 @@ class AuditIdentificationController extends AuditProcessController {
         if (this.userData.restrictSupplier || this.isRecordLocked 
             || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") 
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) 
-            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
         } else if (!this.userData.restrictSupplier) {

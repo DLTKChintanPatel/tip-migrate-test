@@ -1,4 +1,4 @@
-// LINT_TAG D2F6BE9C85C0AEEF05336D999A28FAA20B3647F4523CC75056EEF654FC793AAD
+// LINT_TAG 4799EC92E40E07A89702157F507D30969185AEBD947A1AAA54FD27FFC9F0F755
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2429,7 +2429,7 @@ class NonconformanceController extends ComponentController {
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                             customElementData[dataFromDb[i].elementId] = data.text;
                                             this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
-                                            this.customElementMemoUpdating = true;
+                                            this.customElementMemoUpdating = false;
                                         });
                                         this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }
@@ -2589,7 +2589,6 @@ class NonconformanceController extends ComponentController {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element('#warningMessNc').modal('show');
                     }
-                    this.customElementMemoUpdating = false;
                     resolve([]);
                 });
             } else {
