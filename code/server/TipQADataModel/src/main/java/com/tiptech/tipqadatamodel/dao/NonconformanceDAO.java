@@ -1,4 +1,4 @@
-// LINT_TAG 66F77680743D8C1E09876764A474B451BCCAC7F6E7C84A27C3FDB315539796E8
+// LINT_TAG 2D020E39FC258F6D5F965165F07FC9F9DCF7B816FC5870F398EF8EE557BC5370
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
@@ -2978,12 +2979,21 @@ public class NonconformanceDAO extends BaseDAO {
                 + " WHERE G_CONTRACT.BUSINESS_UNIT = :businessUnit \n"
                 + " AND G_CONTRACT.USE_PROJ_MRB_APPR = 'T' \n"); 
         
-        sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE '" + project + "%' \n"
-                + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE '" + project + "%' \n"
+                    + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        } else {
+            sb.append(" AND SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE '" + project + "%' \n"
+                    + " AND (SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        }
         if(!"A".equals(userBuInfo.getProjectAccess())){
             sb.append(" NOT ");
         }
-        sb.append(" IN (SELECT SUBSTRING(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" IN (SELECT SUBSTRING(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+         } else {
+             sb.append(" IN (SELECT SUBSTR(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+         }
         
 //        String projFilteredQuery = projectAccess.CreateProjectSQL("G_CONTRACT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
 //        sb.append(projFilteredQuery);
