@@ -1,4 +1,4 @@
-// LINT_TAG B2083870B983ADFAF3709FD92624E8C8628063FA201A1A2796356143121E20E5
+// LINT_TAG 95E3329215D7117101394E9D48CC4F87E198C88BC160C46C0FD55B5FFAA9C438
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -85,14 +85,14 @@ public class RecordLockingDAO extends BaseDAO{
 //        return (deleteCount > 0);
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("DELETE FROM G_LOCK_FILE \n");
+        sql.append("DELETE FROM G_LOCK_FILE WHERE \n");
         if (lockSN > 0L) {
-            sql.append("WHERE LOCK_SN = :LOCK_SN \n");
+            sql.append(" LOCK_SN = :LOCK_SN AND \n");
         }
         if (moduleCode != null && moduleCode.trim().length() > 0) {
-            sql.append("AND MODULE_CODE = :MODULE_CODE \n");
+            sql.append(" MODULE_CODE = :MODULE_CODE AND \n");
         }
-        sql.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append(" BUSINESS_UNIT = :BUSINESS_UNIT \n");
         sql.append("AND RECORD_LOCKED = 'T' \n");
         sql.append("AND LOCK_BY = :LOGINID \n");
         //Get current session and create query:
