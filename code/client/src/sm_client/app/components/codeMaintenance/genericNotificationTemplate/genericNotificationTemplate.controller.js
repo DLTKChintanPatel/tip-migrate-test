@@ -41,20 +41,21 @@ class genericNotificationTemplateController extends ComponentController {
     }
 
     createNewTemplate() {
+        this.currentSelectedTemplate = {
+            "description":  '',
+            "content":      '',
+            "subject":      '',
+            "fromEmail":    '',
+            "moduleType":   this.moduleType,
+            "businessUnit": this.userData.businessUnit
+        };
         this.$timeout(() => {
-            this.currentSelectedTemplate = {
-                "description":  '',
-                "content":      '',
-                "subject":      '',
-                "fromEmail":    '',
-                "moduleType":   this.moduleType,
-                "businessUnit": this.userData.businessUnit
-            };
-        });
+            this.repaint();
+            angular.element('#editTemplateModal').modal('show');
+        }, 0);
         this.newRecord = true;
         this.recordEdited = true;
         this.contentEdited = true;
-        angular.element('#editTemplateModal').modal('show');
     }
 
     copyTemplate() {
@@ -111,11 +112,11 @@ class genericNotificationTemplateController extends ComponentController {
             if (instance.selectionStart || instance.selectionStart == '0') {
                 var startPos = instance.selectionStart;
                 var endPos = instance.selectionEnd;
-                instance.value = instance.value.substring(0, startPos) +
+                this.currentSelectedTemplate.subject = instance.value.substring(0, startPos) +
                     `<${this.selectedField}>` +
                     instance.value.substring(endPos, instance.value.length);
             } else {
-                instance.value += myValue;
+                this.currentSelectedTemplate.subject += myValue;
             }
             this.valueChanged();
         } else {
@@ -136,7 +137,21 @@ class genericNotificationTemplateController extends ComponentController {
         this.recordEdited = true;
     }
 
+    repaint() {
+        const instance = $('#templateEditorContainer').dxHtmlEditor("instance");
+        instance.repaint();
+    }
+
     cancelEditTemplate() {
+        if (this.newRecord) {
+            this.currentSelectedTemplate = {};
+        } else {
+            this.templateList.forEach(row => {
+                if (row.description == this.currentSelectedTemplate.description) {
+                    this.currentSelectedTemplate = cloneDeep(this.currentSelectedTemplate);
+                }
+            });
+        }
         this.recordEdited = false;
         this.newRecord = false;
         this.contentEdited = false;
