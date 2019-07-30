@@ -1,4 +1,4 @@
-// LINT_TAG A35C46DA8E2398ED8F73C317A55843D4B4A27F4483E20DECFE6CD1B9BA06F71C
+// LINT_TAG 422ED4C9E90C9A676175E3DC3A6912870E1A85239B0F1792550C888B7358C7B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,9 +126,12 @@ public class ExportLicenseService {
                 
             // Activate AC > Global > Export Control 
             if (exportLicense.getActivateExportControl()) { 
-                
-                boolean isExportLicenseRelationValidAndExists = exportLicenseDAO.doesExportLicenseRelationExist(loginId, businessUnits, partNumber, gItemMaster.getCountryCode());
-                
+                boolean isExportLicenseRelationValidAndExists = false;
+                List<String> exportLicenseList = exportLicenseDAO.doesExportLicenseRelationExist(loginId, businessUnits);
+                if(exportLicenseList != null && exportLicenseList.size() > 0){
+                    isExportLicenseRelationValidAndExists = exportLicenseDAO.doesExportLicenseRelationExist(exportLicenseList, businessUnits, partNumber, gItemMaster.getCountryCode());
+                }
+
                 //Item Master Has Country Code
                 if (StringHelper.isNullorEmpty(gItemMaster.getCountryCode())) {  
                     //Item Master Proprietary / Restricted
