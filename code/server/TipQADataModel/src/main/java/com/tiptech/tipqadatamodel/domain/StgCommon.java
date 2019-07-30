@@ -1,4 +1,4 @@
-// LINT_TAG 3ED0BECEB64E984679B82FF9CF973DE4942441F2DBA9CEA95CB62FC208368ABC
+// LINT_TAG AC9E4E57683C27FB246625F30F7D12F23B21190B9603BBCFB7E9A53F571B7391
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -22,11 +22,10 @@ public class StgCommon extends StgBase {
     private String hostMrpType;
     private String hostOrganization;
 
-    public void setDefaultValues(AgentInfoDTO agentInfo) {
-        this.setBusinessUnit(agentInfo.getBusinessUnit());
+    public void generateDefaultValues(AgentInfoDTO agentInfo) {
+        super.generateDefaultValues(agentInfo);
         this.setHostImportedAt(new Date());
         this.setHostMrpType(agentInfo.getMrpType());
-        this.setrStatus("A");
         this.setTransactionType("A");
     }
 }

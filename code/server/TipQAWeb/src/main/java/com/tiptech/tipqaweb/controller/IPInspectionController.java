@@ -1,4 +1,4 @@
-// LINT_TAG EBBD1B238B745A4BA370E5635D0D667A3156ECB7D75C9BD7E2F7CE6047DEE730
+// LINT_TAG 3B69DCCD079FDCE14820DFC264013801E85BF144F0478BDF20C519EDB5181F65
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -596,7 +596,7 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "/getAqlSampleList", method = RequestMethod.PUT)
-    public GetAQLListResponseDTO saveFirstReceipt( @RequestBody GetAQLListRequestDTO req ) {
+    public GetAQLListResponseDTO getAqlSampleList( @RequestBody GetAQLListRequestDTO req ) {
         GetAQLListResponseDTO response = null;
         try {
             if ( req != null && req.validate() ) {
