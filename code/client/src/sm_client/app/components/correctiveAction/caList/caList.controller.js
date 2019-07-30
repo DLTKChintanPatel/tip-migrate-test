@@ -214,7 +214,7 @@ class CaListController extends CorrectiveActionController {
                 self.mapSource.filter(self.filter ? self.filter : null);
                 self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
                 self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
-    
+
                 let self_ = this;
                 if (self.filter || self.sortOptions) {
                     self_.mapSource.load()
@@ -354,7 +354,11 @@ class CaListController extends CorrectiveActionController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
-                    this.caListGridData = data.data.caresponseDTO ? data.data.caresponseDTO : [];
+                    let caListGridDataTemp = data.data.caresponseDTO ? data.data.caresponseDTO : [];
+                    this.caListGridData = caListGridDataTemp.map(function(rec) {
+                        rec.caDateCreat = new Date(rec.caDateCreat); 
+                        return rec;
+                    });
                     this.buildAdditionalGridColumns(this);
                     this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
                     this.domain.setSelectedListRow( null );
