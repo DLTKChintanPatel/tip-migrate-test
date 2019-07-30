@@ -210,30 +210,30 @@ class CaListController extends CorrectiveActionController {
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(false);
                 }
-            }
 
-            self.mapSource.filter(self.filter ? self.filter : null);
-            self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-            self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
-
-            let self_ = this;
-            if (self.filter || self.sortOptions) {
-                self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.setCurrentGridResults(items);
-                        if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
-                            self_.domain.currentCaRecordIndex = 0;
-                            self_.domain.selectedListRow = self_.domain.currentGridResults[0];
-                        }
-                        self_.changeSelectedRow();
-                    });
+                self.mapSource.filter(self.filter ? self.filter : null);
+                self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+    
+                let self_ = this;
+                if (self.filter || self.sortOptions) {
+                    self_.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.setCurrentGridResults(items);
+                            if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
+                                self_.domain.currentCaRecordIndex = 0;
+                                self_.domain.selectedListRow = self_.domain.currentGridResults[0];
+                            }
+                            self_.changeSelectedRow();
+                        });
+                }
             }
 
             if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
-                let filter = dataGrid.getCombinedFilter();
+                let newFilter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
                     self.sortOptions = newSortOptions;
                     self.filter = newFilter;
