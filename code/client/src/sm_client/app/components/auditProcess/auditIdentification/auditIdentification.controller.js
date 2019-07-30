@@ -1,4 +1,4 @@
-// LINT_TAG F84AD942FEA5AC710E8CAE6ED8DD46A0AAF7E29359F3C269BCDB10CC18148F8F
+// LINT_TAG AD415DA15300FA021879E56FDEC34C9ADCACB11E47D0F26883B4C3D823619718
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -765,7 +765,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 "id":                      8,
-                "elementType":             "input",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_COMPLETED",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -848,7 +848,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 "id":                      13,
-                "elementType":             "input",
+                "elementType":             "datetime",
                 "displayLabelID":          "DATE_STARTED",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -1215,9 +1215,9 @@ class AuditIdentificationController extends AuditProcessController {
         $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier || this.isRecordLocked 
-            || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") 
-            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) 
+        if (this.userData.restrictSupplier || this.isRecordLocked
+            || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I")
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
@@ -1411,15 +1411,15 @@ class AuditIdentificationController extends AuditProcessController {
             }
 
             if (this.auditIdentificationData.amRecord.dateCompleted) {
-                this.auditIdentificationData.amRecord.dateCompleted = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateCompleted);
+                this.auditIdentificationData.amRecord.dateCompleted = this.dateToFrmtDateDetailed(this.auditIdentificationData.amRecord.dateCompleted);
             }
 
             if (this.auditIdentificationData.amRecord.dateStarted) {
-                this.auditIdentificationData.amRecord.dateStarted = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateStarted);
+                this.auditIdentificationData.amRecord.dateStarted = this.dateToFrmtDateDetailed(this.auditIdentificationData.amRecord.dateStarted);
             }
 
             if (this.auditIdentificationData.amRecord.dateModified) {
-                this.auditIdentificationData.amRecord.dateModified = this.dateToFrmtDate(this.auditIdentificationData.amRecord.dateModified);
+                this.auditIdentificationData.amRecord.dateModified = this.dateToFrmtDateDetailed(this.auditIdentificationData.amRecord.dateModified);
             }
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
 
@@ -2185,6 +2185,13 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     clickOkSetAuditParameters() {
+        if (this.domain && this.domain.getAmType() && this.domain.getAmType().reqSupSiteCode == 'T' &&
+            (!this.setParams.siteCode || !this.setParams.supplier)) {
+            this.warningMessage = this.vari[0]["SUPPLIER_SITECODE_REQ_ON_AM_INITIATE"];
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
         const self = this;
         let params = {
             "amsn":         this.auditIdentificationData.amRecord.amsn,

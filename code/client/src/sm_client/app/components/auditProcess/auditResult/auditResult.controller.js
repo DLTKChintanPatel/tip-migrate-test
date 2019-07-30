@@ -1,4 +1,4 @@
-// LINT_TAG 13CF76F9894523390CF34666DE1BA25B4AFF1371D22402BAFF370010DC91C015
+// LINT_TAG B31F051AF815832709B34DC425ED23E5726B27FBA2415F7F924EB35034DC9867
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1096,6 +1096,13 @@ class AuditResultController extends AuditProcessController {
     }
 
     continueComplete1 () {
+        if (this.auditCriteriaAndDetails.amType && this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete == 'T' &&
+            (!this.params.auditApproved || 'T' != this.params.auditApproved)) {
+            this.warningMessage = this.vari[0]["AUDIT_MUST_BE_APPROVED_BEFORE_COMPLETION"];
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
         let auditParams = this.domain.getAuditIdentificationParams();
         let request = {
             "amSn":          auditParams.amsn,
