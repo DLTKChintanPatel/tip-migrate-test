@@ -16,7 +16,7 @@ import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, nonconformancedomain);
         this.domain = nonconformancedomain;
         this.nonconformanceservice = nonconformanceservice;
         this.dataService = dataService;

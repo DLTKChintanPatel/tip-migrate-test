@@ -1,4 +1,4 @@
-// LINT_TAG 351F862EFFA4FDD6D9D7C599A4BD2C74AC25854CFDFF5B2E86F6D94EB7EF8F34
+// LINT_TAG 2EB711796A781D2FC99986D4E53D275076F3AB281FFDDD0A36FC406A5215D9B5
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -135,7 +135,7 @@ class CaApprovalsController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
+            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) && this.caRecord && this.caRecord.caStatus === "WA") {
                 this.setIsStatusViewOnly( false );
                 this.domain.userHasEditAccess = true;
             } else {
@@ -259,8 +259,8 @@ class CaApprovalsController extends CorrectiveActionController {
     addRequirement () {
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+            this.addApprovalGrp = true;
+            openPersonApprovalGroupModal( this, "CA_APPROVALS" );
         }, 0);
     }
 
@@ -864,7 +864,7 @@ class CaApprovalsController extends CorrectiveActionController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }

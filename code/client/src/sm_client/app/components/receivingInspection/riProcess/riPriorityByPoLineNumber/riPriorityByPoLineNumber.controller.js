@@ -1,4 +1,4 @@
-// LINT_TAG F75AD0035315ED0F22CB926D9BD7A87D3010FCE243F33CCCA6B27BD8DC7A94F3
+// LINT_TAG 29E2AF3B7F8D1E50B277FF0E72CB8E8688A6055BD7F20A7354B8F10FB43115A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -15,6 +15,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.findFormLoaded = {};
         console.log("RiPriorityByPoLineNumber:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -42,7 +43,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmRiPriorityPo23 && this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType == 'E' && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
+        if (this.userData.menuAccessMap.RIfrmRiPriorityPo23 && this.userData.menuAccessMap.RIfrmRiPriorityPo23.accessType == 'E' && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -87,7 +88,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -95,8 +96,8 @@ class RiPriorityByPoLineNumberController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "riPrioritySn": this.domain.currentSelectedRecord.riPrioritySn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.riPriorityByPoLineNumberService.deleteRiPriority(params).then(data => {
@@ -111,7 +112,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord, this.domain.currentSelectedRecord));
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;

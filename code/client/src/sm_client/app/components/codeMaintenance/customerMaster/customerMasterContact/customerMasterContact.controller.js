@@ -1,4 +1,4 @@
-// LINT_TAG 3DFCC21711A4F90D8C9118CDE7DC9025C7C88917D75F721C94F08E1F97C406AD
+// LINT_TAG 6B4DAF363F4DE65AC761698C3E26B54FB6C705CFC036A79E197DF70F09880859
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -56,68 +56,68 @@ class CustomerMasterContactController extends CustomerMasterController {
 
     setScreenData() {
         if (this.domain.selectedCustomerSiteData) {
-            this.selectedContactListGridIndex = 0;
-            this.selectedContactListGrid = this.domain.selectedCustomerSiteData[this.selectedContactListGridIndex];
-            this.contactDataObj = this.domain.selectedCustomerSiteData;
+            this.siteDataList = this.domain.selectedCustomerSiteData;
+            this.siteIndex = 0;
+            this.siteData = this.siteDataList[this.siteIndex];
+            this.getCustomerSiteContactData();
         } else {
-            this.contactDataObj = {};
+            this.siteDataList = [];
+            this.siteIndex = -1;
+            this.siteData = {};
         }
         this.contactDataEdited = false;
         this.contactNewRecord = false;
     }
 
     dataModified() {
-        this.selectedContactCopy = angular.copy(this.selectedContact);
         this.contactDataEdited = true;
-        this.contactNewRecord = false;
     }
 
     rowCancelChanges() {
-        this.selectedContact = this.selectedContactCopy;
+        this.selectedContact = this.selectedContactOrig;
         this.contactDataEdited = false;
         this.contactNewRecord = false;
     }
 
     addContact() {
-        this.selectedContactCopy = angular.copy(this.selectedContact);
         this.selectedContact = {};
         this.contactDataEdited = true;
         this.contactNewRecord = true;
+        this.selectedContact.businessUnit = this.siteData.businessUnit;
+        this.selectedContact.customerNumber = this.siteData.customerNumber;
+        this.selectedContact.siteId = this.siteData.siteId;
+        this.selectedContact.contactId = 0;
+        this.selectedContact.gCustomerSiteContactsPk = 0;
+        this.selectedContact.RStatus = "A";
     }
 
     deleteContact() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
-        angular.element('#yesNoContactWarningModal').modal('show');
-    }
-
-    modelClickYes() {
-        this.deleteContactData();
+        this.messageDialogBoxService.show("DELETE_REC_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteContactData();
+            }
+        });
     }
 
     deleteContactData() {
         let params = {
-            "GCustomerSiteContactsPk": this.selectedAddress.GCustomerSiteContactsPk,
-            "siteId":                  this.selectedContactListGrid.siteId,
-            "customerNumber":          this.selectedContactListGrid.customerNumber,
-            "RStatus":                 this.domain.currentSelectedRecord.RStatus,
-            "businessUnit":            this.userData.businessUnit
+            "gcustomerSiteContactsPk": this.selectedContact.gcustomerSiteContactsPk
         };
         this.dataService.deleteCustomerContact(params).then(data => {
             if (data.data.message) {
-                this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                angular.element('#warningMess').modal('show');
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.contactRecordsObj = data.data.customerSiteContactsData;
-                if (this.contactRecordsObj.length > 0) {
-                    if (this.selectedContactIndex == 0) {
-                        this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
-                    } else {
+                this.contactList.splice(this.selectedContactIndex, 1);
+                if (this.contactList.length > 0) {
+                    if (this.selectedContactIndex > 0) {
                         this.selectedContactIndex--;
-                        this.newRec = this.selectedContactIndex;
-                        this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
                     }
+                    this.selectedContact = this.contactList[this.selectedContactIndex];
+                    this.selectedContactOrig = angular.copy(this.selectedContact);
                 } else {
-                    this.contactRecordsObj = {};
+                    this.contactList = [];
+                    this.selectedContact = null;
+                    this.selectedContactOrig = null;
                 }
             }
         });
@@ -125,43 +125,38 @@ class CustomerMasterContactController extends CustomerMasterController {
 
     saveContact() {
         if (this.selectedContact.lastName != null) {
-            if (!this.selectedContact.gCustomerSiteContactsPk) {
-                this.selectedContact.gCustomerSiteContactsPk = 0;
-            }
             let params = {
-                "gcustomerSiteContacts": this.selectedContact
+                "gCustomerSiteContacts": this.selectedContact
             };
 
             this.dataService.saveUpdateCustomerContact(params)
                 .then(data => {
                     $log.info('saveUpdateCustomerContact: ', data);
                     if (data.data.message) {
-                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.contactRecordsObj = data.data.customerSiteContactsData;
-                        //this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
+                        let tlist = data.data.customerSiteContactsData;
                         if (this.contactNewRecord == true) {
-                            //this.addressDataObj.push( data.data.gCustomerSites );
-                            this.selectedContactIndex = (this.contactRecordsObj.length - 1);
+                            this.contactList.push( tlist[0] );
+                            this.selectedContactIndex = (this.contactList.length - 1);
+                            this.selectedContact = this.contactList[this.selectedContactIndex];
                         }
-                        this.selectedAddress = this.contactRecordsObj[this.selectedContactIndex];
+                        this.selectedContactOrig = angular.copy(this.selectedContact);
                         this.contactNewRecord = false;
                         this.contactDataEdited = false;
                     }
                 });
         } else {
-            this.scope.$emit("SET_WARNING_MESS", this.vari[0].WARRING_ENTER_LAST_NAME);
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show("WARRING_ENTER_LAST_NAME", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     getCustomerSiteContactData() {
         $log.info('getCustomerSiteContactData');
         let params = {
-            "siteId":         this.selectedContactListGrid.siteId,
-            "customerNumber": this.selectedContactListGrid.customerNumber,
-            "RStatus":        this.domain.currentSelectedRecord.RStatus,
+            "siteId":         this.siteData.siteId,
+            "customerNumber": this.siteData.customerNumber,
+            "RStatus":        "A",
             "businessUnit":   this.userData.businessUnit
         };
         this.dataService.getCustomerSiteContactData(params)
@@ -171,14 +166,15 @@ class CustomerMasterContactController extends CustomerMasterController {
                     this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.contactRecordsObj = data.data.customerSiteContactsData;
-                    this.copyContactRecordsObj = {};
-                    if (this.contactRecordsObj.length > 0) {
+                    this.contactList = data.data.customerSiteContactsData;
+                    if (this.contactList.length > 0) {
                         this.selectedContactIndex = 0;
-                        this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
-                        this.copyContactRecordsObj = angular.copy(this.contactRecordsObj);
+                        this.selectedContact = this.contactList[this.selectedContactIndex];
+                        this.selectedContactOrig = angular.copy(this.selectedContact);
                     } else {
-                        this.contactRecordsObj = {};
+                        this.contactList = [];
+                        this.selectedContact = null;
+                        this.selectedContactOrig = null;
                     }
                 }
             });
@@ -195,29 +191,29 @@ class CustomerMasterContactController extends CustomerMasterController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
-            if (self.contactDataObj.length > 0) {
-                if (keys.length == 0 && self.selectedContactListGrid == null) {
+            if (self.siteDataList.length > 0) {
+                if (keys.length == 0 && self.siteData == null) {
                     e.component.selectRowsByIndexes(0);
-                    self.selectedContactListGridIndex = 0;
-                    self.selectedContactListGrid = (self.contactDataObj && self.contactDataObj.length > 0) ? self.contactDataObj[0] : {};
+                    self.siteIndex = 0;
+                    self.siteData = (self.siteDataList && self.siteDataList.length > 0) ? self.siteDataList[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.contactDataObj.indexOf(self.selectedContactListGrid));
-                    self.selectedContactListGridIndex = self.contactDataObj.indexOf(self.selectedContactListGrid);
-                    self.selectedContactListGrid = self.contactDataObj[self.contactDataObj.indexOf(self.selectedContactListGrid)];
+                    e.component.selectRowsByIndexes(self.siteDataList.indexOf(self.siteData));
+                    self.siteIndex = self.siteDataList.indexOf(self.siteData);
+                    self.siteData = self.siteDataList[self.siteDataList.indexOf(self.siteData)];
                 }
                 self.getCustomerSiteContactData();
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // self.selectedContactListGridIndex = self.contactDataObj.indexOf(e.selectedRowsData[0]);
-            // self.selectedContactListGrid = self.contactDataObj[self.contactDataObj.indexOf(e.selectedRowsData[0])];
+            // self.siteIndex = self.siteDataList.indexOf(e.selectedRowsData[0]);
+            // self.siteData = self.siteDataList[self.siteDataList.indexOf(e.selectedRowsData[0])];
             // self.getCustomerSiteContactData();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data) {
-                self.selectedContactListGrid = e.data;
+                self.siteData = e.data;
                 self.getCustomerSiteContactData();
             }
         };
@@ -297,39 +293,31 @@ class CustomerMasterContactController extends CustomerMasterController {
 
     //navigation
     prevRecord() {
-        if (this.contactRecordsObj && this.contactRecordsObj.length > 1 && this.selectedContactIndex > 0) {
+        if (this.contactList && this.contactList.length > 1 && this.selectedContactIndex > 0) {
             this.selectedContactIndex--;
-            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
+            this.selectedContact = this.contactList[this.selectedContactIndex];
         }
     }
 
     nextRecord() {
-        if (this.contactRecordsObj && this.contactRecordsObj.length > 1 && this.selectedContactIndex < this.contactRecordsObj.length - 1) {
+        if (this.contactList && this.contactList.length > 1 && this.selectedContactIndex < this.contactList.length - 1) {
             this.selectedContactIndex++;
-            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
+            this.selectedContact = this.contactList[this.selectedContactIndex];
         }
     }
 
     firstRecord() {
-        if (this.contactRecordsObj && this.contactRecordsObj.length > 1) {
+        if (this.contactList && this.contactList.length > 1) {
             this.selectedContactIndex = 0;
-            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
+            this.selectedContact = this.contactList[this.selectedContactIndex];
         }
     }
 
     lastRecord() {
-        if (this.contactRecordsObj && this.contactRecordsObj.length > 1) {
-            this.selectedContactIndex = this.contactRecordsObj.length - 1;
-            this.selectedContact = this.contactRecordsObj[this.selectedContactIndex];
+        if (this.contactList && this.contactList.length > 1) {
+            this.selectedContactIndex = this.contactList.length - 1;
+            this.selectedContact = this.contactList[this.selectedContactIndex];
         }
-    }
-
-    allowFirst() {
-        let result = (this.selectedContactIndex > 0 ? true : false);
-        if (this.contactDataEdited == true) {
-            result = false;
-        }
-        return result;
     }
 
     allowPrev() {
@@ -342,19 +330,8 @@ class CustomerMasterContactController extends CustomerMasterController {
 
     allowNext() {
         let result = false;
-        if (this.contactRecordsObj) {
-            result = (this.selectedContactIndex < (this.contactRecordsObj.length - 1) ? true : false);
-            if (this.contactDataEdited == true) {
-                result = false;
-            }
-        }
-        return result;
-    }
-
-    allowLast() {
-        let result = false;
-        if (this.contactRecordsObj) {
-            result = (this.selectedContactIndex < (this.contactRecordsObj.length - 1) ? true : false);
+        if (this.contactList) {
+            result = (this.selectedContactIndex < (this.contactList.length - 1) ? true : false);
             if (this.contactDataEdited == true) {
                 result = false;
             }

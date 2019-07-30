@@ -1,12 +1,12 @@
-// LINT_TAG 7DFD7FD674FECB79941C9D194ACA489CE166801DBC797945CB5D4685684147BB
+// LINT_TAG 1A8D55C021EB016A1D4582D4B9FA150B277F90925AE1CB0984CB090A2DF4E2BB
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberFormViewService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
-        super("riPriorityByPartNumberFormView", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPartNumberFormView", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPartNumberFormViewService = riPriorityByPartNumberFormViewService;
@@ -14,36 +14,36 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewRiPriorityByPartNumberRecord())
+            this.changeRecordTo(this.getNewRiPriorityByPartNumberRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('RI_PRIORITY_BY_PART_NUMBER_RECORD_CHANGED', function (event, arg) {
-            if(self.domain.newRecord) {
-                self.changeRecordTo(self.getNewRiPriorityByPartNumberRecord())
+            if (self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByPartNumberRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_RI_PRIORITY_BY_PART_NUMBER_CHANGES', (event) => {
             this.saveData();
         });
     }
-        
+
     getNewRiPriorityByPartNumberRecord() {
         return {
-            partNumber: null,
-            clearDate: new Date(),
-            businessUnit: this.userData.businessUnit
-        }
+            "partNumber":   null,
+            "clearDate":    new Date(),
+            "businessUnit": this.userData.businessUnit
+        };
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.RIfrmRiPriorityPart23 && this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.RIfrmRiPriorityPart23 && this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -51,9 +51,9 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let isValid = true;
-        if(!this.record.partNumber && this.domain.newRecord) {
+        if (!this.record.partNumber && this.domain.newRecord) {
             let warningMessage = this.vari[0]['PARTNUM_REQUIRED'] ? this.vari[0]['PARTNUM_REQUIRED'] : 'PARTNUM_REQUIRED';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
@@ -62,32 +62,32 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
         return isValid;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         this.updateMRUs();
         let params = {
-            riPriorityRecord: this.copyAndConvertDataForServer(this.record),
-            isNew: this.domain.newRecord
+            "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
+            "isNew":            this.domain.newRecord
         };
 
         this.riPriorityByPartNumberFormViewService.saveOrUpdateRiPriority(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityRecord){
+            } else if (data.riPriorityRecord) {
                 this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.partNumber == this.domain.currentSelectedRecord.partNumber);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.partNumber == this.domain.currentSelectedRecord.partNumber);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -100,7 +100,7 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
     }
 
     updateMRUs () {
-        if(this.record.partNumber) {
+        if (this.record.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
     }
@@ -114,7 +114,10 @@ class RiPriorityByPartNumberFormViewController extends RiPriorityByPartNumberCon
     }
 
     openPartNumberFindForm () {
-        openPartNumberFindForm(this, false);
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, false);
+        }, 0);
     }
 
     cleanup ( eventType, event ) {

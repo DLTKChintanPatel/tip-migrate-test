@@ -327,7 +327,7 @@ class CaClosureController extends CorrectiveActionController {
 
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType () {
-        if ( this.caType.typeStyle === 'T' ) {
+        if ( this.caType && this.caType.typeStyle === 'T' ) {
             this.lookUpUIElementById.teamRecognized.isVisible = true;
             this.lookUpUIElementById.dateTeamRecognized.isVisible = true;
             this.lookUpUIElementById.teamRecognizedBy.isVisible = true;
@@ -584,7 +584,7 @@ class CaClosureController extends CorrectiveActionController {
 
     /**Draw red asterisk after field label */
     drawAsterisks () {
-        this.lookUpUIElementById.teamRecognized.isRequired = this.caType.typeStyle === 'T' ? true : false;
+        this.lookUpUIElementById.teamRecognized.isRequired = ((this.caType && this.caType.typeStyle === 'T') ? true : false);
     }
 
     processToCLS (reassignTo) {
@@ -655,7 +655,8 @@ class CaClosureController extends CorrectiveActionController {
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.caType.type);
+                    let caTypeLocal = this.caType && this.caType.type ? this.caType.type : "";
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caTypeLocal);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }

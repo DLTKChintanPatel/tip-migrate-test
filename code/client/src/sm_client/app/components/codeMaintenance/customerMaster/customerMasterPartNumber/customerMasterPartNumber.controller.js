@@ -1,4 +1,4 @@
-// LINT_TAG 6B711398FE1E275B78B9F9B514A99050DEF7C25FA2892B08FC13192EBA17243E
+// LINT_TAG F799971FFADD9D85FF23CB91D60151B7B22F77E1FCCAC3485B925B56FA686B3F
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -142,6 +142,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         if (!this.dispData.partNumber || this.cancelling) {
             return;
         }
+        this.dispData.partNumber = this.dispData.partNumber.toUpperCase();
         if (!this.curPart || this.curPart.partNumber != this.dispData.partNumber) {
             let params = {
                 "businessUnit": this.userData.businessUnit,

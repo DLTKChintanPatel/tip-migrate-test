@@ -59,25 +59,25 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
+<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partCriticality"></tippartcriticalityfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.location"></tiplocationfindform>
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.warehouse"></tipwarehousefindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.program"></tipprogramfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.factory"></tipfactoryfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.contract"></tipcontractfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.project"></tipprojectfindform>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;" ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 <rimaintenanceserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
     confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></rimaintenanceserialnumbermodal>
 <ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>
 <riaudittrailmodal lang="vm.vari[0]" parentscope="vm"></riaudittrailmodal>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-<tipcommodityfindform lang='vm.vari[0]' pagescope="vm"></tipcommodityfindform>
-<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
-<tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
-<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.supplier"></tipsupplierfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
+<tipcommodityfindform lang='vm.vari[0]' pagescope="vm" ng-if="vm.findFormLoaded.commodity"></tipcommodityfindform>
+<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partFamily"></tippartfamilyfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.customer"></tipcustomerfindform>
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.alternatePart"></tipalternatepartfindform>
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partgroup"></tippartgroupfindform>
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.manufacturer"></tipmanufacturerfindform>
 <tipzoommemoform lang="vm.vari[0]" pagescope='vm'></tipzoommemoform>

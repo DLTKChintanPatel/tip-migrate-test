@@ -1030,11 +1030,11 @@ class AppController extends ComponentController {
 
     userCanViewPageForGt(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return (!this.objectIsEmpty(this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].menuItem != 'N');
+        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].menuItem != 'N');
     }
 
     userCanEditPageForGt(menuItem) {
-        return (!this.objectIsEmpty(this.userData.gtData.gtAccessMap[menuItem])
+        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap[menuItem])
             && this.userData.gtData.gtAccessMap[menuItem].accessType == 'E');
     }
 
@@ -1657,7 +1657,7 @@ class AppController extends ComponentController {
                 break;
             }
             case 'Favorites': {
-                this.getUserFavorites();
+                this.waitForUserData();
                 $log.info("selectedFavoriteMenu: ", this.selectedFavoriteMenu);
                 this.isMegaMenu = false;
                 this.isFavorite = true;
