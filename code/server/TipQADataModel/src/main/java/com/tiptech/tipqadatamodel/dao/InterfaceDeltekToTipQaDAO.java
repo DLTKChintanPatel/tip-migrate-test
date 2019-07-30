@@ -1,4 +1,4 @@
-// LINT_TAG 205F927E5A7CAFC481AF75B33A9BA9815D6F4872E6C43895C42AFF203FFE3D63
+// LINT_TAG 9743D568F610A4A015944B1FC68FB929B2B1184AAE56750819AF577D03AB5E5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.StringJoiner;
+import java.util.Arrays;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.GClauseCode;
 
 import static java.util.Objects.isNull;
 
@@ -79,6 +83,11 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgCustomerDAO stgCustomerDAO;
+    
+    @Autowired
+    private StgPoLineDAO stgPoLineDAO;
+    
+    private List<String> organizationIds;
 
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
 
@@ -903,6 +912,203 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             throws Exception {
 
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PURCHASE_ORDER");
+            lastRan = hostDateObj.getDateModified();
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
+
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line filter 'companyID' is empty");
+            }
+
+            String viewName = "TIPQA_PO_LINE_ITEM_V";
+            StringBuilder sql = new StringBuilder(1204);
+            sql = new StringBuilder(1024);
+            sql.append("select * from ");
+            sql.append(viewName);
+            sql.append(" where upper(HOST_ORGANIZATION) in ( :orgIds ) ");
+            if (!isNull(lastRan)) {
+                sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDel)) {
+                Session session = sessionFactoryDel.openSession();
+                try {
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
+
+                    if (!isMainViewPresent) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
+                        session.close();
+                        return false;
+                    }
+
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    organizationIds = Arrays.asList(agentOptions.companyID.split(";"));
+                    query.setParameterList("orgIds", organizationIds);
+                    if (!isNull(lastRan)) {
+                        String lastRanString = lastRunDateFormat.format(lastRan);
+                        query.setParameter("lastRan", lastRanString);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+                    currentDate = lastRan;
+
+                    List<Object[]> poLines = query.list();
+                    for (Object[] queryResult : poLines) {
+                        String poNumber = (String) queryResult[4];
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Po Line Item record: " + poNumber, logs);
+                        StgPoLineItem stgPoLineItem = new StgPoLineItem();
+                        String poLineStatus = queryResult[15].toString();
+                        String orgId = queryResult[24].toString();
+                        long poLine = ((Number) queryResult[6]).longValue();
+
+                        if ("V".equals(poLineStatus)) {
+                            stgPoLineItem.setrStatus("I");
+                        } else {
+                            stgPoLineItem.setrStatus("A");
+                        }
+
+                        hostRecordDate = (Date) queryResult[0];
+
+                        stgPoLineItem.setHostLastModifiedDate(hostRecordDate);
+                        stgPoLineItem.setHostOrganization(orgId);
+
+                        long releaseNum = ((Number) queryResult[5]).longValue();
+                        long shipmentNum = ((Number) queryResult[7]).longValue();
+
+                        stgPoLineItem.setPoNumber(poNumber);
+                        stgPoLineItem.setReleaseNum(releaseNum);
+                        stgPoLineItem.setPoLine(poLine);
+                        stgPoLineItem.setShipmentNum(shipmentNum);
+                        stgPoLineItem.setShipmentQty(isNull(queryResult[8]) ? null : ((Number) queryResult[8]).longValue());
+                        stgPoLineItem.setScheduleDate((Date) queryResult[9]);
+                        stgPoLineItem.setDateMrpNeeded((Date) queryResult[10]);
+                        stgPoLineItem.setDateOrgPromised((Date) queryResult[11]);
+                        stgPoLineItem.setPartNumber((String) queryResult[12]);
+                        stgPoLineItem.setPartRevision((String) queryResult[13]);
+                        stgPoLineItem.setSupplier((String) queryResult[14]);
+                        stgPoLineItem.setSiteCode((String) queryResult[28]);
+                        stgPoLineItem.setSupplierPartNumber((String) queryResult[26]);
+                        stgPoLineItem.setPoLineStatus(poLineStatus);
+                        stgPoLineItem.setInspRequired((String) queryResult[16]);
+                        stgPoLineItem.setPurchaseType((String) queryResult[19]);
+                        stgPoLineItem.setTransType("A");
+                        stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgPoLineItem.setHostLastImportDate(dateUtils.getDateTime());
+                        stgPoLineItem.setHostMrpType(agentInfo.getMrpType());
+                        response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                    agentLog.pushAgentLog(logs, true);
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
+
+            logs.clear();
+            lastRan = null;
+            hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PO_LINE_CLAUSE");
+            lastRan = hostDateObj.getDateModified();
+            hostRecordDate = null;
+            currentDate = null;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started PoLineItemClause");
+
+            if (!isNull(sessionFactoryDel)) {
+                Session session = sessionFactoryDel.openSession();
+                try {
+                    viewName = "TIPQA_PO_LINE_CLAUSE_V";
+                    sql = new StringBuilder(1024);
+                    sql.append("select * from ");
+                    sql.append(viewName);
+                    sql.append(" where upper(HOST_ORGANIZATION) in ( :orgIds ) ");
+                    if (!isNull(lastRan)) {
+                        sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+                    }
+
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
+
+                    if (!isMainViewPresent) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
+                        session.close();
+                        return false;
+                    }
+
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+
+                    query.setParameterList("orgIds", organizationIds);
+                    if (!isNull(lastRan)) {
+                        String lastRanString = lastRunDateFormat.format(lastRan);
+                        query.setParameter("lastRan", lastRanString);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    List<Object[]> hostQualityClause = query.list();
+
+                    for (Object[] queryResults : hostQualityClause) {
+                        String clauseCode = queryResults[5].toString();
+
+                        GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
+                        if (isNull(gClauseCode)) {
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                                    "GClauseCode does not exist for : " + clauseCode, logs);
+                            continue;
+                        }
+
+                        String clauseDes = queryResults[6].toString();
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Po Line Item Clause record: " + clauseCode, logs);
+
+                        StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
+
+                        Number poLine = (Number) queryResults[4];
+                        hostRecordDate = (Date) queryResults[0];
+
+                        stgPoLineItemClause.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgPoLineItemClause.setPoNumber(queryResults[3].toString());
+                        stgPoLineItemClause.setPoLine(poLine.longValue());
+                        stgPoLineItemClause.setClauseCode(clauseCode);
+                        stgPoLineItemClause.setClauseDesc(clauseDes);
+                        stgPoLineItemClause.setTransType("A");
+                        stgPoLineItemClause.setrStatus("A");
+                        stgPoLineItemClause.setReleaseNum(0);
+                        stgPoLineItemClause.setShipmentNum(1);
+                        stgPoLineItemClause.setHostLastImportDate(dateUtils.getDateTime());
+                        stgPoLineItemClause.setHostMrpType(agentInfo.getMrpType());
+                        stgPoLineItemClause.setHostLastModifiedDate(hostRecordDate);
+                        stgPoLineItemClause.setHostOrganization(queryResults[9].toString());
+
+                        response = stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                    agentLog.pushAgentLog(logs, true);
+                }
+            }
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
+        } catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
+        }
         return response;
     }
 
