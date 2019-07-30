@@ -1,4 +1,4 @@
-// LINT_TAG F8E46DCCBA67B935848C60C14A2D6AAA212EAA571E53AA3F32F4A5CE6F91348
+// LINT_TAG CDB917D081FBD83F7D59711CAA300A79FEE3DAF50DA82B2CD7C68AE263A3A3BC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,6 +6,7 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
@@ -23,11 +24,11 @@ public class AmRecord  extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date scheduledDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)    
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)    
      private Date dateStarted;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)   
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)   
      private Date dateCompleted;
      private String auditStatus;
      private String supplier;
@@ -61,7 +62,7 @@ public class AmRecord  extends DomainBase {
      private String startedBy;
      private String whoModified;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private long attachmentGrp2;
      private long revision;
