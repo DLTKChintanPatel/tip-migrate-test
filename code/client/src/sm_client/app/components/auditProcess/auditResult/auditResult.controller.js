@@ -1,4 +1,4 @@
-// LINT_TAG 13CF76F9894523390CF34666DE1BA25B4AFF1371D22402BAFF370010DC91C015
+// LINT_TAG A2D0C90BBCEA3DEC5CB34B439541440D503F8FDE3FBCA86FF65D1104654801F1
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -838,7 +838,7 @@ class AuditResultController extends AuditProcessController {
             || ( this.auditCriteriaAndDetails && (this.auditCriteriaAndDetails.auditRecord.auditStatus == "W" || (this.auditCriteriaAndDetails.auditRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) )
             || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I")
             || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)
-            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' ) ) {
+            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' ) ) {
             this.setScreenViewOnly();
         }
     }
