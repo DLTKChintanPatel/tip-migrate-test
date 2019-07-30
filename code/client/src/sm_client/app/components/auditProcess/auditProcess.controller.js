@@ -1,4 +1,4 @@
-// LINT_TAG AE9BE0D4275B12E7D95ECBEE8E69D8FC6900B7208D221E5453E05310180D0BE3
+// LINT_TAG 9C3BFF4B114C5B8AC55FA30BBD32E8B4443E0414BDD729D49724440BD0877D35
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -502,8 +502,8 @@ class AuditProcessController extends ComponentController {
             return canView;
         }
         if (
-            (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' 
-            && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 
+            (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W'
+            && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
             && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
@@ -579,7 +579,9 @@ class AuditProcessController extends ComponentController {
         // if (this.domain.amRecord) {
         //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
         // }
-        return this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' && this.domain.amRecord && this.domain.amRecord.auditStatus == 'S';
+        return  (!this.domain.isAuditReadOnly &&
+                this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
+                this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
     }
 
     clickComplete () {
@@ -595,12 +597,12 @@ class AuditProcessController extends ComponentController {
         }
         if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
             if (this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null) {
-                if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
+                if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && !this.domain.isAuditReadOnly) {
                     if (this.domain.getSelectedListRow().auditStatus == "C" ) { //|| this.domain.getSelectedListRow().auditStatus == "S"
                         canView = true;
                     }
                 }
-                if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
+                if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && !this.domain.isAuditReadOnly) {
                     if (this.domain.getSelectedListRow().auditStatus == "S") {
                         canView = true;
                     }

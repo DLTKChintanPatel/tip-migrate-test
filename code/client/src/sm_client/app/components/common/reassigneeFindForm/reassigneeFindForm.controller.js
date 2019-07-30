@@ -1,4 +1,4 @@
-// LINT_TAG A1080EC1EC3B5CADB3BC812C344005BA284FD4A6F7336F2E7E8CD61ED5BE4E1F
+// LINT_TAG 8CE507E933CE0062CDA608590134CCF2AB4E6720A73CC53F9F0989BE89DBB0C0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -321,7 +321,11 @@ class ReassigneeFindFormController {
         }
 
         angular.element('#reassignModel').modal('hide');
-        this.reassign();
+        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+            this.getAppIds();
+        } else {
+            this.reassign();
+        }
     }
 
     getModuleForScreenName(moduleScreenName) {
@@ -596,7 +600,9 @@ class ReassigneeFindFormController {
                 } else if (fromModuleScreen == "DM_DEPT_TO_APPROVAL") {
                     parentScope.approverFindFormGridClickOK(multiResults);
                     angular.element('#findAssigneeModel').modal('hide');
-                } else {
+                } else if (fromModuleScreen == "NC_TYPE_FIELD") {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+                }  else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
                     }
@@ -617,9 +623,6 @@ class ReassigneeFindFormController {
             case "CH":
             case "CH_APPROVALS":
                 parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
-                break;
-            case "NC_TYPE_FIELD":
-                parentScope.reassignNcTypeId(this.newWhoResp, this.reassignComntText);
                 break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp, this.reassignComntText);
