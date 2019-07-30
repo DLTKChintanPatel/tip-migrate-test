@@ -1,4 +1,4 @@
-// LINT_TAG E74A47A73FF54BC6688B322E571EAE65C992E2FFA57C2B125A39E9CF0FC40224
+// LINT_TAG D2F6BE9C85C0AEEF05336D999A28FAA20B3647F4523CC75056EEF654FC793AAD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2589,6 +2589,7 @@ class NonconformanceController extends ComponentController {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element('#warningMessNc').modal('show');
                     }
+                    this.customElementMemoUpdating = false;
                     resolve([]);
                 });
             } else {
