@@ -1,4 +1,4 @@
-// LINT_TAG 499800877AF6D56389A7883CD6B38E527FE54CC146006EF762D3ED40213CD8F5
+// LINT_TAG CF5A3911E7D66E99A178023ECE181D39FD9E96CAA44E93C403CBBABFA4C0C94B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1024,27 +1024,35 @@ public class NonconformanceService {
             result.getNext();
             if("T".equals(ncTypeHistObj.getMoveCcaToCls())){
 
-                if(currentStatus == result.NEW){
+                if (currentStatus == result.NEW){
                     result = result.getNext();
                     if(result == result.WCA){
                         result = result.getNext();
                     }
                 } else if(currentStatus == result.SPR) {
-                    result = currentStatus.WCA;
                     result = result.getNext();
-
-                }else if(currentStatus == result.WCA){
-                       result = currentStatus.WA;
-                       result = result.getNext();
-
-                }else if(currentStatus == result.WA){
+                    if(result == result.WCA){
+                        result = result.getNext();
+                    }
+                } else if(currentStatus == result.WCA){
+                    result = result.getNext();
+                    if(result == result.WPD) {
+                        result = result.getNext();
+                    }
+                    if(result == result.WD) {
+                        result = result.getNext();
+                    }
+                    if(result == result.WA) {
+                        result = result.getNext();
+                    }
+                } else if(currentStatus == result.WA){
                     result = currentStatus.SPR;
                     result = result.getNext();
-                      if(result.WCA != result){
-                        result = currentStatus.WA;
-                        result = result.getNext();
-                      }
-                }else{
+                    if(result.WCA != result){
+                      result = currentStatus.WA;
+                      result = result.getNext();
+                    }
+                } else {
                     result = result.getNext();
                 }
             }else{
