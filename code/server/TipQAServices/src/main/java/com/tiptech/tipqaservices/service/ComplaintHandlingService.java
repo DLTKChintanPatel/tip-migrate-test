@@ -2495,7 +2495,7 @@ public class ComplaintHandlingService {
 //        }
 
         if(isNullorEmpty(response.getMessage()) && doSave){
-            ChIdentification chResp = updateCh(chRecordObj , null, true);
+            ChIdentification chResp = updateCh(chRecordObj , null, true, "PROCESS");
 
 //            if (ComplaintHandlingStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
 //                doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -2519,7 +2519,7 @@ public class ComplaintHandlingService {
         return response;
     }
     
-    public ChIdentification updateCh(ChIdentification updates, String agingMemo, boolean updateEscalation) throws Exception {
+    public ChIdentification updateCh(ChIdentification updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType) throws Exception {
 
         ChIdentification fetched = complaintHandlingDAO.getChRecord(updates.getChsn(), updates.getBusinessUnit());
         updates.setRevision(fetched.getRevision()); 
@@ -2557,12 +2557,12 @@ public class ComplaintHandlingService {
         }
 
         if (!"CLS".equals(fetched.getChStatus()) && !previousResp.equals(fetched.getChWhoResp())) {
-            this.createChEmail(fetched);
+            this.createChEmail(fetched, previousStatus, subscriptionNotificationType);
         }
         return fetched;
     }
     
-    private void createChEmail(ChIdentification chRecord) throws Exception{
+    private void createChEmail(ChIdentification chRecord, String previousStatus, String subscriptionNotificationType) throws Exception{
         String customEmailValue = "";
 
         if (!isNullorEmpty(chRecord.getCustomerNumber())) {
@@ -2571,7 +2571,7 @@ public class ComplaintHandlingService {
 
         emailService.createEmailRecord(null, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
                                         userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
-                                        0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "");
+                                        0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), previousStatus, subscriptionNotificationType);
     }
     
     private ChIdentification processChToWE(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, boolean userAcceptedAllWarnings) throws Exception {
@@ -2726,7 +2726,7 @@ public class ComplaintHandlingService {
                                   userInfo.getLoginId(), businessUnit, null, null,
                                   null, chRecord.getChsn(), 0, chRecord.getChQtyCh(),  null,
                                   null, null,  false,
-                                  false,"", "", "");
+                                  false,"", "", "", chRecord.getChSummary(), null, "REASSIGN");
     }
     
     public void setCHEscalationInfo(Session session, ChType chType, ChIdentification chRecord) throws SQLException {
@@ -3225,7 +3225,7 @@ public class ComplaintHandlingService {
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp());
-        updateCh(chRecord, req.getReassignComntText(), true);
+        updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
         response.setChRecord(chRecordResp);
         return response;
@@ -3980,7 +3980,7 @@ public class ComplaintHandlingService {
         
         if(isUpdate){
             assignToNextApproval(req, chRecord, req.getBusinessUnit());
-            this.updateCh(chRecord, "", true);
+            this.updateCh(chRecord, "", true, "REASSIGN");
         }
         response.setChRecord(chRecord);
         response.setIsCreateApprovalGroup(Boolean.TRUE);

@@ -211,7 +211,7 @@ public class NonconformanceController {
         NonconformanceDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = nonconformanceService.updateNonconformance(aRequest);
+                response = nonconformanceService.updateNonconformance(aRequest, null);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -275,7 +275,7 @@ public class NonconformanceController {
         }
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = nonconformanceService.updateNonconformance(aRequest);
+                response = nonconformanceService.updateNonconformance(aRequest, null);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
