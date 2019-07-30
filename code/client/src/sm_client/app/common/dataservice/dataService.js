@@ -1,4 +1,4 @@
-// LINT_TAG EDA2EDAEF43296092B51BB49BDE76DE6481D78E30F3566A5D8AE0A4992F9900D
+// LINT_TAG EDAEDA0B64C915713484723E097F0AB2B9CC37F161E56361672E288A3A07C377
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7803,8 +7803,16 @@ class DataService {
         return this.doPut('ip/saveIpNumCustomDataCalcHist', params);
     }
 
-    getCustomElementsByPkList(params){
+    getCustomElementsByPkList(params) {
         return this.doPut('dataCapture/getCustomElementsByPkList', params);
+    }
+
+    getRiCustomDataCalcRunTimeData(params) {
+        return this.doPut('ri/getRiCustomDataCalcRunTimeData', params);
+    }
+
+    saveRiNumCustomDataCalcHist(params) {
+        return this.doPut('ri/saveRiNumCustomDataCalcHist', params);
     }
 
     static factory($q, $http, restService) {

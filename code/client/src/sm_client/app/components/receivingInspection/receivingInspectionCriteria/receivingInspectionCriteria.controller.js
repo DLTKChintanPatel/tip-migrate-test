@@ -1,4 +1,4 @@
-// LINT_TAG 81A9A227FE7A6DE656A0775C7E4BC6A8510973FB2EA10A8CAB1C38D3F2C8FFDD
+// LINT_TAG 24834927A6B7C2A02FFDCD311D51D369E8800CC126CAEF26F77EC525242AEE20
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -120,6 +120,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             self.changeSelectedRow();
             self.loadInspectionData();
         });
+
+        this.retrievalMethods = [
+            {
+                "Method": "Entry"
+            },
+            {
+                "Method": "Formula"
+            },
+            {
+                "Method": "Polling"
+            },
+            {
+                "Method": "Static"
+            }
+        ];
+        this.customDataCalcGridContainer = "riInspectCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
     }
 
     getRIToolListingGridConfig (self) {
@@ -2380,6 +2397,341 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.reqToolSatisfied();
             }
         });
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang.VARIABLE_ACTUAL,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.measure;
+                    if ( options.data.retrievalMethod == 'Formula' ) {
+                        container.addClass('readonly');
+                    } else {
+                        container.css('background-color', '#ffef00');
+                    }
+                    if (options.data.toleranceMin && options.data.toleranceMax) {
+                        if (options.data.measure) {
+                            let measureVar = options.data.measure ? Number(options.data.measure) : 0;
+                            let minVar = Number(options.data.toleranceMin);
+                            let maxVar = Number(options.data.toleranceMax);
+                            if (measureVar >= minVar
+                                && measureVar <= maxVar) {
+                                container.css('background-color', 'green');
+                            } else {
+                                container.css('background-color', 'red');
+                            }
+                        } else  {
+                            if (options.data.retrievalMethod != 'Formula') {
+                                container.css('background-color', '#ffef00');
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    "retrievalMethod",
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.RETRIEVAL_METHOD,
+                "lookup":       {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "Method",
+                    "displayExpr": "Method"
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MIN
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MAX
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'formula',
+                "caption":   lang.FORMULA
+            }
+        ];
+        return columns;
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.onContentReady = ( e ) => {
+            var dataGrid = getGridInstance(this.customDataCalcGridContainer);
+            self.customDataCalcGridInstance = e.component;
+        };
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.retrievalMethod == "Formula") {
+                    if (e.dataField == "measure") {
+                        e.editorOptions.readOnly = true;
+                    }
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+            self.editCustomDataRow = true;
+        };
+
+        return gridConfig;
+    }
+
+    cancelCustomDataChanges() {
+        this.customDataCalcGridData = angular.copy(this.currentCustomGrid);
+        this.editCustomDataRow = false;
+    }
+
+    saveCustomDataChanges() {
+        let index = 0;
+        let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+        for (; index < this.customDataCalcGridData.length ; index++) {
+            let row = this.customDataCalcGridData[index];
+            if (row.measure && row.toleranceMin && row.toleranceMax) {
+                if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
+                    let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
+                    warningMessage = warningMessage.replace("%1%", rows[0].critCode);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {
+
+                        });
+                    return;
+                }
+            }
+        }
+        this.saveCustomDataToDb();
+    }
+
+    saveCustomDataToDb() {
+        let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+        let customDataCalc = {};
+        customDataCalc.customGrid = this.customDataCalcGridData;
+        let gridString = JSON.stringify(customDataCalc);
+        let riNumCustomDataCalc = this.currentRiNumCustomData ? this.currentRiNumCustomData : null;
+        if (riNumCustomDataCalc) {
+            riNumCustomDataCalc.customDataCalc = gridString;
+        }
+        let params = {
+            "riNumCustDataCalcHist": riNumCustomDataCalc,
+            "businessUnit":          this.userData.businessUnit
+        };
+        this.receivingInspectionCriteriaService.saveRiNumCustomDataCalcHist(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.currentRiNumCustomData = data.riNumCustDataCalcHist;
+                let customData = data.riNumCustDataCalcHist.customDataCalc;
+                let gridData = JSON.parse(customData).customGrid;
+                var i = 0;
+                if (gridData && gridData.length > 0) {
+                    gridData.sort((a, b)=>{
+                        if (a.displayOrder < b.displayOrder) {
+                            return -1;
+                        }
+                        if (a.displayOrder > b.displayOrder) {
+                            return 1;
+                        }
+                        return 0;
+                    });
+                }
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].toleranceMin = rows[0].specMin;
+                        gridData[i].toleranceMax = rows[0].specMax;
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData = gridData;
+                this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+                this.editCustomDataRow = false;
+            }
+        });
+    }
+
+    customDataCalc() {
+        this.editCustomDataRow = false;
+        this.customDataCalcGridData = [];
+        this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+        let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+        this.critCodeDesc = rows[0].critDesc;
+        let params = {
+            "riNumResultPk": rows[0].riNumResultPk,
+            "businessUnit":  rows[0].businessUnit
+        };
+        this.receivingInspectionCriteriaService.getRiCustomDataCalcRunTimeData(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.currentRiNumCustomData = data.riCustomData;
+                let customData = data.riCustomData.customDataCalc;
+                let gridData = JSON.parse(customData).customGrid;
+                let i = 0;
+                if (gridData && gridData.length > 0) {
+                    gridData.sort((a, b)=>{
+                        if (a.displayOrder < b.displayOrder) {
+                            return -1;
+                        }
+                        if (a.displayOrder > b.displayOrder) {
+                            return 1;
+                        }
+                        return 0;
+                    });
+                }
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = rows[0].measure;
+                        gridData[i].toleranceMin = rows[0].specMin;
+                        gridData[i].toleranceMax = rows[0].specMax;
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData = gridData;
+                this.numOfCustomRows = this.customDataCalcGridData.length;
+                this.currentCustomGrid = angular.copy(this.customDataCalcGridData);
+                angular.element('#riCustomModal').modal('show');
+            }
+        });
+    }
+
+    customModalClickOk() {
+        if (this.editCustomDataRow) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        } else {
+            let rows = gridGetSelectedRowsDataAll( this.RICriteriaGridContainer );
+            let finalRow = {};
+            let i = 0;
+            for (; i < this.customDataCalcGridData.length ; i++) {
+                if (this.customDataCalcGridData[i].finalChekbox == "T") {
+                    finalRow = this.customDataCalcGridData[i];
+                }
+            }
+            let prevMeasure = rows[0].measure;
+            rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
+            if (rows[0].measure && prevMeasure && rows[0].measure != prevMeasure) {
+                this.domain.setFlagChange(true);
+            }
+            angular.element('#riCustomModal').modal('hide');
+        }
+    }
+
+    goBackCustom() {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let rows = dataGrid.getVisibleRows();
+        let keys = dataGrid.getSelectedRowKeys();
+        if (keys && keys.length > 0) {
+            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+            if (rowIndex != 0) {
+                rowIndex = rowIndex - 1;
+                dataGrid.selectRowsByIndexes([ rowIndex ]);
+            }
+        }
+    }
+
+    goForwardCustom() {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let rows = dataGrid.getVisibleRows();
+        let keys = dataGrid.getSelectedRowKeys();
+        if (keys && keys.length > 0) {
+            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+            if (rowIndex != (rows.length - 1)) {
+                rowIndex = rowIndex + 1;
+                dataGrid.selectRowsByIndexes([ rowIndex ]);
+            }
+        }
+    }
+
+    goFirstCustom() {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let rows = dataGrid.getVisibleRows();
+        let rowIndex = 0;
+        dataGrid.selectRowsByIndexes([ rowIndex ]);
+    }
+
+    goLastCustom() {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let rows = dataGrid.getVisibleRows();
+        let rowIndex = rows.length - 1;
+        dataGrid.selectRowsByIndexes([ rowIndex ]);
+    }
+
+    disableForwardCustom() {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let rows = dataGrid.getVisibleRows();
+        let keys = dataGrid.getSelectedRowKeys();
+        if (keys && keys.length > 0) {
+            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+            return (rowIndex == rows.length - 1);
+        }
+        return true;
+    }
+
+    disableBackCustom() {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer );
+        let rows = dataGrid.getVisibleRows();
+        let keys = dataGrid.getSelectedRowKeys();
+        if (keys && keys.length > 0) {
+            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+            return (rowIndex == 0);
+        }
+        return true;
     }
 }
 
