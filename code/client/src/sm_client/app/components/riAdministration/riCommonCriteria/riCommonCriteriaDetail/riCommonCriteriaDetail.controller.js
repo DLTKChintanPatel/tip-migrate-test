@@ -1,4 +1,4 @@
-// LINT_TAG 3954D915A0D4DDBF3A2580B246537F7AC02768D9E9B7CC43F774510FA8F18164
+// LINT_TAG 6A152F2900281951E10885255564E837C3DBC99B0C4682FDAD6657DF20ABB69A
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -782,10 +782,10 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         } else if (this.domain.selectedListRow.toleranceType == "C") {
             this.specMinDisable = false;
             this.specMaxDisable = false;
-            // this.bilateralToleranceDisable = true;
-            // this.positiveToleranceDisable = true;
-            // this.negativeToleranceDisable = true;
-            // this.targetDisable = true;
+            this.bilateralToleranceDisable = false;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
+            this.targetDisable = false;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
