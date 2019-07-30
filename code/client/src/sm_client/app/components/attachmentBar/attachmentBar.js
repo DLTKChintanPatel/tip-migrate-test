@@ -1,4 +1,4 @@
-// LINT_TAG 4C18285D1765FF6B20836A2F51475330F12A497D31780C6FAE46359CA49D7B55
+// LINT_TAG A63B9FD7B7696BD4EF0177A8DB1C8A53CA0DEC36F151FFAE8EF5E324C305A0EB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -671,8 +671,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                         for (let attachment of response.data) {
                             if (attachment.dmsn && attachment.dmsnBusinessUnit) {
                                 let params = {
-                                    "dmsn":         attachment.dmsn,
-                                    "businessUnit": attachment.dmsnBusinessUnit
+                                    "dmsn":               attachment.dmsn,
+                                    "isForAttachmentBar": 'T',
+                                    "businessUnit":       attachment.dmsnBusinessUnit
                                 };
                                 promises.push(dataService.retriveDMDocuments(params).then(data => {
                                     if (data.data.resultList.length > 0) {
