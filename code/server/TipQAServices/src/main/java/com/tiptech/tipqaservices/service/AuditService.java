@@ -1252,7 +1252,7 @@ public class AuditService {
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                                   null, amRecord.getAmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", "");
+                                  false,"", "", "", null, null, null);
             
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
