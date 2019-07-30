@@ -1,4 +1,4 @@
-// LINT_TAG 1884DCE572ACEA28FBABB8DB10661E2EA19EF018418758432B24D248CFC71157
+// LINT_TAG 7DD1A4475F79BF0E6E0162658D050D75736159C6F94F48353D37A0F206A40D74
 package com.tiptech.tipqadatamodel.domain;
 
 /**
@@ -24,6 +24,14 @@ public class NcTypeExt {
     private String lockSubstepOrder;
     private String lockNcEndItemSn;
     private String forceDefectLoc;
+    private String notiTempltWarnUser;
+    private String notiTempltEscalation;
+    private String notiTempltAssigned;
+    private String notiTempltApproved;
+    private String notiTempltTaskCompleted;
+    private String useEmailForNc;
+    private String useEmailForApproved;
+    private String useEmailForTaskCompleted;
 
     private NcType ncType;
 
@@ -186,6 +194,70 @@ public class NcTypeExt {
 
     public void setNcType(NcType ncType) {
         this.ncType = ncType;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public String getNotiTempltApproved() {
+        return notiTempltApproved;
+    }
+
+    public void setNotiTempltApproved(String notiTempltApproved) {
+        this.notiTempltApproved = notiTempltApproved;
+    }
+
+    public String getNotiTempltTaskCompleted() {
+        return notiTempltTaskCompleted;
+    }
+
+    public void setNotiTempltTaskCompleted(String notiTempltTaskCompleted) {
+        this.notiTempltTaskCompleted = notiTempltTaskCompleted;
+    }
+
+    public String getUseEmailForNc() {
+        return useEmailForNc;
+    }
+
+    public void setUseEmailForNc(String useEmailForNc) {
+        this.useEmailForNc = useEmailForNc;
+    }
+
+    public String getUseEmailForApproved() {
+        return useEmailForApproved;
+    }
+
+    public void setUseEmailForApproved(String useEmailForApproved) {
+        this.useEmailForApproved = useEmailForApproved;
+    }
+
+    public String getUseEmailForTaskCompleted() {
+        return useEmailForTaskCompleted;
+    }
+
+    public void setUseEmailForTaskCompleted(String useEmailForTaskCompleted) {
+        this.useEmailForTaskCompleted = useEmailForTaskCompleted;
     }
 
 }
