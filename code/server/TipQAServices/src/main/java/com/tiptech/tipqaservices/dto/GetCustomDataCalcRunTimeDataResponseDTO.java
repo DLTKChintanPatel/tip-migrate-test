@@ -1,4 +1,4 @@
-// LINT_TAG 7B1C0A08F506809739C2FB4F1AB2E397AB4CA7D75BF5B8AD3AC0407B850B2731
+// LINT_TAG 658AEB507B1B2BE395165A79880561A15E3910C4F4AA38965246B9389A3CC126
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class GetCustomDataCalcRunTimeDataResponseDTO extends BaseDTO {
     IpNumCustDataCalcHistDTO customData;
+    RiNumCustDataCalcHistDTO riCustomData;
 
     public IpNumCustDataCalcHistDTO getCustomData() {
         return customData;
@@ -20,5 +21,12 @@ public class GetCustomDataCalcRunTimeDataResponseDTO extends BaseDTO {
     public void setCustomData(IpNumCustDataCalcHistDTO customData) {
         this.customData = customData;
     }
-    
+
+    public RiNumCustDataCalcHistDTO getRiCustomData() {
+        return riCustomData;
+    }
+
+    public void setRiCustomData(RiNumCustDataCalcHistDTO riCustomData) {
+        this.riCustomData = riCustomData;
+    }
 }

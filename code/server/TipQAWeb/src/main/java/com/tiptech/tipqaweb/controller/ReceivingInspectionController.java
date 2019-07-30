@@ -1,4 +1,4 @@
-// LINT_TAG 39704A9141E2ABCFBD3682B2B533AF7F38F30D539375AE195E7A421428F6F37F
+// LINT_TAG 47411E4372FCE1F5324934D922A8E6B666A523EB5586E2016E1FA3E5C12AFFE4
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -84,7 +84,10 @@ import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1035,6 +1038,36 @@ public class ReceivingInspectionController {
                 receivingInspectionService.SaveRiSubTierAssociation(request);
             }
         } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/getRiCustomDataCalcRunTimeData", method = RequestMethod.PUT)
+    public GetCustomDataCalcRunTimeDataResponseDTO getRiCustomDataCalcRunTimeData(@RequestBody GetCustomDataCalcRunTimeDataRequestDTO request) {
+        GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
+        try{
+            if(request != null && request.validate()){
+                response = receivingInspectionService.getRiCustomDataCalcRunTimeData(request);
+            }
+        } catch(Throwable e) {
+            logger.error("Service failed due to unexpected exception: " + e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/saveRiNumCustomDataCalcHist", method = RequestMethod.PUT)
+    public SaveRiNumCustomDataCalcHistRequestDTO saveRiNumCustomDataCalcHist(@RequestBody SaveRiNumCustomDataCalcHistRequestDTO request) {
+        SaveRiNumCustomDataCalcHistRequestDTO response = new SaveRiNumCustomDataCalcHistRequestDTO();
+        try{
+            if(request != null && request.validate()) {
+                response = receivingInspectionService.saveRiNumCustomDataCalcHist(request);
+            }
+        } catch(Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

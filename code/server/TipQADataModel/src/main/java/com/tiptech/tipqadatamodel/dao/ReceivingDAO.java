@@ -1,4 +1,4 @@
-// LINT_TAG 291D31061BD61B32BC709B2E109F46CA3B77A8EA0C38884358373E7A6B05512A
+// LINT_TAG 52A870D90F84038EE657EC65AABBF1ACD42DF3E5B816E40B04132A086CC923FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,10 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.RiCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiMaintainLocByInspDTO;
+import com.tiptech.tipqadatamodel.domain.RiNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
@@ -47,6 +50,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -2729,4 +2733,62 @@ public class ReceivingDAO extends BaseDAO {
         return riSubTierAssociation;
     }
     
+    @Transactional
+    public RiCriteria getRiCriteriaRecord(long critRev, long critSn, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        RiCriteria response = querySingle(RiCriteria.class, conditions);
+        return response;
+    }
+    
+    @Transactional
+    public RiCommCrit getRiCommCriteriaRecord(String critCode, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        RiCommCrit response = querySingle(RiCommCrit.class, conditions);
+        return response;
+    }
+    
+    @Transactional
+    public RiNumCustDataCalcHist getLatestRiNumCustomDataCalcHist(long riNumResultFk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getLatestRiNumCustomDataCalcHist(session, riNumResultFk);
+    }
+    
+    public RiNumCustDataCalcHist getLatestRiNumCustomDataCalcHist(Session session, long riNumResultFk) {
+        long maxRevision = getMaxRiNumCustomRevision(session, riNumResultFk);
+        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riNumResultFk", riNumResultFk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", maxRevision));
+        RiNumCustDataCalcHist response = querySingle(RiNumCustDataCalcHist.class, conditions);
+        return response;
+    }
+    
+    public long getMaxRiNumCustomRevision(Session session, long riNumResultFk) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(REVISION) AS MAXREV FROM RI_NUM_CUST_DATA_CALC_HIST WHERE RI_NUM_RESULT_FK = :riNumResultFk ");
+ 
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.setParameter("riNumResultFk", riNumResultFk);
+        long max = (Long)query.uniqueResult();
+        return max;
+    }
+    
+    @Transactional
+    public RiNumCustDataCalcHist saveRiNumCustomDataCalcHist(RiNumCustDataCalcHist riNumCustDataCalcHist, String customDataCalc) {
+        Session session = sessionFactory.getCurrentSession();
+        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        riNumCustDataCalcHist.setCustomDataCalc(clob);
+        boolean success = saveOrUpdate(riNumCustDataCalcHist);
+        if(success) {
+            return riNumCustDataCalcHist;
+        } else {
+            return null;
+        }
+    }
 }

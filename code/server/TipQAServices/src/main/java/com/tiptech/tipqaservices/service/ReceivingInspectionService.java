@@ -1,9 +1,10 @@
-// LINT_TAG ABAB4A8D87A5CB3F46C1488BD5D440AF6568DAE773952E792200A0FE2143440
+// LINT_TAG EC92E8391825C887CE2EF5A52A16EAB26964EA424A4E41A43861755531BBF0B3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
@@ -42,6 +43,9 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -69,6 +73,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.RiNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -193,12 +198,15 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.RiMasterSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.RiNumCustDataCalcHistDTO;
 import com.tiptech.tipqaservices.dto.RiRecordAuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
@@ -206,8 +214,10 @@ import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiTransactHistListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -341,7 +351,10 @@ public class ReceivingInspectionService {
     
     @Autowired
     private RiReceiverClauseDAO riReceiverClauseDAO;
-
+    
+    @Autowired
+    private CustomElementDAO customElementDAO;
+    
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
             rt.setReceiverNum(riRecord.getReceiverNum());
@@ -431,6 +444,7 @@ public class ReceivingInspectionService {
                         dto.getMeasurementType(), null);
                 if(doSave) {
                     riResultDAO.saveRiNumResult(session, nr);
+                    addNewRiNumCustomDataCalc(dto, nr);
                 }
                 numList.add(nr);
                 break;
@@ -443,6 +457,7 @@ public class ReceivingInspectionService {
                             dto.getMeasurementType(), getTransactSerial(transactList, i));
                     if(doSave) {
                         riResultDAO.saveRiNumResult(session, nr);
+                    addNewRiNumCustomDataCalc(dto, nr);
                     }
                     numList.add(nr);
                 }
@@ -465,6 +480,7 @@ public class ReceivingInspectionService {
                                 dto.getMeasurementType(), serial);
                         if(doSave) {
                             riResultDAO.saveRiNumResult(session, nr);
+                            addNewRiNumCustomDataCalc(dto, nr);
                         }
                         numList.add(nr);
                     }
@@ -5189,6 +5205,98 @@ public class ReceivingInspectionService {
                 }
             }
             receivingDAO.saveOrUpdateObjects(riSubTierAssociations);
+        }
+    }
+    
+    public GetCustomDataCalcRunTimeDataResponseDTO getRiCustomDataCalcRunTimeData(GetCustomDataCalcRunTimeDataRequestDTO request) throws Exception {
+        GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
+        RiNumCustDataCalcHist riNumCustom = receivingDAO.getLatestRiNumCustomDataCalcHist(request.getRiNumResultPk());
+        if(riNumCustom != null){
+            RiNumCustDataCalcHistDTO responseDto = new RiNumCustDataCalcHistDTO();
+            String[] propertiesToIgnore = {"customDataCalc"};
+            copyProperties(riNumCustom, responseDto, propertiesToIgnore);
+            Clob clobObject = riNumCustom.getCustomDataCalc();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            responseDto.setCustomDataCalc(clobString);
+            response.setRiCustomData(responseDto);
+        }
+        return response;
+    }
+    
+    public SaveRiNumCustomDataCalcHistRequestDTO saveRiNumCustomDataCalcHist(SaveRiNumCustomDataCalcHistRequestDTO req) throws Exception {
+        SaveRiNumCustomDataCalcHistRequestDTO response = new SaveRiNumCustomDataCalcHistRequestDTO();
+        RiNumCustDataCalcHistDTO riNumCustomDto = req.getRiNumCustDataCalcHist();
+        RiNumCustDataCalcHist newRiNumCustom = new RiNumCustDataCalcHist();
+        String[] propertiesToIgnore = {"customDataCalc", "riNumCustDataCalcHistPk", "revision", "dateModified", "whoModified"};
+        copyProperties(riNumCustomDto, newRiNumCustom, propertiesToIgnore);
+        newRiNumCustom.setRiNumCustDataCalcHistPk(0);
+        newRiNumCustom.setRevision(riNumCustomDto.getRevision()+1);
+        newRiNumCustom.setWhoModified(userInfo.getLoginId());
+        newRiNumCustom.setDateModified(dateUtils.getCurrentDBDate());
+        RiNumCustDataCalcHist responseRiNumCustom = receivingDAO.saveRiNumCustomDataCalcHist(newRiNumCustom, riNumCustomDto.getCustomDataCalc());
+        if(responseRiNumCustom != null) {
+            RiNumCustDataCalcHistDTO responseDto = new RiNumCustDataCalcHistDTO();
+            String[] propertiesToIgnoreUp = {"customDataCalc"};
+            copyProperties(responseRiNumCustom, responseDto, propertiesToIgnoreUp);
+            Clob clobObject = responseRiNumCustom.getCustomDataCalc();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            responseDto.setCustomDataCalc(clobString);
+            response.setRiNumCustDataCalcHist(responseDto);
+        }
+        return response;
+    }
+    
+    public void addNewRiNumCustomDataCalc(InspectionPlanDTO dto, RiNumResult riNumResult) throws SQLException, Exception {
+        long critPk = 0;
+        String moduleName = "";
+        String screenName = "";
+        if(dto.getCritSn() > 0) {
+            //This is  a specific criteria
+            RiCriteria specificCriteria = receivingDAO.getRiCriteriaRecord(dto.getCritRev(), dto.getCritSn(), dto.getBusinessUnit());
+            if(specificCriteria != null) {
+                critPk = specificCriteria.getRiCriteriaPk();
+            }
+            moduleName = "RIS";
+            screenName = "riSpecificCriteriaDetail";
+            
+        } else {
+            //This is a common criteria
+            RiCommCrit commonCriteria = receivingDAO.getRiCommCriteriaRecord(dto.getCritCode(), dto.getBusinessUnit());
+            if(commonCriteria != null) {
+                critPk = commonCriteria.getRiCommCritPk();
+            }
+            moduleName = "RIC";
+            screenName = "riCommonCriteriaDetail";
+        }
+        
+        GUiCustomRecords guiCustomRecord = customElementDAO.getLatestCustomRecord(critPk, moduleName);
+        long customRecordPk = (guiCustomRecord != null) ?  guiCustomRecord.getGUiCustomRecordsPk() : 0;
+        List<GUiRecordsToElements> recordsToElements = customElementDAO.getElementsByCustomRecord(customRecordPk, screenName);
+        if(recordsToElements != null && recordsToElements.size() > 0) {
+            List<Object> objectsToSave = new ArrayList();
+            for(GUiRecordsToElements record: recordsToElements) {
+                long gUiElementId = record.getGUiElementsPk();
+                Long gUiElementRev = record.getgUiElementsRevision();
+                GUiElements guiElement = customElementDAO.getGUiElementOfSpecificRevision(gUiElementId, gUiElementRev);
+                if(guiElement != null && !isNullorEmpty(guiElement.getElementType()) && guiElement.getElementType().equals("customDataCalculation")) {
+                    RiNumCustDataCalcHist riNumCustom = new RiNumCustDataCalcHist();
+                    riNumCustom.setRiNumCustDataCalcHistPk(0);
+                    riNumCustom.setWhoModified(userInfo.getLoginId()); 
+                    riNumCustom.setDateModified(dateUtils.getCurrentDBDate());
+                    riNumCustom.setCritFk(critPk);
+                    riNumCustom.setRevision(1);
+                    riNumCustom.setgUiElementsFk(guiElement.getGUiElementsPk());
+                    riNumCustom.setElementId(guiElement.getElementId());
+                    riNumCustom.setBusinessUnit(dto.getBusinessUnit());
+                    riNumCustom.setCustomDataCalc(guiElement.getAttributes());
+                    riNumCustom.setRiNumResultFk(riNumResult.getRiNumResultPk());
+                    riNumCustom.setModuleName(moduleName);
+                    objectsToSave.add(riNumCustom);
+                }
+            }
+            if(objectsToSave.size() > 0) {
+                customElementDAO.saveOrUpdateObjects(objectsToSave);
+            }
         }
     }
 }
