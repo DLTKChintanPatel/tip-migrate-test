@@ -1,4 +1,4 @@
-// LINT_TAG BDC1B5E1EB39E33D794C1C172A396F6519E1117C410E22F69094C2F967C50C17
+// LINT_TAG 74E4684029FD6E814D96AA6653AB65A84BB0DE3283D5F7C6E41124D2DAD469D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -319,12 +319,15 @@ public class InterfaceDAO {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
-		sql.append("from G_AGENT_STATUS_V ");
+        sql.append("select V.*, P.MRP_VERSION ");
+        sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where AGENT_SERVER = :agentServer ");
+        sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+        sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+        sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
 
         if (mrpType != null) {
-            sql.append("  and SERVICE_TYPE = :mrpType ");
+            sql.append("  and V.SERVICE_TYPE = :mrpType ");
         }
 
         if (agentStatusPk != null) {
