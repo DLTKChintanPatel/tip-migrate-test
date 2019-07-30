@@ -10,10 +10,10 @@
             </generator>
         </id>
         <property name="whoModified" type="string">
-            <column name="WHO_MODIFIED" length="8" />
+            <column name="WHO_MODIFIED" length="8" not-null="true" />
         </property>
         <property name="dateModified" type="timestamp">
-            <column name="DATE_MODIFIED" />
+            <column name="DATE_MODIFIED" length="7" not-null="true" />
         </property>
         <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true" />

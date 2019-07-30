@@ -1,4 +1,4 @@
-// LINT_TAG 3C39145BC9A63DBB60B03C78B431A1392EB62A66299F8B2067AB21863F6980D4
+// LINT_TAG F531795096179F495CF650E0E109A211BAE64BA1E2657AAAC2D6F45B7B33D498
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5261,7 +5261,7 @@ public class InspectionService {
                 if(guiElement != null && !isNullorEmpty(guiElement.getElementType()) && guiElement.getElementType().equals("customDataCalculation")) {
                     IpNumCustDataCalcHist ipNumCustom = new IpNumCustDataCalcHist();
                     ipNumCustom.setIpNumCustDataCalcHistPk(0);
-                    ipNumCustom.setWhoModified(dto.getLoginID());
+                    ipNumCustom.setWhoModified(userInfo.getLoginId());
                     ipNumCustom.setDateModified(dateUtils.getCurrentDBDate());
                     ipNumCustom.setCritFk(critPk);
                     ipNumCustom.setRevision(1);
