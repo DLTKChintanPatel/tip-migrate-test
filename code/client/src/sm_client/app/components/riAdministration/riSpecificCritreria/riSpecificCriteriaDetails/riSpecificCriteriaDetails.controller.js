@@ -1,4 +1,4 @@
-// LINT_TAG 64211B904E5758E59935F0B7605AE8D2C4FAB0C88536EEE052E0542D00FC6A83
+// LINT_TAG 8CA0EFBDB27081419E7AF17EFFB371A80B1FD2403ABF5C7C31FF6E9FA8C4FEAC
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -174,6 +174,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.rispecificcriteriadomain.modifiedCritRecord ? angular.copy( this.rispecificcriteriadomain.modifiedCritRecord ) : angular.copy( this.rispecificcriteriadomain.selectedListRow );
         if ( this.critRecord ) {
+            this.oldMethod = this.critRecord.planCode;
+            this.oldClassification = this.critRecord.classification;
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
             // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
@@ -386,12 +388,15 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.getInspectionLevelListByPlanCode();
                 this.enableDisableBasedOnPlanCode();
                 this.dependentListPopulateDefault();
+                this.oldClassification = this.critRecord.classification;
             } else {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.okExecute = "methodReset";
+                this.okExecute = "classCodeReset";
                 angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
                 this.enableDisableBasedOnPlanCode();
             }
+        } else {
+            this.oldClassification = this.critRecord.classification;
         }
         this.dataChanged();
     }
@@ -409,7 +414,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
                 this.enableDisableBasedOnPlanCode();
                 return;
+            } else {
+                this.oldMethod = this.critRecord.planCode;
             }
+        } else {
+            this.oldMethod = this.critRecord.planCode;
         }
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
@@ -427,10 +436,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataChanged();
     }
 
+    resetClassification () {
+        this.critRecord.classification = this.oldClassification;
+    }
+
     resetMethod () {
-        let sampMethod = this.rispecificcriteriadomain.ipSetup.sampMthdDflt ? this.rispecificcriteriadomain.ipSetup.sampMthdDflt : "";
-        $log.info( "resetMethod: ", sampMethod );
-        this.critRecord.planCode = sampMethod;
+        $log.info( "resetMethod: ", this.oldMethod );
+        this.critRecord.planCode = this.oldMethod;
         this.critRecord.inspectionLevel = null;
         this.critRecord.percentQty = null;
         this.critRecord.aql = null;
@@ -768,6 +780,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
+        this.oldMethod = this.rispecificcriteriadomain.ipSetup.sampMthdDflt ? this.rispecificcriteriadomain.ipSetup.sampMthdDflt : "";
+        this.oldClassification = null;
         if (isFromCopyHeader) {
             this.copyHeaderFromCurrentRecord();
         }
@@ -1012,6 +1026,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
+            case "classCodeReset":
+                this.resetClassification();
                 break;
             default:
                 break;

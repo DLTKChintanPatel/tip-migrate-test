@@ -1,4 +1,4 @@
-// LINT_TAG 79A671DF347025ED05692C1C89DC3FB20D142C4973EE6F812725BCBFAAD11AEE
+// LINT_TAG C88DFC6B764A264F39857967140EF36E6CEC63F71592D6DFFF845466E881A177
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -161,6 +161,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         ];
         // this.critRecord = this.domain.modifiedCritRecord ? angular.copy( this.domain.modifiedCritRecord ) : angular.copy( this.domain.selectedListRow );
         if ( this.domain.selectedListRow ) {
+            this.oldMethod = this.domain.selectedListRow.planCode;
+            this.oldClassification = this.domain.selectedListRow.classification;
             this.critDate = this.frmtDateToDate( this.domain.selectedListRow.critDate );
             // this.dateExpires = this.domain.selectedListRow.dateExpires ? this.frmtDateToDate( this.domain.selectedListRow.dateExpires ) : null;
             // this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
@@ -291,12 +293,15 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.getInspectionLevelListByPlanCode();
                 this.enableDisableBasedOnPlanCode();
                 this.dependentListPopulateDefault();
+                this.oldClassification = this.domain.selectedListRow.classification;
             } else {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
-                this.okExecute = "methodReset";
+                this.okExecute = "classCodeReset";
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-                this.enableDisableBasedOnPlanCode();
+                // this.enableDisableBasedOnPlanCode();
             }
+        } else {
+            this.oldClassification = this.domain.selectedListRow.classification;
         }
         this.dataChanged();
     }
@@ -314,7 +319,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
                 this.enableDisableBasedOnPlanCode();
                 return;
+            } else {
+                this.oldMethod = this.domain.selectedListRow.planCode;
             }
+        } else {
+            this.oldMethod = this.domain.selectedListRow.planCode;
         }
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
@@ -324,10 +333,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.dataChanged();
     }
 
+    resetClassification () {
+        this.domain.selectedListRow.classification = this.oldClassification;
+    }
+
     resetMethod () {
-        let sampMethod = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
-        $log.info( "resetMethod: ", sampMethod );
-        this.domain.selectedListRow.planCode = sampMethod;
+        $log.info( "resetMethod: ", this.oldMethod );
+        this.domain.selectedListRow.planCode = this.oldMethod;
         this.domain.selectedListRow.inspectionLevel = null;
         this.domain.selectedListRow.percentQty = null;
         this.domain.selectedListRow.aql = null;
@@ -665,6 +677,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.selectedListRow.attachmentGrpTemplate = 0;
         this.domain.selectedListRow.attachmentGrp = 0;
         this.domain.selectedListRow.attachmentGrpViewable = 0;
+        this.oldMethod = this.domain.riSetup.sampMthdDflt ? this.domain.riSetup.sampMthdDflt : "";
+        this.oldClassification = null;
         // this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
         this.emptyDescriptionFields();
@@ -897,6 +911,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
+            case "classCodeReset":
+                this.resetClassification();
                 break;
             default:
                 break;
