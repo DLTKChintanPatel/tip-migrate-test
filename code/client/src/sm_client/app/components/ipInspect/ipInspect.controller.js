@@ -1,4 +1,4 @@
-// LINT_TAG 9078386923E6021956582F8C4438E58FF6D0F1667F6C76572EA0BD8D46D2BD4F
+// LINT_TAG 1C6C28C00CD917B9A676961A0F145B4763745E6E51A8D4E605075C9ACD288278
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1982,8 +1982,18 @@ class IpInspectController extends ComponentController {
             return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
         } else {
             //TODO figure out for standalone
-            if ( (this.unassigned && this.unassigned.length > 0) || (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0)) {
+            if (this.unassigned && this.unassigned.length > 0) {
                 return true;
+            }
+            if (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+                for (let i = 0; i < this.domain.ipDto.serialList.length; i++) {
+                    let item = this.domain.ipDto.serialList[i];
+                    if (item.serialNum) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
             }
             return false;
         }
