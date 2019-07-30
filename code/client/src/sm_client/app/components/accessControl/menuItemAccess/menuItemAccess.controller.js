@@ -38,6 +38,10 @@ class MenuItemAccessController extends ComponentController {
             this.domain.clearDomain();
         }
 
+        $scope.$on('SEC_GROUP_CHANGED', function (event, arg) {
+            self.moduleTypeChanged(self.domain.currentSelectedModule);
+        });
+
         this.activate();
     }
 
@@ -47,14 +51,14 @@ class MenuItemAccessController extends ComponentController {
             securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup
         };
 
-        return this.menuItemAccessService
+        return this.dataService
             .getMenuGtAccessList(params)
             .then(response => {
-                if (response.message) {
-                    let warningMessage = response.message;
+                if (response.data.message) {
+                    let warningMessage = response.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                this.domain.gtTool.init(response);
+                this.domain.gtTool.init(response.data);
             })
     }
     gtToolFirstRecord() {
