@@ -232,7 +232,7 @@ class CaListController extends CorrectiveActionController {
 
             if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
                 let newFilter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                $log.info('filter', newFilter);
                 let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
                     self.sortOptions = newSortOptions;
@@ -242,7 +242,7 @@ class CaListController extends CorrectiveActionController {
 
                     self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
                     let self_ = this;
-                    if (filter || sortOptions) {
+                    if (newFilter || newSortOptions) {
                         self_.mapSource.load()
                             .done(function (items) {
                                 $log.info('My filtered datasource', items);
