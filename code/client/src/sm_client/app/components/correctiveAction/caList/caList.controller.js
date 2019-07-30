@@ -17,6 +17,8 @@ class CaListController extends CorrectiveActionController {
         }
         //this.domain.clear();
         this.caListService = caListService;
+        this.filter = null;
+        this.sortOptions = null;
         this.pivotGridConfig = null;
         this.caListGridContainer = 'caListGridContainer';
         // this.caTypeListGridContainer = 'caTypeListGridContainer';
@@ -86,7 +88,8 @@ class CaListController extends CorrectiveActionController {
             this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
                 "store":    this.caListGridData,
-                "paginate": false
+                "paginate": false,
+                "pageSize": 8
             } );
         } else if (this.passedQuery) {
             this.loadCAList(this.passedQuery);
@@ -183,6 +186,9 @@ class CaListController extends CorrectiveActionController {
             var dataGrid = getGridInstance(self.caListGridContainer);
             if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0 && self.firstLoad && dataGrid.pageSize() != 0) {
                 self.firstLoad = false;
+                self.filter = dataGrid.getCombinedFilter();
+                $log.info('filter', self.filter);
+                self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 dataGrid.option("paging.pageIndex", 0);
                 var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
@@ -204,30 +210,52 @@ class CaListController extends CorrectiveActionController {
                 } else if (lastSelectedRow) {
                     self.changeSelectedRow(false);
                 }
-            }
-            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.mapSource.filter(self.filter ? self.filter : null);
+                self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
-                self.domain.setCurrentGridResults(self.mapSource.store()._array);
-
-                if (filter || sortOptions) {
-                    self.mapSource.load()
+                let self_ = this;
+                if (self.filter || self.sortOptions) {
+                    self_.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self.domain.setCurrentGridResults(items);
-                            // if ( !self_.firstLoad ) {
-                            //     self_.domain.currentCaRecordIndex = 0;
-                            //     self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
-                            //     self.changeSelectedRow();
-                            // } else {
-                            //     self_.firstLoad = false;
-                            // }
+                            self_.domain.setCurrentGridResults(items);
+                            if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
+                                self_.domain.currentCaRecordIndex = 0;
+                                self_.domain.selectedListRow = self_.domain.currentGridResults[0];
+                            }
+                            self_.changeSelectedRow();
                         });
+                }
+            }
+
+            if (self.domain.getCurrentGridResults() && self.domain.getCurrentGridResults().length > 0) {
+                let newFilter = dataGrid.getCombinedFilter();
+                $log.info('filter', newFilter);
+                let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    let self_ = this;
+                    if (newFilter || newSortOptions) {
+                        self_.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self.domain.setCurrentGridResults(items);
+                                // if ( !self_.firstLoad ) {
+                                //     self_.domain.currentCaRecordIndex = 0;
+                                //     self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
+                                //     self.changeSelectedRow();
+                                // } else {
+                                //     self_.firstLoad = false;
+                                // }
+                            });
+                    }
                 }
             }
         };
@@ -326,18 +354,23 @@ class CaListController extends CorrectiveActionController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
-                    this.caListGridData = data.data.caresponseDTO;
+                    let caListGridDataTemp = data.data.caresponseDTO ? data.data.caresponseDTO : [];
+                    this.caListGridData = caListGridDataTemp.map(function(rec) {
+                        rec.caDateCreat = new Date(rec.caDateCreat); 
+                        return rec;
+                    });
                     this.buildAdditionalGridColumns(this);
                     this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
                     this.domain.setSelectedListRow( null );
-                    this.domain.setCurrentGridResults( data.data.caresponseDTO );
                     this.caPwadmin = data.data.caPwadmin;
                     this.domain.setCaPwadmin( this.caPwadmin );
                     this.mapSource = new DevExpress.data.DataSource( {
                         "store":    this.caListGridData,
-                        "paginate": false
+                        "paginate": false,
+                        "pageSize": 8
                     } );
                     self.firstLoad = true;
+                    this.domain.setCurrentGridResults( this.caListGridData );
                     if (this.caListGridData && this.caListGridData.length == 1) {
                         this.domain.currentCaRecordIndex = 0;
                         this.domain.setSelectedListRow(this.caListGridData[0]);
