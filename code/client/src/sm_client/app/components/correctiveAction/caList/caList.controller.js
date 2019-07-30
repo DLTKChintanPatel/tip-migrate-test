@@ -242,7 +242,7 @@ class CaListController extends CorrectiveActionController {
 
                     self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
                     let self_ = this;
-                    if (filter || sortOptions) {
+                    if (newFilter || newSortOptions) {
                         self_.mapSource.load()
                             .done(function (items) {
                                 $log.info('My filtered datasource', items);
