@@ -1,4 +1,4 @@
-// LINT_TAG 4DCC6776D08A542F27745D270DDEEF47A3B11698FEFBB92F73D55A3CD098D16C
+// LINT_TAG 8AED4F170C83ABF392C06D0F892A54D7DD489097ED8171C0C8B21024305CC172
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -68,6 +68,8 @@ public class NotificationTemplateDAO extends BaseDAO {
                 .append(" OR NOTI_TEMPLT_ESCALATION = :templateDescription ")
                 .append(" OR NOTI_TEMPLT_ASSIGNED = :templateDescription ")
                 .append(" OR NOTI_TEMPLT_APPROVED = :templateDescription ")
+                .append(" OR USE_EMAIL_FOR_TASK_COMPLETED = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_REASSIGNED = :templateDescription ")
             .append(" ) ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

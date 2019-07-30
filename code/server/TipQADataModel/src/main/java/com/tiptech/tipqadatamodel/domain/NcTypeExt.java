@@ -1,4 +1,4 @@
-// LINT_TAG 7DD1A4475F79BF0E6E0162658D050D75736159C6F94F48353D37A0F206A40D74
+// LINT_TAG 7109DE3C4D4CAAD4C7B8BA7DE48457D792FE9A4FFAC466D94DEAE6FD6F38397E
 package com.tiptech.tipqadatamodel.domain;
 
 /**
@@ -32,6 +32,7 @@ public class NcTypeExt {
     private String useEmailForNc;
     private String useEmailForApproved;
     private String useEmailForTaskCompleted;
+    private String notiTempltReassigned;
 
     private NcType ncType;
 
@@ -50,6 +51,12 @@ public class NcTypeExt {
         this.lockSubstepOrder = "F";
         this.lockNcEndItemSn = "F";
         this.forceDefectLoc = "F";
+        this.notiTempltApproved = "Default NC Escalation Template";
+        this.notiTempltTaskCompleted = "Default NC Escalation Template";
+        this.notiTempltAssigned = "Default NC Escalation Template";
+        this.notiTempltWarnUser = "Default NC Escalation Template";
+        this.notiTempltEscalation = "Default NC Escalation Template";
+        this.notiTempltReassigned = "Default NC Notification Template";
     }
 
     public long getNcTypePk() {
@@ -258,6 +265,14 @@ public class NcTypeExt {
 
     public void setUseEmailForTaskCompleted(String useEmailForTaskCompleted) {
         this.useEmailForTaskCompleted = useEmailForTaskCompleted;
+    }
+
+    public String getNotiTempltReassigned() {
+        return notiTempltReassigned;
+    }
+
+    public void setNotiTempltReassigned(String notiTempltReassigned) {
+        this.notiTempltReassigned = notiTempltReassigned;
     }
 
 }

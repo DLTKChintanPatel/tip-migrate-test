@@ -1,4 +1,4 @@
-// LINT_TAG 78A7608054B7E9D9C1326011CE32F4FA70F695FA9C20C4B72B94725DE465EFC8
+// LINT_TAG A27B0AFB8F9DFBBB1FDE49E9E7CA5CAE31BF77FD2A934661D6E0B7C101A65C74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,25 +84,22 @@ public class NcTypeDAO extends BaseDAO {
             record.setIsAttachmentModified("F");
             record.setCommentText("");
             if(record.getNotiTempltApproved() == null) {
-                record.setNotiTempltApproved("Default Escalation Template");
+                record.setNotiTempltApproved("Default NC Escalation Template");
             }
             if(record.getNotiTempltAssigned() == null) {
-                record.setNotiTempltAssigned("Default Escalation Template");
+                record.setNotiTempltAssigned("Default NC Escalation Template");
             }
             if(record.getNotiTempltEscalation() == null) {
-                record.setNotiTempltEscalation("Default Escalation Template");
+                record.setNotiTempltEscalation("Default NC Escalation Template");
             }
             if(record.getNotiTempltReassigned() == null) {
                 record.setNotiTempltReassigned("Default NC Notification Template");
             }
             if(record.getNotiTempltTaskCompleted() == null) {
-                record.setNotiTempltTaskCompleted("Default Escalation Template");
+                record.setNotiTempltTaskCompleted("Default NC Escalation Template");
             }
             if(record.getNotiTempltWarnUser() == null) {
-                record.setNotiTempltWarnUser("Default Escalation Template");
-            }
-            if(record.getUseEmailForNc() == null) {
-                record.setUseEmailForNc("T");
+                record.setNotiTempltWarnUser("Default NC Escalation Template");
             }
             resList.add(record);
         }

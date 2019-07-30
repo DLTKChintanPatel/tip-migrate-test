@@ -72,6 +72,9 @@
         <property name="notiTempltTaskCompleted" type="string">
             <column name="NOTI_TEMPLT_TASK_COMPLETED" length="100"/>
         </property>
+        <property name="notiTempltReassigned" type="string">
+            <column name="NOTI_TEMPLT_REASSIGNED" length="100"/>
+        </property>
         <property name="useEmailForNc" type="string">
             <column name="USE_EMAIL_FOR_NC" length="1"/>
         </property>
