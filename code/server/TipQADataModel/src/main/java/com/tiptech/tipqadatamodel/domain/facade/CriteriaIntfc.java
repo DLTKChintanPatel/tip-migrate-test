@@ -1,4 +1,4 @@
-// LINT_TAG DA3ABEE4419ECC63D5D864660A7EF26B911877DEDB691DD3AE63370D0BA450B0
+// LINT_TAG 434869D9FA66206119177D696FF0B17B93F705D7F98834EC383D07A9C130117B
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
@@ -151,4 +151,6 @@ public interface CriteriaIntfc {
     public void setClassification(String classification);
 
     public void setInspectionLevel(String inspectionLevel);
+    
+    public String getInspectionLevel();
 }

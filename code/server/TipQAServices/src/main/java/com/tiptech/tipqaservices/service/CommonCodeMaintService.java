@@ -1,4 +1,4 @@
-// LINT_TAG A9F025E5C07CF47C2C7EC84831B02677141EE78EF5CB453E7F2C97C2353B05C1
+// LINT_TAG E556669292282B073922E98A6E88F97FEF812044BEBC304086F9DDA06227A1AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4806,7 +4806,7 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
 //        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GAqlSample sample = gAqlSampleDAO.getAqlSample(businessUnitList, request.getAqlSample().getAql(), request.getAqlSample().getSampleCode());
+        GAqlSample sample = gAqlSampleDAO.getGAqlSample(request.getBusinessUnit(), request.getAqlSample().getAql(), request.getAqlSample().getPlanCode(), request.getAqlSample().getSampleCode(), null);
         if(request.isIsNew() && sample != null && !request.isUseHistory()) {
             //duplicate record already exists in history
             response.setMessage("A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER");
@@ -4830,7 +4830,7 @@ public class CommonCodeMaintService {
             copyProperties(request.getAqlSample(), aqlRecord);
             gAqlSampleDAO.saveOrUpdate(aqlRecord);
             GAqlSampleExt extLetter = new GAqlSampleExt();
-            GAqlSample aqlRecordCopy = gAqlSampleDAO.getAqlSample(businessUnitList, aqlRecord.getAql(), aqlRecord.getSampleCode());
+            GAqlSample aqlRecordCopy = gAqlSampleDAO.getGAqlSample(aqlRecord.getBusinessUnit(), aqlRecord.getAql(), aqlRecord.getPlanCode(), aqlRecord.getSampleCode(), null);
             if(!isNull(aqlRecordCopy)) {
                 copyProperties(aqlRecordCopy, extLetter);
             } else {
