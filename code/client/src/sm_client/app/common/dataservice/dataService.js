@@ -1,4 +1,4 @@
-// LINT_TAG B106C9909A3DA6AD495780202E3AB3F1963A67BA55D07CDB9EE26D080188D7CD
+// LINT_TAG B96ED081AC3DCDB32B29C3F13A43B8B4D2AC30552407FB4D247478895CFF7D88
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5446,7 +5446,7 @@ class DataService {
     getCustomerPartRel(params) {
         return this.doPut("customer/getCustomerPartRel", params);
     }
-    
+
     saveUpdateCustomerPartRel(params) {
         return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
@@ -7617,10 +7617,6 @@ class DataService {
 
     runOnceAgentBackgroundProcess(params) {
         return this.doPut("interface/processAgentToTipQa", params);
-    }
-
-    getFullSampleMethodListForCodeMaintenance(params) {
-        return this.doPut('cm/getFullSampleMethodList', params);
     }
 
     detectNewUserLogin() {
