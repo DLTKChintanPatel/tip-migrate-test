@@ -1,4 +1,4 @@
-// LINT_TAG A232BCF560E1F92B073FE11FC8677BC44866D9C0F20D8278C946C60D02C5BB19
+// LINT_TAG 515FECFB8A8DB1E320C8285E3AA0AF72989ACB9B29A776B25E7F4C005271C72B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -142,22 +142,22 @@ public class WarehouseDAO {
     }
 
     public GWarehouse saveOrUpdateWarehouseRecord(GWarehouse record, boolean isNew) throws Exception {
-        Transaction tx = null;
+      //  Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            //tx = session.beginTransaction();
+            //tx.setTimeout(1000);
             if (isNew) {
                 session.save(record);
             } else {
                 session.update(record);
             }
-            tx.commit();
+           // tx.commit();
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+           // session.close();
             throw e;
         } finally {
             session.close();
