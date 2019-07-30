@@ -1,4 +1,4 @@
-// LINT_TAG 64161CF4BE00506926D72E63968927AAB055E143BA5BE9FF092ACB584DB330E4
+// LINT_TAG 53C09E33D6554926A41B9101EFC10BF1FCC7A99FA855E790A900DC9F91614535
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,12 @@ public class AgentInfoDTO {
         this.agentStatus = (String)queryResult[8];
         this.nextStartTime = (Date)queryResult[9];
         this.lastRunTime = (Date)queryResult[10];
-        this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+
+        if (queryResult[11] != null) {
+            this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+        }
+
+
         
         //temporary fix to check for dbtype until we figure out the common solution for both oracle and mssql
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {

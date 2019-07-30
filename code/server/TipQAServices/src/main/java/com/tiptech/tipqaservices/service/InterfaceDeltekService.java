@@ -1,4 +1,4 @@
-// LINT_TAG DCA0D17A550244191A8109D05B9689A2C15A2549EF7CB87C4BFD0563DAEFFC21
+// LINT_TAG AB31408A27BF2A7BF01AEBD2736A6118FA3245F9573851B5914ED37C909DBC74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "InterfaceDeltekService")
 @Scope("singleton")
-public class InterfaceDeltekService extends BaseBackgroundService {
+public class InterfaceDeltekService extends InterfaceERPService {
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekService.class);
     

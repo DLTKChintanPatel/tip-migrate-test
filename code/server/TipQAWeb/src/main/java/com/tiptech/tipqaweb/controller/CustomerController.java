@@ -1,4 +1,4 @@
-// LINT_TAG F907E8B3752ED4F41B00611982C5062A9DB4017D98B25534E86058FEBA2B31C8
+// LINT_TAG 2534C292237D4EAB13D7538F2A2D041757020E356D9C1B34383CBE0B22D4DB0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqaservices.dto.CustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.DefaultCustomerSiteResponseDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartRequestDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.CustomerService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -139,13 +140,19 @@ public class CustomerController {
     }
 
     @RequestMapping(value = "/cm/deleteCustomerContact", method = RequestMethod.PUT)
-    public CustomerSiteContactResponseDTO deleteCustomerContact(@RequestBody CustomerMasterDeleteContactRequestDTO request) {
-        CustomerSiteContactResponseDTO response = null;
+    public SuccessDTO deleteCustomerContact(@RequestBody CustomerMasterDeleteContactRequestDTO request) {
+        SuccessDTO response = null;
         try {
-            response = customerService.deleteCustomerContact(request);
+            if(request != null && request.validate()) {
+                response = customerService.deleteCustomerContact(request);
+            } else if (request == null) {
+                response = new SuccessDTO();
+                response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new CustomerSiteContactResponseDTO();
+            response = new SuccessDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

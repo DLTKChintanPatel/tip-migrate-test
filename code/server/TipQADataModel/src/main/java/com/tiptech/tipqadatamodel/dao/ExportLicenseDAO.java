@@ -1,4 +1,4 @@
-// LINT_TAG 1D2E38E310CB637C1A1BB3423AE3F32C4C7CCFDC3A89EB2879A7711B9ADF913D
+// LINT_TAG F8579D0ADD20C6513030AC19CF34B5B50166C4D5720A6BD61976BF852A09D23D
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -15,6 +15,7 @@ import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Join;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
@@ -38,6 +39,52 @@ import org.springframework.transaction.annotation.Transactional;
 public class ExportLicenseDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    public boolean doesExportLicenseRelationExist(String loginId, List<String> businessUnits, String partNumber, String countryCode) {
+        boolean isExportLicenseRelationExist = false;
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcExportLicenseDetail> criteria = builder.createQuery(AcExportLicenseDetail.class);
+        Root<AcExportLicenseDetail> root = criteria.from(AcExportLicenseDetail.class);
+        Join<AcExportLicenseDetail, AcExportLicense> detailToLicenseJoin = root.join("AC_EXPORT_LICENSE");
+        /**
+         * Build Predicate List Begins
+         */
+        final List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("permission"), "T"));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+
+        predicates.add(builder.equal(detailToLicenseJoin.get("RStatus"), "A"));
+
+        predicates.add(builder.equal(root.get("elsn"), detailToLicenseJoin.get("elsn")));
+        predicates.add(builder.equal(root.get("businessUnit"), detailToLicenseJoin.get("businessUnit")));
+
+        predicates.add(builder.or(
+                builder.and(builder.equal(root.get("recordType"), "L"),
+                        builder.equal(root.get("loginid"), loginId)),
+                builder.and(builder.equal(root.get("recordType"), "C"),
+                        builder.equal(root.get("countryCode"), countryCode)),
+                builder.equal(root.get("partNumber"), partNumber)));
+
+        predicates.add(builder.or(
+                builder.isNull(detailToLicenseJoin.get("isLicenseDeleted")),
+                builder.equal(detailToLicenseJoin.get("isLicenseDeleted"), "F")));
+        predicates.add(builder.or(
+                builder.isNull(detailToLicenseJoin.<Date>get("exportDateValid")),
+                builder.greaterThanOrEqualTo(detailToLicenseJoin.<Date>get("exportDateValid"), utilDAO.getDBCurrentDate())));
+        /**
+         * Build Predicate List Ends
+         */
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AcExportLicenseDetail> queryResultsList = session.createQuery(criteria).getResultList();
+        isExportLicenseRelationExist = (queryResultsList != null && queryResultsList.size() > 0);
+        return isExportLicenseRelationExist;
+    }
     
     public Boolean getAllowPropAttachments(String loginId, List<String> businessUnits) {
         if (businessUnits == null || loginId == null) {

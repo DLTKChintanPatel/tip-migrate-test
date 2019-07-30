@@ -1,4 +1,4 @@
-// LINT_TAG EAE35E1307B0C6C1EF34D22E8DC8E79EF48E1B680132FCC0515915B224456C73
+// LINT_TAG 272F0EBC8C01D79DB9AEB05EBFD6D7D5DD17828886A35B8ECF56A1DE961106F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,33 +96,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
-        super.getEBSConnection(MRP_TYPE.DELTEK);
-    }
-
-    public Boolean isViewPresent(SessionFactory sessionFactoryDeltek, String viewName) {
-        Session session = sessionFactoryDeltek.openSession();
-
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * ");
-        sql.append(" FROM sys.views ");
-        //todo add schema name for sql also
-        sql.append(" WHERE object_id=OBJECT_ID(:viewName) ");
-
-        //todo add support for oracle view check
-        /*sql.append(" FROM user_views ");
-        sql.append(" WHERE view_name = :viewName ");*/
-
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("viewName", viewName);
-        
-        List<Object[]> viewList = query.list();
-
-        Boolean isPresent = true;
-        if (viewList.size() == 0) {
-            isPresent = false;
-        }
-        session.close();
-        return isPresent;
+        getEBSConnection(MRP_TYPE.DELTEK);
     }
 
     public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
@@ -173,7 +147,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Session session = sessionFactoryDeltek.openSession();
                 try {
 
-                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDeltek, viewName);
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity View: " + viewName + " is missing", logs);
@@ -269,7 +243,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 try {
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
-                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master View: " + viewName + " is missing", logs);
@@ -419,7 +393,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 Session session = sessionFactoryDel.openSession();
                 try {
-                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
 
                     if (!isMainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL View: " + viewName + " is missing");
@@ -524,7 +498,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             Session session = sessionFactoryDel.openSession();
             try {
                 StringBuilder sql = getVendorViewSql(viewName, lastRan);
-                Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+                Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
                 if(!isMainViewPresent) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor View: " + viewName + " is missing", logs);
@@ -593,7 +567,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             Session session = sessionFactoryDel.openSession();
             try {
                 StringBuilder sql = getVendorViewSql(viewName, lastRan);
-                Boolean viewPresent = isViewPresent(sessionFactoryDel, viewName);
+                Boolean viewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
                 if (!viewPresent) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor Sites View: " + viewName + " is missing", logs);
@@ -687,7 +661,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryDeltek)) {
                 Session session = sessionFactoryDeltek.openSession();
                 try {
-                    boolean mainViewExists = isViewPresent(sessionFactoryDeltek, mainViewName);
+                    boolean mainViewExists = isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
                     if (!mainViewExists) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project View:" + mainViewName + " is missing");
                         session.close();
@@ -787,8 +761,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryDel)) {
                 Session session = sessionFactoryDel.openSession();
                 try {
-                    Boolean isCustomerViewPresent = isViewPresent(sessionFactoryDel, customerViewName);
-                    Boolean isCustomerSiteViewPresent = isViewPresent(sessionFactoryDel, customerSiteViewName);
+                    Boolean isCustomerViewPresent = isViewPresent(sessionFactoryDel, customerViewName, agentInfo);
+                    Boolean isCustomerSiteViewPresent = isViewPresent(sessionFactoryDel, customerSiteViewName, agentInfo);
 
                     if (!isCustomerViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer View: " + customerViewName + " is missing");
