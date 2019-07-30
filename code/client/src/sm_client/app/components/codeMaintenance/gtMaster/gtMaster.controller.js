@@ -1,4 +1,4 @@
-// LINT_TAG C51C8D06100969669EE3B8D63BC788835CE114CA6E60A5EFE6AB869D1B195DB4
+// LINT_TAG 5443B188751476D434B840DD1E7DE33843D8F0DE595A1822FCFEBBAD91B573D5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -412,6 +412,7 @@ class GTMasterController extends CodeMaintenanceController {
                                 this.focusId = key;
                             }
                         } else {
+                            str = this.vari[0].ENTER_VALID_VARIABLE;
                             errorMsg += str.replace("%1%", key) + '\n';
                         }
                     }
