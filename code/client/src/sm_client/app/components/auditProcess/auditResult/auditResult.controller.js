@@ -1,4 +1,4 @@
-// LINT_TAG 6D0005DA99AC7366AEC051F4A8DF0465E1D9A4A63814F1E2FDF33EFAADD3C099
+// LINT_TAG 13CF76F9894523390CF34666DE1BA25B4AFF1371D22402BAFF370010DC91C015
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2111,7 +2111,8 @@ class AuditResultController extends AuditProcessController {
             return false;
         }
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' ||
+        this.params.auditApproved == 'T' || this.domain.isAuditReadOnly) {
             return false;
         }
         return true;
@@ -2143,7 +2144,8 @@ class AuditResultController extends AuditProcessController {
 
     canMarkUnapproved() {
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+        if (this.params.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' ||
+        this.params.auditApproved != 'T' || this.domain.isAuditReadOnly) {
             return false;
         }
         return true;

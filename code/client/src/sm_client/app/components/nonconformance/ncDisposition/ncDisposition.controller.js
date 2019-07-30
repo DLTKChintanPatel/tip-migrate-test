@@ -828,7 +828,7 @@ class ncDispositionController extends NonconformanceController {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
-                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes;
+                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
             }
 
             this.ncLineItem.dispositions = [];

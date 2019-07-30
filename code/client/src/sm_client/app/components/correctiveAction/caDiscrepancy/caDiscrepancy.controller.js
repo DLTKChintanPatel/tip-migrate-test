@@ -1,4 +1,4 @@
-// LINT_TAG 18986BCA26FEBF3358DC2076558BE8715F420BEBA2F21AB7F5C28D3254494EC
+// LINT_TAG 67BB16B2B1A074EFC5CE8F4499346D54655E03CFCE02A02A7B41507980CC9A9D
 
 'use strict';
 import $log from 'hlog';
@@ -806,6 +806,9 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     saveData ( cleanup, riskAssesment ) {
+        if (!this.caRecord) {
+            return this.$q.resolve(false);
+        }
         let promise;
         if (this.caLineItem.riskInitiated) {
             if (!riskAssesment) {
