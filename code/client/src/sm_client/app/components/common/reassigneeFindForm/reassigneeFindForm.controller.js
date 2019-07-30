@@ -624,9 +624,6 @@ class ReassigneeFindFormController {
             case "CH_APPROVALS":
                 parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
                 break;
-            case "NC_TYPE_FIELD":
-                parentScope.reassignNcTypeId(this.newWhoResp, this.reassignComntText);
-                break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp, this.reassignComntText);
                 break;
