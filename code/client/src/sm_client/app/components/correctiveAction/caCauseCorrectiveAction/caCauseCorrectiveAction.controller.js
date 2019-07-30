@@ -868,7 +868,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    saveData ( cleanup ) {
+    saveData ( cleanup, stopViewUpdate ) {
         return new Promise((resolve, reject) => {
             // if (this.validateRequiredFields()) {
             this.saveCustomElementsData(this.caLineItem.caLetter);
@@ -905,7 +905,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                             this.domain.setIsCaUpdating(false);
                             this.caData.calineCaCo = data.calineCaCoList;
                             this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-                            this.updateViews();
+                            if (!stopViewUpdate) {
+                                this.updateViews();
+                            }
                             // this.formatDate();
                             // this.domain.setCAList(this.caListGridData);
                             resolve([]);
@@ -923,7 +925,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber <= 0 ) {
             return;
         }
-        this.saveData().then( () => {
+        this.saveData(null, true).then( () => {
             this.scope.currentNumber--;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             this.updateViews();
@@ -935,7 +937,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter( this.scope.letterHighest ) ) {
             return;
         }
-        this.saveData().then( () => {
+        this.saveData(null, true).then( () => {
             this.scope.currentNumber++;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             this.updateViews();
@@ -947,9 +949,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber <= 0 ) {
             return;
         }
-        this.scope.currentNumber = 0;
-        this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
-        this.updateViews();
+        this.saveData(null, true).then( () => {
+            this.scope.currentNumber = 0;
+            this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.updateViews();
+        } );
     }
 
     clickLast () {
@@ -957,9 +961,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter( this.scope.letterHighest ) ) {
             return;
         }
-        this.scope.currentNumber = this.getNumberFromLetter( this.scope.letterHighest );
-        this.caLineItem = this.getCALine( this.caData.calineCaCo, this.scope.letterHighest );
-        this.updateViews();
+        this.saveData(null, true).then( () => {
+            this.scope.currentNumber = this.getNumberFromLetter( this.scope.letterHighest );
+            this.caLineItem = this.getCALine( this.caData.calineCaCo, this.scope.letterHighest );
+            this.updateViews();
+        } );
     }
 
     clickCancel () {
