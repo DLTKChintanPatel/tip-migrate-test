@@ -65,7 +65,7 @@ public class GCauseCodesDAO {
             cr.add(Subqueries.propertyIn("causeCode", detachedCr));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("ncTrace","T"));
+//        cr.add(Restrictions.eq("ncTrace","T")); Issue # 37119
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.addOrder(Order.asc("causeCode"));
         List<GCauseCodes> causeCodesForNc = cr.list();   
