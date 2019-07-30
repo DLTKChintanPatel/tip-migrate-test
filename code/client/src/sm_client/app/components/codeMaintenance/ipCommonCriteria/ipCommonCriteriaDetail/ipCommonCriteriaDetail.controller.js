@@ -1,4 +1,4 @@
-// LINT_TAG 3813C029330020642D3C3FED1A462AEA09C52CCA0F8B1D1B3644B33283A0492D
+// LINT_TAG 551E0EFE0FFFDF5339C2673C627F7EFD1C9521444D80F09A7727267CB902CD5C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -998,10 +998,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         } else if ( this.critRecord.toleranceType == "C" ) {
             this.specMinDisable = false;
             this.specMaxDisable = false;
-            this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
-            this.targetDisable = true;
+            this.bilateralToleranceDisable = false;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
+            this.targetDisable = false;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
