@@ -7989,3 +7989,5 @@ EXCLUDE_POS_WITH_THIS_BUYER = Exclude POs with this Buyer
 PN_ASL_STATUS = PN ASL STATUS
 NEW_USER_DETECT_NEED_RELOGIN = New session with different login id is detected. Please close this tab or login again.
 NO_CRITERIA_ON_FILE = No Criteria On File
+SUPPLIER_SITECODE_REQ_ON_AM_INITIATE = Supplier and Site code information is required to initiate the audit record.
+AUDIT_MUST_BE_APPROVED_BEFORE_COMPLETION = The audit record must be approved before completion of the audit.

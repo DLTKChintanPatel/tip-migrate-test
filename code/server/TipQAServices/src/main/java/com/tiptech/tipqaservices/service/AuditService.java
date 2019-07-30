@@ -1,4 +1,4 @@
-// LINT_TAG ABB1DD809C62978B2AAFC6D944D0BA3D29672024F0ADFD1B339DEA96E83590C3
+// LINT_TAG 529D0DAA16EE7D9D7C790343C47CE6633D21B6B58C1522742157D06D161CACAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -374,7 +374,7 @@ public class AuditService {
         }else{
             amTypeRecord  = auditDAO.getAmType(mainRecord.getAuditType(), mainRecord.getAuditTypeRev(), businessUnits);
         }
-        
+        response.setAmType(amTypeRecord);
         if (amTypeRecord != null) {
             response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
             response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));

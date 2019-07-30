@@ -89,10 +89,10 @@ public class ExportLicenseDAO extends BaseDAO {
         sql.append(" FROM AC_EXPORT_LICENSE \n");
         sql.append(" LEFT JOIN AC_EXPORT_LICENSE_DETAIL ON (AC_EXPORT_LICENSE_DETAIL.BUSINESS_UNIT = AC_EXPORT_LICENSE.BUSINESS_UNIT AND AC_EXPORT_LICENSE_DETAIL.ELSN = AC_EXPORT_LICENSE.ELSN) \n");
         sql.append(" WHERE AC_EXPORT_LICENSE.BUSINESS_UNIT IN :businessUnitList \n");
-        sql.append(" AND AC_EXPORT_LICENSE.R_STATUS = 'R' \n");
+        sql.append(" AND AC_EXPORT_LICENSE.R_STATUS = 'A' \n");
         sql.append(" AND AC_EXPORT_LICENSE_DETAIL.PERMISSION = 'T' \n");
         sql.append(" AND AC_EXPORT_LICENSE.IS_LICENSE_DELETED = 'F' \n");
-        sql.append(" AND AC_EXPORT_LICENSE.EXPORT_DATE_VALID = :dateValid \n");     
+        sql.append(" AND AC_EXPORT_LICENSE.EXPORT_DATE_VALID >= :dateValid \n");     
         sql.append(" AND ( (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE = 'L' AND AC_EXPORT_LICENSE_DETAIL.LOGINID = :loginId ) \n");
         sql.append(" OR (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE = 'C' AND AC_EXPORT_LICENSE_DETAIL.COUNTRY_CODE = :countryCode ) \n");
         sql.append(" OR (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE NOT IN ('L','C') AND AC_EXPORT_LICENSE_DETAIL.PART_NUMBER = :partNumber )) \n");       
