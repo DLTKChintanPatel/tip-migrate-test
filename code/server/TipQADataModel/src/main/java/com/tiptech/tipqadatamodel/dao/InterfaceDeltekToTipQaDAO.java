@@ -1,4 +1,4 @@
-// LINT_TAG 4FCDDAA240AEFFCDAD005CB67A14B567F08F01329BA9B0658CBCEDD07CEDCB3B
+// LINT_TAG EAE35E1307B0C6C1EF34D22E8DC8E79EF48E1B680132FCC0515915B224456C73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -35,8 +37,10 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
+import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
@@ -54,6 +58,12 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
 
     @Autowired
+    private StgRoutingDAO stgRoutingDAO;
+
+    @Autowired
+    private StgOperationDAO stgOperationDAO;
+
+    @Autowired
     private InterfaceDAO interfaceDAO;
 
     @Autowired
@@ -61,6 +71,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgItemMasterDAO stgItemMasterDAO;
+
+    @Autowired
+    private StgCommCodeDAO stgCommCodeDAO;
 
     @Autowired
     private StgProjectDAO stgProjectDAO;
@@ -73,9 +86,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgVendorDAO stgVendorDAO;
-
-    @Autowired
-    private StgCommCodeDAO stgCommCodeDAO;
 
     @Autowired
     private StgCustomerDAO stgCustomerDAO;
@@ -935,8 +945,178 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId)
             throws  Exception {
         Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
+
+            SessionFactory sessionFactoryDEL = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            DeltekToQAOptions agentOptions = getDeltekOptions(agentInfo);
+
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'Company ID' is empty");
+                return false;
+            }
+
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+
+            sql.append("SELECT R.*, ROP.STEP_ORDER, ROP.OPERATION_CODE ");
+            sql.append(" FROM TIPQA_ROUTINGS_V R ");
+            sql.append(" JOIN TIPQA_ROUTE_OPERATIONS_V ROP ");
+            sql.append(" ON (ROP.ROUTE_CODE = R.ROUTE_CODE ");
+            sql.append(" AND ROP.HOST_ORGANIZATION = R.HOST_ORGANIZATION) ");
+            sql.append(" WHERE (R.HOST_ORGANIZATION in (:orgIds)) ");
+
+            if (!isNull(lastRan)) {
+                sql.append("AND (R.LAST_UPDATE_DATE > :lastRan) ");
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            if (!isNull(sessionFactoryDEL)) {
+                Session session = sessionFactoryDEL.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+
+                    String[] organizationIds = getOrganizationIDFilters(agentOptions);
+                    query.setParameterList("orgIds", organizationIds);
+
+                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
+                    currentDate = lastRan;
+
+                    List<Object[]> hostRouting = query.list();
+
+                    for (Object[] queryResult : hostRouting) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Routing record: " + (String) queryResult[4], logs);
+
+                        hostRecordDate = (Date) queryResult[0];
+
+                        StgRouting stgRouting = new StgRouting();
+                        stgRouting.generateDefaultValues(agentInfo);
+                        stgRouting.setHostLastModifiedDate(hostRecordDate);
+                        stgRouting.setHostOrganization((queryResult[1] != null)? queryResult[1].toString() : "");
+
+                        stgRouting.setRouteCode((String) queryResult[3]);
+                        stgRouting.setRouteDesc((String) queryResult[4]);
+                        stgRouting.setMrpRouteRev((String) queryResult[5]);
+                        stgRouting.setRouteType((String) queryResult[6]);
+                        stgRouting.setRouteReleased((String) queryResult[7]);
+
+                        stgRouting.setStepOrder((queryResult[11] != null)? ((Number)queryResult[11]).longValue() : 0L); // default not given
+
+                        stgRouting.setOperationCode((queryResult[12] != null)? (String) queryResult[12] : "  ");
+
+                        /*TODO set sequenceId accroding to jira answer*/
+                        stgRouting.setRoutingSequenceId(stgRouting.getRouteCodeId());
+
+                        stgRouting.setSupersedePrev("F");
+                        stgRouting.setLaunchExternalType("N");
+                        stgRouting.setAltOperation("F");
+
+                        response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+
+            // process Operations SubAgent
+            processSubAgentOperations(agentInfo, logId, logs);
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
+        }
         return response;
     }
+
+
+    public Boolean processSubAgentOperations(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException, IOException {
+        // OPERATION
+        Boolean response = false;
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
+
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select * from TIPQA_OPERATION_V ");
+            sql.append("WHERE 1=1 ");
+            if (!agentOptions.companyID.isEmpty()) {
+                sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
+            }
+            if (!isNull(lastRan)) {
+                sql.append("and (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            String[] orgIds;
+
+            SessionFactory sessionFactoryDEL = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDEL)) {
+                Session session = sessionFactoryDEL.openSession();
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    orgIds = getOrganizationIDFilters(agentOptions);
+                    query.setParameterList("orgIds", orgIds);
+
+                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
+
+                    currentDate = lastRan;
+                    List<Object[]> hostOperations = query.list();
+                    for (Object[] queryResult : hostOperations) {
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
+
+                        hostRecordDate = (Date) queryResult[0];
+
+                        StgOperation stgOperation = new StgOperation();
+                        stgOperation.setrStatus("A");
+                        stgOperation.setTransType("A");
+                        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
+
+                        stgOperation.setOrganizationId((queryResult[1] != null) ? Long.parseLong((String) queryResult[1]) : 0L);  // default not given
+                        stgOperation.setOperationCode((String) queryResult[2]);
+                        stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
+
+                        response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
+        }
+
+        return response;
+    }
+
 
     public Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId)
             throws Exception {

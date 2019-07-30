@@ -1,4 +1,4 @@
-// LINT_TAG B7B06C327BCF9ECE38E20262AFAAF144A97A17C573264C4CBFB4D3CF31A0571B
+// LINT_TAG 629D52040925DD959D2FB52DEA9B19DA50BC6C38CFB989F710B2612921CB8B8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
+import org.apache.commons.lang.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -859,14 +860,10 @@ public class InterfaceToTipQaDAO {
                                        Map<String, String> missMatchProperties, String[] propertiesToSkip) throws IOException, SQLException {
         //Nothing to do for new record
         if (newRecord == true) {
-            copyProperties(source, target);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
+            copyProperties(source, target, propertiesToSkip);
             return;
         }
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Started");
             List<String> sourceObjectProperties = getObjectProperties(source);
             List<String> targetObjectProperties = getObjectProperties(target);
             List<String> mergedPropertiesToSkip = propertiesToSkip == null?
@@ -953,12 +950,8 @@ public class InterfaceToTipQaDAO {
             }
             copyProperties(source, target, mergedPropertiesToSkip.toArray(new String[mergedPropertiesToSkip.size()]));
         } catch (Exception e) {
-            //todo uncomment log after testing
-            /*agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());*/
-        } finally {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());
         }
     }
 
@@ -2691,7 +2684,7 @@ public class InterfaceToTipQaDAO {
         Boolean processRC = true;
         Boolean processRO = true;
         Boolean deleteRO = false;
-        String[] propertiesToSkip = null;
+        String[] propertiesToSkip;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
@@ -2733,6 +2726,7 @@ public class InterfaceToTipQaDAO {
                             are changed
                         */
                         if ( newRecord ||  checkIfRoutingInfoChanged(stgRouting, gRouting) ) {
+                            propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setRouteRev(1L);
                                 gRouting.setWorkOrder("N/A");
@@ -2740,8 +2734,7 @@ public class InterfaceToTipQaDAO {
                             }
                             else{
                                 String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
-                                propertiesToSkip = defaultProperties;
-                                
+                                ArrayUtils.addAll(propertiesToSkip, defaultProperties);
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
                             }
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
