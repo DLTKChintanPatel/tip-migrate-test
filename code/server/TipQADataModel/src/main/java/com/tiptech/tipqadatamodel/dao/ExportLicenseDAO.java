@@ -1,4 +1,4 @@
-// LINT_TAG F8579D0ADD20C6513030AC19CF34B5B50166C4D5720A6BD61976BF852A09D23D
+// LINT_TAG 902F32EDFD01329FDE6F56899AC3BC08C7DBE581896EBD05ED8FD3AB4FFB78E8
 package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
@@ -145,7 +145,7 @@ public class ExportLicenseDAO extends BaseDAO {
             response.setProprietary("F");
             response.setCountryCode("");
         }
-        
+        response.setPartNumber(partNumber);
         return response;
     }
     
