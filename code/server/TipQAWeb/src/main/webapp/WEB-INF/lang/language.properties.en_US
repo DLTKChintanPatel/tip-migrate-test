@@ -8129,7 +8129,6 @@ A_DUPLICATE_NOTIFICATION_TEMPLATE_EXISTS_PLEASE_REENTER = A duplicate Notificati
 NOTIFICATION_TEMPLATE = Notification Template
 NO_DATA_PROVIDED_FOR_REQUEST=No data provided for request
 SPLIT_FROM_NC_NUMBER = Split from NC number
-
 PLEASE_ENTER_CRIT_STATUS_BEFORE_COMPLETING = Please enter Criteria Status for Criteria(s) (%1%) before completing.
 EXCLUDE_POS_WITH_THIS_BUYER = Exclude POs with this Buyer
 PN_ASL_STATUS = PN ASL STATUS
