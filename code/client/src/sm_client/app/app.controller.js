@@ -1,4 +1,4 @@
-// LINT_TAG C5C798097334A46AB168D9F98467DCA05CD9A40998ED190791555A7B1EF839AC
+// LINT_TAG FF18729533FBD33E38BE6EBAB7B601A0DB0B83C6C13147717F1DEFF1E03BAFE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4152,6 +4152,12 @@ class AppController extends ComponentController {
                                         "name":       lang.INSPECTION_LEVEL,
                                         "url":        "app.codemaintenance.inspectionlevel.inspectionlevellist",
                                         "accessType": this.userData.menuAccessMap.RIfrmGSampleLevels99 ? this.userData.menuAccessMap.RIfrmGSampleLevels99.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('RIfrmGInspLevelToLot99'),
+                                        "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
+                                        "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('RIfrmGSamplePlans99'),
