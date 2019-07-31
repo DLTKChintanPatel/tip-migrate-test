@@ -1,4 +1,4 @@
-// LINT_TAG D4136C383C1FBBC3BB27172ED738A217684A2893B9387EBDDCA90AEBEBB76DE
+// LINT_TAG BE4DEAEA50A3595479270FAEF6FF8BAC0D5B6A519A897F38575B3155D2451669
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqaservices.dto.CustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.DefaultCustomerSiteResponseDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartRequestDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.CustomerService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -139,13 +140,19 @@ public class CustomerController {
     }
 
     @RequestMapping(value = "/cm/deleteCustomerContact", method = RequestMethod.PUT)
-    public CustomerSiteContactResponseDTO deleteCustomerContact(@RequestBody CustomerMasterDeleteContactRequestDTO request) {
-        CustomerSiteContactResponseDTO response = null;
+    public SuccessDTO deleteCustomerContact(@RequestBody CustomerMasterDeleteContactRequestDTO request) {
+        SuccessDTO response = null;
         try {
-            response = customerService.deleteCustomerContact(request);
+            if(request != null && request.validate()) {
+                response = customerService.deleteCustomerContact(request);
+            } else if (request == null) {
+                response = new SuccessDTO();
+                response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new CustomerSiteContactResponseDTO();
+            response = new SuccessDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -156,7 +163,13 @@ public class CustomerController {
     public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) {
         CustomerSiteContactResponseDTO response = null;
         try {
-            response = customerService.saveUpdateCustomerContact(request);
+            if(request != null && request.validate()) {
+                response = customerService.saveUpdateCustomerContact(request);
+            } else {
+                response = new CustomerSiteContactResponseDTO();
+                response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerSiteContactResponseDTO();

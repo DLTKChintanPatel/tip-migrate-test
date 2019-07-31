@@ -1,4 +1,4 @@
-// LINT_TAG 6047A198C830C2C9AABA95A231FCFB7B5ECF5FBA9FC4AB51F8A50D4AEFD03594
+// LINT_TAG 685DA1A50C7AA7BB290105FF149C0AFE1349E7D0FC0B4803D5DFC12FC259536C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ public final class HostConnectionUtils {
     final static Logger logger = LogManager.getLogger(HostConnectionUtils.class);
     
     public static Map<String, SessionFactory> sessionFactories = new HashMap<>();
+    public static Map<String, InterfaceProfileToBuDTO> interfaceProfilesForERP = new HashMap<>();
     
     //public static SessionFactory sessionFactoryORA = null;
 //    public static final SessionFactory sessionFactoryCP = null;
@@ -84,6 +85,8 @@ public final class HostConnectionUtils {
                         .buildSessionFactory();
                     
                     sessionFactories.putIfAbsent(sessionFactoryKey, sessionFactoryHost);
+                    interfaceProfilesForERP.putIfAbsent(sessionFactoryKey, interfaceProfile);
+
                     response = true;
                 }
             }
@@ -119,6 +122,18 @@ public final class HostConnectionUtils {
             response = sessionFactories.get(sessionFactoryKey);
         }
         
+        return response;
+    }
+
+    public static InterfaceProfileToBuDTO getHostInterfaceProfile(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO response = null;
+
+        String profileKey = agentInfo.getBusinessUnit() + agentInfo.getMrpType() + agentInfo.getMrpVersion();
+
+        if (interfaceProfilesForERP.containsKey(profileKey)) {
+            response = interfaceProfilesForERP.get(profileKey);
+        }
+
         return response;
     }
         

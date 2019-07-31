@@ -261,6 +261,12 @@
     <property name="holdStatus" type="string">
       <column length="1" name="HOLD_STATUS"/>
     </property>
+    <property name="mfgCageCode" type="string">
+      <column length="5" name="MFG_CAGE_CODE"/>
+    </property>
+    <property name="inspOrigin" type="string">
+      <column length="1" name="INSP_ORIGIN"/>
+    </property>
     <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>
     </property>

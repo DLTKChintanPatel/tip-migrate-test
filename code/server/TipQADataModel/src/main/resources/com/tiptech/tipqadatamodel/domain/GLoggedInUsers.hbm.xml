@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GLoggedInUsers" optimistic-lock="version" table="G_LOGGED_IN_USERS">
+        <comment>Logged In Users master table</comment>
+        <id name="gLoggedInUsersPk" type="long">
+            <column name="G_LOGGED_IN_USERS_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_LOGGED_IN_USERS_SEQ</param>
+            </generator>
+        </id>
+        <property name="loginid" type="string">
+            <column name="LOGINID" length="8" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="machine" type="string">
+            <column name="MACHINE" length="50"/>
+        </property>
+        <property name="connectTime" type="timestamp">
+            <column name="CONNECT_TIME" length="8"/>
+        </property>
+        <property name="lastActive" type="timestamp">
+            <column name="LAST_ACTIVE" length="8"/>
+        </property>
+    </class>
+</hibernate-mapping>

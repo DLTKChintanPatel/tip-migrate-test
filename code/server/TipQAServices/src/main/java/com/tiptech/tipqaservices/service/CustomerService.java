@@ -1,4 +1,4 @@
-// LINT_TAG 7F603B55377DC21BBB119C70B848244A7A3046C5F3006E924DA3D6258D613D57
+// LINT_TAG A68DD20DCEC59C2D2A3CC49452972BBD2FFB343CBBB3D33FD163F198315A3AE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ import com.tiptech.tipqaservices.dto.CustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.DefaultCustomerSiteResponseDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartRequestDTO;
 import com.tiptech.tipqaservices.dto.GCustomerPartResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -173,26 +174,29 @@ public class CustomerService {
         return response;
     }
 
-    public CustomerSiteContactResponseDTO deleteCustomerContact(CustomerMasterDeleteContactRequestDTO request) {
-        CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
-        customerDAO.deleteCustomerContact(request.getGCustomerSiteContactsPk());
-        List<GCustomerSiteContacts> customerContacts = customerDAO.getCustomerSiteContactData(request.getSiteId(), request.getRStatus(), request.getCustomerNumber(), request.getBusinessUnit());
-        response.setCustomerSiteContactsData(customerContacts);
+    public SuccessDTO deleteCustomerContact(CustomerMasterDeleteContactRequestDTO request) {
+        SuccessDTO response = new SuccessDTO();
+        
+        boolean res = customerDAO.deleteCustomerContact(request.getGCustomerSiteContactsPk());
+        
+        response.setSuccess(res);
+        
         return response;
     }
 
     public CustomerSiteContactResponseDTO saveUpdateCustomerContact(CustomerMasterSaveContactRequestDTO request) {
         CustomerSiteContactResponseDTO response = new CustomerSiteContactResponseDTO();
-        List<GCustomerSiteContacts> contacts = customerDAO.getCustomerSiteContactData(request.getgCustomerSiteContacts().getSiteId(), request.getgCustomerSiteContacts().getRStatus(), request.getgCustomerSiteContacts().getCustomerNumber(), request.getgCustomerSiteContacts().getBusinessUnit());
-        long numberOfContacts;
-        if(contacts.size() > 0) {
-            numberOfContacts = contacts.size();
-        } else {
-            numberOfContacts = 0;
+        GCustomerSiteContacts siteContact = request.getgCustomerSiteContacts();
+        
+        if(siteContact.getGCustomerSiteContactsPk() == 0) {
+            List<GCustomerSiteContacts> contacts = customerDAO.getCustomerSiteContactData(siteContact.getSiteId(), null, siteContact.getCustomerNumber(), siteContact.getBusinessUnit());
+            long numberOfContacts = contacts.size();
+            siteContact.setContactId(numberOfContacts + 1);
         }
-        request.getgCustomerSiteContacts().setContactId(numberOfContacts + 1);
-        customerDAO.saveUpdateCustomerContact(request.getgCustomerSiteContacts());
-        List<GCustomerSiteContacts> contactsList = customerDAO.getCustomerSiteContactData(request.getgCustomerSiteContacts().getSiteId(), request.getgCustomerSiteContacts().getRStatus(), request.getgCustomerSiteContacts().getCustomerNumber(), request.getgCustomerSiteContacts().getBusinessUnit());
+        customerDAO.saveUpdateCustomerContact(siteContact);
+        
+        List<GCustomerSiteContacts> contactsList = new ArrayList<>();
+        contactsList.add(siteContact);
         response.setCustomerSiteContactsData(contactsList);
         return response;
     }

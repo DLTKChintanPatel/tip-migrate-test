@@ -1,4 +1,4 @@
-// LINT_TAG EC769D8F19C8504A2D45D0B05CF70BBE9D3567A3E4F631BB42199C0194C88332
+// LINT_TAG 699B2D77A09AEA3CC0A3853E863CF911EF81DA8E7D9CBBCC904A17744C2B9295
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -68,6 +68,8 @@ public class GHostTrans extends DomainBase {
     private String locationDit;
     private String holdStatus;//Added in issue 31427.
     private Date dateModified;//Added in issue 31427.
+    private String mfgCageCode;
+    private String inspOrigin;
     
     public GHostTrans() {
         super();
@@ -546,6 +548,22 @@ public class GHostTrans extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getMfgCageCode() {
+        return mfgCageCode;
+    }
+
+    public void setMfgCageCode(String mfgCageCode) {
+        this.mfgCageCode = mfgCageCode;
+    }
+
+    public String getInspOrigin() {
+        return inspOrigin;
+    }
+
+    public void setInspOrigin(String inspOrigin) {
+        this.inspOrigin = inspOrigin;
     }
 
 }

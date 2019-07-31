@@ -1,4 +1,4 @@
-// LINT_TAG 73A96F2E08D5E2631EA62187566BFD2932C9529597B254E3EE45C9904E6A3FC
+// LINT_TAG 8BC9B55D15D2A012AD9C6543E2250AF1C94B72A5CEC5139E6F4D926787574AD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.Scope;
@@ -26,16 +25,16 @@ public class AgentETLScheduler implements Runnable {
 
     private final static Logger logger = LogManager.getLogger(AgentETLScheduler.class);
 
-    private final InterfaceOracleToTipQaService oracleToTipQaService;
+    private final InterfaceERPService erpToTipQaService;
     private final AgentInfoDTO agentInfo;
     private final AgentProcessRequestDTO agentRequest;
 
     AgentETLScheduler(
-            InterfaceOracleToTipQaService oracleToTipQaService,
+            InterfaceERPService erpToTipQaService,
             AgentInfoDTO agentInfo,
             AgentProcessRequestDTO agentRequest
     ) {
-        this.oracleToTipQaService = oracleToTipQaService;
+        this.erpToTipQaService = erpToTipQaService;
         this.agentInfo = agentInfo;
         this.agentRequest = agentRequest;
     }
@@ -51,10 +50,8 @@ public class AgentETLScheduler implements Runnable {
         logger.debug(debugStr);
 
         try {
-            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo)
-                    && EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue().equals(agentInfo.getInterfaceType())) {
-                oracleToTipQaService.processAgent(agentRequest, agentInfo);
-                //((InterfaceOracleToTipQaService)backgroundServiceIntfc).processAgent(agentRequest, agentInfo);
+            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo)) {
+                erpToTipQaService.processAgent(agentRequest, agentInfo);
             }
         } catch (Exception ex) {
             logger.error(AgentETLScheduler.class.getName() + ": " + ex);

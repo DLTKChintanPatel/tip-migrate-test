@@ -1,4 +1,4 @@
-// LINT_TAG 7BD4AB85F6F4BA1FACD0EDFDE5B6B096431777219D1710EFB2E37EDC515C6F47
+// LINT_TAG DB48EA3ECA442350CEB99044854806CA806A04885104D3BA64EB84A55C433175
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,18 @@ public class GAqlSampleDAO extends BaseDAO{
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("rStatus", "A"));
         ca.add(Restrictions.isNotNull("aql"));
+//        ca.setProjection(Projections.distinct(Projections.property("aql")));
+        List<GAqlSample> repsonse = ca.list();
+        return repsonse;
+    }
+    
+    public List<GAqlSample> getAQLListByPlanCodeWithAQL(List<String> businessUnitList, String planCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GAqlSample.class);
+        ca.add(Restrictions.eq("planCode", planCode));
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("rStatus", "A"));
+//        ca.add(Restrictions.isNotNull("aql"));
 //        ca.setProjection(Projections.distinct(Projections.property("aql")));
         List<GAqlSample> repsonse = ca.list();
         return repsonse;

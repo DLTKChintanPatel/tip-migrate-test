@@ -1,4 +1,4 @@
-// LINT_TAG E3CA843A9AE1F2FC8D34332ABDCF4874B695DA48FA5B58E6333B833F9291F98B
+// LINT_TAG 5E04756A3BF1854FED60395537CBE35CEC0CFCA8DC58364B086708E70EF2B239
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,7 +55,7 @@ public class SupplierNCRecord {
         this.ncPn = (String)queryResult[4];
         //this.lotsRated = BigDecimal.valueOf((int)queryResult[5]);  //field is not being used
         this.ncQtyNc = (BigDecimal)queryResult[6];
-        this.piecesRated = (BigDecimal)queryResult[7];
+        this.piecesRated = BigDecimal.valueOf((int)queryResult[7]);
         this.ncLotQty = (BigDecimal)queryResult[8];
         this.ncDateDisp = (Date)queryResult[9];
         this.ncDateCLS = (Date)queryResult[10];
