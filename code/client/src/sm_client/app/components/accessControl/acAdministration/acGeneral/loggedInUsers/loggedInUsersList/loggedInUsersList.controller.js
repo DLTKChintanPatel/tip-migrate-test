@@ -12,6 +12,7 @@ class LoggedInUsersListController extends LoggedInUsersController {
         this.loggedInUsersListService = loggedInUsersListService;
         this.userData = this.dataService.getUser().getUserData();
         
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         
@@ -32,6 +33,27 @@ class LoggedInUsersListController extends LoggedInUsersController {
 
         $scope.$on('LOGGED_IN_USERS_REFRESH', function() {
             self.refreshLoggedInUsersList();
+        });
+
+        this.loadData();
+    }
+
+    loadData() {
+        let params = {
+            "loginId":  this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.loggedInUsersListService.getLoggedInUsersList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.loggedInUsersList) {
+                    this.domain.loggedInUsersListGridData = data.loggedInUsersList;
+                } else {
+                    this.domain.loggedInUsersListGridData = [];
+                }
+            }
         });
     }
 
@@ -114,7 +136,7 @@ class LoggedInUsersListController extends LoggedInUsersController {
     }
 
     refreshLoggedInUsersList() {
-        
+        this.loadData();
     }
 
     changeSelectedRow () {

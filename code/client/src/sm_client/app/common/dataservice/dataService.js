@@ -7616,6 +7616,10 @@ class DataService {
         return this.doPut("ri/validateInspectionCompleteForInventoryList", params);
     }
 
+    getLoggedInUsersList(params) {
+        return this.doPut('/getLoggedInUsersList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
