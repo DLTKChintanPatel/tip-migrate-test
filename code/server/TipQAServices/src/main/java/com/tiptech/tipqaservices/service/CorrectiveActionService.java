@@ -1626,6 +1626,8 @@ public class CorrectiveActionService extends BaseDAO {
                 this.updateCaClosureMemoText(calineClsUpdate);
                 correctiveActionDAO.updateCalineCls(calineClsUpdate);
             }
+            calineClsUpdate.setIsTextRevised("F");
+            calineClsUpdate.setIsAttachmentRevised("F");
             calineClsListResponse.add(calineClsUpdate);
         }
         CalineClsListDTO response = new CalineClsListDTO();
