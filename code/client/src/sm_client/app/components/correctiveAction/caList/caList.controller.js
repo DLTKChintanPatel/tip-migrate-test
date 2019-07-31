@@ -354,12 +354,9 @@ class CaListController extends CorrectiveActionController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     $log.info( "loadCAList.messageType: " + data.data.messageType );
-                    let caListGridDataTemp = data.data.caresponseDTO ? data.data.caresponseDTO : [];
-                    this.caListGridData = caListGridDataTemp.map(function(rec) {
-                        rec.caDateCreat = new Date(rec.caDateCreat); 
-                        return rec;
-                    });
+                    this.caListGridData = data.data.caresponseDTO ? data.data.caresponseDTO : [];
                     this.buildAdditionalGridColumns(this);
+                    this.updateDateGridColumnsToMapSource();
                     this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
                     this.domain.setSelectedListRow( null );
                     this.caPwadmin = data.data.caPwadmin;
@@ -369,7 +366,7 @@ class CaListController extends CorrectiveActionController {
                         "paginate": false,
                         "pageSize": 8
                     } );
-                    self.firstLoad = true;
+                    this.firstLoad = true;
                     this.domain.setCurrentGridResults( this.caListGridData );
                     if (this.caListGridData && this.caListGridData.length == 1) {
                         this.domain.currentCaRecordIndex = 0;
@@ -475,6 +472,27 @@ class CaListController extends CorrectiveActionController {
             let pageIndex = Math.floor(rowIndex / pgSize);
             if (pageIndex !== dataGrid.pageIndex()) {
                 dataGrid.pageIndex(pageIndex);
+            }
+        }
+    }
+
+    updateDateGridColumnsToMapSource() {
+        var datagrid = getGridInstance(this.caListGridContainer);
+        var columnCount = datagrid.columnCount();
+        var dateFields = [];
+
+        for (var i = 0; i < columnCount; i++) {
+            var column = datagrid.columnOption(i);
+            if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
+                dateFields.push(column.dataField);
+            }
+        }
+
+        for (var j = 0; j < this.caListGridData.length; j++) {
+            for (var k = 0; k < dateFields.length; k++) {
+                if (this.caListGridData[j][dateFields[k]]) {
+                    this.caListGridData[j][dateFields[k]] = new Date(this.caListGridData[j][dateFields[k]]);
+                }
             }
         }
     }

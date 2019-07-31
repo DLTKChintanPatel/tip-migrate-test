@@ -1,4 +1,4 @@
-// LINT_TAG 86944AC8D79406367BC58BA7A25D6EF3C4C03DCF12EC33DD5D8CE50C3964F2FB
+// LINT_TAG 2F7DB1AD8058F38AF65D964EA3585176A19DB72675C317CF54D8551FECA9EAB5
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -23,6 +23,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         this.approvalGroupNcTypeListGridContainer = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
         this.approvalGroupNcTypeListGenericName = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.approvalGroupNcTypeList = [];
+        this.visibleGridNcTypeList = [];
         this.approvalGroupNcTypeListGridConfig = null;
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
@@ -94,6 +95,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     angular.element("#apprWarningMess").modal("show");
                 } else {
                     this.approvalGroupNcTypeList = data.approvalGroupList ? data.approvalGroupList : [];
+                    this.visibleGridNcTypeList = this.approvalGroupNcTypeList;
                     this.orignalGridData = angular.copy(this.approvalGroupNcTypeList);
                 }
             });
@@ -130,7 +132,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var dataGrid = getGridInstance( self.approvalGroupNcTypeListGridContainer );
-            self.approvalGroupNcTypeList = dataGrid.getDataSource().items();
+            self.visibleGridNcTypeList = dataGrid.getDataSource().items();
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
                 self.selectedRelationIndex = 0;
@@ -244,7 +246,8 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let index = self.approvalGroupNcTypeList.indexOf(e.data);
+            let index = this.isGridDataModified ? self.approvalGroupNcTypeList.indexOf(e.data) : self.visibleGridNcTypeList.indexOf(e.data);
+
             if (index != self.selectedRelationIndex || this.domain.ncType.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
@@ -269,7 +272,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 e.component.columnOption("locateCode", "allowEditing", this.domain.ncType.enableApprovalRelation == "T");
             }
             if ( self.isGridDataModified == false) {
-                self.newRecIndex = self.approvalGroupNcTypeList.indexOf(e.data);
+                self.newRecIndex = self.visibleGridNcTypeList.indexOf(e.data);
                 e.component.selectRowsByIndexes(self.newRecIndex);
             } else {
                 e.cancel = true;
@@ -281,7 +284,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             if (self.isGridDataModified == false) {
                 let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
-                    self.selectedRelationIndex = self.approvalGroupNcTypeList.indexOf(data);
+                    self.selectedRelationIndex = self.visibleGridNcTypeList.indexOf(data);
                 } else {
                     self.selectedRelationIndex = self.approvalGroupNcTypeList.length - 1;
                 }
@@ -392,6 +395,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
 
     cancelChange() {
         this.approvalGroupNcTypeList = angular.copy(this.orignalGridData);
+        this.visibleGridNcTypeList = this.approvalGroupNcTypeList;
         getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh();
         this.isGridDataModified = false;
     }
