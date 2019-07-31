@@ -1,4 +1,4 @@
-// LINT_TAG 24928AFF7D762304C341D4F8A50080970E0F4225872DF43F3A6A842680133FFC
+// LINT_TAG 517DD9A3B162C4CC897E323E9555198280F4BB6E52484E184F048F41A18D8904
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
+import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
@@ -64,6 +65,8 @@ import com.tiptech.tipqaservices.dto.CaCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
@@ -89,6 +92,7 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
@@ -1976,4 +1980,23 @@ public class CustomDataCaptureService {
         response.setElements(customElementsDto);
         return response;
     }
+    
+    public CreateOperationTimeLapseResponseDTO saveOrUpdateOperationTimeLapseData(CreateOperationTimeLapseRequestDTO req) throws SQLException, Exception{
+        CreateOperationTimeLapseResponseDTO response = new CreateOperationTimeLapseResponseDTO();
+        List<OperationTimeLapseData> operationTimeLapseDataList = req.getTimeLapseEventData();
+        customElementDao.saveOrUpdateObjects(operationTimeLapseDataList);
+        List<OperationTimeLapseData> tempOperationTimeLapseDataList = customElementDao.getOperationTimeLapseList(operationTimeLapseDataList.get(0).getgOperationPk(), operationTimeLapseDataList.get(0).getgUiElementPk());
+        if(tempOperationTimeLapseDataList != null) {
+            response.setTimeLapseEventData(tempOperationTimeLapseDataList);
+        }   
+        return response;
+    }
+            
+    public CreateOperationTimeLapseResponseDTO getOperationTimeLapse(GetOperationTimeLapseRequestDTO req) throws SQLException, Exception{
+        CreateOperationTimeLapseResponseDTO response = new CreateOperationTimeLapseResponseDTO();
+        List<OperationTimeLapseData> operationTimeLapseDataList = customElementDao.getOperationTimeLapseList(req.getgOperationPk(),req.getgUiElementPk());
+        response.setTimeLapseEventData(operationTimeLapseDataList);
+        return response;
+    }
+    
 }

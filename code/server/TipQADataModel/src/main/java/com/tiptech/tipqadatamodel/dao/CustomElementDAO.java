@@ -1,4 +1,4 @@
-// LINT_TAG BDA1A2DCE7EB77A4185AF6B95C992177A9A9E2383B590D4E92D54232BC4EF674
+// LINT_TAG 52A26250B6AC28CFB16F8F160E88061D9847B6C50A8BE3986801B2EF6FCF3A7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
+import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
@@ -999,5 +1000,25 @@ public class CustomElementDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", elementRev == null ? 0 : elementRev));
         GUiElements response = querySingle(GUiElements.class, conditions);
         return response;
+    }
+
+    public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" INNER JOIN ");
+        sb.append(" (SELECT MAX(OP_CODE_REVISION) AS OP_CODE_REVISION");
+        sb.append(" FROM OPERATION_TIME_LAPSE_DATA");
+        sb.append(" WHERE G_OPERATION_PK = :gOperationPk AND G_UI_ELEMENT_PK = :gUiElementPk) B");
+        sb.append(" ON A.OP_CODE_REVISION = B.OP_CODE_REVISION");
+        sb.append(" WHERE G_OPERATION_PK = :gOperationPk AND G_UI_ELEMENT_PK = :gUiElementPk");
+        
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(OperationTimeLapseData.class);
+        query.setParameter("gOperationPk", gOperationPk);
+        query.setParameter("gUiElementPk", gUiElementPk);
+        List<OperationTimeLapseData> result = query.list();
+        return result;
     }
 }

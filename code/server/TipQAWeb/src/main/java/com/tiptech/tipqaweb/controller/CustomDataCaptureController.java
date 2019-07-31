@@ -1,4 +1,4 @@
-// LINT_TAG 9F0C5738E079B56795B062B34F33C88A6590935841696378F9B628B209D52C53
+// LINT_TAG 22C211C5FFBB7800E9975D0F4AD8162DA138AE43D92EC48364916266CA4E0973
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,9 +47,12 @@ import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseRequestDTO;
+import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseResponseDTO;
 import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
@@ -488,6 +491,36 @@ public class CustomDataCaptureController {
             }
         } catch (Throwable e) {
             response = new GetCustomElementsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dataCapture/createOrUpdateOperationTimeLapse", method = RequestMethod.PUT)
+    public @ResponseBody CreateOperationTimeLapseResponseDTO CreateOperationTimeLapse(@RequestBody CreateOperationTimeLapseRequestDTO request) {
+        CreateOperationTimeLapseResponseDTO response = null;
+        try {
+            if(request != null){
+                response = customDataCaptureService.saveOrUpdateOperationTimeLapseData(request);
+            }
+        } catch (Throwable e) {
+            response = new CreateOperationTimeLapseResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "dataCapture/getOperationTimeLapseList", method = RequestMethod.PUT)
+    public @ResponseBody CreateOperationTimeLapseResponseDTO getOperationTimeLapse(@RequestBody GetOperationTimeLapseRequestDTO request) {
+        CreateOperationTimeLapseResponseDTO response = null;
+        try {
+            if(request != null){
+                response = customDataCaptureService.getOperationTimeLapse(request);
+            }
+        } catch (Throwable e) {
+            response = new CreateOperationTimeLapseResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
