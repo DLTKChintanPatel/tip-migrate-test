@@ -97,6 +97,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                     this.approvalGroupNcTypeList = data.approvalGroupList ? data.approvalGroupList : [];
                     this.visibleGridNcTypeList = this.approvalGroupNcTypeList;
                     this.orignalGridData = angular.copy(this.approvalGroupNcTypeList);
+                    this.dispositionOrApprovalGrpChanged = false;
                 }
             });
         }
@@ -383,6 +384,9 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isEdited = "T";
+            if (fieldName === "disposition" || fieldName === "approvalGroup") {
+                self.dispositionOrApprovalGrpChanged = true;
+            }
             self.dataChangedInGrid();
         };
     }
@@ -398,6 +402,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         this.visibleGridNcTypeList = this.approvalGroupNcTypeList;
         getGridInstance(this.approvalGroupNcTypeListGridContainer).refresh();
         this.isGridDataModified = false;
+        this.dispositionOrApprovalGrpChanged = false;
     }
 
     addRow() {
@@ -452,7 +457,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         }
         if (!error) {
             for (let i = 0;i < this.approvalGroupNcTypeList.length && !error;i++) {
-                for (let j = 0;j < this.orignalGridData.length && this.approvalGroupNcTypeList[i].isEdited == "T" && !error;j++) {
+                for (let j = 0;j < this.orignalGridData.length && this.approvalGroupNcTypeList[i].isEdited == "T" && this.dispositionOrApprovalGrpChanged == true && !error;j++) {
                     if (this.domain.ncType.enableApprovalRelation == "T") {
                         if ( this.orignalGridData[j].disposition == this.approvalGroupNcTypeList[i].disposition && this.orignalGridData[j].approvalGroup == this.approvalGroupNcTypeList[i].approvalGroup &&  this.orignalGridData[j].locateCode == this.approvalGroupNcTypeList[i].locateCode) {
                             this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
