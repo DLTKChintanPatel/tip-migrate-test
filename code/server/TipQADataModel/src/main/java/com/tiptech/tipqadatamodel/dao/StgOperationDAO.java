@@ -1,4 +1,4 @@
-// LINT_TAG 7DDA8959B5E9BE8A97B1BA456F87F94EFCDD70EFD5FEBFE4D81A744FED0B88C
+// LINT_TAG EA085278D6FAC7134F5C556B344CACA81479897EBBD0AE91CEF098C33CC8C519
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +22,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -77,13 +76,13 @@ public class StgOperationDAO {
 
     public Boolean saveOperation(StgOperation stgOperation, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
-        Transaction tx = null;
+//        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             validateOperation(stgOperation, logId, agentInfo);
             if (stgOperation.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+//                tx = session.beginTransaction();
+//                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgOperation);
@@ -92,7 +91,7 @@ public class StgOperationDAO {
                     session.update(stgOperation);
                 }
 
-                tx.commit();
+//                tx.commit();
                 logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                         "Saved Operation: " + stgOperation.getOperationId()));
             }
@@ -102,9 +101,9 @@ public class StgOperationDAO {
             stgOperation.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "Saved Operation: " + stgOperation.getOperationId() + "; Exception: " + e.getMessage()));
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
         } finally {
@@ -119,6 +118,6 @@ public class StgOperationDAO {
         stgOperation.setTransType(stgOperation.validate("TRANS_TYPE", stgOperation.getTransType(), 1, true, logId, agentInfo, agentLog));
         stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog));
         stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, true, logId, agentInfo, agentLog));
-        stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, true, logId, agentInfo, agentLog));
+        stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, false, logId, agentInfo, agentLog));
     }
 }

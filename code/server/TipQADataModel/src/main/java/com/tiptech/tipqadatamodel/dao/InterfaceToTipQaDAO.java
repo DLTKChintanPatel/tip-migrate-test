@@ -1,4 +1,4 @@
-// LINT_TAG 9E3DB2D6F1951E8F01B60C6C79440FB60115640B82A193C4991BBAF6B765E20B
+// LINT_TAG 5F158D2D6FF26DF3B91618D419C8BF4282A0D21B47EDA2B8D72FD85756C3AA64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
+import org.apache.commons.lang.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
@@ -859,14 +860,10 @@ public class InterfaceToTipQaDAO {
                                        Map<String, String> missMatchProperties, String[] propertiesToSkip) throws IOException, SQLException {
         //Nothing to do for new record
         if (newRecord == true) {
-            copyProperties(source, target);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
+            copyProperties(source, target, propertiesToSkip);
             return;
         }
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Started");
             List<String> sourceObjectProperties = getObjectProperties(source);
             List<String> targetObjectProperties = getObjectProperties(target);
             List<String> mergedPropertiesToSkip = propertiesToSkip == null?
@@ -953,12 +950,8 @@ public class InterfaceToTipQaDAO {
             }
             copyProperties(source, target, mergedPropertiesToSkip.toArray(new String[mergedPropertiesToSkip.size()]));
         } catch (Exception e) {
-            //todo uncomment log after testing
-            /*agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());*/
-        } finally {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    "InterfaceToTipQaDAO.applyOverwriteSettings Completed");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());
         }
     }
 
@@ -1080,45 +1073,46 @@ public class InterfaceToTipQaDAO {
                     stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
                 }
 
-                errorMessage = null;
-                GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit,stgProject.getProject(), stgProject.getTaskId());
-                newRecord = !(projectTask.getgProjectTaskPK() > 0L);
-                if ("A".equals(projectTask.getrStatus())) {
+                if (!Objects.isNull(stgProject.getTaskNumber())) {
+                    errorMessage = null;
+                    GProjectTask projectTask = stgProjectDAO.getProjectTask(businessUnit, stgProject.getProject(), stgProject.getTaskId());
+                    newRecord = !(projectTask.getgProjectTaskPK() > 0L);
+                    if ("A".equals(projectTask.getrStatus())) {
 
-                    if ("D".equals(stgProject.getTransType()) && !newRecord) {
-                        projectTask.setrStatus("I");  //Inactivate the commodity in main table
-                    }
+                        if ("D".equals(stgProject.getTransType()) && !newRecord) {
+                            projectTask.setrStatus("I");  //Inactivate the commodity in main table
+                        }
 
-                    projectTask.setHostLastImportDate(stgProject.getHostLastImportDate());
-                    projectTask.setHostMrpType(stgProject.getHostMrpType());
-                    projectTask.setHostOrganization(stgProject.getHostOrganization());
-                    projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                    projectTask.setDateModified(dateUtils.getDateTime());
+                        projectTask.setHostLastImportDate(stgProject.getHostLastImportDate());
+                        projectTask.setHostMrpType(stgProject.getHostMrpType());
+                        projectTask.setHostOrganization(stgProject.getHostOrganization());
+                        projectTask.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        projectTask.setDateModified(dateUtils.getDateTime());
 
 
-                    copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
+                        copyProperties(stgProject, projectTask, getNullPropertyNames(stgProject));
 
-                    Boolean saveResult = false;
-                    try {
-                        saveResult = projectDAO.updateSaveProjectTask(projectTask, newRecord);
-                    } catch (Exception ex) {
-                        errorMessage = ex.getMessage();
-                    }
+                        Boolean saveResult = false;
+                        try {
+                            saveResult = projectDAO.updateSaveProjectTask(projectTask, newRecord);
+                        } catch (Exception ex) {
+                            errorMessage = ex.getMessage();
+                        }
 
-                    stgProject.setrStatus(saveResult ? "C" : "E");
-                    if (errorFound) {
-                        String joinedErrorMessage = stgProject.getErrorMsg() == null ?
-                                errorMessage : errorMessage == null ?
-                                stgProject.getErrorMsg() : stgProject.getErrorMsg() + errorSeparator + errorMessage;
-                        ErrorHandler.handleError(ErrorHandler.getStat(false), joinedErrorMessage, stgProject);
-                    }
-                    else {
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
-                    }
-                    try {
-                        stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
-                    } catch (Exception e){
-                        // do nothing
+                        stgProject.setrStatus(saveResult ? "C" : "E");
+                        if (errorFound) {
+                            String joinedErrorMessage = stgProject.getErrorMsg() == null ?
+                                    errorMessage : errorMessage == null ?
+                                    stgProject.getErrorMsg() : stgProject.getErrorMsg() + errorSeparator + errorMessage;
+                            ErrorHandler.handleError(ErrorHandler.getStat(false), joinedErrorMessage, stgProject);
+                        } else {
+                            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgProject);
+                        }
+                        try {
+                            stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
+                        } catch (Exception e) {
+                            // do nothing
+                        }
                     }
                 }
             }
@@ -1189,9 +1183,11 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
-        String masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
+        String masterItemOrganization = null;
+        if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentInfo.getMrpType())) {
+            masterItemOrganization = agentInfo.getInterfaceOptions().oracleToQAOptions.masterItemOrganization;
+        }
         List<AgentLogDTO> logs = new ArrayList<>();
-
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ItemMaster");
 
@@ -2688,7 +2684,7 @@ public class InterfaceToTipQaDAO {
         Boolean processRC = true;
         Boolean processRO = true;
         Boolean deleteRO = false;
-        String[] propertiesToSkip = null;
+        String[] propertiesToSkip;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
@@ -2730,6 +2726,7 @@ public class InterfaceToTipQaDAO {
                             are changed
                         */
                         if ( newRecord ||  checkIfRoutingInfoChanged(stgRouting, gRouting) ) {
+                            propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setRouteRev(1L);
                                 gRouting.setWorkOrder("N/A");
@@ -2737,8 +2734,7 @@ public class InterfaceToTipQaDAO {
                             }
                             else{
                                 String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
-                                propertiesToSkip = defaultProperties;
-                                
+                                ArrayUtils.addAll(propertiesToSkip, defaultProperties);
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
                             }
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,

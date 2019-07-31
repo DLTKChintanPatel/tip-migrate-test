@@ -1,4 +1,4 @@
-// LINT_TAG 5D7DE15407933DF1C7B742FEF8758268736D513932B05FC43DE147357C3D0E1C
+// LINT_TAG FD4252BF1DD2516E174DE5CC671C260B132030ECE1860F3E04E3F43674BE2CDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -315,25 +315,49 @@ public class InterfaceDAO {
         return response;
     }
 
-    public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer, Long agentStatusPk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
-		sql.append("from G_AGENT_STATUS_V ");
-		sql.append("where SERVICE_TYPE = :mrpType ");
-		sql.append("  and AGENT_SERVER = :agentServer ");
+        sql.append("select V.*, P.MRP_VERSION ");
+        sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+		sql.append("where AGENT_SERVER = :agentServer ");
+        sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+        sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+        sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+
+        if (mrpType != null) {
+            sql.append("  and V.SERVICE_TYPE = :mrpType ");
+        }
+
+        if (agentStatusPk != null) {
+            sql.append(" and AGENT_STATUS_PK = :agentStatusPk ");
+        }
+
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("mrpType", mrpType.getValue());
+
         query.setParameter("agentServer", agentServer);
+
+        if (mrpType != null) {
+            query.setParameter("mrpType", mrpType.getValue());
+        }
+
+        if (agentStatusPk != null) {
+            query.setParameter("agentStatusPk", agentStatusPk);
+        }
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
-            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
-            response.add(dto);
+
+            try {
+                AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+                response.add(dto);
+            } catch (Exception ex) {
+                logger.error(ex);
+            }
         }    
 
         return response;

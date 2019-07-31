@@ -1,4 +1,4 @@
-// LINT_TAG D758B2297F2DD18E9C8987D791B0A5A3B12E591736572E73240785C926A1566E
+// LINT_TAG DFE0490D1E851E6E6B0BF73CE6C25783257B46509059A44DEAA3304DC0701BAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case COMMODITY:
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
-            case PROJECT:
+            case CONTRACT:
                 response = processAgentProject(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case CUSTOMER:

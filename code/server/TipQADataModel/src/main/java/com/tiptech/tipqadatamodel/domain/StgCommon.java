@@ -1,7 +1,8 @@
-// LINT_TAG 3ED0BECEB64E984679B82FF9CF973DE4942441F2DBA9CEA95CB62FC208368ABC
+// LINT_TAG 833C2D46E86C665B1C6CEA8928B919CAF6BD60866D03B4FFB78E0359C9528CB3
 package com.tiptech.tipqadatamodel.domain;
 
 
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,4 +21,11 @@ public class StgCommon extends StgBase {
     private Date hostModifiedAt;
     private String hostMrpType;
     private String hostOrganization;
+
+    public void generateDefaultValues(AgentInfoDTO agentInfo) {
+        super.generateDefaultValues(agentInfo);
+        this.setHostImportedAt(new Date());
+        this.setHostMrpType(agentInfo.getMrpType());
+        this.setTransactionType("A");
+    }
 }

@@ -113,5 +113,8 @@
         <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
       </column>
     </property>
+    <property name="traceCode" type="string">
+      <column length="60" name="TRACE_CODE"/>
+    </property>
   </class>
 </hibernate-mapping>

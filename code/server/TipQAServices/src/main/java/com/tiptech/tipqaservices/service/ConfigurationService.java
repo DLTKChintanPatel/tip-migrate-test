@@ -1,4 +1,4 @@
-// LINT_TAG 94F888E0D64BA2526A06A06F6E01EA8FD0A22B764FE5E1BF2280F30DB28611BB
+// LINT_TAG 77EC333346997D8EF8CE2222D79686727DD341A8B33573B364A692977692F8A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -743,6 +743,9 @@ public class ConfigurationService {
             }
             if (request.isIsAppliesToCommodityUpdating()) {
                 statusCode.setAppliesToCommodity(request.getAppliesToCommodity());
+            }
+            if (request.isIsPnAslStatusUpdating()) {
+                statusCode.setPnAslStatus(request.getPnAslStatus());
             }
         }
         statusCode.setRevisedBy(userInfo.getLoginId());

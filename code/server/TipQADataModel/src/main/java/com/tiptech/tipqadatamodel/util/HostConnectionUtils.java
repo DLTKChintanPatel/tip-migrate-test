@@ -1,4 +1,4 @@
-// LINT_TAG 67EE3C081DF928453252476443F3D7B31CAC619BCB6C487A8445D9A99C05C385
+// LINT_TAG 68F8DF43D0D2AE8EB862303D5B367DCB2D0D77DF92B911029FB045814A96DB1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ public final class HostConnectionUtils {
     final static Logger logger = LogManager.getLogger(HostConnectionUtils.class);
     
     public static Map<String, SessionFactory> sessionFactories = new HashMap<>();
+    public static Map<String, InterfaceProfileToBuDTO> interfaceProfilesForERP = new HashMap<>();
     
     //public static SessionFactory sessionFactoryORA = null;
 //    public static final SessionFactory sessionFactoryCP = null;
@@ -65,11 +66,11 @@ public final class HostConnectionUtils {
                     String dialect = null;
                     String driverClass = null;
 
-                    if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
+                    if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
                         dialect = "org.hibernate.dialect.OracleDialect";
                         driverClass = "oracle.jdbc.driver.OracleDriver";
-                    } else if (interfaceProfile.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-                        dialect = "org.hibernate.dialect.SQLServerDialect";//todo add support for deltek with oracle
+                    } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+                        dialect = "org.hibernate.dialect.SQLServerDialect";
                         driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
                     }
                     prop.setProperty("dialect", dialect);
@@ -84,6 +85,8 @@ public final class HostConnectionUtils {
                         .buildSessionFactory();
                     
                     sessionFactories.putIfAbsent(sessionFactoryKey, sessionFactoryHost);
+                    interfaceProfilesForERP.putIfAbsent(sessionFactoryKey, interfaceProfile);
+
                     response = true;
                 }
             }
@@ -119,6 +122,18 @@ public final class HostConnectionUtils {
             response = sessionFactories.get(sessionFactoryKey);
         }
         
+        return response;
+    }
+
+    public static InterfaceProfileToBuDTO getHostInterfaceProfile(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO response = null;
+
+        String profileKey = agentInfo.getBusinessUnit() + agentInfo.getMrpType() + agentInfo.getMrpVersion();
+
+        if (interfaceProfilesForERP.containsKey(profileKey)) {
+            response = interfaceProfilesForERP.get(profileKey);
+        }
+
         return response;
     }
         

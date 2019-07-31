@@ -1,4 +1,4 @@
-// LINT_TAG CEA05F6AB72B2E4D3618E53FC9867B3592DFFD134C56CE1A8DEB9058CBB9A66F
+// LINT_TAG FD47701F42AD0AA9783354B58F84C62BEAC7428EEB2BE466C8DFA2C8DA8B455B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,7 +105,7 @@ public class StgItemMasterDAO {
     private void validateItemMaster(StgItemMaster itemMaster, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
         itemMaster.setPartNumber(itemMaster.validate("PART_NUMBER", itemMaster.getPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        itemMaster.setPartDesc(itemMaster.validate("PART_DESC", itemMaster.getPartDesc(), 24, false, logId, agentInfo, agentLog, currentTime, logs));
+        itemMaster.setPartDesc(itemMaster.validate("PART_DESC", itemMaster.getPartDesc(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
         itemMaster.setCommRefNum(itemMaster.validate("COMM_REF_NUM", itemMaster.getCommRefNum(), 81, false, logId, agentInfo, agentLog, currentTime, logs));
         itemMaster.setPartDesc2(itemMaster.validate("PART_DESC2", itemMaster.getPartDesc2(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
         itemMaster.setrStatus(itemMaster.validate("R_STATUS", itemMaster.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));

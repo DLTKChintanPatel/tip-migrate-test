@@ -1,4 +1,4 @@
-// LINT_TAG 1C0475AFD7C55F119F59CA28FF5B05F660BD8575AF78AE01815C61C96947B445
+// LINT_TAG 627F8E1C75F29EE1AFF1FACD73B567C5093132709624AACB8621CE6D057ADA43
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -34,6 +34,11 @@ import java.util.Date;
 import java.util.List;
 
 import static java.util.Objects.isNull;
+import javax.persistence.TypedQuery;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -2564,8 +2569,6 @@ public class ItemDAO extends BaseDAO {
     }
     
     public List<String> getPartFamilies(Session session, List<String> buList) {
-        List<String> result;
-        
         StringBuilder sql = new StringBuilder(256);
         sql.append("SELECT PART_FAMILY FROM G_ITEM_MASTER ");
         sql.append("WHERE BUSINESS_UNIT IN ( :buList ) ");
@@ -2575,11 +2578,47 @@ public class ItemDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", buList);
         
-        result = query.list();
+        List<String> result = query.list();
         
         if (result == null) {
             result = new ArrayList<>();
         }
+        
+        return result;
+    }
+    
+    @Transactional
+    public List<GItemMaster> findPartFamilies(String partNumber, List<String> buList, int limit) {
+        Session session = sessionFactory.getCurrentSession();
+        return findPartFamilies(session, partNumber, buList, limit);
+    }
+    
+    public List<GItemMaster> findPartFamilies(Session session, String partNumber, List<String> buList, int limit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GItemMaster> criteria = builder.createQuery(GItemMaster.class);
+        Root<GItemMaster> root = criteria.from(GItemMaster.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        predicates.add(builder.equal(root.get("partNumber"), root.get("partFamily")));
+        if(StringUtils.isNotEmpty(partNumber)) {
+            if(partNumber.contains("%") || partNumber.contains("_")) {
+                predicates.add(builder.like(root.get("partNumber"), partNumber));
+            } else {
+                predicates.add(builder.equal(root.get("partNumber"), partNumber));
+            }
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        criteria.orderBy(builder.asc(root.get("partNumber")));
+        
+        TypedQuery query = session.createQuery(criteria);
+        if(limit > 0) {
+            query.setMaxResults(limit);
+        }
+        List<GItemMaster> result = query.getResultList();
         
         return result;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 815188B0A017179D7DF9A9E24AAACE91014D3886C58202A931678DAB268D259B
+// LINT_TAG 69D7135DC4A26D7B014CCFC47712523363386CE2DDD3F55FDD353DA5C299676C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1168,6 +1168,8 @@ public class AuditService {
            amRecord.setAttachmentGrp(request.getAttachmentGrp());
         }
         
+        amRecord.setAuditPerformedBy(request.getAuditPerformedBy());
+        amRecord.setPassFail(request.getPassFailCode());
         amRecord.setRevision(amRecord.getRevision() + 1);        
         amRecord.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentDBDate();
@@ -2209,6 +2211,7 @@ public class AuditService {
             isNew = true;
             rec.setBusinessUnit(userInfo.getBusinessUnit());
             rec.setrStatus("A");
+            rec.setObjCommentMtsn(0L);
         }
 
         if(req.isCommentChanged()) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7104BA6B6818C0F86545210D540C2C4039CF6D6D7AD2FB4C5116271AF08E0FCF
+// LINT_TAG 87ABC089820D92F41CD5F6279BCB5733935B36F3AE42FA4A59D503B05C3CBB1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1549,6 +1549,7 @@ public class ShopFloorService {
                 } else {
                     custRangeDTO.setQuantity(request.getLotQuantity().intValue());
                 }
+                custRangeDTO.setBusinessUnit(request.getBusinessUnit());
                 custResponse = serialNumberRangeService.getSerialNumberRange(session, custRangeDTO);
                 if (custResponse.getSerialNumbers().size() > 0) {
                     if (custRemoveStarting ) {

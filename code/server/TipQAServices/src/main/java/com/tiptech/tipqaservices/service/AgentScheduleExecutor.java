@@ -1,4 +1,4 @@
-// LINT_TAG 70D11DE076649D0911155718A4F3F7091E83783FB94D67027CD0B1EBA4173BF5
+// LINT_TAG C004FC0D9A826FE60FB1CFD3B58A89949EDE0B387D0697AC9BE5B819B3B7BFC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,9 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.net.InetAddress;
-import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
@@ -37,17 +35,20 @@ import java.util.concurrent.ScheduledFuture;
 public class AgentScheduleExecutor implements Runnable {
     private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
 
-    private final InterfaceOracleToTipQaService interfaceOracleToTipQaService;
+    @Autowired
+    private InterfaceOracleToTipQaService interfaceOracleToTipQaService;
+
+    @Autowired
+    private InterfaceDeltekToTipQaService interfaceDeltekToTipQaService;
+
     private final InterfaceDAO interfaceDAO;
 
     private static Map<String, Future<?>> threadMap = new HashMap<>();
 
     @Autowired
     public AgentScheduleExecutor(
-            InterfaceOracleToTipQaService interfaceOracleToTipQaService,
             InterfaceDAO interfaceDAO
     ) {
-        this.interfaceOracleToTipQaService = interfaceOracleToTipQaService;
         this.interfaceDAO = interfaceDAO;
     }
 
@@ -67,12 +68,13 @@ public class AgentScheduleExecutor implements Runnable {
 
             if (!StringHelper.isNullorEmpty(serverName)) {
                 agents = interfaceDAO.getAgentsInfoByServer(
-                        EnumTypes.MRP_TYPE.ORACLE,
-                        serverName
+                        null,
+                        serverName,
+                        null
                 );
             }
 
-        } catch (IOException | SQLException e) {
+        } catch (Exception e) {
             logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
             return;
         }
@@ -94,10 +96,9 @@ public class AgentScheduleExecutor implements Runnable {
 
             String k = c.getKey();
 
-            AgentETLScheduler processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
-
             boolean shouldSkipProcessing = (EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(agent.getAgentStatus()))
-                    || (Strings.isBlank(agentOptions.scheduleType) || Strings.isBlank(agentOptions.scheduleInterval)) || (agent.getNextStartTime() == null);
+                    || (Strings.isBlank(agentOptions.scheduleType) || Strings.isBlank(agentOptions.scheduleInterval))
+                    || (agent.getNextStartTime() == null);
 
             if (shouldSkipProcessing) {
                 if (threadMap.containsKey(k)) {
@@ -108,6 +109,16 @@ public class AgentScheduleExecutor implements Runnable {
             }
 
             if (!EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agent.getAgentStatus())){
+                continue;
+            }
+
+            AgentETLScheduler processAgent = null;
+
+            if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agent.getMrpType())) {
+                processAgent = new AgentETLScheduler(interfaceOracleToTipQaService, agent, c);
+            } else if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agent.getMrpType())) {
+                processAgent = new AgentETLScheduler(interfaceDeltekToTipQaService, agent, c);
+            } else {
                 continue;
             }
 

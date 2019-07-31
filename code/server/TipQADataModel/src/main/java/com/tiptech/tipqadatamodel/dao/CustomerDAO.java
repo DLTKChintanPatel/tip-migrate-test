@@ -1,4 +1,4 @@
-// LINT_TAG 61FE0133965AA915CBFF5ED643265945E041789BD1ECF87DF9898734808EBFE1
+// LINT_TAG 1314A8B02C2CDC27690A7F9F07FD492A1C5F791D8100320AB61104B7856E677
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -548,47 +549,55 @@ public class CustomerDAO {
 
     public List<GCustomerSiteContacts> getCustomerSiteContactData(long siteId, String rStatus, String customerNum, String bu) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCustomerSiteContacts.class);
-        ca.add(Restrictions.eq("businessUnit", bu));
-        ca.add(Restrictions.eq("RStatus", rStatus));
-        ca.add(Restrictions.eq("customerNumber", customerNum));
-        ca.add(Restrictions.eq("siteId", siteId));
-        List<GCustomerSiteContacts> customerContactsRecord = ca.list();
-        return customerContactsRecord;
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerSiteContacts> criteria = builder.createQuery(GCustomerSiteContacts.class);
+        Root<GCustomerSiteContacts> root = criteria.from(GCustomerSiteContacts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(4);
+
+        predicates.add(builder.equal(root.get("businessUnit"), bu));
+        predicates.add(builder.equal(root.get("siteId"), siteId));
+        predicates.add(builder.equal(root.get("customerNumber"), customerNum));
+        if(StringUtils.isNotEmpty(rStatus)) {
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GCustomerSiteContacts> list = session.createQuery(criteria).getResultList();
+        
+        return list;
     }
 
     public Boolean deleteCustomerContact(Long GCustomerSiteContactsPk) {
         Session session = sessionFactory.getCurrentSession();
+        boolean result = false;
 
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM G_CUSTOMER_SITE_CONTACTS \n"
-                + "WHERE G_CUSTOMER_SITE_CONTACTS_PK = :G_CUSTOMER_SITE_CONTACTS_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("G_CUSTOMER_SITE_CONTACTS_PK", GCustomerSiteContactsPk);
-        query.executeUpdate();
-        return true;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerSiteContacts> criteria = builder.createQuery(GCustomerSiteContacts.class);
+        Root<GCustomerSiteContacts> root = criteria.from(GCustomerSiteContacts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("GCustomerSiteContactsPk"), GCustomerSiteContactsPk));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<GCustomerSiteContacts> list = session.createQuery(criteria).getResultList();
+        
+        if(!list.isEmpty()) {
+            GCustomerSiteContacts contact = list.get(0);
+            contact.setRStatus("I");
+            result = true;
+        }
+
+        return result;
     }
 
     public void saveUpdateCustomerContact(GCustomerSiteContacts gCustomerSiteContacts) {
-
-//        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
-
-            session.saveOrUpdate(gCustomerSiteContacts);
-//            tx.commit();
-            session.close();
-
-        } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-            session.close();
-            throw e;
-        }
-
+        Session session = sessionFactory.getCurrentSession();
+        session.saveOrUpdate(gCustomerSiteContacts);
     }
 
     public void saveUpdateCustomerPartRel(GCustomerParts gCustomerParts) {

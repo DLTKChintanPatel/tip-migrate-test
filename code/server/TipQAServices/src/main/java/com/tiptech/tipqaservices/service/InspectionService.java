@@ -1,4 +1,4 @@
-// LINT_TAG F08F93C06C7121C786E7EBF2AEBE20E43CFB05E02C81FF034F09D9798BAF30BB
+// LINT_TAG 416E74CAA5F1C08CB98DCA038079F79532C7FDBEC8A907CC7F1822A704F5D77C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -164,6 +164,7 @@ import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFStatisticalDataDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
@@ -172,6 +173,7 @@ import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
+import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -2322,8 +2324,8 @@ public class InspectionService {
         
         
         String currentLevel = this.getCurrentLevel(null, inspectionCriteriaDTO.getPlanCode(), businessUnit, ipMaster, ipSetup);
-        String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, null);
-//            inspectionCriteriaDTO.set(inspectLevel);
+        String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCriteria.getInspectionLevel());
+        inspectionCriteriaDTO.setInspectionLevel(inspectLevel);
 
         BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
         inspectionCriteriaDTO.setSampleSize(sampleSize .longValue() );
@@ -2370,7 +2372,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setInternalCritType( "N" );
             
             String currentLevel = this.getCurrentLevel(null, inspectionCriteriaDTO.getPlanCode(), businessUnit, ipMaster, ipSetup);
-            String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, null);
+            String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCommCritIntfc.getInspectionLevel());
 //            inspectionCriteriaDTO.set(inspectLevel);
             
             BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
@@ -4754,8 +4756,10 @@ public class InspectionService {
         return response;
     }
     
-    public SaveIpCriteriaRequestDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
-        SaveIpCriteriaRequestDTO response = new SaveIpCriteriaRequestDTO();
+    public UploadIpCriteriaResponseDTO uploadIpCriteria(QIFUploadDTO request) throws Exception, Throwable {
+        UploadIpCriteriaResponseDTO response = new UploadIpCriteriaResponseDTO();
+        List<SaveIpCriteriaRequestDTO> savedCriteriaList = new ArrayList();
+        SaveIpCriteriaRequestDTO saveCriteriaResult = new SaveIpCriteriaRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
         //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
@@ -4922,8 +4926,10 @@ public class InspectionService {
             saveIpCriteriaRequest.setIsCreating(true);
             saveIpCriteriaRequest.setIsUpdating(false);
         
-            response = saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
+            saveCriteriaResult = saveIpCriteriaForMaintenanceScreen(saveIpCriteriaRequest);
+            savedCriteriaList.add(saveCriteriaResult);
         }
+        response.setIpCriteriaList(savedCriteriaList);
         return response;
     }
     
@@ -4953,7 +4959,11 @@ public class InspectionService {
         
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         
-        List<QIFMeasurementDataDTO> measurementDataList = qifService.getQIFMeasurementData(doc);
+        QIFMeasurementResponseDTO measurementResponse = qifService.getQIFMeasurementData(doc);
+        
+        List<QIFMeasurementDataDTO> measurementDataList = measurementResponse.getMeasurementDataList();
+        Map<String, Long> passQuantities = measurementResponse.getPassQuantities();
+        Map<String, Long> failQuantities = measurementResponse.getFailQuantities();
         
         GetIpCriteriaHistAuditTrailResponseDTO critList;
         
@@ -5093,10 +5103,16 @@ public class InspectionService {
             
             if ( !isNullorEmpty(measurementData.getSerialNumber())) {
                 ipCriteriaData.setSerialNumber(measurementData.getSerialNumber());
+                ipCriteriaData.setPassQty(measurementData.getPassQty());
+                ipCriteriaData.setFailQty(measurementData.getFailQty());
+            } else {
+                if (passQuantities != null && passQuantities.containsKey(measurementData.getCritCode())) {
+                    ipCriteriaData.setPassQty(passQuantities.get(measurementData.getCritCode()));
+                }
+                if (failQuantities != null && failQuantities.containsKey(measurementData.getCritCode())) {
+                    ipCriteriaData.setFailQty(failQuantities.get(measurementData.getCritCode()));
+                }
             }
-            
-            ipCriteriaData.setPassQty(measurementData.getPassQty());
-            ipCriteriaData.setFailQty(measurementData.getFailQty());
             
             if ("PASS".equals(measurementData.getAttribute())) {
                 ipCriteriaData.setOperationStatus(ipType.getDfltCritStatusOnPass());

@@ -1,10 +1,12 @@
-// LINT_TAG 6B80773A8C3A58DA0E612D3C225E8B771CD8A44ECF3B7F6CE85DC8F4DE295404
+// LINT_TAG 144C8968B7970BA294EB0AE591E6DC35B9F4E5F650F816931D15068A9535C6CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
+
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 
 import java.util.Date;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -55,6 +57,14 @@ public class StgMasterBase extends StgBase {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+
+
+    public void generateDefaultValues(AgentInfoDTO agentInfo) {
+        super.generateDefaultValues(agentInfo);
+        this.setHostLastImportDate(new Date());
+        this.setHostMrpType(agentInfo.getMrpType());
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F9347EF0CBCDB5AD82AA46BD2B9871770CC6E9CF2372B711418CFB1DE8993AFB
+// LINT_TAG 26A31624C5D4019C8269E456B30CEBC95F3A9A58CB2AF67BEDD650972D515584
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -37,6 +37,7 @@ public class GHostTransDisp  extends DomainBase {
      private String heatCode;//Added in issue 31427/31018
      private Long inspId;//Added in issue 31427/31277
      private Date shelfLifeExpire;
+     private String traceCode;
 
     public GHostTransDisp() {
         super();
@@ -222,5 +223,39 @@ public class GHostTransDisp  extends DomainBase {
 
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
-    }   
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getHeatCode() {
+        return heatCode;
+    }
+
+    public void setHeatCode(String heatCode) {
+        this.heatCode = heatCode;
+    }
+
+    public Long getInspId() {
+        return inspId;
+    }
+
+    public void setInspId(Long inspId) {
+        this.inspId = inspId;
+    }
+
+    public String getTraceCode() {
+        return traceCode;
+    }
+
+    public void setTraceCode(String traceCode) {
+        this.traceCode = traceCode;
+    }
+    
+    
 }

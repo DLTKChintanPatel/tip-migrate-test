@@ -1,4 +1,4 @@
-// LINT_TAG 723A7FEAF84B064EC921F881B803F0F8F91371C1594246AFEE3D48B64EB697BD
+// LINT_TAG C75506E7AA8C44ADB553C026DC0E117F2B7386BAD4ADDB220FD84EFBA61A4E6E
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,7 +8,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
  *
  * @author Anand
  */
-public class CustomerMasterSaveContactRequestDTO {
+public class CustomerMasterSaveContactRequestDTO extends RequestDTO {
     private GCustomerSiteContacts gCustomerSiteContacts;
 
     public GCustomerSiteContacts getgCustomerSiteContacts() {
@@ -19,4 +19,13 @@ public class CustomerMasterSaveContactRequestDTO {
         this.gCustomerSiteContacts = gCustomerSiteContacts;
     }
     
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(getgCustomerSiteContacts() == null) {
+            message = addMessage(message, "\nCustomer Site Contact: ");
+            message.append(getgCustomerSiteContacts());
+        }
+        return message;
+    }
 }
