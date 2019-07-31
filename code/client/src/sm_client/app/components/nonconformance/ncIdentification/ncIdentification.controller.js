@@ -4005,6 +4005,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openWorkOrderFindForm() {
         this.findFormLoaded.workOrder = true;
+        this.addingAssociatedWO = false;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#WorkOrderFind').modal('show');
             openWorkOrderFindForm(this);
@@ -4014,7 +4015,7 @@ class NcIdentificationController extends NonconformanceController {
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
         if (this.addingAssociatedWO) {
-            this.addingAssociatedWO = false;
+            //this.addingAssociatedWO = false;
             this.addNewAssociatedWO(selectedRow);
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
