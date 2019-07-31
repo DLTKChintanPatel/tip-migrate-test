@@ -3500,8 +3500,10 @@ public class InterfaceToTipQaDAO {
                 isNewRecord = true;
                 riTransact.setRStatus("A");
             }
+            StringBuilder traceFromHost = new StringBuilder(1024);
             if("A".equals(riTransact.getRStatus())) {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
+
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getAction())) {
                     riTransact.setAction(stgSerialNum.getAction());
                 }
@@ -3514,12 +3516,21 @@ public class InterfaceToTipQaDAO {
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getLotCode())) {
                     riTransact.setLotCode(stgSerialNum.getLotCode());
+                    if(!isNewRecord) {
+                        traceFromHost.append("LOT,");
+                    }
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getDateCode())) {
                     riTransact.setDateCode(stgSerialNum.getDateCode());
+                    if(!isNewRecord) {
+                        traceFromHost.append("DATE,");
+                    }
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getHeatCode())) {
                     riTransact.setHeatCode(stgSerialNum.getHeatCode());
+                    if(!isNewRecord) {
+                        traceFromHost.append("HEAT,");
+                    }
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getSystemLot())) {
                     riTransact.setSystemLot(stgSerialNum.getSystemLot());
@@ -3564,6 +3575,10 @@ public class InterfaceToTipQaDAO {
             if(!Objects.isNull(stgSerialNum.getSerialNumber())) {
                 riRecord.setIsSerialized("T");
             }
+            if (traceFromHost.length() > 0) {
+                traceFromHost.setLength(traceFromHost.length() - 1);
+            }
+            riRecord.setTraceFromHost(traceFromHost.toString());
             receivingDAO.saveRiRecord(riRecord);
         }
     }

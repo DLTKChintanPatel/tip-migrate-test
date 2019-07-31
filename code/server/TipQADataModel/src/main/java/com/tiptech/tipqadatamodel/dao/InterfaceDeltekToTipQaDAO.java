@@ -909,7 +909,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
             if (!isMainViewPresent) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Serial Number View: " + viewName + " is missing", logs);
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Sub Agent  View: " + viewName + " is missing", logs);
                 return;
             }
             query.setParameter("receiverNum", stgReceiver.getReceiverNum());
@@ -923,6 +923,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 serialNum.setQuantity(quantity);
                 serialNum.setLotCode( (String) queryResult[6]);
                 serialNum.setAction((String) queryResult[7]);
+                serialNum.setSerialNumber((String) queryResult[5]);
                 serialNum.setHostOrganization(stgReceiver.getHostOrganization());
                 serialNum.setHostOrderNumber(stgReceiver.getHostOrderNumber());
                 serialNum.setrStatus("A");
