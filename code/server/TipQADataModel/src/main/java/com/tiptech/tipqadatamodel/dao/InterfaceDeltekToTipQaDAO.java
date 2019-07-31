@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -1115,7 +1116,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         final String tableName = "RECEIVER";
         List<AgentLogDTO> logs = new ArrayList<>();
         DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-        if(agentOptions.organizationID.isEmpty()) {
+        if(agentOptions.companyID.isEmpty()) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver filter 'companyID' is empty");
             return false;
         }
@@ -1126,7 +1127,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select * from ");
         sql.append(viewName);
-        sql.append(" where HOST_ORGANIZATION IN :hostOrganizationFilter ");
+        sql.append(" where HOST_ORGANIZATION = :companyIdFilter ");
         if(!isNull(lastRan)) {
             sql.append(" and (LAST_UPDATE_DATE > :lastRan)  ");
         }
@@ -1140,14 +1141,14 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             try {
                 SQLQuery query = session.createSQLQuery(sql.toString());
 
-                Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+                Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName,agentInfo);
 
                 if (!isMainViewPresent) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver View: " + viewName + " is missing", logs);
                     return false;
                 }
 
-                query.setParameterList("hostOrganizationFilter", agentOptions.organizationID.split(";"));
+                query.setParameter("companyIdFilter", agentOptions.companyID);
                 if (!isNull(lastRan)) {
                     String lastRanString = lastRunDateFormat.format(lastRan);
                     query.setParameter("lastRan", lastRanString);
@@ -1158,24 +1159,36 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostReceivers = query.list();
                 for(Object[] queryResult : hostReceivers) {
                     StgReceiver stgReceiver = new StgReceiver();
+                    InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
                     stgReceiver.setrStatus("A");
                     hostRecordDate = (Date) queryResult[0];
-                    Short releaseNum = (Short) queryResult[17]; //@TODO datatype for ORACLE?
-                    Integer lineNumer = (int) queryResult[16]; //@TODO datatype for ORACLE?
-                    stgReceiver.setReleaseNum(releaseNum.longValue());
-                    stgReceiver.setLineNumber( isNull(lineNumer) ? null : lineNumer.longValue());
+                    if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())){
+                        BigDecimal releaseNum = (BigDecimal) queryResult[17];
+                        BigDecimal lineNumber = (BigDecimal) queryResult[16];
+                        stgReceiver.setReleaseNum(releaseNum.longValue());
+                        stgReceiver.setLineNumber( isNull(lineNumber) ? null : lineNumber.longValue());
+                        BigDecimal shipmentNum = (BigDecimal) queryResult[18];
+                        stgReceiver.setShipmentNum(isNull(shipmentNum)? null : shipmentNum.longValue());
+                        BigDecimal receiptLine = (BigDecimal) queryResult[6];
+                        stgReceiver.setReceiptLine( isNull(receiptLine) ? null : receiptLine.longValue());
+                    } else if(interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())){
+                        Short releaseNum = (Short) queryResult[17];
+                        Integer lineNumber = (Integer) queryResult[16];
+                        stgReceiver.setReleaseNum(releaseNum.longValue());
+                        stgReceiver.setLineNumber( isNull(lineNumber) ? null : lineNumber.longValue());
+                        Integer shipmentNum = (Integer) queryResult[18];
+                        stgReceiver.setShipmentNum(isNull(shipmentNum)? null : shipmentNum.longValue());
+                        Integer receiptLine = (Integer) queryResult[6];
+                        stgReceiver.setReceiptLine( isNull(receiptLine) ? null : receiptLine.longValue());
+                    }
                     stgReceiver.setWarehouse((String) queryResult[35]);
-                    Integer shipmentNum = (Integer) queryResult[18];  //@TODO datatype for ORACLE?
-                    stgReceiver.setShipmentNum(isNull(shipmentNum)? null : shipmentNum.longValue() );
                     stgReceiver.setPoNumber((String) queryResult[15]);
-                    stgReceiver.setInspOrigin("R");  //@TODO CONFIRM
                     stgReceiver.setReceiverNum((String) queryResult[7]);
                     stgReceiver.setHostOrderNumber(queryResult[23].toString());
 
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Receiver Record: Receiver Number: " + stgReceiver.getReceiverNum(),logs);
 
-                    stgReceiver.setTransactionType("RECEIVE");
                     stgReceiver.setLocation((String) queryResult[33]);
                     String partNumber = (String) queryResult[9];
                     BigDecimal lotQty = (BigDecimal) queryResult[25];
@@ -1199,13 +1212,11 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setFactoryCode((String) queryResult[32]);
                     stgReceiver.setDateCompleted((Date)queryResult[36]);
                     stgReceiver.setUnitOfMeasure((String) queryResult[41]);
-                    Integer receiptLine = (Integer) queryResult[6];
-                    stgReceiver.setReceiptLine( isNull(receiptLine) ? null : receiptLine.longValue());
-
-
                     if(BigDecimal.ZERO.compareTo(lotQty)==0) {
                         stgReceiver.setrStatus("I");
                     }
+                    stgReceiver.setInspOrigin("R");
+                    stgReceiver.setTransactionType("RECEIVE");
                     stgReceiver.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgReceiver.setHostLastImportDate(dateUtils.getDateTime());
                     stgReceiver.setHostLastModifiedDate(hostRecordDate);
@@ -1246,7 +1257,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         Session session = sessionFactoryDel.openSession();
         try {
             SQLQuery query = session.createSQLQuery(sql.toString());
-            Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName);
+            Boolean isMainViewPresent = isViewPresent(sessionFactoryDel, viewName, agentInfo);
             if (!isMainViewPresent) {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Sub Agent  View: " + viewName + " is missing", logs);
                 return;

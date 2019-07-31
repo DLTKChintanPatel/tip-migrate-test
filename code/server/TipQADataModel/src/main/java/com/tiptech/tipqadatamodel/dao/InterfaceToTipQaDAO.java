@@ -3022,10 +3022,7 @@ public class InterfaceToTipQaDAO {
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
-            int count  = 0;
             for (StgReceiver stgReceiver : stgReceivers) {
-                count++;
-                logger.debug(count);
                 agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver record: Receiver Num : "
                         + stgReceiver.getReceiverNum()+ "Transaction Type : " + stgReceiver.getTransactionType() , logs);
 
@@ -3035,10 +3032,6 @@ public class InterfaceToTipQaDAO {
                     processTransactionTypeTransfer(stgReceiver, businessUnit, logId, logs);
                 } else if ("RECEIVE".equals(stgReceiver.getTransactionType())) {
                     Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId, logs);
-                    if(count > 5 ){
-                        logger.debug(count);
-                    }
-
                     if (response) {
                         updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
                         processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver);
