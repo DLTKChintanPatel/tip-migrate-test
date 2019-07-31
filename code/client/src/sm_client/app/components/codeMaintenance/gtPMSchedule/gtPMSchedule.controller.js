@@ -1,15 +1,15 @@
-// LINT_TAG 1248C78077E038A3DB92912B9EB648581031C46E3B049CB4A4867F4C27EC3710
+// LINT_TAG 965E2631D4970B53B80C96C15B92453B6C6632D914CD51BF0A462551950447B9
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
-import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
-import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
+import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
+import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetStatusFindForm.controller';
+import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
+import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class gtPMScheduleController extends CodeMaintenanceController {
     constructor(gtPMScheduleService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -18,36 +18,34 @@ class gtPMScheduleController extends CodeMaintenanceController {
         this.scope = $scope;
         this.domain = codemaintenancedomain;
         this.gtPMScheduleService = gtPMScheduleService;
-        this.record = [];
-        this.record.waitingAudit = true;
-        this.record.startedAudit = false;
-        this.record.completedAudit = false;
-        this.record.groupBy = "A";
-        this.record.showInactive = false;
-        this.record.dateCreatedTo = new Date();
-        let fromDate = new Date();
-        fromDate.setDate(fromDate.getDate() - 365);
-        this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.record = {};
         this.activate();
     }
 
     activate() {
-        this.auditTypes = [];
-        let params = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.gtPMScheduleService.AmTypeToCommCritAuditList( params )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.auditTypes = data.amTypes;
-                    this.record.auditType = data.amTypes;
-                }
-            } );
+        if (this.userData.gtData) {
+            this.record.gtype = this.userData.gtData.gtype;
+            this.record.stockRoom = this.userData.gtData.stockRoom;
+            this.record.groupBy = "S";
+            this.record.reportSelection = "D";
+            this.record.reportOption = "P";
+            this.record.orderBy = "D";
+            this.record.useToolFilter = true;
+            this.record.filterArticle = true;
+            this.record.filterWeekly = true;
+            this.record.filterMonthly = true;
+            this.record.filterSemiAnnual = true;
+            this.record.filterAnnual = true;
+            this.record.filterUses = true;
+            this.record.filterInterval = true;
+            this.record.filterQuarterly = true;
+            this.record.dateCreatedFrom = new Date();
+            let toDate = new Date();
+            toDate.setDate(toDate.getDate() + 30);
+            this.record.dateCreatedTo = toDate;
+        }
     }
 
     monthDiff(d1, d2) {
@@ -61,7 +59,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
     triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(month);
-        if (month > 0 && month <= 12) {
+        if (month >= 0) {
             this.downloadReport();
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
@@ -78,7 +76,7 @@ class gtPMScheduleController extends CodeMaintenanceController {
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'audit/gtPMSchedule';
+        var url = this.API_BASE_URL + 'gt/gtPmSchedule';
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -107,47 +105,35 @@ class gtPMScheduleController extends CodeMaintenanceController {
     }
 
     prepParamsForReport () {
-        let status = [];
-
-        let type = [];
-        for (var i = 0; i < this.record.auditType.length; i++) {
-            type.push(this.record.auditType[i].auditTypeCode);
-        }
-
         let params = {
-            "auditType":      type,
-            "amsn":           this.record.amsn,
-            "supplier":       this.record.supplier ? this.record.supplier : "",
-            "siteCode":       this.record.siteCode ? this.record.siteCode : "",
-            "location":       this.record.location ? this.record.location : "",
-            "project":        this.record.project ? this.record.project : "",
-            "factoryCode":    this.record.factoryCode ? this.record.factoryCode : "",
-            "assignedTo":     this.record.assignedTo ? this.record.assignedTo : "",
-            "toBeAudited":    this.record.toBeAudited ? this.record.toBeAudited : "",
-            "partNumber":     this.record.partNumber ? this.record.partNumber : "",
-            "processCode":    this.record.processCode ? this.record.processCode : "",
-            "programCode":    this.record.programCode ? this.record.programCode : "",
-            "toDate":         this.record.dateCreatedTo,
-            "fromDate":       this.record.dateCreatedFrom,
-            "waitingAudit":   this.record.waitingAudit,
-            "startedAudit":   this.record.startedAudit,
-            "completedAudit": this.record.completedAudit,
-            "showInactive":   this.record.showInactive,
-            "businessUnit":   this.userData.businessUnit,
-            "groupBy":        this.record.groupBy,
+            "dateCreatedFrom":  this.record.dateCreatedFrom,
+            "dateCreatedTo":    this.record.dateCreatedTo,
+            "toolNum":          this.record.toolNum ? this.record.toolNum : "",
+            "toolNumDesc":      this.record.toolNumDesc ? this.record.toolNumDesc : "",
+            "category":         this.record.category ? this.record.category : "",
+            "location":         this.record.location ? this.record.location : "",
+            "gtStatusCode":     this.record.gtStatusCode ? this.record.gtStatusCode : "",
+            "commRefNum":       this.record.commRefNum ? this.record.commRefNum : "",
+            "workCenter":       this.record.workCenter ? this.record.workCenter : "",
+            "locationCode":     this.record.locationCode ? this.record.locationCode : "",
+            "gtype":            this.record.gtype ? this.record.gtype : "",
+            "stockRoom":        this.record.stockRoom ? this.record.stockRoom : "",
+            "useToolFilter":    this.record.useToolFilter,
+            "filterArticle":    this.record.filterArticle,
+            "filterWeekly":     this.record.filterWeekly,
+            "filterMonthly":    this.record.filterMonthly,
+            "filterQuarterly":  this.record.filterQuarterly,
+            "filterSemiAnnual": this.record.filterSemiAnnual,
+            "filterAnnual":     this.record.filterAnnual,
+            "filterUses":       this.record.filterUses,
+            "filterInterval":   this.record.filterInterval,
+            "reportSelection":  this.record.reportSelection,
+            "reportOption":     this.record.reportOption,
+            "orderBy":          this.record.orderBy,
+            "businessUnit":     this.userData.businessUnit,
         };
 
         return params;
-    }
-
-    openSupplierFindForm () {
-        angular.element( '#supplierQuery' ).modal( 'show' );
-        openSupplierFindForm( this );
-    }
-
-    supplierFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#supplierQuery' ).modal( 'hide' );
-        this.record.supplier = selectedRow.supplierNumber;
     }
 
     openLocationCodeFindForm() {
@@ -159,80 +145,89 @@ class gtPMScheduleController extends CodeMaintenanceController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        this.record.location = data[0].locateCode;
+        this.record.locationCode = data[0].locateCode;
     }
 
-    openProjectFindForm () {
-        angular.element( '#projectQuery' ).modal( 'show' );
-        openProjectFindForm( this );
+    openAssetTypeFindForm() {
+        angular.element( '#toolTypeFindFormQuery' ).modal( 'show' );
+        openToolTypeFindForm(this);
     }
 
-    projectFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#projectQuery' ).modal( 'hide' );
-        this.record.project = selectedRow[0].project;
-    }
-
-    openFactoryCodeFindForm () {
-        angular.element( '#factoryQuery' ).modal( 'show' );
-        openFactoryFindForm( this );
-    }
-
-    factoryFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#factoryQuery' ).modal( 'hide' );
-        this.record.factoryCode = selectedRow[0].factoryCode;
-    }
-
-    openAssignedToFindForm() {
-        this.loginIdFind = "assignedTo";
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
-    }
-
-    loginIdFindFormGridClickOK(data) {
-        angular.element('#loginIdQuery').modal('hide');
-        if (this.loginIdFind == "assignedTo") {
-            this.record.assignedTo = data[0].loginId;
-        } else {
-            this.record.toBeAudited = data[0].loginId;
+    toolTypeFindFormGridClickOK(row) {
+        angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
+        if (row.length > 0) {
+            this.record.gtype = row[0].gtype;
         }
     }
 
-    openToBeAuditedFindForm() {
-        this.loginIdFind = "toBe";
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+    openStockRoomForm() {
+        angular.element( '#stockRoomFindFormQuery' ).modal( 'show' );
+        openStockRoomFindForm(this);
     }
 
-    openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
-        openPartNumberFindForm( this, true );
-    }
-
-    partNumberFindFormGridClickOK ( rowData ) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if (rowData && rowData[0].partNumber) {
-            this.record.partNumber = rowData[0].partNumber;
+    stockRoomFindFormGridClickOK(row) {
+        angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
+        if (row.length > 0) {
+            this.record.stockRoom = row[0].stockRoom;
         }
     }
 
-    openProcessCodeFindForm () {
-        angular.element( '#processCodeQuery' ).modal( 'show' );
-        openProcessCodeFindForm( this );
+    openWorkCenterFindForm() {
+        angular.element( '#workCenterQuery' ).modal( 'show' );
+        openWorkCenterFindForm(this);
     }
 
-    processCodeFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#processCodeQuery' ).modal( 'hide' );
-        this.record.processCode = selectedRow[0].processCode;
+    workCenterFindFormGridClickOK(row) {
+        this.record.workCenter = row.workCenter;
+        angular.element( '#workCenterQuery' ).modal( 'hide' );
     }
 
-    openProgramCodeFindForm () {
-        angular.element( '#programQuery' ).modal( 'show' );
-        openProgramFindForm( this );
+    openProcedureCodeFindForm() {
+        angular.element( '#ProcedureCodeQuery' ).modal( 'show' );
+        openProcedureCodeFindForm(this);
     }
 
-    programFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#programQuery' ).modal( 'hide' );
-        this.record.programCode = selectedRow[0].programCode;
+    procedureCodeFindFormGridClickOK(rows) {
+        angular.element( '#ProcedureCodeQuery' ).modal( 'hide' );
+        if (rows.length > 0) {
+            this.record.commRefNum = rows[0].commRefNum;
+        }
+    }
+
+    openAssetStatusFindForm() {
+        angular.element( '#assetStatusQuery' ).modal( 'show' );
+        openAssetStatusFindForm(this);
+    }
+
+    assetStatusFindFormGridMutipleClickOK(rows) {
+        if (rows.length > 0) {
+            this.record.gtStatusCode = rows[0].gtStatusCode;
+        }
+        angular.element( '#assetStatusQuery' ).modal( 'hide' );
+    }
+
+    openStockRoomLocationFindForm() {
+        angular.element( '#stockRoomFamilyQuery' ).modal( 'show' );
+        openStockRoomLocFindForm(this);
+    }
+
+    stockRoomLocFindFormGridClickOK(rows) {
+        if (rows.length > 0) {
+            this.record.location = rows[0].location;
+        }
+        angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
+    }
+
+    openAssetNumberFindForm() {
+        angular.element( '#assetNumberQuery' ).modal( 'show' );
+        openAssetNumberFindForm(this);
+    }
+
+    assetNumberFindFormGridClickOK(rows) {
+        if (rows.length > 0) {
+            this.record.toolNum = rows[0].toolNum;
+        }
+        angular.element( '#assetNumberQuery' ).modal( 'hide' );
     }
 }
 

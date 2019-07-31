@@ -1,4 +1,4 @@
-// LINT_TAG 286006ACC4977D55A7C24626856F999F534CD6F92120EE1B4E174CE93FD027B7
+// LINT_TAG 305DF2BC05EC5F65B3E148F717D3117661BA172C2FB96654BE62601F79BFA093
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -152,9 +152,46 @@ class DashboardService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'ncTaskCount',
-                "caption":   lang.NC_TASKS
+                "alignment":    'center',
+                "dataField":    'ncTaskCount',
+                "caption":      lang.NC_TASKS,
+                "cellTemplate": (container, options) => {
+                    if (options.data.ncTaskCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.ncTaskCount)
+                            .on('dxclick', function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "NC"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    840,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    132,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                self.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.ncTaskCount);
+                    }
+                }
             },
             {
                 "alignment":    'center',
@@ -199,9 +236,46 @@ class DashboardService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'caTaskCount',
-                "caption":   lang.CA_TASKS
+                "alignment":    'center',
+                "dataField":    'caTaskCount',
+                "caption":      lang.CA_TASKS,
+                "cellTemplate": (container, options) => {
+                    if (options.data.caTaskCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
+                        $('<a/>').addClass('dx-link')
+                            .text(options.data.caTaskCount)
+                            .on('dxclick', function () {
+                                //Do something with options.data;
+                                let params = {
+                                    "queryType": "CA"
+                                };
+                                let cond = {
+                                    "relation":   "AND",
+                                    "conditions": [
+                                        {
+                                            "columnValue":    841,
+                                            "operationValue": "1",
+                                            "criteriaValue":  [ options.data.loginid ]
+                                        },
+                                        {
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "VD" ]
+                                        },
+                                        {
+                                            "columnValue":    497,
+                                            "operationValue": "20",
+                                            "criteriaValue":  [ "CLS" ]
+                                        }
+                                    ]
+                                };
+                                params.conditions = JSON.stringify(cond);
+                                self.$state.go('app.correctiveaction.calist', { "data": { "params": params } } );
+                            })
+                            .appendTo(container);
+                    } else {
+                        container.append(options.data.caTaskCount);
+                    }
+                }
             },
             {
                 "alignment":    'center',

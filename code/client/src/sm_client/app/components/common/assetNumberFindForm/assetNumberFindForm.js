@@ -1,4 +1,4 @@
-// LINT_TAG 26B3B793F018B3F32044F902A9E8558B304A3F5C9BFACFDB5C9735A27F17705E
+// LINT_TAG 30823A77C082A732BBB676EA4D0353B833285B2CA0F5FE37EB8C5E48FA80D372
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -29,6 +29,6 @@ let assetNumberFindFormModule = angular.module('assetnumberfindform', [
     messageDialogBox.name,
     assetFamilyFindForm.name
 ])
-.directive('tipassetnumberfindform', assetNumberFindFormComponent);
+    .directive('tipassetnumberfindform', assetNumberFindFormComponent);
 
 export default assetNumberFindFormModule;

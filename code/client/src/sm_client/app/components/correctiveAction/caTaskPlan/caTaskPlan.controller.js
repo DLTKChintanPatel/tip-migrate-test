@@ -1,4 +1,4 @@
-// LINT_TAG 5DDC52C033D6E943CBC22CFDF06D70091CF18ECA2800155431390F203C470B23
+// LINT_TAG 93E809505751CBCEB8AA882B01D30592D6388D9A9E2DC77E3A13A1CFCA0E71B1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -816,7 +816,10 @@ class CaTaskPlanController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -826,15 +829,21 @@ class CaTaskPlanController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.verifiedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.verifiedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
 
     openLoginIdFindForm(index) {
         this.loginIdFindFormClickIndex = index;
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(rowData) {

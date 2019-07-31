@@ -1,10 +1,11 @@
-// LINT_TAG D6A76786CEE7F08197C5D738EF8E56360053C070821BF96C59FDCC8407A8A0BE
+// LINT_TAG 1060996E6B0A6D2D5764B7EDC97C1740E3A9D5E20270DD47FA33BD78DC4406AE
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
-import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller'
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openExportClassificationFindForm } from '../../../common/exportClassificationFindForm/exportClassificationFindForm.controller';
 
 class ExportLicenseFormViewController extends ExportLicenseController {
     constructor(exportLicenseFormViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice) {
@@ -36,7 +37,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
         $scope.$on('EXPORT_LICENSE_CHANGED', function (event, arg) {
             self.domain.recordEdited = false;
-            self.initializeData()
+            self.initializeData();
         });
 
         $scope.$on('RELOAD_DATA', function (event, arg) {
@@ -62,7 +63,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         //     // self.getMemoText();
         // });
 
-
         $scope.$on('tip:logout', (event) => {
             $log.info("exportLicenseFormView tip:logout");
             self.removeOrAddListeners(false);
@@ -77,42 +77,43 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             }
         });
 
-        this.initializeData()
-        
+        this.initializeData();
     }
 
-    initializeData(){
-        this.isDataLoading = true
+    initializeData() {
+        this.isDataLoading = true;
         this.isDataModified = false;
         this.initAttachmentBars();
         this.getMemoText();
         this.setMenuAccess();
-        setTimeout(() => { this.isDataLoading = false; }, 600);
+        setTimeout(() => {
+            this.isDataLoading = false;
+        }, 600);
     }
 
     initAttachmentBars () {
         this.exportLicenseFormViewAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "AC",
+            "isViewOnly":          false,
+            "moduleType":          "AC",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.auditExportLicenseAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "AC",
+            "isViewOnly":          true,
+            "moduleType":          "AC",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars( this.exportLicenseFormViewAttachSettings );
@@ -123,16 +124,19 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.exportLicenseFormViewAttachSettings.attachmentGrp = ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.attachmentGrp) ? this.domain.currentSelectedRecord.attachmentGrp : 0;
     }
 
-    setMenuAccess(){
+    setMenuAccess() {
         this.isScreenReadOnly = false;
-        if(!this.domain.currentSelectedRecord || this.domain.accessType != "E" || (this.domain.currentSelectedRecord.acExportLicensePk > 0 && this.domain.currentSelectedRecord.rstatus != "A") || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit){
+        if (!this.domain.currentSelectedRecord || this.domain.accessType != "E" ||
+        (this.domain.currentSelectedRecord.acExportLicensePk > 0 && this.domain.currentSelectedRecord.rstatus != "A") ||
+        this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||
+        !(this.userData.menuAccessMap.ACtsExportLicense746 && this.userData.menuAccessMap.ACtsExportLicense746.accessType == "E")) {
             this.isScreenReadOnly = true;
         }
         this.exportLicenseFormViewAttachSettings.isViewOnly = this.isScreenReadOnly;
     }
 
     getMemoText() {
-        if(this.domain.currentSelectedRecord){
+        if (this.domain.currentSelectedRecord) {
             this.dateModified = this.dateToFrmtDate(this.domain.currentSelectedRecord.dateModified);
             this.exportDatePrepared = this.frmtDateToDate(this.domain.currentSelectedRecord.exportDatePrepared);
             this.exportDateValid =  this.frmtDateToDate(this.domain.currentSelectedRecord.exportDateValid);
@@ -149,11 +153,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                         this.domain.currentSelectedRecord.memoText = data.data.text;
                     }
                 });
-            }
-            else{
+            } else {
                 this.domain.currentSelectedRecord.memoText = "";
+            }
         }
-    }
     }
 
     getAuditMemoText() {
@@ -173,7 +176,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         }
     }
 
-    updateExportLicesnseAttachentGrp(attachmentGrp){
+    updateExportLicesnseAttachentGrp(attachmentGrp) {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
@@ -184,11 +187,11 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     }
 
     dataModified() {
-        if(!this.isDataLoading){
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-        this.isDataModified = true;
-    }
+        if (!this.isDataLoading) {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+            this.isDataModified = true;
+        }
     }
 
     auditTrail() {
@@ -204,7 +207,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditLowerPartNumRelListGridConfig = this.getAuditLowerPartNumRelListGridConfigs();
 
         let params = {
-            "elsn": this.domain.currentSelectedRecord.elsn,
+            "elsn":         this.domain.currentSelectedRecord.elsn,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.dataService.getExportLicenseAuditTrailData(params)
@@ -267,67 +270,77 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         let columns = [
 
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'exportLicense',
-                caption: lang.EXPORT_LICENSE
+                "alignment": 'center',
+                "dataField": 'exportLicense',
+                "caption":   lang.EXPORT_LICENSE
             },
             {
-                alignment: 'center',
-                dataField: 'exportLicenseDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'exportLicenseDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'exportAgency',
-                caption: lang.ISSUING_AGENCY
+                "alignment": 'center',
+                "dataField": 'exportAgency',
+                "caption":   lang.ISSUING_AGENCY
             },
             {
-                alignment: 'center',
-                dataField: 'exportDestCountry',
-                caption: lang.DESTINATION_COUNTRY
+                "alignment": 'center',
+                "dataField": 'exportDestCountry',
+                "caption":   lang.DESTINATION_COUNTRY
             },
             {
-                alignment: 'center',
-                dataField: 'exportDatePrepared',
-                caption: lang.DATE_PREPARED,
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'exportDatePrepared',
+                "caption":   lang.DATE_PREPARED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'exportDateValid',
-                caption: lang.LICENSE_VALID_UNTIL
+                "alignment": 'center',
+                "dataField": 'exportDateValid',
+                "caption":   lang.LICENSE_VALID_UNTIL
             },
             {
-                alignment: 'center',
-                dataField: 'exportType',
-                caption: lang.LICENSE_TYPE
+                "alignment": 'center',
+                "dataField": 'exportType',
+                "caption":   lang.LICENSE_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'pmddtcCode',
-                caption: lang.PM_DDTC_APPLICANT_REGISTRANT_CODE
+                "alignment": 'center',
+                "dataField": 'pmddtcCode',
+                "caption":   lang.PM_DDTC_APPLICANT_REGISTRANT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
-                dataType : 'date'
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "caption":            lang.DATE_REVISED,
+                "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                "dataType":           'date'
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'isLicenseDeleted',
-                caption: lang.IS_LICENSE_DELETED
+                "alignment": 'center',
+                "dataField": 'isLicenseDeleted',
+                "caption":   lang.IS_LICENSE_DELETED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassificationUs',
+                "caption":   lang.EXPORT_CLASSIFICATION_US
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassificationUk',
+                "caption":   lang.EXPORT_CLASSIFICATION_UK
             }
         ];
         return columns;
@@ -338,9 +351,9 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         this.auditExportLicenseAttachSettings.attachmentGrp = this.currentSelecteAuditExportLicenseRecord.attachmentGrp;
         this.getAuditMemoText();
         let params = {
-            "elsn": this.currentSelecteAuditExportLicenseRecord.elsn,
+            "elsn":         this.currentSelecteAuditExportLicenseRecord.elsn,
             "businessUnit": this.currentSelecteAuditExportLicenseRecord.businessUnit,
-            "revision": this.currentSelecteAuditExportLicenseRecord.revision
+            "revision":     this.currentSelecteAuditExportLicenseRecord.revision
         };
         this.dataService.getExportLicenseData(params)
             .then(data => {
@@ -372,45 +385,45 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     getAuditLoginIdRelationListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID,
-                allowEditing: false,
+                "alignment":    'center',
+                "dataField":    'loginid',
+                "caption":      lang.LOGIN_ID,
+                "allowEditing": false,
             },
             {
-                alignment: 'center',
-                dataField: 'permission',
-                dataType: 'boolean',
-                caption: lang.PERMISSION,
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'permission',
+                "dataType":           'boolean',
+                "caption":            lang.PERMISSION,
+                "calculateCellValue": function (data) {
                     let cellvalue = (data.permission == 'T' || data.permission == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                "setCellValue": function (rowData, value) {
                     var newValue = (value == true ? true : false);
                     this.defaultSetCellValue(rowData, newValue);
                 },
-                allowEditing: false
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'revision',
+                "caption":      lang.REVISION,
+                "allowEditing": false
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_REVISED,
-                allowEditing: false,
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                "alignment":          'center',
+                "dataField":          'dateModified',
+                "dataType":           'date',
+                "caption":            lang.DATE_REVISED,
+                "allowEditing":       false,
+                "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                allowEditing: false
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false
             }
         ];
 
@@ -427,51 +440,50 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         return gridConfig;
     }
 
-
     getAuditUpperPartNumRelListColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                "alignment":    'center',
+                "dataField":    'partNumber',
                 "allowEditing": false,
-                caption: lang.UPPER_PART_NUM,
+                "caption":      lang.UPPER_PART_NUM,
             },
             {
-                alignment: 'center',
-                dataField: 'partDescription',
+                "alignment":    'center',
+                "dataField":    'partDescription',
                 "allowEditing": false,
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'partType',
+                "alignment":    'center',
+                "dataField":    'partType',
                 "allowEditing": false,
-                caption: lang.PART_TYPE,
-                cssClass: 'readonly',
+                "caption":      lang.PART_TYPE,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
+                "alignment":    'center',
+                "dataField":    'revision',
                 "allowEditing": false,
-                caption: lang.REVISION,
-                cssClass: 'readonly',
+                "caption":      lang.REVISION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                "allowEditing": false,
-                caption: lang.DATE_REVISED,
-                dataType: 'date',
-                cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                "alignment":          'center',
+                "dataField":          'dateRevised',
+                "allowEditing":       false,
+                "caption":            lang.DATE_REVISED,
+                "dataType":           'date',
+                "cssClass":           'readonly',
+                "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
-                cssClass: 'readonly',
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -487,44 +499,43 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         return gridConfig;
     }
 
-
     getAuditLowerPartNumRelListColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                "alignment":    'center',
+                "dataField":    'partNumber',
                 "allowEditing": false,
-                caption: lang.LOWER_PART_NUM,
+                "caption":      lang.LOWER_PART_NUM
             },
             {
-                alignment: 'center',
-                dataField: 'partDescription',
+                "alignment":    'center',
+                "dataField":    'partDescription',
                 "allowEditing": false,
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
+                "alignment":    'center',
+                "dataField":    'revision',
                 "allowEditing": false,
-                caption: lang.REVISION,
-                cssClass: 'readonly',
+                "caption":      lang.REVISION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                "allowEditing": false,
-                caption: lang.DATE_REVISED,
-                dataType: 'date',
-                cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                "alignment":          'center',
+                "dataField":          'dateRevised',
+                "allowEditing":       false,
+                "caption":            lang.DATE_REVISED,
+                "dataType":           'date',
+                "cssClass":           'readonly',
+                "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
-                cssClass: 'readonly',
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -540,49 +551,47 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         return gridConfig;
     }
 
-
     getCountryCodeExportRelListColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'countryCode',
+                "alignment":    'center',
+                "dataField":    'countryCode',
                 "allowEditing": false,
-                caption: lang.COUNTRY_CODE,
+                "caption":      lang.COUNTRY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'countryName',
+                "alignment":    'center',
+                "dataField":    'countryName',
                 "allowEditing": false,
-                caption: lang.COUNTRY_NAME,
-                cssClass: 'readonly'
+                "caption":      lang.COUNTRY_NAME,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'revision',
+                "alignment":    'center',
+                "dataField":    'revision',
                 "allowEditing": false,
-                caption: lang.REVISION,
-                cssClass: 'readonly',
+                "caption":      lang.REVISION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                "allowEditing": false,
-                caption: lang.DATE_REVISED,
-                dataType: 'date',
-                cssClass: 'readonly',
-                calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                "alignment":          'center',
+                "dataField":          'dateRevised',
+                "allowEditing":       false,
+                "caption":            lang.DATE_REVISED,
+                "dataType":           'date',
+                "cssClass":           'readonly',
+                "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.REVISED_BY,
-                cssClass: 'readonly',
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
     }
-
 
     prevRecord() {
         if (this.auditExportLicenseGridData && this.auditExportLicenseGridData.length > 1 && this.currentAuditExportLicenseRecordIndex > 0) {
@@ -633,7 +642,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         dataGrid.selectRows(this.currentSelecteAuditExportLicenseRecord, false);
     }
 
-    updateDatesInRequestObject(){
+    updateDatesInRequestObject() {
         this.domain.currentSelectedRecord.exportDatePrepared = this.dateToFrmtDate(this.exportDatePrepared);
         this.domain.currentSelectedRecord.exportDateValid =  this.dateToFrmtDate(this.exportDateValid);
     }
@@ -642,10 +651,42 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-                "drilldownType": type
+                "businessUnit":   this.domain.currentSelectedRecord.businessUnit,
+                "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params)
+            showInfoDrilldown(this, caption, params);
+        }
+    }
+
+    openExportClassificationUsFind() {
+        this.findFormLoaded.exportClassification = true;
+        this.findClassificationUs = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#exportClassificationQuery').modal('show');
+            openExportClassificationFindForm(this);
+        }, 0);
+    }
+
+    openExportClassificationUkFind() {
+        this.findFormLoaded.exportClassification = true;
+        this.findClassificationUk = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#exportClassificationQuery').modal('show');
+            openExportClassificationFindForm(this);
+        }, 0);
+    }
+
+    exportClassificationFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#exportClassificationQuery' ).modal( 'hide' );
+        if (selectedRow && selectedRow[0].exportClassification) {
+            if (this.findClassificationUs) {
+                this.domain.currentSelectedRecord.exportClassificationUs = selectedRow[0].exportClassification;
+                this.findClassificationUs = false;
+            } else if (this.findClassificationUk) {
+                this.domain.currentSelectedRecord.exportClassificationUk = selectedRow[0].exportClassification;
+                this.findClassificationUk = false;
+            }
+            this.dataChanged();
         }
     }
 
@@ -676,7 +717,6 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         }
         return doLogout;
     }
-
 }
 
 export default ExportLicenseFormViewController;

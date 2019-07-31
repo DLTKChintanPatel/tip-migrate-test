@@ -1,4 +1,4 @@
-// LINT_TAG C48DA73339680297956970D58CEBA5CBFA7A8CA5299E2F25C2C61577537EC4A3
+// LINT_TAG 6B735DDA8F87067B7B51AD870F8D07281B65EEA3CA2358F7C632AE36CC126455
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindFo
 
 class MasterDataController extends ComponentController {
     constructor ( name, dataService, masterdatadomain, masterdataservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, masterdatadomain );
         this.domain = masterdatadomain;
         this.Scope = $scope.vm;
         this.$stateParams = $stateParams;

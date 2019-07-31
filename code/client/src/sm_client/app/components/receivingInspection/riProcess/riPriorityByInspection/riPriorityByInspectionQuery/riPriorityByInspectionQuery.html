@@ -103,7 +103,7 @@
     </div>
 </div>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
-<tipreceiverfindform lang='vm.vari[0]' pagescope='vm'></tipreceiverfindform>
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;" ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
+<tipreceiverfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.receiver"></tipreceiverfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.poNumber"></tipponumberfindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.supplier"></tipsupplierfindform>

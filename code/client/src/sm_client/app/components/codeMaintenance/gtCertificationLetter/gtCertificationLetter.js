@@ -1,4 +1,4 @@
-// LINT_TAG AF09B793ADBC8A604B1B04100D73ED38B4CF1DFAC78D365E153D20F30362E164
+// LINT_TAG 95929A85849020D933AE8CFDEECCEE0DAB043290692876168692547EF86B2B3B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,14 +6,6 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtCertificationLetterComponent from './gtCertificationLetter.component';
 import gtCertificationLetterService from './gtCertificationLetter.svc';
-import LocationFindForm from '../../common/locationFindForm/locationFindForm';
-import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
-import ProgramFindForm from '../../common/programFindForm/programFindForm';
-import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
-import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
-import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
-import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
-
 
 let gtCertificationLetter = angular.module( 'app.gtcertificationletter', [
     'ui.router',

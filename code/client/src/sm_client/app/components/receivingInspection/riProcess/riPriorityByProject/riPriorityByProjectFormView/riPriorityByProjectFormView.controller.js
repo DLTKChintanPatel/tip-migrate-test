@@ -1,12 +1,12 @@
-// LINT_TAG 5CA1782BC125358DEF50003A791C749D2D386D353EB8A8AF84E55BD67A79F292
+// LINT_TAG 798D2E919D353D453ABAFA03AE9CF459FC996773C3244524601B2803996BC9C1
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller';
-import {openProjectFindForm} from '../../../../common/projectFindForm/projectFindForm.controller';
+import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 
 class RiPriorityByProjectFormViewController extends RiPriorityByProjectController {
     constructor(riPriorityByProjectFormViewService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByProjectService, messageDialogBoxService) {
-        super("riPriorityByProjectFormView", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByProjectFormView", riPriorityByProjectService, dataService, $state, riPriorityByProjectDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByProjectFormViewService = riPriorityByProjectFormViewService;
@@ -14,36 +14,36 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
         let self = this;
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewRiPriorityByProjectRecord())
+            this.changeRecordTo(this.getNewRiPriorityByProjectRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('RI_PRIORITY_BY_PROJECT_RECORD_CHANGED', function (event, arg) {
-            if(self.domain.newRecord) {
-                self.changeRecordTo(self.getNewRiPriorityByProjectRecord())
+            if (self.domain.newRecord) {
+                self.changeRecordTo(self.getNewRiPriorityByProjectRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_RI_PRIORITY_BY_PROJECT_CHANGES', (event) => {
             this.saveData();
         });
     }
-        
+
     getNewRiPriorityByProjectRecord() {
         return {
-            project: null,
-            businessUnit: this.userData.businessUnit,
-            clearDate: new Date()
-        }
+            "project":      null,
+            "businessUnit": this.userData.businessUnit,
+            "clearDate":    new Date()
+        };
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -51,9 +51,9 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let isValid = true;
-        if(!this.record.project && this.domain.newRecord) {
+        if (!this.record.project && this.domain.newRecord) {
             let warningMessage = this.vari[0]['ENTER_VALID_PROJECT_CODE'] ? this.vari[0]['ENTER_VALID_PROJECT_CODE'] : 'ENTER_VALID_PROJECT_CODE';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
@@ -61,32 +61,32 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
         return isValid;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         this.updateMRUs();
         let params = {
-            riPriorityRecord: this.copyAndConvertDataForServer(this.record),
-            businessUnit: this.record.businessUnit,
-            isNew: this.domain.newRecord
+            "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
+            "businessUnit":     this.record.businessUnit,
+            "isNew":            this.domain.newRecord
         };
         this.riPriorityByProjectFormViewService.saveOrUpdateRiPriority(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.riPriorityRecord){
+            } else if (data.riPriorityRecord) {
                 this.domain.currentSelectedRecord = data.riPriorityRecord;
                 this.convertDataForUI(this.domain.currentSelectedRecord);
                 let index = this.domain.originalGridData.findIndex(item => item.riPriorityPk == this.domain.currentSelectedRecord.riPriorityPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.riPriorityPk == this.domain.currentSelectedRecord.riPriorityPk);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -99,14 +99,17 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
     }
 
     updateMRUs () {
-        if(this.record.project) {
+        if (this.record.project) {
             this.dataService.addMRUEntry('projectMRU', this.record.project);
         }
     }
 
     openProjectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.findFormLoaded.project = true;
+        setTimeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRows) {

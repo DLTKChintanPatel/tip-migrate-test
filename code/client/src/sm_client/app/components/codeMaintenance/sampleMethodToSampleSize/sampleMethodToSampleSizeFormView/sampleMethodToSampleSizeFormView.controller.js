@@ -1,4 +1,4 @@
-// LINT_TAG E53B33CF0F6E886DC477714CB355784EA58098F7E8AABFB1C89DC745F74E3E60
+// LINT_TAG BB7AAE8D09F9E3735249BF8639672DD186AFC32A783AFDF4E2869451BE7CF2D2
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -168,12 +168,14 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            if (e.row && e.row.data && (e.row.data.tipDefault == 'T' || e.row.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.row.key != this.domain.currentSelectedSizeRecord))) {
-                e.cancel = true;
-            }
+            // if(e.row.data.tipDefault == 'T' || e.row.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.row.key != this.domain.currentSelectedSizeRecord)) {
+            //     e.cancel = true;
+            // }
         };
         gridConfig.onEditingStart = (e) => {
-
+            if (e.data.tipDefault == 'T' || e.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.data != this.domain.currentSelectedSizeRecord)) {
+                e.cancel = true;
+            }
         };
         gridConfig.onRowUpdating = (e) => {
             if (e.newData.sampleCode) {

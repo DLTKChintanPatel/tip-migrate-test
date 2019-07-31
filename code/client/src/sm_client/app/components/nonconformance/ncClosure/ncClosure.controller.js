@@ -1,4 +1,4 @@
-// LINT_TAG 1EBEE34919EE07E980442330E301A6C6385DC38D99691963F91942B74C91EB3F
+// LINT_TAG 3CF1BE371919173A64288BE8D490E6C40085B07029DFA076D6D5F82E6358C852
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -246,7 +246,10 @@ class ncClosureController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -372,9 +375,12 @@ class ncClosureController extends NonconformanceController {
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
         this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
-
-        if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' ) {
-            this.domain.setProcessEnabled( true );
+        if (this.ncRecord) {
+            if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' ) {
+                this.domain.setProcessEnabled( true );
+            } else if ( this.ncPwAdmin.allowProcWcl != 'T' && this.ncRecord.ncStatus == 'WCL' ) {
+                this.domain.setProcessEnabled( false );
+            }
         }
     }
 
@@ -523,37 +529,7 @@ class ncClosureController extends NonconformanceController {
 
     processToNextNcStatus () {
         let self = this;
-        if ( this.ncType.dfltApprGrpWcl && this.ncType.dfltApprGrpWcl === this.ncType.dfltApprGrpWcl.toLowerCase() ) {
-            this.ncRecord.ncWhoResp = this.ncType.dfltApprGrpWcl;
-            this.processToNextStatus();
-        } else if ( this.ncType.dfltApprGrpWcl ) {
-            let params = {
-                "businessUnit":  this.userData.businessUnit,
-                "approvalGroup": this.ncType.dfltApprGrpWcl
-            };
-            this.ncClosureService.getApprovalData( params )
-                .then( data => {
-                    if ( data.message ) {
-                        if (self.vari[0][data.message]) {
-                            self.warningMessage = self.vari[0][data.message];
-                        } else {
-                            self.warningMessage = data.message;
-                        }
-                        angular.element( '#warningMessNcClose' ).modal( 'show' );
-                    } else {
-                        this.loginIdGridData = data.loginIdList;
-                        if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
-                            this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            angular.element( '#loginIdModal' ).modal( 'show' );
-                        } else {
-                            this.ncRecord.ncWhoResp = data.approvalGroup;
-                            this.processToNextStatus();
-                        }
-                    }
-                } );
-        } else {
-            this.processToNextStatus();
-        }
+        this.processToNextStatus();
     }
 
     loginIdModalClickOk () {

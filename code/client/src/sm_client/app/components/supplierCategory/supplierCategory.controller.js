@@ -1,14 +1,15 @@
-// LINT_TAG 3B35E0F8CC772B68FAAD974AB4E34BB5C2E13D9FCCACA22A5F09E5ECDA356E01
+// LINT_TAG CFE2AA0CC549746B060EDEAF1AAA47819725AB7FF98953D4B7916A04D27F10E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout) {
-        super('supplierCategory', dataService, $state, $q, $scope);
+        super('supplierCategory', dataService, $state, $q, $scope, suppliercategorydomain);
 
         $("#list").css("display", "block");
         $("#listTab").addClass(" active").css("height", "40px");
@@ -65,6 +66,10 @@ class SupplierCategoryController extends ComponentController {
         this.ncScaleGridCanEdit = this.gridCanEdit;
 
         this.errorWindowDirector = null;
+
+        this.findFormLoaded = {};
+        this.loginIdFindFromData = '';
+        this.selectedTab = '';
 
         //Check for duplicate fields in column when inserting or editing grid.
         this.checkForDupInNcScale = (options) => {
@@ -1474,6 +1479,31 @@ class SupplierCategoryController extends ComponentController {
                 this.viewInfoDrilldown(data.defaultInternalContact2, this.vari[0].INTERNAL_CONTACT2, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    openLoginIdFindForm(findFromData, selectedTab) {
+        this.loginIdFindFromData = findFromData;
+        this.selectedTab = selectedTab;
+
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this, false);
+            angular.element('#loginIdQuery').on('hide.bs.modal', () => {
+                angular.element('#' + this.selectedTab).trigger('click');
+                angular.element('#loginIdQuery').on('hide.bs.modal', () => {
+                });
+            });
+        }, 0);
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this[this.loginIdFindFromData] = selectedRowsData[0].loginId;
+        }
+
+        angular.element('#' + this.selectedTab).trigger('click');
     }
 }
 

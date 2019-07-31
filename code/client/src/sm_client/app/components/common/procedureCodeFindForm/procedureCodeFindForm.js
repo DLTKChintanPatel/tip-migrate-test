@@ -1,3 +1,4 @@
+// LINT_TAG A626F00C97589C95CDA21AC60F4CA613957E2E20680150BD037267709C4CF10C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,7 +16,7 @@ let procedureCodeFindFormModule = angular.module('procedurecodefindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
 //.directive('tiploginidfindform', loginIdFindFormComponent);
-.directive('tipprocedurecodefindform', procedureCodeFindFormComponent);
+    .directive('tipprocedurecodefindform', procedureCodeFindFormComponent);
 
 //export default loginIdFindFormModule;
 export default procedureCodeFindFormModule;

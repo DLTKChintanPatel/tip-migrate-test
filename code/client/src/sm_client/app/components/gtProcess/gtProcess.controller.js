@@ -1,4 +1,4 @@
-// LINT_TAG 7DB13850188CD3DF4528ACC7E79CC46C74BE8DA59308229379AF4C4F43961042
+// LINT_TAG B6E55D28858EE55F42E475B4308502F14B29A71D6D966F6EDE757481CCF5FEE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, gtprocessdomain);
         this.name = "gtProcess";
         this.dataService = dataService;
         this.domain = gtprocessdomain;

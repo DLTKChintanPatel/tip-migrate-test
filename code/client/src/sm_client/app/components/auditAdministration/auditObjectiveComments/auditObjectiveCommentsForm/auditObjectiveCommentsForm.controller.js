@@ -1,4 +1,4 @@
-// LINT_TAG 74EDB23C2883614218B30808F2E2B5756039BF428D8646FBF37684653A8C7514
+// LINT_TAG A8EB56689DD64EF447C7C66FE8FB4BA4A715474E4C17ED3609D1778E1A3D9DA
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -69,7 +69,6 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                 }
             }
         }
-
     }
 
     getMemo() {
@@ -92,7 +91,6 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                 }
             });
         }
-
     }
 
     validateRecord() {
@@ -153,6 +151,10 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
     changeCancel() {
         this.domain.setCurrentAOC(this.domain.origAOCRecord, this.userData.businessUnit);
+        if ( this.domain.currentAOCRecord ) {
+            this.domain.currentAOCRecord.commentChanged = false;
+        }
+        this.domain.recordChanged = false;
         this.getMemo();
     }
 
@@ -171,13 +173,12 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                     self.domain.markChanged(true);
                 }
             });
-        }
+        };
         editorConfig.bindingOptions = {
-            value: 'vm.domain.currentAOCRecord.memoText'
-        }
+            "value": 'vm.domain.currentAOCRecord.memoText'
+        };
         return editorConfig;
     }
-
 }
 
 export default AuditObjectiveCommentsFormController;

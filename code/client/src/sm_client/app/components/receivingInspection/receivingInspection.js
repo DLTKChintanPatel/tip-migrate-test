@@ -1,4 +1,4 @@
-// LINT_TAG 2EAA3E26A3B66F1A2F013FCFC9C943F2DA6095B36D6A7EACBC2795D4DB43BB4
+// LINT_TAG 336DA79BE78A735A7214223B6A1B88BF9926E60FAE755439E487589003A48DA5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -39,6 +39,7 @@ import customerFindForm from '../common/customerFindForm/customerFindForm';
 import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import partFamilyFindForm from '../common/partFamilyFindForm/partFamilyFindForm';
 import DataSegmentFindForm from './../common/dataSegmentFindForm/dataSegmentFindForm';
+import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import RIInventoryMaster from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster';
 import queryBuilder from './../common/queryBuilder/queryBuilder';
 
@@ -72,6 +73,7 @@ let receivingInspection = angular.module('app.receivinginspection', [
     SourceCreate.name,
     InspectionLevelToLotQty.name,
     DataSegmentFindForm.name,
+    OperationFindForm.name,
     RIInventoryMaster.name,
     queryBuilder.name,
     RIAssociatedSubTierSuppliersListing.name,
@@ -81,12 +83,12 @@ let receivingInspection = angular.module('app.receivinginspection', [
 
         $stateProvider
             .state('app.receivinginspection', {
-                abstract: true,
-                url: '/receivinginspection',
-                template: '<receivinginspection></receivinginspection>'
+                "abstract": true,
+                "url":      '/receivinginspection',
+                "template": '<receivinginspection></receivinginspection>'
             });
     })
-.directive('receivinginspection', receivingInspectionComponent)
-.factory('receivingInspectionDomain', receivingInspectionDomain.factory)
-.factory('receivingInspectionService', receivingInspectionService.factory)
+    .directive('receivinginspection', receivingInspectionComponent)
+    .factory('receivingInspectionDomain', receivingInspectionDomain.factory)
+    .factory('receivingInspectionService', receivingInspectionService.factory);
 export default receivingInspection;

@@ -1,4 +1,4 @@
-// LINT_TAG 30CE0B2BA71385FFDDAFA4A1AB68413016D65CEDE19D33083E65BEBFD8025232
+// LINT_TAG E18132A1D73D85B8166A61EE5BD43802183ADA0F8C06F308D6322A144CE539E3
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -15,7 +15,6 @@ class InProcessInspectionModuleController {
     }
 
     processDataFromResponse(data) {
-
         data.ipPwadmin.modSpecificHlp = data.ipPwadmin.modSpecificHlp == 'T' ? true : false;
         data.ipPwadmin.modSpecificMotd = data.ipPwadmin.modSpecificMotd == 'T' ? true : false;
         data.ipPwadmin.editClosedInsp = data.ipPwadmin.editClosedInsp == 'T' ? true : false;
@@ -35,12 +34,13 @@ class InProcessInspectionModuleController {
         data.ipPwadmin.allowEditClsInspCrit = data.ipPwadmin.allowEditClsInspCrit == 'T' ? true : false;
         data.ipPwadmin.allowConfigCreate = data.ipPwadmin.allowConfigCreate == 'T' ? true : false;
         data.ipPwadmin.allowInspectReverse = data.ipPwadmin.allowInspectReverse == 'T' ? true : false;
+        data.ipPwadmin.allowIpCriteriaImport = data.ipPwadmin.allowIpCriteriaImport == 'T' ? true : false;
+        data.ipPwadmin.allowIpResultsImport = data.ipPwadmin.allowIpResultsImport == 'T' ? true : false;
 
         return data;
     }
 
     processRequestForSave(inProcessInspection) {
-
         inProcessInspection.modSpecificHlp = inProcessInspection.modSpecificHlp == true ? 'T' : 'F';
         inProcessInspection.modSpecificMotd = inProcessInspection.modSpecificMotd == true ? 'T' : 'F';
         inProcessInspection.editClosedInsp = inProcessInspection.editClosedInsp == true ? 'T' : 'F';
@@ -60,6 +60,8 @@ class InProcessInspectionModuleController {
         inProcessInspection.allowEditClsInspCrit = inProcessInspection.allowEditClsInspCrit == true ? 'T' : 'F';
         inProcessInspection.allowConfigCreate = inProcessInspection.allowConfigCreate == true ? 'T' : 'F';
         inProcessInspection.allowInspectReverse = inProcessInspection.allowInspectReverse == true ? 'T' : 'F';
+        inProcessInspection.allowIpCriteriaImport = inProcessInspection.allowIpCriteriaImport == true ? 'T' : 'F';
+        inProcessInspection.allowIpResultsImport = inProcessInspection.allowIpResultsImport == true ? 'T' : 'F';
         if (!inProcessInspection.securityGroup) inProcessInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!inProcessInspection.businessUnit) inProcessInspection.businessUnit = this.userData.businessUnit;
         return inProcessInspection;
@@ -68,11 +70,10 @@ class InProcessInspectionModuleController {
     initializeData() {
         this.inProcessInspection = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
-
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
@@ -89,9 +90,8 @@ class InProcessInspectionModuleController {
     performUpdate() {
         let requestinProcessInspection = this.processRequestForSave(lodash.cloneDeep(this.inProcessInspection));
         let params = {
-            ipPwadmin: requestinProcessInspection
-        }
-
+            "ipPwadmin": requestinProcessInspection
+        };
 
         this.dataService.saveOrUpdateInProcessInspectionModule(params).then(result => {
             let data = result.data;

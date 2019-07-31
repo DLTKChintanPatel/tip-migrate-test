@@ -1,4 +1,4 @@
-// LINT_TAG 1AA7BE7DE2B7913C555EB8D9455AB274DFD55327497C51AE35082788B359B7F2
+// LINT_TAG D6CE908FCC33BA0230CF7AE80295838EA955F038017A2B362C0A727C2AE2EA33
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,6 +21,6 @@ let assetStatusFindFormModule = angular.module('assetstatusfindform', [
     'attachmentBar',
     'documentBar',
 ])
-.directive('tipassetstatusfindform', assetStatusFindFormComponent);
+    .directive('tipassetstatusfindform', assetStatusFindFormComponent);
 
 export default assetStatusFindFormModule;

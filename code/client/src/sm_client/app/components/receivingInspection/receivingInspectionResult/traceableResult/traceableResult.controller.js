@@ -1,4 +1,4 @@
-// LINT_TAG 56C84CDF96B8D99DB03B06E96ECC2F1E4F4410BF3B0E6020759CFF2AD83403A3
+// LINT_TAG 321092927D4FD2487D3C7CD821B54237205FD94318F55EE6DF504B3C4187789C
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -12,10 +12,11 @@ import {
 } from '../../../grid/grid.controller';
 import { openRITraceabilityModal } from '../../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 
 class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService)
+        super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -25,16 +26,21 @@ class TraceableResultController extends RIResultController {
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.Timeout = $timeout;
-        
+        this.canCreateConfig = true;
+
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RITraceableResultGenericName = this.enums.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         this.RITraceableResultGridConfig = this.getListGridConfig(this);
 
         this.riFaiCompleteGridContainer = this.enums.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER;
-        
+
         this.traceGridContainer = this.enums.RI_FAI_COMP_TRACE_GRID_CONTAINER;
         this.assignGridContainer = this.enums.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
-        
+
+        this.getSnSetup(); // Added from IP Inspect Result
+        this.getPwadmin(); // Added from IP Inspect Result
+        this.initGrids(); // Added from IP Inspect Result
+
         let self = this;
         this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
@@ -53,12 +59,12 @@ class TraceableResultController extends RIResultController {
     }
 
     loadGridData(self) {
-        if(!self) self = this;
+        if (!self) self = this;
         self.domain.RITraceableResultData = self.domain.modifiedRiIdentRec ? self.domain.modifiedRiIdentRec.transactList : [];
         self.domain.RITraceableResultData = self.domain.RITraceableResultData ? self.domain.RITraceableResultData : [];
         self.mapSource = new DevExpress.data.DataSource({
-            store: self.domain.RITraceableResultData,
-            paginate: false
+            "store":    self.domain.RITraceableResultData,
+            "paginate": false
         });
         // self.setQtyColumn(self, 1);
         self.Timeout(() => {
@@ -72,11 +78,13 @@ class TraceableResultController extends RIResultController {
 
     setQtyColumn(self, loop) {
         let dataGrid = getGridInstance(self.RITraceableResultGridContainer);
-        if (!dataGrid && loop < 40){
-            this.Timeout(() => { this.setQtyColumn(self, ++loop);}, 100);
-        } else{
+        if (!dataGrid && loop < 40) {
+            this.Timeout(() => {
+                this.setQtyColumn(self, ++loop);
+            }, 100);
+        } else {
             $log.info("dataGrid: ", dataGrid);
-            if(dataGrid){ 
+            if (dataGrid) {
                 if (self.domain.currentSelectedRI && self.domain.currentSelectedRI.isSerialized == 'T') {
                     dataGrid.columnOption("qtySn", "visible", "false");
                     $log.info("qtySn visible to false");
@@ -84,7 +92,9 @@ class TraceableResultController extends RIResultController {
                     dataGrid.columnOption("qtySn", "visible", "true");
                     $log.info("qtySn visible to true");
                 }
-                this.Timeout(() => { dataGrid.repaint(); }, 0);
+                this.Timeout(() => {
+                    dataGrid.repaint();
+                }, 0);
             }
         }
     }
@@ -144,21 +154,24 @@ class TraceableResultController extends RIResultController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.repaintChangesOnly = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 300;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.RITraceableResultGridContainer);
-            
+
             if (this.domain.RITraceableResultData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -170,7 +183,7 @@ class TraceableResultController extends RIResultController {
                     e.component.selectRowsByIndexes(0);
                     self.receivingInspectionTraceableResultRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.receivingInspectionTraceableResultRowData) {
-                        this.domain.currentRITraceableResultRecord = self.receivingInspectionTraceableResultRowData
+                        this.domain.currentRITraceableResultRecord = self.receivingInspectionTraceableResultRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -197,12 +210,15 @@ class TraceableResultController extends RIResultController {
                 }
             }
         };
+        gridConfig.onSelectionChanged = ( selectedRows ) => {
+            self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.RITraceableResultGridContainer, self.RITraceableResultGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-            this.domain.currentRITraceableResultRecord = e.data
+            this.domain.currentRITraceableResultRecord = e.data;
             this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
             this.changeSelectedRow();
         };
@@ -232,160 +248,169 @@ class TraceableResultController extends RIResultController {
     }
 
     getUILayoutView() {
-        return [this.criticalView, this.quantityView];
+        return [ this.criticalView, this.quantityView ];
     }
 
     defaultUiFields() {
         this.quantityView = [
             {
-                "id": "qtyOpen",
-                "elementType": "number",
+                "id":             "qtyOpen",
+                "elementType":    "number",
                 "displayLabelID": "OPEN",
-                "isVisible": true,
-                "isReadOnly": true,
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "qtyOpen",
+                "bindValue":      "qtyOpen",
             },
             {
-                "id": "qtyAccepted",
-                "elementType": "number",
+                "id":             "qtyAccepted",
+                "elementType":    "number",
                 "displayLabelID": "ACCEPTED",
-                "isVisible": true,
-                "isReadOnly": true,
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "qtyAccepted",
+                "bindValue":      "qtyAccepted",
             },
             {
-                "id": "qtyRejected",
-                "elementType": "number",
+                "id":             "qtyRejected",
+                "elementType":    "number",
                 "displayLabelID": "RTV",
-                "isVisible": true,
-                "isReadOnly": true,
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "qtyRejected",
+                "bindValue":      "qtyRejected",
             },
             {
-                "id": "qtyMrb",
-                "elementType": "number",
+                "id":             "qtyMrb",
+                "elementType":    "number",
                 "displayLabelID": "NCR",
-                "isVisible": true,
-                "isReadOnly": true,
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "qtyMrb",
+                "bindValue":      "qtyMrb",
             },
             {
-                "id": "qtyScrap",
-                "elementType": "number",
+                "id":             "qtyScrap",
+                "elementType":    "number",
                 "displayLabelID": "SCRAPPED",
-                "isVisible": true,
-                "isReadOnly": true,
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "qtyScrap",
+                "bindValue":      "qtyScrap",
             },
             {
-                "id": "qtyDestroyed",
-                "elementType": "number",
+                "id":             "qtyDestroyed",
+                "elementType":    "number",
                 "displayLabelID": "DESTROYED_IN_TEST",
-                "isVisible": true,
-                "isReadOnly": true,
+                "isVisible":      true,
+                "isReadOnly":     true,
                 "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "qtyDestroyed",
+                "bindValue":      "qtyDestroyed",
             },
         ];
-        this.criticalView = [{
-                "id": "additionalChanges",
-                "elementType": "input",
-                "displayLabelID": "ADDITIONAL_CHANGES",
-                "isVisible": true,
-                "isReadOnly": this.fieldReadOnly,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "additionalChanges",
-                "ngChangeEventName": "valueChanged",
-            }, {
-                "id": "country",
-                "elementType": "input",
-                "displayLabelID": "COUNTRY_OF_ORIGIN",
-                "isVisible": true,
-                "isReadOnly": this.fieldReadOnly,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "country",
-                "ngChangeEventName": "valueChanged",
-            }, {
-                "id": "countryOfMelt",
-                "elementType": "input",
-                "displayLabelID": "COUNTRY_OF_MELT",
-                "isVisible": true,
-                "isReadOnly": this.fieldReadOnly,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "countryOfMelt",
-                "ngChangeEventName": "valueChanged",
-            },
-            {
-                "id": "dateCompleted",
-                "elementType": "input",
-                "displayLabelID": "DATE_INSP_COMPLETE",
-                "isVisible": true,
-                "isReadOnly": true,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "dateCompleted",
-                "ngChangeEventName": "valueChanged",
-            },
-            {
-                "id": "inspBy",
-                "elementType": "input",
-                "displayLabelID": "INSPECTED_BY",
-                "isVisible": true,
-                "isReadOnly": true,
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "inspBy",
-                "isDrilldown": true,
-                "drilldownClickEventName": "drilldownInspectedBy",
-                "ngChangeEventName": "valueChanged",
-            }, {
-                "id": "dateInsp",
-                "elementType": "date",
-                "displayLabelID": "DATE_INSP_STARTED",
-                "isVisible": true,
-                "isReadOnly": this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
-                "dataSourceName": "domain.modifiedRiIdentRec.riRecord",
-                "bindValue": "dateInsp",
-                "ngChangeEventName": "valueChanged",
-            },
+        this.criticalView = [ {
+            "id":                "additionalChanges",
+            "elementType":       "input",
+            "displayLabelID":    "ADDITIONAL_CHANGES",
+            "isVisible":         true,
+            "isReadOnly":        this.fieldReadOnly,
+            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":         "additionalChanges",
+            "ngChangeEventName": "valueChanged",
+        }, {
+            "id":                "country",
+            "elementType":       "input",
+            "displayLabelID":    "COUNTRY_OF_ORIGIN",
+            "isVisible":         true,
+            "isReadOnly":        this.fieldReadOnly,
+            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":         "country",
+            "ngChangeEventName": "valueChanged",
+        }, {
+            "id":                "countryOfMelt",
+            "elementType":       "input",
+            "displayLabelID":    "COUNTRY_OF_MELT",
+            "isVisible":         true,
+            "isReadOnly":        this.fieldReadOnly,
+            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":         "countryOfMelt",
+            "ngChangeEventName": "valueChanged",
+        },
+        {
+            "id":                "dateCompleted",
+            "elementType":       "input",
+            "displayLabelID":    "DATE_INSP_COMPLETE",
+            "isVisible":         true,
+            "isReadOnly":        true,
+            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":         "dateCompleted",
+            "ngChangeEventName": "valueChanged",
+        },
+        {
+            "id":                      "inspBy",
+            "elementType":             "input",
+            "displayLabelID":          "INSPECTED_BY",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":               "inspBy",
+            "isDrilldown":             true,
+            "drilldownClickEventName": "drilldownInspectedBy",
+            "ngChangeEventName":       "valueChanged",
+        }, {
+            "id":                "dateInsp",
+            "elementType":       "date",
+            "displayLabelID":    "DATE_INSP_STARTED",
+            "isVisible":         true,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
+            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "bindValue":         "dateInsp",
+            "ngChangeEventName": "valueChanged",
+        },
         ];
+    }
+
+    singleOpAllowed () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        return dataGrid ? dataGrid.getSelectedRowsData().length == 1 : true;
     }
 
     openTraceable() {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].qtySn;
-        this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
-        this.Timeout(() => {
-            selectedRows[0].action = 'O';
-            dataGrid.selectRows(selectedRows[0], false);
-        },0);
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
-        this.domain.setFlagChange(true);
-        dataGrid.repaint();
+        if (selectedRows.length == 1) {
+            let qty = selectedRows[0].qtySn;
+            this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
+            this.Timeout(() => {
+                selectedRows[0].action = 'O';
+                dataGrid.selectRows(selectedRows[0], false);
+            }, 0);
+            this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
+            this.domain.setFlagChange(true);
+            dataGrid.repaint();
+        }
     }
 
     actionOnTraceable(action, varName) {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        let qty = selectedRows[0].qtySn;
-        this.Timeout(() => {
-            selectedRows[0].action = action;
-            dataGrid.selectRows(selectedRows[0], false);
-        },0);
-        this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
-        dataGrid.repaint();
-        this.domain.setFlagChange(true);
+        if (selectedRows.length == 1) {
+            let qty = selectedRows[0].qtySn;
+            this.Timeout(() => {
+                selectedRows[0].action = action;
+                dataGrid.selectRows(selectedRows[0], false);
+            }, 0);
+            this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
+            this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
+            dataGrid.repaint();
+            this.domain.setFlagChange(true);
+        }
     }
 
     getMrbSerials () {
         let serials = [];
-        for(let serial of this.domain.RITraceableResultData) {
-            if(serial.action == 'N' && !serial.riNcsn) {
+        for (let serial of this.domain.RITraceableResultData) {
+            if (serial.action == 'N' && !serial.riNcsn) {
                 serials.push(serial);
             }
         }
@@ -393,7 +418,7 @@ class TraceableResultController extends RIResultController {
     }
 
     decrementQtyBasedOnAction(action, qty) {
-        switch(action) {
+        switch (action) {
             case 'A':
                 this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= qty;
                 break;
@@ -450,11 +475,11 @@ class TraceableResultController extends RIResultController {
             trace.serialNum = trace.beginningSn;
             let flag = true;
             this.assignGridData.forEach(assign => {
-                if(trace.serialNum == assign.serialNum) {
+                if (trace.serialNum == assign.serialNum) {
                     flag = false;
                 }
             });
-            if(flag) {
+            if (flag) {
                 this.traceGridData.push(angular.copy(trace));
             }
         });
@@ -505,20 +530,20 @@ class TraceableResultController extends RIResultController {
     moveTraceToAssign() {
         let traceDataGrid = getGridInstance(this.traceGridContainer);
         let traceData = traceDataGrid.getSelectedRowsData()[0];
-        if(!traceData) return;
+        if (!traceData) return;
         let index = this.traceGridData.indexOf(traceData);
-        if(index != -1) {
-            this.traceGridData.splice(index,1);
+        if (index != -1) {
+            this.traceGridData.splice(index, 1);
             this.assignGridData.push(traceData);
         }
     }
-    
+
     moveAssignToTrace() {
         let assignedDataGrid = getGridInstance(this.assignGridContainer);
         let assignedData = assignedDataGrid.getSelectedRowsData()[0];
         if (!assignedData) return;
         let index = this.assignGridData.indexOf(assignedData);
-        if(index != -1) {
+        if (index != -1) {
             this.assignGridData.splice(index, 1);
             this.traceGridData.push(assignedData);
         }
@@ -532,7 +557,7 @@ class TraceableResultController extends RIResultController {
         this.domain.modifiedRiIdentRec.riRecord.qtyAccepted += this.domain.modifiedRiIdentRec.riRecord.qtyOpen;
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen = 0;
         this.domain.modifiedRiIdentRec.transactList.forEach(row => {
-            if(row.action == 'O') {
+            if (row.action == 'O') {
                 row.action = 'A';
             }
         });
@@ -561,13 +586,512 @@ class TraceableResultController extends RIResultController {
     }
 
     viewAuditTrail() {
-        if(this.domain.modifiedRiIdentRec.riRecord) {
+        if (this.domain.modifiedRiIdentRec.riRecord) {
             let params = {
-                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-                receiverNum: this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
+                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
             openRiAuditTrailModal(params);
+        }
+    }
+
+    // BEGIN CODE COPIED FROM IP INSPECTION RESULT
+
+    //get SN PwAdmin Data
+    getPwadmin () {
+        let self = this;
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSnPwAdmin( params )
+            .then( data => {
+                $log.info( 'getSnPwAdmin: ', data.data );
+                if ( data.data.message ) {
+                    self.warningMessage = data.data.message;
+                    angular.element( "#warningMess" ).modal( "show" );
+                } else {
+                    self.snPwadmin = data.data.snPwadmin;
+                }
+            } );
+    }
+
+    initGrids () {
+        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
+    }
+
+    getBomPartRevisionGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.traceableResultService.getBomPartRevListColumns( lang, this.$scope, this.$compile );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.BOMPartRevRowSelectedData = e.component.getSelectedRowsData( 0 )[0];
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.BOMPartRevRowSelectedData = e.data;
+            if ( this.multipleTCBom ) {
+                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            }
+        };
+        return gridConfig;
+    }
+
+    canCreateConfiguration ( selectedRows ) {
+        let canUpdate = false;
+        let canCreate = false;
+        if ( selectedRows.length > 1 ) {
+            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+        } else if ( selectedRows.length == 1 ) {
+            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.riPwAdmin.allowConfigUpdate === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
+        }
+        return canCreate || canUpdate;
+    }
+
+    hasAllSerialsWithoutConfiguration ( selectedRows ) {
+        let createConfig = true;
+        for ( let i = 0; i < selectedRows.length && createConfig; i++ ) {
+            createConfig = selectedRows[i].configCreated === 'T' ? false : true;
+        }
+        if ( createConfig && selectedRows.length == 0 ) {
+            createConfig = false;
+        }
+        return createConfig;
+    }
+
+    isConfigurationRequired () {
+        if ( this.domain.riPwAdmin.allowConfigCreate === 'T' ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    navigateToTc ( selectedRow ) {
+        let params = {
+            "serialNum":  selectedRow.beginningSn,
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "snSetup":    this.snSetup,
+            "snPwadmin":  this.snPwadmin
+        };
+        // if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+        // } else {
+        this.$state.go( 'app.traceableconfiguration.tcdetail', params );
+        // }
+    }
+
+    clickConfiguration () {
+        let dataGrid = getGridInstance( this.RITraceableResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows.length > 1 ) {
+            this.createTc();
+        } else if ( selectedRows.length == 1 ) {
+            if ( selectedRows[0].configCreated === 'T' ) {
+                this.navigateToTc( selectedRows[0] );
+            } else {
+                this.createTc();
+            }
+        }
+    }
+
+    createTc () {
+        this.tccTopView = this.traceableResultService.getTccTop();
+        this.tccMiddleView = this.traceableResultService.getTccMiddle(this.snSetup.activateTraceItemConfig != 'T');
+        this.tccBottomView = this.traceableResultService.getTccBottom();
+        let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+        let dataGrid = getGridInstance( this.RITraceableResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.initCreateConfig( selectedRows );
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'show' );
+    }
+
+    assignViewDataSourcesTc ( tccTopView, tccMiddleView, tccBottomView ) {
+        this.assignUILayoutDataSources( tccTopView );
+        this.assignUILayoutDataSources( tccMiddleView );
+        this.assignUILayoutDataSources( tccBottomView );
+    }
+
+    initCreateConfig ( selectedRows ) {
+        //check for Part Revision
+        this.createConfigRowsData = selectedRows;
+        this.startCreateConfig();
+    }
+
+    startCreateConfig () {
+        this.tccData = {};
+        let selectedRows = this.createConfigRowsData;
+        this.tccData.workOrder =  this.domain.modifiedRiIdentRec.riRecord.workOrder ? this.domain.modifiedRiIdentRec.riRecord.workOrder : 'N/A';
+        this.tccData.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
+        this.tccData.partRevision = this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
+        this.tccData.serialNumberList = [];
+        //When only one row is selected
+        if ( selectedRows.length == 1 && selectedRows[0].beginningSn ) {
+            this.tccData.serialNumber = selectedRows[0].beginningSn;
+            this.tccData.serialNumberList.push( this.tccData.serialNumber );
+            this.lookUpUIElementById.tccSerialNumber.isVisible = true;
+            this.tccData.quantity = selectedRows[0].qtySn;
+        } else if ( selectedRows ) {
+            this.tccData.serialNumber = "";
+            for ( let key in selectedRows ) {
+                if ( selectedRows[key].beginningSn ) {
+                    this.tccData.serialNumberList.push( selectedRows[key].beginningSn );
+                }
+                this.tccData.quantity = selectedRows[key].qtySn ? selectedRows[key].qtySn : 1;
+            }
+        }
+        this.tccData.lotCode = '';
+        this.tccData.serialListToSkipValidation = [];
+        this.tccData.dateCode = '';
+        this.tccData.heatCode = '';
+        this.tccData.traceCode = '';
+        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
+        this.tccData.receiverNum = this.domain.modifiedRiIdentRec.riRecord.receiverNum;
+        if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
+            //TODO enable this in future sprint as per req WR-III-35482-0107.15
+        } else {
+            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+        }
+        this.tccData.useTraceBom = 'T';
+        this.tccData.usePickList = 'F';
+        this.tccData.ulComments = '';
+        let promise1 = this.getUserPreference();
+        let self = this;
+        this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        Promise.all( [ promise1 ] ).then( data => {
+            if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
+                angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
+                self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+            } else if ( self.enableDefaultOperationCodeForNewTC ) {
+                self.useDefaultOpCode( true );
+            } else if ( !self.enableDefaultOperationCodeForNewTC ) {
+                self.useDefaultOpCode( false );
+            }
+        } );
+    }
+
+    retrivePartRev () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "workOrder":    this.domain.modifiedRiIdentRec.riRecord.workOrder,
+            "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision
+        };
+        return this.traceableResultService.getConfigurationPartRev( params ).then( data =>{
+            this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
+            if ( data.message ) {
+                if ( data.message == "NO_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1%", this.configurationPartRev );
+                    angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
+                    this.snBOMUpperList = data.snBOMUpperList;
+                    this.multipleTCBom = true;
+                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                } else {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
+            } else {
+                this.createTCConfig();
+            }
+        } );
+    }
+
+    noTcBomModalResponseYes () {
+        this.onlyCreateSNUpper = true;
+        this.createTCConfig();
+    }
+
+    noTcBomWarningResponse () {
+        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'hide' );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    singleTcBomWarningResponse () {
+        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'hide' );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    singleTcBomModalResponseYes () {
+        this.createTCConfig();
+    }
+
+    getUserPreference () {
+        let params = {
+            "loginId": this.userData.loginId,
+        };
+        return this.dataService.getUserPref( params ).then( result =>{
+            if ( result.data.ldata ) {
+                let userPrefdata = JSON.parse( result.data.ldata );
+                this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
+                this.defaultOperationCode = userPrefdata.defaultOperationCode;
+                this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
+            } else {
+                this.enableDefaultOperationCodeForNewTC = false;
+                this.defaultOperationCode = '';
+                this.promptWhenSNAssignTCCreateIsInited = false;
+            }
+        } );
+    }
+
+    useTraceableBOM ( confirmUse ) {
+        if ( !confirmUse ) {
+            this.tccData.useTraceBom = "F";
+        } else {
+            this.tccData.useTraceBom = "T";
+        }
+        angular.element( '#warningMessYesNoUseTraceableBom' ).modal( 'hide' );
+        this.createConfig( true );
+    }
+
+    useDefaultOpCode ( confirmUse ) {
+        if ( !confirmUse ) {
+            this.tccData.operationCode = this.snSetup.defaultOpcodeConfig;
+        } else {
+            this.tccData.operationCode = this.defaultOperationCode;
+        }
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'hide' );
+    }
+
+    createTCConfig () {
+        // if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
+        //     let params = {
+        //         "workOrder":    this.tccData.workOrder,
+        //         "businessUnit": this.userData.businessUnit,
+        //         "partNumber":   this.tccData.partNumber
+        //     };
+        //     this.traceableResultService.getTraceableBOMUpper( params ).then ( ( data ) => {
+        //         if ( data.message ) {
+        //             this.warningMessage = data.message;
+        //             angular.element( '#warningMess' ).modal( 'show' );
+        //         } else {
+        //             if ( data.snBOMUpperList.length > 0 ) {
+        //                 this.snBOMUpperList = data.snBOMUpperList;
+        //                 this.bomPartRevExits = true;
+        //                 angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+        //             } else {
+        //                 this.createConfig();
+        //             }
+        //         }
+        //     } );
+        // } else {
+        this.createConfig();
+        // }
+    }
+
+    createConfig ( useTraceableBomConfirmed ) {
+        $log.info( "createConfig" );
+        //Ask user to use traceable config BOM
+        if ( !useTraceableBomConfirmed ) {
+            if ( this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T' ) {
+                angular.element( '#warningMessYesNoUseTraceableBom' ).modal( 'show' );
+                this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
+                return;
+            }
+        }
+        let self = this;
+        let params = angular.copy( this.tccData );
+        if ( this.bomPartRevExits ) {
+            params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
+            this.bomPartRevExits = false;
+        } else {
+            params.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        }
+        params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
+        params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
+        params.onlyCreateSNUpper = this.onlyCreateSNUpper ? this.onlyCreateSNUpper : false;
+        params.loginId = this.userData.loginId;
+        params.businessUnit = this.userData.businessUnit;
+        this.traceableResultService.createTc( params ).then ( ( data ) => {
+            self.failedSerialList = [];
+            if ( data.message ) {
+                if ( data.message == "INVALID_OPERATION_CODE" ) {
+                    if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
+                        self.validationWarningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+                        self.tccData.operationCode = "";
+                        self.operationCodeField = true;
+                        angular.element( '#validationWarningMess' ).modal( 'show' );
+                    }
+                    if ( self.snSetup.operationValidate === 'L' ) {
+                        self.validationWarningMessage = self.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                        self.operationCodeField = true;
+                        angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
+                    }
+                } else if ( data.message == "NO_TRACEABLE_BOM_FOR_PN" ) {
+                    self.validationWarningMessage = self.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    self.NO_TRACEABLE_BOM_FOR_PN = true;
+                    angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "INVALID_SERIAL_NUM" ) {
+                    self.failedSerialList = data.invalidSerialList;
+                    let serial = null;
+                    if ( self.failedSerialList.length > 0 ) {
+                        serial = self.failedSerialList[0]; //Always display error for first failed serial in list
+                    }
+                    if ( self.snSetup.cnfgUSnValidate === 'V' ) {
+                        self.validationWarningMessage = self.vari[0].PREVENT_INVALID_SERIAL_NUM;
+                        self.serialNumberValidationFailed = true;
+                        self.validationWarningMessage = self.validationWarningMessage.replace( "%1%", self.tccData.partNumber );
+                        self.validationWarningMessage = self.validationWarningMessage.replace( "%2%", serial );
+                        angular.element( '#validationWarningMess' ).modal( 'show' );
+                    }
+                    if ( self.snSetup.cnfgUSnValidate === 'L' ) {
+                        self.validationWarningMessage = self.vari[0].WARN_INVALID_SERIAL_NUM;
+                        self.serialNumberValidationFailed = true;
+                        self.validationWarningMessage = self.validationWarningMessage.replace( "%1%", self.tccData.partNumber );
+                        self.validationWarningMessage = self.validationWarningMessage.replace( "%2%", serial );
+                        angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
+                    }
+                } else if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.warningMessage = data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
+            } else {
+                // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                for ( let responseRows in data.receiverSerialNumberList ) {
+                    for ( let rows in self.domain.RITraceableResultData ) {
+                        if ( self.domain.RITraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn ) {
+                            self.domain.RITraceableResultData[rows].configCreated = data.receiverSerialNumberList[responseRows].configCreated;
+                        }
+                    }
+                }
+            }
+        } );
+    }
+
+    cancelPartRevSelect () {
+        angular.element( '#bomPartRevisionModal' ).modal( 'hide' );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    partRevFromModal () {
+        this.createConfig(true);
+    }
+
+    warningResponse () {
+        if ( this.operationCodeField ) {
+            if ( this.snSetup.operationValidate === 'L' ) {
+                angular.element( '#validationWarningMessYesNo' ).on( 'hidden.bs.modal', ( e ) => {
+                    $( '#operationCode' ).focus();
+                } );
+            } else {
+                angular.element( '#validationWarningMess' ).on( 'hidden.bs.modal', ( e ) => {
+                    $( '#operationCode' ).focus();
+                } );
+            }
+            this.tccData.operationCode = "";
+            this.skipOperationCodeValidation = false;
+            this.operationCodeField = false;
+        }
+        if ( this.serialNumberValidationFailed ) {
+            //Auto select first row with invalid serial number
+            let dataGrid = getGridInstance( this.RITraceableResultGridContainer );
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if ( this.failedSerialList.length > 0 ) {
+                for ( let i = 0; i < selectedRows.length ; i++ ) {
+                    if ( selectedRows[i].beginningSn == this.failedSerialList[0] ) {
+                        dataGrid.selectRows( selectedRows[i], false );
+                    }
+                }
+            }
+            this.skipSerialNUmberValidation = false;
+            this.serialNumberValidationFailed = false;
+        }
+        if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
+            angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = false;
+        }
+    }
+
+    modalResponseYes () {
+        if ( this.operationCodeField ) {
+            angular.element( '#validationWarningMessYesNo' ).on( 'hidden.bs.modal', ( e ) => {
+                $( '#operationCode' ).blur();
+            } );
+            this.skipOperationCodeValidation = true;
+            this.operationCodeField = false;
+        }
+        if ( this.serialNumberValidationFailed ) {
+            if ( this.failedSerialList.length > 0 ) {
+                this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
+            }
+            this.tccData.skipSerialNUmberValidation = true;
+            this.serialNumberValidationFailed = false;
+        }
+        if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
+            angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = true;
+        }
+    }
+
+    getSnSetup () {
+        let self = this;
+        return this.dataService.getSnSetup().then( data => {
+            $log.info( 'getSnSetup: ', data );
+            let message = data.data.message;
+            if ( message ) {
+                self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.snSetup = data.data.snSetup;
+            }
+        } );
+    }
+
+    openOperationFind () {
+        let opFindParams = {};
+        opFindParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
+        angular.element( '#OperationFind' ).modal( 'show' );
+        openOperationFindForm ( this, opFindParams );
+    }
+
+    selectOperationFind ( selectedRow ) {
+        angular.element( '#OperationFind' ).modal( 'hide' );
+        if ( selectedRow ) {
+            this.tccData.operationCode = selectedRow[0].operationCode;
         }
     }
 }

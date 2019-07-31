@@ -1,4 +1,4 @@
-// LINT_TAG 62A281A6726A11459AF05C5BEDF454A8C0821F90CD9581260A0E0C8EB1F825D3
+// LINT_TAG A8DD535686170E3BD11A4B8054FF457318EDEFFE626EC309A50F1AE2904B8F90
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -184,10 +184,9 @@ class DataSegmentDetailController extends DataSegmentController {
             //Convert String to JSON object
             if (this.segmentRecord.attributes) {
                 let lData = JSON.parse(this.segmentRecord.attributes);
-                if(this.selectedElementType.id == 'timeLapseEvent'){
+                if (this.selectedElementType.id == 'timeLapseEvent') {
                     this.loadTimeLapseGridData(lData);
-                }
-                else{
+                } else {
                     for (var key in lData) {
                         this.segmentRecord[key] = lData[key];
                     }
@@ -262,6 +261,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.dataCaptureLevel = "O";
         this.screenIsViewOnly = false;
         this.newRecord = true;
+        this.dataModified();
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInsertEditing = false;
@@ -398,7 +398,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     if (data.element) {
                         this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
                         this.segmentRecord.dateModified = data.element.dateModified;
-                        this.segmentRecord.dateModified = data.element.dateModified;
+                        this.segmentRecord.elementId = data.element.elementId;
                         this.segmentRecord.whoModified = data.element.whoModified;
                         this.segmentRecord.revision = data.element.revision;
                         this.segmentRecord.spcCritSn = data.element.spcCritSn;
@@ -418,7 +418,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     }
                 }
             });
-        } else if(this.selectedElementType.id == 'timeLapseEvent'){
+        } else if (this.selectedElementType.id == 'timeLapseEvent') {
             this.saveTimeLapseGridChanges().done(() => {
                 this.insertTimeLapseRecord();
             });
@@ -575,6 +575,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     // changing elementType from datetime to datetimewithstamp
                     // to enable stamp functionality in tipqaui
                     this.segmentRecord.elementType = data.element.elementType == 'datetime' ? 'datetimewithstamp' : data.element.elementType;
+                    this.segmentRecord.elementId = data.element.elementId;
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
@@ -607,7 +608,7 @@ class DataSegmentDetailController extends DataSegmentController {
         });
     }
 
-    insertTimeLapseRecord(){
+    insertTimeLapseRecord() {
         let newElement = {};
         newElement.moduleName = "SN";
         newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
@@ -633,7 +634,7 @@ class DataSegmentDetailController extends DataSegmentController {
         // insert grid rows as attribute-- start
         let customAttributes = [];
 
-        if(!validateGridData(this)){
+        if (!validateGridData(this)) {
             return;
         }
 
@@ -691,20 +692,18 @@ class DataSegmentDetailController extends DataSegmentController {
             }
         });
 
-        function validateGridData(self){
+        function validateGridData(self) {
             var firstRow = self.timeLapseEventListData.find(r => r.id == 0);
             var element = self.timeLapseRowLookUp.find(r => r.guiElementsPk == firstRow.elementsPk);
             if (!firstRow || element.elementType != 'datetime') {
                 self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
                 angular.element('#warningModal').modal('show');
                 return false;
-            }
-            else if (self.timeLapseEventListData.length <= 1) {
+            } else if (self.timeLapseEventListData.length <= 1) {
                 self.warningMessage = self.vari[0].AT_LEAST_ONE_TIME_DURATION;
                 angular.element('#warningModal').modal('show');
                 return false;
-            }
-            else{
+            } else {
                 return true;
             }
         }
@@ -862,8 +861,7 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.onEditorPreparing =  (e) => {
             if (e.parentType === "dataRow" && e.dataField === "label") {
                 e.editorOptions.readOnly = !this.isTimeLapseNewRow;
-            }
-            else if (e.parentType === "dataRow" && e.dataField === "warnPriorToFailure") {
+            } else if (e.parentType === "dataRow" && e.dataField === "warnPriorToFailure") {
                 e.editorOptions.readOnly = e.row.data.isFirstRow || !e.row.data.maxDuration ? true : false;
                 var valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
@@ -872,8 +870,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
                 };
-            }
-            else if (e.parentType === "dataRow" && e.dataField === "warnMinutes") {
+            } else if (e.parentType === "dataRow" && e.dataField === "warnMinutes") {
                 e.editorOptions.readOnly = e.row.data.isFirstRow;
                 var valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
@@ -889,7 +886,7 @@ class DataSegmentDetailController extends DataSegmentController {
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            // hiding the command column in row mode 
+            // hiding the command column in row mode
             e.component.columnOption("command:edit", "visible", false);
             this.selectTimeLapseGridDefaultIndex(e.component);
         };
@@ -900,7 +897,7 @@ class DataSegmentDetailController extends DataSegmentController {
             }
         };
         gridConfig.onCellClick = (e) => {
-            if(e.rowIndex != this.selectedTimeLapseIndex){
+            if (e.rowIndex != this.selectedTimeLapseIndex) {
                 e.cancel = true;
                 this.saveTimeLapseGridChanges().done(() => {
                     this.selectedTimeLapseIndex = e.rowIndex;
@@ -912,44 +909,42 @@ class DataSegmentDetailController extends DataSegmentController {
         return gridConfig;
     }
 
-    saveTimeLapseGridChanges(){
+    saveTimeLapseGridChanges() {
         var deferred = $.Deferred();
-        if(this.isTimeLapseRowInsertEditing){
+        if (this.isTimeLapseRowInsertEditing) {
             var dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
             var editRow = dataGrid.getVisibleRows()[this.selectedTimeLapseIndex];
-            if(editRow.data.label){
+            if (editRow.data.label) {
                 dataGrid.saveEditData().done(() => {
                     deferred.resolve();
                 });
-            }
-            else{
+            } else {
                 this.messageDialogBoxService.show(this.vari[0].SEGMENT_NAME_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     deferred.reject();
                 });
             }
-        }
-        else{
+        } else {
             deferred.resolve();
         }
 
         return deferred.promise();
     }
 
-    selectTimeLapseGridEditingIndex(dataGrid){
+    selectTimeLapseGridEditingIndex(dataGrid) {
         var index = this.selectedTimeLapseIndex;
-        if(index > -1){
-           dataGrid.selectRowsByIndexes(index);
-           dataGrid.editRow(index);
+        if (index > -1) {
+            dataGrid.selectRowsByIndexes(index);
+            dataGrid.editRow(index);
         }
     }
 
-    selectTimeLapseGridDefaultIndex(dataGrid){
-        if(this.timeLapseEventListData.length > 0) {
+    selectTimeLapseGridDefaultIndex(dataGrid) {
+        if (this.timeLapseEventListData.length > 0) {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && !this.selectedTimeLapseIndex) {
                 $log.info("Selecting First Row");
                 this.selectedTimeLapseIndex = 0;
-            } 
+            }
             this.selectTimeLapseGridEditingIndex(dataGrid);
         }
     }
@@ -957,32 +952,31 @@ class DataSegmentDetailController extends DataSegmentController {
     addTimeLapseEvent() {
         $log.info("clickAddTimeLapseEvent");
         var self = this;
-        if(!this.isTimeLapseRowInsertEditing){
+        if (!this.isTimeLapseRowInsertEditing) {
             addNewRow();
-        }
-        else{
+        } else {
             this.saveTimeLapseGridChanges().done(() => {
                 addNewRow();
             });
         }
-        
-        function addNewRow(){
+
+        function addNewRow() {
             var newRow = {
-                label: null,
-                isFirstRow: self.isFirstTimeLapseRow,
-                warnPriorToFailure: false,
-                warnMinutes: null,
-                minDuration: null,
-                maxDuration: null, 
-                elementsPk:  null,
-                elementId: null
+                "label":              null,
+                "isFirstRow":         self.isFirstTimeLapseRow,
+                "warnPriorToFailure": false,
+                "warnMinutes":        null,
+                "minDuration":        null,
+                "maxDuration":        null,
+                "elementsPk":         null,
+                "elementId":          null
             };
 
             newRow.id = self.isFirstTimeLapseRow ? 0 : self.nextTimeLapseId++;
             self.timeLapseEventListData.push(newRow);
             self.domain.saveDataDisable = false;
             self.isTimeLapseRowInsertEditing  = true;
-            self.selectedTimeLapseIndex = self.timeLapseEventListData.length -1; 
+            self.selectedTimeLapseIndex = self.timeLapseEventListData.length - 1;
             self.isTimeLapseNewRow = true;
             self.isFirstTimeLapseRow = false;
         }
@@ -1032,23 +1026,23 @@ class DataSegmentDetailController extends DataSegmentController {
         }
     }
 
-    loadTimeLapseGridData(list){
+    loadTimeLapseGridData(list) {
         var self = this;
         var elementKeyList = list.map((item) => {
             return item.elementsPk;
         });
         var params = {
-            customElementPkList: elementKeyList,
-            businessUnit: this.userData.businessUnit
+            "customElementPkList": elementKeyList,
+            "businessUnit":        this.userData.businessUnit
         };
 
         this.dataSegmentDetailService.getTimeLapseEventCustomElements(params).then(data => {
-            if(!this.newRecord){
+            if (!this.newRecord) {
                 loadData(data.elements);
             }
         });
 
-        function loadData(elementList){
+        function loadData(elementList) {
             var gridRows = [];
             list.forEach(item => {
                 var row = {};
@@ -1068,14 +1062,14 @@ class DataSegmentDetailController extends DataSegmentController {
                         row.minDuration = attributes.minDuration;
                     }
                 }
-    
+
                 gridRows.push(row);
             });
 
             self.timeLapseEventListData = gridRows;
             self.isFirstTimeLapseRow = false;
-            if(gridRows.length > 0){
-                self.nextTimeLapseId = gridRows[gridRows.length-1].id + 1;
+            if (gridRows.length > 0) {
+                self.nextTimeLapseId = gridRows[gridRows.length - 1].id + 1;
             }
         }
     }

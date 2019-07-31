@@ -1,4 +1,4 @@
-// LINT_TAG 7AD30FB4FD997060457FC0344E8F9538CDE70FE497C2AF965ABA3709A694C220
+// LINT_TAG FA72BC57CEC2A1E3C1BFF3262DB2A4519783A218945A7B650F62E41906769FC6
 'use strict';
 
 class Enums {
@@ -597,6 +597,8 @@ class Enums {
         this.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME = "partGroupClauseCodeRelationListGenericName";
         this.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER = "locationCodeBinLocationGridContainer";
         this.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME = "locationCodeBinLocationGenericName";
+        this.EXPORT_CLASSIFICATION_LIST_GRID_CONTAINER = "CodeMaintenanceExportClassificationGridContainer";
+        this.EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -1101,7 +1103,7 @@ class Enums {
 
         //Agent log
         this.AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer";
-        this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName";
+        this.AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2";
 
         // Sample method for sample size relation constants
         this.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER = "sampleMethodForSampleSizeRelationListGridContainer";
@@ -1155,7 +1157,11 @@ class Enums {
         this.LL_BOM_DISP_LIST_GRID_CONTAINER = 'llBomDispListGridContainer';
         this.LL_BOM_DISP_LIST_GENERIC_NAME = 'llBomDispListGenericName';
         this.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER = 'failedRiCompleteInventoryGridContainer';
+        this.GRID_AGENT_ORGANIZATION_ID_CONTAINER = 'gridAgentOrganizationIdContainer';
+        this.GRID_AGENT_WAREHOUSE_ID_CONTAINER = 'gridAgentwarehouseIdContainer';
 
+        // Email Integration Event Viewer
+        this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
         //Data Segment Time Lapse Event
         this.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer";
         this.TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName";

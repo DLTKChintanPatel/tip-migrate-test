@@ -1,4 +1,4 @@
-// LINT_TAG 393AC8566C8802AF7F359CC8DCE6B4DE17FE5B6AA0150B47ADB4528FCD61E81B
+// LINT_TAG CB5353B5EA99EE082D273FF9006E5030F3D886D14811C06C4BFC7DEC9134C285
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -44,6 +44,7 @@ class SpecificCriteriaController extends ComponentController {
             "processCode":   "PROCESS_CODE"
         };
 
+        this.getIpPwAdmin();
         this.getIpSetup();
         this.gridCanEdit = false;
         this.specCritWizList = [];
@@ -76,6 +77,20 @@ class SpecificCriteriaController extends ComponentController {
                 }
             } );
             this.updateHeaderInfo();
+        }
+    }
+
+    getIpPwAdmin () {
+        if ( !this.domain.ipPwadmin) {
+            this.dataService.getIPPwAdmin().then( data => {
+                $log.info( "getIpPwAdmin: ", data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#specCriteriaParentWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.ipPwadmin = data.data.ipPwadmin;
+                }
+            } );
         }
     }
 
@@ -299,6 +314,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
+        this.domain.headerData = {};
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -912,7 +928,20 @@ class SpecificCriteriaController extends ComponentController {
                 "loginId":      this.userData.loginId,
                 "xmlString":    xmlData
             };
-            this.dataService.uploadIpCriteria(params);
+            this.dataService.uploadIpCriteria(params).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                } else {
+                    data.data.savedCriteriaRecords = data.data.ipCriteriaList ? data.data.ipCriteriaList : [];
+                    data.data.savedCriteriaRecords.forEach(criteria => {
+                        this.domain.currentGridResults.push( criteria.critRecord );
+                        this.uploadedCritRecord = criteria.critRecord;
+                    });
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.setRecord(this.uploadedCritRecord, this.Scope);
+                }
+            });
         };
         reader.readAsText(file);
     }

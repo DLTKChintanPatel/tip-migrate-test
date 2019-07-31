@@ -1,18 +1,18 @@
-// LINT_TAG E8582C4BCC7F1BE443FBB54F09EC71F11769542EE8C2937468B326458FD5B111
+// LINT_TAG 5D09845F5C6320D8D379AE11EEBBAFD2B7C344886EB4BD3A589D22A6DD7DF694
 'use strict';
 
 import template from './gtCalibrationSchedule.html!text';
 import controller from './gtCalibrationSchedule.controller';
 
-let gtCalibrationScheduleComponent = function(){
+let gtCalibrationScheduleComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 export default gtCalibrationScheduleComponent;

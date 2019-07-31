@@ -1,4 +1,4 @@
-// LINT_TAG 754C037701BC29B0EBD42475FED0406957589874DBAC29535D53F2646806B02B
+// LINT_TAG EA0EE138191403E9611FF3B558555334E683E05EF2F6629F1A1DFB461B78084B
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -87,10 +87,13 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
     }
 
     openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "RI";
-        openLocationFindForm(this, findFormParams, false);
+        this.findFormLoaded.location = true;
+        setTimeout(() => {
+            angular.element('#locationQuery').modal('show');
+            let findFormParams = {};
+            findFormParams.moduleType = "RI";
+            openLocationFindForm(this, findFormParams, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(data) {
@@ -102,8 +105,11 @@ class RiMaintainLocByInspectionDetailController extends RiMaintainLocByInspectio
     }
 
     openWarehouseFindForm() {
-        angular.element('#warehouseQuery').modal('show');
-        openWarehouseFindForm(this);
+        this.findFormLoaded.warehouse = true;
+        setTimeout(() => {
+            angular.element('#warehouseQuery').modal('show');
+            openWarehouseFindForm(this);
+        }, 0);
     }
 
     warehouseFindFormGridClickOK(rowData) {

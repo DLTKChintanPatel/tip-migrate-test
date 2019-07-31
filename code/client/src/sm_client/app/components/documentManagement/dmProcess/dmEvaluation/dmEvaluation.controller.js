@@ -1,4 +1,4 @@
-// LINT_TAG 21E0F61486C066590B37D48B3517B4DC7CF7A0A463D01C9B314964AB1927687A
+// LINT_TAG B30AF35AE863D6577E068671F55D61C652F6882122E18659C107A0BE1656D0E4
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -178,7 +178,7 @@ class DmEvaluationController extends dmProcessController {
             let params = {
                 "elementId":    elementIdList,
                 "dmsn":         this.domain.dmData.dmRecord.dmsn,
-                "businessUnit": this.domain.amRecord.businessUnit,
+                "businessUnit": this.domain.dmData.dmRecord.businessUnit,
                 "screenName":   this.name,
             };
             return this.dmEvaluationService.getSavedCustomElementDataForDM(params).then(data => {

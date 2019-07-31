@@ -1,227 +1,231 @@
-// LINT_TAG 616C997DDB64440B387FF9AD5E30FF43544AA6FAC987E20ADB4384544DCFBF6B
+// LINT_TAG 784FD1DC1C33DB73312D5939F593744F54DF4EB11574484F083F488E9D1E8BD7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class NonconformanceFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class NonconformanceFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'nonconformanceFindForm';
-        this.dataService = dataService
-        this.nonconformanceListGridContainer = 'nonconformanceListGridContainer'
+        this.dataService = dataService;
+        this.nonconformanceListGridContainer = 'nonconformanceListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.nonconformanceListGridConfig = this.getNonconformanceListGridConfig();
         this.nonconformanceListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findNonconformance(){
+    findNonconformance() {
         angular.element('#nonconformanceListTab').trigger('click');
 
         this.nonconformanceListGridData = [];
-        let params ={
-            ncNumber: this.findForm.ncNumber,
-            partNumber: this.findForm.partNumber,
-            receiverNumber: this.findForm.receiverNumber,
-            workOrder: this.findForm.workOrder,
-            supplier: this.findForm.supplier,
-            summary: this.findForm.summary,
-            commodityCode: this.findForm.commodityCode,
-            factoryCode: this.findForm.factoryCode,
-            locationCode: this.findForm.locationCode,
-            customer: this.findForm.customer,
-            processCode: this.findForm.processCode,
-            workCenter: this.findForm.workCenter,
-            dateCreated: this.findForm.dateCreated,
-            dateClosed: this.findForm.dateClosed,
-            dateModified: this.findForm.dateModified,
-            project: this.findForm.project,
-            programCode: this.findForm.programCode,
-            partCriticalityCode: this.findForm.partCriticalityCode,
-            productGroup: this.findForm.productGroup,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "ncNumber":            this.findForm.ncNumber,
+            "partNumber":          this.findForm.partNumber,
+            "receiverNumber":      this.findForm.receiverNumber,
+            "workOrder":           this.findForm.workOrder,
+            "supplier":            this.findForm.supplier,
+            "summary":             this.findForm.summary,
+            "commodityCode":       this.findForm.commodityCode,
+            "factoryCode":         this.findForm.factoryCode,
+            "locationCode":        this.findForm.locationCode,
+            "customer":            this.findForm.customer,
+            "processCode":         this.findForm.processCode,
+            "workCenter":          this.findForm.workCenter,
+            "dateCreated":         this.findForm.dateCreated,
+            "dateClosed":          this.findForm.dateClosed,
+            "dateModified":        this.findForm.dateModified,
+            "project":             this.findForm.project,
+            "programCode":         this.findForm.programCode,
+            "partCriticalityCode": this.findForm.partCriticalityCode,
+            "productGroup":        this.findForm.productGroup,
+            "businessUnit":        this.userData.businessUnit,
+            "workCenterDesc":      this.findForm.workCenterDesc
+        };
 
         this.dataService.findNonconformanceList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.nonconformanceListGridData = data.data.nonconformanceList;
             }
         });
     }
 
-    getNonconformanceListGridConfig(){
+    getNonconformanceListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getNonconformanceListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.nonconformanceListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.nonconformanceRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.nonconformanceRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getNonconformanceListGridColumns(lang){
+    getNonconformanceListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'ncnumber',
-                caption: lang.NC_NUMBER,
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "caption":   lang.NC_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'ncPn',
-                caption: lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'ncPn',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'ncRecNum',
-                caption: lang.RECEIVER_NUMBER,
+                "alignment": 'center',
+                "dataField": 'ncRecNum',
+                "caption":   lang.RECEIVER_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER,
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER,
             },
             {
-                alignment: 'center',
-                dataField: 'ncSupplier',
-                caption: lang.SUPPLIER,
+                "alignment": 'center',
+                "dataField": 'ncSupplier',
+                "caption":   lang.SUPPLIER,
             },
             {
-                alignment: 'center',
-                dataField: 'ncSummary',
-                caption: lang.SUMMARY,
+                "alignment": 'center',
+                "dataField": 'ncSummary',
+                "caption":   lang.SUMMARY,
             },
             {
-                alignment: 'center',
-                dataField: 'ncCommodity',
-                caption: lang.COMMODITY_CODE,
+                "alignment": 'center',
+                "dataField": 'ncCommodity',
+                "caption":   lang.COMMODITY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'ncFactoryCode',
-                caption: lang.FACTORY_CODE,
+                "alignment": 'center',
+                "dataField": 'ncFactoryCode',
+                "caption":   lang.FACTORY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'ncLocation',
-                caption: lang.LOCATION_CODE,
+                "alignment": 'center',
+                "dataField": 'ncLocation',
+                "caption":   lang.LOCATION_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
-                caption: lang.CUSTOMER_CODE,
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'processCode',
-                caption: lang.PROCESS_CODE,
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'workCenter',
-                caption: lang.WORK_CENTER,
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER,
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateCreat',
-                dataType: 'date',
-                caption: lang.DATE_CREATED,
+                "alignment": 'center',
+                "dataField": 'workCenterDesc',
+                "caption":   lang.WORK_CENTER_DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateCls',
-                dataType: 'date',
-                caption: lang.DATE_CLOSED,
+                "alignment": 'center',
+                "dataField": 'ncDateCreat',
+                "dataType":  'date',
+                "caption":   lang.DATE_CREATED,
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_MODIFIED,
+                "alignment": 'center',
+                "dataField": 'ncDateCls',
+                "dataType":  'date',
+                "caption":   lang.DATE_CLOSED,
             },
             {
-                alignment: 'center',
-                dataField: 'ncProject',
-                caption: lang.PROJECT,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED,
             },
             {
-                alignment: 'center',
-                dataField: 'ncProgramcode',
-                caption: lang.PROGRAM_CODE,
+                "alignment": 'center',
+                "dataField": 'ncProject',
+                "caption":   lang.PROJECT,
             },
             {
-                alignment: 'center',
-                dataField: 'ncPartCriticality',
-                caption: lang.PART_CRITICALITY_CODE,
+                "alignment": 'center',
+                "dataField": 'ncProgramcode',
+                "caption":   lang.PROGRAM_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'productGroup',
-                caption: lang.PRODUCT_GROUP,
+                "alignment": 'center',
+                "dataField": 'ncPartCriticality',
+                "caption":   lang.PART_CRITICALITY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "caption":   lang.PRODUCT_GROUP,
             },
-           
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+            },
+
+        ];
 
         return this.columns;
     }
 
-    nonconformanceGridClickOK(){
+    nonconformanceGridClickOK() {
         parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);
     }
 
-    nonconformanceGridClickCancel(){
+    nonconformanceGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.nonconformanceRowData = {}
+        this.nonconformanceRowData = {};
     }
 }
 
-export function openNonconformanceFindForm(pageScope){
+export function openNonconformanceFindForm(pageScope) {
     angular.element('#nonconformanceQueryTab').trigger('click');
     parentScope = pageScope;
 }

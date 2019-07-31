@@ -1,4 +1,4 @@
-// LINT_TAG 353C43040B9F1ABE7C2CB9ECA5CACBEAEE8E58E83226578675B1C13ACA521E09
+// LINT_TAG E9A71EFB473A724F13E1140496A8ACA8E8E0E33FC2EB8AD89B587F90DEE12DB7
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class customerMasterDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.customerListGridData = [];
+        this.viewOnly = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class customerMasterDomain {
 
     dumpToLog () {
         $log.info( 'customerMasterDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new customerMasterDomain();

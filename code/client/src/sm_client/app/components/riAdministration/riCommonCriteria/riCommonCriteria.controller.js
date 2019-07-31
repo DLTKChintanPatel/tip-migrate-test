@@ -1,4 +1,4 @@
-// LINT_TAG 1609DD2D1B8EB0ED75C598FE6291B13A74E81F769E85A1EAB58586CBC47EB9EB
+// LINT_TAG BD1BDAF8F75C5D78F2A8032791C0F7B6AFEFC37034E52E29527974700A1B7D31
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,14 +16,14 @@ class RiCommonCriteriaController extends ComponentController {
         this.commonCriteriaService = ricommoncriteriaservice;
         this.vari = this.dataService.returnLanguage();
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
         let self = this;
 
-        $scope.$on( 'LANGUAGE_READY', function () {
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
+        });
 
         this.getRiSetup();
         this.gridCanEdit = false;
@@ -46,7 +46,7 @@ class RiCommonCriteriaController extends ComponentController {
         }
     }
 
-    setRecord ( record, scope ) {
+    setRecord(record, scope) {
         // this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
@@ -58,68 +58,68 @@ class RiCommonCriteriaController extends ComponentController {
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    checkIfUnsavedDataAvailable () {
-        if ( this.domain.recordModfied) {
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.recordModfied) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
             return true;
         }
         return false;
     }
 
     // Navigation
-    prevRecord () {
-        $log.info( 'prevRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex > 0 ) {
+    prevRecord() {
+        $log.info('prevRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex > 0) {
                 this.domain.currentCritRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
 
-    nextRecord () {
-        $log.info( 'nextRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex < this.domain.currentGridResults.length - 1 ) {
+    nextRecord() {
+        $log.info('nextRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex < this.domain.currentGridResults.length - 1) {
                 this.domain.currentCritRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
 
-    firstRecord () {
-        $log.info( 'firstRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+    firstRecord() {
+        $log.info('firstRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
 
-    lastRecord () {
-        $log.info( 'lastRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+    lastRecord() {
+        $log.info('lastRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
 
-    saveRecord () {
+    saveRecord() {
         // this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        if ( this.domain.selectedListRow ) {
-            this.domain.selectedListRow.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.instText );
-            if ( this.domain.recordCreationInProcess ) {
-                if ( !this.domain.selectedListRow.critCode || this.domain.selectedListRow.critCode.trim() == '' ) {
+        if (this.domain.selectedListRow) {
+            this.domain.selectedListRow.instText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.instText);
+            if (this.domain.recordCreationInProcess) {
+                if (!this.domain.selectedListRow.critCode || this.domain.selectedListRow.critCode.trim() == '') {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
                     return;
                 }
             }
-            if ( !this.validateCriteriaBeforeSaving() ) {
+            if (!this.validateCriteriaBeforeSaving()) {
                 return;
             }
             // this.domain.userAcceptedWarnings = [];
@@ -136,7 +136,7 @@ class RiCommonCriteriaController extends ComponentController {
         } else if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.inspectionLevel) {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
-            angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
         }
         return isValid;
     }
@@ -149,29 +149,29 @@ class RiCommonCriteriaController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
-    createNewCrit () {
+    createNewCrit() {
         // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.selectedListRow = null;
         this.domain.recordCreationInProcess = true;
-        this.$state.go( "app.ricommoncriteria.ricommoncriteriadetail", {},  { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' } );
+        this.$state.go("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
     }
 
     //     copyHeader(){
     //         this.critCodeScope.$broadcast( 'COPY_HEADER' );
     //     }
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
+    removeHeadAndBodyTagsFromHTML(memoText) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
-        let wrapped = $( "<div>" + htmlText + "</div>" );
-        wrapped.find( "meta" ).remove();
-        wrapped.find( "title" ).remove();
+        $log.info('Original text :' + htmlText);
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        $log.info('Modified text with Head and Body removed :' + memoText);
         return memoText;
     }
 
@@ -193,8 +193,8 @@ class RiCommonCriteriaController extends ComponentController {
         this.saveDataToDb(true);
     }
 
-    saveDataToDb (isDeleting, isReactivating, useHistory) {
-        $log.info( "saveDataToDb" );
+    saveDataToDb(isDeleting, isReactivating, useHistory) {
+        $log.info("saveDataToDb");
         let params = {
             "critRecord":        this.domain.selectedListRow,
             "requiredToolsList": this.domain.requiredToolsList,
@@ -210,19 +210,19 @@ class RiCommonCriteriaController extends ComponentController {
             if ( data.data.message ) {
                 if ( data.data.message == "ACTIVE_RI_COMM_CRIT_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
-                }  else if ( data.data.message == "DEACTIVE_RI_COMM_CRIT_EXIST" ) {
+                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
+                } else if (data.data.message == "DEACTIVE_RI_COMM_CRIT_EXIST") {
                     this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#reactivateRiCommCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.data.message == "RI_COMMON_CRIT_NOT_FOUND" ) {
+                    angular.element("#reactivateRiCommCriteriaParentWarningModal").modal("show");
+                } else if (data.data.message == "RI_COMMON_CRIT_NOT_FOUND") {
                     this.warningMessage = this.vari[0][data.data.message];
-                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
                 } else {
                     this.warningMessage = data.data.message;
-                    angular.element( "#riCommCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element("#riCommCriteriaParentWarningModal").modal("show");
                 }
             } else {
-                if ( params.isUpdating ) {
+                if (params.isUpdating) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else if (params.isCreating) {
                     this.domain.criteriaGridData.push( data.data.critRecord );
@@ -234,46 +234,46 @@ class RiCommonCriteriaController extends ComponentController {
                             this.domain.criteriaGridData.splice( rowIndex, 1 );
                         }
                     }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                    if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+                        let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            this.domain.currentGridResults.splice(rowIndex, 1);
                         }
                     }
                     this.domain.selectedListRow = null;
                     this.domain.originalRecord = null;
-                    this.$state.go( "app.ricommoncriteria.ricommoncriterialist", {},  { "reload": 'app.ricommoncriteria.ricommoncriterialist' } );
+                    this.$state.go("app.ricommoncriteria.ricommoncriterialist", {}, { "reload": 'app.ricommoncriteria.ricommoncriterialist' });
                     return;
                 }
 
                 this.setRecord( data.data.critRecord, this.Scope );
             }
-        } );
+        });
     }
 
-    preventWarningMessageClickOk () {
-        switch ( this.warningMessage ) {
+    preventWarningMessageClickOk() {
+        switch (this.warningMessage) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
-                setTimeout( "$( '#critCode' ).focus()", 10 );
+                setTimeout("$( '#critCode' ).focus()", 10);
                 break;
             case this.vari[0].ENTER_CLASSIFICATION_CODE:
-                setTimeout( "$( '#classification' ).focus()", 10 );
+                setTimeout("$( '#classification' ).focus()", 10);
                 break;
             case this.vari[0].ENTER_INSPECTION_LEVEL:
-                setTimeout( "$( '#inspectionLevel' ).focus()", 10 );
+                setTimeout("$( '#inspectionLevel' ).focus()", 10);
                 break;
             default:
                 break;
         }
     }
 
-    dataChangedParentClass () {
+    dataChangedParentClass() {
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
     }
 
-    checkSaveDataFlag () {
+    checkSaveDataFlag() {
         return this.domain.saveDataDisable;
     }
 

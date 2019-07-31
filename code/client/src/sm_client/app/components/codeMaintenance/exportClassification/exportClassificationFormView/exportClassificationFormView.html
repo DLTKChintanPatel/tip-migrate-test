@@ -1,0 +1,30 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].EXPORT_CLASSIFICATION}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.exportClassification" ng-disabled='!vm.domain.newRecord || vm.readOnly'
+                    ng-change="vm.valueChanged()" maxlength="50" capitalize="true" name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.exportClassificationDesc" ng-disabled='vm.readOnly'
+                    ng-change="vm.valueChanged()" maxlength="255"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.valueChanged()"
+                    maxlength="3"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+</div>

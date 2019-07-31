@@ -1,4 +1,4 @@
-// LINT_TAG 40FD3090E06463AE1DD30254B7CA5DA898BA4811E8590D37456567C157CDCE31
+// LINT_TAG 3491E6FCAE33C67C0F89D3631D363CFA2B51DDBB099907FEC28F00782D0060BE
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -13,7 +13,7 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 
 class dmProcessController extends ComponentController {
     constructor(name, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, dmprocessdomain );
         this.dmProcessService = dmProcessService;
         this.domain = dmprocessdomain;
         this.dataService = dataService;
@@ -442,7 +442,8 @@ class dmProcessController extends ComponentController {
         this.dataService.validateDocumentAttachment(params).then(data => {
             $log.info("validateDocumentAttachment result: ", data);
             if (data.data.message) {
-                this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE + "\n" + this.getVariMessage(data.data.message);
+                //this.warningMessage = this.vari[0].ALREADY_EXISTING_DOCUMENT_TYPE + "\n" + this.getVariMessage(data.data.message);
+                this.warningMessage = this.getVariMessage(data.data.message);
                 this.okAction = () => {
                     this.selectFiles();
                 };

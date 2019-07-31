@@ -1,4 +1,4 @@
-// LINT_TAG 7494EFE4A6FB95EE478815F119DBFEC18CA2FBC95CF8FD30AA8A275B68F8320
+// LINT_TAG 6A3C47B4C64569B35002BDB576869E9529FAB0AFA43B06218304F90728747611
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,7 +21,10 @@ let chApprovals = angular.module( 'chApprovals', [
         $stateProvider
             .state( 'app.complainthandling.chapprovals', {
                 "url":      '/chapprovals',
-                "template": '<chapprovals></chapprovals>'
+                "template": '<chapprovals></chapprovals>',
+                "params":   {
+                    "canAutoProcess": null
+                },
             } );
     } )
     .directive( 'chapprovals', chApprovalsComponent )

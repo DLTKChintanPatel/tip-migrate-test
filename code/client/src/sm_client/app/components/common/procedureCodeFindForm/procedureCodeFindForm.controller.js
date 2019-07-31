@@ -1,4 +1,4 @@
-// LINT_TAG 87110C9B93F5D898A5531EF992D1F2ACAE985E8963C0AC15D4A79AB111DD50F7
+// LINT_TAG 5D48FEF3E4A876D2585A98C9B0F061195399A4301D2D470E81A7A444BBA297E3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -10,14 +10,14 @@ var parentScope = {};
 var multiSelect = false;
 
 //class LoginIdFindFormController{
-	class ProcedureCodeFindFormController{
-	constructor($stateParams, $state, $q, $scope, $compile, dataService){
+class ProcedureCodeFindFormController {
+    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
         //this.name = 'loginIdFindForm';
-		this.name = 'procedureCodeFindForm';
-        this.dataService = dataService
+        this.name = 'procedureCodeFindForm';
+        this.dataService = dataService;
         this.scope = $scope;
         //this.loginIdListGridContainer = 'loginIdListGridContainer'
-		this.procedureCodeListGridContainer = 'procedureCodeListGridContainer'
+        this.procedureCodeListGridContainer = 'procedureCodeListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -25,204 +25,202 @@ var multiSelect = false;
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         //this.loginIdListGridConfig = this.getLoginIdListGridConfig();
-		this.procedureCodeListGridConfig = this.getProcedureCodeListGridConfig();
+        this.procedureCodeListGridConfig = this.getProcedureCodeListGridConfig();
         //this.loginIdListGridData = [];
-		this.procedureCodeListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.procedureCodeListGridData = [];
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
     //findLoginIdCodes(){
-	findProcedureCodeCodes() {
-		angular.element('#findProcResult').trigger('click');
-		this.procedureCodeListGridData = [];
+    findProcedureCodeCodes() {
+        angular.element('#findProcResult').trigger('click');
+        this.procedureCodeListGridData = [];
         let params = {
-            businessUnit: this.userData.businessUnit,
-            status:'A',
-            commRefNum: this.findForm.commRefNum,
-            commDesc:   this.findForm.commDesc,
+            "businessUnit": this.userData.businessUnit,
+            "status":       'A',
+            "commRefNum":   this.findForm.commRefNum,
+            "commDesc":     this.findForm.commDesc,
         };
-            this.dataService.listProcedureCode(params).then(data =>{
-            if(data.data.message){
+        this.dataService.listProcedureCode(params).then(data =>{
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
-				angular.element('#ProcedureCodeQuery').modal('hide');
+                angular.element('#ProcedureCodeQuery').modal('hide');
                 angular.element('#procedureCodeQueryWarningMess').modal('show');
-            }
-            else{
+            } else {
                 //this.loginIdListGridData = data.data.loginIdList;
-				this.procedureCodeListGridData = data.data.gtCommCodeList;
+                this.procedureCodeListGridData = data.data.gtCommCodeList;
                 //if(!this.loginIdListGridData || !(this.loginIdListGridData.length > 0) ){
-				if(!this.procedureCodeListGridData || !(this.procedureCodeListGridData.length > 0) ){
-                    this.isOKDisabled = true
+                if (!this.procedureCodeListGridData || !(this.procedureCodeListGridData.length > 0) ) {
+                    this.isOKDisabled = true;
                 }
             }
         });
     }
 
     //getLoginIdListGridConfig(){
-	getProcedureCodeListGridConfig(){
+    getProcedureCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         //gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0]);
-		gridConfig['columns'] = this.getProcedureCodeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getProcedureCodeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
                 //getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'multiple' );
-				getGridInstance( this.procedureCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+                getGridInstance( this.procedureCodeListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.procedureCodeListGridContainer ).option( 'selection.mode', 'single' );
-            }  
+            }
             var dataGrid = getGridInstance(this.procedureCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 //this.loginIdRowData = e.component.getSelectedRowsData(0)[0];
-				this.procedureCodeRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+                this.procedureCodeRowData = e.component.getSelectedRowsData(0)[0];
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             //this.loginIdRowData = e.data;
-			this.procedureCodeRowData = e.data;
-        }
-        return gridConfig; 
+            this.procedureCodeRowData = e.data;
+        };
+        return gridConfig;
     }
 
     //getLoginIdListGridColumns(lang){
-	getProcedureCodeListGridColumns(lang){
+    getProcedureCodeListGridColumns(lang) {
         let columns = [
-		{
-			alignment:'center',
-			dataField:'commRefNum',
-			caption:'Procedure Code'
-		},
-		{
-			alignment:'center',
-			dataField:'commDesc',
-			caption:'Description'
-		},
-		{
-			alignment:'center',
-			dataField:'appliesToCalibration',
-			caption:'Applies To Calibration'
-		},
-		{
-			alignment:'center',
-			dataField:'appliesToPm',
-			caption:'Applies To Premetives'
-		}
+            {
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   'Procedure Code'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'commDesc',
+                "caption":   'Description'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToCalibration',
+                "caption":   'Applies To Calibration'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToPm',
+                "caption":   'Applies To Premetives'
+            }
             // {
-                // alignment: 'center',
-                // dataField: 'loginId',
-                // caption: 'Login Id',
-                // cellTemplate: (container, options) => {
-                    // if(options.data.loginId) {
-                        // container.append(`${options.data.loginId} `);
-                        // container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
-                    // }
-                // }
-            // }, 
-            // {
-                // alignment: 'center',
-                // dataField: 'firstName',
-                // caption: 'First Name'
-            // }, 
-            // {
-                // alignment: 'center',
-                // dataField: 'lastName',
-                // caption: 'Last Name'
+            // alignment: 'center',
+            // dataField: 'loginId',
+            // caption: 'Login Id',
+            // cellTemplate: (container, options) => {
+            // if(options.data.loginId) {
+            // container.append(`${options.data.loginId} `);
+            // container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
+            // }
+            // }
             // },
             // {
-                // alignment: 'center',
-                // dataField: 'inspStamp',
-                // caption: 'Inspection Stamp'
+            // alignment: 'center',
+            // dataField: 'firstName',
+            // caption: 'First Name'
             // },
             // {
-                // alignment: 'center',
-                // dataField: 'phone',
-                // caption: 'Phone Number'
+            // alignment: 'center',
+            // dataField: 'lastName',
+            // caption: 'Last Name'
             // },
             // {
-                // alignment: 'center',
-                // dataField: 'phoneExtension',
-                // caption: 'Phone Extension'
+            // alignment: 'center',
+            // dataField: 'inspStamp',
+            // caption: 'Inspection Stamp'
             // },
             // {
-                // alignment: 'center',
-                // dataField: 'email',
-                // caption: 'Email Address'
+            // alignment: 'center',
+            // dataField: 'phone',
+            // caption: 'Phone Number'
             // },
             // {
-                // alignment: 'center',
-                // dataField: 'partBuyer',
-                // caption: 'Buyer',
-                // cellTemplate: (container, options) => {
-                    // if(options.data.partBuyer) {
-                        // container.append(`${options.data.partBuyer} `);
-                        // container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
-                    // }
-                // }
+            // alignment: 'center',
+            // dataField: 'phoneExtension',
+            // caption: 'Phone Extension'
             // },
             // {
-                // alignment: 'center',
-                // dataField: 'partPlanner',
-                // caption: 'Planner',
-                // cellTemplate: (container, options) => {
-                    // if(options.data.partPlanner) {
-                        // container.append(`${options.data.partPlanner} `);
-                        // container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
-                    // }
-                // }
+            // alignment: 'center',
+            // dataField: 'email',
+            // caption: 'Email Address'
             // },
             // {
-                // alignment: 'center',
-                // dataField: 'deptNum',
-                // caption: 'Department Number'
+            // alignment: 'center',
+            // dataField: 'partBuyer',
+            // caption: 'Buyer',
+            // cellTemplate: (container, options) => {
+            // if(options.data.partBuyer) {
+            // container.append(`${options.data.partBuyer} `);
+            // container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
+            // }
+            // }
             // },
-            
+            // {
+            // alignment: 'center',
+            // dataField: 'partPlanner',
+            // caption: 'Planner',
+            // cellTemplate: (container, options) => {
+            // if(options.data.partPlanner) {
+            // container.append(`${options.data.partPlanner} `);
+            // container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
+            // }
+            // }
+            // },
+            // {
+            // alignment: 'center',
+            // dataField: 'deptNum',
+            // caption: 'Department Number'
+            // },
+
         ];
         return columns;
     }
 
     //clickLoginIdOkFunction(){
-	clickProcedureCodeOkFunction(){
-		let dataGrid = getGridInstance(this.procedureCodeListGridContainer);
+    clickProcedureCodeOkFunction() {
+        let dataGrid = getGridInstance(this.procedureCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-		parentScope.procedureCodeFindFormGridClickOK(selectedRows);
-        
+        parentScope.procedureCodeFindFormGridClickOK(selectedRows);
     }
 
     //loginIdGridClickCancel(){
-	procedureCodeGridClickCancel(){
+    procedureCodeGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.loginIdRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.loginIdRowData = {};
     }
 
     drilldownLoginId(index) {
         //let datagrid = getGridInstance(this.loginIdListGridContainer);
-		let datagrid = getGridInstance(this.procedureCodeListGridContainer);
+        let datagrid = getGridInstance(this.procedureCodeListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -241,7 +239,7 @@ var multiSelect = false;
             });
         }
     }
-    
+
     drilldownPlanner(index) {
         //let datagrid = getGridInstance(this.loginIdListGridContainer);
         let datagrid = getGridInstance(this.procedureCodeListGridContainer);
@@ -269,25 +267,24 @@ var multiSelect = false;
             showInfoDrilldown( this, caption, params );
         }
     }
-
 }
 
 // export function openLoginIdFindForm(pageScope, selectionModeMultiple){
-    // angular.element('#findlogQuery').trigger('click');
-    // parentScope = pageScope;
+// angular.element('#findlogQuery').trigger('click');
+// parentScope = pageScope;
 
-    // if ( selectionModeMultiple ) {
-        // if ( selectionModeMultiple == true ) {
-            // multiSelect = true;
-        // } else {
-            // multiSelect = false;
-        // }
-    // } else {
-        // multiSelect = false;
-    // }
-    
+// if ( selectionModeMultiple ) {
+// if ( selectionModeMultiple == true ) {
+// multiSelect = true;
+// } else {
+// multiSelect = false;
 // }
-export function openProcedureCodeFindForm(pageScope, selectionModeMultiple){
+// } else {
+// multiSelect = false;
+// }
+
+// }
+export function openProcedureCodeFindForm(pageScope, selectionModeMultiple) {
     angular.element('#findProcQuery').trigger('click');
     parentScope = pageScope;
 
@@ -300,7 +297,6 @@ export function openProcedureCodeFindForm(pageScope, selectionModeMultiple){
     } else {
         multiSelect = false;
     }
-    
 }
 //export default LoginIdFindFormController;
 export default ProcedureCodeFindFormController;

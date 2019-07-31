@@ -1,19 +1,24 @@
-// LINT_TAG 7662E749A0821CD4E9FE48F9F6C7CCD69051096B13923E7592AAA77A017E7B7E
+// LINT_TAG 3AED1EF0C8EAB75281397779DE628AA2C497CEE58F04583C737F67203A2E515D
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import ComponentController from '../../components.controller';
 
-class CustomerMasterController extends CodeMaintenanceController {
-    constructor(customermasterservice, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout) {
-        super('customerMaster', dataService, customermasterdomain, $state, $stateParams, $q, $scope, $timeout);
+class CustomerMasterController extends ComponentController {
+    constructor(name, customermasterservice, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        //super('customerMaster', dataService, customermasterdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = customermasterdomain;
         this.Scope = $scope.vm;
         this.customerScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.customerMasterService = customermasterservice;
-        this.vari = this.dataService.returnLanguage();
 
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        this.timeout = $timeout;
+
+        this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -158,7 +163,17 @@ class CustomerMasterController extends CodeMaintenanceController {
                     this.domain.selectedCustomerSiteData = data.data.customerSitesData;
                     this.domain.selectedCustomerPartRel = data.data.customerPartNumberRel;
                     if (onClick) {
-                        this.navToGeneralTab();
+                        if (this.userData.menuAccessMap.MDtsGCustGeneral964) {
+                            this.navToGeneralTab();
+                        } else if (this.userData.menuAccessMap.MDtsGCustAddress964) {
+                            this.$state.go('app.codemaintenance.customermaster.customermasteraddress');
+                        } else if (this.userData.menuAccessMap.MDtsGCustContact964) {
+                            this.$state.go('app.codemaintenance.customermaster.customermastercontact');
+                        } else if (this.userData.menuAccessMap.MDtsGCustPartRel964) {
+                            this.$state.go('app.codemaintenance.customermaster.customermasterpartnumber');
+                        } else {
+                            this.navToQueryTab();
+                        }
                     } else {
                         this.customerScope.$broadcast('CUSTOMER_CHANGED');
                     }

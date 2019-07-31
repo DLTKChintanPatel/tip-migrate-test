@@ -1,4 +1,4 @@
-// LINT_TAG 8BC37F974FA2E772D75D3064BCECA66E5931F7AF4F63B4A1EEFC074D6B03CEEB
+// LINT_TAG EA8FCC2B17AD024C45DE1F77377D6F17F1ED4E989A96AA8B6D2F2E8DDC4188EC
 
 'use strict';
 import $log from 'hlog';
@@ -366,7 +366,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "bindValue":               "defectLocation",
                 "dropdownselection":       "caLocationCode",
                 "codePropertyName":        "defectLocation",
-                "descriptionPropertyName": "defectLocation",
+                "descriptionPropertyName": "defectLocDesc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -640,19 +640,31 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownERAPerformedBy () {
-        this.viewInfoDrilldown( this.caLineItem.eraPerformedBy, this.vari[0].ERA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.eraPerformedBy, this.vari[0].ERA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownContainPerformedBy () {
-        this.viewInfoDrilldown( this.caLineItem.containPerformedBy, this.vari[0].CONTAINMENT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.containPerformedBy, this.vari[0].CONTAINMENT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownRiskCompletedBy () {
-        this.viewInfoDrilldown( this.caLineItem.riskCompletedBy, this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.riskCompletedBy, this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     loadCADiscrepancyData () {
@@ -685,7 +697,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     forcedProcessCode () {
-        if ( this.caData.caTypes.forceProcessDis && this.lookUpUIElementById ) {
+        if ( this.caData.caTypes && this.caData.caTypes.forceProcessDis && this.lookUpUIElementById ) {
             this.lookUpUIElementById.processCode.isReadOnly = true;
             this.caLineItem.processCode = this.caData.caTypes.forceProcessDis;
         }
@@ -740,20 +752,30 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     enableDisableFields () {
         let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+        if (caType) {
+            caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
 
-        caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
-
-        this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
-        this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
-        this.setElementState( "dateContainmentDue", "T", "O", "F" );
-        this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
-        this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
-        this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
-        if ( caType.containment === 'T' ) {
-            this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
+            this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
+            this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
+            this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
+            this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
+            this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
+            this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
+            if ( caType.containment === 'T' ) {
+                this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
+            }
+            if ( caType.useRiskAssessment === 'T' ) {
+                this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+            }
         }
-        if ( caType.useRiskAssessment === 'T' ) {
-            this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+        this.setElementState( "eraText", "F", "O", "F" );
+        this.setElementState( "riskAssessmentText", "F", "O", "F" );
+
+        //TODO - Handle all elements in screen in proper way, not just Date Containment Due
+        if (!this.lookUpUIElementById.dateContainmentDue.isReadOnly) {
+            if (this.caRecord && (this.caRecord.caStatus != 'NEW' || this.caLineItem.containImplemented == 'T')) {
+                this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
+            }
         }
     }
 
@@ -977,7 +999,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     "isContainTextRevised":       'F',
                     "isContainAttachmentRevised": 'F',
                     "d2ProblemDefined":           'F',
-                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? this.getNextDateInRange() : null,
+                    "dateContainmentDue":         this.caData.caTypes.containment == 'T' ? (this.caData.caTypes.defaultContainDays ? this.getNextDateInRange() : new Date()) : null,
                     "isLetterDeleted":            'F',
                     "defectLocation":             '',
                     "riskCompleted":              'F',
@@ -1012,6 +1034,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     clickCancel () {
         $log.info( 'clickCancel' );
+        this.domain.clearMemoText();
         this.caLineItem = this.caDiscrepancyData.calineD[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.updateViews();
     }
@@ -1075,10 +1098,6 @@ class caDiscrepancyController extends CorrectiveActionController {
             return this.caDiscrepancyData.calineD[largestCALineIndex];
         }
         return {};
-    }
-
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
     }
 
     updateViews () {
@@ -1261,6 +1280,11 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.dateContainComplete = this.dateToFrmtDate( today ) : this.caLineItem.dateContainComplete = null;
         this.caLineItem.containImplemented === 'T' ? this.caLineItem.containPerformedBy = this.userData.loginId : this.caLineItem.containPerformedBy = null;
         this.dataModified();
+        if ( this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' ) {
+            this.lookUpUIElementById.dateContainmentDue.isReadOnly = false;
+        } else if ( this.caRecord ) {
+            this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
+        }
     }
 
     setResetRiskAssessment () {
@@ -1565,7 +1589,11 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( data.caRecord, this.parentScope );
-                this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsCauseCorrect336) || this.userData.menuAccessMap.CAtsCauseCorrect336 == 'N') {
+                    this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                } else {
+                    this.$state.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+                }
             }
         } );
     }
@@ -1629,7 +1657,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
-                    if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
                 }
@@ -1829,15 +1857,11 @@ class caDiscrepancyController extends CorrectiveActionController {
             "indexDate":    this.caRecord.caExtension ? this.caRecord.caExtension : this.dateToFrmtDate(this.caRecord.caDateCreat),
             "offset":       this.caData.caTypes.defaultContainDays
         };
-        if ( this.caData.caTypes.defaultContainDays ) {
-            this.caDiscrepancyService.getNextDateInRange( params )
-                .then( data => {
-                    this.caLineItem.dateContainmentDue = data.nextDateInRange;
-                    this.formatDate();
-                } );
-        } else {
-            this.caLineItem.dateContainmentDue = new Date();
-        }
+        this.caDiscrepancyService.getNextDateInRange( params )
+            .then( data => {
+                this.caLineItem.dateContainmentDue = data.nextDateInRange;
+                this.formatDate();
+            } );
     }
 
     /** Convert all string date into javascript object to display in UI*/

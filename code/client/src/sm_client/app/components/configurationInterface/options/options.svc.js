@@ -1,4 +1,4 @@
-// LINT_TAG A545C1BE85EB682ABAA67B73E9E4A75CAA061040BFB1DD5824EA32626E215AE
+// LINT_TAG A635F25B9C7533E12C813F91175CDEA418712E0D40585CBCF36E4D3CAB1DB0CC
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,19 @@ class optionsService {
 
     getGridAgentWipOperationColumns(lang, context) {
         let columns = [
+            {
+                "alignment":          'center',
+                "dataField":          'RSTATUS',
+                "caption":            lang.STATUS,
+                "dataType":           "boolean",
+                "calculateCellValue": (rowData) => {
+                    return rowData.RSTATUS == 'T' ? true : false;
+                },
+                "setCellValue": (newData, value) => {
+                    console.log(newData);
+                    newData.RSTATUS = value == true ? 'T' : 'F';
+                }
+            },
             {
                 "alignment": 'center',
                 "dataField": 'InvOrg',

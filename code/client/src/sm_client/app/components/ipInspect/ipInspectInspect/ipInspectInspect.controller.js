@@ -1,4 +1,4 @@
-// LINT_TAG 4F40B954212901590E4DE6AC81F7739D9DC1B26A763DF3837A996E177CCA951
+// LINT_TAG 1CBDBFC379240AF8A5822110CE0A0D29921CDE0F05405201C5EEA0477D131886
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2187,7 +2187,14 @@ class IpInspectInspectController extends IpInspectController {
                 "xmlString":      xmlData,
                 "inspectionData": saveInspectionRowRequestDTO
             };
-            this.dataService.uploadIpCriteriaResults(params);
+            this.dataService.uploadIpCriteriaResults(params).then( data => {
+                if ( data.data.message ) {
+                    let warningMessage = self.getVariMessage(data.data.message);
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.getData();
+                }
+            });
         };
         reader.readAsText(file);
     }

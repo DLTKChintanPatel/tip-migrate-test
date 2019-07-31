@@ -1,4 +1,4 @@
-// LINT_TAG DD0BBAC358D901C51A59FBE52C5F214563608183AEC2B3FEC96618C9BC9A14D2
+// LINT_TAG 5A15FCEE756E4F6364E36A7AA0F127592438204688B22D5DB73364668819EDAE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -533,7 +533,10 @@ class ncDispositionController extends NonconformanceController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -925,6 +928,13 @@ class ncDispositionController extends NonconformanceController {
             }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
+        }
+        if (this.ncRecord) {
+            if ( this.ncPwAdmin.allowProcDis == 'T' && this.ncRecord.ncStatus == 'WD' ) {
+                this.domain.setProcessEnabled( true );
+            } else if ( this.ncPwAdmin.allowProcDis != 'T' && this.ncRecord.ncStatus == 'WD' ) {
+                this.domain.setProcessEnabled( false );
+            }
         }
     }
 
@@ -1706,8 +1716,11 @@ class ncDispositionController extends NonconformanceController {
                         angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
-                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+                        self.findFormLoaded.reassign = true;
+                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            self.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            openPersonApprovalGroupModal( self, "NC_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "ncnumber":       data.ncRecord.ncnumber,
@@ -1950,10 +1963,14 @@ class ncDispositionController extends NonconformanceController {
             angular.element( '#letterSelect' ).modal( 'show' );
         } else {
             this.selectedLetter  = this.letterList[0];
-            this.saveData().then(() => {
+            if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
+                this.saveData().then(() => {
+                    this.addLetter();
+                }).catch(() => {
+                });
+            } else {
                 this.addLetter();
-            }).catch(() => {
-            });
+            }
         }
     }
 
@@ -1961,10 +1978,14 @@ class ncDispositionController extends NonconformanceController {
         $log.info('clickAddLeter');
         angular.element('#letterSelect').modal('hide');
         let self = this;
-        this.saveData().then(() => {
+        if (this.ncData.nclinesD && this.ncData.nclinesD.length > 0) {
+            this.saveData().then(() => {
+                self.addLetter();
+            }).catch(() => {
+            });
+        } else {
             self.addLetter();
-        }).catch(() => {
-        });
+        }
     }
 
     addLetter() {
@@ -2011,23 +2032,24 @@ class ncDispositionController extends NonconformanceController {
                 "dispDescription":            '',
                 "ncInvestigation":            ''
             };
-        this.getAllocatedBasedOnLetter();
-        this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
-        this.sortLines();
-        this.customElementData = {};
-        if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
-            this.getDispCodeDesc();
-        }
-        // this.ncData.nclinesD.push(this.ncLineItem);
-        // this.scope.letterHighest = this.ncLineItem.ncLetter;
-        this.scope.highestLine = this.getHighestLine();
-        let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
-        this.setActiveRecord(index);
-        if (this.isFirstLoad) {
-            this.determineCanEditThisStatus();
-            this.enableDisableFields();
-            this.isFirstLoad = false;
-        }
+        this.getAllocatedBasedOnLetter().then(() => {
+            this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
+            this.sortLines();
+            this.customElementData = {};
+            if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
+                this.getDispCodeDesc();
+            }
+            // this.ncData.nclinesD.push(this.ncLineItem);
+            // this.scope.letterHighest = this.ncLineItem.ncLetter;
+            this.scope.highestLine = this.getHighestLine();
+            let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
+            this.setActiveRecord(index);
+            if (this.isFirstLoad) {
+                this.determineCanEditThisStatus();
+                this.enableDisableFields();
+                this.isFirstLoad = false;
+            }
+        });
     }
 
     getDispCodeDesc() {
@@ -3457,6 +3479,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
+        var deferred = this.$q.defer();
         if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
             let self = this;
             let params = {
@@ -3479,7 +3502,7 @@ class ncDispositionController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
@@ -3499,10 +3522,13 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         self.updateViews();
                     }
+                    deferred.resolve();
                 } );
         } else {
             this.updateViews();
+            deferred.resolve();
         }
+        return deferred.promise;
     }
 
     insertNcSerialDisp ( moveData ) {
@@ -3531,9 +3557,9 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     self.getAllocatedBasedOnLetter( true );
                     self.moveData = [];
-                    if (this.autoAssignSerial) {
-                        this.closeAllocateDeallocate ();
-                    }
+                    // if (this.autoAssignSerial) {
+                    //     this.closeAllocateDeallocate ();
+                    // }
                 }
             } );
     }
@@ -3800,7 +3826,10 @@ class ncDispositionController extends NonconformanceController {
     }
 
     insertPartNumber () {
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( selectedRow ) {

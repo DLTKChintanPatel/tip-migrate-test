@@ -1,4 +1,4 @@
-// LINT_TAG 6DEF4D2356E01DE07CF81582AD961D41212F43E57ED6D9C30A81DFC5EDAE4A93
+// LINT_TAG 61833799B600C558FF043582EE96E7399960E3E2E67CE62717BDD5894BED126F
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -389,14 +389,17 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     }
 
     openManufacturerFindForm(rowIndex) {
-        if (!this.editableTraceableCode) {
-            this.editableTraceableCode = this.currentTraceableCodesGridResults[rowIndex];
-            this.origTraceableCode = angular.copy(this.editableTraceableCode);
-        } else if (this.editableTraceableCode != this.currentTraceableCodesGridResults[rowIndex]) {
-            return;
-        }
-        this.handleQuery('manufacturerQuery');
-        openManufacturerFindForm(this);
+        this.findFormLoaded.manufacturer = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            if (!this.editableTraceableCode) {
+                this.editableTraceableCode = this.currentTraceableCodesGridResults[rowIndex];
+                this.origTraceableCode = angular.copy(this.editableTraceableCode);
+            } else if (this.editableTraceableCode != this.currentTraceableCodesGridResults[rowIndex]) {
+                return;
+            }
+            this.handleQuery('manufacturerQuery');
+            openManufacturerFindForm(this);
+        }, 0);
     }
 
     manufacturerFindFormGridClickOK(rows) {

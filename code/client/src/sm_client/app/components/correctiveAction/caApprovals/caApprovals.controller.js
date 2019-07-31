@@ -1,4 +1,4 @@
-// LINT_TAG 7A32387E96A8315AA07975CD28330FE7CD0FF84C0600F4EE524799FF1F69CA7B
+// LINT_TAG 28207E176673C9725E49DAA4E881BD86B96D4A38BB30D1FAB95DED9E506E19BC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -13,6 +13,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;
+        this.stateParams = $stateParams;
         this.fromState = $stateParams.fromState;
         this.caApprovalsService = caApprovalsService;
         this.$scope = $scope;
@@ -91,9 +92,9 @@ class CaApprovalsController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
             if (opt && opt.assignTo) {
                 console.log("child", opt.assignTo);
-                self.process(opt.assignTo);
+                self.process(opt.assignTo, true);
             } else {
-                self.process();
+                self.process(null, true);
             }
         } );
 
@@ -134,7 +135,7 @@ class CaApprovalsController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
+            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) && this.caRecord && this.caRecord.caStatus === "WA") {
                 this.setIsStatusViewOnly( false );
                 this.domain.userHasEditAccess = true;
             } else {
@@ -186,7 +187,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 }
                 if ( this.caApprovalsGridData ) {
                     if ( this.caApprovalsGridData.length > 0 && this.caRecord.caStatus == "WA" ) {
-                        this.process();
+                        this.process(null, this.stateParams.canAutoProcess);
                     }
                 }
             }
@@ -256,8 +257,11 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     addRequirement () {
-        this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.addApprovalGrp = true;
+            openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+        }, 0);
     }
 
     createCAApprovalGroup ( newWhoResp ) {
@@ -400,7 +404,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.caData.caResults = data.caRecord;
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                    this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
+                    this.$state.go( 'app.correctiveaction.caapprovals', { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
             } );
     }
@@ -658,7 +662,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     this.caData.caResults = data.caRecord;
                     this.apprModelClear();
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
-                    this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
+                    this.$state.go( 'app.correctiveaction.caapprovals', { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
             } );
     }
@@ -742,23 +746,24 @@ class CaApprovalsController extends CorrectiveActionController {
             } );
     }
 
-    process (reassignTo) {
-        let approvedList = [];
-        for ( let i = 0; i < this.caApprovalsGridData.length; i++ ) {
-            approvedList.push( this.caApprovalsGridData[i].datetimeAppr );
-        }
-        let count = 0;
-        for ( let j = 0; j < approvedList.length; j++ ) {
-            if ( approvedList[j] == null ) {
-                count = count + 1;
+    process (reassignTo, canAutoProcess) {
+        if (canAutoProcess) {
+            let approvedList = [];
+            for ( let i = 0; i < this.caApprovalsGridData.length; i++ ) {
+                if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
+                    approvedList.push( this.caApprovalsGridData[i].datetimeAppr );
+                }
+            }
+            let count = 0;
+            for ( let j = 0; j < approvedList.length; j++ ) {
+                if ( approvedList[j] == null ) {
+                    count = count + 1;
+                }
+            }
+            if ( count == 0 ) {
+                this.processToWFL(reassignTo);
             }
         }
-        if ( count == 0 ) {
-            this.processToWFL(reassignTo);
-        } //else {
-        //     let warningMessage = this.vari[0].PLEASE_COMPLETE_ALL_APPROVALS;
-        //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        // }
     }
 
     processToWFL (reassignTo) {
@@ -790,7 +795,11 @@ class CaApprovalsController extends CorrectiveActionController {
                 this.caData.caResults = data.caRecord;
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
-                this.$state.go( 'app.correctiveaction.cafollowup', params );
+                if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsFollowup336) || this.userData.menuAccessMap.CAtsFollowup336 == 'N') {
+                    this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                } else {
+                    this.$state.go( 'app.correctiveaction.cafollowup', params );
+                }
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
             }
         } );
@@ -853,7 +862,10 @@ class CaApprovalsController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }

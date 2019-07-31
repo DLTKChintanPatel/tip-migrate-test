@@ -1,3 +1,4 @@
+// LINT_TAG 3342780C9400915EEAF545C8DE48A061441D86248DE7907BEE84ABED57ED6F7D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,30 +13,33 @@ import ncApprovalsService from '../../../nonconformance/ncApprovals/ncApprovals.
 import controller from '../../../nonconformance/ncApprovals/ncApprovals.controller';
 import template from '../../../nonconformance/ncApprovals/ncApprovals.html!text';
 
-let ncApprovalsComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let ncApprovalsComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 let ncApprovals = angular.module('sfeNcApprovals', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.shopfloorexecution.sfenonconformance.sfencapprovals', {
-                url: '/sfencapprovals',
-                template: '<sfencapprovals></sfencapprovals>'
+                "url":      '/sfencapprovals',
+                "template": '<sfencapprovals></sfencapprovals>',
+                "params":   {
+                    "canAutoProcess": null
+                },
             });
     })
-.directive('sfencapprovals', ncApprovalsComponent)
-.factory('ncApprovalsService', ncApprovalsService.factory);
+    .directive('sfencapprovals', ncApprovalsComponent)
+    .factory('ncApprovalsService', ncApprovalsService.factory);
 
 export default ncApprovals;

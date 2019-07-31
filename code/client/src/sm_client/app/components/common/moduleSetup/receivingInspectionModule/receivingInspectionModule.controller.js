@@ -1,4 +1,4 @@
-// LINT_TAG E969B0A55E6B8E60B4CBCA3638E8541B01B4AA5C63942F440284A2467EF9B0A8
+// LINT_TAG CC31EE606876242B66FEB4EF352C0AAED603A4532B984B55099E30D2F450D249
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -14,7 +14,6 @@ class ReceivingInspectionModuleController {
         currentScope = this;
     }
 
-
     editClosedInspChanged() {
         let that = this;
         if (!that.receivingInspection.editClosedInsp) {
@@ -23,9 +22,7 @@ class ReceivingInspectionModuleController {
         }
     }
 
-
     processDataFromResponse(data) {
-
         data.riPwadmin.allowAddRemoveClause = data.riPwadmin.allowAddRemoveClause == 'T' ? true : false;
         data.riPwadmin.allowCheckFaiRecComplete = data.riPwadmin.allowCheckFaiRecComplete == 'T' ? true : false;
         data.riPwadmin.allowConfigCreate = data.riPwadmin.allowConfigCreate == 'T' ? true : false;
@@ -48,6 +45,8 @@ class ReceivingInspectionModuleController {
         data.riPwadmin.modSpecificMotd = data.riPwadmin.modSpecificMotd == 'T' ? true : false;
         data.riPwadmin.recordSourceInsp = data.riPwadmin.recordSourceInsp == 'T' ? true : false;
         data.riPwadmin.useTemplates = data.riPwadmin.useTemplates == 'T' ? true : false;
+        data.riPwadmin.allowRiCriteriaImport = data.riPwadmin.allowRiCriteriaImport == 'T' ? true : false;
+        data.riPwadmin.allowRiResultsImport = data.riPwadmin.allowRiResultsImport == 'T' ? true : false;
 
         return data;
     }
@@ -75,6 +74,8 @@ class ReceivingInspectionModuleController {
         receivingInspection.allowConfigUpdate = receivingInspection.allowConfigUpdate == true ? 'T' : 'F';
         receivingInspection.allowCheckFaiRecComplete = receivingInspection.allowCheckFaiRecComplete == true ? 'T' : 'F';
         receivingInspection.allowConfigCreate = receivingInspection.allowConfigCreate == true ? 'T' : 'F';
+        receivingInspection.allowRiCriteriaImport = receivingInspection.allowRiCriteriaImport == true ? 'T' : 'F';
+        receivingInspection.allowRiResultsImport = receivingInspection.allowRiResultsImport == true ? 'T' : 'F';
         if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
         return receivingInspection;
@@ -83,11 +84,10 @@ class ReceivingInspectionModuleController {
     initializeData() {
         this.receivingInspection = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
-
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
@@ -104,9 +104,8 @@ class ReceivingInspectionModuleController {
     performUpdate() {
         let requestreceivingInspection = this.processRequestForSave(lodash.cloneDeep(this.receivingInspection));
         let params = {
-            riPwadmin: requestreceivingInspection
-        }
-
+            "riPwadmin": requestreceivingInspection
+        };
 
         this.dataService.saveOrUpdateReceivingInspectionModule(params).then(result => {
             let data = result.data;

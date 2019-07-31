@@ -1,4 +1,4 @@
-// LINT_TAG 429F64AC637BA020A2C208788E2557FD5A9859D598FBD391E7E9B88F012B2755
+// LINT_TAG D2CBBCF864372DFB7B5593255EEA0A0AD72E7E74D4D553AF74B69FCB1804216B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -22,26 +22,58 @@ class optionsController extends configurationInterface {
             this.queryData = $stateParams.agentData;
             this.mutateCurrentBuRecord = $stateParams.currentBuRecord;
             this.currentBuRecord = angular.copy(this.mutateCurrentBuRecord);
+            this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
+            this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
+            switch (this.queryData.mrpType) {
+                case 'ORACLE':
+                    this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
+                    this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
+                    break;
+                case 'DELTEK':
+                    this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
+                    this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
+                    break;
+                default:
+                    break;
+            }
             console.log(JSON.stringify(this.queryData));
-            if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions.oracleToQAOptionsData)) {
-                this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
+            if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.inboundOptionsDataKey])) {
+                this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
             }
-            if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions['TQAToOracleOptions.Data'])) {
-                this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions['TQAToOracleOptions.Data']);
+            if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
+                this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
             }
+            this.formatPropertiesForUI();
         }
         $scope.$on('OPTIONS', function (event, data) {
             this.queryData = data;
         });
         $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
-            this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions['TQAToOracleOptions.Data']);
+            this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
+            this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
             this.currentBuRecord = angular.copy(this.mutateCurrentBuRecord);
+            this.formatPropertiesForUI();
         });
         $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
             this.saveOptionsData();
         });
         this.gridAgentWipOperationConfig = this.getGridAgentWipOperationConfig();
+    }
+
+    formatPropertiesForUI() {
+        if (this.interfaceAgentOptionsData.StartDate) {
+            this.StartDateForDeltek = this.frmtDateToDate(this.interfaceAgentOptionsData.StartDate);
+        } else {
+            this.StartDateForDeltek = null;
+        }
+    }
+
+    formatPropertiesForAPI() {
+        if (this.StartDateForDeltek) {
+            this.interfaceAgentOptionsData.StartDate = this.dateToFrmtDate(this.StartDateForDeltek);
+        } else {
+            this.interfaceAgentOptionsData.StartDate = '';
+        }
     }
 
     getGridAgentWipOperationConfig() {
@@ -68,7 +100,7 @@ class optionsController extends configurationInterface {
     }
 
     saveOptionsData() {
-        if (this.queryData.agentType == 'Vendor') {
+        if (this.queryData.agentType == 'Vendor' && this.queryData.mrpType == 'ORACLE') {
             return this.saveVendor();
         }
         let agentOptionsString = this.queryData.interfaceOptionsString;
@@ -79,7 +111,8 @@ class optionsController extends configurationInterface {
             'SNAssignOperation',
             'RSTATUS',
         ];
-        if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
+        this.formatPropertiesForAPI();
+        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.interfaceAgentOptionsData.SNAssignTransTypeList) {
             this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList.map(row => {
                 let newObj = {};
                 allowedSnColumns.forEach(col => {
@@ -87,10 +120,13 @@ class optionsController extends configurationInterface {
                 });
                 return newObj;
             });
-            agentOptionsJson["TOracleToQAOptions.Data"] = this.interfaceAgentOptionsData;
+            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
+        }
+        if (!this.objectIsEmpty(this.interfaceAgentOptionsData)) {
+            agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
         if (!this.objectIsEmpty(this.outboundAgentOptionsData)) {
-            agentOptionsJson["TQAToOracleOptions.Data"] = this.outboundAgentOptionsData;
+            agentOptionsJson[this.outboundOptionsDataKey] = this.outboundAgentOptionsData;
         }
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
@@ -108,11 +144,12 @@ class optionsController extends configurationInterface {
                 } else {
                     this.domain.recordEdited = false;
                     lodash.merge(this.queryData, data.agentInfo);
-                    if (!this.objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData)) {
+                    if (!this.objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData) && !this.objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
                         this.queryData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
                     }
-                    this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions.oracleToQAOptionsData);
-                    this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions['TQAToOracleOptions.Data']);
+                    this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
+                    this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
+                    this.formatPropertiesForUI();
                 }
             });
     }

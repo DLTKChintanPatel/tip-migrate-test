@@ -1,4 +1,4 @@
-// LINT_TAG A224F6A5535F7C3AF59504843002F0AB574BC2A1E56A93DFD9327F74B39F49CE
+// LINT_TAG 68B5CC147D6A7E2772679187CA17144FADFE5AC225026003253BE4606CFFB63A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -129,9 +129,37 @@ class NcActionHistoryController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.ncsn ) {
+                    super.unlockNc(this.domain.selectedListRow.ncsn, true);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if ( this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0 ) {
+                    super.unlockNc(this.domain.selectedListRow.ncsn, true);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

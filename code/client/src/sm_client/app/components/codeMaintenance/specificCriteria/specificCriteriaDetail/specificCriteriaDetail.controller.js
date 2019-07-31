@@ -1,4 +1,4 @@
-// LINT_TAG 9C4BA1FF3E006BA2AD2E890D52639F716227704389134920072911F2DD0AF64B
+// LINT_TAG 321D66871E9184AA7EF248EF48FFF62089C2D83686F9E505E738E7C4EDC552FB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -854,6 +854,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
+        this.specificcriteriadomain.modifiedCritRecord = angular.copy(this.critRecord);
         this.dataChanged();
         this.manageScreenAccess();
     }

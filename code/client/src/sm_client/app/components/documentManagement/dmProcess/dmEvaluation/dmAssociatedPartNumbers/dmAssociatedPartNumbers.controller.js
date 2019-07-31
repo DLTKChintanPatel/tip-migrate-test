@@ -1,4 +1,4 @@
-// LINT_TAG EB3C3927A19F6D0863E14A921A3A5F0E09C95AF9CA2F723F29E461CBC907D89C
+// LINT_TAG EC44797EBAEA612FB8EFBAF076DCDBA356F578EAC85CB363762162F1193C1D76
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -166,6 +166,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             if (e.dataField == "partNumber") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
+                    e.row.data.partNumber = args.value;
                     self.gridData[self.selectedRelationIndex].modified = true;
                 };
             }

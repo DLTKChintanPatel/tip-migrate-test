@@ -1,4 +1,4 @@
-// LINT_TAG 23CD55A75B9CC2D6E1C905AEE9730D66F38DFE77C3BEF44BE3C1E3D8A0937CF6
+// LINT_TAG 7068EB2070ED829AB707F203DB126FEFA9416E172CD5D1042684A84FDA35E10B
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,10 @@ class serialAssignService {
         return this.dataService.getItemMaster( params ).then ( data => data.data );
     }
 
+    getCustomerPartRel ( params ) {
+        return this.dataService.getCustomerPartRel( params ).then ( data => data.data );
+    }
+
     createTc ( params ) {
         return this.dataService.createTc( params ).then ( data => data.data );
     }
@@ -35,6 +39,10 @@ class serialAssignService {
 
     autoGenerateSerialNumbers ( params ) {
         return this.dataService.autoGenerateSerialNumbers( params ).then ( data => data.data );
+    }
+
+    autoAssignCustSerialNumbers( params) {
+        return this.dataService.autoAssignCustSerialNumbers(params).then(data => data.data);
     }
 
     reassignSerialNumbersToWO ( params ) {
@@ -191,12 +199,12 @@ class serialAssignService {
                 "allowEditing": false
             },
             {
-                "alignment":    "center",
-                "dataField":    'custSerialNumber',
-                "caption":      lang.CUSTOMER_SERIAL_NUMBER,
-                "allowEditing": true,
-                headerCellTemplate: (columnHeader, headerInfo) => {
-                    if(custSnValidate === 'N' || custSnValidate === 'O') {
+                "alignment":          "center",
+                "dataField":          'custSerialNumber',
+                "caption":            lang.CUSTOMER_SERIAL_NUMBER,
+                "allowEditing":       true,
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    if (custSnValidate === 'N' || custSnValidate === 'O') {
                         columnHeader.append(lang.CUSTOMER_SERIAL_NUMBER);
                     } else {
                         columnHeader.append(`${lang.CUSTOMER_SERIAL_NUMBER}<span class="red-color">*</div>`);

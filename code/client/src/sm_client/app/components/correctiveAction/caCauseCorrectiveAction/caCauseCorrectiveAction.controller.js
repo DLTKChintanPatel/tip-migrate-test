@@ -1,4 +1,4 @@
-// LINT_TAG F53041EB2A16AD25FDEB405279969525DDEBCE71F0E0F679BB49158F1F830DF8
+// LINT_TAG 10FC611E2F15F524734BD705C6A309F07DDCA812CF6A5FFC6B7C4D1106A3AA3F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -722,15 +722,24 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownRcaPerformedBy () {
-        this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].RCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownPcaPerformedBy () {
-        this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.rcaPerformedBy, this.vari[0].PCA_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     loadCaData () {
@@ -812,20 +821,23 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     enableDisableFields () {
-        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
-        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
-        this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
+        if (this.caType) {
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.causeDescription.displayLabelID = "D4_ROOT_CAUSE_ANALYSIS" : this.lookUpUIElementById.causeDescription.displayLabelID = "ROOT_CAUSE_ANALYSIS";
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.correctiveActionDescription.displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
+            this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
 
-        this.setElementState( "detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
-        this.setElementState( "causeCode", "F", "O", "T" );
-        this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
-        this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
-        this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
-        let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
-        this.setElementState( "humanFactorCategory", lockThis, this.caType.validateHumanFactorCategory, "F" );
-        this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F" );
-        this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F" );
-        this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F" );
+            this.setElementState( "detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
+            this.setElementState( "causeCode", "F", "O", "T" );
+            this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
+            this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
+            this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
+            let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
+            this.setElementState( "humanFactorCategory", lockThis, this.caType.validateHumanFactorCategory, "F" );
+            this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F" );
+            this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F" );
+            this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F" );
+        }
+        this.setElementState( "actionDueDate", "F", "O", "F" );
     }
 
     populateCodes () {
@@ -992,7 +1004,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "mtsn":         this.caLineItem.causeMtsn,
             "businessUnit": this.userData.businessUnit
         };
-
         if ( causeMemoReqDto.mtsn != null && causeMemoReqDto.mtsn != 0 ) {
             let causeMemoText = this.domain.getMemoText( causeMemoReqDto.mtsn );
 
@@ -1001,8 +1012,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
                     .then( data => {
-                        this.caLineItem.causeDescription = data.text;
-                        this.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        if (causeMemoReqDto.mtsn == this.caLineItem.causeMtsn) { //Update only if that was last requested
+                            this.caLineItem.causeDescription = data.text;
+                            this.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1015,7 +1028,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "mtsn":         this.caLineItem.correctMtsn,
             "businessUnit": this.userData.businessUnit
         };
-
         if ( correctMemoReqDto.mtsn != null && correctMemoReqDto.mtsn != 0 ) {
             let correctMemoText = this.domain.getMemoText( correctMemoReqDto.mtsn );
 
@@ -1024,8 +1036,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( correctMemoReqDto )
                     .then( data => {
-                        this.caLineItem.correctiveActionDescription = data.text;
-                        this.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        if (correctMemoReqDto.mtsn == this.caLineItem.correctMtsn) { //Update only if that was last requested
+                            this.caLineItem.correctiveActionDescription = data.text;
+                            this.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1047,8 +1061,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             } else {
                 this.caCauseCorrectiveActionService.getMemoText( preventMemoReqDto )
                     .then( data => {
-                        this.caLineItem.preventiveActionDescription = data.text;
-                        this.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
+                        if (preventMemoReqDto.mtsn == this.caLineItem.preventMtsn) { //Update only if that was last requested
+                            this.caLineItem.preventiveActionDescription = data.text;
+                            this.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
+                        }
                     } );
             }
         } else {
@@ -1157,8 +1173,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( this.isFromCaUIConfig == false ) {
-            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
-                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsFollowup336 ) ) {
+            if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsCauseCorrect336 ) ) {
+                if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsCauseCorrect336 ) ) {
                     this.setIsStatusViewOnly( false );
                     this.domain.userHasEditAccess = true;
                 } else {
@@ -1377,13 +1393,20 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }
             } else {
                 if ( data.isCreateApprovalGroup ) {
-                    this.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                    openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+                    this.findFormLoaded.reassign = true;
+                    setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                        this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+                    }, 0);
                 } else {
                     this.caData.caResults = data.caRecord;
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                     this.domain.setSelectedListRow(this.caData.caResults);
-                    this.$state.go( 'app.correctiveaction.caapprovals', params );
+                    if (this.objectIsEmpty(this.userData.menuAccessMap.CAtsApprovals336) || this.userData.menuAccessMap.CAtsApprovals336 == 'N') {
+                        this.$state.go( this.$state.current.name, {}, { "reload": this.$state.current.name } );
+                    } else {
+                        this.$state.go( 'app.correctiveaction.caapprovals', params );
+                    }
                     //this.$state.go('app.correctiveaction.cacausecorrectiveaction', {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'});
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
                 }
@@ -1498,7 +1521,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev  == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls  == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
-                    if (!userCanEdit || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
+                    if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
                 }

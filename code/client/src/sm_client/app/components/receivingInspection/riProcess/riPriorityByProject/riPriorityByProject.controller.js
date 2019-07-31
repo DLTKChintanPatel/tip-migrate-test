@@ -1,4 +1,4 @@
-// LINT_TAG 13FE5ABE8DCFBBF00A3DFF41F6028AA49DF4CAACE9C924133D336BD2A1375F59
+// LINT_TAG D58D5FE1BED86BA819C133D18619ABD5BE1D9D3DACA3E635364033D5B6360B4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -15,6 +15,7 @@ class RiPriorityByProjectController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.findFormLoaded = {};
         console.log("RiPriorityByProject:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -42,7 +43,7 @@ class RiPriorityByProjectController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
+        if (this.userData.menuAccessMap.RIfrmRiPriorityProject23 && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -87,7 +88,7 @@ class RiPriorityByProjectController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -95,8 +96,8 @@ class RiPriorityByProjectController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "riPrioritySn": this.domain.currentSelectedRecord.riPrioritySn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.riPriorityByProjectService.deleteRiPriority(params).then(data => {
@@ -111,7 +112,7 @@ class RiPriorityByProjectController extends ComponentController {
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord, this.domain.currentSelectedRecord));
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;

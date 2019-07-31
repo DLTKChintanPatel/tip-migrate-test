@@ -1,4 +1,4 @@
-// LINT_TAG 24834927A6B7C2A02FFDCD311D51D369E8800CC126CAEF26F77EC525242AEE20
+// LINT_TAG 74E0CF3B5AA14829AD0C54D2D9C9D0FB558CB8345BBD13E9EFBFC2254FE51E1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -37,6 +37,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.loadingFirstArticle = false;
         this.editingField = false;
         this.validationData = null;
+        this.validationMap = new Map();
+        this.validatingSkillLevel = false;
+        this.validatingSkillLevelValue = null;
+        this.validatingSkillLevelValueSn = null;
         this.reqToolListingData = [];
         this.toolNumEntry = {
             "toolNum":            "",
@@ -178,6 +182,37 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "caption":   "Req Satisfied"
             } ];
         return columns;
+    }
+
+    checkSkillValidation(params) {
+        if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
+            this.validatingSkillLevel = true;
+            this.validatingSkillLevelValue = params.value;
+            this.validatingSkillLevelValueSn = params.valueSn;
+            checkSkillValidation(this, params);
+        }
+    }
+
+    hasTriedValidation (critCode, riResultPk) {
+        return this.validationMap.has(`${critCode}:${riResultPk}`);
+    }
+
+    hasValidationPassed (critCode, riResultPk) {
+        let entry = this.validationMap.get(`${critCode}:${riResultPk}`);
+        if (entry) {
+            return entry.validated;
+        } else {
+            return false;
+        }
+    }
+
+    hasValidationFailed (critCode, riResultPk) {
+        let entry = this.validationMap.get(`${critCode}:${riResultPk}`);
+        if (entry) {
+            return !entry.validated;
+        } else {
+            return false;
+        }
     }
 
     setEditingStatus() {
@@ -535,29 +570,37 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
                         }
                     };
-                }
-                e.editorOptions.onKeyDown = (args) => {
-                    $log.info('Got keypress', args);
-                    if (args.event.keyCode == 40 || args.event.keyCode == 13) {
-                        // ArrowDown or Enter
-                        args.event.preventDefault();
-                        args.event.stopPropagation();
-                        //args.event.stopImmediatePropagation();
-                        this.$timeout(() => {
-                            e.component.saveEditData().then(() => {
-                                this.$timeout(() => {
-                                    if ((e.row.rowIndex) && (e.row.rowIndex < (e.component.totalCount() - 1))) {
-                                        e.component.selectRowsByIndexes([ e.row.rowIndex + 1 ]);
-                                        e.component.focus(e.component.getCellElement(e.row.rowIndex + 1, e.dataField));
-                                        this.$timeout(() => {
-                                            e.component.editCell(e.row.rowIndex + 1, e.dataField);
-                                        }, 0);
+                } else if (e.dataField == "measure") {
+                    e.editorOptions.onKeyDown = (args) => {
+                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                            var selKey = e.component.getSelectedRowKeys();
+                            e.setValue(args.event.target.value);
+                            e.component.saveEditData().done(() => {
+                                if (selKey.length) {
+                                    var currentKey = selKey[0];
+                                    var index = e.component.getRowIndexByKey(currentKey);
+                                    if (args.event.keyCode == 38) {
+                                        e.component.cancelEditData();
+                                        index--;
+                                        if (index >= 0) {
+                                            e.component.selectRowsByIndexes([ index ]);
+                                        }
+                                    } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                                        index++;
+                                        if (index < (e.component.totalCount() - 1)) {
+                                            e.component.selectRowsByIndexes([ index ]);
+                                            $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                                            e.component.focus(e.component.getCellElement(index, e.dataField));
+                                            e.component.editCell(index, e.dataField);
+                                        }
                                     }
-                                }, 0);
+                                }
                             });
-                        }, 0);
-                    }
-                };
+                            args.event.preventDefault();
+                            args.event.stopPropagation();
+                        }
+                    };
+                }
                 e.editorOptions.onValueChanged = function (args) {
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                         if (e.dataField == "serialNum") {

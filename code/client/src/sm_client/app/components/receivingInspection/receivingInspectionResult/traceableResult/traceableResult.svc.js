@@ -1,4 +1,4 @@
-// LINT_TAG DE41D90E7266113946DF293A5A70911246338BFEBA0E359CA3B31B0FD93B2B3C
+// LINT_TAG 735BED321CB0445FA4A3CD4C0941E800923171FAB2FB0756CC803DFA84E4D934
 'use strict';
 
 class TraceableResultService {
@@ -12,116 +12,121 @@ class TraceableResultService {
 
     getListGridColumns(lang) {
         // TODO: update unknown fields with correct data fields
-        let columns = [{
-                alignment: 'center',
-                dataField: 'unknown',
-                caption: lang.CONFIGURATION_CREATED
+        let columns = [ {
+            "alignment":          'center',
+            "dataField":          'configCreated',
+            "caption":            lang.CONFIGURATION_CREATED,
+            "dataType":           'boolean',
+            "calculateCellValue": function ( data ) {
+                let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
+                return cellvalue;
             },
-            {
-                alignment: 'center',
-                dataField: 'beginningSn',
-                caption: lang.SERIAL_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'beginningSn',
+            "caption":   lang.SERIAL_NUMBER
+        },
+        {
+            "name":      'qtySn',
+            "alignment": 'center',
+            "dataField": 'qtySn',
+            "caption":   lang.QUANTITY
+        }, {
+            "alignment": 'center',
+            "dataField": 'lotCode',
+            "caption":   lang.LOT_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateCode',
+            "caption":   lang.DATE_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'heatCode',
+            "caption":   lang.HEAT_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'traceCode',
+            "caption":   lang.TRACE_CODE
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'shelfLifeExpire',
+            "caption":            lang.SHELF_LIFE_EXPIRATION,
+            "calculateCellValue": (data) => {
+                let cellValue = (data) ? this.dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
+                return cellValue;
             },
-            {
-                name: 'qtySn',
-                alignment: 'center',
-                dataField: 'qtySn',
-                caption: lang.QUANTITY
-            },{
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'traceCode',
-                caption: lang.TRACE_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'shelfLifeExpire',
-                caption: lang.SHELF_LIFE_EXPIRATION,
-                calculateCellValue: (data) => {
-                    let cellValue = (data) ? this.dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
-                    return cellValue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'manufacturer',
-                caption: lang.MANUFACTURER
-            },
-            {
-                alignment: 'center',
-                dataField: 'manufacturerDesc',
-                caption: lang.MANUFACTURER_DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'systemLot',
-                caption: lang.SYSTEM_LOT
-            },
-            {
-                alignment: 'center',
-                dataField: 'action',
-                caption: lang.DISPOSITION_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'supplierSn',
-                caption: lang.SUPPLIER_SERIAL_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'riNcsn',
-                caption: lang.NC_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'unknown',
-                caption: lang.STATUS
-            },
-            {
-                alignment: 'center',
-                dataField: 'hostOrderNumber',
-                caption: lang.HOST_ORDER_NUMBER
-            },
-            {
-                alignment: 'center',
-                dataField: 'whoResp',
-                caption: lang.REVISED_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateTransact',
-                dataType : 'date',
-                caption: lang.DATE_TRANSACTED
-            },
-            {
-                alignment: 'center',
-                dataField: 'storedUid',
-                caption: lang.STORED_UID
-            },
-            {
-                alignment: 'center',
-                dataField: 'concatenatedUid',
-                caption: lang.CONCATENATED_UID
-            },
-            {
-                alignment: 'center',
-                dataField: 'uidConfirmed',
-                caption: lang.UID_CONFIRMED
-            },
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'manufacturer',
+            "caption":   lang.MANUFACTURER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'manufacturerDesc',
+            "caption":   lang.MANUFACTURER_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'systemLot',
+            "caption":   lang.SYSTEM_LOT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'action',
+            "caption":   lang.DISPOSITION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'supplierSn',
+            "caption":   lang.SUPPLIER_SERIAL_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'riNcsn',
+            "caption":   lang.NC_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'unknown',
+            "caption":   lang.STATUS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'hostOrderNumber',
+            "caption":   lang.HOST_ORDER_NUMBER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoResp',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateTransact',
+            "dataType":  'date',
+            "caption":   lang.DATE_TRANSACTED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'storedUid',
+            "caption":   lang.STORED_UID
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'concatenatedUid',
+            "caption":   lang.CONCATENATED_UID
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'uidConfirmed',
+            "caption":   lang.UID_CONFIRMED
+        },
         ];
         return columns;
     }
@@ -129,43 +134,43 @@ class TraceableResultService {
     getFaiCompleteGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'serialNum',
-                caption: lang.SERIAL_NUMBER
-            },{
-                alignment: 'center',
-                dataField: 'qtySn',
-                caption: lang.QUANTITY
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang.SERIAL_NUMBER
+            }, {
+                "alignment": 'center',
+                "dataField": 'qtySn',
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'traceCode',
-                caption: lang.TRACE_CODE
+                "alignment": 'center',
+                "dataField": 'traceCode',
+                "caption":   lang.TRACE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'storedUid',
-                caption: lang.STORED_UID
+                "alignment": 'center',
+                "dataField": 'storedUid',
+                "caption":   lang.STORED_UID
             },
             {
-                alignment: 'center',
-                dataField: 'concatenatedUid',
-                caption: lang.CONCATENATED_UID
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
+                "caption":   lang.CONCATENATED_UID
             },
         ];
         return columns;
@@ -174,39 +179,39 @@ class TraceableResultService {
     getTraceAssignedGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'qtySn',
-                caption: lang.QUANTITY
+                "alignment": 'center',
+                "dataField": 'qtySn',
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'serialNum',
-                caption: lang.SERIAL_NUMBER
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang.SERIAL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'traceCode',
-                caption: lang.TRACE_CODE
+                "alignment": 'center',
+                "dataField": 'traceCode',
+                "caption":   lang.TRACE_CODE
             },
         ];
         return columns;
     }
-    
+
     dateToFrmtDateDetailed(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);
@@ -234,10 +239,222 @@ class TraceableResultService {
         }
     }
 
+    // BEGINNING OF CODE FOR GENERATING TRACEABLE CONFIGURATIONS
+
+    getConfigurationPartRev ( params ) {
+        return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+    }
+
+    getTraceableBOMUpper ( params ) {
+        return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
+    }
+
+    getTccTop () {
+        let tccTopView = [
+            {
+                "id":               "tccOperationCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "OPERATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "operationCode",
+                "ngClickEventName": "openOperationFind"
+            },
+            {
+                "id":               "tccWorkOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openTccWorkOrderFind",
+            },
+            {
+                "id":               "tccPartNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openTccPartFind"
+            },
+            {
+                "id":             "tccPartRevision",
+                "elementType":    "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "partRevision"
+            },
+            {
+                "id":             "tccSerialNumber",
+                "elementType":    "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible":      false,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "serialNumber"
+            }
+        ];
+        return tccTopView;
+    }
+
+    getTccMiddle () {
+        let tccMiddleView = [
+            {
+                "id":             "tccQuantity",
+                "elementType":    "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "quantity"
+            },
+            {
+                "id":             "tccLotCode",
+                "elementType":    "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "lotCode"
+            },
+            {
+                "id":             "tccDateCode",
+                "elementType":    "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "dateCode"
+            },
+            {
+                "id":             "tccHeatCode",
+                "elementType":    "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "heatCode"
+            },
+            {
+                "id":             "tccTraceCode",
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "traceCode"
+            },
+            {
+                "id":             "tccReceiverNum",
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "receiverNum"
+            }
+        ];
+        return tccMiddleView;
+    }
+
+    getTccBottom () {
+        let tccBottomView = [
+            {
+                "id":             "useTraceBom",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_TRACE_BOM",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "useTraceBom"
+            },
+            {
+                "id":             "usePickList",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_WO_PICK_LIST",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "usePickList"
+            },
+            {
+                "id":             "ulComments",
+                "elementType":    "textarea",
+                "displayLabelID": "UPPER_LEVEL_COMMENTS",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "ulComments"
+            }
+        ];
+        return tccBottomView;
+    }
+
+    getBomPartRevListColumns ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'ulPartNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            }
+
+        ];
+    }
+
+    createTc ( params ) {
+        return this.dataService.createTc( params ).then ( data => data.data );
+    }
+
+    // END OF CODE FOR GENERATING TRACEABLE CONFIGURATIONS
+
     static factory(dataService) {
         return new TraceableResultService(dataService);
     }
 }
 
-TraceableResultService.factory.$inject = ['dataService'];
+TraceableResultService.factory.$inject = [ 'dataService' ];
 export default TraceableResultService;

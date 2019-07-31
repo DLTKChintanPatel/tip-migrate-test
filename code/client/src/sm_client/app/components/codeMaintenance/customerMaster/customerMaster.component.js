@@ -1,17 +1,17 @@
-// LINT_TAG 716D43510606D25F174800A1713C13E4D8C874B97F240896E322E63F8904BF47
+// LINT_TAG 60ED109DD0E0EF8DFE4763998AD51DD37F273687D930912D51FCB00592823A1F
 'use strict';
 import template from './customerMaster.html!text';
-import controller from './customerMaster.controller';
+import controller from './customerMasterState.controller';
 
-let customerMasterComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let customerMasterComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default customerMasterComponent;

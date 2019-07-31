@@ -1,30 +1,30 @@
-// LINT_TAG 187DC2F697A34B9DE6251F9E8AF3C941F29040F3C3559396FEA3C39B3BBA1468
+// LINT_TAG D536DFE4B2BF26BCEFF7CE1AC98A12854B034A57E895C20C52E2C475224C1174
 'use strict';
 import $log from 'hlog';
-import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller'
+import RiPriorityByPartNumberController from '../riPriorityByPartNumber.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberController {
     constructor(riPriorityByPartNumberQueryService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPartNumberService, messageDialogBoxService) {
-        super("riPriorityByPartNumberQuery", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPartNumberQuery", riPriorityByPartNumberService, dataService, $state, riPriorityByPartNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
         this.parentScope = $scope.$parent.$parent;
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.query = {};
     }
 
-    query(){
+    query() {
         $log.info( 'query' );
         let params = {
-            partNumber: this.domain.query.partNumber,
-            inspPriority: this.domain.query.inspPriority,
-            businessUnit: this.userData.businessUnit
+            "partNumber":   this.domain.query.partNumber,
+            "inspPriority": this.domain.query.inspPriority,
+            "businessUnit": this.userData.businessUnit
         };
         this.updateMRUs();
         this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
@@ -46,9 +46,9 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
                 }
             } );
     }
-    
+
     updateMRUs () {
-        if(this.domain.query.partNumber) {
+        if (this.domain.query.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
         }
     }
@@ -61,9 +61,11 @@ class RiPriorityByPartNumberQueryController extends RiPriorityByPartNumberContro
     }
 
     openPartNumberFindForm () {
-        openPartNumberFindForm(this, false);
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, false);
+        }, 0);
     }
-  
 }
 
 export default RiPriorityByPartNumberQueryController;

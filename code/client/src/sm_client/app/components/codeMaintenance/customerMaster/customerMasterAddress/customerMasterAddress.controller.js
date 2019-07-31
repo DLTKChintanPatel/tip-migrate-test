@@ -1,11 +1,11 @@
-// LINT_TAG 9B32AA9C4FFD4E4C4414145793D052A7AABA8FE458F0C3FC756B7067D1784E0D
+// LINT_TAG BEA85E59D4D15099EEDDE8299C664D167D77A10D8423476974A89CDF4000EE0E
 'use strict';
 import $log from 'hlog';
-import CustomerMasterController from '../customerMaster.controller'
+import CustomerMasterController from '../customerMaster.controller';
 
-class CustomerMasterFormViewController extends CustomerMasterController {
-    constructor(customerMasterAddressService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $timeout, customermasterservice) {
-        super(customerMasterAddressService, dataService, $state, customermasterdomain, $stateParams, $q, $scope)
+class CustomerMasterAddressController extends CustomerMasterController {
+    constructor(customerMasterAddressService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice, messageDialogBoxService) {
+        super('customerMasterAddress', customerMasterAddressService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -17,6 +17,10 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.addressDataEdited = false;
+
+        this.accessType = this.userData.menuAccessMap.MDtsGCustAddress964.accessType;
+        this.screenViewOnly = (this.accessType != 'E');
+
         this.setScreenData();
 
         let self = this;
@@ -57,7 +61,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         }
     }
 
-
     dataModified() {
         this.selectedAddressCopy = angular.copy(this.selectedAddress);
         this.addressDataEdited = true;
@@ -77,15 +80,14 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         this.addressNewRecord = true;
     }
 
-
     saveAddress() {
         if (this.selectedAddress.country && this.selectedAddress.address1 != null) {
             if (!this.selectedAddress.gCustomerSitesPk) {
                 this.selectedAddress.gCustomerSitesPk = 0;
             }
             let params = {
-                gCustomerSites: this.selectedAddress
-            }
+                "gCustomerSites": this.selectedAddress
+            };
 
             this.dataService.saveUpdateCustomerAddress(params)
                 .then(data => {
@@ -116,7 +118,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         angular.element('#yesNoAddressWarningModal').modal('show');
     }
 
-
     modelClickYes() {
         this.deleteAddressData();
     }
@@ -124,9 +125,9 @@ class CustomerMasterFormViewController extends CustomerMasterController {
     deleteAddressData() {
         let params = {
             "gCustomerSitesPk": this.selectedAddress.gCustomerSitesPk,
-            "customerNumber": this.selectedAddress.customerNumber,
-            "RStatus": this.selectedAddress.RStatus,
-            "businessUnit": this.selectedAddress.businessUnit
+            "customerNumber":   this.selectedAddress.customerNumber,
+            "RStatus":          this.selectedAddress.RStatus,
+            "businessUnit":     this.selectedAddress.businessUnit
         };
         this.dataService.deleteCustomerAddress(params).then(data => {
             if (data.data.message) {
@@ -162,7 +163,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             this.selectedAddressIndex++;
             this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
         }
-
     }
 
     firstRecord() {
@@ -170,7 +170,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
             this.selectedAddressIndex = 0;
             this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];
         }
-
     }
 
     lastRecord() {
@@ -217,7 +216,6 @@ class CustomerMasterFormViewController extends CustomerMasterController {
         }
         return result;
     }
-
 }
 
-export default CustomerMasterFormViewController;
+export default CustomerMasterAddressController;

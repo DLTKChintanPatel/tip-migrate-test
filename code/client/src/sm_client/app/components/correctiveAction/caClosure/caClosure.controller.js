@@ -1,4 +1,4 @@
-// LINT_TAG FE20DD8EC5184D8653148B775D6F14ADA871B8FD73C52B710095BBB3FC93513B
+// LINT_TAG 40A6E497717AA24561D552CEDA295CB3F478F8EA8FCFF736C854EB68B52DB520
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -58,10 +58,13 @@ class CaClosureController extends CorrectiveActionController {
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+            self.domain.clearMemoText();
             self.activate();
         } );
         $scope.$on( 'CA_RECORD_SAVE', function () {
-            self.saveData();
+            self.saveData().then(data => {
+                self.resetMemoTextFlags();
+            });
         } );
         $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
             if (opt && opt.assignTo) {
@@ -275,11 +278,17 @@ class CaClosureController extends CorrectiveActionController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     drilldownTeamRecognizedBy () {
-        this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown( this.caLineItem.revisedBy, this.vari[0].RECOGNITION_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
     }
 
     initAttachmentBars () {
@@ -318,7 +327,7 @@ class CaClosureController extends CorrectiveActionController {
 
     /**This function will update the properties in UI layout based on setup*/
     showHideFieldsBasedOnCaType () {
-        if ( this.caType.typeStyle === 'T' ) {
+        if ( this.caType && this.caType.typeStyle === 'T' ) {
             this.lookUpUIElementById.teamRecognized.isVisible = true;
             this.lookUpUIElementById.dateTeamRecognized.isVisible = true;
             this.lookUpUIElementById.teamRecognizedBy.isVisible = true;
@@ -345,7 +354,7 @@ class CaClosureController extends CorrectiveActionController {
         this.domain.clearMemoText();
 
         if ( cleanup ) {
-            super.saveAndCleanup( params, cleanup );
+            return super.saveAndCleanup( params, cleanup );
         } else {
             return this.caClosureService.saveCaClosure( params )
                 .then( data => {
@@ -422,11 +431,8 @@ class CaClosureController extends CorrectiveActionController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.caLineItem = this.caData.caClosure[this.scope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
+        this.domain.clearMemoText();
         this.updateViews();
-    }
-
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
     }
 
     updateViews () {
@@ -457,12 +463,12 @@ class CaClosureController extends CorrectiveActionController {
             let closeMemoText = this.domain.getMemoText( closureMemoReqDto.mtsn );
 
             if ( closeMemoText != null ) {
-                this.caLineItem.descriptionText = closeMemoText;
+                this.caLineItem.closureComment = closeMemoText;
             } else {
                 this.caClosureService.getMemoText( closureMemoReqDto )
                     .then( data => {
                         this.caLineItem.closureComment = data.text;
-                        this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
+                        // this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
                     } );
             }
         } else {
@@ -578,7 +584,7 @@ class CaClosureController extends CorrectiveActionController {
 
     /**Draw red asterisk after field label */
     drawAsterisks () {
-        this.lookUpUIElementById.teamRecognized.isRequired = this.caType.typeStyle === 'T' ? true : false;
+        this.lookUpUIElementById.teamRecognized.isRequired = ((this.caType && this.caType.typeStyle === 'T') ? true : false);
     }
 
     processToCLS (reassignTo) {
@@ -649,7 +655,8 @@ class CaClosureController extends CorrectiveActionController {
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.caType.type);
+                    let caTypeLocal = this.caType && this.caType.type ? this.caType.type : "";
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caTypeLocal);
                     if (result && result.message) {
                         $log.warn("Error from server on uiLoad: ", result.message);
                     }

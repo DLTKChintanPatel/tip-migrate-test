@@ -1,4 +1,4 @@
-// LINT_TAG 12CC16447A1C10B3E03A822CBD779F5AC11603B38953230BC83A19D3F6C395F2
+// LINT_TAG 3B7077FE85AB150811C4BCFD83E5D11C3B5D0058B29F73EF37B01B16CA75088E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -12,9 +12,9 @@ var multiSelect = false;
 class StockRoomLocFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService) {
         this.name = 'stockRoomLocFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.stockLocationListGridContainer = 'stockLocationListGridContainer'
+        this.stockLocationListGridContainer = 'stockLocationListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -26,35 +26,34 @@ class StockRoomLocFindFormController {
     initialize() {
         this.stockLocationListGridConfig = this.getstockLocationListGridConfig();
         this.stockLocationListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findAssetFamilyCodes() {
         angular.element('#findStockLocResult').trigger('click');
         this.stockLocationListGridData = [];
         let params = {
-            location: this.findForm.location,
-            locationDesc: this.findForm.locationDesc,
-            businessUnit: this.userData.businessUnit,
-        }
+            "location":     this.findForm.location,
+            "locationDesc": this.findForm.locationDesc,
+            "businessUnit": this.userData.businessUnit,
+        };
         this.dataService.listStockRoomLocation(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#assetFamilyQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.stockLocationListGridData = data.data.gtLocationList;
                 if (!this.stockLocationListGridData || !(this.stockLocationListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -66,9 +65,9 @@ class StockRoomLocFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -84,25 +83,25 @@ class StockRoomLocFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.assetFamilyRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.assetFamilyRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
     getAssetFamilyListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'location',
-                caption: 'STOCK_ROOM_LOCATION',
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   'STOCK_ROOM_LOCATION',
             },
             {
-                alignment: 'center',
-                dataField: 'locationDesc',
-                caption: 'DESCRIPTION'
+                "alignment": 'center',
+                "dataField": 'locationDesc',
+                "caption":   'DESCRIPTION'
             },
 
         ];
@@ -113,7 +112,6 @@ class StockRoomLocFindFormController {
         let dataGrid = getGridInstance(this.stockLocationListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.stockRoomLocFindFormGridClickOK(selectedRows);
-
     }
 
     assetFamilyGridClickCancel() {
@@ -121,8 +119,8 @@ class StockRoomLocFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.assetFamilyRowData = {}
+        this.findForm = {};
+        this.assetFamilyRowData = {};
     }
 
     drilldownAssetFamily(index) {
@@ -165,13 +163,12 @@ class StockRoomLocFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export function openStockRoomLocFindForm(pageScope, selectionModeMultiple) {
@@ -187,7 +184,6 @@ export function openStockRoomLocFindForm(pageScope, selectionModeMultiple) {
     } else {
         multiSelect = false;
     }
-
 }
 
 export default StockRoomLocFindFormController;

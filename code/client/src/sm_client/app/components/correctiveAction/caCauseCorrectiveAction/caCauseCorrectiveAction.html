@@ -20,16 +20,9 @@
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
-                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
-                    </div>
-                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-if="vm.caType.disableTaskPlan == 'F' && !vm.isStatusViewOnly" ng-disabled="vm.caLineItem.detailTaskPlanReq == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
-                    </div>
-                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromCaUIConfig || !vm.userData.isWebAdmin || !vm.caTypeDomain || vm.caTypeDomain.isScreenReadOnly"
-                                ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
-                    </div>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-if="vm.caType.disableTaskPlan == 'F' && !vm.isStatusViewOnly" ng-disabled="vm.caLineItem.detailTaskPlanReq == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromCaUIConfig || !vm.userData.isWebAdmin || !vm.caTypeDomain || vm.caTypeDomain.isScreenReadOnly" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -126,12 +119,6 @@
     </div>
 </div>
 
-<!-- Supplier Find Form -->
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
-
-<!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
-
 <!-- Standard Text Modal -->
 <div class="modal fade" id="standardTextSelect" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -192,9 +179,12 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- <tipsupplierfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.supplier"></tipsupplierfindform> -->
+
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
-<!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>

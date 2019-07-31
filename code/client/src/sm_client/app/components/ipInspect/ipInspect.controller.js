@@ -1,4 +1,4 @@
-// LINT_TAG 3D0D63C58417B86AA931DD85136BCC32F95BD401618DB5592650E744BA13BE11
+// LINT_TAG 6334153E624436593AB6ED76332438EFDA393092AED643FCFD1E1E32F123D517
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -25,7 +25,7 @@ class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, ipinspectdomain );
         this.name = "ipInspect";
         this.dataService = dataService;
         this.domain = ipinspectdomain;
@@ -2000,8 +2000,18 @@ class IpInspectController extends ComponentController {
             return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
         } else {
             //TODO figure out for standalone
-            if ( (this.unassigned && this.unassigned.length > 0) || (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0)) {
+            if (this.unassigned && this.unassigned.length > 0) {
                 return true;
+            }
+            if (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+                for (let i = 0; i < this.domain.ipDto.serialList.length; i++) {
+                    let item = this.domain.ipDto.serialList[i];
+                    if (item.serialNum) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
             }
             return false;
         }
@@ -2984,7 +2994,7 @@ class IpInspectController extends ComponentController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialNum = '';

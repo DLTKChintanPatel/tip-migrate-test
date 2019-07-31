@@ -1,4 +1,4 @@
-// LINT_TAG EB23FD139EBA826B51419BF35CFC2CBD548362FED7EC0043EBB9534927D60911
+// LINT_TAG 19F92501646ABA1D259382C51EEB7CD7D5AF3D344E4C9DFB11CDDD9F0087193E
 'use strict';
 import $log from 'hlog';
 
@@ -92,7 +92,7 @@ class DmProcessDomain {
             this.dmData.dmRecord.docAuthor = userData.loginId;
         }
         this.dmData.dmRecord.whoModified = userData.loginId;
-        if (!dmType.type.autoAssignDocOwner) {
+        if (dmType.type.autoAssignDocOwner) {
             this.dmData.dmRecord.owner = dmType.type.autoAssignDocOwner;
         }
         if (dmType.type.autoFillTitle === "T") {

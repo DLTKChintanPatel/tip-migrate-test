@@ -1,8 +1,8 @@
-// LINT_TAG 2076F50D586ABF92CEDC51E1EEAA8F2A09B0077C3C62223FAADFDC16C11E8EF4
+// LINT_TAG DF04B18B7086B0F1FA313E5ECE9573E8E5030836B7115559E29F791F1CB406EF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, initGridStateStoring } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -21,6 +21,7 @@ class ReassigneeFindFormController {
         this.name = 'assigneeFindForm';
         this.dataService = dataService;
         this.assigneeListGridContainer = 'assigneeListGridContainer';
+        this.assigneeListGridGenericName = 'reassignFindFormGrid';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.enums = new Enums();
@@ -151,6 +152,17 @@ class ReassigneeFindFormController {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
         };
+        gridConfig.stateStoring = {
+            "enabled":       true,
+            "savingTimeout": 5000,
+            "type":          'custom',
+            "customLoad":    () => {
+                return this.dataService.getGridLayout( this.dataService.getUser(), this.assigneeListGridGenericName, null );
+            },
+            "customSave": ( e ) => {
+                return this.dataService.setGridLayout( this.dataService.getUser(), this.assigneeListGridGenericName, null, e );
+            }
+        };
         return gridConfig;
     }
 
@@ -196,11 +208,6 @@ class ReassigneeFindFormController {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'forceLoginIdUse',
-                "caption":   lang.FORCE_LOGINID_USE,
-            },
-            {
                 "alignment":    'center',
                 "dataField":    'apprGrp',
                 "caption":      lang.APPR_GRP,
@@ -210,6 +217,41 @@ class ReassigneeFindFormController {
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupName',
+                "caption":   lang.GRP_NAME,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'forceLoginIdUse',
+                "caption":   lang.FORCE_LOGINID_USE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'telephone',
+                "caption":   lang.TELEPHONE_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'titleOccupation',
+                "caption":   lang.TITLE_OCCUPATION,
             },
             {
                 "alignment": 'center',
@@ -238,11 +280,6 @@ class ReassigneeFindFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'groupName',
-                "caption":   lang.GRP_NAME,
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'description',
                 "caption":   lang.DESCRIPTION,
             },
@@ -250,32 +287,6 @@ class ReassigneeFindFormController {
                 "alignment": 'center',
                 "dataField": 'ncEscalationEmailUser',
                 "caption":   lang.NC_ESCALATION_EMAIL_USER,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'firstName',
-                "caption":   lang.FIRST_NAME,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lastName',
-                "caption":   lang.LAST_NAME,
-            },
-
-            {
-                "alignment": 'center',
-                "dataField": 'telephone',
-                "caption":   lang.TELEPHONE_NUMBER,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'email',
-                "caption":   lang.EMAIL,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'titleOccupation',
-                "caption":   lang.TITLE_OCCUPATION,
             },
             {
                 "alignment": 'center',
@@ -311,18 +322,26 @@ class ReassigneeFindFormController {
         }
 
         angular.element('#reassignModel').modal('hide');
-        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
-            this.getAppIds();
-        } else {
-            this.reassign();
+        this.reassign();
+    }
+
+    getModuleForScreenName(moduleScreenName) {
+        let result = "";
+        switch (moduleScreenName) {
+            case "NC_TYPE_FIELD":
+                result = 'NC';
+                break;
+            default:
+                result = moduleScreenName;
         }
+        return result;
     }
 
     getAppIds() {
         let params = {
             "approvalGroup": this.appGroup.approvalGroup,
             "businessUnit":  this.userData.businessUnit,
-            "module":        funcModule,
+            "module":        this.getModuleForScreenName(funcModule),
             "approval":      isApproval
         };
         this.dataService.getApprGroupsIds(params).then(data => {

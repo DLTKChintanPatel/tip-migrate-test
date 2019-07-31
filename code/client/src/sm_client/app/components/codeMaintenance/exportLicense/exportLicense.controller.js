@@ -1,4 +1,4 @@
-// LINT_TAG CD8182474C2232D6C9D6188641E9D9CB8DB65E0253CD0EF418DB8A011942AB7E
+// LINT_TAG 64AB060710978BD61316DA57F4C5A246D22DE62940728657D90529B252C1672E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -12,6 +12,7 @@ class ExportLicenseController extends ComponentController {
         this.Scope = $scope.vm;
         this.scope = $scope;
         this.$state = $state;
+        this.findFormLoaded = {};
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -113,6 +114,14 @@ class ExportLicenseController extends ComponentController {
                             angular.element('#elWarningModal').modal('show');
                         } else if (data.data.message == "EL_COUNTRY_CODES_IS_INVALID") {
                             this.warningMessage = this.vari[0].EL_COUNTRY_CODES_IS_INVALID;
+                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                            angular.element('#elWarningModal').modal('show');
+                        } else if (data.data.message == "INVALID_EXPORT_CLASSIFICATION_US") {
+                            this.warningMessage = this.vari[0].INVALID_EXPORT_CLASSIFICATION_US;
+                            this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
+                            angular.element('#elWarningModal').modal('show');
+                        } else if (data.data.message == "INVALID_EXPORT_CLASSIFICATION_UK") {
+                            this.warningMessage = this.vari[0].INVALID_EXPORT_CLASSIFICATION_UK;
                             this.warningMessage = this.getReplacedWarningMessage(this.warningMessage, "%1%", data.data.invalidData);
                             angular.element('#elWarningModal').modal('show');
                         } else {

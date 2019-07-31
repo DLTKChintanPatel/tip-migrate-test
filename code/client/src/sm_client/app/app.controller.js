@@ -1,4 +1,4 @@
-// LINT_TAG 56E112C1D9B6624AD1388DDDB5185178C2BA02E34173EBC2E697A40AB781C258
+// LINT_TAG 37F33A3D9451DBF244FA07E1F49190FEFC25C233DC874262ACFD727C401F3FDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1030,11 +1030,11 @@ class AppController extends ComponentController {
 
     userCanViewPageForGt(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return (!this.objectIsEmpty(this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].menuItem != 'N');
+        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].menuItem != 'N');
     }
 
     userCanEditPageForGt(menuItem) {
-        return (!this.objectIsEmpty(this.userData.gtData.gtAccessMap[menuItem])
+        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap[menuItem])
             && this.userData.gtData.gtAccessMap[menuItem].accessType == 'E');
     }
 
@@ -1657,7 +1657,7 @@ class AppController extends ComponentController {
                 break;
             }
             case 'Favorites': {
-                this.getUserFavorites();
+                this.waitForUserData();
                 $log.info("selectedFavoriteMenu: ", this.selectedFavoriteMenu);
                 this.isMegaMenu = false;
                 this.isFavorite = true;
@@ -3092,286 +3092,286 @@ class AppController extends ComponentController {
 
     getGageTool(lang) {
         //console.log("getGageTool "+JSON.stringify(lang));
+        let menuItemArr = [];
+        if (this.userData.businessUnitObj.buIsMasterBu != 'T') {
+            menuItemArr.push({
+                "menuName": lang.PROCESS,
+                "ul":       [
+                    {
+                        "li": [
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtMaintBase231'),
+                                "name":       lang.GT_MASTER,
+                                "url":        "app.gtmaster.gtmastergridview", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231 ? this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibration231'),
+                                "name":       lang.GT_PROCESS,
+                                "url":        "app.gtprocess.gtprocesslist", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
+                                "name":       lang.ASSET_INVENTORY,
+                                "url":        "app.assetinventory.assetinventoryquery", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtRepair233'),
+                                "name":       lang.ASSET_REPAIR,
+                                "url":        "app.assetrepair.assetrepairquery", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRepair233 ? this.userData.gtData.gtAccessMap.GTfrmGtRepair233.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtIssuedToUpdate233'),
+                                "name":       lang.ISSUED_TO_UPDATE,
+                                "url":        "app.issuedtoupdate", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtRecordToolUsage233'),
+                                "name":       lang.RECORD_TOOL_USAGE,
+                                "url":        "app.recordtoolusage", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanEditPageForGt('GTfrmCheckOutCustomer233')
+                                    || this.userCanEditPageForGt('GTfrmCheckOutEmp233')
+                                    || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
+                                    || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
+                                "name": lang.TRANSACTION_OUT,
+                                "url":  "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
+                            },
+                            {
+                                "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
+                                            || this.userCanEditPageForGt('GTfrmCheckInEmp233')
+                                            || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
+                                            || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
+                                "name": lang.TRANSACTION_IN,
+                                "url":  "app.gtcheckintransaction",
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
+                                "name":       lang.ASSET_TRANSACTION,
+                                "url":        "app.assettransaction.assettransactiongridview", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233 ? this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
+                                "name":       lang.GAGE_R_R_ANALYSIS,
+                                "url":        "app.gagerr.gagerrquery",
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
+                            }
+                        ]
+                    }
+                ]
+            });
+            menuItemArr.push({
+                "menuName": lang.REPORTS,
+                "ul":       [
+                    {
+                        "li": [
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtCalibSchedRpt239'),
+                                "name":       lang.CALIBRATION_SCHEDULE,
+                                "url":        "app.codemaintenance.gtcalibrationschedule", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalibSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtCalibSchedRpt239.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtPmSchedRpt239'),
+                                "name":       lang.PM_SCHEDULE,
+                                "url":        "app.codemaintenance.gtpmschedule", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibCertLetter239'),
+                                "name":       lang.CALIBRATION_CERTIFICATION_LETTER,
+                                "url":        "app.codemaintenance.gtcertificationletter", // app.gageandtool.gtprocess
+                                "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239.accessType : "N"
+                            }
+                        ]
+                    }
+                ]
+            });
+        }
+        menuItemArr.push({
+            "menuName": lang.ADMINISTRATION,
+            "ul":       [
+                {
+                    "name": lang.GENERAL,
+                    "li":   [
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCommCrit477'),
+                            "name":       lang.COMMON_CALIBRATION_PM_CRITERIA,
+                            "url":        "app.commoncalibration.commoncalibrationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtDfltCrit477'),
+                            "name":       lang.DEFAULT_CALIBRATION_PM_CRITERIA,
+                            "url":        "app.defaultcalibration.defaultcalibrationdetail",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCommToCrit477'),
+                            "name":       lang.PROCEDURE_TO_COMMON_RELATION,
+                            "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCalCrit477'),
+                            "name":       lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
+                            "url":        "app.specificcalibration.specificcalibrationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtProgramToLogin476'),
+                            "name":       lang.PROGRAM_TO_NOTIFICATION_RELATION,
+                            "url":        "app.programtonotificationrelation.programtonotificationrelationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
+                        },
+                        // Backend code is not ready. -tab
+                        // {
+                        //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
+                        //     "name": lang.ESCALATION,
+                        //     "url": "app.gtescalation.gtescalationquery",
+                        //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                        // },
+                    ]
+                },
+
+                {
+                    "name": lang.SETUP,
+                    "li":   [
+                        // {
+                        //     "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
+                        //     "name": lang.GT_SETUP_ASSET_FAMILY,
+                        //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
+                        //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
+                        // },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtType475'),
+                            "name":       lang.GT_TYPE,
+                            "url":        "app.gttype.gttypelist",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
+                        }
+                    ]
+                },
+
+                {
+                    "name": lang.CODE_MAINTENANCE,
+                    "li":   [
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTtsToolStatus232'),
+                            "name":       lang.ASSET_STATUS,
+                            "url":        "app.codemaintenance.assetstatus.assetstatusquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus232 ? this.userData.gtData.gtAccessMap.GTtsToolStatus232.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCategoryCodes262'),
+                            "name":       lang.ASSET_CATEGORY,
+                            "url":        "app.codemaintenance.assetcategory.assetcategoryquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCategoryCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtCategoryCodes262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtToolClass262'),
+                            "name":       lang.ASSET_CLASSIFICATION,
+                            "url":        "app.codemaintenance.assetclassification.assetclassificationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolClass262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolClass262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtToolCriticalityCode262'),
+                            "name":       lang.ASSET_CRITICALITY_CODE,
+                            "url":        "app.codemaintenance.assetcriticalitycode.assetcriticalitycodequery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolCriticalityCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolCriticalityCode262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtToolLimitationCode262'),
+                            "name":       lang.ASSET_LIMITATION,
+                            "url":        "app.codemaintenance.assetlimitation.assetlimitationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTtsToolStatus262'), //???
+                            "name":       lang.ASSET_STATUS,
+                            "url":        "app.codemaintenance.assetstatus.assetstatusquery", //duplicate???
+                            "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus262 ? this.userData.gtData.gtAccessMap.GTtsToolStatus262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtFedSupplyClass262'),
+                            "name":       lang.FEDERAL_SUPPLY_CLASSIFICATION,
+                            "url":        "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyClass262 ? this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyClass262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtFedSupplyCode262'),
+                            "name":       lang.FEDERAL_SUPPLY_CODE,
+                            "url":        "app.codemaintenance.federalsupplycode.federalsupplycodequery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyCode262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmIndustrialSecClassification262'),
+                            "name":       lang.INDUSTRIAL_SECURITY_CLASSIFICATION,
+                            "url":        "app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmIndustrialSecClassification262 ? this.userData.gtData.gtAccessMap.GTfrmIndustrialSecClassification262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGTIntervalType262'),
+                            "name":       lang.INTERVAL_TYPE,
+                            "url":        "app.codemaintenance.intervaltype.intervaltypequery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGTIntervalType262 ? this.userData.gtData.gtAccessMap.GTfrmGTIntervalType262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtCommCode262'),
+                            "name":       lang.PROCEDURE_CODE,
+                            "url":        "app.codemaintenance.procedurecode.procedurecodequery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCode262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtRepairCodes262'),
+                            "name":       lang.REPAIR,
+                            "url":        "app.codemaintenance.repair.repairquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRepairCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtRepairCodes262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtStockRooms262'),
+                            "name":       lang.STOCK_ROOM,
+                            "url":        "app.codemaintenance.stockroom.stockroomquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtStockRooms262 ? this.userData.gtData.gtAccessMap.GTfrmGtStockRooms262.accessType : "N"
+                        },
+                        {
+                            "isVisible":  this.userCanViewPageForGt('GTfrmGtLocationCodes262'),
+                            "name":       lang.STOCK_ROOM_LOCATION,
+                            "url":        "app.codemaintenance.stockroomlocation.stockroomlocationquery",
+                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262.accessType : "N"
+                        }
+                    ]
+                } ]
+        });
+        // {
+        //     "menuName": lang.SET_UP,
+        //     "ul": [
+        //         {
+        //         "li": [{
+        //             "name": lang.BUSINESS_UNIT,
+        //             "url": "app.accesscontrol.businessunitsetup.businessunitlist",
+        //             "isVisible": this.userCanViewPage('ACfrmAcBum332'),
+        //             "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
+        //         },
+        //         {
+        //             "name": lang.GLOBAL_PRODUCT_PARAMETERS,
+        //             "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
+        //             "isVisible": this.userCanViewPage('ACfrmGSetup332'),
+        //             "accessType": this.userData.menuAccessMap["ACfrmGSetup332"] ? this.userData.menuAccessMap["ACfrmGSetup332"].accessType : "N"
+        //         }]
+        //     }]
+        // }
         let megaMenu = {
             "megaMenu": {
                 "heading":  lang.GAGE_AND_TOOL_MANAGEMENT,
-                "menuItem": [
-                    {
-                        "menuName": lang.PROCESS,
-                        "ul":       [
-                            {
-                                "li": [
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtMaintBase231'),
-                                        "name":       lang.GT_MASTER,
-                                        "url":        "app.gtmaster.gtmastergridview", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231 ? this.userData.gtData.gtAccessMap.GTfrmGtMaintBase231.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibration231'),
-                                        "name":       lang.GT_PROCESS,
-                                        "url":        "app.gtprocess.gtprocesslist", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtMassInventoryUpdate233'),
-                                        "name":       lang.ASSET_INVENTORY,
-                                        "url":        "app.assetinventory.assetinventoryquery", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtMassInventoryUpdate233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtRepair233'),
-                                        "name":       lang.ASSET_REPAIR,
-                                        "url":        "app.assetrepair.assetrepairquery", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRepair233 ? this.userData.gtData.gtAccessMap.GTfrmGtRepair233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtIssuedToUpdate233'),
-                                        "name":       lang.ISSUED_TO_UPDATE,
-                                        "url":        "app.issuedtoupdate", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 ? this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtRecordToolUsage233'),
-                                        "name":       lang.RECORD_TOOL_USAGE,
-                                        "url":        "app.recordtoolusage", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233 ? this.userData.gtData.gtAccessMap.GTfrmGtRecordToolUsage233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanEditPageForGt('GTfrmCheckOutCustomer233')
-                                        || this.userCanEditPageForGt('GTfrmCheckOutEmp233')
-                                        || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
-                                        || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
-                                        "name": lang.TRANSACTION_OUT,
-                                        "url":  "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                        // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
-                                                || this.userCanEditPageForGt('GTfrmCheckInEmp233')
-                                                || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
-                                                || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
-                                        "name": lang.TRANSACTION_IN,
-                                        "url":  "app.gtcheckintransaction",
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmViewToolGTTransactions233'),
-                                        "name":       lang.ASSET_TRANSACTION,
-                                        "url":        "app.assettransaction.assettransactiongridview", // app.gageandtool.gtprocess app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233 ? this.userData.gtData.gtAccessMap.GTfrmViewToolGTTransactions233.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
-                                        "name":       lang.GAGE_R_R_ANALYSIS,
-                                        "url":        "app.gagerr.gagerrquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231 ? this.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType : "N"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "menuName": lang.REPORTS,
-                        "ul":       [
-                            {
-                                "li": [
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtCalibSchedRpt239'),
-                                        "name":       lang.CALIBRATION_SCHEDULE,
-                                        "url":        "app.codemaintenance.gtcalibrationschedule", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalibSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtCalibSchedRpt239.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtPmSchedRpt239'),
-                                        "name":       lang.PM_SCHEDULE,
-                                        "url":        "app.codemaintenance.gtpmschedule", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibCertLetter239'),
-                                        "name":       lang.CALIBRATION_CERTIFICATION_LETTER,
-                                        "url":        "app.codemaintenance.gtcertificationletter", // app.gageandtool.gtprocess
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239.accessType : "N"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "menuName": lang.ADMINISTRATION,
-                        "ul":       [
-                            {
-                                "name": lang.GENERAL,
-                                "li":   [
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtCommCrit477'),
-                                        "name":       lang.COMMON_CALIBRATION_PM_CRITERIA,
-                                        "url":        "app.commoncalibration.commoncalibrationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtDfltCrit477'),
-                                        "name":       lang.DEFAULT_CALIBRATION_PM_CRITERIA,
-                                        "url":        "app.defaultcalibration.defaultcalibrationdetail",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtCommToCrit477'),
-                                        "name":       lang.PROCEDURE_TO_COMMON_RELATION,
-                                        "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtCalCrit477'),
-                                        "name":       lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
-                                        "url":        "app.specificcalibration.specificcalibrationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtProgramToLogin476'),
-                                        "name":       lang.PROGRAM_TO_NOTIFICATION_RELATION,
-                                        "url":        "app.programtonotificationrelation.programtonotificationrelationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
-                                    },
-                                    // Backend code is not ready. -tab
-                                    // {
-                                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                                    //     "name": lang.ESCALATION,
-                                    //     "url": "app.gtescalation.gtescalationquery",
-                                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                                    // },
-                                ]
-                            },
-
-                            {
-                                "name": lang.SETUP,
-                                "li":   [
-                                    // {
-                                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
-                                    //     "name": lang.GT_SETUP_ASSET_FAMILY,
-                                    //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
-                                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
-                                    // },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtType475'),
-                                        "name":       lang.GT_TYPE,
-                                        "url":        "app.gttype.gttypelist",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
-                                    }
-                                ]
-                            },
-
-                            {
-                                "name": lang.CODE_MAINTENANCE,
-                                "li":   [
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTtsToolStatus232'),
-                                        "name":       lang.ASSET_STATUS,
-                                        "url":        "app.codemaintenance.assetstatus.assetstatusquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus232 ? this.userData.gtData.gtAccessMap.GTtsToolStatus232.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtCategoryCodes262'),
-                                        "name":       lang.ASSET_CATEGORY,
-                                        "url":        "app.codemaintenance.assetcategory.assetcategoryquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCategoryCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtCategoryCodes262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtToolClass262'),
-                                        "name":       lang.ASSET_CLASSIFICATION,
-                                        "url":        "app.codemaintenance.assetclassification.assetclassificationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolClass262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolClass262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtToolCriticalityCode262'),
-                                        "name":       lang.ASSET_CRITICALITY_CODE,
-                                        "url":        "app.codemaintenance.assetcriticalitycode.assetcriticalitycodequery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolCriticalityCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolCriticalityCode262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtToolLimitationCode262'),
-                                        "name":       lang.ASSET_LIMITATION,
-                                        "url":        "app.codemaintenance.assetlimitation.assetlimitationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtToolLimitationCode262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTtsToolStatus262'), //???
-                                        "name":       lang.ASSET_STATUS,
-                                        "url":        "app.codemaintenance.assetstatus.assetstatusquery", //duplicate???
-                                        "accessType": this.userData.gtData.gtAccessMap.GTtsToolStatus262 ? this.userData.gtData.gtAccessMap.GTtsToolStatus262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtFedSupplyClass262'),
-                                        "name":       lang.FEDERAL_SUPPLY_CLASSIFICATION,
-                                        "url":        "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyClass262 ? this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyClass262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtFedSupplyCode262'),
-                                        "name":       lang.FEDERAL_SUPPLY_CODE,
-                                        "url":        "app.codemaintenance.federalsupplycode.federalsupplycodequery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtFedSupplyCode262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmIndustrialSecClassification262'),
-                                        "name":       lang.INDUSTRIAL_SECURITY_CLASSIFICATION,
-                                        "url":        "app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmIndustrialSecClassification262 ? this.userData.gtData.gtAccessMap.GTfrmIndustrialSecClassification262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGTIntervalType262'),
-                                        "name":       lang.INTERVAL_TYPE,
-                                        "url":        "app.codemaintenance.intervaltype.intervaltypequery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGTIntervalType262 ? this.userData.gtData.gtAccessMap.GTfrmGTIntervalType262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtCommCode262'),
-                                        "name":       lang.PROCEDURE_CODE,
-                                        "url":        "app.codemaintenance.procedurecode.procedurecodequery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCode262 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCode262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtRepairCodes262'),
-                                        "name":       lang.REPAIR,
-                                        "url":        "app.codemaintenance.repair.repairquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtRepairCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtRepairCodes262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtStockRooms262'),
-                                        "name":       lang.STOCK_ROOM,
-                                        "url":        "app.codemaintenance.stockroom.stockroomquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtStockRooms262 ? this.userData.gtData.gtAccessMap.GTfrmGtStockRooms262.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPageForGt('GTfrmGtLocationCodes262'),
-                                        "name":       lang.STOCK_ROOM_LOCATION,
-                                        "url":        "app.codemaintenance.stockroomlocation.stockroomlocationquery",
-                                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262 ? this.userData.gtData.gtAccessMap.GTfrmGtLocationCodes262.accessType : "N"
-                                    }
-                                ]
-                            } ]
-                    }
-                    //,
-                    // {
-                    //     "menuName": lang.SET_UP,
-                    //     "ul": [
-                    //         {
-                    //         "li": [{
-                    //             "name": lang.BUSINESS_UNIT,
-                    //             "url": "app.accesscontrol.businessunitsetup.businessunitlist",
-                    //             "isVisible": this.userCanViewPage('ACfrmAcBum332'),
-                    //             "accessType": this.userData.menuAccessMap["ACfrmAcBum332"] ? this.userData.menuAccessMap["ACfrmAcBum332"].accessType : "N"
-                    //         },
-                    //         {
-                    //             "name": lang.GLOBAL_PRODUCT_PARAMETERS,
-                    //             "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
-                    //             "isVisible": this.userCanViewPage('ACfrmGSetup332'),
-                    //             "accessType": this.userData.menuAccessMap["ACfrmGSetup332"] ? this.userData.menuAccessMap["ACfrmGSetup332"].accessType : "N"
-                    //         }]
-                    //     }]
-                    // }
-                ]
-
+                "menuItem": menuItemArr
             }
         };
 
@@ -3438,8 +3438,8 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.TRANSACTION_LOG,
                                     "url":        "app.accesscontrol.transactionlog.transactionlogquery",
-                                    "isVisible":  true, //TODO - Need to create menu item access
-                                    "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N" //TODO - Need to create menu item access
+                                    "isVisible":  this.userData.consolidatedSecurityGroup.allowAccessSupplierAudit == "T",
+                                    "accessType": "E"
                                 },
                                 {
                                     "name":       lang.MASS_DOCUMENT_REASSIGNMENT,
@@ -3475,6 +3475,12 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.department.departmentquery",
                                         "isVisible":  this.userCanViewPage('ACfrmGDepartments330'),
                                         "accessType": this.userData.menuAccessMap.ACfrmGDepartments330 ? this.userData.menuAccessMap.ACfrmGDepartments330.accessType : "N"
+                                    },
+                                    {
+                                        "name":       lang.EXPORT_CLASSIFICATION,
+                                        "url":        "app.codemaintenance.exportclassification.exportclassificationquery",
+                                        "isVisible":  this.userCanViewPage('ACfrmExportClassification330'),
+                                        "accessType": this.userData.menuAccessMap.ACfrmExportClassification330 ? this.userData.menuAccessMap.ACfrmExportClassification330.accessType : "N"
                                     },
                                     {
                                         "name":       lang.EXPORT_LICENSE,

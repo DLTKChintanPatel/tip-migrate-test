@@ -1,4 +1,4 @@
-// LINT_TAG 8886D7248A85B014F220B4256E6EE0763A956282263B8261ED97710A0FF7FAD5
+// LINT_TAG 78A626A78030CDAA8B667CC2BE2F5FE38FB47609FFE60560050538E2D1AFE2D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -6,7 +6,7 @@ import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSeg
 
 class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, receivingInspectionDomain);
         this.domain = receivingInspectionDomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;

@@ -1,4 +1,4 @@
-// LINT_TAG DA96F1AA83D7031399FEA5905D7FDB7642573AC136816075A489D3663B2F8E88
+// LINT_TAG A6BF46485A57156CD5C6D6889C56DDFC1923D64483F0FE93CBB9A936397CF9E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -132,6 +132,31 @@ class ChActionHistoryController extends ComplaintHandlingController {
                 this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.complainthandling" ) || super.getGoingToState().includes( "app.complainthandling.chlist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.chsn ) {
+                    super.unlockCh( this.domain.selectedListRow.chsn );
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if ( this.domain.selectedListRow && this.domain.selectedListRow.ncsn > 0 ) {
+                    super.unlockCh(this.domain.selectedListRow.ncsn, true);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 
