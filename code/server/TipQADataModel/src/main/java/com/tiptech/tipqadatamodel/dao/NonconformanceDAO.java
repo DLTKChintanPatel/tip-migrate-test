@@ -1,4 +1,4 @@
-// LINT_TAG 318C5B65521F84C911C7AB4B17A3019F7D18A80B3914117AEC44E6CA3F9B002D
+// LINT_TAG 5795583F1392E2183E41EC98C09BBAD2D4849125216F94940C17552542AA0FDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2724,8 +2724,10 @@ public class NonconformanceDAO extends BaseDAO {
                 Nonconform nonconform = getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcLotQty(newCount);
-                newCount = nonconform.getNcQtyInsp().subtract(BigDecimal.valueOf(serialCnt));
-                nonconform.setNcQtyInsp(newCount);
+                if(nonconform.getNcQtyInsp() != null) {
+                    newCount = nonconform.getNcQtyInsp().subtract(BigDecimal.valueOf(serialCnt));
+                    nonconform.setNcQtyInsp(newCount);
+                }
                 newCount = nonconform.getNcQtyNc().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcQtyNc(newCount);
 
