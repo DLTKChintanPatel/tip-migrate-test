@@ -1,4 +1,4 @@
-// LINT_TAG 205F927E5A7CAFC481AF75B33A9BA9815D6F4872E6C43895C42AFF203FFE3D63
+// LINT_TAG E01470905F24306D7A87EDC22034DADC9B7D51267D8941234D58C5AAF346B9AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,9 @@ import java.util.Arrays;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.StgClauseCode;
+import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+import java.sql.Clob;
 
 import static java.util.Objects.isNull;
 
@@ -105,8 +108,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgPoLineDAO stgPoLineDAO;
-
-    private List<String> organizationIds;
 
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
 
@@ -949,11 +950,12 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql = new StringBuilder(1024);
             sql.append("select * from ");
             sql.append(viewName);
-            sql.append(" where upper(HOST_ORGANIZATION) in ( :orgIds ) ");
+            sql.append(" where HOST_ORGANIZATION = :compId ");
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
             }
-
+            
+            String companyId = null;
             Date hostRecordDate = null;
             Date currentDate = null;
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -970,8 +972,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    organizationIds = Arrays.asList(agentOptions.companyID.split(";"));
-                    query.setParameterList("orgIds", organizationIds);
+                    companyId = agentOptions.companyID;
+                    query.setParameter("compId", companyId);
                     if (!isNull(lastRan)) {
                         String lastRanString = lastRunDateFormat.format(lastRan);
                         query.setParameter("lastRan", lastRanString);
@@ -1052,7 +1054,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     sql = new StringBuilder(1024);
                     sql.append("select * from ");
                     sql.append(viewName);
-                    sql.append(" where upper(HOST_ORGANIZATION) in ( :orgIds ) ");
+                    sql.append(" where HOST_ORGANIZATION = :compId ");
+                    sql.append("and PO_LINE_TYPE in (:poLineTypes) ");
+                    sql.append("and WHSE_ID in (:whseIds) ");
                     if (!isNull(lastRan)) {
                         sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
                     }
@@ -1066,8 +1070,16 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
-
-                    query.setParameterList("orgIds", organizationIds);
+                    List<WarehouseFilterItem> wareHousesList = agentOptions.warehouses;
+                    List<String> warehouses = new ArrayList<>();
+                    for (WarehouseFilterItem warehouse : wareHousesList) {
+                        warehouses.add(warehouse.filterField);
+                    }
+                    List<String> pOLineTypes = Arrays.asList(agentOptions.pOLineTypes.split(";"));
+                    
+                    query.setParameterList("whseIds", warehouses);
+                    query.setParameterList("poLineTypes", pOLineTypes);
+                    query.setParameter("compId", companyId);
                     if (!isNull(lastRan)) {
                         String lastRanString = lastRunDateFormat.format(lastRan);
                         query.setParameter("lastRan", lastRanString);
@@ -1116,6 +1128,23 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
                         }
+                        
+                        StgClauseCode stgClauseCode = new StgClauseCode();
+                        stgClauseCode.setClauseCode(queryResults[5].toString());
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
+                        stgClauseCode.setClauseDesc((String) queryResults[6]);
+                        stgClauseCode.setClauseText((Clob) new javax.sql.rowset.serial.SerialClob(((String) queryResults[7]).toCharArray()));
+                        stgClauseCode.setTransType("A");
+                        stgClauseCode.setrStatus("A");
+                        stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
+                        hostRecordDate = (Date) queryResults[0];
+                        stgClauseCode.setHostLastModifiedDate(hostRecordDate);
+                        stgClauseCode.setHostOrganization( queryResults[9].toString());
+                        stgClauseCode.setHostMrpType(agentInfo.getMrpType());
+
+                        response = stgPoLineDAO.saveClauseCode(stgClauseCode, true, logId, agentInfo, logs);
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);

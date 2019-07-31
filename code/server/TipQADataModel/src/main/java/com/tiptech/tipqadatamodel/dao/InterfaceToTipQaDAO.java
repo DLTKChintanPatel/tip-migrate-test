@@ -1,4 +1,4 @@
-// LINT_TAG 99629B463CDD0D1779832C3D0B4B3DFF098E2D830B77DD1CC605BDA8311D498E
+// LINT_TAG 25FD7FA50F222F08281FF10277676F36DEA23EF53FEC7F144C1A4DBC823D7EAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,9 +127,12 @@ import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import java.io.InputStream;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import org.apache.commons.io.IOUtils;
 
 
 /**
@@ -2502,7 +2505,12 @@ public class InterfaceToTipQaDAO {
 
                         ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForMemoText.getNextId();
-                        mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
+                        Clob clauseTextClob = stgClauseCode.getClauseText();
+                        InputStream in = clauseTextClob.getAsciiStream();
+                        StringWriter w = new StringWriter();
+                        IOUtils.copy(in, w);
+                        String clauseText = w.toString();
+                        mtsn = memosDAO.updateMemo("G", clauseText, businessUnit, mtsn);
                         gClauseCode.setClauseMtsn(mtsn);
 
                         Blob attachment = stgClauseCode.getFileAttachment();
