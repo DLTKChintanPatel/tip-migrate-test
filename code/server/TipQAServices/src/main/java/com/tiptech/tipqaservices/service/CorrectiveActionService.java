@@ -1,4 +1,4 @@
-// LINT_TAG 215088300C2BE6B96D42FE2711129D45B01925CFC82D2BEFD12A401BC4F6F1C
+// LINT_TAG 3C2D58B1215842FB5442FC11363FC72FD3FCB76DA87A802392702CC2E7F68E83
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1669,7 +1669,7 @@ public class CorrectiveActionService extends BaseDAO {
         } else if (correctObj.getCaDateReq() != null) {
             date = correctObj.getCaDateReq();
         }
-        String previousStatus = req.getNextState();
+        String previousStatus = correctObj.getCaStatus();
         switch (req.getNextState()) {
             case "WCA":
                 //server check to make sure processing from right state
