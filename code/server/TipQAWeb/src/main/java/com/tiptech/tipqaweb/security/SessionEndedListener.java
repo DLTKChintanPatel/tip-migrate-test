@@ -1,4 +1,4 @@
-// LINT_TAG 5FA870F249122C8B67995B768F1A7B3AFEAB3CE22F5C49E2F28C16E96077E09
+// LINT_TAG 158B976CB8320C540EABBF7EE3F72A495BBA465472D513BF4D766C0FFA10852D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.security;
 
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.RecordLockingService;
 import javax.servlet.ServletContext;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -24,6 +25,9 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
     
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private RecordLockingService recordLockingService;
 
     @Autowired
     private ServletContext context;
@@ -42,6 +46,7 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
                 userLoginRequestDTO.setBusinessUnit(user.getBusinessUnit());
 
                 try {
+                    recordLockingService.unLockRecord(0, null, user.getUsername(), user.getBusinessUnit());
                     userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), user.getModuleId(), user.isIsRestrictSupplier());
                 } catch (Exception e) {
                     System.out.println(userLoginRequestDTO.toString());

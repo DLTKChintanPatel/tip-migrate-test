@@ -1,0 +1,26 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 07/30/2019
+   versions: WEB
+      issue: 
+       desc: 
+ New Fields: Add NC Type settings for custom email notifications
+*/
+
+DECLARE @ConstraintName nvarchar(200);
+SELECT @ConstraintName = Name FROM SYS.DEFAULT_CONSTRAINTS 
+WHERE PARENT_OBJECT_ID = OBJECT_ID('NC_TYPE_EXT')
+AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+                        WHERE NAME = N'NOTI_TEMPLT_WARN_USER'
+                        AND object_id = OBJECT_ID(N'NC_TYPE_EXT'));
+IF @ConstraintName IS NOT NULL EXEC('ALTER TABLE NC_TYPE_EXT DROP CONSTRAINT ' + @ConstraintName);
+
+ALTER TABLE NC_TYPE_EXT DROP COLUMN NOTI_TEMPLT_WARN_USER;
+ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_WARN_USER NVARCHAR(100) DEFAULT('Default NC Escalation Template');
+ALTER TABLE NC_TYPE_EXT ADD NOTI_TEMPLT_REASSIGNED NVARCHAR(100) DEFAULT('Default NC Notification Template');
+
+ALTER TABLE NC_TYPE_EXT_HIST ADD NOTI_TEMPLT_REASSIGNED NVARCHAR(100);
+
+Insert Into SQL_UPDATE values ('m190730d', '7.10.10', GETDATE(), GETDATE());

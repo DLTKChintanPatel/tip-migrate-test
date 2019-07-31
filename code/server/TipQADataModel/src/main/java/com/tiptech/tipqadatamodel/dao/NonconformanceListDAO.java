@@ -1,4 +1,4 @@
-// LINT_TAG DFCB542D719C7E665A1901F6AE239C7AF3687B29C90CFEB844FD8D359DE85C34
+// LINT_TAG 11162EE0F519820C4CC8AABC964F3452831C56058A6EE47FB05DD20D7734A8DC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -557,7 +557,12 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.PART_EXTENDED_COST, \n");
             sql.append("NONCONFORM.WORK_CENTER, \n");
             sql.append("NONCONFORM.NC_FAIL_CHAIN, \n");
-            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL \n");
+            sql.append("NONCONFORM.NC_FAIL_CHAIN_LVL, \n");
+            sql.append("NONCONFORM.SPLIT_FROM_NC, \n");
+            sql.append("NONCONFORM.OPERATION_CODE, \n");
+            sql.append("NONCONFORM.STEP_ORDER, \n");
+            sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
+            sql.append("G_WORK_CENTER.WC_DESC \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -572,6 +577,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
+            sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (NONCONFORM.NC_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (NONCONFORM.NC_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (NONCONFORM.NC_SUPPLIER = G_VENDOR.V_NUMBER) \n");
@@ -704,11 +710,16 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setNcFailChain((String) item[64]);
                 Long ncFailChainLvl = (item[65] != null ? ((BigDecimal) item[65]).longValue() : null);
                 ncRecord.setNcFailChainLvl(ncFailChainLvl);
+                ncRecord.setSplitFromNc((String) item[66]);
+                ncRecord.setOperationCode((String) item[67]);
+                ncRecord.setStepOrder(item[68] != null ? ((BigDecimal) item[68]).longValue() : null);
+                ncRecord.setStepOrderSub(item[69] != null ? ((BigDecimal) item[69]).longValue() : null);
+                ncRecord.setWorkCenterDesc((String) item[70]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 65;
+                    int i = 70;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG F1760F6401A425B9F3E7560E94323561F67A0066E11B12140CAC551FC6C33DA9
+// LINT_TAG B35D35A76B8F1EBF87424B4E00C617FE2BF14B5E72953EEDE50942BFCDAC1927
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -15,6 +15,11 @@ public class AcPwadmin  extends DomainBase {
      private String businessUnit;
      private long alwFullOrLimitedLoginEdit;
      private String alwApprScheduleRecPurge;
+     private String alwAddEditInterfaceProfile;
+     private String alwDeleteInterfaceProfile;
+     private String alwAccessConfigureSchema;
+     private String alwApplyView;
+     private String alwPreviewViewResults;
 //     private Long personnelAccess;
 
     public AcPwadmin() {
@@ -76,9 +81,47 @@ public class AcPwadmin  extends DomainBase {
 //    public void setPersonnelAccess(Long personnelAccess) {
 //        this.personnelAccess = personnelAccess;
 //    }
-    
-    
 
+    public String getAlwAddEditInterfaceProfile() {
+        return alwAddEditInterfaceProfile;
+    }
+
+    public void setAlwAddEditInterfaceProfile(String alwAddEditInterfaceProfile) {
+        this.alwAddEditInterfaceProfile = alwAddEditInterfaceProfile;
+    }
+
+    public String getAlwDeleteInterfaceProfile() {
+        return alwDeleteInterfaceProfile;
+    }
+
+    public void setAlwDeleteInterfaceProfile(String alwDeleteInterfaceProfile) {
+        this.alwDeleteInterfaceProfile = alwDeleteInterfaceProfile;
+    }
+
+    public String getAlwAccessConfigureSchema() {
+        return alwAccessConfigureSchema;
+    }
+
+    public void setAlwAccessConfigureSchema(String alwAccessConfigureSchema) {
+        this.alwAccessConfigureSchema = alwAccessConfigureSchema;
+    }
+
+    public String getAlwApplyView() {
+        return alwApplyView;
+    }
+
+    public void setAlwApplyView(String alwApplyView) {
+        this.alwApplyView = alwApplyView;
+    }
+
+    public String getAlwPreviewViewResults() {
+        return alwPreviewViewResults;
+    }
+
+    public void setAlwPreviewViewResults(String alwPreviewViewResults) {
+        this.alwPreviewViewResults = alwPreviewViewResults;
+    }
+    
     @Override
     public String toString() {
         return "AcPwadmin{" + "acPwadminPk=" + acPwadminPk + ", securityGroup=" + securityGroup + ", businessUnit=" + businessUnit + ", alwFullOrLimitedLoginEdit=" + alwFullOrLimitedLoginEdit + ", alwApprScheduleRecPurge=" + alwApprScheduleRecPurge + '}';

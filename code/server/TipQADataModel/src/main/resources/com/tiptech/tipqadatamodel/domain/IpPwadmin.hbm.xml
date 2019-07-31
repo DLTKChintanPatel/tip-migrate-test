@@ -110,5 +110,11 @@
     <property name="allowInspectReverse" type="string">
       <column length="1" name="ALLOW_INSPECT_REVERSE" not-null="true"/>
     </property>
+    <property name="allowIpCriteriaImport" type="string">
+      <column length="1" name="ALLOW_IP_CRITERIA_IMPORT"/>
+    </property>
+    <property name="allowIpResultsImport" type="string">
+      <column length="1" name="ALLOW_IP_RESULTS_IMPORT"/>
+    </property>
   </class>
 </hibernate-mapping>

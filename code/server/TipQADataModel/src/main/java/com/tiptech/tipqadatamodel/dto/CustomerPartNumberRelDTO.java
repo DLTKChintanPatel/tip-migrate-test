@@ -1,5 +1,4 @@
-// LINT_TAG B0CB765885B2C5BC274C510BE842B89DCE7E4C26AAD30B9348A1A890FD772B35
-
+// LINT_TAG 738AE575294E2258D0B82AC18D44160C1BF76EE6E1955D55A2BF222D33BC5518
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -7,11 +6,33 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Anand
  */
 public class CustomerPartNumberRelDTO {
+
     private long GCustomerPartsPk;
     private String customerNumber;
     private String partNumber;
     private String businessUnit;
+    private String autoGenSerialNumber;
+    private String serialNumberUniqueness;
+    private String autoAssignSerial;
+    private String startingSerialNumber;
+    private String endingSerialNumber;
+    private String lastSerialNumberUsed;
+    private String patternNumber;
+    private String partFamily;
+
     private String partDesc;
+    private String pTraceBySerialNumber;
+    private String pPromptCustSnInfo;
+    private String pAutoGenSerialNumber;
+    private String pSerialNumberUniqueness;
+    private String pStartingSerialNumber;
+    private String pLastSerialNumberUsed;
+    private String pEndingSerialNumber;
+    private String pPartFamily;
+    private String pPatternNumber;
+
+    public CustomerPartNumberRelDTO() {
+    }
 
     public long getGCustomerPartsPk() {
         return GCustomerPartsPk;
@@ -52,5 +73,141 @@ public class CustomerPartNumberRelDTO {
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }
-    
+
+    public String getAutoGenSerialNumber() {
+        return autoGenSerialNumber;
+    }
+
+    public void setAutoGenSerialNumber(String autoGenSerialNumber) {
+        this.autoGenSerialNumber = autoGenSerialNumber;
+    }
+
+    public String getSerialNumberUniqueness() {
+        return serialNumberUniqueness;
+    }
+
+    public void setSerialNumberUniqueness(String serialNumberUniqueness) {
+        this.serialNumberUniqueness = serialNumberUniqueness;
+    }
+
+    public String getAutoAssignSerial() {
+        return autoAssignSerial;
+    }
+
+    public void setAutoAssignSerial(String autoAssignSerial) {
+        this.autoAssignSerial = autoAssignSerial;
+    }
+
+    public String getStartingSerialNumber() {
+        return startingSerialNumber;
+    }
+
+    public void setStartingSerialNumber(String startingSerialNumber) {
+        this.startingSerialNumber = startingSerialNumber;
+    }
+
+    public String getEndingSerialNumber() {
+        return endingSerialNumber;
+    }
+
+    public void setEndingSerialNumber(String endingSerialNumber) {
+        this.endingSerialNumber = endingSerialNumber;
+    }
+
+    public String getLastSerialNumberUsed() {
+        return lastSerialNumberUsed;
+    }
+
+    public void setLastSerialNumberUsed(String lastSerialNumberUsed) {
+        this.lastSerialNumberUsed = lastSerialNumberUsed;
+    }
+
+    public String getPatternNumber() {
+        return patternNumber;
+    }
+
+    public void setPatternNumber(String patternNumber) {
+        this.patternNumber = patternNumber;
+    }
+
+    public String getPartFamily() {
+        return partFamily;
+    }
+
+    public void setPartFamily(String partFamily) {
+        this.partFamily = partFamily;
+    }
+
+    public String getpTraceBySerialNumber() {
+        return pTraceBySerialNumber;
+    }
+
+    public void setpTraceBySerialNumber(String pTraceBySerialNumber) {
+        this.pTraceBySerialNumber = pTraceBySerialNumber;
+    }
+
+    public String getpPromptCustSnInfo() {
+        return pPromptCustSnInfo;
+    }
+
+    public void setpPromptCustSnInfo(String pPromptCustSnInfo) {
+        this.pPromptCustSnInfo = pPromptCustSnInfo;
+    }
+
+    public String getpAutoGenSerialNumber() {
+        return pAutoGenSerialNumber;
+    }
+
+    public void setpAutoGenSerialNumber(String pAutoGenSerialNumber) {
+        this.pAutoGenSerialNumber = pAutoGenSerialNumber;
+    }
+
+    public String getpSerialNumberUniqueness() {
+        return pSerialNumberUniqueness;
+    }
+
+    public void setpSerialNumberUniqueness(String pSerialNumberUniqueness) {
+        this.pSerialNumberUniqueness = pSerialNumberUniqueness;
+    }
+
+    public String getpStartingSerialNumber() {
+        return pStartingSerialNumber;
+    }
+
+    public void setpStartingSerialNumber(String pStartingSerialNumber) {
+        this.pStartingSerialNumber = pStartingSerialNumber;
+    }
+
+    public String getpLastSerialNumberUsed() {
+        return pLastSerialNumberUsed;
+    }
+
+    public void setpLastSerialNumberUsed(String pLastSerialNumberUsed) {
+        this.pLastSerialNumberUsed = pLastSerialNumberUsed;
+    }
+
+    public String getpEndingSerialNumber() {
+        return pEndingSerialNumber;
+    }
+
+    public void setpEndingSerialNumber(String pEndingSerialNumber) {
+        this.pEndingSerialNumber = pEndingSerialNumber;
+    }
+
+    public String getpPartFamily() {
+        return pPartFamily;
+    }
+
+    public void setpPartFamily(String pPartFamily) {
+        this.pPartFamily = pPartFamily;
+    }
+
+    public String getpPatternNumber() {
+        return pPatternNumber;
+    }
+
+    public void setpPatternNumber(String pPatternNumber) {
+        this.pPatternNumber = pPatternNumber;
+    }
+
 }

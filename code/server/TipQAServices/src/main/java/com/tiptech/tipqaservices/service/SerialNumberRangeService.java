@@ -1,4 +1,4 @@
-// LINT_TAG 657F3988E1441157DA82BF573C3AA22BF7746EDDBDAEB375F4366C802E35E3D3
+// LINT_TAG D9D9C6A39AEB35288507A12CE9121B2C12512150922CAE0D4041C18D5EBCC5C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -19,8 +19,11 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -48,6 +51,9 @@ public class SerialNumberRangeService {
     private SerialService serialService;
 
     @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
     private UserInfo userInfo;
 
     private boolean isSuccessful;
@@ -65,8 +71,48 @@ public class SerialNumberRangeService {
         }
         return rejects;
     }
+    
+    public SerialNumberRangeResponseDTO getSerialNumberList ( SerialNumberRangeRequestDTO requestDTO ) {
+        isSuccessful = true;
+        errMessage = "";
+        messageCode = 0;
+        messageText = "";
 
+        List<String> serials = null;
+        SerialNumberRangeResponseDTO responseDTO = new SerialNumberRangeResponseDTO();
+
+        //
+        if ( StringHelper.isNullorEmpty( requestDTO.getStartingSerial() ) && StringHelper.isNullorEmpty( requestDTO.getEndingSerial() ) ) {
+            isSuccessful = false;
+            messageCode = 5;
+            errMessage = "Invalid SerialRange request : no Starting or Ending Serial";
+        } else {
+            if ( StringHelper.isNullorEmpty( requestDTO.getSerialPattern() ) ) {
+                serials = getSerialNoPattern( requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity() );
+            } else {
+                serials = getSerialWithPattern( requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity() );
+            }
+        }
+
+        if ( isSuccessful ) {
+            responseDTO.setSerialNumbers( serials );
+        } else {
+            responseDTO.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+            responseDTO.setMessage( errMessage );
+            responseDTO.setMessageCode( messageCode );
+            responseDTO.setMessageText( messageText );
+        }
+
+        return responseDTO;
+    }
+    
+    @Transactional
     public SerialNumberRangeResponseDTO getSerialNumberRange ( SerialNumberRangeRequestDTO requestDTO ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSerialNumberRange(session, requestDTO);
+    }
+
+    public SerialNumberRangeResponseDTO getSerialNumberRange ( Session session, SerialNumberRangeRequestDTO requestDTO ) {
         isSuccessful = true;
         errMessage = "";
         messageCode = 0;
@@ -82,7 +128,7 @@ public class SerialNumberRangeService {
         }
         GBusinessUnit gBusUnit = null;
         if ( businessUnitDAO != null ) {
-            gBusUnit = businessUnitDAO.getGBusinessUnit( busUnit );
+            gBusUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
         }
         Pattern specialPat = null;
         String specialChars = null;
@@ -90,8 +136,8 @@ public class SerialNumberRangeService {
         if ( gBusUnit != null && "T".equals( gBusUnit.getActivateSnSpecialChars() ) && StringUtils.isNotEmpty( gBusUnit.getSpecialCharacters() ) ) {
             boolean specialCheck = true;
             if ( StringUtils.isNotEmpty( requestDTO.getPartNumber() ) ) {
-                List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
-                GItemMaster part = itemDAO.getItemMaster( requestDTO.getPartNumber(), buList );
+                List<String> buList = businessUnitService.getBusinessUnitList( session, busUnit );
+                GItemMaster part = itemDAO.getItemMaster( requestDTO.getPartNumber(), buList, session );
                 if ( part != null && "T".equals( part.getAllowSnSpecialChars() ) ) {
                     specialCheck = false;
                 }
@@ -125,7 +171,7 @@ public class SerialNumberRangeService {
             }
 
             if ( isSuccessful && !"N".equals( requestDTO.getCheckDupPnSn() ) && !StringHelper.isNullorEmpty( requestDTO.getModuleType() ) ) {
-                validateDuplicateSerial( serials, requestDTO );
+                validateDuplicateSerial( session, serials, requestDTO );
             }
         }
 
@@ -198,12 +244,17 @@ public class SerialNumberRangeService {
 
             String lastSn = serials.get( serials.size() - 1 );
             if ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) {
-                serials.clear();
                 isSuccessful = false;
+                if(serials.size() == 1000) {
+                    errMessage = "START_END_SERIAL_INVALID";
+                    messageCode = 0;
+                } else {
+                    errMessage = "Ending Serial Number does not match expected value of " + lastSn;
                 messageCode = 1;
                 messageText = lastSn;
-                errMessage = "Ending Serial Number does not match expected value of " + lastSn;
             }
+                serials.clear();
+        }
         }
 
         return serials;
@@ -416,17 +467,19 @@ public class SerialNumberRangeService {
             return String.valueOf( cars );
         }
     }
-
-    private void validateDuplicateSerial ( List<String> serials, SerialNumberRangeRequestDTO requestDTO ) {
+    
+    private void validateDuplicateSerial ( Session session, List<String> serials, SerialNumberRangeRequestDTO requestDTO ) {
 
         boolean serialExists;
         Set<String> newSerials = new HashSet<>( serials );
+        
+        List<String> buList = businessUnitService.getRelatedBusinessUnits(session, requestDTO.getBusinessUnit());
 
         switch ( requestDTO.getModuleType() ) {
             case "SI":
                 // rjw 6/14/2018 - just noticed this issue & added ToDo
                 // ToDo: This is a terrible way to handle this check, RI_SERIAL could have a massive amount of data in it.
-                List<RiSerial> riSerials = riSerialsDAO.getRiSerialsByBU( requestDTO.getBusinessUnit() );
+                List<RiSerial> riSerials = riSerialsDAO.getRiSerialsByBU( session, requestDTO.getBusinessUnit() );
                 for ( RiSerial serial : riSerials ) {
                     serialExists = newSerials.contains( serial );
                     if ( serialExists ) {
@@ -438,14 +491,16 @@ public class SerialNumberRangeService {
                 }
                 break;
             case "G":
-                serialExists = gSerialAssignDAO.checkForDuplicateSerials( serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
+                serialExists = gSerialAssignDAO.checkForDuplicateSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit() );
                 if ( serialExists ) {
                     isSuccessful = false;
                     messageCode = 4;
                     errMessage = "SERIAL_ALREADY_EXISTS";
                     return;
                 }
-
+                break;
+            case "GCUST":
+                serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), buList );
             default:
                 break;
         }

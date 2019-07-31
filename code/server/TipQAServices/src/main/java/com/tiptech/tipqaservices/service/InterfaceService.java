@@ -1,4 +1,4 @@
-// LINT_TAG 42390AC4AE33AA322F4FF77D833C80213081FCF4D418B5FAD1D5736E2E967C
+// LINT_TAG 3980ACFD2C8BFA7E8A3B58B77486AD9FDD308A69A47FA18AE704460633C737B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
@@ -33,13 +35,19 @@ import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import java.io.IOException;
+import java.net.InetAddress;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+
+import com.tiptech.tipqaservices.util.AgentUtil;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -56,6 +64,9 @@ public class InterfaceService {
     
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private AgentStatusDAO agentStatusDAO;
 
     @Autowired
     private UserInfo userInfo;
@@ -158,7 +169,18 @@ public class InterfaceService {
             connection.close();
         }
         return response;
-    }    
+    }
+    
+    public AgentInfoListResponseDTO getAgentInfo(long pk) throws SQLException, IOException {
+        AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
+        AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(pk);
+        
+        List<AgentInfoDTO> agentsInfo = new ArrayList();
+        agentsInfo.add(agentStatus);
+        response.setAgentInfoList(agentsInfo);
+        
+        return response;
+    }
     
     public AgentInfoListResponseDTO getAgentsInfo(String businessUnit, String serviceType) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
@@ -169,9 +191,34 @@ public class InterfaceService {
         return response;
     }
     
-    public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) {
+    public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-//        interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus());
+        GAgentStatus status = agentStatusDAO.getStatusByPK(request.getAgentStatusPk());
+
+        List<AgentInfoDTO> agents = interfaceDAO.getAgentsInfoByServer(EnumTypes.MRP_TYPE.getType(request.getMrpType()), InetAddress.getLocalHost().getHostName(), request.getAgentStatusPk());
+        boolean missingAgentInfo = Objects.isNull(agents) || agents.isEmpty();
+        boolean missingScheduleInformation = (Strings.isBlank(request.getScheduleType()) || Strings.isBlank(request.getScheduleInterval()));
+        boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());
+        boolean userTriesToActivate = EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus());
+
+
+        if (agentIsRunning && EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue().equals(request.getStatus())) {
+            response.setMessage("RUNNING_AGENT_CAN_NOT_BE_STOPPED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } else if (userTriesToActivate && missingScheduleInformation) {
+            response.setMessage("MISSING_SCHEDULE_INFORMATION");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } else if (userTriesToActivate && missingAgentInfo) {
+            response.setMessage("MISSING_SERVER_INFORMATION");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } else {
+            Date nextStartTime = null;
+            if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
+                nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval());
+            }
+            interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime);
+        }
+
         return response;
     }
     
@@ -232,6 +279,7 @@ public class InterfaceService {
                     dateUtils.getCurrentDBDate(),
                     userInfo.getLoginId()
             );
+            interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), request.getAgentOptions());
         }
         if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
             interfaceDAO.updateAgentOptions(

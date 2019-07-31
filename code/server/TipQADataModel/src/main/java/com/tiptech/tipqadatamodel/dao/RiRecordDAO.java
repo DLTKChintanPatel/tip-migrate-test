@@ -1,4 +1,4 @@
-// LINT_TAG F6665E732D1374CD1950E91169218BD3AFA16E0F87D10F3041F8AC83173F3248
+// LINT_TAG 6B348D1252F1830E80EC2E5B1E3EBF9992E245A87F60E25D4F96BDA35DAC478B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -276,6 +277,16 @@ public class RiRecordDAO extends BaseDAO{
         Criteria cr = session.createCriteria(RiRecord.class);
         cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        RiRecord riRecord = ( RiRecord ) cr.uniqueResult();
+        return riRecord;
+    }
+    
+    public RiRecord getRiRecordByReceiver( String receiverNum, String businessUnit, String RStatus ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add(Restrictions.eq("RStatus", RStatus));
         RiRecord riRecord = ( RiRecord ) cr.uniqueResult();
         return riRecord;
     }
@@ -656,5 +667,33 @@ public class RiRecordDAO extends BaseDAO{
         return result;
 
     }
-   
+
+    public RiRecord getRiRecordByPk(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.eq("riRecordPk", pk));
+        return (RiRecord) cr.uniqueResult();
+    }
+
+    List<RiRecord> getListByHostOrderNumber(String hostOrderNumber, String businessUnit, String hostOrganization) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        return (List<RiRecord>) cr.list();
+    }
+
+    public RiRecord getRiRecordByReceiverNum(String receiverNum, String businessUnit, String hostOrderNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!Objects.isNull(hostOrderNumber)) {
+            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+        }
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        return (RiRecord) cr.uniqueResult();
+    }
+
+
 }

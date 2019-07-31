@@ -1,4 +1,4 @@
-// LINT_TAG 47411E4372FCE1F5324934D922A8E6B666A523EB5586E2016E1FA3E5C12AFFE4
+// LINT_TAG C15EB6A3F222E70DDC7B700BF9BF44F445BFA44D190485A9E9465D4BFF73D5AC
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -70,7 +70,6 @@ import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
@@ -163,7 +162,6 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "ri/getRiIdentRecord", method = RequestMethod.PUT)
     public RIIdentificationRecordDTO getRiIdentificationRecord(@RequestBody RIIdentificationRequestDTO req) {
         RIIdentificationRecordDTO response = null;
@@ -178,7 +176,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ri/commonCriteriaList", method = RequestMethod.PUT)
     public RiCommonCritListResponseDTO getRiCommCritList(@RequestBody BusinessUnitOnlyRequestDTO req) {
         RiCommonCritListResponseDTO response = null;
@@ -197,7 +195,6 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "ri/getRiCriteriaList", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RICriteriaListResponseDTO response = null;
@@ -394,7 +391,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ri/getRiPriorityByInspList", method = RequestMethod.PUT)
     public RiPriorityByInspListResponseDTO getRiPriorityByInspList(@RequestBody RiPriorityByInspListRequestDTO req) {
         RiPriorityByInspListResponseDTO response = null;
@@ -409,7 +406,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ri/updateRiRecordPriority", method = RequestMethod.PUT)
     public RiRecordPriorityUpdateResponseDTO updateRiRecordPriority(@RequestBody RiRecordPriorityUpdateRequestDTO req) {
         RiRecordPriorityUpdateResponseDTO response = null;
@@ -425,7 +422,6 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "ri/getRiMaintainLocByInspList", method = RequestMethod.PUT)
     public RiMaintainLocByInspListResponseDTO getRiMaintainLocByInspList(@RequestBody RiMaintainLocByInspListRequestDTO req) {
         RiMaintainLocByInspListResponseDTO response = null;
@@ -440,7 +436,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ri/updateRiRecordLocation", method = RequestMethod.PUT)
     public RiRecordLocationUpdateResponseDTO updateRiRecordLocation(@RequestBody RiRecordLocationUpdateRequestDTO req) {
         RiRecordLocationUpdateResponseDTO response = null;
@@ -455,7 +451,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ri/getRiPriorityList", method = RequestMethod.PUT)
     public RiPriorityListResponseDTO getRiPriorityList(@RequestBody RiPriorityListRequestDTO req) {
         RiPriorityListResponseDTO response = null;
@@ -470,7 +466,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ri/updateSaveRiPriority", method = RequestMethod.PUT)
     public RiPriorityUpdateResponseDTO updateSaveRiPriority(@RequestBody RiPriorityUpdateRequestDTO req) {
         RiPriorityUpdateResponseDTO response = null;
@@ -501,7 +497,6 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "ri/saveRiTransactList", method = RequestMethod.PUT)
     public RITransactListResponseDTO saveRiTransactList(@RequestBody RITransactListRequestDTO req) {
         RITransactListResponseDTO response = null;
@@ -517,7 +512,6 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "ri/getRiInspectAuxData", method = RequestMethod.PUT)
     public RICriteriaAuxResponseDTO getRiInspectAuxData(@RequestBody RICriteriaAuxRequestDTO req) {
         RICriteriaAuxResponseDTO response = null;
@@ -537,7 +531,6 @@ public class ReceivingInspectionController {
     }
 
     //riToolUsageService
-    @Loggable
     @RequestMapping(value = "ri/saveToolUsage", method = RequestMethod.PUT)
     public RiToolUsageSaveResponseDTO saveRiToolUsage(@RequestBody RiToolUsageDTO req) {
         RiToolUsageSaveResponseDTO response = null;
@@ -591,7 +584,6 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "ri/addBlankCritToInspect", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO addBlankCriteria(@RequestBody RIBlankCritInsertRequestDTO req) {
         RICriteriaListResponseDTO response = null;
@@ -610,7 +602,6 @@ public class ReceivingInspectionController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "ri/addCritToInspection", method = RequestMethod.PUT)
     public RICriteriaListResponseDTO addCritToInspection(@RequestBody RICriteriaInsertRequestDTO req) {
         RICriteriaListResponseDTO response = null;
@@ -825,7 +816,7 @@ public class ReceivingInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ri/getRiMaster", method = RequestMethod.PUT)
     public RiMasterResponseDTO getRiMaster(@RequestBody RiMasterRequestDTO req) {
         RiMasterResponseDTO response = null;

@@ -1,4 +1,4 @@
-// LINT_TAG 73497DC35AF6931C6BCFC0B256639BFDB89B4CCCF1B11980E0D63956DD2E7A85
+// LINT_TAG 7D1487DF89B45FB1AF8A76BABAABD1357CF308F4BF5591AFCEEF81E9C862C4F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ public class AcSecurityGroupDTO implements Serializable {
     private String limitUserToCurrOp;
     // from the EXT class
     private String performSkillOverride;
+    private String allowAccessSupplierAudit;
 
     public AcSecurityGroupDTO() {
     }
@@ -291,6 +292,11 @@ public class AcSecurityGroupDTO implements Serializable {
         this.performSkillOverride = performSkillOverride;
     }
 
-    
+    public String getAllowAccessSupplierAudit() {
+        return allowAccessSupplierAudit;
+    }
 
+    public void setAllowAccessSupplierAudit(String allowAccessSupplierAudit) {
+        this.allowAccessSupplierAudit = allowAccessSupplierAudit;
+    } 
 }

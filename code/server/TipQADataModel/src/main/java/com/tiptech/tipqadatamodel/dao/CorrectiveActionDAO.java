@@ -1,4 +1,4 @@
-// LINT_TAG B52CB3FDDDB910EBDC83B04FF6230FCB67616F757AEB06AE20F301EE231C683B
+// LINT_TAG 1C2A17BA99BCAA4F0BCF9CB9F27F3F5E743B223421B2DD643CE2D5E4B609ACAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -653,7 +653,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.SALES_ORDER_LINE_NUMBER, \n");
             sql.append("SUPREC.TOTAL_COST_INCURRED, \n");
             sql.append("SUPREC.TOTAL_COST_RECOVERED, \n");
-            sql.append("SUPREC.RECOVERY_PCT \n");
+            sql.append("SUPREC.RECOVERY_PCT, \n");
+            sql.append("G_WORK_CENTER.WC_DESC \n");
     
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -669,6 +670,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(join);
                 sql.append("\n");
             }
+            sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = CORRECT.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) \n");
             sql.append("LEFT JOIN CALINE_D CALINE_D ON CORRECT.CASN = CALINE_D.CASN AND CALINE_D.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CALINE_CA_CO CALINE_CA_CO ON CORRECT.CASN = CALINE_CA_CO.CASN AND CALINE_D.CA_LETTER = CALINE_CA_CO.CA_LETTER AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CALINE_CLS CALINE_CLS ON CORRECT.CASN = CALINE_CLS.CASN AND CALINE_D.CA_LETTER = CALINE_CLS.CA_LETTER AND CALINE_CLS.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
@@ -861,11 +863,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setTotalCostIncurred(!isNull(item[133]) ? new BigDecimal(((Number)item[133]).toString()) : null);
                 ca.setTotalCostRecovered(!isNull(item[134]) ? new BigDecimal(((Number)item[134]).toString()) : null);
                 ca.setRecoveryPct(!isNull(item[135]) ? new BigDecimal(((Number)item[135]).toString()) : null);
-                
+                ca.setWorkCenterDesc((String) item[136]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 135;
+                    int i = 136;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

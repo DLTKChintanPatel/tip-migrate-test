@@ -1,4 +1,4 @@
-// LINT_TAG 6B2A191893A5E1B2AFA4E55C803C29389FFC8A22DF2193161F980A3B5B2057D7
+// LINT_TAG 9B8AED5FA2A4A19819F47DEB0957E57FF10BEBAB21AF11012C77F76B8B29A693
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -36,7 +36,6 @@ import com.tiptech.tipqaservices.dto.ViewDPMResultsQueryRequestDTO;
 import com.tiptech.tipqaservices.service.SupplierService;
 import com.tiptech.tipqaservices.service.TestInspectSaveService;
 import com.tiptech.tipqaservices.service.TestInspectService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SerialNumberAssignmentsQueryResultListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
@@ -235,7 +234,6 @@ public class TestInspectController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "sn/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     SnPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {

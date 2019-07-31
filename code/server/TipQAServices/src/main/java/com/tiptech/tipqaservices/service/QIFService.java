@@ -1,4 +1,4 @@
-// LINT_TAG C78DDB1EB940473A8B0977DCD6656A2FAB4598E9270DC0FF68F059EDF8E1C2F8
+// LINT_TAG CD58011E1082954823BF98809E2FAB54E886D0D0A8DAB43256F0C4AB7885A88C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import org.w3c.dom.NodeList;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFStatisticalDataDTO;
 import java.util.HashMap;
 
@@ -293,13 +294,16 @@ public class QIFService {
         return qifCriteriaDataDTOList;
     }
     
-    public List<QIFMeasurementDataDTO> getQIFMeasurementData(Document doc) {
+    public QIFMeasurementResponseDTO getQIFMeasurementData(Document doc) {
+        QIFMeasurementResponseDTO response = new QIFMeasurementResponseDTO();
         List<QIFMeasurementDataDTO> qifMeasurementDataDTOList = new ArrayList<>();
         
         String itemID = null;
         String criteriaName = null;
         HashMap<String, String> criteriaNames = new HashMap<>();
         HashMap<String, String> serialNumbers = new HashMap<>();
+        HashMap<String, Long> passQuantities = new HashMap<>();
+        HashMap<String, Long> failQuantities = new HashMap<>();
         
         NodeList characteristicsNodeList = doc.getElementsByTagName("Characteristics");
         for (int temp = 0; temp < characteristicsNodeList.getLength(); temp++) {
@@ -340,9 +344,9 @@ public class QIFService {
             Node actualComponentSetsNode = null;
             String actualComponentID = null;
             String serialNumber = null;
-            //Long passQty = 0L;
-            //Long failQty = 0L;
-                
+            boolean measurementPass = false;
+            boolean measurementFail = false;
+               
             for (int temp = 0; temp < measurementResultsParentNodeList.getLength(); temp++) {
                 Node measurementResultsParentNode = measurementResultsParentNodeList.item(temp);
             
@@ -420,12 +424,11 @@ public class QIFService {
                                         Element inspectionStatusData = (Element) inspectionStatusNode;
                                         if ( inspectionStatusData.getElementsByTagName("InspectionStatusEnum").getLength() > 0 &&
                                                 inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent() != null ) {
-                                            //if ("PASS".equals(inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent()) ) {
-                                            //    passQty++;                                                
-                                            //}
-                                            //if ("FAIL".equals(inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent()) ) {
-                                            //    failQty++;                                                
-                                            //}                                            
+                                            if ("PASS".equals(inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent()) ) {
+                                                measurementPass = true;                                                
+                                            } else if ("FAIL".equals(inspectionStatusData.getElementsByTagName("InspectionStatusEnum").item(0).getTextContent()) ) {
+                                                measurementFail = true;                                                
+                                            }                                            
                                         }
                                     }
                                 }
@@ -472,14 +475,29 @@ public class QIFService {
                                             if ( !isNullorEmpty(serialNumber) ) {
                                                 qifMeasurementDataDTO.setSerialNumber(serialNumber);
                                                 if ("PASS".equals(qifMeasurementDataDTO.getAttribute())) {
-                                                    //qifMeasurementDataDTO.setPassQty(1L);
+                                                    qifMeasurementDataDTO.setPassQty(1L);
                                                 }
                                                 if ("FAIL".equals(qifMeasurementDataDTO.getAttribute())) {
-                                                    //qifMeasurementDataDTO.setFailQty(1L);
+                                                    qifMeasurementDataDTO.setFailQty(1L);
                                                 }
                                             } else {
-                                                //qifMeasurementDataDTO.setPassQty(passQty);
-                                                //qifMeasurementDataDTO.setFailQty(failQty);
+                                                if ( !isNullorEmpty(criteriaName) ) {
+                                                    if (measurementPass) {
+                                                        if (passQuantities.containsKey(criteriaName)) {
+                                                            Long passQty = passQuantities.get(criteriaName) + 1L;
+                                                            passQuantities.replace(criteriaName, passQty);
+                                                        } else {
+                                                            passQuantities.put(criteriaName, 1L);                                                            
+                                                        }
+                                                    } else if (measurementFail) {
+                                                        if (failQuantities.containsKey(criteriaName)) {
+                                                            Long failQty = failQuantities.get(criteriaName) + 1L;
+                                                            failQuantities.replace(criteriaName, failQty);                                                            
+                                                        } else {
+                                                            failQuantities.put(criteriaName, 1L);                                                            
+                                                        }                                                        
+                                                    }
+                                                }                      
                                             }
                                             if ( !isNullorEmpty(criteriaName) ) {
                                                 qifMeasurementDataDTO.setCritCode(criteriaName);
@@ -497,10 +515,16 @@ public class QIFService {
                     }
                     measurementResultsSetNode = null;
                     actualComponentSetsNode = null;
+                    measurementPass = false;
+                    measurementFail = false;
                 }
             }
         }
         
-        return qifMeasurementDataDTOList;
+        response.setMeasurementDataList(qifMeasurementDataDTOList);
+        response.setPassQuantities(passQuantities);
+        response.setFailQuantities(failQuantities);
+        
+        return response;
     }    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1DE5C2E956283D1DB7B9075FA35F439C8A9AF446643780BB1564B08DA586FDF4
+// LINT_TAG 3DC2CD5C43D6212D8F74BA000A66BABE9CFAA33429E31E2948148EC38B8A4AEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,7 +99,8 @@ import com.tiptech.tipqaservices.service.SupplierMasterService;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -141,6 +142,7 @@ public class SupplierMasterController {
     public SupplierMasterController () {
     }
 
+    @LoggableList
     @RequestMapping( value = "/supplierMaster/getSupplierList", method = RequestMethod.PUT )
     public @ResponseBody
     SupplierListResponseDTO getSupplierList ( @RequestBody QueryRequestDTO req ) {
@@ -187,6 +189,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/supplierMaster/getSubtierSuppliersList", method = RequestMethod.PUT )
     public @ResponseBody
     SubtierSupplierListResponseDTO getSupplierSubtiersList ( @RequestBody SupplierListRequestDTO req ) {
@@ -234,7 +237,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/sm/createOrUpdate", method = RequestMethod.PUT )
     public @ResponseBody
     SmCreateOrUpdateResponseDTO createOrUpdate ( @RequestBody SmCreateOrUpdateRequestDTO req ) {
@@ -267,6 +270,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/supplierMaster/supplierRecoveryList", method = RequestMethod.PUT )
     public @ResponseBody
     SupplierRecoveryList supplierRecoveryList ( @RequestBody SupplierRecoveryRequestDTO req ) {
@@ -299,7 +303,8 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+   
+    @LoggableProcessScreen
     @RequestMapping( value = "/supplierMaster/supplierProcessCapability/list", method = RequestMethod.PUT )
     public @ResponseBody
     SupplierProcessCapabilityListResponseDTO supplierProcessCapabilityList ( @RequestBody BaseSupplierRequestDTO req ) {
@@ -315,7 +320,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT )
     public @ResponseBody
     ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList ( @RequestBody ProcessCapabilityUpdateRequestDTO req ) {
@@ -331,7 +336,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/supplierMaster/processCodes", method = RequestMethod.PUT )
     public @ResponseBody
     ProcessCodeListDTO getProcessCodesForSr () {
@@ -346,6 +351,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/supplierMaster/getSiteDetails", method = RequestMethod.PUT )
     public @ResponseBody
     SiteDetailsResultDTO getSiteDetails ( @RequestBody SiteDetailsRequestDTO req ) {
@@ -362,7 +368,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/sm/createOrUpdateSiteDetails", method = RequestMethod.PUT )
     public @ResponseBody
     SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails ( @RequestBody SiteDetailsCreateOrUpdateRequestDTO req ) {
@@ -379,6 +385,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/sm/getReportSetupRecord", method = RequestMethod.PUT )
     public @ResponseBody
     VendorReportSetupResponseDTO getReportSetupRecord ( @RequestBody VendorReportSetupRequestDTO req ) {
@@ -411,6 +418,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/sm/getSurveyRecord", method = RequestMethod.PUT )
     public @ResponseBody
     VendorSurveyResponseDTO getSurveyRecord ( @RequestBody VendorSurveyRequestDTO req ) {
@@ -426,7 +434,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/sm/saveSurveyRecord", method = RequestMethod.PUT )
     public @ResponseBody
     VendorSurveyCreateOrUpdateResponseDTO saveSurveyRecord ( @RequestBody VendorSurveyCreateOrUpdateRequestDTO req ) {
@@ -459,7 +467,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/sm/getDefaultInternalContacts", method = RequestMethod.PUT )
     public @ResponseBody
     SupplierDefaultContactResponseDTO getDefaultInternalContacts ( @RequestBody SupplierDefaultContactRequestDTO req ) {
@@ -476,6 +484,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/supplierMaster/supplierStatus/list", method = RequestMethod.PUT )
     public @ResponseBody
     SupplierStatusListResponseDTO getSupplierStatusList ( @RequestBody BaseSupplierRequestDTO req ) {
@@ -492,7 +501,6 @@ public class SupplierMasterController {
         return response;
     }
     
-    @Loggable
     @RequestMapping( value = "/supplierMaster/supplierStatus/update", method = RequestMethod.PUT )
     public @ResponseBody
     SupplierStatusListResponseDTO updateSupplierStatus ( @RequestBody SupplierStatusUpdateRequestDTO req ) {
@@ -533,6 +541,7 @@ public class SupplierMasterController {
         }
         return response;
     } */
+    @LoggableProcessScreen
     @RequestMapping( value = "/sm/partStatusList", method = RequestMethod.PUT )
     public @ResponseBody PartStatusListResponseDTO getPartStatusList ( @RequestBody PartStatusRequestDTO req ) {
         PartStatusListResponseDTO response = null;
@@ -641,6 +650,7 @@ public class SupplierMasterController {
         return false;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "sm/commodityStatusList", method = RequestMethod.PUT )
     public @ResponseBody
     SrCommodityStatusListResponseDTO getCommodityStatusList ( @RequestBody SrCommodityStatusRequestDTO req ) {
@@ -705,6 +715,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT )
     public @ResponseBody
     SrQICRanksResponseDTO getQualitativeAnanlysisData ( @RequestBody SrQICRanksRequestDTO req ) {
@@ -765,7 +776,8 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
+    @LoggableProcessScreen
     @RequestMapping( value = "/sm/supplierPartCertifications/list", method = RequestMethod.PUT )
     public @ResponseBody
     SrPnCertListDTO getSupplierPartCertificationList ( @RequestBody BaseSupplierRequestDTO req ) {
@@ -781,7 +793,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/sm/supplierPartCertifications/update", method = RequestMethod.PUT )
     public @ResponseBody
     SrPnCertListDTO updateSupplierPartCertificationList ( @RequestBody SupplierPartCertificationListDTO req ) {
@@ -797,7 +809,7 @@ public class SupplierMasterController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "/sm/supplierPartCertifications/params", method = RequestMethod.PUT )
     public SrPnCertParamsResponseDTO getPnCertParams ( @RequestBody SrCategoryRequestDTO request ) {
         SrPnCertParamsResponseDTO response = null;
@@ -814,6 +826,7 @@ public class SupplierMasterController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/sm/dmDocumentList", method = RequestMethod.PUT )
     public @ResponseBody
     DmDocumentListResultDTO getDmDocumentList ( @RequestBody DmDocumentRequestDTO req ) {
@@ -1068,6 +1081,7 @@ public class SupplierMasterController {
         return result;
     }
 
+    @LoggableProcessScreen
     @RequestMapping( value = "/sm/getGVendor", method = RequestMethod.PUT )
     public @ResponseBody
     GVendorResultDTO getGVendor ( @RequestBody GVendorRequestDTO req ) {
@@ -1083,7 +1097,7 @@ public class SupplierMasterController {
         }
         return result;
     }
-    @Loggable
+    
     @RequestMapping( value = "/sm/validatePart", method = RequestMethod.PUT )
     public @ResponseBody
     ResultAndMessage validatePartAndMfgPart ( @RequestBody PartValidateRequestDTO req ) {

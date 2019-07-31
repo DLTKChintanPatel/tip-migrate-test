@@ -1,4 +1,4 @@
-// LINT_TAG 4378F7E42BB22D2B0EF16BE8819D8417F02F59D0BFD6E9D4A0406FD20564BC37
+// LINT_TAG D2E0386BB7D1FE56754B408FF8578E8F51D038288934AC3197974B8369033D85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,10 +94,11 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public SrPartNumberStatus getPartStatusRecord(String partNumber) {
+    public SrPartNumberStatus getPartStatusRecord(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPartNumberStatus.class);
         cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         try {
             return (SrPartNumberStatus) cr.uniqueResult();

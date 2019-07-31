@@ -1,4 +1,4 @@
-// LINT_TAG A209DBA1D4DD6ABE73EB7A342D891D30726C1BBBDA39704CF9CD1F9CC235CCFC
+// LINT_TAG 43F7D444B96791ED970298D3B9E85F9098000A614EF5D3E84DE390DF91CA58C5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -207,6 +207,7 @@ public class RiSetup  extends DomainBase {
      private Long riBadDays1916;
      private Long riGoodDays1916;
      private String promptToAssociateInventory;
+     private String enableRiCriteriaImport;
      private String activateSubTierSupplier;
 
     public RiSetup() {
@@ -1514,6 +1515,14 @@ public class RiSetup  extends DomainBase {
 
     public void setPromptToAssociateInventory(String promptToAssociateInventory) {
         this.promptToAssociateInventory = promptToAssociateInventory;
+    }
+
+    public String getEnableRiCriteriaImport() {
+        return enableRiCriteriaImport;
+    }
+
+    public void setEnableRiCriteriaImport(String enableRiCriteriaImport) {
+        this.enableRiCriteriaImport = enableRiCriteriaImport;
     }
     
     public String getActivateSubTierSupplier() {

@@ -1,4 +1,4 @@
-// LINT_TAG 739D36834ACC0572A7910E2CBBE4EABD309EB05314FD09E31764AB1ED846BF5E
+// LINT_TAG 1C0CAA9249EBC2D9ACEADB861AEE09C250AC8E57D45E47CD3554E75BDAE7B6DF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -69,6 +69,7 @@ public class IpSetup  extends DomainBase {
      private String initMajorSampLvl1916;
      private Long ipBadDays1916;
      private Long ipGoodDays1916;
+     private String enableIpCriteriaImport; 
      
      //NonDbFields
      private String isActive;
@@ -107,7 +108,7 @@ public class IpSetup  extends DomainBase {
         this.lockoutZCritInspLevel = lockoutZCritInspLevel;
         this.reqNewCritReadyAppr = reqNewCritReadyAppr;
     }
-    public IpSetup(long ipSetupPk, long ipsetupSn, String skipactive, String ignorePartRev, Date revisionDate, String revisedBy, String dfltKeyValue, String skipCoOfOrigin, String defUnits, String sampMthdDflt, String inspLevelDflt, BigDecimal aqlDflt, String dfltFirstarticle, String dfltLotByLot, String dfltRework, String dfltEngineering, String dfltClassification, Long ipGoodRcpts, Long ipGoodDays, Long ncBadQty, Long ncBadDays, Long dayOverrideTight, Long ipScrapRcpts, Long ipScrapDays, String ipDfltInspLevel, String ipInitAutoLevel, Date autoSampRunDate, String z14StopSampling, int z14NumStopSamp, String z14InitSampLvl, String lockoutZCritAql, Long commentsMtsn, long attachmentGrp, String businessUnit, String reqCritApproval, String reqApprovalDiff, String approvalGroup, String activateIpOffline, String pnValidate, String operationValidate, String partgroupValidate, String pcValidate, String toolNumbersEntered, String lockoutZCritInspLevel, String reqNewCritReadyAppr, String initMinorSampLvl1916, String initMajorSampLvl1916, Long ipBadDays1916,Long ipGoodDays1916) {
+    public IpSetup(long ipSetupPk, long ipsetupSn, String skipactive, String ignorePartRev, Date revisionDate, String revisedBy, String dfltKeyValue, String skipCoOfOrigin, String defUnits, String sampMthdDflt, String inspLevelDflt, BigDecimal aqlDflt, String dfltFirstarticle, String dfltLotByLot, String dfltRework, String dfltEngineering, String dfltClassification, Long ipGoodRcpts, Long ipGoodDays, Long ncBadQty, Long ncBadDays, Long dayOverrideTight, Long ipScrapRcpts, Long ipScrapDays, String ipDfltInspLevel, String ipInitAutoLevel, Date autoSampRunDate, String z14StopSampling, int z14NumStopSamp, String z14InitSampLvl, String lockoutZCritAql, Long commentsMtsn, long attachmentGrp, String businessUnit, String reqCritApproval, String reqApprovalDiff, String approvalGroup, String activateIpOffline, String pnValidate, String operationValidate, String partgroupValidate, String pcValidate, String toolNumbersEntered, String lockoutZCritInspLevel, String reqNewCritReadyAppr, String initMinorSampLvl1916, String initMajorSampLvl1916, Long ipBadDays1916,Long ipGoodDays1916, String enableIpCriteriaImport) {
        this.ipSetupPk = ipSetupPk;
        this.ipsetupSn = ipsetupSn;
        this.skipactive = skipactive;
@@ -157,6 +158,7 @@ public class IpSetup  extends DomainBase {
        this.initMajorSampLvl1916 = initMajorSampLvl1916;
        this.ipBadDays1916 = ipBadDays1916;
        this.ipGoodDays1916 = ipGoodDays1916;
+       this.enableIpCriteriaImport = enableIpCriteriaImport; 
     }
    
     public long getIpSetupPk() {
@@ -534,10 +536,14 @@ public class IpSetup  extends DomainBase {
     public void setCommentText(String commentText) {
         this.commentText = commentText;
     }
-    
-    
-    
-    
+
+    public String getEnableIpCriteriaImport() {
+        return enableIpCriteriaImport;
+    }
+
+    public void setEnableIpCriteriaImport(String enableIpCriteriaImport) {
+        this.enableIpCriteriaImport = enableIpCriteriaImport;
+    }  
 }
 
 

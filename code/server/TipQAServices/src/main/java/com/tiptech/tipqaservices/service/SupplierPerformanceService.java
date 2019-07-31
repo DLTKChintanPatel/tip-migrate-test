@@ -1,4 +1,4 @@
-// LINT_TAG 3338BA08B159CB21F48344C6C6DA72E9D6C25CB1AA78A064178BB813E8BF781
+// LINT_TAG 91BCD3DCB1392224704F0A00C01FB51CDC7989B984A00E8A8012A4E9BEE789C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -861,8 +861,11 @@ public class SupplierPerformanceService {
         
         SupplierNameResponseDTO response = new SupplierNameResponseDTO(); 
         GVendor gVendor = null;
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
         if (!request.getSupplier().contentEquals("%")) {
-            gVendor = gVendorDAO.getGVendor(request.getSupplier(), request.getBusinessUnit());
+            gVendor = gVendorDAO.getGVendor(request.getSupplier(), businessUnits);
         }
         if (request.getSupplier().contentEquals("%") || !isNull(gVendor)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

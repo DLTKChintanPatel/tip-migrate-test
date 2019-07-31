@@ -1,7 +1,8 @@
-// LINT_TAG 77FD6B17CC9ACDC74DB3EAA6A3F472BAF8A5525777D3DE173989FF1AAB1CCCF5
+// LINT_TAG 638EA517C230829A2B82CAA170A9D53675C2646A5AC95624AD7C8CB4A36F2F21
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -50,7 +51,6 @@ import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.enums.AccessPrivilege;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPLICATION_ID;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
@@ -174,7 +174,7 @@ public class UserService {
         return response;
     }
 
-    @Loggable
+    @LoggableAccess
     public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath) throws Throwable {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
@@ -566,6 +566,7 @@ public class UserService {
     }
 
     //mob: Added logout to remove GAudit for a loginId
+    @LoggableAccess
     public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId, boolean isRestrictedSupplier) throws Exception {
         if(isNull(userLoginRequestDTO)) {
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));

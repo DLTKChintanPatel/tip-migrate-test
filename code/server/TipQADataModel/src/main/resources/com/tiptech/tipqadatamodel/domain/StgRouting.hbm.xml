@@ -7,7 +7,7 @@
         <id name="routeCodeId" type="long">
             <column name="ROUTE_CODE_ID" precision="10" scale="0"/>
             <generator class="native">
-                <param name="sequence">STG_ROTUE_CODE_SEQ</param>
+                <param name="sequence">STG_ROUTE_CODE_SEQ</param>
             </generator>
         </id>
         <property name="routeCode" type="string">
@@ -85,10 +85,10 @@
         <property name="altOperation" type="string">
             <column name="ALT_OPERATION" length="1" not-null="true"/>
         </property>
-        <property name="errorCode" type="java.lang.Boolean">
+        <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
         </property>
-        <property name="errorMsg" type="clob">
+        <property name="errorMsg" type="string">
             <column name="ERROR_MSG"/>
         </property>
         <property name="opControlInspection" type="string">

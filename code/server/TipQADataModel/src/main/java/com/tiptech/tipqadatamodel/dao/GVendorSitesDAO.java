@@ -1,4 +1,4 @@
-// LINT_TAG 48C391C42E7DEEA846E9A015725DC5B3ABC4DB28B3BE6BB714AB9A6A9325FB3
+// LINT_TAG E9E0A7839BD8687FC26FBAC944FF3E6CC61EA87429F237C89DB4871940012E38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -74,26 +73,25 @@ public class GVendorSitesDAO {
      * @throws Exception
      */
     public Boolean updateSmRecord(GVendorSites smRecord) throws Exception {
-        Transaction tx = null;
+//        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
             if(smRecord.getGVendorSitesPk() != 0){
                 session.update(smRecord);  
             } else {
                 session.save(smRecord);
             } 
-            tx.commit(); 
+//            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
-            isSuccess = false;
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+            session.close();
             throw e; 
         } 
         return isSuccess;

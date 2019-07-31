@@ -1,4 +1,4 @@
-// LINT_TAG 2F5382AD30D42213CD7257644E321C79D1F9CD0A9985FB8C70252C48F3C4AB62
+// LINT_TAG D80211538B6AEA1673A7B3DC75145BB2E8D8241EBC731D4C6849671F6670B219
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,17 +9,23 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
-import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.dto.CustomerMasterQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CustomerPartNumberRelDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -29,6 +35,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +47,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "CustomerDAO")
 @Transactional
 public class CustomerDAO {
+    
+    final static Logger logger = LogManager.getLogger(CustomerDAO.class);
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -211,7 +220,7 @@ public class CustomerDAO {
         cr.add(Restrictions.eq("RStatus", req.getRStatus()));
 
         if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
-            if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains(" ")) {
+            if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
                 detachedCr.add(Restrictions.like("customerNumber", req.getCustomerNumber()));
             } else {
                 detachedCr.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
@@ -219,7 +228,7 @@ public class CustomerDAO {
         }
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
-            if (req.getCustomerName().contains("%") || req.getCustomerName().contains(" ")) {
+            if (req.getCustomerName().contains("%") || req.getCustomerName().contains("_")) {
                 detachedCr.add(Restrictions.like("customerName2", req.getCustomerName()));
             } else {
                 detachedCr.add(Restrictions.eq("customerName2", req.getCustomerName()));
@@ -312,6 +321,156 @@ public class CustomerDAO {
             return null;
         }
     }
+    
+    public List<CustomerPartNumberRelDTO> getCustomerPartRelList(String customerNumber, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCustomerPartRelList(session, customerNumber, buList);
+    }
+    
+    public List<CustomerPartNumberRelDTO> getCustomerPartRelList(Session session, String customerNumber, List<String> buList) {
+        StringBuffer sql = new StringBuffer(1024);
+        sql.append("SELECT ");
+        sql.append("G_CUSTOMER_PARTS.CUSTOMER_NUMBER, \n");
+        sql.append("G_CUSTOMER_PARTS.PART_NUMBER, \n");
+        sql.append("G_CUSTOMER_PARTS.BUSINESS_UNIT, \n");
+        sql.append("G_CUSTOMER_PARTS.G_CUSTOMER_PARTS_PK, \n");
+        sql.append("G_CUSTOMER_PARTS.AUTO_GEN_SERIAL_NUMBER, \n");
+        sql.append("G_CUSTOMER_PARTS.SERIAL_NUMBER_UNIQUENESS, \n");
+        sql.append("G_CUSTOMER_PARTS.AUTO_ASSIGN_SERIAL, \n");
+        sql.append("G_CUSTOMER_PARTS.STARTING_SERIAL_NUMBER, \n");
+        sql.append("G_CUSTOMER_PARTS.ENDING_SERIAL_NUMBER, \n");
+        sql.append("G_CUSTOMER_PARTS.LAST_SERIAL_NUMBER_USED, \n");
+        sql.append("G_CUSTOMER_PARTS.PATTERN_NUMBER, \n");
+        sql.append("G_CUSTOMER_PARTS.PART_FAMILY, \n");
+        sql.append("G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("G_ITEM_MASTER.PROMPT_CUST_SN_INFO, \n");
+        sql.append("G_ITEM_MASTER.AUTO_GEN_SERIAL_NUMBER P_AUTO_GEN, \n");
+        sql.append("G_ITEM_MASTER.SERIAL_NUMBER_UNIQUENESS P_SER_UNIQ, \n");
+        sql.append("G_ITEM_MASTER.STARTING_SERIAL_NUMBER P_SER_START, \n");
+        sql.append("G_ITEM_MASTER.ENDING_SERIAL_NUMBER P_SER_END, \n");
+        sql.append("G_ITEM_MASTER.LAST_SERIAL_NUMBER_USED P_SER_LAST, \n");
+        sql.append("G_ITEM_MASTER.PART_FAMILY P_PF, \n");
+        sql.append("G_ITEM_MASTER.PATTERN_NUMBER P_PATTERN \n");
+        sql.append("FROM G_CUSTOMER_PARTS \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER on G_ITEM_MASTER.PART_NUMBER = G_CUSTOMER_PARTS.PART_NUMBER \n");
+        sql.append("   AND G_ITEM_MASTER.BUSINESS_UNIT in ( :buList ) AND G_ITEM_MASTER.R_STATUS = 'A' \n");
+        sql.append("WHERE G_CUSTOMER_PARTS.CUSTOMER_NUMBER = :custNum \n");
+        sql.append("AND G_CUSTOMER_PARTS.BUSINESS_UNIT = :busUnit");
+        
+        logger.debug(sql.toString());
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameterList("buList", buList);
+        query.setParameter("custNum", customerNumber);
+        query.setParameter("busUnit", buList.get(0));
+        
+        List<Object[]> queryList = query.list();
+        
+        List<CustomerPartNumberRelDTO> res = new ArrayList<>();
+        
+        for(Object[] item : queryList) {
+            
+            CustomerPartNumberRelDTO dto = new CustomerPartNumberRelDTO();
+            int i = 0;
+            
+            dto.setCustomerNumber((String) item[i]);
+            i++;
+            dto.setPartNumber((String) item[i]);
+            i++;
+            dto.setBusinessUnit((String) item[i]);
+            i++;
+            dto.setGCustomerPartsPk(((BigDecimal) item[i]).longValue());
+            i++;
+            dto.setAutoGenSerialNumber((String) item[i]);
+            i++;
+            dto.setSerialNumberUniqueness((String) item[i]);
+            i++;
+            dto.setAutoAssignSerial((String) item[i]);
+            i++;
+            dto.setStartingSerialNumber((String) item[i]);
+            i++;
+            dto.setEndingSerialNumber((String) item[i]);
+            i++;
+            dto.setLastSerialNumberUsed((String) item[i]);
+            i++;
+            dto.setPatternNumber((String) item[i]);
+            i++;
+            dto.setPartFamily((String) item[i]);
+            i++;
+            dto.setPartDesc((String) item[i]);
+            i++;
+            dto.setpTraceBySerialNumber((String) item[i]);
+            i++;
+            dto.setpPromptCustSnInfo((String) item[i]);
+            i++;
+            dto.setpAutoGenSerialNumber((String) item[i]);
+            i++;
+            dto.setpSerialNumberUniqueness((String) item[i]);
+            i++;
+            dto.setpStartingSerialNumber((String) item[i]);
+            i++;
+            dto.setpEndingSerialNumber((String) item[i]);
+            i++;
+            dto.setpLastSerialNumberUsed((String) item[i]);
+            i++;
+            dto.setpPartFamily((String) item[i]);
+            i++;
+            dto.setpPatternNumber((String) item[i]);
+            
+            res.add(dto);
+        }
+        
+        return res;
+    }
+    
+    public GCustomerParts getCustomerPartRel(String customerNumber, String partNumber, String bu) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCustomerPartRel(session, customerNumber, partNumber, bu);
+    }
+    
+    public GCustomerParts getCustomerPartRel(Session session, String customerNumber, String partNumber, String bu) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerParts> criteria = builder.createQuery(GCustomerParts.class);
+        Root<GCustomerParts> root = criteria.from(GCustomerParts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("customerNumber"), customerNumber));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("businessUnit"), bu));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GCustomerParts> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        return list.get(0);
+    }
+    
+    
+    public GCustomerParts getCustomerPartRel(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCustomerPartRel(session, pk);
+    }
+    
+    public GCustomerParts getCustomerPartRel(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerParts> criteria = builder.createQuery(GCustomerParts.class);
+        Root<GCustomerParts> root = criteria.from(GCustomerParts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("GCustomerPartsPk"), pk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GCustomerParts> list = session.createQuery(criteria).getResultList();
+        
+        if(list.isEmpty()) {
+            return null;
+        }
+        return list.get(0);
+    }
 
     public List<GCustomerParts> getCustomerPartNumRel(String customerNumber, String bu) {
         Session session = sessionFactory.getCurrentSession();
@@ -356,20 +515,20 @@ public class CustomerDAO {
 
     public void saveAddressCustomerData(GCustomerSites gCustomerSites) {
 
-        Transaction tx = null;
+//        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
 
             session.saveOrUpdate(gCustomerSites);
-            tx.commit();
+//            tx.commit();
             session.close();
 
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
         }
@@ -390,47 +549,55 @@ public class CustomerDAO {
 
     public List<GCustomerSiteContacts> getCustomerSiteContactData(long siteId, String rStatus, String customerNum, String bu) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCustomerSiteContacts.class);
-        ca.add(Restrictions.eq("businessUnit", bu));
-        ca.add(Restrictions.eq("RStatus", rStatus));
-        ca.add(Restrictions.eq("customerNumber", customerNum));
-        ca.add(Restrictions.eq("siteId", siteId));
-        List<GCustomerSiteContacts> customerContactsRecord = ca.list();
-        return customerContactsRecord;
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerSiteContacts> criteria = builder.createQuery(GCustomerSiteContacts.class);
+        Root<GCustomerSiteContacts> root = criteria.from(GCustomerSiteContacts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(4);
+
+        predicates.add(builder.equal(root.get("businessUnit"), bu));
+        predicates.add(builder.equal(root.get("siteId"), siteId));
+        predicates.add(builder.equal(root.get("customerNumber"), customerNum));
+        if(StringUtils.isNotEmpty(rStatus)) {
+            predicates.add(builder.equal(root.get("RStatus"), rStatus));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GCustomerSiteContacts> list = session.createQuery(criteria).getResultList();
+        
+        return list;
     }
 
     public Boolean deleteCustomerContact(Long GCustomerSiteContactsPk) {
         Session session = sessionFactory.getCurrentSession();
+        boolean result = false;
 
-        StringBuilder sb = new StringBuilder(2000);
-        sb.append("DELETE FROM G_CUSTOMER_SITE_CONTACTS \n"
-                + "WHERE G_CUSTOMER_SITE_CONTACTS_PK = :G_CUSTOMER_SITE_CONTACTS_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("G_CUSTOMER_SITE_CONTACTS_PK", GCustomerSiteContactsPk);
-        query.executeUpdate();
-        return true;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCustomerSiteContacts> criteria = builder.createQuery(GCustomerSiteContacts.class);
+        Root<GCustomerSiteContacts> root = criteria.from(GCustomerSiteContacts.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("GCustomerSiteContactsPk"), GCustomerSiteContactsPk));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<GCustomerSiteContacts> list = session.createQuery(criteria).getResultList();
+        
+        if(!list.isEmpty()) {
+            GCustomerSiteContacts contact = list.get(0);
+            contact.setRStatus("I");
+            result = true;
+        }
+
+        return result;
     }
 
     public void saveUpdateCustomerContact(GCustomerSiteContacts gCustomerSiteContacts) {
-
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            session.saveOrUpdate(gCustomerSiteContacts);
-            tx.commit();
-            session.close();
-
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
-        }
-
+        Session session = sessionFactory.getCurrentSession();
+        session.saveOrUpdate(gCustomerSiteContacts);
     }
 
     public void saveUpdateCustomerPartRel(GCustomerParts gCustomerParts) {
@@ -468,20 +635,20 @@ public class CustomerDAO {
     
     public void saveUpdateCustomerData(GCustomer gCustomer) {
 
-        Transaction tx = null;
+//        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
 
             session.saveOrUpdate(gCustomer);
-            tx.commit();
+//            tx.commit();
             session.close();
 
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
         }

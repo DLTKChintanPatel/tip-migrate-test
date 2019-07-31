@@ -1,4 +1,4 @@
-// LINT_TAG 38514A21D644814916F0B016A868D6F34182B1C379C0A9A9AF2C4B82C205207B
+// LINT_TAG 33DB1DEFCCEF91FA784C61AAF1E8F8854A6E03684C260F38C6187842F0C9D851
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,6 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -98,12 +97,12 @@ public class RiPoLineItemDAO {
 
     public Boolean updateSavePoLine(RiPoLineItem poLineItem, Boolean isNewRecord) throws Exception {
         Boolean response = false;
-        Transaction tx = null;
+       // Transaction tx = null;
         Session session = sessionFactory.openSession();
 
         try{
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+         //   tx = session.beginTransaction();
+           // tx.setTimeout(1000);
 
             if(isNewRecord){
                 poLineItem.setRStatus("A");
@@ -112,13 +111,13 @@ public class RiPoLineItemDAO {
             else{
                 session.update(poLineItem);
             }
-            tx.commit();
+         //   tx.commit();
             session.close();
             response = true;
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 99906C36827446D13C6B4E7DE6D94246EA139D22B176EFD3B4AC820E8206A616
+// LINT_TAG E09F28B4822FD55CB62BC0589B3D38F7CBF15245812EA645EF54E539D9ABA954
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,18 +7,22 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.sql.Clob;
 import java.sql.SQLException;
+import java.util.Date;
+import java.util.List;
+import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
  * @author mob
  */
+@XmlRootElement(name = "StgBase")
 public class StgBase extends DomainBase {
  
     private EnumTypes.AGENT_STAT agentStat;
@@ -26,11 +30,42 @@ public class StgBase extends DomainBase {
     private String businessUnit;
     private String rStatus;
     private String transType;
-    private Boolean errorCode;
-    private Clob errorMsg;
+    private Integer errorCode;
+    private String errorMsg;
     
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
+    }
+
+    public void generateDefaultValues(AgentInfoDTO agentInfo) {
+        this.setTransType("A");
+        this.setrStatus("A");
+        this.setBusinessUnit(agentInfo.getBusinessUnit());
+    }
+    
+    public String validate(String propName, String value, int length, boolean required, long logId, 
+            AgentInfoDTO agentInfo, AgentLog agentLog, Date currentTime, List<AgentLogDTO> list) throws SQLException, IOException {
+        String response = value;
+        
+        try {
+            if (StringHelper.isNullorEmpty(value) && required) {
+                setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+                list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR.getValue(),
+                        "NULL value not allowed for property: " + propName, currentTime));
+            }
+            else if (!StringHelper.isNullorEmpty(value) && value.length() > length) {
+                setAgentStat(EnumTypes.AGENT_STAT.WARNING);
+                response = value.substring(0, length-1);
+                list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(),
+                        String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response), currentTime));
+            }
+        }
+        catch (Exception e) {
+            list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "StgBase.validate Exception: " + e.getMessage(), currentTime));
+        }
+
+        return response;
     }
 
     public String validate(String propName, String value, int length, boolean required, long logId, AgentInfoDTO agentInfo, AgentLog agentLog) throws SQLException, IOException {
@@ -89,19 +124,19 @@ public class StgBase extends DomainBase {
         this.transType = transType;
     }
 
-    public Boolean getErrorCode() {
+    public Integer getErrorCode() {
         return errorCode;
     }
 
-    public void setErrorCode(Boolean errorCode) {
+    public void setErrorCode(Integer errorCode) {
         this.errorCode = errorCode;
     }
 
-    public Clob getErrorMsg() {
+    public String getErrorMsg() {
         return errorMsg;
     }
 
-    public void setErrorMsg(Clob errorMsg) {
+    public void setErrorMsg(String errorMsg) {
         this.errorMsg = errorMsg;
     }
 

@@ -238,6 +238,11 @@
         <comment>A numerical value used to reference the Step Order field.</comment>
       </column>
     </property>
+    <property name="stepOrderSub" type="java.lang.Long">
+      <column name="STEP_ORDER_SUB" precision="10" scale="0">
+        <comment>A numerical value used to reference the Step Order field.</comment>
+      </column>
+    </property>
     <one-to-one name="snBomLowerExt" class="com.tiptech.tipqadatamodel.domain.SnBomLowerExt" cascade="all" />
   </class>
 </hibernate-mapping>

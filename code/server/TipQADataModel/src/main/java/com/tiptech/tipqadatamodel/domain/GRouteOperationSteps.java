@@ -1,4 +1,4 @@
-// LINT_TAG 6CC4C3BB34592F6FDC0E2210C667A2422EB3678E69F71AF8927230D8B81CCCA2
+// LINT_TAG 1AF43E911C7D74F975AEEF50F199D1FB87E21D00D93ABAF21792A348177D6E8D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,6 +51,16 @@ public class GRouteOperationSteps  extends DomainBase {
      private long opcodeRevision;
      private Long planNumber;
      private Long planRevision;
+     
+     private String workCenterDesc;
+
+    public String getWorkCenterDesc() {
+        return workCenterDesc;
+    }
+
+    public void setWorkCenterDesc(String workCenterDesc) {
+        this.workCenterDesc = workCenterDesc;
+    }
 
     public GRouteOperationSteps() {
         super();

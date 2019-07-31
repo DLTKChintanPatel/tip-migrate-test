@@ -1,4 +1,4 @@
-// LINT_TAG 3ED6AC893CA117AF36E1D97D3AEF7AC810E786ACC7018F63BAD16EB91F856DD9
+// LINT_TAG AB264415238F1052DA6CA1A37EA91F4C99F22A0F959412B946503A08008C1C6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,8 @@ public class SaveAuditRequestDTO {
     private String auditRemarksText;
     private long attachmentGrp;
     private boolean memoChanged;
+    private String passFailCode;
+    private String auditPerformedBy;
 
     public String getLoginId() {
         return loginId;
@@ -90,6 +92,24 @@ public class SaveAuditRequestDTO {
         
         return result;
     }
+
+    public String getPassFailCode() {
+        return passFailCode;
+    }
+
+    public void setPassFailCode(String passFailCode) {
+        this.passFailCode = passFailCode;
+    }
+
+    public String getAuditPerformedBy() {
+        return auditPerformedBy;
+    }
+
+    public void setAuditPerformedBy(String auditPerformedBy) {
+        this.auditPerformedBy = auditPerformedBy;
+    }
+    
+    
 
     @Override
     public String toString() {

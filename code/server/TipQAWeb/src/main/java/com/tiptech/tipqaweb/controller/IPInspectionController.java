@@ -1,7 +1,8 @@
-// LINT_TAG B59B36F92CD20059A9B3416BB353652428B532A681F4F878760A140088AD6941
+// LINT_TAG 988885072383587E687960020654905A2E15858D30697075C0292B364B399986
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
@@ -71,7 +72,6 @@ import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
@@ -84,6 +84,7 @@ import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
+import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -128,6 +129,7 @@ public class IPInspectionController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping(value = "ip/inspectDetail", method = RequestMethod.PUT)
     public IPInspectionResponseDTO getIPInspectDetail(@RequestBody IPInspectDetailRequestDTO req) {
         IPInspectionResponseDTO response = null;
@@ -458,7 +460,7 @@ public class IPInspectionController {
         }
         return resp;
     }
-    @Loggable
+    
     @RequestMapping(value = "ip/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     IpPwAdminResponseDTO getPwAdmin() {
@@ -600,7 +602,7 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "/getAqlSampleList", method = RequestMethod.PUT)
-    public GetAQLListResponseDTO saveFirstReceipt( @RequestBody GetAQLListRequestDTO req ) {
+    public GetAQLListResponseDTO getAqlSampleList( @RequestBody GetAQLListRequestDTO req ) {
         GetAQLListResponseDTO response = null;
         try {
             if ( req != null && req.validate() ) {
@@ -966,13 +968,13 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
-    public SaveIpCriteriaRequestDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
-        SaveIpCriteriaRequestDTO response = null;
+    public UploadIpCriteriaResponseDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
+        UploadIpCriteriaResponseDTO response = null;
         try {
             response = inspectionService.uploadIpCriteria(request);            
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
-            response = new SaveIpCriteriaRequestDTO();
+            response = new UploadIpCriteriaResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

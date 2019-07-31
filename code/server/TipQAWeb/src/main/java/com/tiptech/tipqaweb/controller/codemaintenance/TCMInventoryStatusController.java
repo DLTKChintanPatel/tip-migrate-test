@@ -1,7 +1,6 @@
-// LINT_TAG 855B89506044380CA9C0EFCFC2A65006CAB081A211D81C690FCECEE9C224453B
+// LINT_TAG 2A0496E97239B0B7BA3CE86655BB853FA6B7972491F91B1869B92AE6B2E6107C
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
@@ -28,7 +27,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
-@Loggable
 @Controller
 @ResponseBody
 @RequestMapping(path = "tcm/cm/inventoryStatus")

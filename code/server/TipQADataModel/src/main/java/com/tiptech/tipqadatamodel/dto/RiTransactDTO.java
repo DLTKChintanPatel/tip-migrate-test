@@ -1,4 +1,4 @@
-// LINT_TAG F296816799757C63222CD35F2760003E2D70ACCA3344F0D63F10D10E3C0A0088
+// LINT_TAG 1FE66A68FC2EB1F5484E317F2CE6AE648181D7743C31F76619FD6D4C6F86F88F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -46,6 +46,7 @@ public class RiTransactDTO {
     private String systemLot;
     private String hostOrderNumber;
     private Date shelfLifeExpire;
+    private String configCreated;
 
     public RiTransactDTO() {
     }
@@ -336,6 +337,14 @@ public class RiTransactDTO {
 
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
+    }
+
+    public String getConfigCreated() {
+        return configCreated;
+    }
+
+    public void setConfigCreated(String configCreated) {
+        this.configCreated = configCreated;
     }
 
     @Override

@@ -1,3 +1,4 @@
+// LINT_TAG 2ED5F8B1B11411070AFD3595D598C126EFFC77C9209A3825235E45FB83E303B2
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -43,9 +44,14 @@ public class RiSerialsDAO extends BaseDAO {
     }
     
     public  List<RiSerial> getRiSerialsByBU(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        return getRiSerialsByBU(session, businessUnit);
+    }
+    
+    public  List<RiSerial> getRiSerialsByBU(Session session, String businessUnit){
       List<RiSerial> riSerials = new ArrayList<>();
       if (businessUnit != null) {
-        Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria(RiSerial.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));

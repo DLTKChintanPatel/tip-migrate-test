@@ -1,4 +1,4 @@
-// LINT_TAG 9B2E847CA7558F78F479AD2C6326349193C44DBC6588D788DFD19922E163839A
+// LINT_TAG 81583B67DA11CD42C7CC3F92CC433B0C6F026787BA015B8035C319644E553765
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -114,12 +115,15 @@ public class GTransactLogDAO extends BaseDAO {
         SimpleDateFormat localDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         Date fDate = dateUtils.getCurrentSQLDate();
         Date tDate = dateUtils.getCurrentSQLDate();
+        Calendar calendar = Calendar.getInstance();
         try {
             if (!StringHelper.isNullorEmpty(fromDate)) {
                 fDate = localDateFormat.parse(fromDate);
             }
             if (!StringHelper.isNullorEmpty(toDate)) {
-                tDate = localDateFormat.parse(toDate);
+                calendar.setTime(localDateFormat.parse(toDate));
+                calendar.add(Calendar.DAY_OF_MONTH, 1);
+                tDate = calendar.getTime();
             }
         }
         catch (ParseException e) {
@@ -127,7 +131,9 @@ public class GTransactLogDAO extends BaseDAO {
         }
 
         if (tDate.before(fDate)) {
-            tDate = fDate;
+            calendar.setTime(fDate);
+            calendar.add(Calendar.DAY_OF_MONTH, 1);
+            tDate = calendar.getTime();
         }
 
         Session session = sessionFactory.getCurrentSession();

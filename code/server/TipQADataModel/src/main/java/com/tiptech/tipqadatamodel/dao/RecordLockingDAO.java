@@ -1,4 +1,4 @@
-// LINT_TAG 6408DFBC1CCA4F958412EC54439294DD263144E3909039CDE02DFF7538991806
+// LINT_TAG EFE96CE1DBEFEDF65D817A9DA20E0526EF6B8B4827E5A86CA7D8417EE3D0026E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -65,24 +65,50 @@ public class RecordLockingDAO extends BaseDAO{
     }
     
     public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+        
+        Session session = sessionFactory.getCurrentSession();
+//        CriteriaBuilder cb = session.getCriteriaBuilder();
+//        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
+//        Root root = cd.from(GLockFile.class);
+//        if (lockSN > 0L) {
+//            cd.where(cb.equal(root.get("lockSn"), lockSN));
+//        }
+//        if (moduleCode != null && moduleCode.trim().length() > 0) {
+//            cd.where(cb.equal(root.get("moduleCode"), moduleCode));
+//        }
+//        cd.where(cb.equal(root.get("businessUnit"), businessUnit));
+//        cd.where(cb.equal(root.get("recordLocked"), "T"));
+//        cd.where(cb.equal(root.get("lockBy"), loginId));
+//        
+//        int deleteCount = session.createQuery(cd).executeUpdate();
+//        
+//        return (deleteCount > 0);
+        
         StringBuilder sql = new StringBuilder(2048);
         sql.append("DELETE FROM G_LOCK_FILE \n");
-        sql.append("WHERE LOCK_SN = :LOCK_SN \n");
-        sql.append("AND MODULE_CODE = :MODULE_CODE \n");
+        if (lockSN > 0L) {
+            sql.append("WHERE LOCK_SN = :LOCK_SN \n");
+        }
+        if (moduleCode != null && moduleCode.trim().length() > 0) {
+            sql.append("AND MODULE_CODE = :MODULE_CODE \n");
+        }
         sql.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
         sql.append("AND RECORD_LOCKED = 'T' \n");
         sql.append("AND LOCK_BY = :LOGINID \n");
         //Get current session and create query:
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters to query:
-        query.setParameter("LOCK_SN", lockSN);
-        query.setParameter("MODULE_CODE", moduleCode);
+        if (lockSN > 0L) {
+            query.setParameter("LOCK_SN", lockSN);
+        }
+        if (moduleCode != null && moduleCode.trim().length() > 0) {
+            query.setParameter("MODULE_CODE", moduleCode);
+        }
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
         //int updated = 
-        query.executeUpdate();
-        return true;  
+        int deleteCount = query.executeUpdate();
+        return (deleteCount > 0);
         //if (updated == 1) return true;
         //else return false;
     }

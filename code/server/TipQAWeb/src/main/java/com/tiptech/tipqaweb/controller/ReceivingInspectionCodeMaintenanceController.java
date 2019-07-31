@@ -1,4 +1,4 @@
-// LINT_TAG EA93B5BB629D62751FD38269A285F8CB259E2625DF9DE7CC1E6BB0E577272FF
+// LINT_TAG F83139EE83D48512A1FA504AD1B18C7B5BDBA1D7927371783ADE686C563335AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,6 @@ import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -464,8 +463,7 @@ public class ReceivingInspectionCodeMaintenanceController {
         return response;
     }
     
-    @Loggable
-     @RequestMapping(value = "/ri/riMasterRelationQuery", method = RequestMethod.PUT)
+    @RequestMapping(value = "/ri/riMasterRelationQuery", method = RequestMethod.PUT)
     public @ResponseBody RiMasterQueryResultDTO riMasterRelationQuery(@RequestBody RiMasterQueryRequestDTO aRequest) {
         RiMasterQueryResultDTO response = null;
         try {

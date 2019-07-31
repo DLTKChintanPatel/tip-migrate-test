@@ -1,4 +1,4 @@
-// LINT_TAG C00C4D0B4CD65E2AD7A990E5017F7D000DBB35C0608DFABD5818BE458CB36406
+// LINT_TAG CD1CB559F9E376ED116B9BD87F98DE9FCE7644A6B7B147500F5A2FAC58531E18
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalResultInfoObj;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -163,10 +165,10 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
 
     }
     
-    public GtCalCriteriahst getCommonCalibration(List<String> businessUnitList, long critRev, String critCode) {
+    public GtCalCriteriahst getCommonCalibration(String businessUnit, long critRev, String critCode) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCalCriteriahst.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("critRev", critRev));
         cr.add(Restrictions.eq("critCode", critCode));
         //snippet to get the latest revision from history table
@@ -271,5 +273,27 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public List<GtCalResultInfoObj> getGtCalResultWithSpecCritInfo(List<String> businessUnits, long gtsn){
+        StringBuilder sql = new StringBuilder(4096);
+        List<GtCalResultInfoObj> response = new ArrayList<>();
+        sql.append("select GT_CAL_RESULT.CRIT_CODE, GT_CAL_RESULT.CRIT_TYPE, GT_CAL_RESULT.CRIT_SN, GT_CAL_RESULT.BUSINESS_UNIT, GT_CAL_CRITERIA.MEASUREMENT_TYPE, GT_CAL_CRITERIA.PRELOAD_QTY_TYPE, GT_CAL_CRITERIA.NUMBER_ROWS_PER_PIECE "
+                + "from GT_CAL_RESULT INNER JOIN GT_CAL_CRITERIA ON GT_CAL_RESULT.CRIT_CODE = GT_CAL_CRITERIA.CRIT_CODE \n" +
+                "  and GT_CAL_RESULT.BUSINESS_UNIT = GT_CAL_CRITERIA.BUSINESS_UNIT \n" +
+                "  WHERE GT_CAL_RESULT.GTSN = :gtsn and GT_CAL_RESULT.BUSINESS_UNIT IN (:businessUnits)  \n");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("gtsn", gtsn);
+        query.setParameterList("businessUnits", businessUnits);
+
+        List<Object[]> queryResponse = query.list();
+        for (Object item[] : queryResponse) {
+            GtCalResultInfoObj asset = new GtCalResultInfoObj(item);
+            response.add(asset);
+        }
+        return response;
     }
 }

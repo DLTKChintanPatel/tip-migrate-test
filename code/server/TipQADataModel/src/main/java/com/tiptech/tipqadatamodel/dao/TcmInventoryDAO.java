@@ -1,4 +1,4 @@
-// LINT_TAG 953144DFF60B2B38C7D9089EF682E5E0897E6470408BA27596C3FB0E76880661
+// LINT_TAG 56696FD5170A58BEA1033183769366AD1706E484FA6FEFE0C46640A188B3BA84
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -957,17 +957,17 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	TCM_INVENTORY.TCM_INVENTORY_PK \n");
         sql.append("FROM \n");
         sql.append("	TCM_INVENTORY \n");
-        sql.append("LEFT JOIN RI_PO_LINE_ITEM ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER \n");
-        sql.append("and RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE \n");
-        sql.append("and RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM \n");
-        sql.append("where RI_PO_LINE_ITEM.PART_NUMBER = :partNumber \n");
-        sql.append("and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
-        sql.append("and TCM_INVENTORY.PO_LINE = :poLine \n");
-        sql.append("and TCM_INVENTORY.PO_RELEASE_NUM = :poReleaseNum \n");
-        sql.append("and TCM_INVENTORY.R_STATUS = 'A' \n");
-        sql.append("and TCM_INVENTORY.BUSINESS_UNIT in (:businessUnitList)\n");
-        sql.append("and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
-        sql.append("and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT) \n");
+        sql.append(" LEFT JOIN RI_PO_LINE_ITEM ON RI_PO_LINE_ITEM.PO_NUMBER = TCM_INVENTORY.PO_NUMBER \n");
+        sql.append(" and RI_PO_LINE_ITEM.PO_LINE = TCM_INVENTORY.PO_LINE \n");
+        sql.append(" and RI_PO_LINE_ITEM.RELEASE_NUM = TCM_INVENTORY.PO_RELEASE_NUM \n");
+        sql.append(" where RI_PO_LINE_ITEM.PART_NUMBER = :partNumber \n");
+        sql.append(" and TCM_INVENTORY.PO_NUMBER = :poNumber \n");
+        sql.append(" and TCM_INVENTORY.PO_LINE = :poLine \n");
+        sql.append(" and TCM_INVENTORY.PO_RELEASE_NUM = :poReleaseNum \n");
+        sql.append(" and TCM_INVENTORY.R_STATUS = 'A' \n");
+        sql.append(" and TCM_INVENTORY.BUSINESS_UNIT in (:businessUnitList)\n");
+        sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
+        sql.append(" and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT) \n");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

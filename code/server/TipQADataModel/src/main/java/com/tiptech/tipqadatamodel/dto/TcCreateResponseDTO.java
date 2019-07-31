@@ -1,14 +1,13 @@
+// LINT_TAG 3737CA78DA4E79C56242651A841D1656C8714624EA386C158774B1405EA906B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 /**
@@ -19,6 +18,7 @@ public class TcCreateResponseDTO extends BaseDTO{
     
     private List<SnUpperLevel> snUpperLevelList;
     private List<AssignedSerialNumberForWorkOrderDTO> assignedSerialNumberList;
+    private List<RiTransactDTO> receiverSerialNumberList;
     private List<String> invalidSerialList;
     private boolean askToContinue;
     private List<SnBomUpper> snBomUpperList;
@@ -71,7 +71,13 @@ public class TcCreateResponseDTO extends BaseDTO{
     public void setUlPartRev(String ulPartRev) {
         this.ulPartRev = ulPartRev;
     }
-    
-    
+
+    public List<RiTransactDTO> getReceiverSerialNumberList() {
+        return receiverSerialNumberList;
+    }
+
+    public void setReceiverSerialNumberList(List<RiTransactDTO> receiverSerialNumberList) {
+        this.receiverSerialNumberList = receiverSerialNumberList;
+    }
     
 }

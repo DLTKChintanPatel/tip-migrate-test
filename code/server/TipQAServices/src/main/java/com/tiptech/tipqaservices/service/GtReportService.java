@@ -1,0 +1,317 @@
+// LINT_TAG 53C17F9286ABEDB2330A43857E1345472CB428BB232A5D9FA90D02ABA8BC4FD
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
+import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
+import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
+import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
+import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
+import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
+import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import static java.util.Objects.isNull;
+import javax.imageio.ImageIO;
+import javax.servlet.ServletContext;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author rs
+ */
+
+@Service(value = "GtReportService")
+@Scope("singleton")
+public class GtReportService {
+    
+    @Autowired
+    DateUtils dateUtils;
+    
+    @Autowired
+    private ServletContext context;
+        
+    @Autowired
+    private ReportService reportService;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private GtReportsDAO gtReportsDAO;
+    
+    @Autowired
+    private GtToolCriteriaDAO gtToolCriteriaDAO;
+    
+    @Autowired
+    private GtCommCritDAO gtCommCritDAO;
+    
+    @Autowired
+    private GtCalCriteriaSpecificCalibrationDAO gtCalCriteriaSpecificDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtCalibrationSchedule" + File.separator + "gtCalibrationSchedule.jasper";
+        response = this.fillCalibrationSchedule(compiledReportFilePath, req);
+        return response;
+    }
+    
+    public ReportResponseDTO fillCalibrationSchedule(String compiledReportFilePath, GtCalibrationScheduleDTO req) throws JRException { 
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(req.getDateCreatedTo());
+        String dateFrom = df.format(req.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<CalibrationScheduleListDTO> reportList = new ArrayList<>();
+        List<CalibrationScheduleDTO> scheduleGroups = gtReportsDAO.calibrationScheduleGroup(req, businessUnitList);
+        Long totalCount = 0L;
+        for(CalibrationScheduleDTO grp : scheduleGroups){
+            CalibrationScheduleListDTO tmp = new CalibrationScheduleListDTO(grp.getGroupBy(), grp.getGroupByDesc(), grp.getgType(), grp.getStockRoom());
+            if("T".equals(req.getGroupBy())){
+                tmp.setGroupType("Technician");
+            } else {
+                tmp.setGroupType("Stock Room Location");
+            }
+            List<CalibrationScheduleObjDTO> objList = gtReportsDAO.calibrationScheduleObj(req, businessUnitList, grp.getGroupBy(), grp.getgType(), grp.getStockRoom());
+            Long subCount = 0L;
+            for(CalibrationScheduleObjDTO obj : objList) {
+                subCount = subCount + obj.getCount();
+            }
+            tmp.setSubCount(subCount);
+            totalCount = totalCount + subCount;
+            tmp.setCalibrationScheduleObj(objList);
+            reportList.add(tmp);
+        }
+        
+        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);  
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Calibration Schedule");
+        parameters.put("relationData", relationDataSource);
+        parameters.put("dateRange", dateRange);
+        parameters.put("totalCount", totalCount);
+        if("P".equals(req.getReportSelection())){
+            parameters.put("reportSelection", "PM Schedule Overdue");
+        } else {
+            parameters.put("reportSelection", "Date Scheduled");
+        }
+        if("E".equals(req.getReportOption())){
+            parameters.put("reportOption", "GT Calibrated Ext");
+        } else if("I".equals(req.getReportOption())){
+            parameters.put("reportOption", "GT Calibrated Int");
+        } else {
+            parameters.put("reportOption", "PM All Gages Tools");
+        }
+        if("G".equals(req.getOrderBy())){
+            parameters.put("orderBy", "GT Login Id");
+        } else if("A".equals(req.getOrderBy())){
+            parameters.put("orderBy", "Asset Number");
+        } else {
+            parameters.put("orderBy", "Date Calibration Due");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO generateCertificationLetter(GtCertificationLetterDTO req) throws JRException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtCertificationLetter" + File.separator + "gtCertificationLetter.jasper";
+        response = this.fillCertificationLetter(compiledReportFilePath, req);
+        return response;
+    }
+    
+    public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException { 
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);      
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Certificate Of Calibration");
+        parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
+        parameters.put("toolNum", gtsnRecord.getToolNum());
+        parameters.put("toolDesc", gtsnRecord.getToolNumDesc());
+        parameters.put("modelNumber", gtsnRecord.getModelNum());
+        parameters.put("manufacturer", gtsnRecord.getManufacturer());
+        //Currently do not know where this should be populated from spoke with jmw and he was also unclear
+        //parameters.put("drawingNumber", gtsnRecord.get());
+        parameters.put("poNumber", gtsnRecord.getPoNumber());
+        parameters.put("performedBy", gtsnRecord.getLoginId());
+        parameters.put("calibrationDate", gtsnRecord.getCompleteDate());
+        parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
+        parameters.put("certNumber", gtsnRecord.getGtsn());
+        parameters.put("gType", gtsnRecord.getgType());
+        parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
+        parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
+        parameters.put("temperature", gtsnRecord.getTempature());
+        parameters.put("humidity", gtsnRecord.getHumidity());
+        parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+        byte dearr[] = userInfo.getReportHeaderImage();
+        if(dearr != null && req.isShowImage()){
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        if(!isNull(gtsnRecord)){
+            List<gtToolCriteriaDTO> resultList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnitList, req.getGtsn());
+            for(gtToolCriteriaDTO crit : resultList){
+                //get Common or Specific Criteria
+                if(("C").equals(crit.getCritType())){
+                    GtCommCritHist calHist = gtCommCritDAO.getCommonCriteriaHist(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
+                    crit.setCritDesc(calHist.getCritDesc());
+                    crit.setInstructionMtsn(calHist.getInstMtsn());
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                    crit.setMeasurementReq(calHist.getMeasurementReq());
+                    crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
+                    crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                    crit.setUnits2(calHist.getUnits2());
+                    crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                    crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                    crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                    crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                    crit.setPassFailRequired(calHist.getPassFailRequired());
+
+                } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
+                    GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritCode());
+                    crit.setCritDesc(calHist.getCritDesc());
+                    crit.setInstructionMtsn(calHist.getInstMtsn());
+                    crit.setSpecMin(calHist.getSpecMin());
+                    crit.setSpecMax(calHist.getSpecMax());
+                    crit.setTarget(calHist.getTarget());
+                    crit.setMeasurementReq(calHist.getMeasurementReq());
+                    crit.setComponentPartNumber(calHist.getComponentPartNumber());
+                    crit.setToolNumbersRequired(calHist.getToolNumbersRequired());
+                    crit.setMinimumNumberToolsRequired(calHist.getMinimumNumberToolsRequired());
+                    crit.setUnits2(calHist.getUnits2());
+                    crit.setNumberRowsPerPiece(calHist.getNumberRowsPerPiece());
+                    crit.setPreloadQtyType(calHist.getPreloadQtyType());
+                    crit.setAttachmentGrpViewable(calHist.getAttachmentGrpViewable());
+                    crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
+                    crit.setPassFailRequired(calHist.getPassFailRequired());
+                } else {
+                    //blank criteria 
+                    //crit.setCritDesc("INFO");
+                    crit.setPreloadQtyType("1");
+                    crit.setInstructionMtsn(crit.getBlankInstMtsn());
+                }
+            }
+            //List<GtCalResult> resultList = gtProcessDAO.getGtCalResultList(req.getBusinessUnit(), req.getGtsn());
+            JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(resultList);
+            parameters.put("relationData", relationDataSource);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Certificate Of Calibration.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO gtPmSchedule(GtPmScheduleDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtPmSchedule" + File.separator + "gtPmSchedule.jasper";
+        response = this.fillPmSchedule(compiledReportFilePath, req);
+        return response;
+    }
+    
+    public ReportResponseDTO fillPmSchedule(String compiledReportFilePath, GtPmScheduleDTO req) throws JRException { 
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(req.getDateCreatedTo());
+        String dateFrom = df.format(req.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<PmScheduleListDTO> reportList = new ArrayList<>();
+        List<PmScheduleDTO> scheduleGroups = gtReportsDAO.pmScheduleGroup(req, businessUnitList);
+        Long totalCount = 0L;
+        for(PmScheduleDTO grp : scheduleGroups){
+            PmScheduleListDTO tmp = new PmScheduleListDTO(grp.getLocation(), grp.getLocationDesc(), grp.getgType(), grp.getStockRoom());
+            List<PmScheduleObjDTO> objList = gtReportsDAO.pmScheduleObj(req, businessUnitList, grp.getLocation(), grp.getgType(), grp.getStockRoom());
+            Long subCount = 0L;
+            for(PmScheduleObjDTO obj : objList) {
+                subCount = subCount + obj.getCount();
+            }
+            tmp.setSubCount(subCount);
+            totalCount = totalCount + subCount;
+            tmp.setPmScheduleObj(objList);
+            reportList.add(tmp);
+        }
+        
+        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);  
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Preventive Maintenance Schedule");
+        parameters.put("relationData", relationDataSource);
+        parameters.put("dateRange", dateRange);
+        parameters.put("totalCount", totalCount);
+        if("P".equals(req.getReportSelection())){
+            parameters.put("reportSelection", "PM Schedule Overdue");
+        } else {
+            parameters.put("reportSelection", "Date Scheduled");
+        }
+        if("E".equals(req.getReportOption())){
+            parameters.put("reportOption", "GT Calibrated Ext");
+        } else if("I".equals(req.getReportOption())){
+            parameters.put("reportOption", "GT Calibrated Int");
+        } else {
+            parameters.put("reportOption", "PM All Gages Tools");
+        }
+        if("G".equals(req.getOrderBy())){
+            parameters.put("orderBy", "GT Login Id");
+        } else if("A".equals(req.getOrderBy())){
+            parameters.put("orderBy", "Asset Number");
+        } else {
+            parameters.put("orderBy", "Date Calibration Due");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
+        return response;
+    }
+}

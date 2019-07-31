@@ -1,8 +1,12 @@
-// LINT_TAG AF446BE3043FEFB41230FF2B05B26037CA2007BD8BAFC82A3DD7C242BA46BDA2
+// LINT_TAG C1F669DA3BAC6136F4AFB757079F552E2C9329F14B46DB3A35BDBFEBB6CC9DBB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -16,6 +20,8 @@ public class AmObjComments  extends DomainBase {
      private String shortDesc;
      private Long objCommentMtsn;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String businessUnit;
      private String rStatus;

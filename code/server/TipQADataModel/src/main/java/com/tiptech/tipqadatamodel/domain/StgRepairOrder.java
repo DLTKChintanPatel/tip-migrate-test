@@ -1,11 +1,10 @@
-// LINT_TAG F56F456941C5140C4C9449DE36931ADC7CA47F0C96AF1687D2AC8EE15EEEF67
+// LINT_TAG 7133B57BA9C49B0A8C1496A6113A7202E3F509E7DB8C46C08ABD9CCF54A86844
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
-import java.sql.Clob;
 import java.util.Date;
 /**
  *
@@ -32,7 +31,7 @@ public class StgRepairOrder extends StgMasterBase {
     private Long quantityShipped;
     private Long quantityInWip;
     
-    public StgRepairOrder(String repairNumber, String workOrder, String partNumber, String partRevision, String serialNumber, String problemDescription, String customerNumber, String serviceRequestNumber, String requestType, Date dateCreated, Date dateClosed, Date resolveByDate, Date promiseDate, Long quantity, String unitOfMeasure, Long quantityRcvd, Long quantityShipped, Long quantityInWip, String businessUnit, String transType, String rStatus, Boolean errorCode, Clob errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
+    public StgRepairOrder(String repairNumber, String workOrder, String partNumber, String partRevision, String serialNumber, String problemDescription, String customerNumber, String serviceRequestNumber, String requestType, Date dateCreated, Date dateClosed, Date resolveByDate, Date promiseDate, Long quantity, String unitOfMeasure, Long quantityRcvd, Long quantityShipped, Long quantityInWip, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
         this.repairNumber = repairNumber;
         this.workOrder = workOrder;
         this.partNumber = partNumber;

@@ -15,5 +15,9 @@
             <column length="1" name="PERFORM_SKILL_OVERRIDE" not-null="true">
             </column>
         </property>
+        <property name="allowAccessSupplierAudit" type="string">
+            <column length="1" name="ALLOW_ACCESS_SUPPLIER_AUDIT" not-null="true">
+            </column>
+        </property>
     </class>
 </hibernate-mapping>

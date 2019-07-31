@@ -1,4 +1,4 @@
-// LINT_TAG 9ABFA9DD6B921259EDA077F20AEA089623E8BA9703647A7CCC97A338EBEB8FBC
+// LINT_TAG E37CBB75574E88FCB6BFBF8283249A5E0CFA1F74A8DA0EA27F29399A4BC14346
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,4 +211,5 @@ public class GSamplePlanDAO extends BaseDAO{
         GSamplePlansExt resultList = (GSamplePlansExt) cr.uniqueResult();
         return resultList;
     }
+    
 }

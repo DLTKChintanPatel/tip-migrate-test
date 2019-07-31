@@ -1,4 +1,4 @@
-// LINT_TAG 6795448C992E9AC0C0C1924F99B5828FE6A918E788CD26C91473418D2406A725
+// LINT_TAG 96C32B8845CB64C0BC2C42EB478EFEC1A04DC698A072DA6EDB85C8FF300A1653
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,6 @@ import com.tiptech.tipqaservices.dto.WorkDaysNewRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkDaysResponseDTO;
 import com.tiptech.tipqaservices.service.WorkDaysService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -41,7 +40,6 @@ public class WorkDayController {
     @Autowired
     private WorkDaysService workDaysService;
    
-    @Loggable
     @RequestMapping(value = "/getNextDateInRange", method = RequestMethod.PUT)
     public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request) {
         DateResponseDTO response = null;

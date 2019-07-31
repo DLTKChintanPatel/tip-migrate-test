@@ -1,4 +1,4 @@
-// LINT_TAG F2DCAC2D4072E2E55D93C079266DF3595F66BA3AADEC853FF3EDE7D15650669B
+// LINT_TAG 9AB36024D3EB1BE2BB4B1E1F4FE3519CF6491E05A9DD464537369AA88F0865F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,8 @@ import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.SourceInspectionReportService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import javax.servlet.ServletContext;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -82,6 +83,7 @@ public class SourceInspectionController {
 
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
 
+    @LoggableList
     @RequestMapping(value = "/Si/querySIList", method = RequestMethod.PUT)
     public @ResponseBody
     SiListResponseDTO querySiList(@RequestBody QueryRequestDTO req) {
@@ -146,6 +148,7 @@ public class SourceInspectionController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping(value = "/Si/getSiIdentification", method = RequestMethod.PUT)
     public @ResponseBody
     SiIdentificationResponseDTO getInspectionRecord(@RequestBody SiIdentificationRequestDTO req) {
@@ -340,7 +343,7 @@ public class SourceInspectionController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "si/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody
     SiPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {

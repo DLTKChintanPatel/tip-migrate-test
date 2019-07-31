@@ -1,0 +1,127 @@
+// LINT_TAG 3DB5A208CEEFC9C42A172952E43126C9C8B156D786F641408F1B6223E7C925D9
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.util;
+
+import org.hibernate.SQLQuery;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+
+import static java.lang.Integer.parseInt;
+import static java.lang.Long.parseLong;
+import static java.util.Objects.isNull;
+
+/**
+ * @author muntasir
+ */
+public class AgentUtil {
+
+    private static String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
+
+    /**
+     * @param lastRunTime Last time it was run or null
+     * @param scheduleType             schedule type
+     * @param scheduleInterval         schedule interval
+     * @return nextStartTime
+     */
+    public static Date calculateNextRunTime(Date lastRunTime, String scheduleType, String scheduleInterval) throws Exception {
+        if (lastRunTime == null) {
+            lastRunTime = new Date();
+        }
+
+        Date nextStartTime = null;
+        Calendar calendar;
+        Date parsedDate;
+        int am_pmValue = 0;
+        long currentTimeStamp = lastRunTime.getTime();
+        long interval;
+        Long nextStartTimeStamp = null;
+        long unitToMiliSecond = 60000;
+        SimpleDateFormat formatter;
+        String strDate;
+        String[] timeValues = scheduleInterval.split(":");
+
+        if (timeValues.length > 3 && timeValues[3].length() > 2 && "PM".equals(timeValues[3].substring(2))) {
+            am_pmValue = 1;
+        }
+
+
+        switch (scheduleType) {
+            case "Minutes":
+                interval = parseLong(scheduleInterval) * unitToMiliSecond;
+                nextStartTimeStamp = currentTimeStamp + interval;
+                break;
+
+            case "Hours":
+                interval = parseLong(scheduleInterval) * 60L * unitToMiliSecond;
+                nextStartTimeStamp = currentTimeStamp + interval;
+                break;
+
+            case "Daily":
+                formatter = new SimpleDateFormat("MM/dd/yyyy ");
+                strDate = formatter.format(new Date(currentTimeStamp));
+                parsedDate = new SimpleDateFormat("MM/dd/yyyy hh:mm:ssa")
+                        .parse(strDate + scheduleInterval);
+                nextStartTimeStamp = parsedDate.getTime();
+                if (nextStartTimeStamp < currentTimeStamp) {
+                    nextStartTimeStamp += (24L * 60L * unitToMiliSecond);
+                }
+                break;
+
+            case "Weekly":
+                calendar = Calendar.getInstance();
+                calendar.setTime(lastRunTime);
+                int dayOfWeek = (parseInt(timeValues[0])) % 7 + 1;
+
+                calendar.set(Calendar.DAY_OF_WEEK, dayOfWeek);
+                calendar.set(Calendar.HOUR, parseInt(timeValues[1]));
+                calendar.set(Calendar.MINUTE, parseInt(timeValues[2]));
+                calendar.set(Calendar.SECOND, parseInt(timeValues[3].substring(0, 2)));
+                calendar.set(Calendar.AM_PM, am_pmValue);
+
+                nextStartTimeStamp = calendar.getTime().getTime();
+
+                if (nextStartTimeStamp < currentTimeStamp) {
+                    nextStartTimeStamp += (7 * 24 * 60 * unitToMiliSecond);
+                }
+                break;
+            case "Monthly":
+                calendar = Calendar.getInstance();
+                calendar.setTime(lastRunTime);
+                int dayOfMonth = parseInt(timeValues[0]);
+
+                calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+                calendar.set(Calendar.HOUR, parseInt(timeValues[1]));
+                calendar.set(Calendar.MINUTE, parseInt(timeValues[2]));
+                calendar.set(Calendar.SECOND, parseInt(timeValues[3].substring(0, 2)));
+                calendar.set(Calendar.AM_PM, am_pmValue);
+
+                if (calendar.getTime().getTime() < currentTimeStamp) {
+                    calendar.add(Calendar.MONTH, 1);
+                }
+                nextStartTimeStamp = calendar.getTime().getTime();
+                break;
+
+            default:
+                break;
+
+        }
+        nextStartTime = new Date(nextStartTimeStamp);
+
+        return nextStartTime;
+    }
+
+    public static Date setLastRanQueryParam(SQLQuery query, Date lastRan) {
+        if (!isNull(lastRan)) {
+            query.setParameter("lastRan", lastRan);
+        } else {
+            lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
+        }
+        return lastRan;
+    }
+}

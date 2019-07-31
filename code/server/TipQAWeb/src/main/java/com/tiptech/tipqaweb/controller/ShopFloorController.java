@@ -1,4 +1,4 @@
-// LINT_TAG 3D1445A397FA400CE8ED3D3B71593F118F16BA15BB225C76FB565526267788A5
+// LINT_TAG 90372F76E3546BB810AF29A8420F05CAB336DDF17347E432EC5D2AFACB377B30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,7 +61,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -198,6 +197,31 @@ public class ShopFloorController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "sf/autoAssignCustSerialNumbers", method = RequestMethod.PUT)
+    public @ResponseBody
+    AssignedSerialNumberForWorkOrderResponseDTO autoAssignCustSerialNumbers(@RequestBody SerialAssignRequestDTO request) {
+        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                boolean success = shopFloorService.autoAssignCustSerialNumbers(request);
+                if (success == true) {
+                    WorkOrderRequestDTO req = new WorkOrderRequestDTO();
+                    req.setWorkOrder(request.getWorkOrder());
+                    req.setBusinessUnit(request.getBusinessUnit());
+                    response = shopFloorService.getAssignedSerialNumberForWO(req);
+                } else {
+                    
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "sf/reassignSerialNumbersToWO", method = RequestMethod.PUT)
     public @ResponseBody
@@ -307,7 +331,6 @@ public class ShopFloorController {
         return response;
     }
 
-    @Loggable
     @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
     public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         sfePwAdminResponseDTO response = null;

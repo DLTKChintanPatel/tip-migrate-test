@@ -1,4 +1,4 @@
-// LINT_TAG C63E03EE1233EB3174C343938E7A3F402D4D339D291F0FA695E0C004B45A22B0
+// LINT_TAG E627D2EEE20D01BA83A10A14F17DD8FE297AA566F47B64B6EE3A70D3EC4F1B73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,6 +157,7 @@ public class WarehouseDAO {
             if (tx != null) {
                 tx.rollback();
             }
+            session.close();
             throw e;
         } finally {
             session.close();

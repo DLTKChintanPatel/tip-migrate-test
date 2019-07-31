@@ -1,4 +1,4 @@
-// LINT_TAG ADA9B119D3B97FFCEBA335978FCF12B755E6D4FF3C55902581ACB6F8F69E4358
+// LINT_TAG 56362E21306330DC5CCB3830FE803305A339826B33F3F0C1FD5EDDD4770A6017
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -153,20 +153,20 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     }
     
     public Boolean createOrUpdateSupplierStatus(SrStatChange srStatChange){
-        Transaction tx = null;
+       // Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+          //  tx = session.beginTransaction();
+           // tx.setTimeout(1000);
             session.saveOrUpdate(srStatChange); 
-            tx.commit(); 
+         //   tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close(); 
             isSuccess = false;
             throw e; 
@@ -175,7 +175,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     }
     
     public Boolean updateGHostVendorStatus(GHostVendorStatus gHostVendorStatus){
-        Transaction tx = null;
+       // Transaction tx = null;
         ZNextId zNextIdGHostVendorStatus = null;
         if(gHostVendorStatus.getTransId()== 0){
             zNextIdGHostVendorStatus = getNext("G_HOST_VENDOR_STATUS", gHostVendorStatus.getBusinessUnit(), "TRANS_ID");   
@@ -184,16 +184,16 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
             session.saveOrUpdate(gHostVendorStatus); 
-            tx.commit(); 
+//            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close(); 
             isSuccess = false;
             throw e; 

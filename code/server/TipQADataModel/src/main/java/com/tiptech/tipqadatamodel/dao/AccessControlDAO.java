@@ -1,4 +1,4 @@
-// LINT_TAG 418B7E4A056ADFD394DBF5C7D3C8AC7064E23C15E7C2C2E0BBFCE0E4D3DDC98C
+// LINT_TAG D3326E0D216252FC9408BC183299E97C00B0F04C7B35D5317A63524646FA0729
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
+import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
@@ -1166,6 +1167,68 @@ public class AccessControlDAO extends BaseDAO {
 
         List<TmWorkShift> tmWorkShifts = cr.list();
         return tmWorkShifts;
+    }
+    
+    public AcExportClassification getExportClassification(String exportClassification, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcExportClassification.class);
+        cr.add(Restrictions.eq("exportClassification", exportClassification));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcExportClassification exportClassificationRecord = (AcExportClassification) cr.uniqueResult();
+        return exportClassificationRecord;
+    }
+    
+    public List<AcExportClassification> getExportClassifications(String exportClassification, String exportClassificationDesc, String rStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcExportClassification.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        if(!isNullorEmpty(exportClassification)) {
+            if(exportClassification.contains("%") || exportClassification.contains("_")) {
+                cr.add(Restrictions.like("exportClassification", exportClassification));
+            } else {
+                cr.add(Restrictions.eq("exportClassification", exportClassification));
+            }
+        }
+
+        if(!isNullorEmpty(exportClassificationDesc)) {
+            if(exportClassificationDesc.contains("%") || exportClassificationDesc.contains("_")) {
+                cr.add(Restrictions.like("exportClassificationDesc", exportClassificationDesc));
+            } else {
+                cr.add(Restrictions.eq("exportClassificationDesc", exportClassificationDesc));
+            }
+        }
+
+        if(!isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
+
+        List<AcExportClassification> exportClassifications = cr.list();
+        return exportClassifications;
+    }
+    
+    public AcExportClassification saveOrUpdateExportClassificationRecord(AcExportClassification record, boolean isNew) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew){
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return record;
     }
 
     public List<AcIdsBumAudit> getCurrentBusinessUnitAuditTrail(String loginid, String businessUnit) {

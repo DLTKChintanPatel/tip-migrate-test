@@ -1,4 +1,4 @@
-// LINT_TAG 858169BDD0B8C1734B4D4CDEB57E7DFA9C1EEAA8B5B5E351C9F2EE2489465BBE
+// LINT_TAG ECB80E3DBBC6309FDFC8124091C7D52029AAF0FAB2E3144E2C68C641FD14B047
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -796,7 +796,7 @@ public class LookupService {
     public FindFormNCResponseDTO getNonconformanceList(FindFormNCRequestDTO req) {
         FindFormNCResponseDTO response = new FindFormNCResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<Nonconform> ncList = nonconformanceDAO.getNonconformanceList(req, businessUnits);
+        List<Nonconform> ncList = nonconformanceDAO.lookUpNonconform(req, businessUnits);
         response.setNonconformanceList(ncList);
         return response;
 

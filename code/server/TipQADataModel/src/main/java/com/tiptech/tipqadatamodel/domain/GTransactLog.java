@@ -1,4 +1,4 @@
-// LINT_TAG 2A27754B37094883CEAD8C0976E22072A7E1507414753A1AAFA832815D7270B4
+// LINT_TAG BA5FAA2713CE19A181414F067AC1C2F27A0344BC07044261D8F5C4C4F1810A7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-//import static java.lang.Math.log;
-//import static java.rmi.server.LogStream.log;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -16,10 +14,6 @@ import java.sql.Clob;
 
 import java.util.Date;
 import javax.persistence.Lob;
-//import javax.persistence.Basic;
-//import javax.persistence.Column;
-//import javax.persistence.FetchType;
-//import javax.persistence.Lob;
 
 /**
  *
@@ -31,23 +25,36 @@ public class GTransactLog extends DomainBase {
     @JsonSerialize(using = JsonDateSerializer.class)
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date transactDate;
-//    private String fromDate;
-//    private String toDate;
     private String loginId;
     private String businessUnit;
 
     @Lob
-//    @Basic(fetch = FetchType.EAGER)
-//    @Column(name = "REQUEST", columnDefinition = "CLOB", nullable = true)
      private Clob request;
 
     @Lob
-//    @Basic(fetch = FetchType.EAGER)
-//    @Column(name = "RESPONSE", columnDefinition = "CLOB", nullable = true)
     private Clob response;
     private String operation;
     private String userType;
     private String sourceKey;
+    private String vNumber;
+    private String siteCode;
+    private String moduleType;
+    private long sequenceNumber;
+    private String revision;
+    private String eventType;
+    private String form;
+    private String filename;
+    private String yearMonth;
+    private long atSn;
+    private String exportLicense;
+    private Date exportDateValid;
+    private String exportClassificationUs;
+    private String exportClassificationUk;
+    private String connectionIp;
+    private String proprietary;
+    private long attachmentGrp;
+    private String poNumber;
+    private long poLine;
 
     public GTransactLog(Object[] element) {
        this.transactId = ((Number)element[0]).longValue();
@@ -59,13 +66,29 @@ public class GTransactLog extends DomainBase {
         this.operation = (String)element[6];
         this.userType = (String)element[7];
         this.sourceKey = (String)element[8];
+        this.vNumber = (String)element[9];
+        this.siteCode = (String)element[10];
+        this.moduleType = (String)element[11];
+        this.sequenceNumber = ((Number)element[12]).longValue();
+        this.revision = (String)element[13];
+        this.eventType = (String)element[14];
+        this.form = (String)element[15];
+        this.filename = (String)element[16];
+        this.yearMonth = (String)element[17];
+        this.atSn = ((Number)element[18]).longValue();
+        this.exportLicense = (String)element[19];
+        this.exportDateValid = (Date)element[20];
+        this.exportClassificationUs = (String)element[21];
+        this.exportClassificationUk = (String)element[22];
+        this.connectionIp = (String)element[23];
+        this.attachmentGrp = ((Number)element[24]).longValue();
+        this.proprietary = (String)element[25];
+        this.poNumber = (String)element[26];
+        this.poLine = ((Number)element[27]).longValue();
     }
 
     public GTransactLog() {
     }
-    
-
-    
     
     public long getTransactId() {
         return transactId;
@@ -104,7 +127,6 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setRequest(Clob request) {
-        //tryClob2String(request);
         this.request = request;
     }
 
@@ -113,7 +135,6 @@ public class GTransactLog extends DomainBase {
     }
 
     public void setResponse(Clob response) {
-        //tryClob2String(response);
         this.response = response;
     }
 
@@ -140,86 +161,157 @@ public class GTransactLog extends DomainBase {
     public void setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
     }
-    
-//     public String getFromDate() {
-//        return fromDate;
-//    }
-//
-//    public void setFromDate(String fromDate) {
-//        this.fromDate = fromDate;
-//    }
-//
-//    public String getToDate() {
-//        return toDate;
-//    }
-//
-//    public void setToDate(String toDate) {
-//        this.toDate = toDate;
-//    }
-//    
 
-//    public static String clobStringConversion(Clob clb) throws IOException, SQLException
-//     {
-//       if (clb == null)
-//      return  "";
-//              
-//       StringBuffer str = new StringBuffer();
-//       String strng;
-//                
-//      
-//     BufferedReader bufferRead = new BufferedReader(clb.getCharacterStream());
-//     
-//       while ((strng=bufferRead .readLine())!=null)
-//        str.append(strng);
-//     
-//       return str.toString();
-//     } 
-    
-//    public static final String tryClob2String(final Object value) {
-//        final Clob clobValue = (Clob) value;
-//        String result = null;
-//
-//        try {
-//            final long clobLength = clobValue.length();
-//            result = clobValue.getSubString(1, (int) clobValue.length());
-//
-//        } catch (SQLException e) {
-//            log.error("tryClob2String ERROR: {}", e);
-//        } finally {
-//            if (clobValue != null) {
-//                try {
-//                    clobValue.free();
-//                } catch (SQLException e) {
-//                    log.error("CLOB FREE ERROR: {}", e);
-//                }
-//            }
-//        }
-//
-//        return result;
-//    }
-    
-// private String clobToString(Clob data) {
-//    StringBuilder sb = new StringBuilder();
-//    try {
-//        Reader reader = data.getCharacterStream();
-//        BufferedReader br = new BufferedReader(reader);
-//
-//        String line;
-//        while(null != (line = br.readLine())) {
-//            sb.append(line);
-//        }
-//        br.close();
-//    } catch (SQLException e) {
-//        e.printStackTrace();
-//    } catch (IOException e) {
-//        e.printStackTrace();
-//        // handle this exception
-//    }
-//    return sb.toString();
-//}
+    public String getvNumber() {
+        return vNumber;
+    }
 
+    public void setvNumber(String vNumber) {
+        this.vNumber = vNumber;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getModuleType() {
+        return moduleType;
+    }
+
+    public void setModuleType(String moduleType) {
+        this.moduleType = moduleType;
+    }
+
+    public long getSequenceNumber() {
+        return sequenceNumber;
+    }
+
+    public void setSequenceNumber(long sequenceNumber) {
+        this.sequenceNumber = sequenceNumber;
+    }
+
+    public String getRevision() {
+        return revision;
+    }
+
+    public void setRevision(String revision) {
+        this.revision = revision;
+    }
+
+    public String getEventType() {
+        return eventType;
+    }
+
+    public void setEventType(String eventType) {
+        this.eventType = eventType;
+    }
+
+    public String getForm() {
+        return form;
+    }
+
+    public void setForm(String form) {
+        this.form = form;
+    }
+
+    public String getFilename() {
+        return filename;
+    }
+
+    public void setFilename(String filename) {
+        this.filename = filename;
+    }
+
+    public String getYearMonth() {
+        return yearMonth;
+    }
+
+    public void setYearMonth(String yearMonth) {
+        this.yearMonth = yearMonth;
+    }
+
+    public String getExportLicense() {
+        return exportLicense;
+    }
+
+    public void setExportLicense(String exportLicense) {
+        this.exportLicense = exportLicense;
+    }
+
+    public Date getExportDateValid() {
+        return exportDateValid;
+    }
+
+    public void setExportDateValid(Date exportDateValid) {
+        this.exportDateValid = exportDateValid;
+    }
+
+    public String getExportClassificationUs() {
+        return exportClassificationUs;
+    }
+
+    public void setExportClassificationUs(String exportClassificationUs) {
+        this.exportClassificationUs = exportClassificationUs;
+    }
+
+    public String getExportClassificationUk() {
+        return exportClassificationUk;
+    }
+
+    public void setExportClassificationUk(String exportClassificationUk) {
+        this.exportClassificationUk = exportClassificationUk;
+    }
+
+    public String getConnectionIp() {
+        return connectionIp;
+    }
+
+    public void setConnectionIp(String connectionIp) {
+        this.connectionIp = connectionIp;
+    }
+
+    public long getAtSn() {
+        return atSn;
+    }
+
+    public void setAtSn(long atSn) {
+        this.atSn = atSn;
+    }
+
+    public String getProprietary() {
+        return proprietary;
+    }
+
+    public void setProprietary(String proprietary) {
+        this.proprietary = proprietary;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(long poLine) {
+        this.poLine = poLine;
+    }
    
-
- 
-
 }

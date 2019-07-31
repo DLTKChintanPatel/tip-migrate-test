@@ -1,4 +1,4 @@
-// LINT_TAG 94CB0C6CD685A5438BA0C722E0436FC802FE5D0432B6AB68B10DEF0AE6F63D12
+// LINT_TAG 24928AFF7D762304C341D4F8A50080970E0F4225872DF43F3A6A842680133FFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -331,6 +331,8 @@ public class CustomDataCaptureService {
     private QOpGroup getQOpGroup(Session session, GUiElements elem) throws Throwable {
         String name;
         boolean isCustom = false;
+        boolean isMultiChoice = false;
+        boolean isAllowBlankSearch = false;
         switch(elem.getElementType()) {
             case "input":
                 name = "text";
@@ -342,6 +344,8 @@ public class CustomDataCaptureService {
             case "radiogroup":
                 name = "CDE" + Long.toString(elem.getElementId());
                 isCustom = true;
+                isMultiChoice = true;
+                isAllowBlankSearch = true;
                 break;
             case "number":
                 name = "number";
@@ -357,7 +361,7 @@ public class CustomDataCaptureService {
         LOGGER.debug("The QOpGroup retrieved is : "+ opGroup);
         if(opGroup == null && isCustom) {
             List<ChoicePairDTO> options = getOptionList(elem);
-            opGroup = queryService.addOpGroup(session, name, options, false, false);
+            opGroup = queryService.addOpGroup(session, name, options, isMultiChoice, isAllowBlankSearch);
         }
         
         return opGroup;

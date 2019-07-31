@@ -32,6 +32,31 @@
         <comment>Allow to Schedule and Approve Records for Purge.</comment>
       </column>
     </property>
+    <property name="alwAddEditInterfaceProfile" type="string">
+      <column name="ALW_ADD_EDIT_INTERFACE_PROFILE" not-null="true">
+        <comment>Allow User to Add/Edit Interface Profile.</comment>
+      </column>
+    </property>
+    <property name="alwDeleteInterfaceProfile" type="string">
+      <column name="ALW_DELETE_INTERFACE_PROFILE" not-null="true">
+        <comment>Allow User to Delete Interface Profile.</comment>
+      </column>
+    </property>
+    <property name="alwAccessConfigureSchema" type="string">
+      <column name="ALW_ACCESS_CONFIGURE_SCHEMA" not-null="true">
+        <comment>Allow User to Access Configure Schema.</comment>
+      </column>
+    </property>
+    <property name="alwApplyView" type="string">
+      <column name="ALW_APPLY_VIEW" not-null="true">
+        <comment>Allow User to Apply View.</comment>
+      </column>
+    </property>
+    <property name="alwPreviewViewResults" type="string">
+      <column name="ALW_PREVIEW_VIEW_RESULTS" not-null="true">
+        <comment>Allow User to Preview View Results.</comment>
+      </column>
+    </property>
 <!--    <property name="personnelAccess" type="Long">
       <column name="PERSONNEL_ACCESS"  precision="10" scale="0">
         <comment>Personnel Access: When set to 0, the parameter limits query access to the Training system only by the individual's Personnel ID in his/ her department.

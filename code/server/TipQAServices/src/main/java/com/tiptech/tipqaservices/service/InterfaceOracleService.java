@@ -1,4 +1,4 @@
-// LINT_TAG 8173B7DE29A63E180CF36A875E0B3B5FED03E31C63C3ACEE7DAA7D1FE6FDDC96
+// LINT_TAG 1947CD164DFB98CFE90131F1FEA16B7174D836958A9F61072A1262CC1BA7E5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "InterfaceOracleService")
 @Scope("singleton")
-public class InterfaceOracleService extends BaseBackgroundService {
+public class InterfaceOracleService extends InterfaceERPService {
 
     final static Logger logger = LogManager.getLogger(InterfaceOracleService.class);
     

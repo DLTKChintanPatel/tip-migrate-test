@@ -1,7 +1,8 @@
-// LINT_TAG 82A977AEE2BA7601582B6B8D48260BE84FE9805B6975E90D04D4319E63DEF566
+// LINT_TAG 940B90AFADCCFDAB20C00CE7F2F9B105070B559BF949D5D545EC8A2700780E2B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspectListRequestDTO;
@@ -110,6 +111,7 @@ public class IPInspectionListingController {
         return response;
     }
     
+    @LoggableList
     @RequestMapping(value = "ip/queryIPInspectList", method = RequestMethod.PUT)
     public @ResponseBody InspectListResponseDTO queryIPInspectList(@RequestBody QueryRequestDTO req) {
         InspectListResponseDTO response = null;

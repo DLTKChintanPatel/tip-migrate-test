@@ -1,7 +1,8 @@
-// LINT_TAG E508D8B9346496D661E5936115894B556BF745F98FA2DC27AD0F53E822E61B2E
+// LINT_TAG B2357788C6699D1A1AB7D987241D2432879C9BBC341ED2CEA6C28C2F5647D800
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
@@ -58,6 +59,7 @@ public class NonconformanceListController {
         return response;
     }
     
+    @LoggableList
     @RequestMapping(value = "/nc/queryNCList", method = RequestMethod.PUT)
     public NcSQMListResponseDTO queryListNc(@RequestBody QueryRequestDTO request) {
         logger.debug("queryListNc start: " + Long.toString(System.currentTimeMillis()));

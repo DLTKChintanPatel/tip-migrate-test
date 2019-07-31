@@ -1,4 +1,4 @@
-// LINT_TAG F73549B5C414DCB7DF5E961BCA676962825DA5465075DD1105BFE627D9E89CB
+// LINT_TAG B9DF9A8808DC17B48591BA1BD7FA8CF8ABC45495F06BFE6FCFAAD98CB683FA0D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -39,8 +39,8 @@ import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
-import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
 import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;

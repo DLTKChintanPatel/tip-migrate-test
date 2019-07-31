@@ -1,31 +1,31 @@
-// LINT_TAG 5E62CA046BEC64BCEA65D9E08FBD8D6FD2E4E07E4524B51677CD3FD4901C84BD
+// LINT_TAG F70E6ED5D380552712A750D3E9A19BBC7DCBA30E3C902A6E6CD1DEB6AFCA4A3F
 
 package com.tiptech.tipqadatamodel.dto;
-
-import java.util.List;
 
 /**
  *
  * @author Anand
  */
-public class CustomerMasterSavePartNumberRelRequestDTO {
-    private List<CustomerPartNumberRelDTO> gCustomerPartsRel;
-    private long oldRecordKey;
+public class CustomerMasterSavePartNumberRelRequestDTO extends RequestDTO {
+    private CustomerPartNumberRelDTO partNumberRel;
+    
+    public CustomerMasterSavePartNumberRelRequestDTO() {}
 
-    public List<CustomerPartNumberRelDTO> getgCustomerPartsRel() {
-        return gCustomerPartsRel;
+    public CustomerPartNumberRelDTO getPartNumberRel() {
+        return partNumberRel;
     }
 
-    public void setgCustomerPartsRel(List<CustomerPartNumberRelDTO> gCustomerPartsRel) {
-        this.gCustomerPartsRel = gCustomerPartsRel;
-    }
-
-    public long getOldRecordKey() {
-        return oldRecordKey;
-    }
-
-    public void setOldRecordKey(long oldRecordKey) {
-        this.oldRecordKey = oldRecordKey;
+    public void setPartNumberRel(CustomerPartNumberRelDTO partNumberRel) {
+        this.partNumberRel = partNumberRel;
     }
     
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(getPartNumberRel() == null) {
+            message = addMessage(message, "\nPart Number Relation : ");
+            message.append(getPartNumberRel());
+        }
+        return message;
+    }
 }

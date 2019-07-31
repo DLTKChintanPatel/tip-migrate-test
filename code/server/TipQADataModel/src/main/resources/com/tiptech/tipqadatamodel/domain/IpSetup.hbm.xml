@@ -305,5 +305,8 @@
       <column name="IP_GOOD_DAYS_1916" precision="10" scale="0">
       </column>
     </property>
+    <property name="enableIpCriteriaImport" type="string">
+      <column length="1" name="ENABLE_IP_CRITERIA_IMPORT"/>
+    </property>
   </class>
 </hibernate-mapping>

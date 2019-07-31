@@ -1,4 +1,4 @@
-// LINT_TAG C66803E534ABBED543CCF1083946B90B16C4B023AE08E9B3B5DDCE3505E20DF8
+// LINT_TAG 48DA8BD180D69D0FC831ACE319A6F9F6A4B7B4C162686FCD962B5D80FAC8C75C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,8 +138,14 @@ public class BusinessUnitService {
     }
     
     /* If current BU is MBU and Security Group Param "Allow user to Query Local Business Unit data from the Master Business Unit" being enabled then return MBU as well as all CBU or only MBU. If current BU is CBU then return CBU and its MBU*/
+    @Transactional
     public List<String> getChildrenOrParentBusinessUnits(String businessUnit) {
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        return getChildrenOrParentBusinessUnits(session, businessUnit);
+    }
+        
+    public List<String> getChildrenOrParentBusinessUnits(Session session, String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
         List<String> businessUnitList = new ArrayList<>();
         
         if (gBusinessUnit != null) {
@@ -147,7 +153,7 @@ public class BusinessUnitService {
             if (gBusinessUnit.getParentBu() != null) {
                 if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
-                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(gBusinessUnit.getParentBu());
+                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
                         for (GBusinessUnit bu : childBusinessUnits) {
                             businessUnitList.add(bu.getBusinessUnit());
                         }
@@ -382,6 +388,9 @@ public class BusinessUnitService {
             businessUnit.setDateRevised(dateUtils.getCurrentDBDate());
             businessUnit.setBusinessUnitRev(1);
             businessUnit.setRevisedBy(userInfo.getLoginId());
+            if ("T".equals(businessUnit.getBuIsMasterBu())) {
+                businessUnit.setParentBu(businessUnit.getBusinessUnit());
+            }
             businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
             this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
             this.handleSamplingDefaultData(businessUnit, session);
@@ -742,6 +751,7 @@ public class BusinessUnitService {
         ipSetup.setLockoutZCritInspLevel("T");
         ipSetup.setReqNewCritReadyAppr("F");
         ipSetup.setSkipactive("F");
+        ipSetup.setEnableIpCriteriaImport("F");
     }
 
 }

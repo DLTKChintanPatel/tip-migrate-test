@@ -1,4 +1,4 @@
-// LINT_TAG 2CF069A443568CEAB6D1AB937264322DF78BF3B6426E666803002CEB69534A44
+// LINT_TAG 9C8D1633E3138A1757592BF5C7EE769164B90E2BC6BA8F9274CEB2CB1A66A710
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,10 @@ public class AgentInfoDTO {
     private String interfaceOptionsString;
     private String agentOptionsString;
 
+    public AgentInfoDTO() {
+
+    }
+
     public AgentInfoDTO(Object[] queryResult) throws SQLException, IOException {
         this.agentStatusPk = ((BigDecimal)queryResult[0]).longValue();
         this.agentServersPk = ((BigDecimal)queryResult[1]).longValue();
@@ -67,7 +71,12 @@ public class AgentInfoDTO {
         this.agentStatus = (String)queryResult[8];
         this.nextStartTime = (Date)queryResult[9];
         this.lastRunTime = (Date)queryResult[10];
-        this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+
+        if (queryResult[11] != null) {
+            this.interfaceOptionsPk = ((BigDecimal)queryResult[11]).longValue();
+        }
+
+
         
         //temporary fix to check for dbtype until we figure out the common solution for both oracle and mssql
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
@@ -95,7 +104,7 @@ public class AgentInfoDTO {
         }
     }
 
-    private <T> T jsonToTypeOptions(Class<T> classType, String options) throws IOException, SQLException {
+    public  <T> T jsonToTypeOptions(Class<T> classType, String options) throws IOException, SQLException {
         T response = null;
         if (!StringHelper.isNullorEmpty(options)) {
             //System.out.println(clobToString(obj));

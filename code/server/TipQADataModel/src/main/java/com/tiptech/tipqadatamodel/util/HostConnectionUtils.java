@@ -1,4 +1,4 @@
-// LINT_TAG EE2937A7DF10DEE7E492EF10EF1EA862C5AFA29355B4D1A0FE989FB496B43F60
+// LINT_TAG 4B75262C3775D1C02B14A755EC8C24DE4AB39FDC9B4B550CF4D9A78674D0457C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ public final class HostConnectionUtils {
     final static Logger logger = LogManager.getLogger(HostConnectionUtils.class);
     
     public static Map<String, SessionFactory> sessionFactories = new HashMap<>();
+    public static Map<String, InterfaceProfileToBuDTO> interfaceProfilesForERP = new HashMap<>();
     
     //public static SessionFactory sessionFactoryORA = null;
 //    public static final SessionFactory sessionFactoryCP = null;
@@ -62,8 +63,18 @@ public final class HostConnectionUtils {
             try {
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
                     Properties prop = new Properties();
-                    prop.setProperty("dialect", "org.hibernate.dialect.OracleDialect");
-                    prop.setProperty("hibernate.connection.driver_class", "oracle.jdbc.driver.OracleDriver");
+                    String dialect = null;
+                    String driverClass = null;
+
+                    if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+                        dialect = "org.hibernate.dialect.OracleDialect";
+                        driverClass = "oracle.jdbc.driver.OracleDriver";
+                    } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+                        dialect = "org.hibernate.dialect.SQLServerDialect";
+                        driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+                    }
+                    prop.setProperty("dialect", dialect);
+                    prop.setProperty("hibernate.connection.driver_class", driverClass);
                     prop.setProperty("hibernate.connection.url", interfaceProfile.getDbConnUrl());
                     prop.setProperty("hibernate.connection.username", interfaceProfile.getSchemaName());
                     prop.setProperty("hibernate.connection.password", interfaceProfile.getSchemaPassword());
@@ -74,6 +85,8 @@ public final class HostConnectionUtils {
                         .buildSessionFactory();
                     
                     sessionFactories.putIfAbsent(sessionFactoryKey, sessionFactoryHost);
+                    interfaceProfilesForERP.putIfAbsent(sessionFactoryKey, interfaceProfile);
+
                     response = true;
                 }
             }
@@ -109,6 +122,18 @@ public final class HostConnectionUtils {
             response = sessionFactories.get(sessionFactoryKey);
         }
         
+        return response;
+    }
+
+    public static InterfaceProfileToBuDTO getHostInterfaceProfile(AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO response = null;
+
+        String profileKey = agentInfo.getBusinessUnit() + agentInfo.getMrpType() + agentInfo.getMrpVersion();
+
+        if (interfaceProfilesForERP.containsKey(profileKey)) {
+            response = interfaceProfilesForERP.get(profileKey);
+        }
+
         return response;
     }
         

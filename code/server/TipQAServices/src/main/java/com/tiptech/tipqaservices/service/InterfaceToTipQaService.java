@@ -1,4 +1,4 @@
-// LINT_TAG 907EC2341CEF53482DE1ABBA57EBF33A4471BD80BE649BB46D24530E7544B39F
+// LINT_TAG BE6F2FF7738D0CBA5B569102D3D605D3000353B74E903DE77497A997867B6416
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,7 +62,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case COMMODITY:
                 response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
-            case PROJECT:
+            case CONTRACT:
                 response = processAgentProject(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             case CUSTOMER:
@@ -89,7 +89,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             case REPAIR_ORDER:
                 response = processAgentRepairOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
-
+            case RECEIVER:
+                response = processAgentReceiver(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
             //and so on...add the rest....
 
             default:
@@ -110,7 +112,7 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface staging to TipQa");
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentBom Exception: " + e.getMessage());
             logger.error(e.getMessage());
         }
 
@@ -221,9 +223,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         long logId = 0L;
         try {
             /** @TODO put the messages in language file */
-//            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface staging to TipQa");
             response = interfaceToTipQaDAO.processAgentProject(businessUnit, agentInfo, logId);
-//            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
+            logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa");
         }
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -302,6 +304,23 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             logger.error(e.getMessage());
         }
         return response;
+    }
+
+    private Boolean processAgentReceiver(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Receiver staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentReceiver(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Receiver staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
+
     }
 
 }

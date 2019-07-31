@@ -1,9 +1,8 @@
-// LINT_TAG 3F6EE27BBB63FAC67EAE96370EF092E631A5C21AD3BACF5068B558A626CA58C5
+// LINT_TAG BAE1305808EA47B47AE09E38BB920B986576EF3DB8817C687EA3FE425CB674F8
 
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
-import java.sql.Clob;
 
 public class StgProject extends StgMasterBase {
     
@@ -18,7 +17,7 @@ public class StgProject extends StgMasterBase {
     private String priorityRating;
     private String useProjMrbAppr;
     
-    public StgProject(long projectId, String project, String projectDesc, long hostProjectId, long taskId, String taskNumber, String taskName, String contract, String priorityRating, String useProjMrbAppr, String businessUnit, String transType, String rStatus, Boolean errorCode, Clob errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
+    public StgProject(long projectId, String project, String projectDesc, long hostProjectId, long taskId, String taskNumber, String taskName, String contract, String priorityRating, String useProjMrbAppr, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
         
         this.projectId = projectId;
         this.project = project;

@@ -1,4 +1,4 @@
-// LINT_TAG 2CFBF2EDCBF0673F42C1B32BEA61CA261DE316BE0ED3F4DF4253F645026498B7
+// LINT_TAG D401959A83B37DA03150073FFB4FA683248E431158CDCE97878998EE6E83A490
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2094,6 +2094,399 @@ public class NonconformanceDAO extends BaseDAO {
         return ncList;
     }
 
+    public List<Nonconform> lookUpNonconform(FindFormNCRequestDTO req, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("    SELECT NONCONFORM.NCSN,");//0
+        sql.append("	NONCONFORM.NC_PN,");//1
+        sql.append("	NONCONFORM.NC_STATUS,");//2
+        sql.append("	NONCONFORM.NC_TYPE,"); //3             
+        sql.append("	NONCONFORM.NC_TYPE_REV,");//4
+        sql.append("	NONCONFORM.NC_SUPPLIER,");//5
+        sql.append("	NONCONFORM.NC_DATE_DIS,");//6
+        sql.append("	NONCONFORM.NCNUMBER,");//7
+        sql.append("	NONCONFORM.MOD_LINK_SN,");//8
+        sql.append("	NONCONFORM.NC_WHO_RESP,");//9
+        sql.append("	NONCONFORM.NC_DEPT_RESP,");//10
+        sql.append("	NONCONFORM.NC_SUMMARY,");//11
+        sql.append("	NONCONFORM.NC_PN_COST,");//12
+        sql.append("	NONCONFORM.NC_QTY_NC,");//13
+        sql.append("	NONCONFORM.NC_LOT_QTY,");//14
+        sql.append("	NONCONFORM.NC_QTY_INSP,");//15
+        sql.append("	NONCONFORM.NC_DATE_CREAT,");//16
+        sql.append("	NONCONFORM.NC_PO,");//17
+        sql.append("	NONCONFORM.NC_LN,");//18
+        sql.append("	NONCONFORM.NC_REC_NUM,");//19
+        sql.append("	NONCONFORM.NC_INSPECTOR,");//20
+        sql.append("	NONCONFORM.NC_SUP_PN,");//21
+        sql.append("	NONCONFORM.NC_DRAW_NUM,");//22
+        sql.append("	NONCONFORM.NC_DRAW_REV,");//23
+        sql.append("	NONCONFORM.NC_DATE_PRE,");//24
+        sql.append("	NONCONFORM.NC_DATE_CLS,");//25
+        sql.append("	NONCONFORM.NC_SERIALS,");//26
+        sql.append("	NONCONFORM.NC_BUYER,");//27
+        sql.append("	NONCONFORM.NC_COMMODITY,");//28
+        sql.append("	NONCONFORM.NC_CONTRACT,");//29
+        sql.append("	NONCONFORM.NC_PROJECT,");//30
+        sql.append("	NONCONFORM.NC_PRIORITY,");//31
+        sql.append("	NONCONFORM.NC_REV,");//32
+        sql.append("	NONCONFORM.MOD_LINK_FROM,");//33
+        sql.append("	NONCONFORM.NC_PROGRAMCODE,");//34
+        sql.append("	NONCONFORM.NC_LOCATION,");//35
+        sql.append("	NONCONFORM.PATTERN_FORMAT,");//36
+        sql.append("	NONCONFORM.NC_DATE_CCA,");//37
+        sql.append("	NONCONFORM.NC_FACTORY_CODE,");//38
+        sql.append("	NONCONFORM.NC_PN_REV,");//39
+        sql.append("	NONCONFORM.SUPPLIER_RATE_QTY,");//40
+        sql.append("	NONCONFORM.TYPE_SR_CLASS,");//41
+        sql.append("	NONCONFORM.NC_FAIL_CHAIN,");//42
+        sql.append("	NONCONFORM.NC_FAIL_CHAIN_LVL,");//43
+        sql.append("	NONCONFORM.NC_REFERENCE_DOC,");//44
+        sql.append("	NONCONFORM.EDIT_SERIALS,");//45
+        sql.append("	NONCONFORM.NC_DATE_APPR,");//46
+        sql.append("	NONCONFORM.WHO_MODIFIED,");//47
+        sql.append("	NONCONFORM.DATE_MODIFIED,");//48
+        sql.append("	NONCONFORM.OPERATION_CODE,");//49
+        sql.append("	NONCONFORM.MANUFACTURER,");//50
+        sql.append("	NONCONFORM.MOD_LINK_BROKEN,");//51
+        sql.append("	NONCONFORM.DUE_DATE,");//52
+        sql.append("	NONCONFORM.POPUP_COMPLETE,");//53
+        sql.append("	NONCONFORM.NEXT_ESC_DATE,");//54
+        sql.append("	NONCONFORM.LAST_ESC_LOGINID,");//55
+        sql.append("	NONCONFORM.PLANNER,");//56
+        sql.append("	NONCONFORM.PROCESS_CODE,");//57
+        sql.append("	NONCONFORM.WORK_CENTER,");//58
+        sql.append("	NONCONFORM.BUSINESS_UNIT,");//59
+        sql.append("	NONCONFORM.CUSTOMER_NUMBER,");//60
+        sql.append("	NONCONFORM.REVISION,");//61
+        sql.append("	NONCONFORM.NC_END_ITEM_SN,");//62
+        sql.append("	NONCONFORM.APPROVAL_MTSN,");//63
+        sql.append("	NONCONFORM.ATTACH_GRP_APPR,");//64
+        sql.append("	NONCONFORM.RELEASE_NUM,");//65
+        sql.append("	NONCONFORM.LOT_NUMBER,");//66
+        sql.append("	NONCONFORM.WORK_ORDER,");//67
+        sql.append("	NONCONFORM.ORIGINATING_WORK_ORDER,");//68
+        sql.append("	NONCONFORM.NC_MODEL_NUMBER,");//69
+        sql.append("	NONCONFORM.FRACAS_IDENTIFIER,");//70
+        sql.append("	NONCONFORM.NC_DOCUMENT_PRIORITY,");//71
+        sql.append("	NONCONFORM.IS_IDENT_POPUP_REVISED,");//72
+        sql.append("	NONCONFORM.IS_APPROVAL_TEXT_REVISED,");//73
+        sql.append("	NONCONFORM.IS_APPROVAL_ATTACHMENT_REVISED,");//74
+        sql.append("	NONCONFORM.IS_KEY_DATA_MODIFIED,");//75
+        sql.append("	NONCONFORM.SITE_CODE,");//76
+        sql.append("	NONCONFORM.CUSTOMER_NCNUMBER,");//77
+        sql.append("	NONCONFORM.HEAT_CODE,");//78
+        sql.append("	NONCONFORM.TRACE_CODE,");//79
+        sql.append("	NONCONFORM.TASK_PLAN_COMPLETE,");//80
+        sql.append("	NONCONFORM.DM_DOC_REV,");//81
+        sql.append("	NONCONFORM.NC_LOT_CONTROLLED,");//82
+        sql.append("	NONCONFORM.NC_PART_CRITICALITY,");//83
+        sql.append("	NONCONFORM.MFG_PART_NUMBER,");//84
+        sql.append("	NONCONFORM.PART_FAMILY,");//85
+        sql.append("	NONCONFORM.PRODUCT_GROUP,");//86
+        sql.append("	NONCONFORM.PRODUCT_SUBGROUP,");//87
+        sql.append("	NONCONFORM.ESCSN,");//88
+        sql.append("	NONCONFORM.WORK_SUPERVISOR,");//89
+        sql.append("	NONCONFORM.DATE_CHECKED_IN,");//90
+        sql.append("	NONCONFORM.DATE_CHECKED_OUT,");//91
+        sql.append("	NONCONFORM.DATE_RELEASED,");//92
+        sql.append("	NONCONFORM.CHECKED_IN_BY,");//93
+        sql.append("	NONCONFORM.CHECKED_OUT_BY,");//94
+        sql.append("	NONCONFORM.RELEASED_BY,");//95
+        sql.append("	NONCONFORM.PHYS_ACCOUNT_MTSN,");//96
+        sql.append("	NONCONFORM.CHECKED_STATUS,");//97
+        sql.append("	NONCONFORM.SALES_ORDER_NUMBER,");//98
+        sql.append("	NONCONFORM.SALES_ORDER_LINE_NUMBER,");//99
+        sql.append("	NONCONFORM.NC_TOOL_NUM,");//100
+        sql.append("	NONCONFORM.GT_COMM_REF_NUM,");//101
+        sql.append("	NONCONFORM.ASSOC_WORK_ORDER_ADDED,");//102
+        sql.append("	NONCONFORM.ASSOC_RECEIVER_ADDED,");//103
+        sql.append("	NONCONFORM.STEP_ORDER,");//104
+        sql.append("	NONCONFORM.STEP_ORDER_SUB,");//105
+        sql.append("	NONCONFORM.NONCONFORM_PK,");//106
+        sql.append("	NONCONFORM.PART_EXTENDED_COST,");//107
+        sql.append("	NONCONFORM.HOLD_OPERATION_CODE,");//108
+        sql.append("	NONCONFORM.HOLD_STEP_ORDER,");//109
+        sql.append("	NONCONFORM.HOLD_STEP_ORDER_SUB,");//110
+        sql.append("	NONCONFORM.REWORK_OPERATION_CODE,");//111
+        sql.append("	NONCONFORM.REWORK_STEP_ORDER,");//112
+        sql.append("	NONCONFORM.REWORK_STEP_ORDER_SUB,");//113
+        sql.append("	NONCONFORM.BIN_LOCATION_CODE,");//114
+        sql.append("	NONCONFORM.HOST_ORGANIZATION,");//115
+        sql.append("	NONCONFORM.SPLIT_FROM_NC,");//116
+        sql.append("	G_WORK_CENTER.WC_DESC ");//117
+        sql.append("    FROM   NONCONFORM");
+        sql.append("       LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_WORK_CENTER.WORK_CENTER = NONCONFORM.WORK_CENTER) ");    
+        sql.append("       WHERE NONCONFORM.BUSINESS_UNIT IN (:businessUnitList) ");
+    
+        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc())) {
+            if(req.getWorkCenterDesc().contains("%") || req.getWorkCenterDesc().contains("_")) {
+                sql.append("AND G_WORK_CENTER.WC_DESC like '" + req.getWorkCenterDesc() + "'");
+            } else {
+                sql.append("AND G_WORK_CENTER.WC_DESC = '" + req.getWorkCenterDesc() + "'");
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
+            if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")) {
+                sql.append("AND NONCONFORM.NCNUMBER like '" + req.getNcNumber() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NCNUMBER = '" + req.getNcNumber() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PN like '" + req.getPartNumber() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PN = '" + req.getPartNumber() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getReceiverNumber())) {
+            if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")) {
+                sql.append("AND NONCONFORM.NC_REC_NUM like '" + req.getReceiverNumber() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_REC_NUM = '" + req.getReceiverNumber() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            if(req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_")) {
+                sql.append("AND NONCONFORM.WORK_ORDER like '" + req.getWorkOrder() + "'");
+            } else {
+                sql.append("AND NONCONFORM.WORK_ORDER = '" + req.getWorkOrder() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSupplier())) {
+            if(req.getSupplier().contains("%") || req.getSupplier().contains("_")) {
+                sql.append("AND NONCONFORM.NC_SUPPLIER like '" + req.getSupplier() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_SUPPLIER = '" + req.getSupplier() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getSummary())) {
+            if(req.getSummary().contains("%") || req.getSummary().contains("_")) {
+                sql.append("AND NONCONFORM.NC_SUMMARY like '" + req.getSummary() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_SUMMARY = '" + req.getSummary() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCommodityCode())) {
+            if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_COMMODITY like '" + req.getCommodityCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_COMMODITY = '" + req.getCommodityCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            if(req.getFactoryCode().contains("%") || req.getFactoryCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_FACTORY_CODE like '" + req.getFactoryCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_FACTORY_CODE = '" + req.getFactoryCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+            if(req.getLocationCode().contains("%") || req.getLocationCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_LOCATION like '" + req.getLocationCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_LOCATION = '" + req.getLocationCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getCustomer())) {
+            if(req.getCustomer().contains("%") || req.getCustomer().contains("_")) {
+                sql.append("AND NONCONFORM.CUSTOMER_NUMBER like '" + req.getCustomer() + "'");
+            } else {
+                sql.append("AND NONCONFORM.CUSTOMER_NUMBER = '" + req.getCustomer() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProcessCode())) {
+            if(req.getProcessCode().contains("%") || req.getProcessCode().contains("_")) {
+                sql.append("AND NONCONFORM.PROCESS_CODE like '" + req.getProcessCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.PROCESS_CODE = '" + req.getProcessCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+            if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")) {
+                sql.append("AND NONCONFORM.WORK_CENTER like '" + req.getWorkCenter() + "'");
+            } else {
+                sql.append("AND NONCONFORM.WORK_CENTER = '" + req.getWorkCenter() + "'");
+            }
+        }
+        if(req.getDateCreated() != null) {
+            sql.append("AND NONCONFORM.NC_DATE_CREAT = :dateCreate" );
+        }
+        if(req.getDateClosed() != null) {
+            sql.append("AND NONCONFORM.NC_DATE_CLS = :dateCls" );
+        }
+        if(req.getDateModified() != null) {
+            sql.append("AND NONCONFORM.DATE_MODIFIED = :dateMod" );
+        }
+        if(!StringHelper.isNullorEmpty(req.getProject())) {
+            if(req.getProject().contains("%") || req.getProject().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PROJECT like '" + req.getProject() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PROJECT = '" + req.getProject() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+            if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PROGRAMCODE like '" + req.getProgramCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PROGRAMCODE = '" + req.getProgramCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPartCriticalityCode())) {
+            if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")) {
+                sql.append("AND NONCONFORM.NC_PART_CRITICALITY like '" + req.getPartCriticalityCode() + "'");
+            } else {
+                sql.append("AND NONCONFORM.NC_PART_CRITICALITY = '" + req.getPartCriticalityCode() + "'");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getProductGroup())) {
+            if(req.getProductGroup().contains("%") || req.getProductGroup().contains("_")) {
+                sql.append("AND NONCONFORM.PRODUCT_GROUP like '" + req.getProductGroup() + "'");
+            } else {
+                sql.append("AND NONCONFORM.PRODUCT_GROUP = '" + req.getProductGroup() + "'");
+            }
+        }
+        
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnits);
+        if(req.getDateCreated() != null) {
+            query.setParameter("dateCreate", req.getDateCreated());
+        }
+        if(req.getDateClosed() != null) {
+            query.setParameter("dateCls", req.getDateClosed());
+        }
+        if(req.getDateModified() != null) {
+            query.setParameter("dateMod", req.getDateModified());
+        }
+
+        List<Object[]> queryList = query.list();
+        List<Nonconform> ncList = new ArrayList<>();
+        for (Object[] element : queryList) {
+            Nonconform nc = new Nonconform();
+            nc.setNcsn(((BigDecimal) element[0]).longValue());
+            nc.setNcPn((String) element[1]);
+            nc.setNcStatus((String) element[2]);
+            nc.setNcType((String) element[3]);
+            nc.setNcTypeRev((element[4] != null) ? ((BigDecimal) element[4]).longValue() : null);
+            nc.setNcSupplier((String) element[5]);
+            nc.setNcDateDis((Date) element[6]);
+            nc.setNcnumber((String) element[7]);
+            nc.setModLinkSn((element[8] != null) ? ((BigDecimal) element[8]).longValue() : null);
+            nc.setNcWhoResp((String) element[9]);
+            nc.setNcDeptResp((String) element[10]);
+            nc.setNcSummary((String) element[11]);
+            nc.setNcPnCost((BigDecimal) element[12]);
+            nc.setNcQtyNc((BigDecimal) element[13]);
+            nc.setNcLotQty((BigDecimal) element[14]);
+            nc.setNcQtyInsp((BigDecimal) element[15]);
+            nc.setNcDateCreat((Date) element[16]);
+            nc.setNcPo((String) element[17]);
+            nc.setNcLn((element[18] != null) ? ((BigDecimal) element[18]).longValue() : null);
+            nc.setNcRecNum((String) element[19]);
+            nc.setNcInspector((String) element[20]);
+            nc.setNcSupPn((String) element[21]);
+            nc.setNcDrawNum((String) element[22]);
+            nc.setNcDrawRev((String) element[23]);
+            nc.setNcDatePre((Date) element[24]);
+            nc.setNcDateCls((Date) element[25]);
+            nc.setNcSerials((String) element[26]);
+            nc.setNcBuyer((String) element[27]);
+            nc.setNcCommodity((String) element[28]);
+            nc.setNcContract((String) element[29]);
+            nc.setNcProject((String) element[30]);
+            nc.setNcPriority((String) element[31]);
+            nc.setNcRev((String) element[32]);
+            nc.setModLinkFrom((String) element[33]);
+            nc.setNcProgramcode((String) element[34]);
+            nc.setNcLocation((String) element[35]);
+            nc.setPatternFormat((String) element[36]);
+            nc.setNcDateCca((Date) element[37]);
+            nc.setNcFactoryCode((String) element[38]);
+            nc.setNcPnRev((String) element[39]);
+            nc.setSupplierRateQty((element[40] != null) ? ((BigDecimal) element[40]).longValue() : null);
+            nc.setTypeSrClass((String) element[41]);
+            nc.setNcFailChain((String) element[42]);
+            nc.setNcFailChainLvl((element[43] != null) ? ((BigDecimal) element[43]).longValue() : null);
+            nc.setNcReferenceDoc((String) element[44]);
+            nc.setEditSerials((String) element[45]);
+            nc.setNcDateAppr((Date) element[46]);
+            nc.setWhoModified((String) element[47]);
+            nc.setDateModified((Date) element[48]);
+            nc.setOperationCode((String) element[49]);
+            nc.setManufacturer((String) element[50]);
+            nc.setModLinkBroken((String) element[51]);
+            nc.setDueDate((Date) element[52]);
+            nc.setPopupComplete((String) element[53]);
+            nc.setNextEscDate((Date) element[54]);
+            nc.setLastEscLoginid((String) element[55]);
+            nc.setPlanner((String) element[56]);
+            nc.setProcessCode((String) element[57]);
+            nc.setWorkCenter((String) element[58]);
+            nc.setBusinessUnit((String) element[59]);
+            nc.setCustomerNcnumber((String) element[60]);
+            nc.setRevision(((BigDecimal) element[61]).longValue());
+            nc.setNcEndItemSn((String) element[62]);
+            nc.setApprovalMtsn((element[63] != null) ? ((BigDecimal) element[63]).longValue() : null);
+            nc.setAttachGrpAppr((element[64] != null) ? ((BigDecimal) element[64]).longValue() : 0);
+            nc.setReleaseNum((element[65] != null) ? ((BigDecimal) element[65]).longValue() : null);
+            nc.setLotNumber((String) element[66]);
+            nc.setWorkOrder((String) element[67]);
+            nc.setOriginatingWorkOrder((String) element[68]);
+            nc.setNcModelNumber((String) element[69]);
+            nc.setFracasIdentifier((String) element[70]);
+            nc.setNcDocumentPriority((String) element[71]);
+            nc.setIsIdentPopupRevised((String) element[72]);
+            nc.setIsApprovalTextRevised((String) element[73]);
+            nc.setIsApprovalAttachmentRevised((String) element[74]);
+            nc.setIsKeyDataModified((String) element[75]);
+            nc.setSiteCode((String) element[76]);
+            nc.setCustomerNcnumber((String) element[77]);
+            nc.setHeatCode((String) element[78]);
+            nc.setTraceCode((String) element[79]);
+            nc.setTaskPlanComplete((String) element[80]);
+            nc.setDmDocRev((String) element[81]);
+            nc.setNcLotControlled((String) element[82]);
+            nc.setNcPartCriticality((String) element[83]);
+            nc.setMfgPartNumber((String) element[84]);
+            nc.setPartFamily((String) element[85]);
+            nc.setProductGroup((String) element[86]);
+            nc.setProductSubgroup((String) element[87]);
+            nc.setEscsn((element[88] != null) ? ((BigDecimal) element[88]).longValue() : null);
+            nc.setWorkSupervisor((String) element[89]);
+            nc.setDateCheckedIn((Date) element[90]);
+            nc.setDateCheckedOut((Date) element[91]);
+            nc.setDateReleased((Date) element[92]);
+            nc.setCheckedInBy((String) element[93]);
+            nc.setCheckedOutBy((String) element[94]);
+            nc.setReleasedBy((String) element[95]);
+            nc.setPhysAccountMtsn((element[96] != null) ? ((BigDecimal) element[96]).longValue() : null);
+            nc.setCheckedStatus((String) element[97]);
+            nc.setSalesOrderNumber((String) element[98]);
+            nc.setSalesOrderLineNumber((String) element[99]);
+            nc.setNcToolNum((String) element[100]);
+            nc.setGtCommRefNum((String) element[101]);
+            nc.setAssocWorkOrderAdded((String) element[102]);
+            nc.setAssocReceiverAdded((String) element[103]);
+            nc.setStepOrder((element[104] != null) ? ((BigDecimal) element[104]).longValue() : null);
+            nc.setStepOrderSub((element[105] != null) ? ((BigDecimal) element[105]).longValue() : null);
+            nc.setNonconformPk(((BigDecimal) element[106]).longValue());
+            nc.setPartExtendedCost((BigDecimal) element[107]);
+            nc.setHoldOperationCode((String) element[108]);
+            nc.setHoldStepOrder((element[109] != null) ? ((BigDecimal) element[109]).longValue() : null);
+            nc.setHoldStepOrderSub((element[110] != null) ? ((BigDecimal) element[110]).longValue() : null);
+            nc.setReworkOperationCode((String) element[111]);
+            nc.setReworkStepOrder((element[112] != null) ? ((BigDecimal) element[112]).longValue() : null);
+            nc.setReworkStepOrderSub((element[113] != null) ? ((BigDecimal) element[113]).longValue() : null);
+            nc.setBinLocationCode((String) element[114]);
+            nc.setHostOrganization((String) element[115]);
+            nc.setSplitFromNc((String) element[116]);
+            nc.setWorkCenterDesc((String) element[117]);
+            ncList.add(nc);
+        }
+        return ncList;
+    }
     
     public List<NcMultipleReceivers> getNcMultipleReceivers(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();

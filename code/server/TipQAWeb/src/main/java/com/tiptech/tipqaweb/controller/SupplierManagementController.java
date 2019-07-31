@@ -1,4 +1,4 @@
-// LINT_TAG 1301D478055625B25AEC060143BC881062EE2756E6C5C7D6A28FCE4309A13A05
+// LINT_TAG 62D717FCAF2027E188999ADD26C54DA6696B2997A6744E35D94DFC14AA9C7A21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,8 @@ import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.BidCalculatorService;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.PurchasingDetailService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +75,7 @@ public class SupplierManagementController {
     @Autowired
     AttachmentsService attachmentService;
     
-    @Loggable
+    @LoggableList
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailList", method = RequestMethod.PUT)
     public @ResponseBody
     List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req) {
@@ -92,6 +93,7 @@ public class SupplierManagementController {
         return response;
     }
 
+    @LoggableProcessScreen
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetail", method = RequestMethod.PUT)
     public @ResponseBody
     PurchasingDetailResponseDTO getPurchasingDetail(@RequestBody PurchasingDetailRequestDTO req) {

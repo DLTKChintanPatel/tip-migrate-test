@@ -1,4 +1,4 @@
-// LINT_TAG 795E9F8E613CA1F2672A7C5C91F8980EDEEDE47AA9C451360AA98C4CE9197D9D
+// LINT_TAG 63E89936ABE82A7409A4BEEB77C9ABC823D2E818D465520C249A54FD6513E0C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,25 +6,32 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
-import com.tiptech.tipqadatamodel.domain.StgAsl;
-import com.tiptech.tipqadatamodel.domain.StgCommCode;
-import com.tiptech.tipqadatamodel.domain.StgCustomer;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -42,6 +49,7 @@ import org.apache.commons.lang.StringUtils;
 //import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -70,6 +78,9 @@ public class InterfaceDAO {
 
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private AgentStatusDAO agentStatusDAO;
     
     @Autowired
     private UtilDAO utilDAO;
@@ -304,27 +315,49 @@ public class InterfaceDAO {
         return response;
     }
 
-    public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer) throws SQLException, IOException {
+    public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer, Long agentStatusPk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
-		sql.append("from G_AGENT_STATUS_V ");
-		sql.append("where SERVICE_TYPE = :mrpType ");
-		sql.append("  and AGENT_SERVER = :agentServer ");
-		sql.append("  and AGENT_STATUS = :agentStatus ");
+        sql.append("select V.*, P.MRP_VERSION ");
+        sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+		sql.append("where AGENT_SERVER = :agentServer ");
+        sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+        sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+        sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
+
+        if (mrpType != null) {
+            sql.append("  and V.SERVICE_TYPE = :mrpType ");
+        }
+
+        if (agentStatusPk != null) {
+            sql.append(" and AGENT_STATUS_PK = :agentStatusPk ");
+        }
+
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("mrpType", mrpType.getValue());
+
         query.setParameter("agentServer", agentServer);
-        query.setParameter("agentStatus", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
+
+        if (mrpType != null) {
+            query.setParameter("mrpType", mrpType.getValue());
+        }
+
+        if (agentStatusPk != null) {
+            query.setParameter("agentStatusPk", agentStatusPk);
+        }
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
-            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
-            response.add(dto);
+
+            try {
+                AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+                response.add(dto);
+            } catch (Exception ex) {
+                logger.error(ex);
+            }
         }    
 
         return response;
@@ -431,16 +464,44 @@ public class InterfaceDAO {
         query.executeUpdate();
         return true;
     }
+
+    public boolean changeNextStartTimeForActivatedAgent(long optionPk, String optionString) {
+        try {
+            AgentInfoDTO dto = new AgentInfoDTO();
+            AgentOptions agentOptions = dto.jsonToTypeOptions(AgentOptions.class, optionString);
+            GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionPk);
+            String scheduleInterval = agentOptions.interfaceAgentOptions.scheduleInterval;
+            String scheduleType = agentOptions.interfaceAgentOptions.scheduleType;
+
+
+            boolean shouldUpdateNextStartTime = (agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue())
+                    || agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue()))
+                    && !(Strings.isBlank(scheduleInterval))
+                    && !(Strings.isBlank(scheduleType));
+
+
+            if (shouldUpdateNextStartTime) {
+                Date nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval);
+                this.updateAgentStatusForAgent(agentStatus.getAgentStatusPk(), agentStatus.getAgentStatus(), nextStartTime);
+            }
+        } catch(Exception ex) {
+            logger.error(ex);
+        }
+
+        return true;
+    }
     
-    public boolean updateAgentStpratusForAgent(long agentStatusPk, String agentStatus) {
+    public boolean updateAgentStatusForAgent(long agentStatusPk, String agentStatus, Date nextStartTime) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" UPDATE G_AGENT_STATUS "
-                + " SET AGENT_STATUS = :agentStatus ");
+                + " SET AGENT_STATUS = :agentStatus, "
+                + " NEXT_START_TIME = :nextStartTime ");
         sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("agentStatusPk", agentStatusPk);
         query.setParameter("agentStatus", agentStatus);
+        query.setParameter("nextStartTime", nextStartTime);
         query.executeUpdate();
         return true;
     }
@@ -508,21 +569,31 @@ public class InterfaceDAO {
     public Class getStagingDomainClassForAgent(String agent) {
         switch(agent){
             case "ASL":
-                return StgAsl.class;
+                return SrPartNumberStatus.class;
+            case "BOM":
+                return SnBomUpper.class;
             case "Commodity":
-                return StgCommCode.class;
+                return GCommCode.class;
             case "Customer":
-                return StgCustomer.class;
+                return GCustomer.class;
+            case "Project":
+
             case "Contract":
-                return StgProject.class;
+                return GProject.class;
             case "ItemMaster":
-                return StgItemMaster.class;
+                return GItemMaster.class;
             case "POLine":
-                return StgPoLineItem.class;
+                return RiPoLineItem.class;
             case "Vendor":
-                return StgVendor.class;
+                return GVendor.class;
             case "WorkOrder":
-                return StgWorkOrder.class;
+                return GWorkOrders.class;
+            case "Receiver":
+                return RiRecord.class;
+            case "RepairOrder":
+                return GRepairOrders.class;
+            case "Routing":
+                return GRouteCode.class;
             default:
                 return null;
         }
@@ -531,7 +602,9 @@ public class InterfaceDAO {
     public String getStagingKeyFieldForAgent(String agent) {
         switch(agent){
             case "ASL":
-                return "VENDOR_NUMBER";
+                return "SUPPLIER_NUMBER";
+            case "BOM":
+                return "ULSN";
             case "Commodity":
                 return "COMM_REF_NUM";
             case "Customer":
@@ -546,23 +619,40 @@ public class InterfaceDAO {
                 return "V_NUMBER";
             case "WorkOrder":
                 return "WORK_ORDER";
+            case "Receiver":
+                return "RECEIVER_NUM";
+            case "RepairOrder":
+                return "REPAIR_NUMBER";
+            case "Routing":
+                return "ROUTE_CODE";
             default:
                 return null;
         }
     }
     
     public Boolean ignoreColumnForOverwriteSettings(String columnName) {
-        List<String> ignoredColumns = new ArrayList<>();
-        ignoredColumns.add("BUSINESS_UNIT");
-        ignoredColumns.add("R_STATUS");
-        ignoredColumns.add("TRANS_TYPE");
-        ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
-        ignoredColumns.add("HOST_LAST_IMPORT_DATE");
-        ignoredColumns.add("HOST_MRP_TYPE");
-        ignoredColumns.add("HOST_ORGANIZATION");
-        ignoredColumns.add("ERROR_CODE");
-        ignoredColumns.add("ERROR_MSG");
-        return ignoredColumns.contains(columnName);
+        Boolean response = false;
+        if(columnName == null) {
+            response = true;
+        } else {
+            List<String> ignoredColumns = new ArrayList<>();
+            ignoredColumns.add("BUSINESS_UNIT");
+            ignoredColumns.add("R_STATUS");
+            ignoredColumns.add("TRANS_TYPE");
+            ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+            ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+            ignoredColumns.add("HOST_MRP_TYPE");
+            ignoredColumns.add("HOST_ORGANIZATION");
+            ignoredColumns.add("FROM_HOST");
+            ignoredColumns.add("WHO_MODIFIED");
+            ignoredColumns.add("MODIFIED_BY");
+            ignoredColumns.add("DATE_MODIFIED");
+            ignoredColumns.add("MODIFIED_DATE");
+            response = ignoredColumns.contains(columnName);
+            response = response || columnName.endsWith("_GRP");
+            response = response || columnName.endsWith("_MTSN");
+        }
+        return response;
     }
 
 }

@@ -1,9 +1,11 @@
-// LINT_TAG 581F833AA9E38F91FE19169AF59977D9EE4892093FC2B19B219A02E61AF6FC68
+// LINT_TAG 9846B00D74530EEF2A18FE9CF064C9FFA68A2A2B93172FA5AB0482F8320184B1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
@@ -485,6 +487,47 @@ public class InspectionDAO extends BaseDAO {
                 gHostTransDisp.setTransId( gHostTransDispNext.getNextId() );
             }
             session.saveOrUpdate( gHostTransDisp );
+            tx.commit();
+            session.close();
+        } catch ( IllegalArgumentException e ) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception( e );
+            throw exception;
+        }
+
+    }
+    
+    public void saveGHostReceiverStatus ( GHostReceiverStatus gHostReceiverStatus ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( gHostReceiverStatus );
+            tx.commit();
+            session.close();
+        } catch ( IllegalArgumentException e ) {
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception( e );
+            throw exception;
+        }
+
+    }
+    
+    public void saveGHostTransactStatus ( GHostTransactStatus gHostTransactStatus ) throws Exception {
+        Transaction tx = null;
+        ZNextId gHostTransactStatusNext = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if ( gHostTransactStatus.getTransId() == 0 ) {
+                gHostTransactStatusNext = getNext( "G_HOST_TRANS_DISP", gHostTransactStatus.getBusinessUnit(), "TRANS_ID" );
+                gHostTransactStatus.setTransId( gHostTransactStatusNext.getNextId() );
+            }
+            session.saveOrUpdate( gHostTransactStatus );
             tx.commit();
             session.close();
         } catch ( IllegalArgumentException e ) {

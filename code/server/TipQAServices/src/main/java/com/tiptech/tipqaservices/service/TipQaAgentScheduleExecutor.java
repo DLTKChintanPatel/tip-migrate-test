@@ -1,4 +1,4 @@
-// LINT_TAG 9F0D6B5F4450D12A659608F353071244A633700C3F34437C648F2EB4B9DD76
+// LINT_TAG 685E7D505C82296289597A63CA96F536C96E0166F2E314BC94AAFA72D29689E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,6 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.sql.SQLException;
-import java.text.ParseException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -72,7 +71,8 @@ public class TipQaAgentScheduleExecutor implements Runnable {
             if (!StringHelper.isNullorEmpty(serverName)) {
                 agents = interfaceDAO.getAgentsInfoByServer(
                         EnumTypes.MRP_TYPE.ORACLE,
-                        serverName
+                        serverName,
+                        null
                 );
             }
 
@@ -134,7 +134,7 @@ public class TipQaAgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getLapse(),
                                 scheduleInfo.getDelay(),
                                 TimeUnit.MINUTES));
-            } catch (ParseException e) {
+            } catch (Exception e) {
                 logger.error(e);
                 return;
             }

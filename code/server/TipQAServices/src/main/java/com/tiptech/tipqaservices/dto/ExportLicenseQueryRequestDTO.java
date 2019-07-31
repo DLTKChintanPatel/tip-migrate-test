@@ -1,4 +1,4 @@
-// LINT_TAG C52F75D95AB679F355B3411D5C2A74A5DA68A70569089F76522264D94CB60B9E
+// LINT_TAG C54908F5056002F56DE2CB707ACDDA55B157EF6CCDC623FD5DF09558274B7B3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,8 @@ public class ExportLicenseQueryRequestDTO {
     @JsonProperty("RStatus")
     private String RStatus;
     private boolean includeChildBU;
+    private String exportClassificationUs;
+    private String exportClassificationUk;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -142,6 +144,22 @@ public class ExportLicenseQueryRequestDTO {
 
     public void setIncludeChildBU(boolean includeChildBU) {
         this.includeChildBU = includeChildBU;
+    }
+
+    public String getExportClassificationUs() {
+        return exportClassificationUs;
+    }
+
+    public void setExportClassificationUs(String exportClassificationUs) {
+        this.exportClassificationUs = exportClassificationUs;
+    }
+
+    public String getExportClassificationUk() {
+        return exportClassificationUk;
+    }
+
+    public void setExportClassificationUk(String exportClassificationUk) {
+        this.exportClassificationUk = exportClassificationUk;
     }
     
     public boolean validate() throws Exception {

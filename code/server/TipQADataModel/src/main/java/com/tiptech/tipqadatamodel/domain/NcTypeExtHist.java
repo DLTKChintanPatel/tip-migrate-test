@@ -1,10 +1,12 @@
-// LINT_TAG F70DC75E65BEC5BB1D22EA8D683F7DBFBBD0D038FB210A144908FD15FC1D2449
+// LINT_TAG B3A058B52414A4B8DC06F524C26D56AF2F5646B223530F1FC6E0D0BF5258BCF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  *
@@ -32,6 +34,7 @@ public class NcTypeExtHist {
     private String lockNcEndItemSn;
     private String forceDefectLoc;
     // one-to-one
+    @JsonIgnore
     private NcTypeHist ncTypeHist;
 
     public NcTypeExtHist() {

@@ -1,4 +1,4 @@
-// LINT_TAG E63AEA0445A422455D97579F9C471977762674C825EFA0F8BBDD398EA7C9609F
+// LINT_TAG 982523F412217EF64363CA31B340CF06D7A5E205437E5897033E72F869DD110
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -269,6 +269,8 @@ public final class EnumTypes {
         TIPQA ("TIPQA");
 
         private final String value;
+        private static final Map<String, MRP_TYPE> ENUM_MAP;
+
         private MRP_TYPE(String value) {
             this.value = value;
         }
@@ -276,10 +278,18 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
-        
-        //public MRP_TYPE getType(String value) {
-        //    return this;
-        //}
+
+        static {
+            Map<String, MRP_TYPE> map = new ConcurrentHashMap<String, MRP_TYPE>();
+            for (MRP_TYPE instance : MRP_TYPE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static MRP_TYPE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
     };
     
     public static enum INTERFACE_TYPE {
@@ -391,7 +401,7 @@ public final class EnumTypes {
         ERROR ("Errors"),
         WARNING ("Warnings"),
         DETAIL ("Detailed"),
-        DEBUG ("All Msgs");
+        DEBUG ("Debugging");
 
         private final String value;
 
@@ -429,7 +439,7 @@ public final class EnumTypes {
                 case "Detailed":
                     response = 5;
                     break;
-                case "All Msgs":
+                case "Debugging":
                     response = 6;
                     break;
                 default:
@@ -485,6 +495,20 @@ public final class EnumTypes {
         }
     };
 
+    public static enum WO_SUBAGENT_LOTCODE {
+        DEFAULT_ASSIGN_OPERATION ("ASSIGN"),
+        DEFAULT_REASSIGN_OPERATION ("REASSIGN"),
+        DEFAULT_UNASSIGN_OPERATION ("UNASSIGN");
+
+        private final String value;
+        private WO_SUBAGENT_LOTCODE(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    };
+
     public static enum AGENT_VENDOR {
         DEFAULT_SITE_CODE ("N/A");
         private final String value;
@@ -495,4 +519,32 @@ public final class EnumTypes {
             return value;
         }
     }
+
+    public static enum INTERFACE_DB_TYPE {
+        MSSQL ("MSSQL"),
+        ORACLE ("Oracle");
+
+        private final String value;
+        private static final Map<String, INTERFACE_DB_TYPE> ENUM_MAP;
+
+        private INTERFACE_DB_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        static {
+            Map<String, INTERFACE_DB_TYPE> map = new ConcurrentHashMap<String, INTERFACE_DB_TYPE>();
+            for (INTERFACE_DB_TYPE instance : INTERFACE_DB_TYPE.values()) {
+                map.put(instance.getValue(), instance);
+            }
+            ENUM_MAP = Collections.unmodifiableMap(map);
+        }
+
+        public static INTERFACE_DB_TYPE getType(String value) {
+            return ENUM_MAP.get(value);
+        }
+    };
 }

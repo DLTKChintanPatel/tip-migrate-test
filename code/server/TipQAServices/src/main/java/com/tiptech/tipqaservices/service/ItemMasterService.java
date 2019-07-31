@@ -1,4 +1,4 @@
-// LINT_TAG AC8C58F428375C46DA040281F46F9F6ECC81CA9BCACEB6FE23DD3DD67C446031
+// LINT_TAG DBE3B36355A00CD3A73F939FA399586D6725E77AC39BDE3A53EF1509B5E28E3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -15,7 +16,9 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
@@ -24,8 +27,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
+import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
@@ -36,7 +39,6 @@ import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
-import com.tiptech.tipqaservices.dto.StringListResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.List;
@@ -56,6 +58,9 @@ public class ItemMasterService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+    
     @Autowired
     private ItemDAO itemDAO;
 
@@ -424,14 +429,25 @@ public class ItemMasterService {
        return response; 
     }
     
-    public StringListResponseDTO getPartFamilies(BusinessUnitOnlyRequestDTO req) throws Throwable {
-        StringListResponseDTO response = new StringListResponseDTO();
+    public FindPartNumberResponseDTO getPartFamilies(FindPartNumberRequestDTO req) throws Exception {
+        FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        GSetup setup = gSetupDAO.getGSetup();
+        int max = (int)setup.getMaxRecordCount();
+        int maxplus = 0;
+        if(max > 0) {
+            maxplus = max + 1;
+        }
         
-        List<String> res = itemDAO.getPartFamilies(buList);
+        List<GItemMaster> res = itemDAO.findPartFamilies(req.getPartNumber(), buList, maxplus);
+        if(max > 0 && res.size() > max) {
+            res.remove(max);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+        }
         
-        response.setList(res);
+        response.setgItemMasterList(res);
         
         return response;
     }

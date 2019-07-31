@@ -1,4 +1,4 @@
-// LINT_TAG ADE12CC0834206247851D2833BCE90ED74488431648AB548729E6D19E04B711
+// LINT_TAG CF431B27B10D87C3981272B78E59C8E5869A4EA3D36B62697E1633E81A8217D4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1715,7 +1715,7 @@ public class WorkOrderDAO extends BaseDAO {
         
         return (GWorkOrderType) cr.uniqueResult();
     }
-    
+        
     public void updateSaveWorkOrderType(GWorkOrderType workOrderType, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

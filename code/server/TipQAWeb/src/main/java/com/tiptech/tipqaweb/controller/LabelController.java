@@ -1,20 +1,15 @@
-// LINT_TAG 867EE9AED29B52EE54DFF1359921FC507CA51DB02BD210D3CCE566F468F3768F
+// LINT_TAG ED483F1342E5580C2E224671F2F1F47BB4B8D638AF86A1D4317DF1354DBF6EDC
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WOMaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqaservices.dto.TcmBondingMaterialLabelInformationRequestDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
 import com.tiptech.tipqaservices.service.TCMWORelationsService;
 import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
 import static com.tiptech.tipqaweb.controller.TCMInventoryMasterController.logger;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -31,7 +26,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 @ResponseBody
 @RequestMapping(value = "label")
-@Loggable
 public class LabelController {
     private final TCMWORelationsService woRelationService;
     private final TCMInventoryMasterService inventoryService;

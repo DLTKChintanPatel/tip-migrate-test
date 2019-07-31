@@ -1,7 +1,8 @@
-// LINT_TAG 99AB19BE05A520A858BC89E9C9DA48757295B41CB9D0D5B50FE6692B3D9E0B7E
+// LINT_TAG 92381D02A3F18A35FE6B065036697A4749F91FECB0E4223DCFAFD7ABED440846
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -10,19 +11,27 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SerialDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.GSerialAssignListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.updateGSerialAssignRequestDTO;
@@ -35,7 +44,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
@@ -64,6 +72,9 @@ public class SerialService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private CustomerDAO customerDAO;
 
     @Autowired
     private DispositionCodesDAO dispositionCodesDAO;
@@ -84,10 +95,16 @@ public class SerialService {
     private SerialDAO serialDAO;
 
     @Autowired
+    private ShopFloorService shopFloorService;
+
+    @Autowired
     private SnSetupDAO snSetupDAO;
 
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
@@ -170,7 +187,7 @@ public class SerialService {
             }
             //
             SnTransCurr stc = serialDAO.getSnTransCurr( buList, partList, serialNum );
-            if ( scrapOpCode.equals( stc.getLastOperation() ) ) {
+            if ( stc != null && scrapOpCode.equals( stc.getLastOperation() ) ) {
                 response.add( serialNum );
                 continue;
             }
@@ -217,10 +234,9 @@ public class SerialService {
         serialAssign.setRevision( ( req.getgSerialAssign().getRevision() + 1 ) );
         Date now = dateUtils.getCurrentDBDate();
         serialAssign.setDateModified( now );
-        GSerialAssignAudit serialAssignAudit = new GSerialAssignAudit();
-        BeanUtils.copyProperties( serialAssignAudit, serialAssign );
+        serialAssign.setWhoModified(userInfo.getLoginId());
+        
         gSerialAssignDAO.updateGSerialAssign( serialAssign );
-//        gSerialAssignDAO.addGSerialAssignAudit( serialAssignAudit );
 
         response.setSerialAssign( serialAssign );
         return response;
@@ -364,6 +380,77 @@ public class SerialService {
         response.put( "enterpriseId", enterpriseId );
         response.put( "partNumber", partNumber );
         response.put( "serialNumber", serialNumber );
+        
+        return response;
+    }
+    
+    public GSerialAssignListResponseDTO assignCustomerSerial (WorkOrderRequestDTO req ) throws Exception {
+        GSerialAssignListResponseDTO response = new GSerialAssignListResponseDTO();
+        
+        String busUnit = req.getBusinessUnit();
+        if(StringUtils.isEmpty(busUnit)) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(req.getWorkOrder(), busUnit);
+        if(wo == null) {
+            response.setMessage("WORK_ORDER_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        if(StringUtils.isEmpty(wo.getCustomerId())) {
+            response.setMessage("WORK_ORDER_NO_CUSTOMER");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        if(StringUtils.isEmpty(wo.getPartNumber())) {
+            response.setMessage("WORK_ORDER_NO_PART");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        GCustomerParts cp = customerDAO.getCustomerPartRel(wo.getCustomerId(), wo.getPartNumber(), busUnit);
+        if(cp == null || !"R".equals(cp.getAutoGenSerialNumber())) {
+            response.setMessage("CUSTOMER_SERIAL_NUMBER_CANNOT_BE_ASSIGNED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        List<GSerialAssign> alist = gSerialAssignDAO.getGSerialAssignRecords(req.getWorkOrder(), busUnit);
+        if(alist.isEmpty()) {
+            response.setMessage("CUSTOMER_SERIAL_NUMBER_CANNOT_BE_ASSIGNED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        List<GSerialAssignDTO> gsaList = new ArrayList<>();
+        for(GSerialAssign gsa : alist) {
+            if(StringUtils.isNotEmpty(gsa.getCustSerialNumber())) {
+                continue;
+            }
+            GSerialAssignDTO dto = new GSerialAssignDTO();
+            PropertyHelper.copyProperties(gsa, dto);
+            dto.setSerialNum(gsa.getSerialnum());
+            gsaList.add(dto);
+        }
+        if(gsaList.isEmpty()) {
+            response.setMessage("CUSTOMER_SERIAL_NUMBER_CANNOT_BE_ASSIGNED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        
+        SerialAssignRequestDTO newreq = new SerialAssignRequestDTO();
+        newreq.setBusinessUnit(busUnit);
+        newreq.setCustomerNumber(wo.getCustomerId());
+        newreq.setPartNumber(wo.getPartNumber());
+        newreq.setGSerialAssign(gsaList);
+        boolean res = shopFloorService.autoAssignCustSerialNumbers(newreq);
+        
+        if(!res) {
+            response.setMessage("CUSTOMER_SERIAL_NUMBER_FAIL_BE_ASSIGNED");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        
+        alist = gSerialAssignDAO.getGSerialAssignRecords(req.getWorkOrder(), busUnit);
+        response.setgSerialAssignList(alist);
         
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 2AA2BB37971C46792D91BE7EFCCCC2D875DA38CEAFC4E4977D275E75F9345AB
+// LINT_TAG 31C481947789BBA2D9ECFBE36D2160B67D1C5E1521DD0A40CEA1A2AB9BDEC377
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,15 +99,31 @@ public class SrCommodityStatusDAO extends BaseDAO {
         }
         return isSuccess;
     }
+    
+    public Boolean saveOrUpdateSingleObject(Object object) {
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
 
-    public SrCommodityStatus getCommodityStatus(String commRefNum) {
+    public SrCommodityStatus getCommodityStatus(String commRefNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrCommodityStatus.class);
         cr.add(Restrictions.eq("commRefNum", commRefNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         try {
             return (SrCommodityStatus) cr.uniqueResult();
         } catch (Exception e) {
-            return null;
+            throw e;
         }
     }
 

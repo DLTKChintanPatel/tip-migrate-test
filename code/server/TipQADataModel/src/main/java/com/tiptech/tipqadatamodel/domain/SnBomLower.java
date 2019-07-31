@@ -1,4 +1,4 @@
-// LINT_TAG 67E5F074F7C7B2BA9D037EE603854D256521821627E4F96B1FA137215C2311B
+// LINT_TAG 1CFC2AF7EF4BF796CF32A89D2D393F0D6D82B5D88A3CC736E9EF7EE4B41B8695
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -62,6 +62,7 @@ public class SnBomLower  extends DomainBase {
      private String phantomNextAssembly;
      private String ecpNumber;
      private Long stepOrder;
+     private Long stepOrderSub;
      //Non DB Field
      private String partDesc;
      private String externallyManaged;
@@ -468,6 +469,14 @@ public class SnBomLower  extends DomainBase {
 
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 
     public String getExternallyManaged() {

@@ -1,4 +1,4 @@
-// LINT_TAG F0BB0A700763FE2A478D6727FC087370E467A0FCB3ADC759AD37FD347F35F274
+// LINT_TAG B37D3586BDF24539CC9C814C3CD75017429F0859ACD5C536B308C4FE28F2A085
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -55,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -385,6 +387,9 @@ public class NonconformanceService {
     
     @Autowired
     private ProgramDAO programDAO;
+        
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2556,7 +2561,7 @@ public class NonconformanceService {
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
-
+        createNcEmail(fetched, req.getComments());
         NcTypeHist ncType = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
@@ -2871,18 +2876,26 @@ public class NonconformanceService {
             nonconformance.setMslLevel("");
         }
 
-//        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
-        ncResponse.setNcRecord(nonconformance);
-        if(!aRequest.isIsNcViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                ncResponse.setRecordAlreadyLocked(true);
-                ncResponse.setMessage(lockResponse.getMessage());
-                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }else{
-                ncResponse.setRecordAlreadyLocked(false);
+        if(!isNullorEmpty(nonconformance.getWorkCenter())){
+            GWorkCenter wcRec = workCenterDAO.getWorkCenter(nonconformance.getWorkCenter(), businessUnits);
+            if(nonNull(wcRec)){
+                nonconformance.setWorkCenterDesc(wcRec.getWcDesc());
             }
         }
+
+//        nonconformance.setNcPnDesc(getPartDescription(ncResponse.getNcPn(), ncResponse.getBusinessUnit()));
+        ncResponse.setNcRecord(nonconformance);
+        //Lock the record only if user is viewing on screen. Do not need to lock the record if user is in list screen
+//        if(!aRequest.isIsNcViewOnly()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(nonconformance.getNcsn(), "NC", aRequest.getLoginId(), nonconformance.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                ncResponse.setRecordAlreadyLocked(true);
+//                ncResponse.setMessage(lockResponse.getMessage());
+//                ncResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }else{
+//                ncResponse.setRecordAlreadyLocked(false);
+//            }
+//        }
 
         return ncResponse;
     }
@@ -2963,7 +2976,7 @@ public class NonconformanceService {
     }
 
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
-        if(elements != null) {
+        if(elements != null && elements.size() > 0) {
             boolean serialIsExits = false;
             List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
             for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
@@ -3391,7 +3404,7 @@ public class NonconformanceService {
         boolean doSave= true;
         switch (finalStatus) {
             case SPR:
-                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
                 break;
             case WCA:
                 nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -3498,17 +3511,23 @@ public class NonconformanceService {
                                     agingMemo, userInfo.getLoginId(), fetched.getBusinessUnit());
         }
 
-        if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
+//        if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
             createNcEmail(fetched, agingMemo);
-        }
+//        }
         return fetched;
     }
 
-    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj) throws Exception {
+    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, NcProcessToNextStatusRequestDTO request) throws Exception {
         //TODO all other tasks to get to SPR
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             aNonconformance.setNcStatus("SPR");
+            if(!isNullorEmpty(request.getNcWhoResp())){
+                aNonconformance.setNcWhoResp(request.getNcWhoResp());
+            }
+            else {
             aNonconformance.setNcWhoResp(acIdsBumObj.getSupervisor());
+            }
+            
             //Set next escalation date
             if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifySpr()!= null){
                 aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifySpr(), aNonconformance.getBusinessUnit()));
@@ -3936,7 +3955,7 @@ public class NonconformanceService {
         Set<Long> destroyedSerials = new HashSet<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(("S").equals(disp.getMrpDisCode())){
+            if(disp != null && ("S").equals(disp.getMrpDisCode())){
                 for(NcSerialDisp ncSerialDisp : ncSerialDispList){
                     if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
                         destroyedSerials.add(ncSerialDisp.getNcTransactSn());

@@ -1,4 +1,4 @@
-// LINT_TAG 5A4089C883A63F1A65C81182D127FB0D2F87FD8CE0D52A8433991A6C83D42AE9
+// LINT_TAG ADAB521F61FCD8AFA91D15D142CCFD8D7848FCF682ADE70B1A8CDF4BAFF7D05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,7 @@ public class FactoryDAO {
                 cr.add(Restrictions.eq("factoryCode", req.getFactoryCode()));
             }
         } 
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GFactoryCode> factoryCodes = cr.list();
         return factoryCodes;     
     }

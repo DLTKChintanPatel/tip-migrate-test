@@ -1,4 +1,4 @@
-// LINT_TAG 12100048D952A66BABF8936876FD610817651ED5BC50B6B3398A90707DEB22DB
+// LINT_TAG 891A11AADC27FDEC83F5CD21BBEEE1307997A76F85B9F59AD377A772FD2C6E84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,7 +74,8 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
@@ -132,6 +133,7 @@ public class DMDocumentController {
     @Autowired
     ServletContext context;
     
+    @LoggableList
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
     DmDocumentListResultDTO getDmDocumentList(@RequestBody DMDocumentQueryRequestDTO req) {
@@ -167,7 +169,7 @@ public class DMDocumentController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/dm/dmType", method = RequestMethod.PUT)
     public @ResponseBody
     DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
@@ -183,7 +185,7 @@ public class DMDocumentController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/dm/dmTypeList", method = RequestMethod.PUT)
     public @ResponseBody
     DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {
@@ -890,6 +892,7 @@ public class DMDocumentController {
         return response;
     }
     
+    @LoggableProcessScreen
     @RequestMapping(value = "/dm/get", method = RequestMethod.PUT)
     public DmRecordGetResponseDTO getDmRecord(@RequestBody DmRecordGetRequestDTO req) throws Exception, Throwable {
         DmRecordGetResponseDTO response = null;

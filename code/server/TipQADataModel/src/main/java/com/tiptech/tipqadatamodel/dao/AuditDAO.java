@@ -1,4 +1,4 @@
-// LINT_TAG A88E0ED2BFE6D36F6556273F178D8A1D5700A1C7A26A827B0500D0A5CC228F9
+// LINT_TAG 5EF6730AA6CA043B1F77E02EB2BE5BB675E4A66D30A4A7908E82B84D7549AACF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1962,7 +1962,7 @@ public class AuditDAO extends BaseDAO{
             AmObjComments temp = new AmObjComments();
             temp.setUniquesn(((Number)item[0]).longValue());
             temp.setShortDesc((String)item[1]);
-            temp.setObjCommentMtsn(((Number)item[2]).longValue());
+            temp.setObjCommentMtsn(item[2] != null ? ((Number)item[2]).longValue() : 0L);
             temp.setWhoModified((String)item[3]);
             temp.setDateModified((Date)item[4]);
             temp.setBusinessUnit((String)item[5]);

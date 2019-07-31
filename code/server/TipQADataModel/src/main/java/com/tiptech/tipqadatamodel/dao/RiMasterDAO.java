@@ -1,4 +1,4 @@
-// LINT_TAG 5E6AD8714D04414666F93D11A2A77592B5F2D73BF92CC5155BDECAFC2A9D1A4A
+// LINT_TAG D2BE509C9A09271A70296AE66419CA9D1A07C6CA914C77DB6159A09D5113677
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,7 +88,7 @@ public class RiMasterDAO extends BaseDAO {
         boolean firstHist = false;
         boolean skipHist = false;
         Date now = dateUtils.getCurrentDBDate();
-        if(riMaster.getRiMasterPk() == 0) {
+        if(riMaster != null && riMaster.getRiMasterPk() == 0) {
             // new record
             session.save(riMaster);
             if(riMaster.getFrstRcptDateMod() != null) {

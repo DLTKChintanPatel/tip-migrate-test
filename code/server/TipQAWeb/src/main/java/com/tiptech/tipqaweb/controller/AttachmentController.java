@@ -1,12 +1,12 @@
-// LINT_TAG 5B511D0493299FF7DC393EEE6B2BEB703D3818B1BECE96EB2231B74644D45F7E
+// LINT_TAG CA1FC45DE8177DD438A12FF639B6D7858FAE0EC4E22050F43BFBF891D31BB55E
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableAttachment;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -37,7 +37,7 @@ public class AttachmentController {
     @Autowired
     AttachmentsService attachmentsService;
     
-    @Loggable
+    @LoggableAttachment
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
     public @ResponseBody
     List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req) {

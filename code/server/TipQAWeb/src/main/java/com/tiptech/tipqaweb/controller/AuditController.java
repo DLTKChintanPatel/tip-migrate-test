@@ -1,4 +1,4 @@
-// LINT_TAG 21AD5EBA93DB1679CDE7FF939209375B19AAB3F88866EEC5DCD9D984D878B0E8
+// LINT_TAG F4B5ACBE0DE58FC79A4E10351D1479E3F498B679A60A0745EED20E4B28B1B17F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,7 +100,8 @@ import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
@@ -167,7 +168,7 @@ public class AuditController {
     public AuditController() {
     }
     
-    @Loggable
+    @LoggableProcessScreen
     @RequestMapping(value = "/audit/getAuditIdentification", method = RequestMethod.PUT)
     public @ResponseBody AuditIdentificationResponseDTO getAuditIdentification(@RequestBody AuditIdentificationRequestDTO req){
         AuditIdentificationResponseDTO response = null;
@@ -184,6 +185,7 @@ public class AuditController {
         return response;
     }
     
+    @LoggableList
     @RequestMapping(value = "/audit/queryAuditList", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO queryAuditList(@RequestBody QueryRequestDTO req) {
         AuditListResponseDTO response = null;
@@ -201,7 +203,6 @@ public class AuditController {
     }
     
     // TODO Remove
-    @Loggable
     @RequestMapping(value = "/audit/getAuditList", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO getAuditList(){
         AuditListResponseDTO response = null;
@@ -218,7 +219,7 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
+    @LoggableProcessScreen
     @RequestMapping(value = "/audit/getAuditResult", method = RequestMethod.PUT)
     public @ResponseBody SavedCriteriaListResponseDTO getAuditResult(@RequestBody SavedCriteriaListRequestDTO req){
         SavedCriteriaListResponseDTO response = null;
@@ -235,7 +236,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/updateCriteria", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO updateCriteria(@RequestBody UpdateCriteriaRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
@@ -258,7 +258,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/save", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO saveAuditRecord(@RequestBody SaveAuditRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
@@ -275,7 +274,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/memotext", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getAuditMemoText(@RequestBody MemoRequestDTO req){
         MemoResponseDTO response = null;
@@ -292,7 +290,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/reassign", method = RequestMethod.PUT)
     public @ResponseBody ReassignAuditResponseDTO reassignAudit(@RequestBody ReassignAuditRequestDTO req, HttpServletRequest httpReq){
         ReassignAuditResponseDTO response = null;
@@ -326,7 +323,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/getAvailableAuditTypes", method = RequestMethod.PUT)
     public @ResponseBody AmTypeListResponseDTO getAvailableAuditTypes(@RequestBody AuditTypesRequestDTO req){
         AmTypeListResponseDTO response = null;
@@ -395,7 +391,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/cleanup", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO auditCleanup(@RequestBody SaveAuditRequestDTO aRequest, HttpServletRequest request) {
         AuditSaveResponseDTO response = null;
@@ -785,7 +780,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/amSchedulingGetList", method = RequestMethod.PUT)
     public @ResponseBody AuditSchedulingQueryResponseDTO amSchedulingGetList(@RequestBody AuditSchedulingQueryRequestDTO request) {
         AuditSchedulingQueryResponseDTO response = null;
@@ -914,7 +908,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/saveAmAuditToCommodity", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO saveAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
         AmAuditToCommSaveOrDeleteRequestDTO response = null;
@@ -931,7 +924,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/deleteAmAuditToCommodity", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO deleteAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
         AmAuditToCommSaveOrDeleteRequestDTO response = null;
@@ -948,7 +940,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/saveAmAuditToPartNumber", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
@@ -966,7 +957,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/deleteAmAuditToPartNumber", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
@@ -984,7 +974,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/saveAmAuditToPartGroup", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
@@ -1002,7 +991,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/deleteAmAuditToPartGroup", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO deleteAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
@@ -1019,7 +1007,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/saveAmAuditToProcessCode", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
@@ -1037,7 +1024,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/deleteAmAuditToProcessCode", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO deleteAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
@@ -1055,7 +1041,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/createOrUpdateAuditRecord", method = RequestMethod.PUT)
     public @ResponseBody CreateOrUpdateAuditRequestDTO createOrUpdateAudit(@RequestBody CreateOrUpdateAuditRequestDTO request) {
         CreateOrUpdateAuditRequestDTO response = null;
@@ -1072,7 +1057,6 @@ public class AuditController {
         }   
         return response;
     }
-
 
     @RequestMapping(value = "/audit/deleteScheduledAudit", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO deleteScheduledAudit(@RequestBody AmDeleteScheduledAuditRequestDTO request) {
@@ -1107,7 +1091,7 @@ public class AuditController {
         }   
         return response;
     }
-//    @Loggable
+
     @RequestMapping(value = "/audit/getAmPwadmin", method = RequestMethod.PUT)
     public @ResponseBody AmPwadminDTO getAmPwadmin() {
         AmPwadminDTO response = null;
@@ -1121,7 +1105,6 @@ public class AuditController {
         return response;
     }
     
-    @Loggable
     @RequestMapping(value = "/audit/auditInitiate", method = RequestMethod.PUT)
     public @ResponseBody CreateOrUpdateAuditRequestDTO auditInitiate(@RequestBody AuditInitiateRequestDTO request) {
         CreateOrUpdateAuditRequestDTO response = null;

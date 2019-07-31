@@ -1,4 +1,4 @@
-// LINT_TAG A310DFB38A61865D76408A13DD3495663B52906F83E405299834FB67BAA99B5B
+// LINT_TAG 42523CECF545EDD9F4432806E1E215772506F717744F333284F57909A358AD12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
-import com.tiptech.tipqadatamodel.domain.GAgentStatus;
-import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
-import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,296 +29,76 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     @Autowired
     InterfaceDAO interfaceDAO;
     @Autowired
+    InterfaceToTipQaService interfaceToTipQaService;
+    @Autowired
     ProcessAgentService processAgentService;
     @Autowired
     AgentStatusDAO agentStatusDAO;
     @Autowired
-    private AgentLog agentLog;
-    @Autowired
     private InterfaceOracleToTipQaDAO interfaceOracleToTipQaDAO;
 
     public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-        interfaceOracleToTipQaDAO.getOracleEBSConnection();
-        Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType());
-
-
-        // TODO check if this condition is still valid
-        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
-            //processAgentService.processAgentSchedule(request, agentInfo);
-            //response = true;
-
-//            response = processAgentService.processAgentRunOnce(request, agentInfo);
-            GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-            status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
-            agentStatusDAO.update(status);
-            response = processAgent(request, agentInfo);
-
-            if (response) {
-                status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
-                agentStatusDAO.update(status);
-            }
-        }
-
-        return response;
+        interfaceOracleToTipQaDAO.getEBSConnection();
+        return super.processAgent(request);
     }
 
     @Override
-    public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
-        GAgentStatus status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
-        status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
-        InterfaceAgentOptions agentOptions;
-        agentOptions = agentInfo.getAgentOptions().interfaceAgentOptions;
-
-        //todo fix null pointer exception
-        /*long l = agentInfo.getNextStartTime().getTime();
-        switch (agentOptions.scheduleType) {
-            case "Minutes":
-                status.setNextStartTime(
-                        new Date(l + parseInt(agentOptions.scheduleInterval) * 60000)
-                );
-                break;
-            case "Daily":
-                status.setNextStartTime(
-                        new Date(l + 1440 * 60000)
-                );
-                break;
-            case "Weekly":
-                status.setNextStartTime(
-                        new Date(l + 10080 * 60000)
-                );
-                break;
-            default:
-                break;
-        }
-
-        agentStatusDAO.update(status);*/
-        Boolean response = false;
-        //InterfaceProfileToBuDTO interfaceProfile = interfaceDAO.getInterfaceProfile(agentProcessRequest.getBusinessUnit(), EnumTypes.MRP_TYPE.ORACLE);
-
-        switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
-            case BOM:
-                response = processAgentBom(agentInfo);
-                break;
-            case COMMODITY:
-                response = processAgentCommodity(agentInfo);
-                break;
-            case PROJECT:
-                response = processAgentProject(agentInfo);
-                break;
-            case CUSTOMER:
-                response = processAgentCustomer(agentInfo);
-                break;
-            case ITEM_MASTER:
-                response = processAgentItemMaster(agentInfo);
-                break;
-            case ROUTING:
-                response = processAgentRouting(agentInfo);
-                break;
-            case VENDOR:
-                response = processAgentVendor(agentInfo);
-                break;
-
-            case WORK_ORDER:
-                response = processAgentWorkOrder(agentInfo);
-                break;
-            case ASL:
-                response = processAgentASL(agentInfo);
-                break;
-            case PO_LINE:
-                response = processAgentPoLine(agentInfo);
-                break;
-            case REPAIR_ORDER:
-                response = processAgentRepairOrder(agentInfo);
-                break;
-
-            default:
-                logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
-                break;
-        }
-
-        if (response) {
-            status.setAgentStatus("Active"); // TODO create enum for agent status types
-            agentStatusDAO.update(status);
-        }
-
-        return response;
+    Boolean processAgentASL(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentASL(agentInfo, logId);
     }
 
-    private Boolean processAgentBom(AgentInfoDTO agentInfo) throws Exception {
-
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Bom interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentBom Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
-    }
-    
-    private Boolean processAgentCommodity(AgentInfoDTO agentInfo) throws Exception {
-
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Commodity interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentCommodity(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentCommodity Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentBom(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentBom(agentInfo, logId);
     }
 
-    private Boolean processAgentItemMaster(AgentInfoDTO agentInfo) throws Exception {
-
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started ItemMaster interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentItemMaster(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentCommodity(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentCommodity(agentInfo, logId);
     }
 
-    private Boolean processAgentWorkOrder(AgentInfoDTO agentInfo) throws Exception {
-
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Work Order interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Work Order interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentWorkOrder Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentCustomer(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentCustomer(agentInfo, logId);
     }
 
-    private Boolean processAgentASL(AgentInfoDTO agentInfo) throws Exception {
-
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started " +
-                    "ASL interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentASL(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ASL interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentASL Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentProject(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentProject(agentInfo, logId);
     }
 
-    private Boolean processAgentVendor(AgentInfoDTO agentInfo) throws Exception {
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Vendor interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentVendor(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentVendor Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentItemMaster(agentInfo, logId);
     }
 
-    private Boolean processAgentProject(AgentInfoDTO agentInfo) throws Exception {
-
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Project interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentProject(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentProject Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentPoLine(agentInfo, logId);
     }
 
-    private Boolean processAgentRepairOrder(AgentInfoDTO agentInfo) throws Exception {
-
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started RepairOrder interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentRepairOrder(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed RepairOrder interface to staging");
-        }
-        catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentRepairOrder Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentReceiver(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentReceiver(agentInfo, logId);
     }
 
-
-    private Boolean processAgentCustomer(AgentInfoDTO agentInfo) throws Exception {
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Customer interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentCustomer(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Customer interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentCustomer Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentRouting(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentRouting(agentInfo, logId);
     }
 
-    private Boolean processAgentPoLine(AgentInfoDTO agentInfo) throws Exception {
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Po line to staging");
-            response = interfaceOracleToTipQaDAO.processAgentPoLine(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po line interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentPoLine Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
-
-        return response;
+    @Override
+    Boolean processAgentRepairOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentRepairOrder(agentInfo, logId);
     }
 
-    private Boolean processAgentRouting(AgentInfoDTO agentInfo) throws Exception {
-        Boolean response = false;
-        long logId = 0L;
-        try {
-            /* @TODO put the messages in language file */
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Routing interface to staging");
-            response = interfaceOracleToTipQaDAO.processAgentRouting(agentInfo, logId);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Routing interface to staging");
-        } catch (Exception e) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceOracleToTipQaService.processAgentRouting Exception: " + e.getMessage());
-            logger.error(e.getMessage());
-        }
+    @Override
+    Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentVendor(agentInfo, logId);
+    }
 
-        return response;
+    @Override
+    Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceOracleToTipQaDAO.processAgentWorkOrder(agentInfo, logId, null);
     }
 }

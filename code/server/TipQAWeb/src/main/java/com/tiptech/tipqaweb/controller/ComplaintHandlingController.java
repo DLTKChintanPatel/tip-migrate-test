@@ -1,4 +1,4 @@
-// LINT_TAG F73B81A05F0F1E97FD2B9672C44F94887027D0F225130BD17BAD7095034B49D7
+// LINT_TAG 7640E340A5A5DC5317D4CEFC26EEE804D8F3E54DD311CEB7F0DC361D4F32DC92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,7 +105,8 @@ import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO;
@@ -162,6 +163,7 @@ public class ComplaintHandlingController {
         return response;
     }
     
+    @LoggableList
     @RequestMapping(value = "/ch/queryChList", method = RequestMethod.PUT)
     public ChListResponseDTO queryListCh(@RequestBody QueryRequestDTO request) {
         logger.debug("queryListCh start: " + Long.toString(System.currentTimeMillis()));
@@ -180,7 +182,7 @@ public class ComplaintHandlingController {
         
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "ch/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody ChPwadminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ChPwadminResponseDTO response = null;
@@ -196,8 +198,9 @@ public class ComplaintHandlingController {
         return response;
     }
     
+    @LoggableProcessScreen
     @RequestMapping(value = "/ch/get", method = RequestMethod.PUT)
-    public @ResponseBody ComplaintHandlingDTO getNcRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
+    public @ResponseBody ComplaintHandlingDTO getChRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
         ComplaintHandlingDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {

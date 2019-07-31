@@ -1,4 +1,4 @@
-// LINT_TAG D544CE8F1D6CCC610AD7114E46D405645FF981582E4CBE93FAEA3A26C6D5B6EE
+// LINT_TAG 5511A0204135DBB3E1675E38655CDF4BBF075F99AE79443AAE9A40E2CB9DCC6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
-import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
@@ -175,7 +174,7 @@ public class WorkOrderController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "/getWorkOrder", method = RequestMethod.PUT)
     public WorkOrderResponseDTO getWorkOrder(@RequestBody WorkOrderRequestDTO request) {
         WorkOrderResponseDTO response = null;
@@ -269,7 +268,7 @@ public class WorkOrderController {
         }
         return response;
     }
-    @Loggable
+    
     @RequestMapping(value = "wo/validatePartNumAndPopulate", method = RequestMethod.PUT)
     public validatePartNumAndPopulateResponseDTO validatePartNumber(@RequestBody validatePartNumAndPopulateRequestDTO req) {
         validatePartNumAndPopulateResponseDTO response = null;
@@ -320,7 +319,7 @@ public class WorkOrderController {
 
         return response;
     }
-    @Loggable
+    
     @RequestMapping( value = "wo/getWoSerialNumbers", method = RequestMethod.PUT )
     public WoSerialNumbersResponseDTO getWoSerialNumbers ( @RequestBody WoSerialNumbersRequestDTO req ) {
         WoSerialNumbersResponseDTO response = new WoSerialNumbersResponseDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG 215B307A8BB93CF7218D3F0D7F35C333FE379BBD86887F243E0D2F5ED2DD3095
+// LINT_TAG 59FE3FB03110F2BED1ED0DE7D98E44F355896401FB646D7F84CD384AA585817A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,9 @@ public class AgentLog {
     
     @Autowired
     private AgentLogDAO agentLogDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
         AgentLogListResponseDTO response = new AgentLogListResponseDTO();
@@ -66,6 +69,28 @@ public class AgentLog {
             }
         }.callable();
         
+    }
+
+    public long pushAgentLog(List<AgentLogDTO> agentLogDTOs, boolean insertOnlyDetail) throws SQLException, IOException {
+        return new Callable() {
+            long response = 0L;
+            public long callable() {
+                try {
+                    response = agentLogDAO.pushAgentLog(agentLogDTOs, insertOnlyDetail);
+                }
+                catch (Exception e) {
+                    logger.error("Exception Occured in pushAgentLog: " + e.getMessage(), e);
+                    e.printStackTrace();
+                }
+                return response;
+            }
+
+            @Override
+            public Object call() throws Exception {
+                throw new Exception("Exception Occured in pushAgentLog");
+            }
+        }.callable();
+
     }
     
     public long pushAgentLog(String serviceType, String processType, String businessUnit, String agentType, int logLevel, String logTrace) throws SQLException, IOException {
@@ -116,6 +141,16 @@ public class AgentLog {
             }    
         }
         
+        return response;
+    }
+
+    public Boolean addAgentLogDetails(long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+        Boolean response = true;
+        try {
+            logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate()));
+        } catch (SQLException ex) {
+            response = false;
+        }
         return response;
     }
     
