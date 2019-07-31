@@ -1,4 +1,4 @@
-// LINT_TAG 4B010F9024CE4D9A53BFAB268DCEACB15A2047B723490D01151C33843EA22FE1
+// LINT_TAG DABF7DEC340041E466BF7603EA1AD1448D3CDAFD3861C0AF1D1D8F9651576F1A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -367,6 +367,7 @@ class CaClosureController extends CorrectiveActionController {
                         angular.element( '#warningMessCaClo' ).modal( 'show' );
                     } else {
                         this.caData.caClosure = data.calineClsList;
+                        this.resetMemoTextFlags();
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
                     }
