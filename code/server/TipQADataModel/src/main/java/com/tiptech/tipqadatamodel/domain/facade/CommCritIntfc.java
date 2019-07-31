@@ -1,7 +1,7 @@
+// LINT_TAG 308C97FF3153B761E74B6E65405A60A498E054CC09B1048ED1AE50FB5F163B3
 package com.tiptech.tipqadatamodel.domain.facade;
 
 import java.math.BigDecimal;
-import java.util.Date;
 
 /**
  *
@@ -108,5 +108,9 @@ public interface CommCritIntfc {
     public String getClassification();
     
     public void setClassification(String classification);
+    
+    public void setInspectionLevel(String inspectionLevel);
+    
+    public String getInspectionLevel();
     
 }
