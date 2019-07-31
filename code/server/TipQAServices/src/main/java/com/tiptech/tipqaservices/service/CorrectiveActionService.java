@@ -1,4 +1,4 @@
-// LINT_TAG A3E982F95DC11E2E944C9F015AE86088D973EB49587EA42646786CE06AE3A8D8
+// LINT_TAG 8FAE819EB3C5B35F656F7C0954F4A239D27DA59BCFCDD7A899ADCD3BB92F9620
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1626,6 +1626,8 @@ public class CorrectiveActionService extends BaseDAO {
                 this.updateCaClosureMemoText(calineClsUpdate);
                 correctiveActionDAO.updateCalineCls(calineClsUpdate);
             }
+            calineClsUpdate.setIsTextRevised("F");
+            calineClsUpdate.setIsAttachmentRevised("F");
             calineClsListResponse.add(calineClsUpdate);
         }
         CalineClsListDTO response = new CalineClsListDTO();
