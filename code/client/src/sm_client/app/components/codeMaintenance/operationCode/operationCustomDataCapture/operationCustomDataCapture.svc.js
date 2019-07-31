@@ -1,4 +1,4 @@
-// LINT_TAG A1197CB18CC406D26727072737A2005953D347388868FC0D2AEDEEE7921715B6
+// LINT_TAG C7733130CB62534CCE48CF3AA06E8A4D18284A5D123DE77DA9C6FCB186A6936B
 'use strict';
 import $log from 'hlog';
 
@@ -50,7 +50,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.APPLIES_TO_SN,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.appliesToRouting == 'T' || data.appliesToRouting == true ) ? true: false;
+                    let cellvalue = ( data.appliesToRouting == 'T' || data.appliesToRouting == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -60,7 +60,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.PASS_OR_FAILED_STATUS_USED,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.passFail == 'T' || data.passFail == true ) ? true: false;
+                    let cellvalue = ( data.passFail == 'T' || data.passFail == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -70,7 +70,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.WARN_OF_OPEN_NC,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.warnOfOpenNc == 'T' || data.warnOfOpenNc == true ) ? true: false;
+                    let cellvalue = ( data.warnOfOpenNc == 'T' || data.warnOfOpenNc == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -80,7 +80,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.ALLOW_PROCESS_WITH_OPEN_NC,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.allowProWOpennc == 'T' || data.allowProWOpennc == true ) ? true: false;
+                    let cellvalue = ( data.allowProWOpennc == 'T' || data.allowProWOpennc == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -95,7 +95,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.LIMIT_ACCESS_TO_CONFIGURATION_RECORDS_USING_THIS_OPERATION_CODE,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.limitConfigAccess == 'T' || data.limitConfigAccess == true ) ? true: false;
+                    let cellvalue = ( data.limitConfigAccess == 'T' || data.limitConfigAccess == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -105,7 +105,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.REQUIRE_TOOL_NUMBER_ENTRY,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.reqToolUsage == 'T' || data.reqToolUsage == true ) ? true: false;
+                    let cellvalue = ( data.reqToolUsage == 'T' || data.reqToolUsage == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -120,7 +120,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.APPLIES_TO_IP,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.appliesToIp == 'T' || data.appliesToIp == true ) ? true: false;
+                    let cellvalue = ( data.appliesToIp == 'T' || data.appliesToIp == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -130,7 +130,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.USE_AS_DEVICE_HISTORY_RECORD,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.useAsDevhistRec == 'T' || data.useAsDevhistRec == true ) ? true: false;
+                    let cellvalue = ( data.useAsDevhistRec == 'T' || data.useAsDevhistRec == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -140,7 +140,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.APPLIES_TO_NC,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.appliesToNc == 'T' || data.appliesToNc == true ) ? true: false;
+                    let cellvalue = ( data.appliesToNc == 'T' || data.appliesToNc == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -150,7 +150,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.APPLIES_TO_SPC,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.appliesToSpc == 'T' || data.appliesToSpc == true ) ? true: false;
+                    let cellvalue = ( data.appliesToSpc == 'T' || data.appliesToSpc == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -175,7 +175,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.FROM_HOST,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlFromHost == 'T' || data.opControlFromHost == true ) ? true: false;
+                    let cellvalue = ( data.opControlFromHost == 'T' || data.opControlFromHost == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -185,7 +185,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.INSPECTION,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true: false;
+                    let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -195,7 +195,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.MANUFACTURING,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true: false;
+                    let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -205,7 +205,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.OSP,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true: false;
+                    let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -215,7 +215,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.REWORK_STEP,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true: false;
+                    let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true : false;
                     return cellvalue;
                 },
             },
@@ -251,7 +251,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.SELECTED,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.selected == 'T' || data.selected == true ) ? true: false;
+                    let cellvalue = ( data.selected == 'T' || data.selected == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value ) {
@@ -265,7 +265,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'updated',
                 "caption":            lang.UPDATED,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.updated == 'T' || data.updated == true ) ? true: false;
+                    let cellvalue = ( data.updated == 'T' || data.updated == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -329,7 +329,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'opControlInspection',
                 "caption":            lang.OP_CONTROL_INSPECTION,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true: false;
+                    let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -339,7 +339,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'opControlManufacturing',
                 "caption":            lang.OP_CONTROL_MANUFACTURING,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true: false;
+                    let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -349,7 +349,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'opControlOsp',
                 "caption":            lang.OP_CONTROL_OSP,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true: false;
+                    let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -359,7 +359,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'reworkStep',
                 "caption":            lang.REWORK_STEP,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true: false;
+                    let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -377,7 +377,7 @@ class OperationCustomDataCaptureService {
                 "caption":            lang.SELECTED,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.selected == 'T' || data.selected == true ) ? true: false;
+                    let cellvalue = ( data.selected == 'T' || data.selected == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": true
@@ -387,7 +387,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'updated',
                 "caption":            lang.UPDATED,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.updated == 'T' || data.updated == true ) ? true: false;
+                    let cellvalue = ( data.updated == 'T' || data.updated == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -457,7 +457,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'opControlInspection',
                 "caption":            lang.OP_CONTROL_INSPECTION,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true: false;
+                    let cellvalue = ( data.opControlInspection == 'T' || data.opControlInspection == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -467,7 +467,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'opControlManufacturing',
                 "caption":            lang.OP_CONTROL_MANUFACTURING,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true: false;
+                    let cellvalue = ( data.opControlManufacturing == 'T' || data.opControlManufacturing == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -477,7 +477,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'opControlOsp',
                 "caption":            lang.OP_CONTROL_OSP,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true: false;
+                    let cellvalue = ( data.opControlOsp == 'T' || data.opControlOsp == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -487,7 +487,7 @@ class OperationCustomDataCaptureService {
                 "dataField":          'reworkStep',
                 "caption":            lang.REWORK_STEP,
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true: false;
+                    let cellvalue = ( data.reworkStep == 'T' || data.reworkStep == true ) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false
@@ -495,6 +495,107 @@ class OperationCustomDataCaptureService {
 
         ];
         return columns;
+    }
+
+    getTimeLapseEventListColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'label',
+                "allowEditing": false,
+                "caption":      lang.SEGMENT_NAME,
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'elementType',
+                "allowEditing":       false,
+                "caption":            lang.SEGMENT_TYPE,
+                "calculateCellValue": function (data) {
+                    let cellvalue = null;
+                    if (data.elementType == 'datetime')
+                        cellvalue = lang.DATE_AND_TIME;
+                    else if (data.elementType == 'timeControlled')
+                        cellvalue = lang.TIME_CONTROLLED;
+
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'warnPriorToFailure',
+                "caption":            lang.WARN_PRIOR_TO_FAILURE,
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.warnPriorToFailure == 'T' || data.warnPriorToFailure == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'warnMinutes',
+                "dataType":           'number',
+                "caption":            lang.WARN_MINUTES,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.warnMinutes ? data.warnMinutes : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'minDuration',
+                "dataType":           'number',
+                "caption":            lang.MINIMUM_DURATION,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.attributes && data.attributes.minDuration ? data.attributes.minDuration : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'maxDuration',
+                "dataType":           'number',
+                "caption":            lang.MAXIMUM_DURATION,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.attributes && data.attributes.maxDuration ? data.attributes.maxDuration : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationCodeCollectionPk',
+                "dataType":     'text',
+                "allowEditing": true,
+                "caption":      lang.OPERATION_CODE_COLLECTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationCodeEvaluated',
+                "dataType":     'text',
+                "caption":      lang.OPERATION_CODE_EVALUATED,
+                "allowEditing": false
+            }
+        ];
+        return columns;
+    }
+
+    findCustomElement(params) {
+        return this.dataService.findCustomElement(params).then(result => result.data);
     }
 
     getAllCustomElements ( params ) {

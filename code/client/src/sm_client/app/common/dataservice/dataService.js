@@ -1,4 +1,4 @@
-// LINT_TAG 31B6314828074969B1E8340F2267B133930D679D4F51E15C680CDF749831D410
+// LINT_TAG 168B8EDD0E6E20BC7A80F0755DCC1F6324C71D3807912C7940BF2A2B83DF0343
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7867,6 +7867,14 @@ class DataService {
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
+    }
+
+    saveOperationTimeLapseData(params) {
+        return this.doPut('dataCapture/createOrUpdateOperationTimeLapse', params);
+    }
+
+    getOperationTimeLapseData(params) {
+        return this.doPut('dataCapture/getOperationTimeLapseList', params);
     }
 }
 
