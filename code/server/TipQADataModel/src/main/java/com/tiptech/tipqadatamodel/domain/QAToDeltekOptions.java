@@ -55,6 +55,24 @@ public class QAToDeltekOptions {
     
     @JsonProperty("NumberOfLeftMostCharacters")
     public Integer numberOfLeftMostCharacters;
+    
+    @JsonProperty("Organizations")
+    public List<OrganizationFilterItem> organizations;
+
+    @JsonProperty("Warehouses")
+    public List<WarehouseFilterItem> warehouses;
+    
+    @JsonProperty("NLCharsForOrgFilter")
+    public Integer NLCharsForOrgFilter;
+    
+    @JsonProperty("MfgOperationCompletion")
+    public Boolean mfgOperationCompletion;
+    
+    @JsonProperty("QCOperationCompletion")
+    public Boolean qcOperationCompletion;
+    
+    @JsonProperty("WorkOrderSNAssign")
+    public Boolean workOrderSNAssign;
 
     @Override
     public String toString() {

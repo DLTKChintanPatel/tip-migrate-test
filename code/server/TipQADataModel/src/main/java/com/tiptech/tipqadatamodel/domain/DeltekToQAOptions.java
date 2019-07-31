@@ -52,13 +52,22 @@ public class DeltekToQAOptions {
     public Boolean activateWorkOrderPickList;
     
     @JsonProperty("OrganizationID")
-    public String organizationID;
+    public String organizationID; // TODO: need to be removed
 
     @JsonProperty("WarehouseID")
-    public String warehouseID;
+    public String warehouseID; // TODO: need to be removed
     
     @JsonProperty("NumberOfLeftMostCharacters")
-    public Integer numberOfLeftMostCharacters;
+    public Integer numberOfLeftMostCharacters; // TODO: need to be removed
+    
+    @JsonProperty("Organizations")
+    public List<OrganizationFilterItem> organizations;
+
+    @JsonProperty("Warehouses")
+    public List<WarehouseFilterItem> warehouses;
+    
+    @JsonProperty("NLCharsForOrgFilter")
+    public Integer NLCharsForOrgFilter;
 
     @Override
     public String toString() {
