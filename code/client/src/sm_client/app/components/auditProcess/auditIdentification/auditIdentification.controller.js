@@ -1,4 +1,4 @@
-// LINT_TAG AD415DA15300FA021879E56FDEC34C9ADCACB11E47D0F26883B4C3D823619718
+// LINT_TAG 7CBDA2F7A6F6981BBC4369B2ED463CCF6125CC27A1FF818B39E262F9EAF9943B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1411,15 +1411,15 @@ class AuditIdentificationController extends AuditProcessController {
             }
 
             if (this.auditIdentificationData.amRecord.dateCompleted) {
-                this.auditIdentificationData.amRecord.dateCompleted = this.dateToFrmtDateDetailed(this.auditIdentificationData.amRecord.dateCompleted);
+                this.auditIdentificationData.amRecord.dateCompleted = this.frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateCompleted, true);
             }
 
             if (this.auditIdentificationData.amRecord.dateStarted) {
-                this.auditIdentificationData.amRecord.dateStarted = this.dateToFrmtDateDetailed(this.auditIdentificationData.amRecord.dateStarted);
+                this.auditIdentificationData.amRecord.dateStarted = this.frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateStarted, true);
             }
 
             if (this.auditIdentificationData.amRecord.dateModified) {
-                this.auditIdentificationData.amRecord.dateModified = this.dateToFrmtDateDetailed(this.auditIdentificationData.amRecord.dateModified);
+                this.auditIdentificationData.amRecord.dateModified = this.frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateModified, true);
             }
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
 
