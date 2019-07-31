@@ -1,4 +1,4 @@
-// LINT_TAG 41DEEBD9AB56111FD17699F0EBBBD306F08D351EFF42BBA96FB9A8F9B44628BA
+// LINT_TAG B864C3A4B02DAD7136FFF0F4078CE49101B8506082731DF5E1C8101C5BD7C5B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -468,11 +468,11 @@ public class GCommCodeDAO {
     
     public Boolean updateSaveCommodityCode(GCommCode commCode, Boolean isNewRecord) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
+        //Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            //tx = session.beginTransaction();
+           // tx.setTimeout(1000);
 
             if(isNewRecord){
                 commCode.setRStatus("A");
@@ -482,13 +482,13 @@ public class GCommCodeDAO {
                 session.update(commCode);
             }
 
-            tx.commit();
+           // tx.commit();
             response = true;
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
+          //  if (tx != null) {
+          //      tx.rollback();
+          //  }
+            //session.close();
             throw e;
         } finally {
             session.close();

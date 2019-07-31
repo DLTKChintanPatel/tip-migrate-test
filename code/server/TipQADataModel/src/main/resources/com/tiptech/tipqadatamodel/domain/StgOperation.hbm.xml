@@ -30,13 +30,13 @@
             <column name="OPERATION_DESC" length="240" not-null="true"/>
         </property>
         <property name="departmentCode" type="string">
-            <column name="DEPARTMENT_CODE" length="10" not-null="true"/>
+            <column name="DEPARTMENT_CODE" length="10"/>
         </property>
         <property name="departmentId" type="long">
-            <column name="DEPARTMENT_ID" precision="10" scale="0" not-null="true"/>
+            <column name="DEPARTMENT_ID" precision="10" scale="0"/>
         </property>
         <property name="standardOperationId" type="long">
-            <column name="STANDARD_OPERATION_ID" precision="10" scale="0" not-null="true"/>
+            <column name="STANDARD_OPERATION_ID" precision="10" scale="0"/>
         </property>
         
         <property name="lastUpdateDate" type="timestamp">
