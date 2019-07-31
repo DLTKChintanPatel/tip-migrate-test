@@ -1,4 +1,4 @@
-// LINT_TAG FD2F05665AB04823D2B629DCB1E6BEE2AF088CFAEAB0D7254239944C088E8854
+// LINT_TAG EC2B341FDB4E82652DCC84635250DCC8566510F9A93313E5F51F310C88CAA83C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -469,15 +469,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                 e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
                 this.validatedCriteria = false;
-                // if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
-                //     let params = {
-                //         "value":     this.domain.currentSelectedRICriteria.critCode,
-                //         "valueSn":   this.domain.currentSelectedRICriteria.riResultPk,
-                //         "valueType": "riCriteria"
-                //     };
-                //     this.validationData = this.domain.currentSelectedRICriteria;
-                //     self.checkSkillValidation(params);
-                // }
+                if (this.domain.currentSelectedRICriteria && this.getInspStatus() != 'C') {
+                    let params = {
+                        "value":     this.domain.currentSelectedRICriteria.critCode,
+                        "valueSn":   this.domain.currentSelectedRICriteria.riResultPk,
+                        "valueType": "riCriteria"
+                    };
+                    this.validationData = this.domain.currentSelectedRICriteria;
+                    self.checkSkillValidation(params);
+                }
                 this.loadInspectionData();
             }
             //  else {
