@@ -8134,3 +8134,6 @@ EXCLUDE_POS_WITH_THIS_BUYER = Exclude POs with this Buyer
 PN_ASL_STATUS = PN ASL STATUS
 NEW_USER_DETECT_NEED_RELOGIN = New session with different login id is detected. Please close this tab or login again.
 NO_CRITERIA_ON_FILE = No Criteria On File
+MANUFACTURING_OPERATION_COMPLETION = Manufacturing Operation Completion
+QC_OPERATION_COMPLETION = QC Operation Completion
+WORK_ORDER_SERIAL_NUMBER_ASSIGNMENTS = Work Order Serial Number Assignments
