@@ -1,4 +1,4 @@
-// LINT_TAG 21C77A2C9C8BB36EB1A2E17FA88D696A6257D6F4BFF3FD4E74141A9B70265D63
+// LINT_TAG E88349AC3E9E6B5CF7BD5E92BD2757E66EB21F7E9662A4C5670813DE3DB01E64
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -500,10 +500,10 @@ class NcListController extends NonconformanceController {
                         self.$state.go('error', { "data": data.data.message });
                     } else {
                         self.ncListGridData = data.data.ncList ? data.data.ncList : [];
-                        for (var i = 0; i < self.ncListGridData.length; i++) {
-                            self.ncListGridData[i].ncDateCreated = new Date(self.ncListGridData[i].ncDateCreated);
-                        }
+
                         self.buildAdditionalGridColumns(self);
+                        self.updateDateGridColumnsToMapSource(self);
+
                         self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    self.ncListGridData,
@@ -810,6 +810,27 @@ class NcListController extends NonconformanceController {
             }
         }
         return doLogout;
+    }
+
+    updateDateGridColumnsToMapSource(self) {
+        var datagrid = getGridInstance(this.ncListGridContainer);
+        var columnCount = datagrid.columnCount();
+        var dateFields = [];
+
+        for (var i = 0; i < columnCount; i++) {
+            var column = datagrid.columnOption(i);
+            if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
+                dateFields.push(column.dataField);
+            }
+        }
+
+        for (var j = 0; j < self.ncListGridData.length; j++) {
+            for (var k = 0; k < dateFields.length; k++) {
+                if (self.ncListGridData[j][dateFields[k]]) {
+                    self.ncListGridData[j][dateFields[k]] = new Date(self.ncListGridData[j][dateFields[k]]);
+                }
+            }
+        }
     }
 }
 
