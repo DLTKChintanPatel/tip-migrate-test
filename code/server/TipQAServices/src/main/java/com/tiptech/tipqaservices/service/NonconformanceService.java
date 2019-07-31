@@ -1,4 +1,4 @@
-// LINT_TAG CF5A3911E7D66E99A178023ECE181D39FD9E96CAA44E93C403CBBABFA4C0C94B
+// LINT_TAG E4F8D2023BE391F9B23E7C9DFF24F3BC2713D45297FC3D8EDE4222C7E55BDE2B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5489,8 +5489,10 @@ public class NonconformanceService {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(deleteWoQty);
                 nonconform.setNcLotQty(newCount);
-                newCount = nonconform.getNcQtyInsp().subtract(deleteWoQty);
-                nonconform.setNcQtyInsp(newCount);
+                if(!isNull(nonconform.getNcQtyInsp())){
+                    newCount = nonconform.getNcQtyInsp().subtract(deleteWoQty);
+                    nonconform.setNcQtyInsp(newCount);
+                }
                 newCount = nonconform.getNcQtyNc().subtract(deleteWoQty);
                 nonconform.setNcQtyNc(newCount);
                 nonconformanceDAO.updateNonconformance(nonconform);
@@ -5515,8 +5517,10 @@ public class NonconformanceService {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().add(addedWoQty);
                 nonconform.setNcLotQty(newCount);
-                newCount = nonconform.getNcQtyInsp().add(addedWoQty);
-                nonconform.setNcQtyInsp(newCount);
+                if(!isNull(nonconform.getNcQtyInsp())){
+                    newCount = nonconform.getNcQtyInsp().add(addedWoQty);
+                    nonconform.setNcQtyInsp(newCount);
+                }
                 newCount = nonconform.getNcQtyNc().add(addedWoQty);
                 nonconform.setNcQtyNc(newCount);
                 nonconformanceDAO.updateNonconformance(nonconform);
