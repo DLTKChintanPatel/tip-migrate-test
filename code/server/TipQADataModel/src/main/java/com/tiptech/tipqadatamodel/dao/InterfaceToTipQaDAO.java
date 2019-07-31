@@ -1,4 +1,4 @@
-// LINT_TAG E4091B9E77AB3231FBA8A3520D87B00F77D6A9A1C9F644A9F2E75C16A497B7C5
+// LINT_TAG 32F3FACE987166417B4A98ECAA987AC6ED7AF06AF41F1F67D8C2620313118A4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -908,10 +908,6 @@ public class InterfaceToTipQaDAO {
                                 errorMessage = ex.getMessage();
                                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
-                            }
-
-                            if (lowerBomResponse) {
-                                numberOfAddedLower++;
                             }
                         }
 
