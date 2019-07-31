@@ -1,4 +1,4 @@
-// LINT_TAG 99629B463CDD0D1779832C3D0B4B3DFF098E2D830B77DD1CC605BDA8311D498E
+// LINT_TAG 32F3FACE987166417B4A98ECAA987AC6ED7AF06AF41F1F67D8C2620313118A4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,7 +85,6 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -838,8 +837,7 @@ public class InterfaceToTipQaDAO {
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                     }
-
-                    int numberOfAddedLower = 0;
+                    
                     SnBomLower snBomLower = null;
 
                     //process lower
@@ -910,10 +908,6 @@ public class InterfaceToTipQaDAO {
                                 errorMessage = ex.getMessage();
                                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
-                            }
-
-                            if (lowerBomResponse) {
-                                numberOfAddedLower++;
                             }
                         }
 

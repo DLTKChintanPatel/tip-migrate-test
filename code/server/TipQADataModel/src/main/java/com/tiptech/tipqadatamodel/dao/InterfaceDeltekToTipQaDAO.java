@@ -1,4 +1,4 @@
-// LINT_TAG 77904A342080AD5A502E8E95BB0EE9282F7E7D826A25D113F93E19188F23EBC4
+// LINT_TAG 2EC73535A5D75F30A1080BDE5C52AFE9330B92A63EC8CA7109EF12A9D9C5AD37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1142,8 +1142,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         stgRouting.setOperationCode((queryResult[12] != null)? (String) queryResult[12] : "  ");
 
-                        /*TODO set sequenceId accroding to jira answer*/
-                        stgRouting.setRoutingSequenceId(stgRouting.getRouteCodeId());
+                        stgRouting.setRoutingSequenceId(1L);
 
                         stgRouting.setSupersedePrev("F");
                         stgRouting.setLaunchExternalType("N");
