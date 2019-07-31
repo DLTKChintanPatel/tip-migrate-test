@@ -1,4 +1,4 @@
-// LINT_TAG 8F24A2E730405CF70F8F8FCDAA6CE1AACCD3629F8B9159B4F077EBB2F882997F
+// LINT_TAG 342B6AAD36AA6082962869CF3F91428D35FDD174C547EF78706A3D360CD03134
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1277,5 +1277,27 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return response;
+    }
+    
+    public boolean checkSecurityGroupProprietary(List<String> secGroupList, String proprietary, String businessUnit) {
+        boolean result = false;
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcSecurityGroup> criteria = builder.createQuery(AcSecurityGroup.class);
+        Root<AcSecurityGroup> root = criteria.from(AcSecurityGroup.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.in(root.get("securityGroup")).value(secGroupList));
+        predicates.add(builder.equal(root.get("allowProprietaryAttachments"), proprietary));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<AcSecurityGroup> securityGroups = session.createQuery(criteria).getResultList();
+        if(securityGroups != null && securityGroups.size() > 0){
+            result = true;
+        }
+        
+        return result;
     }
 }

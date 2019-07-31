@@ -1,4 +1,4 @@
-// LINT_TAG 5BBE103599EF67A35D7C01A14A2ECACD27DF2214A370F1D378F58CDA6AE82B05
+// LINT_TAG C6D03418C1B3C8B96FA6F000CD6EC8F90DD798BC8C85889395E45CF48AF3DBDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,27 +187,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
-        super.getEBSConnection(MRP_TYPE.ORACLE);
-    }
-
-    public Boolean isViewPresent(SessionFactory sessionFactoryORA, String viewName) {
-        Session session = sessionFactoryORA.openSession();
-
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * FROM user_views ");
-        sql.append("WHERE view_name = :viewName ");
-
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("viewName", viewName);
-        
-        List<Object[]> viewList = query.list();
-
-        Boolean isPresent = true;
-        if (viewList.size() == 0) {
-            isPresent = false;
-        }
-        session.close();
-        return isPresent;
+        getEBSConnection(MRP_TYPE.ORACLE);
     }
 
     public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
@@ -301,15 +281,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
 
-                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_V");
-                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_DV");
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_V", agentInfo);
+                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_DV", agentInfo);
 
                     Boolean isRedesViewPresent = false;
                     Boolean isRedesDeletionViewPresent = false;
 
                     if (agentOptions.explodeBOM) {
-                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_V");
-                        isRedesDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_DV");
+                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_V", agentInfo);
+                        isRedesDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_DV", agentInfo);
                     }
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
@@ -852,7 +832,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if (!isNull(sessionFactoryORA)) {
                     session = sessionFactoryORA.openSession();
                     try {
-                        Boolean routingDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WO_ROUTING_DV");
+                        Boolean routingDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WO_ROUTING_DV", agentInfo);
 
                         if (routingDeletionViewPresent) {
                             woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV ");
@@ -996,13 +976,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_V");
-                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_DV");
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_V", agentInfo);
+                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_DV", agentInfo);
 
                     Boolean isRedesViewPresent = false;
 
                     if (agentOptions.explodeBOM) {
-                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_RDES_V");
+                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_RDES_V", agentInfo);
                     }
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
@@ -3184,7 +3164,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 sql.append("AND (LAST_UPDATE_DATE > :lastRan) ");
             }
             
-            Boolean deletionViewExists = isViewPresent(sessionFactoryORA, "TIPQA_ROUTING_DV");
+            Boolean deletionViewExists = isViewPresent(sessionFactoryORA, "TIPQA_ROUTING_DV", agentInfo);
             
             if (deletionViewExists) {
                 sql.append(" union all select * from TIPQA_ROUTING_DV ");

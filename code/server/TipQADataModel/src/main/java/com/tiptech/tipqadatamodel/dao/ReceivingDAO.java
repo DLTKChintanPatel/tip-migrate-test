@@ -1,4 +1,4 @@
-// LINT_TAG 527571CB9816EB7F06C97CD910C80DB491F5F9B6AFD49BFC67515A7312A34109
+// LINT_TAG 70CD35CA2E5BC4DAFB853944764E064EFC9EA7DC24A8249BF3115602502CDA6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,7 +425,6 @@ public class ReceivingDAO extends BaseDAO {
     }
 
 
-    @Transactional
     public void saveRiRecord(RiRecord riRecord) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         saveRiRecord(session, riRecord);

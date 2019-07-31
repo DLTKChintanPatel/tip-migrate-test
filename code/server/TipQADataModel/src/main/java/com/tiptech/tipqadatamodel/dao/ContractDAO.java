@@ -1,4 +1,4 @@
-// LINT_TAG 373EFAEA50AC9378CD87A1D98EBD11818096BAFE764D530428F77DC9EF8FE703
+// LINT_TAG EFD73A0FD8E5EF0BF279904FCADCAB276B307CDB80B4A035BC67FB2D0229961
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,7 @@ public class ContractDAO extends BaseDAO {
                         " WHERE  \n");
                         if(!isNullorEmpty(gContract.getProject())){
                             
-                            if(gContract.getProject().contains("%")) {
+                            if(gContract.getProject().contains("%") || gContract.getProject().contains("_")) {
                                  sql.append( " (PROJECT like :project) AND \n" );
                             } else {
                                 sql.append( " (PROJECT = :project) AND \n" );
@@ -107,7 +107,11 @@ public class ContractDAO extends BaseDAO {
                         "                     WHERE (LOGINID = :loginid) AND (BUSINESS_UNIT IN :businessUnits))\n" +
                         "            OR (project IS NULL))\n" );
                         if(!isNullorEmpty(gContract.getContract())){
-                            sql.append(" AND (CONTRACT = :contract)\n" );
+                            if(gContract.getContract().contains("%") || gContract.getContract().contains("_")) {
+                                sql.append(" AND (CONTRACT LIKE :contract)\n" );
+                            } else {
+                                sql.append(" AND (CONTRACT = :contract)\n" );
+                            }
                         }
                         if(!isNullorEmpty(gContract.getPriorityRating())){
                             sql.append(" AND (PRIORITY_RATING = :priorityRating)\n" );
@@ -116,7 +120,11 @@ public class ContractDAO extends BaseDAO {
                             sql.append(" AND (APPLIES_TO_FRACAS = :appliesToFracas)\n" );
                         }
                         if(!isNullorEmpty(gContract.getProjectDesc())){
-                            sql.append(" AND (PROJECT_DESC = :projectDesc)\n" );
+                            if(gContract.getProjectDesc().contains("%") || gContract.getProjectDesc().contains("_")) {
+                                sql.append(" AND (PROJECT_DESC LIKE :projectDesc)\n" );
+                            } else {
+                                sql.append(" AND (PROJECT_DESC = :projectDesc)\n" );
+                            }
                         }
                         if(!isNull(businessUnits) && !businessUnits.isEmpty()){
                             sql.append(" AND (BUSINESS_UNIT IN :businessUnits)\n" );

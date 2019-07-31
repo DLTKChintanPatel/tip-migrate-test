@@ -1,4 +1,4 @@
-// LINT_TAG 64373481D55884AD5104F1E5900EC30C28E363A74035D4D70910B240D23CC52C
+// LINT_TAG CB1AA9F065E41192909AD39CA4E1D3C19397A69E2ABCDBA5FFAC8ED941EF5EF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2324,8 +2324,8 @@ public class InspectionService {
         
         
         String currentLevel = this.getCurrentLevel(null, inspectionCriteriaDTO.getPlanCode(), businessUnit, ipMaster, ipSetup);
-        String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, null);
-//            inspectionCriteriaDTO.set(inspectLevel);
+        String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCriteria.getInspectionLevel());
+        inspectionCriteriaDTO.setInspectionLevel(inspectLevel);
 
         BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
         inspectionCriteriaDTO.setSampleSize(sampleSize .longValue() );
@@ -2372,7 +2372,7 @@ public class InspectionService {
             inspectionCriteriaDTO.setInternalCritType( "N" );
             
             String currentLevel = this.getCurrentLevel(null, inspectionCriteriaDTO.getPlanCode(), businessUnit, ipMaster, ipSetup);
-            String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, null);
+            String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCommCritIntfc.getInspectionLevel());
 //            inspectionCriteriaDTO.set(inspectLevel);
             
             BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));

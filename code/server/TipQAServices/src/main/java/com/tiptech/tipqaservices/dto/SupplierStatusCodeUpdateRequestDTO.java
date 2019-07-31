@@ -1,3 +1,4 @@
+// LINT_TAG 6C83E8855F6B06EDFD9F981C5F9D4961485617AF26BDC77EB867C0178B1B2CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +17,13 @@ public class SupplierStatusCodeUpdateRequestDTO {
     private String appliesToSupplier;
     private String appliesToPart;
     private String appliesToCommodity;
+    private String pnAslStatus;
     private boolean isCodeDeleting;
     private boolean isDescriptionUpdating;
     private boolean isAppliesToSupplierUpdating;
     private boolean isAppliesToPartUpdating;
     private boolean isAppliesToCommodityUpdating;
+    private boolean isPnAslStatusUpdating;
     private String allowQueryLbuCodeMaint;
     
     public String getLoginId() {
@@ -126,6 +129,23 @@ public class SupplierStatusCodeUpdateRequestDTO {
     public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
         this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
     }
+
+    public String getPnAslStatus() {
+        return pnAslStatus;
+    }
+
+    public boolean isIsPnAslStatusUpdating() {
+        return isPnAslStatusUpdating;
+    }
+
+    public void setPnAslStatus(String pnAslStatus) {
+        this.pnAslStatus = pnAslStatus;
+    }
+
+    public void setIsPnAslStatusUpdating(boolean isPnAslStatusUpdating) {
+        this.isPnAslStatusUpdating = isPnAslStatusUpdating;
+    }
+    
 
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

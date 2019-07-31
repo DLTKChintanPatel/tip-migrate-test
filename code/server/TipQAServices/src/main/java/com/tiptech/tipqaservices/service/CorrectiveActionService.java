@@ -1,4 +1,4 @@
-// LINT_TAG 58D4490D2630CA4A5527C70FD322160B7CFF070D67F6F9C8CE52D126EEDEF59A
+// LINT_TAG 6936993DA6435492BC2C517AADC1A622C8E09FA979BB32A4553790F5E8CE398
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -766,16 +766,17 @@ public class CorrectiveActionService extends BaseDAO {
         response.setGPartCriticalityList(partCriticalityList);
         response.setCaHumanFactorCategoryList(humanFactorCategoryList);
 
-        if (!request.getIsCaViewOnly()) {
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getCasn(), "CA", request.getLoginId(), request.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setRecordAlreadyLocked(true);
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            } else {
-                response.setRecordAlreadyLocked(false);
-            }
-        }
+        //Lock the record only if user is viewing on screen. Do not need to lock the record if user is in list screen
+//        if (!request.getIsCaViewOnly()) {
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getCasn(), "CA", request.getLoginId(), request.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setRecordAlreadyLocked(true);
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            } else {
+//                response.setRecordAlreadyLocked(false);
+//            }
+//        }
         return response;
     }
 
