@@ -1,4 +1,4 @@
-// LINT_TAG 6858967A1F30BB009EBEE33FBA09E731E525556EF35AB7F89D622A1F327E5BF9
+// LINT_TAG AC445C1486E755AE56E8BC2D894BBD6ED9CEBDAB4A2426730B82ED6B1A0B46B2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -290,10 +290,10 @@ class NcTaskPlanController extends NonconformanceController {
         };
         gridConfig.onRowUpdated = ( e ) =>{
             $log.info( 'onRowUpdated', e );
-            let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
-            dataGrid.saveEditData().then( () => {
-                this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
-            } );
+            // let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
+            // dataGrid.saveEditData().then( () => {
+            //     this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
+            // } );
             // this.isRowUpdated = true;
         };
         gridConfig.onRowUpdating = ( e ) =>{
@@ -1288,6 +1288,9 @@ class NcTaskPlanController extends NonconformanceController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                }
+                if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
+                    this.saveTaskPlans( true, false );
                 }
                 doLogout = false;
                 break;
