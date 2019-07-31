@@ -1,4 +1,4 @@
-// LINT_TAG 8FAE819EB3C5B35F656F7C0954F4A239D27DA59BCFCDD7A899ADCD3BB92F9620
+// LINT_TAG 3C2D58B1215842FB5442FC11363FC72FD3FCB76DA87A802392702CC2E7F68E83
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1669,6 +1669,7 @@ public class CorrectiveActionService extends BaseDAO {
         } else if (correctObj.getCaDateReq() != null) {
             date = correctObj.getCaDateReq();
         }
+        String previousStatus = correctObj.getCaStatus();
         switch (req.getNextState()) {
             case "WCA":
                 //server check to make sure processing from right state
@@ -1720,7 +1721,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 } else {
                     //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                    createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), "PROCESS");
+                    createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                 }
                 break;
             case "WA":
@@ -1769,11 +1770,11 @@ public class CorrectiveActionService extends BaseDAO {
                             if(loginIdsToNotify != null && loginIdsToNotify.size() > 0) {
                                 Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                                 while (loginIdsToNotifyIter.hasNext()) {
-                                    createEmail(loginIdsToNotifyIter.next(), isNullorEmpty(req.getLoginId()) ? userInfo.getLoginId() : req.getLoginId(), correctObj, req.getBusinessUnit(), "PROCESS");
+                                    createEmail(loginIdsToNotifyIter.next(), isNullorEmpty(req.getLoginId()) ? userInfo.getLoginId() : req.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                                 }
                             } else {
                                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), "PROCESS");
+                                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                             }
                         }
                         CaAppr caAppr = new CaAppr();
@@ -1914,9 +1915,9 @@ public class CorrectiveActionService extends BaseDAO {
                 break;
             case "CLS":
                 correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
-                //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), "PROCESS");
                 updateCaRecordObjFields(correctObj, req.getNextState());
+                //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
+                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                 break;
             default:
                 response.setMessage("INVALID_STATE");
@@ -2119,22 +2120,22 @@ public class CorrectiveActionService extends BaseDAO {
             if(loginIdsToNotify.size() > 0) {
                 Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                 while (loginIdsToNotifyIter.hasNext()) {
-                    createEmail(loginIdsToNotifyIter.next(), userInfo.getLoginId(), correctObj, businessUnit, "REASSIGN");
+                    createEmail(loginIdsToNotifyIter.next(), userInfo.getLoginId(), correctObj, businessUnit, null, "REASSIGN");
                 }
             } else {
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, businessUnit, "REASSIGN");
+                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, businessUnit, null, "REASSIGN");
             }
         }
     }
 
-    private void createEmail(String loginIdToNotify, String currentLoginId, Correct correctObj, String businessUnit, String subscriptionNotificationType) throws Exception {
+    private void createEmail(String loginIdToNotify, String currentLoginId, Correct correctObj, String businessUnit, String previousStatus, String subscriptionNotificationType) throws Exception {
 
         emailService.createEmailRecord(null, correctObj.getCanumber(), "CA", loginIdToNotify, correctObj.getCaStatus(),
                 currentLoginId, businessUnit, null, null,
                 null, correctObj.getCasn(), 0, null, correctObj.getCaDateReq(),
                 correctObj.getCaExtension(), correctObj.getCaActionBy(), false,
-                false, "", "", "", correctObj.getCaSummary(), correctObj.getCaStatus(), subscriptionNotificationType);
+                false, "", "", "", correctObj.getCaSummary(), previousStatus, subscriptionNotificationType);
 
     }
 
@@ -3063,7 +3064,7 @@ public class CorrectiveActionService extends BaseDAO {
                 fetched.getCaWhoResp(), fetched.getCaDeptResp(), fetched.getCaRev(),
                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
         //Update the subscriber of CAs
-        createEmail(userInfo.getLoginId(), userInfo.getLoginId(), fetched, businessUnit, "REVERSE");
+        createEmail(userInfo.getLoginId(), userInfo.getLoginId(), fetched, businessUnit, previousStatus, "REVERSE");
         CaTypeHist caType = caTypeDAO.getCaTypeHist(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setCaEscalationInfo(caType, fetched);
