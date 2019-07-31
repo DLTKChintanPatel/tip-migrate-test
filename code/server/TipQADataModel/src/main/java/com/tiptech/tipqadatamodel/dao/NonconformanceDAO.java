@@ -1,4 +1,4 @@
-// LINT_TAG 2D020E39FC258F6D5F965165F07FC9F9DCF7B816FC5870F398EF8EE557BC5370
+// LINT_TAG 318C5B65521F84C911C7AB4B17A3019F7D18A80B3914117AEC44E6CA3F9B002D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2801,9 +2801,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines) throws Exception {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
+        Session session = sessionFactory.getCurrentSession();
 
         try {
             BigDecimal transQty = BigDecimal.ZERO;
@@ -2856,11 +2854,7 @@ public class NonconformanceDAO extends BaseDAO {
                 }
             }
 
-            tx.commit();
-            session.close();
         } catch (Exception e) {
-            tx.rollback();
-            session.close();
             throw e;
         }
 
