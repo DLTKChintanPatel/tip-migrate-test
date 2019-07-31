@@ -1,9 +1,9 @@
-// LINT_TAG 3A6D76DD3C6D786D024D0F326B3C68176E5490F21CEC234CC826E952ABEEAF64
+// LINT_TAG 73092821A0C53E705BD533F159C1D1322E82A7604CA7F5DDD2F1AF655D15A35
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
 import GridController from '../../grid/grid.controller';
-
+import { cloneDeep } from "lodash";
 class hostMappingController extends configurationInterface {
     constructor(hostMappingService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super('hostMapping', dataService, configurationInterfacedomain, hostMappingService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
@@ -56,34 +56,26 @@ class hostMappingController extends configurationInterface {
             options = agent.interfaceOptions[this.outboundOptionsDataKey];
         }
         this.hostOrganization = options.OrganizationID;
-        this.NumberOfLeftMostCharacters = options.NumberOfLeftMostCharacters;
+        this.NLCharsForOrgFilter = options.NLCharsForOrgFilter;
         this.WarehouseID = options.WarehouseID;
         this.CompanyID = options.CompanyID;
+        this.organizations = options.Organizations;
+        this.warehouses = options.Warehouses;
         if (agent.mrpType == 'DELTEK') {
             this.loadGridForDeltek(options);
         }
     }
 
     loadGridForDeltek() {
-        this.hostOrganization = this.hostOrganization ? this.hostOrganization : '';
-        this.WarehouseID = this.WarehouseID ? this.WarehouseID : '';
-        this.organizationList = this.hostOrganization == '' ? [] : this.hostOrganization.split(';').map(org => {
-            return {
-                "organization": org,
-            };
-        });
-        this.warehouseList = this.WarehouseID == '' ? [] : this.WarehouseID.split(';').map(warehouse => {
-            return {
-                "warehouse": warehouse,
-            };
-        });
+        this.organizations = this.organizations ? this.organizations : [];
+        this.warehouses = this.warehouses ? this.warehouses : [];
+        this.organizationList = cloneDeep(this.organizations.filter(row => row.RSTATUS != 'I'));
+        this.warehouseList = cloneDeep(this.warehouses.filter(row => row.RSTATUS != 'I'));
         this.gridAgentOrganizationConfig = this.getGridAgentOrganizationConfig();
         this.gridAgentWarehouseConfig = this.getGridAgentWarehouseConfig();
     }
 
     setDataFromGridForDeltek() {
-        this.hostOrganization = this.organizationList.map(row => row.organization).join(';');
-        this.WarehouseID = this.warehouseList.map(row => row.warehouse).join(';');
     }
 
     setDataForOracle(agent) {
@@ -111,10 +103,22 @@ class hostMappingController extends configurationInterface {
         } else if (agentOptionsJson[this.outboundOptionsDataKey]) {
             agentOption = agentOptionsJson[this.outboundOptionsDataKey];
         }
-        agentOption.OrganizationID = this.hostOrganization;
-        agentOption.WarehouseID = this.WarehouseID;
+        agentOption.Organizations = this.organizationList.map(row => {
+            return {
+                "FilterField": row.FilterField,
+                "RSTATUS":     'A',
+            };
+        });
+        agentOption.Organizations.push(...this.organizations.filter(row => row.RSTATUS == 'I'));
+        agentOption.Warehouses = this.warehouseList.map(row => {
+            return {
+                "FilterField": row.FilterField,
+                "RSTATUS":     'A',
+            };
+        });
+        agentOption.Warehouses.push(...this.warehouses.filter(row => row.RSTATUS == 'I'));
         agentOption.CompanyID = this.CompanyID;
-        agentOption.NumberOfLeftMostCharacters = this.NumberOfLeftMostCharacters;
+        agentOption.NLCharsForOrgFilter = this.NLCharsForOrgFilter;
 
         return {
             "interfaceOptionsPk":     agent.interfaceOptionsPk,
@@ -124,7 +128,7 @@ class hostMappingController extends configurationInterface {
 
     getGridAgentOrganizationConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = [ { "dataField": 'organization', "caption": this.vari[0].ORGANIZATION_ID } ];
+        gridConfig.columns = [ { "dataField": 'FilterField', "caption": this.vari[0].ORGANIZATION_ID } ];
         gridConfig.height = 200;
         gridConfig.editing = {
             "mode":          'cell',
@@ -147,7 +151,7 @@ class hostMappingController extends configurationInterface {
     getGridAgentWarehouseConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = [ {
-            "dataField": 'warehouse',
+            "dataField": 'FilterField',
             "caption":   this.vari[0].WAREHOUSE_ID
         } ];
         gridConfig.height = 200;
