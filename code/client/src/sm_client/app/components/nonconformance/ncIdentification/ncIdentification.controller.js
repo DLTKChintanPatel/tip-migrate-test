@@ -1681,7 +1681,9 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
         if (this.lookUpUIElementById.workOrder.isAddButtonEnable) {
-            if (!this.ncRecord || (this.ncRecord && (this.ncType.moveCcaToCls == "T" || this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+            if (!this.ncRecord || (this.ncRecord && (
+                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
+                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
                 this.lookUpUIElementById.ncRecNum.isAddButtonEnable = false;
             }
         }
