@@ -1,4 +1,4 @@
-// LINT_TAG 4080E5C5849B3126785C79415D5213EC99D473C96BCFB2816E2A9834B20AADA4
+// LINT_TAG 26DAC54881E99D30B180D1375E816CA52BC1A9A636FAC6478CA70EDE27250C06
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1151,7 +1151,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.auditIdentificationData = data;
         this.domain.amRecord = data.amRecord;
         this.amTypeData = data.amType ? data.amType : this.domain.getAmType();
-        if (!this.objectIsEmpty(this.amTypeData) && this.objectIsEmpty(this.domain.getAmType())) {
+        if (!this.objectIsEmpty(this.amTypeData)) {
             this.domain.setAmType(this.amTypeData);
         }
         this.amTypeData ? this.domain.setAmType(this.amTypeData) : null;    //If domain doesn't have am type then assign
