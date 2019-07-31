@@ -366,7 +366,7 @@ class CaListController extends CorrectiveActionController {
                         "paginate": false,
                         "pageSize": 8
                     } );
-                    self.firstLoad = true;
+                    this.firstLoad = true;
                     this.domain.setCurrentGridResults( this.caListGridData );
                     if (this.caListGridData && this.caListGridData.length == 1) {
                         this.domain.currentCaRecordIndex = 0;
