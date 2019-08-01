@@ -127,9 +127,12 @@ import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import java.io.InputStream;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import org.apache.commons.io.IOUtils;
 
 
 /**
@@ -2691,7 +2694,12 @@ public class InterfaceToTipQaDAO {
 
                         ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForMemoText.getNextId();
-                        mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
+                        Clob clauseTextClob = stgClauseCode.getClauseText();
+                        InputStream in = clauseTextClob.getAsciiStream();
+                        StringWriter w = new StringWriter();
+                        IOUtils.copy(in, w);
+                        String clauseText = w.toString();
+                        mtsn = memosDAO.updateMemo("G", clauseText, businessUnit, mtsn);
                         gClauseCode.setClauseMtsn(mtsn);
 
                         Blob attachment = stgClauseCode.getFileAttachment();
