@@ -1,4 +1,4 @@
-// LINT_TAG EC955B66B1C6876A699E7BF519324C637572070D64723E43AF4681D55B0076F3
+// LINT_TAG BC6D6B2E5F7A80A6530976238A1B375B88640EB19775A9860A92AA2475FD2B43
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -41,6 +41,8 @@ public class NotificationTemplateService {
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        businessUnitList.clear();
+        businessUnitList.add(request.getBusinessUnit());
         response.setNotificationTemplateList(notificationTemplateDAO.getNotificationTemplates(request.getModuleType(), businessUnitList));
         return response;
     }
@@ -48,6 +50,8 @@ public class NotificationTemplateService {
     public SaveNotificationTemplateDTO saveNotificationTemplate(SaveNotificationTemplateDTO request) throws SQLException, InvalidParameterException, IOException {
         SaveNotificationTemplateDTO response = new SaveNotificationTemplateDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        businessUnitList.clear();
+        businessUnitList.add(request.getBusinessUnit());
         GNotificationTemplate template = request.getTemplate();
         GNotificationTemplate existingTemplate = notificationTemplateDAO.getNotificationTemplate(
                 template.getDescription(),
@@ -73,6 +77,8 @@ public class NotificationTemplateService {
     public SaveNotificationTemplateDTO deleteNotificationTemplate(SaveNotificationTemplateDTO request) {
         SaveNotificationTemplateDTO response = new SaveNotificationTemplateDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        businessUnitList.clear();
+        businessUnitList.add(request.getBusinessUnit());
         GNotificationTemplate template = request.getTemplate();
         GNotificationTemplate existingTemplate = notificationTemplateDAO.getNotificationTemplate(
                 template.getDescription(),
