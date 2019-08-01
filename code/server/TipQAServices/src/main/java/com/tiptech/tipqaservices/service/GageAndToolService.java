@@ -1,4 +1,4 @@
-// LINT_TAG 48BC08801ECE92053C3E8B39EFD296BF5DD513A4A4AAF39576AE18C6DF06503
+// LINT_TAG D175CE1077C1FAA915117BD099037E14EBB5707F114884C5617E9CC89D64B8F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,6 +183,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -4079,6 +4080,73 @@ public class GageAndToolService {
         return response;
     }
     
+    public List<gtToolCriteriaDTO> addMeasurementRows(gtToolCriteriaDTO dto, List<String> buList) throws Exception {
+        List<GtCalResultInfoObj> critInfoList = new ArrayList<>();
+        long gtsn = dto.getGtsn();
+        critInfoList.addAll(gtCommCritDAO.getGtCalResultWithCommonCritInfo(buList, gtsn));
+        critInfoList.addAll(gtCalCriteriaSpecificCalibrationDAO.getGtCalResultWithSpecCritInfo(buList, gtsn));
+        
+        List<gtToolCriteriaDTO> critList = new LinkedList();
+        boolean updated = false;
+                
+        if(critInfoList.size() > 0){
+            for(GtCalResultInfoObj gtCalResultInfoObj : critInfoList){
+                if(dto.getCritSn() != gtCalResultInfoObj.getCritSn() || !dto.getCritCode().equals(gtCalResultInfoObj.getCritCode())) {
+                    continue;
+                }
+                long numRows = 1;
+                long sampleSize = ( ( gtCalResultInfoObj.getSampleSize() == 0 ) ? 1 : gtCalResultInfoObj.getSampleSize() );
+
+                GtNumResult numRes;
+                gtToolCriteriaDTO newNumDTO;
+                String[] excludes = {"gtsn", "businessUnit", "critCode", "critSn", "critType"};
+                if ( gtCalResultInfoObj.getPreloadQtyType() != null ) {
+                    
+                    switch ( gtCalResultInfoObj.getPreloadQtyType() ) {
+                        case "M":
+                            // Tools do not have quantity so "M" is technically invalid param
+                        case "1":
+                            numRes = insertMeasurement( gtCalResultInfoObj, gtsn, 0, 1 );
+                            newNumDTO = new gtToolCriteriaDTO();
+                            copyProperties( dto, newNumDTO, getNullPropertyNames( dto ) );
+                            copyProperties( numRes, newNumDTO, excludes);
+                            critList.add(newNumDTO);
+                            updated = true;
+                            break;
+                        case "S":
+                            numRows = (gtCalResultInfoObj.getNumberRowsPerPiece() == 0) ? 1 : gtCalResultInfoObj.getNumberRowsPerPiece();
+                            int order = 0;
+                            for ( int i = 1; i <= sampleSize; i++ ) {
+                                for ( int j = 1; j <= numRows; j++ ) {
+                                    order++;
+                                    numRes = insertMeasurement( gtCalResultInfoObj, gtsn, i, order );
+                                    newNumDTO = new gtToolCriteriaDTO();
+                                    copyProperties( dto, newNumDTO, getNullPropertyNames( dto ) );
+                                    copyProperties( numRes, newNumDTO, excludes);
+                                    critList.add(newNumDTO);
+                                }
+                            }
+                            updated = true;
+                            break;
+                        default:
+                            break;
+                    }
+                } else if ( gtCalResultInfoObj.getCritType().equals( "X" ) ) {
+                    numRes = insertMeasurement( gtCalResultInfoObj, gtsn, 0, 1 );
+                    newNumDTO = new gtToolCriteriaDTO();
+                    copyProperties( dto, newNumDTO, getNullPropertyNames( dto ) );
+                    copyProperties( numRes, newNumDTO, excludes);
+                    critList.add(newNumDTO);
+                    updated = true;
+                }
+                if(updated) {
+                    break;
+                }
+            }
+        }
+        return critList;
+    }
+    
     public void addMeasurmentRowsCauseItDoesnotExist(long gtsn, List<String> businessUnits) throws Exception{
         List<GtCalResultInfoObj> critInfoList = new ArrayList<>();
         critInfoList.addAll(gtCommCritDAO.getGtCalResultWithCommonCritInfo(businessUnits, gtsn));
@@ -4094,7 +4162,7 @@ public class GageAndToolService {
                 // Blank Criteria
                 if ( gtCalResultInfoObj.getPreloadQtyType() != null ) {
                     switch ( gtCalResultInfoObj.getPreloadQtyType() ) {
-                        // Tools do not have quantity so "M" is techiniclly invalid param
+                        // Tools do not have quantity so "M" is technically invalid param
                         case "M":
         //                    numRows = sampleSize;
         //                    for ( int i = 1; i <= numRows; i++ ) {
@@ -4123,7 +4191,7 @@ public class GageAndToolService {
         }
     }
     
-    private void insertMeasurement ( GtCalResultInfoObj dto, long gtsn, int piece, long displayNum ) throws Exception {
+    private GtNumResult insertMeasurement ( GtCalResultInfoObj dto, long gtsn, int piece, long displayNum ) throws Exception {
         GtNumResult gtNumResult = new GtNumResult();
         gtNumResult.setGtsn( gtsn );
         gtNumResult.setCritCode( dto.getCritCode() );
@@ -4140,6 +4208,8 @@ public class GageAndToolService {
         gtNumResult.setDisplayNumber( displayNum );
         
         gtProcessDAO.saveGtNumResult( gtNumResult );
+        
+        return gtNumResult;
     }
     
      public GetCalRecordResponseDTO getCalRecord(GetCalRecordRequestDTO request) throws SQLException{
