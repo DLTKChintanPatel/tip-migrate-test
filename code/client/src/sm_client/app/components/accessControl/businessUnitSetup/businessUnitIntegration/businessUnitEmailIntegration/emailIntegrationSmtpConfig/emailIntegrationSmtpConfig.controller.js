@@ -1,4 +1,4 @@
-// LINT_TAG F8A82CFD46BBDCA14328F6CC6E5DE410676142F1B83BA40A85212392FFCDC994
+// LINT_TAG 37F978F578F7A8FAAA1FBE19EB0FCF39F2221D006371E11D60E2E0B8D2A45392
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -7,7 +7,7 @@ import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegrat
 
 class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationController {
     constructor(dataService, businessUnitSetupDomain, emailIntegrationSmtpConfigService, $state, $stateParams, $q, $scope, $timeout) {
-        super(dataService, businessUnitSetupDomain, emailIntegrationSmtpConfigService, $state, $stateParams, $q, $scope, $timeout);
+        super('emailIntegrationSmtpConfig', dataService, businessUnitSetupDomain, emailIntegrationSmtpConfigService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.emailIntegrationSmtpConfigService = emailIntegrationSmtpConfigService;
         this.vari = this.dataService.returnLanguage();
