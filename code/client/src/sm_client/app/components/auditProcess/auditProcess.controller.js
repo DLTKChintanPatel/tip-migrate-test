@@ -1,4 +1,4 @@
-// LINT_TAG FC3925CD3C9C7CE5CACFF820EAEB8ED14E2B81E2EB74DC69536AD7E9EB44E6AE
+// LINT_TAG F3EB2D268EE9ACA18B77AED44C6FF98161E1A87659C2148512F487BC29BFBBCB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -59,7 +59,7 @@ class AuditProcessController extends ComponentController {
     drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -434,7 +434,6 @@ class AuditProcessController extends ComponentController {
     setRecord(record, scope) {
         this.setHeaderInfo(record, scope);
         this.domain.setSelectedListRow(record);
-        this.domain.setAmType([]);
         this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
     }
@@ -502,8 +501,8 @@ class AuditProcessController extends ComponentController {
             return canView;
         }
         if (
-            (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' 
-            && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 
+            (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W'
+            && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
             && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
@@ -739,10 +738,10 @@ class AuditProcessController extends ComponentController {
     addDataSegment() {
         this.findFormLoaded.dataSegment = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let findFormParams = {
-            "appliesTo": "AM"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+            let findFormParams = {
+                "appliesTo": "AM"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
         }, 0);
     }
 
