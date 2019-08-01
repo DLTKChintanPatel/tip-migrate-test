@@ -1,4 +1,4 @@
-// LINT_TAG 4584F08A2F5455954DC25366649E4F6E936899906678BAC9CCACBE7E10CBECC7
+// LINT_TAG D5FFD64820558C5D68879D7A529D14EDBFC80F77CEFD56616263E5ECBBF7EE79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -887,7 +887,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 stgWoRouteHeader.setTemplateRouteNumberUsed(1L);
                                 stgWoRouteHeader.setWorkOrderStatus("REL");
                                 
-                                response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo);
+                                response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo, logs);
                                 
                                 prevHeader = Arrays.copyOf(curHeader, curHeader.length);
                                 

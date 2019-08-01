@@ -1,4 +1,4 @@
-// LINT_TAG 43C0971D8E4D75D0012851BF28619E0E662BC19155F8C0AF564157D81E5674ED
+// LINT_TAG 7B09F95993BCFDB8241F4D5B6C1F6A06CD851909BD1DF24047E9390CA730DD89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,6 +130,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     private WorkOrderDAO workOrderDAO;
 
     @Autowired
+    private StgBomDAO stgBomDAO;
+
+    @Autowired
     private StgCustomerDAO stgCustomerDAO;
 
     @Autowired
@@ -137,6 +140,18 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private StgSerialNumDAO stgSerialNumDAO;
+
+    @Autowired
+    private GSerialAssignDAO serialAssignDAO;
+
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private StgVendorDAO stgVendorDAO;
+
+    @Autowired
+    private StgPoLineDAO stgPoLineDAO;
 
     private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
 
@@ -626,15 +641,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         hostRecordDate = (Date) queryResult[9];
                         project = (String) queryResult[3];
 
-//                        if (projectId != null) {
-//                            projectQuery.setParameter("projectId", projectId);
-//                            projectQuery.setParameter("orgIds", orgIds);
-//
-//                            project = (String) projectQuery.getSingleResult();
-//                        } else {
-//                            project = null;
-//                        }
-
                         if (project != null) {
                             contractQuery.setParameter("project", project);
                             contractQuery.setParameter("businessUnit", agentInfo.getBusinessUnit());
@@ -707,12 +713,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 // WO Operations
                 processSubAgentWoOperations(agentInfo, logId, logs);
 
-//                if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1) {
-//                    processSerialNumberForWorkOrderWipOperation(agentInfo, logId, logs);
-//                }
-
                 /*Work Order BOM*/
-                //processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
+                processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
             }
         } catch (Exception ex) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -727,7 +729,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     public Boolean processAgentWorkOrderBom(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         try {
-            StgBomUpper lastStgUpperProcessed = new StgBomUpper();
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order BOM", logs);
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WORK_ORDER");
 
@@ -748,9 +749,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 try {
                     Boolean isMainViewPresent = isViewPresent(sessionFactoryDeltek, mainViewName, agentInfo);
                     Boolean isDeletionViewPresent = isViewPresent(sessionFactoryDeltek, "TIPQA_WOBOM_DV", agentInfo);
-
-                    Boolean isRedesViewPresent = false;
-
 
                     if (!isMainViewPresent) {
                         String viewName = !isMainViewPresent ? "TIPQA_WOBOM_V" : "TIPQA_WOBOM_RDES_V";
@@ -776,14 +774,14 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         woBomUpperSql.append(" AND (TIME_STAMP > :lastRan) ");
                     }
 
-                    woBomUpperSql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID ");
+                    woBomUpperSql.append(" ) B ORDER BY B.UL_PART_NUMBER, B.UL_PART_REV, B.WORK_ORDER, B.BOM_CONFIG_ID ");
 
                     StringBuilder woBomLowerSql = new StringBuilder(1024);
                     woBomLowerSql.append("SELECT * FROM ( ");
                     woBomLowerSql.append(" SELECT * FROM TIPQA_WOBOM_LOWER_V ");
-                    woBomLowerSql.append(" WHERE HOST_ORAGANIZATION IN (:orgIds) ");
-                    woBomLowerSql.append(" AND (TIME_STAMP > :lastRan) ");
+                    woBomLowerSql.append(" WHERE HOST_ORGANIZATION IN (:orgIds) ");
                     woBomLowerSql.append(" AND WORK_ORDER = :workOrder ");
+                    woBomLowerSql.append(" ) L ");
 
                     Date hostRecordDate = null;
 
@@ -831,13 +829,13 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgBomUpper.setUlBomMtsn((upperQueryResult[3] != null)? ((Integer) upperQueryResult[3]).longValue() : null);
                         stgBomUpper.setBomConfigId((upperQueryResult[10] != null)? Long.parseLong((String) upperQueryResult[10]) : null);
 
+                        stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
+
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
                         SQLQuery woBomLowerQuery = session.createSQLQuery(woBomLowerSql.toString());
                         woBomLowerQuery.setParameterList("orgIds", orgIds);
                         woBomLowerQuery.setParameter("workOrder", workOrder);
-                        String lastRanString = lastRunDateFormat.format(lastRan);
-                        woBomLowerQuery.setParameter("lastRan", lastRanString);
 
                         List<Object[]> hostWoBomLowerList = woBomLowerQuery.list();
                         for (Object[] lowerQueryResult : hostWoBomLowerList) {
@@ -847,7 +845,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                             stgBomLower.setTransType("A");
                             stgBomLower.setrStatus("A");
 
-                            stgBomLower.setBomUpperId(0L);
+                            stgBomLower.setBomUpperId(stgBomUpper.getBomUpperId());
+
                             stgBomLower.setLlOrder(BigDecimal.valueOf(((Short) lowerQueryResult[0]).longValue()));
                             stgBomLower.setLlPartNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[1]));
                             stgBomLower.setTraceBySerialNumber(StringHelper.getStringValueFromQueryResult(lowerQueryResult[6]));
@@ -882,10 +881,12 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                             stgBomLower.setPhantomNextAssembly(StringHelper.getStringValueFromQueryResult(lowerQueryResult[29]));
                             stgBomLower.setEcpNumber((lowerQueryResult[30] != null)? String.valueOf(lowerQueryResult[30]) : null);
                             stgBomLower.setLlCustMtsn((lowerQueryResult[31] != null)? ((Integer) lowerQueryResult[31]).longValue() : null);
+
+                            stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                         }
-                    }
-                    if (hostRecordDate.after(currentDate)) {
-                        currentDate = hostRecordDate;
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
                     }
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
@@ -920,9 +921,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session session = sessionFactoryDeltek.openSession();
         try {
-            if ("1".equals(workOrder.getWorkOrderType())) {
-                autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType);
-            }
+            autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -1362,7 +1361,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if ("T".equals(buObject.getAutoCreateLotConfiguration()) &&
                     "T".equals(buObject.getWorkOrderAsLotCode()) &&
                     "T".equals(snSetup.getActivateTraceItemConfig()) &&
-                    "T".equals(itemMaster.getConfigurationRequired()) &&
+                    (itemMaster != null) && "T".equals(itemMaster.getConfigurationRequired()) &&
                     "T".equals(itemMaster.getTraceByLotCode()) &&
                     "F".equals(itemMaster.getTraceBySerialNumber())) {
                 IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
@@ -2806,16 +2805,4 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             query.setParameterList("hostOrganizationFilter", organizationFilter);
         }
     }
-
-    private void addOrganizationFilter(StringBuilder str) {
-        str.append(" (select '1.2%' ORGANIZATION_PATTERN " +
-                " union select '1.2.02%' ORGANIZATION_PATTERN " +
-                " union select 'P.COR%' ORGANIZATION_PATTERN) ORGANIZATION_PATTERNS ");
-    }
-
-    private void addWarehouseFilter(StringBuilder str) {
-        str.append(" (select 'VA' WAREHOUSE_PATTERN " +
-                " union select 'C_VA' WAREHOUSE_PATTERN) WAREHOUSE_PATTERNS ");
-    }
-
 }
