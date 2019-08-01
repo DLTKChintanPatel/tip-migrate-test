@@ -1,4 +1,4 @@
-// LINT_TAG BAD8B78F21F1D17C17EFD9982D51D1EC0878EFF2678603139732DBB56855B1D1
+// LINT_TAG 1DB546DF2662F963C12683E9D677D77469E1CE259249A24FD7BE9FA062172D6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -92,12 +92,15 @@ class AmTypeController extends ComponentController {
                     }
                 } else {
                     if (this.domain.newRecord) {
+                        this.domain.amTypeGridData = this.domain.amTypeGridData.filter(row => row.amTypePk > 0);
                         this.domain.amTypeGridData.push(data.amType);
                         this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
                         this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
                         this.domain.currentSelectedRecord = data.amType;
                     } else {
                         this.domain.amTypeGridData[this.domain.currentRecordIndex] = data.amType;
+                        this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                        this.domain.currentSelectedRecord = data.amType;
                     }
                     this.domain.clearFlags();
                 }
@@ -194,7 +197,7 @@ class AmTypeController extends ComponentController {
             "vupdateResults":            'M',
             "lockFactoryFld":            'F',
             "lockProjectFld":            'F',
-            "resetEscIfReassign":        'F',
+            "resetEscIfReassign":        'T',
             "allowCompleteWithoutCa":    'N',
             "attachmentGrp":             0,
             "typeCostPopup":             'N',
@@ -206,8 +209,8 @@ class AmTypeController extends ComponentController {
             "clearProject":              'F',
             "clearLocation":             'F',
             "clearFactory":              'F',
-            "programValidate":           'F',
-            "customerValidate":          'F',
+            "programValidate":           'O',
+            "customerValidate":          'O',
             "lockSiteCode":              'F',
             "clearSiteCode":             'F',
             "reqSupSiteCode":            'F',
@@ -217,8 +220,16 @@ class AmTypeController extends ComponentController {
             "showAuditScoring":          'O',
             "activateScheduleComments":  'F',
             "reqApprovalBeforeComplete": 'F',
-            "fracasValidate":            'F',
-            "siteCodeValidate":          'F',
+            "fracasValidate":            'O',
+            "siteCodeValidate":          'O',
+            "locationValidate":          'O',
+            "supplierValidate":          'O',
+            "projectValidate":           'O',
+            "processValidate":           'O',
+            "factoryValidate":           'O',
+            "commodityValidate":         'O',
+            "partgroupValidate":         'O',
+            "pnValidate":                'O',
             "showTabProcessCode":        'T',
             "showTabCommCode":           'T',
             "showTabPartGroup":          'T',

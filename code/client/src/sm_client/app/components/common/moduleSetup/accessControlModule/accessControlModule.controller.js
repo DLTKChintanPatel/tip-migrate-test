@@ -1,4 +1,4 @@
-// LINT_TAG 6E373038524E31BE41DAC7A05B009FFE53BE10043311B39544EBC635186514E5
+// LINT_TAG 333A08A1D6C935BFAA45DBF61AC8DD582B69693127F72AD6D851BBDA070B6C5F
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -16,15 +16,15 @@ class AccessControlModuleController {
     initializeData() {
         this.accessControl = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
         };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
-            if(data) {
+            if (data) {
                 data.acPwadmin.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
                 self.accessControl = data.acPwadmin;
             }
@@ -34,15 +34,20 @@ class AccessControlModuleController {
     performUpdate() {
         this.accessControl.alwApprScheduleRecPurge = this.accessControl.alwApprScheduleRecPurge == true ? 'T' : 'F';
         let params = {
-            acPwadmin: this.accessControl
-        }
+            "acPwadmin": this.accessControl
+        };
 
         this.dataService.saveOrUpdateAccessControlModule( params ).then( result => {
             let data = result.data;
-            if(data && data.acPwadmin) {
+            if (data && data.acPwadmin) {
                 angular.element('#accessControlModule').modal('hide');
             }
-        })
+        });
+    }
+
+    configureSchemaChanged() {
+        this.accessControl.alwApplyView = 'F';
+        this.accessControl.alwPreviewViewResults = 'F';
     }
 }
 

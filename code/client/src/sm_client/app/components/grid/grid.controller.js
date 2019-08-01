@@ -1,4 +1,4 @@
-// LINT_TAG 63D36C07EF0606070FCE8990E33E1AB1B5096292EC16499AA48741854F25393F
+// LINT_TAG F530CC5BF89229A9AF9F9FB0735DFDD7BDF67107F7E83A98213D71464D1B2F8A
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -16,7 +16,7 @@ export function getGridInstance ( containerName ) {
     return $( '#' + containerName ).dxDataGrid( 'instance' );
 }
 
-export function activatePivotGrid ( thisGrid, lang ) {
+export function activatePivotGrid ( thisGrid, lang, findFormLoaded ) {
     let pivotbutton = {
         "location": "after",
         "widget":   "dxButton",
@@ -24,15 +24,20 @@ export function activatePivotGrid ( thisGrid, lang ) {
             "hint":    lang.PIVOT_GRID,
             "icon":    "toolbox",
             "onClick": function ( e ) {
-                angular.element( '#pivotGrid' ).modal( 'show' );
-                var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
-                let dataSource = pivotGridInstance.getDataSource();
-                //Hold execution until pivot grid popup open completely
-                setTimeout( function () {
-                    if ( dataSource._data.rows.length == 0 ) {
-                        pivotGridInstance.getFieldChooserPopup().show();
-                    }
-                }, 250 );
+                if (findFormLoaded) {
+                    findFormLoaded.pivotGrid = true;
+                }
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    angular.element( '#pivotGrid' ).modal( 'show' );
+                    var pivotGridInstance = $( "#pivotgridcontainer" ).dxPivotGrid( "instance" );
+                    let dataSource = pivotGridInstance.getDataSource();
+                    //Hold execution until pivot grid popup open completely
+                    setTimeout( function () {
+                        if ( dataSource._data.rows.length == 0 ) {
+                            pivotGridInstance.getFieldChooserPopup().show();
+                        }
+                    }, 250 );
+                }, 0);
             }
         }
     };
@@ -284,6 +289,7 @@ class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
         this.gridDefaultConfig = null;
+        $(".recordNumInfoSelector").hide();
     }
 
     getGridDefaultConfig () {
@@ -363,6 +369,9 @@ class GridController {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );
                 }
+                const gridContainer = e.element[0].id;
+                $(".recordNumInfoSelector").show();
+                $("#" + gridContainer + "recordNum").val(e.component.totalCount());
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8032BD6BAC1CB4D8F15A914319DBA9689C3F6D350DC32F8F69D6E4E58A1F0D41
+// LINT_TAG 8AB259C9F0A117956FADCEF3F3AB68D9ED35E225FE0AF6C3F1FDF98450F3AC6D
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -8,6 +8,7 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaDetailService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, $compile ) {
@@ -121,6 +122,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+        this.timeout = $timeout;
     }
 
     initAttachmentBars () {
@@ -993,6 +995,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
+        } else if ( this.critRecord.toleranceType == "C" ) {
+            this.specMinDisable = false;
+            this.specMaxDisable = false;
+            this.bilateralToleranceDisable = false;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
+            this.targetDisable = false;
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
@@ -1232,6 +1241,56 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             };
             showInfoDrilldown(this, caption, params);
         }
+    }
+
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "IP"
+        };
+        openDataSegmentFindForm(this, true, findFormParams, this.timeout);
+    }
+
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements && selectedElements.length > 0) {
+            this.isDataModified = true;
+            this.warningMessage = '';
+            const promise = this.saveRecord();
+            if (promise) {
+                promise.then((isSuccess) => {
+                    if (isSuccess) {
+                        this.isDataModified = false;
+                        this.updateRecordsToElementsRelation(selectedElements[0]);
+                    }
+                });
+            }
+        }
+    }
+
+    updateRecordsToElementsRelation(selectedElement) {
+        let elementIds = {};
+        elementIds[selectedElement.elementId] = "T";
+        let params = {
+            "enableDataCapture": true,
+            "moduleFk":          this.critRecord.ipCommCritPk,
+            "moduleRev":         this.critRecord.critRev,
+            "moduleName":        "IPC",
+            "loginId":           this.userData.loginId,
+            "elementIds":        elementIds,
+            "screenName":        this.name,
+            "businessUnit":      this.userData.businessUnit
+        };
+        this.dataService.updateRecordsToElementsRelation(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningMessNc').modal('show');
+            }
+        });
+    }
+
+    disableCustomFunction() {
+        return this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
     }
 }
 

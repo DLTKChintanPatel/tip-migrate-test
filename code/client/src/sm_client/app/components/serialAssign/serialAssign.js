@@ -1,4 +1,4 @@
-// LINT_TAG 850909E99CE425F8073E82E74B69C7F1A380140067A5865EADD52B3CB3150B3
+// LINT_TAG 375A3E206550D8FAB34DB560A830AB8D2B350CF5496A23792A9637FE65D07EE0
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,10 +14,12 @@ import WorkOrderFindForm from '../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../common/partNumberFindForm/partNumberFindForm';
 import CustomerFindForm from '../common/customerFindForm/customerFindForm';
 import OperationFindForm from '../common/operationFindForm/operationFindForm';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 let serialAssign = angular.module( 'serialAssign', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform',
-    'workorderfindform', 'customerfindform', 'operationfindform', 'tipqauicomponent'
+    'workorderfindform', 'customerfindform', 'operationfindform', 'tipqauicomponent',
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -26,8 +28,8 @@ let serialAssign = angular.module( 'serialAssign', [
             .state( 'serialassign', {
                 "url":      '/serialassign',
                 "template": '<serialassign></serialassign>',
-                params: {
-                    accessType : null, 
+                "params":   {
+                    "accessType": null,
                 },
             } );
     } )

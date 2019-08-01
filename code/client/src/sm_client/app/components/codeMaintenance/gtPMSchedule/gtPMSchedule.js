@@ -1,4 +1,4 @@
-// LINT_TAG AF09B793ADBC8A604B1B04100D73ED38B4CF1DFAC78D365E153D20F30362E164
+// LINT_TAG E44B3FA687D69EACCC139380AE1E5074E9E8171C6A28CE0C36F8377C30EB2AE3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,18 +6,23 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtPMScheduleComponent from './gtPMSchedule.component';
 import gtPMScheduleService from './gtPMSchedule.svc';
-import LocationFindForm from '../../common/locationFindForm/locationFindForm';
-import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
-import ProgramFindForm from '../../common/programFindForm/programFindForm';
-import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
-import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
-import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
-import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 
+import toolTypeFindForm  from '../../common/toolTypeFindForm/toolTypeFindForm';
+import stockRoomFindForm  from '../../common/stockRoomFindForm/stockRoomFindForm';
+import workCenterFindForm  from '../../common/workCenterFindForm/workCenterFindForm';
+import procedureCodeFindForm  from '../../common/procedureCodeFindForm/procedureCodeFindForm';
+import assetStatusFindForm  from '../../common/assetStatusFindForm/assetStatusFindForm';
+import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
 
 let gtPMSchedule = angular.module( 'app.gtpmschedule', [
     'ui.router',
     'ui.bootstrap',
+    toolTypeFindForm.name,
+    stockRoomFindForm.name,
+    workCenterFindForm.name,
+    procedureCodeFindForm.name,
+    assetStatusFindForm.name,
+    assetNumberFindForm.name,
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

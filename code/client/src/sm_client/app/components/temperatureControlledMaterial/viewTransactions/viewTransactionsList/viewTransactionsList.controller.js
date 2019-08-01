@@ -1,4 +1,4 @@
-// LINT_TAG 47DC2349FF82F64A7C6544B759C2B7D7EF57D91010130B57DD2F86142CC85103
+// LINT_TAG 9CD5E93D07F23CDD2B37FE8B5B116C4BC4A6E0738A6BCE176B6D5756C125ED79
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -25,13 +25,14 @@ class ViewTransactionsListController extends ViewTransactionsController {
         this.gridListConfig = this.getListGridConfigs(this);
         this.timeout = $timeout;
         this.queryArg = {
-            "queryType":    'TCM_VIEW_TRANS',
-            "accessName":   '',
-            "useDefault":   true,
-            "loadFunction": this.queryData,
-            "autoLoad":     false,
-            "ctx":          this,
-            "addCol":       this.domain.addCol,
+            "queryType":           'TCM_VIEW_TRANS',
+            "accessName":          '',
+            "useDefault":          true,
+            "loadFunction":        this.queryData,
+            "autoLoad":            false,
+            "ctx":                 this,
+            "addCol":              this.domain.addCol,
+            "barCodeHandleMethod": this.barCodeHandleMethod
         };
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -50,6 +51,22 @@ class ViewTransactionsListController extends ViewTransactionsController {
             setupConditionFormat(self, "SN");
         });
         this.getCurrentDate();
+    }
+
+    barCodeHandleMethod() {
+        let barCodeString = this.valsrc['criteria-1'];
+        if (barCodeString && barCodeString.startsWith('PN:')) {
+            let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+            if (this.colsrc.quickFields.find(item => item.id == this.colsrc['column-1']).name == 'Part Number') {
+                if (keyValuePair['PN']) {
+                    this.valsrc['criteria-1'] = keyValuePair['PN'];
+                }
+            } else if (this.colsrc.quickFields.find(item => item.id == this.colsrc['column-1']).name == 'Inventory Item Number') {
+                if (keyValuePair['INV']) {
+                    this.valsrc['criteria-1'] = keyValuePair['INV'];
+                }
+            }
+        }
     }
 
     getCurrentDate() {

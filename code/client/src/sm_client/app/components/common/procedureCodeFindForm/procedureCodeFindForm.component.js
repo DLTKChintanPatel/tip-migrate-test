@@ -1,3 +1,4 @@
+// LINT_TAG 3C043DA1885645E6A15FC62A01E96F9894B3DCABBD5A6C251C40DBDE44EC4BE2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,20 +13,20 @@ import template from './procedureCodeFindForm.html!text';
 import controller from './procedureCodeFindForm.controller';
 
 //let loginIdFindFormComponent = function(){
-	let procedureCodeFindFormComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {
-            lang: '=',
-            fieldname: '=',
-            pagescope: '=',
-           
-		},
-		bindToController: true
-	};
+let procedureCodeFindFormComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":     'E',
+        "controllerAs": 'vm',
+        "scope":        {
+            "lang":      '=',
+            "fieldname": '=',
+            "pagescope": '=',
+
+        },
+        "bindToController": true
+    };
 };
 
 //export default loginIdFindFormComponent;

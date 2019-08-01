@@ -1,4 +1,4 @@
-// LINT_TAG 4B84709614916ABCF9678329850EF7429AEAA45DE9D5ADC54ECCC008A40F1609
+// LINT_TAG 17BB4C9333273A21907BB999A729DCA4BA243A34C80DFF1C0C8755ABFF5C227A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, correctiveactiondomain);
         this.domain = correctiveactiondomain;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
@@ -21,6 +21,7 @@ class CorrectiveActionController extends ComponentController {
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListConfigGenericName = 'catypelist';
         this.dataService = dataService;
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -163,23 +164,28 @@ class CorrectiveActionController extends ComponentController {
     }
 
     getPwadmin () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        return new Promise((resolve, reject) => {
-            this.dataService.getCaPwAdmin(params)
-                .then(data => {
-                    $log.info('get pwadmin: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { "data": data.message });
-                    } else {
-                        this.domain.setCaPwadmin(data.data.caPwadmin);
-                        resolve([]);
-                    }
-                });
-        });
+        if ( this.domain.getCaPwadmin() && !this.objectIsEmpty(this.domain.getCaPwadmin()) ) {
+            return new Promise((resolve, reject) => {
+                resolve([]);
+            });
+        } else {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return new Promise((resolve, reject) => {
+                this.dataService.getCaPwAdmin(params)
+                    .then(data => {
+                        $log.info('get pwadmin: ', data);
+                        if (data.message) {
+                            this.$state.go('error', { "data": data.message });
+                        } else {
+                            this.domain.setCaPwadmin(data.data.caPwadmin);
+                            resolve([]);
+                        }
+                    });
+            });
+        }
     }
 
     getPaddedSn ( casn ) {
@@ -378,7 +384,6 @@ class CorrectiveActionController extends ComponentController {
             .then( data => {
                 if ( data.caResults && (!data.message || data.messageType === 'INFO' )) {
                     this.updateDomainData( data, scope );
-                    this.lockCa( data.caResults.casn );
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );
@@ -803,8 +808,11 @@ class CorrectiveActionController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCa' ).modal( 'show' );
             } else {
-                angular.element( '#reassignModel' ).modal( 'show' );
-                openReassignModal( this.caType, this, "CA" );
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    angular.element( '#reassignModel' ).modal( 'show' );
+                    openReassignModal( this.caType, this, "CA" );
+                }, 0);
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
@@ -891,11 +899,17 @@ class CorrectiveActionController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     setRecord(record, scope) {
@@ -943,10 +957,13 @@ class CorrectiveActionController extends ComponentController {
 
     /**Called when user click on Add Data segment from CA Type setup */
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "CA"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {
+                "appliesTo": "CA"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     /**Called when user click on Ok button in data segment find form*/
@@ -1613,9 +1630,12 @@ class CorrectiveActionController extends ComponentController {
 
     openLoginIdFindForm (rowIndex) {
         if (!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
-            this.loginIdRowIndex = rowIndex;
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+            this.findFormLoaded.loginId = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.loginIdRowIndex = rowIndex;
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this);
+            }, 0);
         }
     }
 
@@ -1660,6 +1680,8 @@ class CorrectiveActionController extends ComponentController {
                 "caLetter":     caLetter,
                 "businessUnit": this.domain.getCaRecord().businessUnit
             };
+            /** Clear the custom data element values before loading them from DB and setting them. */
+            this.clearCustomDataElementValues(elementIdList);
             return this.dataService.getSavedCustomElementDataForCa( params ).then( data => {
                 data = data.data;
                 let message = data.message;
@@ -1668,18 +1690,61 @@ class CorrectiveActionController extends ComponentController {
                     this.displayErrorMessage( this.warningMessage );
                 } else {
                     if ( data.customElementsData ) {
-                        this.assignCustomDataToElement( data.customElementsData );
+                        this.assignCustomDataToElement( data.customElementsData, false, caLetter );
                     }
                 }
             } );
         }
     }
 
+    /** Clears the values for custom data elements */
+    clearCustomDataElementValues(elementIdList) {
+        for (let i = 0; i < elementIdList.length; i++) {
+            for (let key in this.lookUpUIElementById) {
+                if (elementIdList[i] == this.lookUpUIElementById[key].elementId) {
+                    switch (this.lookUpUIElementById[key].elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.customElementData[elementIdList[i]] = '';
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+
+                            this.customElementData[elementIdList[i]] = "";
+                            if (this.lookUpUIElementById[key].attachmentSettings) {
+                                this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = '';
+                            }
+                            break;
+                        case 'number':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            this.customElementData[elementIdList[i]] = "";
+                            break;
+                        case 'timeControlled':
+                            this.customElementData[elementIdList[i]] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
+                            this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb, validationOnly ) {
+    assignCustomDataToElement ( dataFromDb, validationOnly, caLetter ) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
+                if ( caLetter && caLetter != dataFromDb[i].caLetter ) {
+                    continue;
+                }
                 for ( let key in this.lookUpUIElementById ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
                         switch ( this.lookUpUIElementById[key].elementType ) {
@@ -1833,7 +1898,7 @@ class CorrectiveActionController extends ComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         let dataToSave = this.createCustomElementDataDto();
-        if (this.domain.getCaRecord().casn) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,

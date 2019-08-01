@@ -1,4 +1,4 @@
-// LINT_TAG E1913CC9B8F98E7D457BBF94E4E14A9CD321D9B915E33E84897A5190C7AFA902
+// LINT_TAG FD4B9D722AD76CA3084A8AB2AE1662F4AD4558AB8BDFC2B7BAA108535FB4F728
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,6 +17,8 @@ import customerMasterContact from './customerMasterContact/customerMasterContact
 import customerMasterPartNumber from './customerMasterPartNumber/customerMasterPartNumber';
 import customerMasterDomain from './customerMaster.domain';
 
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
+
 import 'angular-ui-sortable';
 
 let customerMaster = angular.module('customermaster', [
@@ -27,22 +29,23 @@ let customerMaster = angular.module('customermaster', [
     customerMasterGeneral.name,
     customerMasterAddress.name,
     customerMasterContact.name,
-    customerMasterPartNumber.name
+    customerMasterPartNumber.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.codemaintenance.customermaster', {
-                abstract: false,
-                url: '/customermaster',
-                params: {
-                    accessType: null,
+                "abstract": true,
+                "url":      '/customermaster',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<customermaster></customermaster>'
+                "template": '<customermaster></customermaster>'
             });
     })
-.directive('customermaster', customerMasterComponent)
-.factory('customermasterdomain', customerMasterDomain.factory)
-.factory('customermasterservice', customerMasterService.factory)
+    .directive('customermaster', customerMasterComponent)
+    .factory('customermasterdomain', customerMasterDomain.factory)
+    .factory('customermasterservice', customerMasterService.factory);
 export default customerMaster;

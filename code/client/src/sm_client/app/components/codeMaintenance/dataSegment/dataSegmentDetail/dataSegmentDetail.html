@@ -156,51 +156,42 @@
         </div>
         <div class="col-md-10 col-sm-10">
             <div class="equal-margin">
-                <fieldset class="scheduler-border"  ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TIME_LAPSE_EVENT}}">{{vm.vari[0].TIME_LAPSE_EVENT}}</legend>
-                    <div class="row margin-btn-rows" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
-                        <div class='col-xs-12 text-right'>
-                            <button class="btn" title="New" ng-click="vm.addTimeLapseEvent(element)"
-                                ng-disabled="vm.isTimeLapseRowUpdating">
-                                <span class="glyphicon glyphicon-plus"></span>
-                            </button>
-                            <button class="btn" title="Delete"
-                                ng-click="vm.deleteTimeLapseEvent(element)"
-                                ng-disabled="!vm.canDeleteTimeLapseEvent(element)">
-                                <span class="glyphicon glyphicon-minus"></span>
-                            </button>
-                            <!-- <button class="btn" title="Save"
-                                ng-click="vm.saveTimeLapseEvent(element)"
-                                ng-disabled="!vm.canSaveTimeLapseEvent(element)">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </button>
-                            <button class="btn" title="Cancel"
-                                ng-click="vm.cancelTimeLapseEvent(element)"
-                                ng-disabled="!vm.canCancelTimeLapseEvent(element)"> 
-                                <span class="glyphicon glyphicon-remove"></span>
-                            </button> -->
-                        </div>
-                        <div class='col-xs-12 margin-btn-rows'>
-                            <tipgrid 
-                                gridcontainer= "vm.timeLapseEventListGridConainer" 
-                                gridconfig= "vm.timeLapseEventListGridConfig" 
-                                results= "vm.timeLapseEventListData" 
-                                gridcanedit= "true"
-                                stategenericname= "vm.timeLapseEventListGenericName"
-                                lang= "vm.vari[0]"
-                                savestate= "vm.saveGridConfigOkClick"
-                                deletestate= "vm.onGridConfigDeleteClick"
-                                pagescope= "vm">
-                            </tipgrid>
-                        </div>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="equal-margin">
                 <div class="row equal-margin">
                     <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].DATA_SEGMENT_PREVIEW}}</label>
                 </div>
-                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'O'">
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
+                    <fieldset class="scheduler-border" >
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TIME_LAPSE_EVENT}}">{{vm.vari[0].TIME_LAPSE_EVENT}}</legend>
+                        <div class="row margin-btn-rows" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
+                            <div class='col-xs-12 text-right'>
+                                <button class="btn" title="New" ng-click="vm.addTimeLapseEvent()"
+                                    ng-disabled="vm.isTimeLapseRowUpdating">
+                                    <span class="glyphicon glyphicon-plus"></span>
+                                </button>
+                                <button class="btn" title="Delete"
+                                    ng-click="vm.deleteTimeLapseEvent()"
+                                    ng-disabled="!vm.canDeleteTimeLapseEvent()">
+                                    <span class="glyphicon glyphicon-minus"></span>
+                                </button>
+                            </div>
+                            <div class='col-xs-12 margin-btn-rows'>
+                                <tipgrid 
+                                    gridcontainer= "vm.timeLapseEventListGridConainer" 
+                                    gridconfig= "vm.timeLapseEventListGridConfig" 
+                                    results= "vm.timeLapseEventListData" 
+                                    gridcanedit= "true"
+                                    stategenericname= "vm.timeLapseEventListGenericName"
+                                    lang= "vm.vari[0]"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' &&
+                vm.selectedElementType.id != 'customDataCalculation' && vm.segmentRecord.dataCaptureLevel == 'O'">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
                         <div>
                             <div class="col-sm-12 tipqaui-dotted-border">
@@ -299,6 +290,33 @@
                         </div>
                     </div>
                 </div>
+                <div class="row equal-margin" ng-show="vm.selectedElementType.id == 'customDataCalculation'">
+                    <div class="col-sm-12 tipqaui-dotted-border">
+                        <div class="row equal-margin">
+                            <div class = "col-md-6">
+                                <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                            </div>
+                            <div class = "col-md-3"></div>
+                            <div class = "col-mid-3">
+                                <button class="btn" title="New" ng-disabled="vm.disableCustomDataOp()" ng-click="vm.addNewRowToCustomDataCalc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button class="btn" title="Delete" ng-disabled="vm.disableCustomDataOp()" ng-click="vm.clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button class="btn" title="Save" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow" ng-click="vm.saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button class="btn" title="Cancel" ng-disabled="vm.disableCustomDataOp() || !vm.editCustomDataRow" ng-click="vm.cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class='col-xs-12'>
+                                <tipgrid
+                                    gridcontainer="vm.customDataCalcGridContainer"
+                                    gridconfig="vm.customDataCalcGridConfig"
+                                    results="vm.domain.customDataCalcGridData"
+                                    lang= "vm.vari[0]"
+                                    pagescope= "vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+            </div>
                 <div class="row equal-margin" ng-show="vm.selectedElementType.id != 'spcDataEntry' && vm.segmentRecord.dataCaptureLevel == 'P'">
                     <tipgrid 
                         gridcontainer= "vm.pieceLevelDataCaptureGridContainer"

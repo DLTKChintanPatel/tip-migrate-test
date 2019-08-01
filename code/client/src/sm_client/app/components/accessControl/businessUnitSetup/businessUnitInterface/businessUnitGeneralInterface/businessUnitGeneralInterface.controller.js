@@ -1,4 +1,4 @@
-// LINT_TAG 10BEE22000F38ADECA7DAA25006A6F5F064C632B1A8B19C477B84DC49B332F36
+// LINT_TAG 5AB8D248F0D9ADCBDD42F27503B9EC7F33A0D14B40E38577ED2C70362567A4BF
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -12,6 +12,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.interfaceProfiles = [];
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
+        this.acPwadmin = {};
+        this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
         this.activate();
     }
 
@@ -20,6 +22,22 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.getMrpTypes();
         this.getSrCategoryList();
         this.getIpTypeCodeList();
+        this.getModuleSetupData();
+    }
+
+    getModuleSetupData() {
+        let params = {
+            "securityGroup": this.userData.securityGroups[0],
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    "AC"
+        };
+
+        let self = this;
+        this.dataService.getModuleSetupData(params).then(result => {
+            if (result.data) {
+                self.acPwadmin = result.data.acPwadmin;
+            }
+        });
     }
 
     getInterfaceProfile() {
@@ -198,6 +216,118 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.exportDefaultDclDml = "T";
         this.exportOptionalDeletionTracking = "F";
         angular.element("#interfaceSelectOutputModal").modal("show");
+    }
+
+    deltekWebServiceConfig() {
+        this.deltekWebServiceConfigObject = {
+            "WebServiceURL":              '',
+            "WSTokenUsername":            '',
+            "WSTokenPassword":            '',
+            "DeltekSystem":               '',
+            "DefaultPIDForAutoRI":        '',
+            "outboundAgents":             [],
+            "optionKey":                  'TQAToDeltekOptions.Data',
+            "configEdited":               false,
+            "handleConfigurationChanged": () => {
+                this.deltekWebServiceConfigObject.configEdited = true;
+            },
+            "cancelChanges": () => {
+                this.deltekWebServiceConfigObject.configEdited = false;
+                this.generateDeltekWebServiceConfiguration();
+            }
+        };
+        this.getDeltekAgents()
+            .then(() => {
+                this.generateDeltekWebServiceConfiguration();
+            });
+        angular.element("#deltekWebServiceConfigModal").modal("show");
+    }
+
+    generateDeltekWebServiceConfiguration() {
+        if (this.deltekWebServiceConfigObject.outboundAgents.length) {
+            const options = this.deltekWebServiceConfigObject
+                .outboundAgents[0]
+                .interfaceOptions[this.deltekWebServiceConfigObject.optionKey];
+            this.deltekWebServiceConfigObject.WebServiceURL = options.WebServiceURL;
+            this.deltekWebServiceConfigObject.WSTokenUsername = options.WSTokenUsername;
+            this.deltekWebServiceConfigObject.WSTokenPassword = options.WSTokenPassword;
+            this.deltekWebServiceConfigObject.DeltekSystem = options.DeltekSystem;
+            this.deltekWebServiceConfigObject.DefaultPIDForAutoRI = options.DefaultPIDForAutoRI;
+        }
+    }
+
+    getDeltekAgents() {
+        let params = {
+            "serviceType":  'DELTEK',
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getAgentsInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element("#interfaceProfileWarningModal").modal("show");
+                } else {
+                    this.deltekWebServiceConfigObject.outboundAgents = data.agentInfoList ? data.agentInfoList : [];
+                    this.deltekWebServiceConfigObject.outboundAgents = this.deltekWebServiceConfigObject
+                        .outboundAgents
+                        .filter(agent => !!agent.interfaceOptions[this.deltekWebServiceConfigObject.optionKey]);
+                }
+            });
+    }
+
+    saveDeltekWebServiceConfiguration() {
+        let paramList = this.deltekWebServiceConfigObject.outboundAgents.map(agent => {
+            let agentOptionsString = agent.interfaceOptionsString;
+            let agentOptionsJson = JSON.parse(agentOptionsString);
+            let agentOption = {};
+            agentOption = agentOptionsJson[this.deltekWebServiceConfigObject.optionKey];
+            agentOption.WebServiceURL = this.deltekWebServiceConfigObject.WebServiceURL;
+            agentOption.WSTokenUsername = this.deltekWebServiceConfigObject.WSTokenUsername;
+            agentOption.WSTokenPassword = this.deltekWebServiceConfigObject.WSTokenPassword;
+            agentOption.DeltekSystem = this.deltekWebServiceConfigObject.DeltekSystem;
+            agentOption.DefaultPIDForAutoRI = this.deltekWebServiceConfigObject.DefaultPIDForAutoRI;
+
+            return {
+                "interfaceOptionsPk":     agent.interfaceOptionsPk,
+                "interfaceOptionsString": JSON.stringify(agentOptionsJson)
+            };
+        });
+
+        let keySet = new Set();
+        paramList = paramList.filter(agent => {
+            if (keySet.has(agent.interfaceOptionsPk)) {
+                return false;
+            } else {
+                keySet.add(agent.interfaceOptionsPk);
+                return true;
+            }
+        });
+
+        let params = {
+            "agentList":    paramList,
+            "businessUnit": this.userData.businessUnit,
+            "serviceType":  'DELTEK'
+        };
+        return this.dataService.updateHostOrganizationForAgents(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element("#interfaceProfileWarningModal").modal("show");
+                } else {
+                    this.deltekWebServiceConfigObject.outboundAgents = data.agentInfoList ? data.agentInfoList : [];
+                    this.deltekWebServiceConfigObject.outboundAgents = this.deltekWebServiceConfigObject
+                        .outboundAgents
+                        .filter(agent => !!agent.interfaceOptions[this.deltekWebServiceConfigObject.optionKey]);
+                    this.deltekWebServiceConfigObject.cancelChanges();
+                }
+            });
+    }
+
+    testDeltekWebServiceConfig() {
+        // TODO:
+        console.log(this.deltekWebServiceConfigObject);
     }
 }
 

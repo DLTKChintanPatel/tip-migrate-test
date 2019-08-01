@@ -79,9 +79,10 @@
     pivotgridconfig="vm.pivotGridConfig.gridConfig"
     pivotchartconfig="vm.pivotGridConfig.chartConfig"
     lang= "vm.vari[0]"
-    pagescope= "vm">
+    pagescope= "vm"
+    ng-if= "vm.findFormLoaded.pivotGrid">
 </tippivotgrid>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
-<tipcopymultincform lang='vm.vari[0]' pagescope='vm'></tipcopymultincform>
+<tipcopymultincform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.copyMultiNc"></tipcopymultincform>

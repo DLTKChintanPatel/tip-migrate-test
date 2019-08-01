@@ -1,4 +1,4 @@
-// LINT_TAG 260FD8D85BBE706DCC8372DD9F4CD3BC4AED510AB6A6F5E21D03DE31AE3CBB26
+// LINT_TAG BB5D245BF21A539DF766952AC28AC1A1CBB8DC03B268CC4AE37834E95BD42E3C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,11 +11,12 @@ import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
+import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
 import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, nonconformancedomain);
         this.domain = nonconformancedomain;
         this.nonconformanceservice = nonconformanceservice;
         this.dataService = dataService;
@@ -23,6 +24,7 @@ class NonconformanceController extends ComponentController {
         this.$compile = $compile;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -737,37 +739,40 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "businessUnit":  ncRecord.businessUnit,
-                "manufacturer":  ncRecord.manufacturer,
-                "ncContract":    ncRecord.ncContract,
-                "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode": ncRecord.ncFactoryCode,
-                "ncLn":          ncRecord.ncLn,
-                "ncLocation":    ncRecord.ncLocation,
-                "ncLotQty":      ncRecord.ncLotQty,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncPnRev":       ncRecord.ncPnRev,
-                "ncPo":          ncRecord.ncPo,
-                "ncProject":     ncRecord.ncProject,
-                "ncQtyNc":       ncRecord.ncQtyNc,
-                "ncRev":         ncRecord.ncRev,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "ncType":        ncRecord.ncType,
-                "ncTypeRev":     ncRecord.ncTypeRev,
-                "ncWhoResp":     ncRecord.ncWhoResp,
-                "operationCode": ncRecord.operationCode,
-                "stepOrder":     ncRecord.stepOrder,
-                "stepOrderSub":  ncRecord.stepOrderSub,
-                "workCenter":    ncRecord.workCenter,
-                "workOrder":     ncRecord.workOrder,
-                "ncsn":          ncRecord.ncsn,
-                "releaseNum":    ncRecord.releaseNum,
-                "siteCode":      ncRecord.siteCode,
-                "isNcViewOnly":  false
+                "businessUnit":   ncRecord.businessUnit,
+                "manufacturer":   ncRecord.manufacturer,
+                "ncContract":     ncRecord.ncContract,
+                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode":  ncRecord.ncFactoryCode,
+                "ncLn":           ncRecord.ncLn,
+                "ncLocation":     ncRecord.ncLocation,
+                "ncLotQty":       ncRecord.ncLotQty,
+                "ncNumber":       ncRecord.ncnumber,
+                "ncPartNumber":   ncRecord.ncPn,
+                "ncPnRev":        ncRecord.ncPnRev,
+                "ncPo":           ncRecord.ncPo,
+                "ncProject":      ncRecord.ncProject,
+                "ncQtyNc":        ncRecord.ncQtyNc,
+                "ncRev":          ncRecord.ncRev,
+                "ncStatus":       ncRecord.ncStatus,
+                "ncSummary":      ncRecord.ncSummary,
+                "ncSupplier":     ncRecord.ncSupplier,
+                "ncType":         ncRecord.ncType,
+                "ncTypeRev":      ncRecord.ncTypeRev,
+                "ncWhoResp":      ncRecord.ncWhoResp,
+                "operationCode":  ncRecord.operationCode,
+                "stepOrder":      ncRecord.stepOrder,
+                "stepOrderSub":   ncRecord.stepOrderSub,
+                "workCenter":     ncRecord.workCenter,
+                "workOrder":      ncRecord.workOrder,
+                "ncsn":           ncRecord.ncsn,
+                "releaseNum":     ncRecord.releaseNum,
+                "siteCode":       ncRecord.siteCode,
+                "ncCommodity":    ncRecord.ncCommodity,
+                "isNcViewOnly":   false,
+                "workCenterDesc": ncRecord.workCenterDesc,
+                "ncInspector":    ncRecord.ncInspector
             };
             let ncList = this.domain.getNcList();
             let index = ncList.indexOf(this.domain.getSelectedListRow());
@@ -784,37 +789,40 @@ class NonconformanceController extends ComponentController {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
             let row = {
-                "businessUnit":  ncRecord.businessUnit,
-                "manufacturer":  ncRecord.manufacturer,
-                "ncContract":    ncRecord.ncContract,
-                "ncDateClosed":  ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode": ncRecord.ncFactoryCode,
-                "ncLn":          ncRecord.ncLn,
-                "ncLocation":    ncRecord.ncLocation,
-                "ncLotQty":      ncRecord.ncLotQty,
-                "ncNumber":      ncRecord.ncnumber,
-                "ncPartNumber":  ncRecord.ncPn,
-                "ncPnRev":       ncRecord.ncPnRev,
-                "ncPo":          ncRecord.ncPo,
-                "ncProject":     ncRecord.ncProject,
-                "ncQtyNc":       ncRecord.ncQtyNc,
-                "ncRev":         ncRecord.ncRev,
-                "ncStatus":      ncRecord.ncStatus,
-                "ncSummary":     ncRecord.ncSummary,
-                "ncSupplier":    ncRecord.ncSupplier,
-                "ncType":        ncRecord.ncType,
-                "ncTypeRev":     ncRecord.ncTypeRev,
-                "ncWhoResp":     ncRecord.ncWhoResp,
-                "operationCode": ncRecord.operationCode,
-                "stepOrder":     ncRecord.stepOrder,
-                "stepOrderSub":  ncRecord.stepOrderSub,
-                "workCenter":    ncRecord.workCenter,
-                "workOrder":     ncRecord.workOrder,
-                "ncsn":          ncRecord.ncsn,
-                "releaseNum":    ncRecord.releaseNum,
-                "siteCode":      ncRecord.siteCode,
-                "isNcViewOnly":  false
+                "businessUnit":   ncRecord.businessUnit,
+                "manufacturer":   ncRecord.manufacturer,
+                "ncContract":     ncRecord.ncContract,
+                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncFactoryCode":  ncRecord.ncFactoryCode,
+                "ncLn":           ncRecord.ncLn,
+                "ncLocation":     ncRecord.ncLocation,
+                "ncLotQty":       ncRecord.ncLotQty,
+                "ncNumber":       ncRecord.ncnumber,
+                "ncPartNumber":   ncRecord.ncPn,
+                "ncPnRev":        ncRecord.ncPnRev,
+                "ncPo":           ncRecord.ncPo,
+                "ncProject":      ncRecord.ncProject,
+                "ncQtyNc":        ncRecord.ncQtyNc,
+                "ncRev":          ncRecord.ncRev,
+                "ncStatus":       ncRecord.ncStatus,
+                "ncSummary":      ncRecord.ncSummary,
+                "ncSupplier":     ncRecord.ncSupplier,
+                "ncType":         ncRecord.ncType,
+                "ncTypeRev":      ncRecord.ncTypeRev,
+                "ncWhoResp":      ncRecord.ncWhoResp,
+                "operationCode":  ncRecord.operationCode,
+                "stepOrder":      ncRecord.stepOrder,
+                "stepOrderSub":   ncRecord.stepOrderSub,
+                "workCenter":     ncRecord.workCenter,
+                "workOrder":      ncRecord.workOrder,
+                "ncsn":           ncRecord.ncsn,
+                "releaseNum":     ncRecord.releaseNum,
+                "siteCode":       ncRecord.siteCode,
+                "ncCommodity":    ncRecord.ncCommodity,
+                "isNcViewOnly":   false,
+                "workCenterDesc": ncRecord.workCenterDesc,
+                "ncInspector":    ncRecord.ncInspector
             };
             let ncList = this.domain.getNcList();
             ncList.push(row);
@@ -941,6 +949,24 @@ class NonconformanceController extends ComponentController {
         } else {
             pagePath = 'app.shopfloorexecution.sfenonconformance.sfe' + pageName;
         }
+        //If menu item access is 'N' for goingTo state then keep the user in same screen
+        if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCauseCorrect349) || this.userData.menuAccessMap.NCtsCauseCorrect349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsDisposition349) || this.userData.menuAccessMap.NCtsDisposition349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsApprovals349) || this.userData.menuAccessMap.NCtsApprovals349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && (this.objectIsEmpty(this.userData.menuAccessMap.NCtsClosure349) || this.userData.menuAccessMap.NCtsClosure349 == 'N')) {
+            this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
+            return;
+        }
+        //If menu item access is not 'N' then take user to next screen
         if (reloadPage) {
             this.$state.go(pagePath, params, { "reload": pagePath });
         } else {
@@ -967,8 +993,11 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.ncType, this, "NC");
+                }, 0);
             }
         }
     }
@@ -2174,27 +2203,39 @@ class NonconformanceController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     openLoginIdFindForm(rowIndex) {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
-            this.loginIdRowIndex = rowIndex;
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+            this.findFormLoaded.loginId = true;
+            setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                this.loginIdRowIndex = rowIndex;
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this);
+            }, 0);
         }
     }
 
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "NC"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {
+                "appliesTo": "NC"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {
@@ -2429,13 +2470,17 @@ class NonconformanceController extends ComponentController {
                                     if (validationOnly) {
                                         customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     } else {
+                                        this.customElementMemoUpdating = true;
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                             customElementData[dataFromDb[i].elementId] = data.text;
                                             this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
+                                            this.customElementMemoUpdating = true;
                                         });
+                                        this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }
                                 } else {
                                     customElementData[dataFromDb[i].elementId] = "";
+                                    this.lookUpUIElementById[key].memoTextOriginal = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp && this.lookUpUIElementById[key].attachmentSettings) {
                                     if ( !validationOnly ) {
@@ -2628,7 +2673,7 @@ class NonconformanceController extends ComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
+                            if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal && !this.customElementMemoUpdating && (!this.lookUpUIElementById[key].textMtsn || 'memoTextOriginal' in this.lookUpUIElementById[key])) {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
@@ -2788,7 +2833,10 @@ class NonconformanceController extends ComponentController {
             params.allowLetterSelect = false;
             params.defaultLine = this.domain.ncData.nclines[0];
         }
-        openLinkedCaCreationPrompt( this, params);
+        this.findFormLoaded.linkedCaCreation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openLinkedCaCreationPrompt( this, params);
+        }, 0);
     }
 
     allowCopyToClipboard() {
@@ -3076,6 +3124,167 @@ class NonconformanceController extends ComponentController {
 
     splitNcLetter(request) {
         return this.dataService.splitNcLetter( request ).then( result => result.data );
+    }
+
+    saveNcData(rec) {
+        this.ncRecord = rec;
+        if (this.ncRecord.ncPo) {
+            this.ncRecord.ncPo = (this.ncRecord.ncPo).toUpperCase();
+        }
+        this.ncRecord.businessUnit = this.ncRecord.businessUnit ? this.ncRecord.businessUnit : this.userData.businessUnit;
+        this.ncRecord.ncType = this.ncRecord.ncType ? this.ncRecord.ncType : this.domain.getNcType().typeCode;
+        this.ncRecord.ncTypeRev = this.ncRecord.ncTypeRev ? this.ncRecord.ncTypeRev : this.domain.getNcType().typeRev;
+
+        let ncRecordParams = {};
+        ncRecordParams.nonconformance = angular.copy(this.ncRecord);
+        if (ncRecordParams.nonconformance.ncDateCreat) {
+            ncRecordParams.nonconformance.ncDateCreat = this.dateToFrmtDateDetailed(ncRecordParams.nonconformance.ncDateCreat);
+        } else {
+            ncRecordParams.nonconformance.ncDateCreat = $('#ncDateCreat').val() ? $('#ncDateCreat').val() : null;
+        }
+        if (ncRecordParams.nonconformance.dueDate) {
+            ncRecordParams.nonconformance.dueDate = this.dateToFrmtDate(ncRecordParams.nonconformance.dueDate);
+        } else {
+            ncRecordParams.nonconformance.dueDate = $('#dueDate').val() ? $('#dueDate').val() : null;
+        }
+
+        ncRecordParams.loginId = this.userData.loginId;
+        ncRecordParams.businessUnit = this.userData.businessUnit;
+        ncRecordParams.isNcCreating = this.domain.isNcCreating;
+        ncRecordParams.isNcUpdating = this.domain.isNcUpdating;
+        ncRecordParams.isNcHoldOrRelUpdating = this.domain.isNcHoldOrRelUpdating;
+        ncRecordParams.isNcTypeModified = this.domain.ncTypeModified;
+        ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
+
+        //ncRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+        ncRecordParams.serialMaster = this.serialMasterList;
+
+        this.dataService.saveNcIdentification(ncRecordParams)
+            .then(data => {
+                data = data.data;
+                $log.info('saveNcDataToDb Received: ', data);
+                let message = data.message;
+                if (message) {
+                    this.handleValidationErrors(message);
+                } else {
+                    this.domain.isNcUpdating = false;
+                }
+            });
+    }
+
+    workFlowActive() {
+        if (this.domain.ncType && this.domain.ncType.enableNcHold && this.domain.ncData && this.domain.ncData.ncStatus) {
+            this.isWorkflowEnabled = (this.domain.ncType.enableNcHold == "T" || this.domain.ncType.activateOutboundWorkflow == "T") ? true : false;
+        } else {
+            this.isWorkflowEnabled = false;
+        }
+        if (this.domain.ncData && this.domain.ncData.ncStatus) {
+            this.isWorkflowReadOnly = !(this.isWorkflowEnabled && this.domain.ncData.ncStatus == "WD" && this.domain.userHasEditAccess);
+        } else {
+            this.isWorkflowReadOnly = true;
+        }
+        return this.isWorkflowEnabled;
+    }
+
+    openWorkflowModal() {
+        this.currentWorkflow = {};
+        this.ncRecord = this.domain.getNcData().ncRecord;
+        if (this.ncRecord.ncsn) {
+            this.focusId = "";
+            //set temp values for NC data for binding
+            this.currentWorkflow.operationCode = this.ncRecord.operationCode;
+            this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
+            this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
+            this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
+            this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
+            this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
+            this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
+            this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
+            this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
+            angular.element('#workflowModal').modal('show');
+        }
+    }
+
+    cancelWorkflow() {
+        angular.element('#workflowModal').modal('hide');
+    }
+
+    workflowWarningClickOk() {
+        angular.element('#workflowModal').modal('show');
+    }
+
+    saveWorkflow() {
+        let params = {
+            "businessUnit":        this.ncRecord.businessUnit,
+            "workOrder":           this.ncRecord.workOrder,
+            "holdOperationCode":   this.currentWorkflow.holdOperationCode,
+            "holdStepOrder":       this.currentWorkflow.holdStepOrder,
+            "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
+            "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
+            "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
+            "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
+        };
+
+        this.dataService.validateNcWorkFlow(params).then(data => {
+            if (data.data.message) {
+                this.focusId = data.data.message;
+                let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
+                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
+                angular.element('#workflowModal').modal('hide');
+                angular.element('#workflowWarningMess').modal('show');
+            } else {
+                angular.element('#workflowModal').modal('hide');
+                if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
+                    this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
+                    this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
+                    this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
+                    this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
+                    this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
+                    this.ncRecord.operationCode = this.currentWorkflow.operationCode;
+                    this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
+                    this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
+                    this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
+                    this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
+                    this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
+                    this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
+                    this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
+                    this.domain.isNcUpdating = true;
+                    this.saveNcData(this.ncRecord);
+                }
+            }
+        });
+    }
+
+    stepOrderFindHold() {
+        this.workFlowStepFind = "hold";
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        }, 0);
+    }
+
+    stepOrderFindRework() {
+        this.workFlowStepFind = "rework";
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        }, 0);
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow) {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            if (this.workFlowStepFind == "hold") {
+                this.currentWorkflow.holdStepOrder = selectedRow[0].stepOrder;
+                this.currentWorkflow.holdOperationCode = selectedRow[0].operationCode;
+                this.currentWorkflow.holdStepOrderSub = selectedRow[0].stepOrderSub;
+            } else if (this.workFlowStepFind == "rework") {
+                this.currentWorkflow.reworkStepOrder = selectedRow[0].stepOrder;
+                this.currentWorkflow.reworkOperationCode = selectedRow[0].operationCode;
+                this.currentWorkflow.reworkStepOrderSub = selectedRow[0].stepOrderSub;
+            }
+            this.workFlowStepFind = "";
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG AA673089DCC4AF8B100E68320C61CD5217620ACA7980EE6B70EB6144A610716B
+// LINT_TAG CC1E62B8DBFB7E302236B74A511207248A422945A70B97C113DACB7ACD746F5D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -15,6 +15,7 @@ class RiPriorityByPartNumberController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.findFormLoaded = {};
         console.log("RiPriorityByPartNumber:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
@@ -42,7 +43,7 @@ class RiPriorityByPartNumberController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmRiPriorityPart23 && this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType == 'E' && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
+        if (this.userData.menuAccessMap.RIfrmRiPriorityPart23 && this.userData.menuAccessMap.RIfrmRiPriorityPart23.accessType == 'E' && this.userData.menuAccessMap.RIfrmRiPriorityProject23.accessType == 'E' && (this.domain.newRecord || (this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit))) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -87,7 +88,7 @@ class RiPriorityByPartNumberController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -95,8 +96,8 @@ class RiPriorityByPartNumberController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "riPrioritySn": this.domain.currentSelectedRecord.riPrioritySn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.riPriorityByPartNumberService.deleteRiPriority(params).then(data => {
@@ -111,7 +112,7 @@ class RiPriorityByPartNumberController extends ComponentController {
 
     removeFromGrid() {
         this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord, this.domain.currentSelectedRecord));
         if (this.domain.originalGridDataResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
@@ -162,7 +163,6 @@ class RiPriorityByPartNumberController extends ComponentController {
         delete newItem.editByName;
         return newItem;
     }
-
 }
 
 export default RiPriorityByPartNumberController;

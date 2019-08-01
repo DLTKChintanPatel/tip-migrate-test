@@ -1,4 +1,4 @@
-// LINT_TAG B41F97E5672BF9871552478F0B1A6D55EF9984C8520053DB636DF16561C9C785
+// LINT_TAG 88A7D23C529E2C5DCBFCFA614E32E9703BFF6C2F7ACBBE76162A0D828D393285
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -14,6 +14,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
         this.auditObjectiveCommentsListService = auditObjectiveCommentsListService;
 
         this.aocListGridConfig = this.getGridConfig();
+        this.domain.aocListGridData = this.domain.aocListGridData || [];
 
         this.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.aocListGridData,
@@ -124,7 +125,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.aocListGridData = data.objectiveComments;
+                self.domain.aocListGridData = data.objectiveComments || [];
                 if (self.domain.aocListGridData && self.domain.aocListGridData.length) {
                     self.domain.currentRecordIndex = 0;
                     self.domain.setCurrentAOC(self.domain.aocListGridData[self.domain.currentRecordIndex]);
@@ -132,6 +133,10 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
                     self.domain.currentRecordIndex = -1;
                     self.domain.clearCurrent();
                 }
+                this.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.aocListGridData,
+                    "paginate": false
+                });
                 if (data.maxExceeded) {
                     let warningMessage = self.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);

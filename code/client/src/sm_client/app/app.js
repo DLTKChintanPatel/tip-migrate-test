@@ -1,4 +1,4 @@
-// LINT_TAG 1ADAD29BB51FD2A6FFBCFEF5ECC7205375D6449BC6BBCB5258ECA36B3E78783F
+// LINT_TAG CDC23B373020E472B52F6288ACA1CDC42A59D27CB291B231AE56E1DF3E11488A
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -61,6 +61,9 @@ let appModule = angular.module( 'app', [
                         }
                         var userObj = dataService.getUserFromServerWhenChangeBusinessUnit(userLoginReq).then( data => {
                             console.log( "User Data: ", data.data );
+
+                            window.localStorage.setItem('loginId', data.data.loginId);
+
                             let myuser = userService.validateUser( data.data );
                             console.log( "User Data let: ", myuser );
                             return myuser;

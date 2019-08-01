@@ -1,4 +1,4 @@
-// LINT_TAG AF99B5F28D8F2802F6265136947CED5CECCCEFCA25031BB3DFA7C68B35B584D
+// LINT_TAG 6151F683E806EBB6FE1B4BA65024EAEAD32C5A5D0867344E816816AB9EB7FDC4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,19 +10,19 @@ import 'angular-ui-sortable';
 import template from './assetStatusFindForm.html!text';
 import controller from './assetStatusFindForm.controller';
 
-let assetStatusFindFormComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {
-            lang: '=',
-            fieldname: '=',
-			pagescope: '='
-		},
-		bindToController: true
-	};
+let assetStatusFindFormComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":     'E',
+        "controllerAs": 'vm',
+        "scope":        {
+            "lang":      '=',
+            "fieldname": '=',
+            "pagescope": '='
+        },
+        "bindToController": true
+    };
 };
 
 export default assetStatusFindFormComponent;

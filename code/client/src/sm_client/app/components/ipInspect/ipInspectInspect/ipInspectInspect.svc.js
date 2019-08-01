@@ -1,4 +1,4 @@
-// LINT_TAG 698805DF794C968297877A7180B4646E444C3E32C9696F59D14E69336704CC9F
+// LINT_TAG F2FAB336B279AB316213117F6B123DD0CB79C2AAFD2B024603AD3B1370228E91
 'use strict';
 import $log from 'hlog';
 
@@ -551,6 +551,14 @@ class ipInspectInspectService {
 
     findCommonCriteriaIpList ( params ) {
         return this.dataService.findCommonCriteriaIpList( params ).then( result => result.data );
+    }
+
+    getCustomDataCalcRunTimeData(params) {
+        return this.dataService.getCustomDataCalcRunTimeData( params ).then(result => result.data);
+    }
+
+    saveIpNumCustomDataCalcHist(params) {
+        return this.dataService.saveIpNumCustomDataCalcHist(params).then(result => result.data);
     }
 
     static factory ( dataService, $q ) {

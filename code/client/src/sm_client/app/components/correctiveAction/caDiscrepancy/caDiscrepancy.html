@@ -201,12 +201,10 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
-<!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform> -->
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
-<!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>

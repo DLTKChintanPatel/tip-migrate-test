@@ -1,4 +1,4 @@
-// LINT_TAG 7ED317656B478C4221B218E14E322A1CAA573D912E618627550B2D720CF7FFCF
+// LINT_TAG 28D0285AC350C225D9C43B12D6EBEC9FA53813A6F1AAC68BDFF4AF13C0329400
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,7 +16,7 @@ import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/l
 
 class ComplaintHandlingController extends ComponentController {
     constructor ( name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, complainthandlingdomain );
         this.domain = complainthandlingdomain;
         this.complainthandlingservice = complainthandlingservice;
         this.dataService = dataService;

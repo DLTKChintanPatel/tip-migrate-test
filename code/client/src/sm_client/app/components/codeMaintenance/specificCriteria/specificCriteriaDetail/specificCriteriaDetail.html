@@ -327,6 +327,11 @@
                             <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
                         </label>                   
                     </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label ng-attr-title="{{vm.vari[0].CUSTOM }}" >
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="C"> {{ vm.vari[0].CUSTOM }}
+                        </label>                   
+                    </div>
                 </div>        
             </div>
         </div>
@@ -341,6 +346,13 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
                         <input type="number" ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.addDataSegment()">
+                            {{vm.vari[0].CUSTOM}}
+                        </button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -877,4 +889,6 @@
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
 <tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
 <tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
 

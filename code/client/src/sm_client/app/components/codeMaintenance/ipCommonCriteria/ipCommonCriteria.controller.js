@@ -1,4 +1,4 @@
-// LINT_TAG 6BBBD5B2FCAD7EF3420AE8108B5459D3AC6F1737246676BE626EA999323FA5B8
+// LINT_TAG 9071EDB3E4F0B8270DA23B056A013528062DCE2342F34B83A89F62FAA2F7EF7D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -256,7 +256,7 @@ class IpCommonCriteriaController extends ComponentController {
                 // }
             }
             this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
+            return this.saveDataToDb();
         }
     }
 
@@ -280,8 +280,9 @@ class IpCommonCriteriaController extends ComponentController {
             "userAcceptedWarnings": this.domain.userAcceptedWarnings,
             "requiredToolsList":    this.domain.modifiedCritRecord.requiredToolsList
         };
-        this.ipCommonCriteriaService.saveIpCommonCriteria( params ).then( data =>{
+        return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
+            let isSuccess = false;
             if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                     this.warningMessage = this.vari[0][data.message];
@@ -295,6 +296,7 @@ class IpCommonCriteriaController extends ComponentController {
                 }
             } else {
                 // this.domain.modifiedCritRecord = null;
+                isSuccess = true;
                 if ( params.isUpdating ) {
                     let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                     if ( index != -1 ) {
@@ -308,6 +310,7 @@ class IpCommonCriteriaController extends ComponentController {
                 }
                 this.setRecord( data.critRecord, this.Scope );
             }
+            return isSuccess;
         } );
     }
 

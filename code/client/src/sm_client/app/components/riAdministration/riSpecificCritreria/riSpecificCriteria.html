@@ -10,7 +10,11 @@
             for (i = 0; i < tabcontent.length; i++) {
                 tabcontent[i].style.display = "none";
             }
-            tablinks = document.getElementsByClassName("tablinks");
+            if(tablinksClass) {
+                tablinks = document.getElementsByClassName(tablinksClass);
+            } else {
+                tablinks = document.getElementsByClassName("tablinks");
+            }
             for (i = 0; i < tablinks.length; i++) {
                 tablinks[i].className = tablinks[i].className.replace(" active", "");
                 tablinks[i].className = tablinks[i].className.replace("active", "");
@@ -86,7 +90,7 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PO_LINE_NUMBER}}</label>
-            <input id="poLine" type="number" ng-model="vm.domain.headerData.poLine" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true">
+            <input id="poLine" type="number" ng-model="vm.domain.headerData.poLine" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" >
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].CUSTOMER}}</label>

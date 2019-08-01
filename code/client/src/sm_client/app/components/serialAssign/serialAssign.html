@@ -1,3 +1,42 @@
+<script>
+        function openTabSpecific(evt, idName, specificTab, tablinksClass) {
+            console.log(evt, idName);
+            var i, tabcontent, tablinks;
+            if(specificTab) {
+                tabcontent = document.getElementsByClassName(specificTab);
+            } else {
+                tabcontent = document.getElementsByClassName("tabcontent");
+            }
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            if(tablinksClass) {
+                tablinks = document.getElementsByClassName(tablinksClass);
+            } else {
+                tablinks = document.getElementsByClassName("tablinks");
+            }
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+                tablinks[i].className = tablinks[i].className.replace("active", "");
+                tablinks[i].style.height = "";
+            }
+            document.getElementById(idName).style.display = "block";
+    
+            // if(!evt.currentTarget){
+            $("#" + idName + "Tab").css("height", "40px");
+            $("#" + idName + "Tab").addClass("active");
+            // }
+            // else{
+            evt.target.style.height = "40px";
+            evt.currentTarget.className += " active";
+            // }
+
+
+             
+        }
+    
+    </script>
+    
 <div class="active" style="padding: 10px">
     <div class="row white-bk">
         <div id="sfeSnAssignParentId">
@@ -31,23 +70,24 @@
     </div>
     <div class="row white-bk">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="serialAssignTab" role="presentation" class="tablinks active" onclick="openTab(event, 'serialAssign')">
+            <li id="serialAssignTab" role="presentation" class="tablinks-serialassign active" onclick="openTab(event, 'serialAssign', 'tabcontent-serialassign', 'tablinks-serialassign')">
                 <a id="snAssign" ng-attr-title="{{vm.vari[0].ASSIGNMENT}}" class="inner_tab wrap-lablel " aria-controls="">
                     {{vm.vari[0].ASSIGNMENT}}
                 </a>
             </li>
-            <li id="serialReassignTab" role="presentation" class="tablinks" onclick="openTab(event, 'serialReassign')"  ng-if="vm.userCanEdit">
+            <li id="serialReassignTab" role="presentation" class="tablinks-serialassign" onclick="openTab(event, 'serialReassign', 'tabcontent-serialassign', 'tablinks-serialassign')"  ng-if="vm.userCanEdit">
                 <a id="snReassign" ng-attr-title="{{vm.vari[0].REASSIGN}}" class="inner_tab wrap-lablel " aria-controls="">
                     {{vm.vari[0].REASSIGN}}
                 </a>
             </li>
         </ul>
-        <div id="serialAssign" class="tabcontent white-bk" style="display: block;">
+        <div id="serialAssign" class="tabcontent-serialassign white-bk" style="display: block;">
             <div class="row">
                 <span>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canUnAssign" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canAutoAssign" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canManualAssign" ng-attr-title="{{vm.vari[0].MANUAL_ASSIGN}}" ng-click="vm.openManualAssign('assign')" >{{vm.vari[0].MANUAL_ASSIGN }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canAutoCustAssign" ng-if="vm.seeAutoCustAssign" ng-attr-title="{{vm.vari[0].AUTO_ASSIGN_CUST}}" ng-click="vm.autoCustGen()" >{{vm.vari[0].AUTO_ASSIGN_CUST }}</button>
                     <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.viewOnly || !vm.canCreateConfig" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfigManual()" >{{vm.vari[0].CREATECONFIG }}</button>
                     <!-- <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.viewOnly" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button> -->
                     <!-- DDD 4/16/2019: commenting print label since there is no code and release is tomorrow -->
@@ -68,7 +108,7 @@
             </div>
         </div>
 
-        <div id="serialReassign" class="tabcontent white-bk" style="display: block;">
+        <div id="serialReassign" class="tabcontent-serialassign white-bk" style="display: block;">
             <div class="row white-bk">
                 <span>
                     <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
@@ -224,7 +264,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.createTCConfig()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.retrievePartRev()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
             </div>
         </div>
     </div>

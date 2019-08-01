@@ -1,8 +1,10 @@
-// LINT_TAG 715E388E08BE63C1CF7704EE5AAA51A8AC5A2A088C4505238BC596BE0F848C91
+// LINT_TAG 92C8003484F7A70DC578C172A6B9A1CD097CCC6C93CEDEFAEA95F5C994C09D29
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
-import { openSupplierFindForm } from '../common/supplierFindForm/supplierFindForm.controller'
+import { openSupplierFindForm } from '../common/supplierFindForm/supplierFindForm.controller';
+import { openCommodityFindForm } from '../common/commodityFindForm/commodityFindForm.controller';
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 
 class ProcessMonthlyResultsController extends ComponentController {
     constructor(name, dataService, processmonthlyresultsdomain, processmonthlyresultsservice, $state, $stateParams, $q, $scope, $timeout) {
@@ -37,12 +39,12 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
         let self = this;
-        
-        if (!this.vari){
+
+        if (!this.vari) {
             this.initLanguage($timeout);
         }
         this.userData = this.dataService.getUser().getUserData();
-        if(this.userData.restrictSupplier && name === 'processmonthlyresults') {
+        if (this.userData.restrictSupplier && name === 'processmonthlyresults') {
             this.supplier = this.userData.restrictSupplier;
             this.findSupplier();
         }
@@ -64,15 +66,14 @@ class ProcessMonthlyResultsController extends ComponentController {
             }
         });
 
-
         this.setToFromDates();
     }
 
     dateChange() {
         //TODO do some future data validation
         //if (this.validateRequestData()) {
-            this.setToFromDates();
-       // }
+        this.setToFromDates();
+        // }
     }
     setToFromDates() {
         this.fromDate = new Date(this.ratingYear, this.ratingMonth, 1);
@@ -101,28 +102,28 @@ class ProcessMonthlyResultsController extends ComponentController {
             this.toDate = tmpMonth.toString() + "/1/" + tmpYear.toString();
             let userData = this.dataService.getUser().getUserData();
             let params = {};
-            if(paramasFromRatingHistoryTab){
+            if (paramasFromRatingHistoryTab) {
                 params = paramasFromRatingHistoryTab;
                 params.processType = "UI";
                 params.debugMode = false;
-            }else{
+            } else {
                 params = {
-                    businessUnit: userData.businessUnit,
-                    ratingBySupplier: this.resultType == "bySupplier",
-                    ratingByPartNumber: this.resultType == "byPartNumber",
-                    ratingByCommodityCode: this.resultType == "byCommodityCode",
-                    supplier: this.supplier,
-                    siteCode: this.siteCode,
-                    partNumber: this.partNumber,
-                    commodityCode: this.commodityCode,
-                    printGroup: this.distributionGroup,
-                    ratingMonth: this.ratingMonth,
-                    ratingYear: this.ratingYear,
-                    fromDate: this.fromDate,
-                    toDate: this.toDate,
-                    processType: "UI",
-                    debugMode: false//boolean
-                }
+                    "businessUnit":          userData.businessUnit,
+                    "ratingBySupplier":      this.resultType == "bySupplier",
+                    "ratingByPartNumber":    this.resultType == "byPartNumber",
+                    "ratingByCommodityCode": this.resultType == "byCommodityCode",
+                    "supplier":              this.supplier,
+                    "siteCode":              this.siteCode,
+                    "partNumber":            this.partNumber,
+                    "commodityCode":         this.commodityCode,
+                    "printGroup":            this.distributionGroup,
+                    "ratingMonth":           this.ratingMonth,
+                    "ratingYear":            this.ratingYear,
+                    "fromDate":              this.fromDate,
+                    "toDate":                this.toDate,
+                    "processType":           "UI",
+                    "debugMode":             false//boolean
+                };
             }
 
             this.dataService.getProcessMonthlyResultsData(params)
@@ -136,7 +137,7 @@ class ProcessMonthlyResultsController extends ComponentController {
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.domain.receivingDeliveryGridData = data.riDeliveries;
-                        this.domain.riDelivery = data.spRatingResult.riDelivery
+                        this.domain.riDelivery = data.spRatingResult.riDelivery;
                         this.domain.riDelivery.activeAbbr = data.spRatingResult.riDelivery.activity[0];
                         this.domain.receivingQualityData = data.riQualities;
                         this.domain.riQuality = data.spRatingResult.riQuality;
@@ -151,12 +152,12 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.caRate = data.spRatingResult.caRate;
                         this.domain.ncLineRecordsData = data.ncLineRecords;
                         this.domain.ncRate = data.spRatingResult.ncRate;
-                        this.domain.ncRate.activeAbbr = data.spRatingResult.ncRate.activity = 'NC' ? 'A' : data.spRatingResult.ncRate.activity[0];
+                        this.domain.ncRate.activeAbbr = data.spRatingResult.ncRate.activity == 'NC' ? 'A' : data.spRatingResult.ncRate.activity[0];
                         this.domain.supplierQualitativeRecords = data.supplierQualitativeRecords;
                         // qicScore comes from Server
                         // for(var i=0; i < this.domain.supplierQualitativeRecords.length; i++ ){
-                            // this.domain.supplierQualitativeRecords[i].qicScore = ((100 * this.domain.supplierQualitativeRecords[i].qicWeight) / this.domain.supplierQualitativeRecords[i].qicRank);
-//                            this.domain.supplierQualitativeRecords[i].qicScore = ((this.domain.supplierQualitativeRecords[i].qicWeight * this.domain.supplierQualitativeRecords[i].qicRank)/100);
+                        // this.domain.supplierQualitativeRecords[i].qicScore = ((100 * this.domain.supplierQualitativeRecords[i].qicWeight) / this.domain.supplierQualitativeRecords[i].qicRank);
+                        //                            this.domain.supplierQualitativeRecords[i].qicScore = ((this.domain.supplierQualitativeRecords[i].qicWeight * this.domain.supplierQualitativeRecords[i].qicRank)/100);
                         // }
                         this.domain.qualitativeRate = data.spRatingResult.qualitativeRate;
                         this.domain.settings = data.spRatingResult.spSettings;
@@ -169,20 +170,19 @@ class ProcessMonthlyResultsController extends ComponentController {
                         this.domain.month6Matrix.summary = data.spRatingResult.blendMonth6Summary;
                         this.domain.month12Matrix = data.spRatingResult.blendMonth12Matrix;
                         this.domain.month12Matrix.summary = data.spRatingResult.blendMonth12Summary;
-                        
+
                         if (params.supplier == "%") {
                             this.warningMessage = this.vari[0].CALC_MASS_SUPPLIER_PERFORM;
                             angular.element('#warnCalcMassSupplierPerform').modal('show');
                         }
                     }
-
                 });
         }
     }
 
     validateRequestData(fromRatingHistory) {
         let isValid = true;
-        if(fromRatingHistory){
+        if (fromRatingHistory) {
             return isValid;
         }
         if (!this.yearValidation()) {
@@ -286,29 +286,51 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.$state.go('app.processmonthlyresults.receivingdelivery', params);
     }
 
-    openAmSupplierFindForm(){
+    openAmSupplierFindForm() {
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this);
     }
 
-    supplierFindFormGridClickOK(supplierRowData){
-        this.supplier = supplierRowData.supplierNumber
+    supplierFindFormGridClickOK(supplierRowData) {
+        this.supplier = supplierRowData.supplierNumber;
         this.findSupplier();
     }
 
-    validateSupplierAndGetSiteCodes(){
+    validateSupplierAndGetSiteCodes() {
         $log.info("validateSupplierAndGetSiteCodes");
     }
-
 
     applyMenuItemAccess(childScope) {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if (!this.userData.menuAccessMap.SRfrmCalcRating3) {
             this.warningMessage = "Not authorized";
-            this.$state.go('error', { data: this.warningMessage });
+            this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmCalcRating3.accessType == "V") {
             childScope.isRecordViewOnly = true;
+        }
+    }
+
+    openPartNumberFindForm() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (rowData && rowData[0] && rowData[0].partNumber) {
+            this.partNumber = rowData[0].partNumber;
+        }
+    }
+
+    openCommodityCodeFindForm() {
+        angular.element('#commodityQuery').modal('show');
+        openCommodityFindForm(this);
+    }
+
+    commodityFindFormGridClickOK(selectedRow) {
+        angular.element('#commodityQuery').modal('hide');
+        if (selectedRow && selectedRow[0].commRefNum) {
+            this.commodityCode = selectedRow[0].commRefNum;
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7BCA4153740BB75897850145298556E4940CC40C97A6278309DA9A8B99074CB6
+// LINT_TAG CE0EF89A53336907C873E7EA9DAF9C83B8FDAF363DF9D63CE7435C531B09CEEB
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -96,7 +96,7 @@ class CaActionHistoryController extends CorrectiveActionController {
                 }
             } );
         } else {
-            log.info("loadData no row");
+            //log.info("loadData no row");
             this.caActionHistoryData = [];
         }
     }
@@ -150,7 +150,10 @@ class CaActionHistoryController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.afterResp, this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.afterResp, this.vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -160,9 +163,38 @@ class CaActionHistoryController extends CorrectiveActionController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
+    }
+
+    cleanup ( eventType ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                // this.saveData();
+                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {
+                    super.unlockCa( this.domain.selectedListRow.casn );
+                    this.domain.setCaReturnState(null);
+                }
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if ( this.domain.selectedListRow && this.domain.selectedListRow.casn > 0 ) {
+                    super.unlockCa(this.domain.selectedListRow.casn, true);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1B2B1D5FFCCDA9CAEBD385558B661EFA0B902B9A59F3F8762120F75F464EFE16
+// LINT_TAG 2D9C1AF8F1DCB08CDBAF720A1ACD465C9824251F0F42C29ABEB3032115B7ACC1
 'use strict';
 
 class DataSegmentService {
@@ -32,7 +32,8 @@ class DataSegmentService {
             { "id": 'sectionHeader', "name": lang.SECTION_HEADER },
             { "id": 'radiogroup', "name": lang.RADIO_SELECT },
             { "id": 'timeLapseEvent', "name": lang.TIME_LAPSE_EVENT },
-            { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY }
+            { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY },
+            { "id": 'customDataCalculation', "name": lang.CUSTOM_DATA_CALCULATION }
         ];
         return elementTypes;
     }

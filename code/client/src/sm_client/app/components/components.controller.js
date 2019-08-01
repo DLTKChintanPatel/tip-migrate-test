@@ -1,4 +1,4 @@
-// LINT_TAG A9D3546BB06B631101CD4BCC575660FDCE69BC1AD7134ED6E7B7E90280FEE3BB
+// LINT_TAG 7C9A794B2FB9A7CFE6010C14980CCE57BF5FD0F765C65B9D354E82755D6A8686
 /**
  * Base controller class
  */
@@ -14,7 +14,7 @@ import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 class ComponentController {
-    constructor(name, dataService, $state, $q, $scope) {
+    constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
         MYSCOPE.set(this, $scope);
         this.result = {};
@@ -35,6 +35,16 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        //Added to clear domain on business Unit change
+        if (domain) {
+            this.userData = dataService.getUser().getUserData();
+            if (this.userData) {
+                if (!domain.businessUnit || (domain.businessUnit && domain.businessUnit != this.userData.businessUnit)) {
+                    domain.businessUnit = this.userData.businessUnit;
+                    domain.constructor();
+                }
+            }
+        }
 
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
@@ -42,6 +52,7 @@ class ComponentController {
             $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
+            self.buChanged = true;
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
@@ -529,7 +540,19 @@ class ComponentController {
     }
 
     loadUILayout(params) {
-        return this.dataService.loadUILayout(params).then(result => result.data);
+        let key = JSON.stringify(params);
+        if (this.dataService.uiLayoutCache[key]) {
+            return new Promise((resolve, reject) => {
+                resolve(angular.copy(this.dataService.uiLayoutCache[key]));
+            });
+        } else {
+            return this.dataService.loadUILayout(params).then(result => {
+                if (!result.data.message) {
+                    this.dataService.uiLayoutCache[key] = angular.copy(result.data);
+                }
+                return result.data;
+            });
+        }
     }
 
     saveUILayout(params) {
@@ -1096,7 +1119,10 @@ class ComponentController {
             this.initAuditTrailMemoAttach();
             setTimeout(() => {
                 for (let i = 0; i < this.allAuditTrails.length; i++) {
-                    getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
+                    let gridInstanceTmp = getGridInstance(this.auditTrailGridContainers[i]);
+                    if (gridInstanceTmp !== undefined) {
+                        getGridInstance(this.auditTrailGridContainers[i]).updateDimensions();
+                    }
                 }
                 MYSCOPE.get(this).$apply();
             }, 0);
@@ -1463,6 +1489,20 @@ class ComponentController {
         if (userData.gtData && !userData.gtData.gtAccessMap) {
             this.$state.go('app.dashboard');
         }
+    }
+
+    parseValueFromBarcodeString(barCodeString) {
+        let codeEntries = barCodeString.split(';');
+        let keyValuePair = {};
+        if (codeEntries && codeEntries.length > 0) {
+            let i = 0;
+            for (; i < codeEntries.length; i++) {
+                let codeEntryKeyValuePair = codeEntries[i].split(':');
+                keyValuePair[codeEntryKeyValuePair[0].trim()] = codeEntryKeyValuePair[1];
+            }
+        }
+
+        return keyValuePair;
     }
 }
 //ComponentController.controller.$inject = [$timeout];

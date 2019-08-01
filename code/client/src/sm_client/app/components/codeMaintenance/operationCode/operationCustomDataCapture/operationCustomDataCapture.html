@@ -59,11 +59,49 @@
                 <div>
                     <div class="col-sm-12 tipqaui-dotted-border">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        
+                        <div class="equal-margin" ng-if="element.elementType == 'timeLapseEvent'">
+                            <div class="scheduler-border"  ng-show="true">
+                                <div class="row margin-btn-rows" ng-show="true">
+                                    <div class='col-xs-6 text-left'>
+                                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vm.vari[0].TIME_LAPSE_EVENT}}</label></div>
+                                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" ng-model="element.label" readonly/></div>
+                                    </div>
+                                    <div class='col-xs-6 text-right'>
+                                        <button class="btn" title="Save"
+                                            ng-click="vm.saveTimeLapseEventChanges(element.guiElementsPk)"
+                                            ng-disabled="!element.isDataModified">
+                                            <span class="glyphicon glyphicon-ok"></span>
+                                        </button>
+                                        <button class="btn" title="Cancel"
+                                            ng-click="vm.cancelTimeLapseEventChanges(element.guiElementsPk)"
+                                            ng-disabled="!element.isDataModified">
+                                            <span class="glyphicon glyphicon-remove"></span>
+                                        </button>
+                                    </div>
+                                    <div class='col-xs-12 margin-btn-rows'>
+                                        <tipgrid
+                                            gridcontainer= "element.timeLapseEventListGridConainer" 
+                                            gridconfig= "element.timeLapseEventListGridConfig" 
+                                            results= "element.attributes" 
+                                            gridcanedit= "true"
+                                            stategenericname= "element.timeLapseEventListGenericName"
+                                            lang= "vm.vari[0]"
+                                            savestate= "vm.saveGridConfigOkClick"
+                                            deletestate= "vm.onGridConfigDeleteClick"
+                                            pagescope= "vm">
+                                        </tipgrid>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
             <div style="clear: both;"></div>
         </div>
+
         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
         <tipgrid 

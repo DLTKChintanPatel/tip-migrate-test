@@ -1,4 +1,4 @@
-// LINT_TAG 23B8122DDC70A8C8EA7C317EDA3EF57661CBCE8EE30B89C6790315DC7ED8FA33
+// LINT_TAG 3D0584C6DE508B6CBFED30FC7D0EBAF764D424FF2F56904BB0D3E93A57158AEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -14,6 +14,7 @@ class RiMaintenanceController extends ComponentController {
         this.riMaintenanceService = riMaintenanceService;
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
+        this.findFormLoaded = {};
         if (!this.vari) {
             this.initLanguage($timeout);
         }

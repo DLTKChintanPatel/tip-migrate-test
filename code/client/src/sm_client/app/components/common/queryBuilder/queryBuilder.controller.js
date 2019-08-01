@@ -1,4 +1,4 @@
-// LINT_TAG A03D97051C5091CE72BC263CF071F5CF86C044AE39C43AB8ABE26084050D1023
+// LINT_TAG BF749C68AC45DD23D624AC96319132A78C39B7E59D158069844D41D382A5980A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -458,6 +458,9 @@ class QueryBuilderController extends ComponentController {
             // if(this.lookUpUIElementById[criteria.id] && window.getComputedStyle(this.lookUpUIElementById[criteria.id]) !== 'none') {
             //     this.quickFind();
             // }
+            if (this.qbContext.barCodeHandleMethod && typeof (this.qbContext.barCodeHandleMethod) == 'function') {
+                this.qbContext.barCodeHandleMethod.bind(this)();
+            }
         };
 
         this.quickFindView.push(column);

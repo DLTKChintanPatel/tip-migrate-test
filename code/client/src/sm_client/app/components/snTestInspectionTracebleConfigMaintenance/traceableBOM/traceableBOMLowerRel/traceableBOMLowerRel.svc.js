@@ -1,4 +1,4 @@
-// LINT_TAG 666FD578E734061D66C35CFC275FAB3CF9F16D32C574ED225A22202C5EDD7601
+// LINT_TAG D907C891CC8705BE926D5EE856AB48B5944ADA2C39207D6FC2AA351EA6824101
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -28,6 +28,16 @@ class TraceableBOMLowerRelService {
                 "dataField":    'partDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false
+            },
+            {
+                "alignment": 'number',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'number',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
             },
             {
                 "alignment":    'center',
@@ -108,12 +118,6 @@ class TraceableBOMLowerRelService {
                 "dataField":    'traceByUid',
                 "caption":      lang.TRACE_BY_UID,
                 "allowEditing": false
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'traceByInventoryItemNumber',
-                "caption":      lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
-                "allowEditing": false,
             },
             {
                 "alignment": 'center',

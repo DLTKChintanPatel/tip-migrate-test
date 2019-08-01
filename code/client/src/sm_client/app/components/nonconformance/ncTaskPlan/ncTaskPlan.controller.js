@@ -1,4 +1,4 @@
-// LINT_TAG 15E30F4D6DAB9DD998137A2C7F8D123C882525BED65070F282B8D0DE25142513
+// LINT_TAG 55742AD8F842231E137878A07F4BCD16DEB28E9B846E88C22A8F89DE073B22C3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -187,6 +187,7 @@ class NcTaskPlanController extends NonconformanceController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.keyExpr = 'tpsn';
         gridConfig.onCellClick = ( clickedCell ) =>{
             $log.info( 'onCellClick ', clickedCell );
             if ( clickedCell.columnIndex != 0 ) { //Exclude multi select checkbox
@@ -258,7 +259,8 @@ class NcTaskPlanController extends NonconformanceController {
             $log.info( 'onSelectionChanged', e );
 
             if ( e.currentDeselectedRowKeys[0] ) {
-                if ( e.currentDeselectedRowKeys[0].isResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" ) {
+                let selectedRow = self.ncTaskPlanGridData.find(x => (x.tpsn == e.currentDeselectedRowKeys[0]));
+                if ( selectedRow && (selectedRow.isResultTextRevised == "T" || selectedRow.isTaskPlanTextRevised == "T")) {
                     this.saveTaskPlans( true );
                 }
             }
@@ -290,7 +292,7 @@ class NcTaskPlanController extends NonconformanceController {
             $log.info( 'onRowUpdated', e );
             let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
             dataGrid.saveEditData().then( () => {
-                this.saveTaskPlans( true );
+                this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
             } );
             // this.isRowUpdated = true;
         };
@@ -317,8 +319,9 @@ class NcTaskPlanController extends NonconformanceController {
                             d.reject();
                         }
                     } else {
+                        this.skipDateActionDueValidation = true;
                         d.resolve();
-                        e.key.assignTo = e.newData.assignTo;
+                        // e.key.assignTo = e.newData.assignTo;
                     }
                 } );
             } else {
@@ -471,7 +474,7 @@ class NcTaskPlanController extends NonconformanceController {
             if ( e.rowType != 'data' ) {
                 return;
             }
-            e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
+            e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.data );
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
@@ -546,7 +549,7 @@ class NcTaskPlanController extends NonconformanceController {
             this.updateMemoText( row );
             this.dispoTaskInsAttachSettings.attachmentGrp = row.attachGrpTaskPlan;
             this.resultsAttachSettings.attachmentGrp = row.attachGrpResult;
-            this.selectedRowIndex = gridGetRowIndexByKey( this.ncTaskPlanGridContainer, row );
+            this.selectedRowIndex = gridGetRowIndexByKey( this.ncTaskPlanGridContainer, row.tpsn );
         }
         if ( this.isNulllOrEmpty( this.ncTaskPlanGridData ) ) {
             this.dispoTaskInsAttachSettings.isViewOnly = true;
@@ -585,40 +588,47 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     updateMemoText ( rowData ) {
-        let taskPlanTextReqDto = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         rowData.taskPlanMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
-        if ( taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0 ) {
-            this.ncTaskPlanService.getMemoText( taskPlanTextReqDto )
-                .then( data => {
-                    if (this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
-                        this.taskPlanText = data.text;
-                    }
-                } );
+        if ( !(rowData.isTaskPlanTextRevised == 'T') ) {
+            let taskPlanTextReqDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         rowData.taskPlanMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
+            if ( taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0 ) {
+                this.ncTaskPlanService.getMemoText( taskPlanTextReqDto )
+                    .then( data => {
+                        if (this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
+                            this.taskPlanText = data.text;
+                        }
+                    } );
+            } else {
+                this.taskPlanText = '';
+            }
         } else {
-            this.taskPlanText = '';
+            this.taskPlanText = rowData.taskPlanText;
         }
-
-        let resultTextReqDto = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         rowData.resultMtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.resultMtsnInProgress = rowData.resultMtsn;
-        if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
-            this.ncTaskPlanService.getMemoText( resultTextReqDto )
-                .then( data => {
-                    if (this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
-                        this.resultsText = data.text;
-                    }
-                } );
+        if (!(rowData.isResultTextRevised == 'T')) {
+            let resultTextReqDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         rowData.resultMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.resultMtsnInProgress = rowData.resultMtsn;
+            if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
+                this.ncTaskPlanService.getMemoText( resultTextReqDto )
+                    .then( data => {
+                        if (this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
+                            this.resultsText = data.text;
+                        }
+                    } );
+            } else {
+                this.resultsText = '';
+            }
         } else {
-            this.resultsText = '';
+            this.resultsText = rowData.resultsText;
         }
 
         // let row = this.getSelectedRow();
@@ -629,7 +639,8 @@ class NcTaskPlanController extends NonconformanceController {
         //     // this.caTaskPlanGridData[this.selectedRowIndex].isTaskPlanTextRevised = 'F';
     }
 
-    saveTaskPlans ( hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack ) {
+    saveTaskPlans ( hideLoadPanel, cleanup, continueWithoutResultComment, doNavBack, skipDateActionDueValidation ) {
+        let self = this;
         this.validFail = false;
         this.doNavBack = doNavBack ? true : false;
         let deferred = this.$q.defer();
@@ -658,6 +669,9 @@ class NcTaskPlanController extends NonconformanceController {
                 this.validFail = true;
                 this.ncTaskPlanGridData[i].taskComplete = 'F';
                 this.ncTaskPlanGridData[i].isTaskCompleting = false;
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
                 return deferred.promise;
             }
             if ( !continueWithoutResultComment && ( this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultMtsn ) && this.isNulllOrEmpty( this.ncTaskPlanGridData[i].resultsText ) ) && this.ncType.mustEnterTaskResults != "N" ) {
@@ -665,11 +679,17 @@ class NcTaskPlanController extends NonconformanceController {
                     if ( this.ncType.mustEnterTaskResults == "M" && !continueWithoutResultComment ) {
                         this.warningMessage = this.vari[0].RESULT_COMMENT_BLANK;
                         angular.element( '#warnOnEmptyComment' ).modal( 'show' );
+                        setTimeout(function() {
+                            self.ncscope.$apply();
+                        });
                         this.validFail = true;
                         return deferred.promise;
                     } else if ( this.ncType.mustEnterTaskResults == "P" ) {
                         this.warningMessage = this.vari[0].ENTER_TASK_CODE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + this.ncTaskPlanGridData[i].taskSequence;
                         angular.element( '#warningMessNcTask' ).modal( 'show' );
+                        setTimeout(function() {
+                            self.ncscope.$apply();
+                        });
                         this.validFail = true;
                         this.ncTaskPlanGridData[i].taskComplete = 'F';
                         this.ncTaskPlanGridData[i].isTaskCompleting = false;
@@ -677,9 +697,12 @@ class NcTaskPlanController extends NonconformanceController {
                     }
                 }
             }
-            if ( this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue ) {
+            if ( this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData[i].assignTo && !this.ncTaskPlanGridData[i].dateActionDue && !skipDateActionDueValidation) {
                 this.warningMessage = this.vari[0].DATE_ACTION_DUE_REQ + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                 angular.element( '#warningMessNcTask' ).modal( 'show' );
+                setTimeout(function() {
+                    self.ncscope.$apply();
+                });
                 this.validFail = true;
                 if (this.ncTaskPlanGridData[i].taskComplete == true || this.ncTaskPlanGridData[i].taskComplete == 'T') {
                     this.ncTaskPlanGridData[i].taskComplete = 'F';
@@ -693,6 +716,9 @@ class NcTaskPlanController extends NonconformanceController {
                 if ( dateExtended < dateActionDue ) {
                     this.warningMessage = this.vari[0].DATE_EXTENDED_LOWER_THAN_DATE_ACTION_DUE + " " + this.ncTaskPlanGridData[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
                     angular.element( '#warningMessNcTask' ).modal( 'show' );
+                    setTimeout(function() {
+                        self.ncscope.$apply();
+                    });
                     this.validFail = true;
                     return deferred.promise;
                 }
@@ -741,6 +767,7 @@ class NcTaskPlanController extends NonconformanceController {
                 .then( data => {
                     $log.info( 'Received saveNcTaskPlans: ', data );
                     let message = data.message;
+                    this.skipDateActionDueValidation = false;
                     if ( message ) {
                         if ( message.indexOf( "exception" ) >= 0 ) {
                             this.warningMessage = message;
@@ -1041,7 +1068,7 @@ class NcTaskPlanController extends NonconformanceController {
             };
             this.ncTaskPlanGridData.push( taskObject );
         }
-        this.saveTaskPlans( true );
+        this.saveTaskPlans( false );
     }
 
     updateAttachmentAndMemoText( selectedRows, lastSequence ) {
@@ -1290,10 +1317,14 @@ class NcTaskPlanController extends NonconformanceController {
         openZoomMemoForm( this );
     }
     openLoginIdFindForm (rowIndex) {
-        let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
-        this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
+            let tpsn = datagrid.getKeyByRowIndex(rowIndex);
+            this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK (rows) {

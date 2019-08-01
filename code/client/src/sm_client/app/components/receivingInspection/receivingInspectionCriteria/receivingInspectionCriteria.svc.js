@@ -1,4 +1,4 @@
-// LINT_TAG 57D8586B53FBF41794AFA9C3C12E66CB58A5262231A143295FB0656C806AEF4B
+// LINT_TAG 215B7A4ABE37633BF950FCCE9F250F9102675FA224B6A7D9C314971A1E83A797
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -662,6 +662,14 @@ class ReceivingInspectionCriteriaService {
         } else {
             return null;
         }
+    }
+
+    getRiCustomDataCalcRunTimeData(params) {
+        return this.dataService.getRiCustomDataCalcRunTimeData( params ).then(result => result.data);
+    }
+
+    saveRiNumCustomDataCalcHist(params) {
+        return this.dataService.saveRiNumCustomDataCalcHist(params).then(result => result.data);
     }
 
     static factory(dataService, $q) {

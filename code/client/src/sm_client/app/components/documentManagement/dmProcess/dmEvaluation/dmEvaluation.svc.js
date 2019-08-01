@@ -1,9 +1,13 @@
-// LINT_TAG 812F5E6587F9F1170FB59070B5050334351D14876636F0BEC5466A58D5735D0D
+// LINT_TAG E4CD27DE75D7356A910F9054AEC7D3742C0DF296FAB2B5981543BB6BD4B6CDE1
 'use strict';
 
 class DmEvaluationService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getSavedCustomElementDataForDM ( request ) {
+        return this.dataService.getSavedCustomElementDataForDM( request ).then( result => result.data );
     }
 
     getAllCustomElements ( params ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 874544632F602159E2FA4A0D954D571882C213F9E74A8671E886B18C6B6D692C
+// LINT_TAG CD31569AE19595C7C7BEBE91FEFA4D4C4F0936D559F6B03ECA0C7F23C04F511F
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -24,6 +24,7 @@ class ActivationController extends RiParametersController {
         this.checkBoxes = [
             'activateSrcInsp',
             'prntNonReqInsp',
+            'enableRiCriteriaImport',
             'activateTimeTrac',
             'firstReceipt',
             'forceFiIfFirst',

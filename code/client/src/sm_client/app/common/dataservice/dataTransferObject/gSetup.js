@@ -1,5 +1,5 @@
-// LINT_TAG A378045693D231C664393CB658B36704C5B4AC14EFC296836DEDFD1D9533A983
-﻿'use strict';
+// LINT_TAG 5B28CD9A063F357D57A51BE6F4B58A16266FFE26F45BFED1298D5E7EC08A97D2
+'use strict';
 
 class GSetup {
     constructor() {
@@ -48,7 +48,7 @@ class GSetup {
         this.serialNum = null;
         this.usePasswds = null;
         this.usePwTimeout = null;
-        this.enableTransactionLogging = null;
+        this.enableExternalTransLogging = null;
     }
 }
 

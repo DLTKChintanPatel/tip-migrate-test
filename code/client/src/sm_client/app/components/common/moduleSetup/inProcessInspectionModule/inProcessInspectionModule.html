@@ -24,6 +24,12 @@
                                 {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                             </label>
                         </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.inProcessInspection.allowIpCriteriaImport"></div>
+                                {{vm.vari[0].ALLOW_USERS_TO_IMPORT_SPECIFIC_CRITERIA}}
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
 
@@ -127,6 +133,12 @@
                             <label>
                                 <div dx-check-box="{value: true}" ng-model="vm.inProcessInspection.allowInspectReverse"></div>
                                 {{vm.vari[0].ALLOW_USERS_TO_REVERSE_AN_IN_PROCESS_INSPECTION}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.inProcessInspection.allowIpResultsImport"></div>
+                                {{vm.vari[0].ALLOW_USERS_TO_IMPORT_CRITERIA_RESULTS}}
                             </label>
                         </div>
                     </div>

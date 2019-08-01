@@ -1,4 +1,4 @@
-// LINT_TAG C2FB63E8241975199AD1FF3D032791AA100666C68E1B3F2D98696A9757C06B0
+// LINT_TAG 95F83DDAB0FDF7F8CB1FA9E3C71F645311673744F0A476A38085E3CE65D1713E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -25,6 +25,8 @@ class DataService {
         this.childIndex = 0;
         this.woListState = {};
         this.ncData = {};
+        this.uiLayoutCache = {};
+        this.customElementIdCache = {};
         this.caReturning = false;
         this.hasLangObj = false;
 
@@ -93,6 +95,7 @@ class DataService {
             "loginId": this.getUser().getUserData().loginId,
             "lData":   JSON.stringify([])
         };
+        this.mruMapLoaded = true;
         this.doPut("web/getMRUItems", req).then(resp => {
             if (resp.data.ldata !== undefined && resp.data.ldata !== null && resp.data.ldata !== "") {
                 let pairArray = JSON.parse(resp.data.ldata);
@@ -111,7 +114,6 @@ class DataService {
                         this.addToArray(rmap, entry, 10);
                     }
                 }
-                this.mruMapLoaded = true;
             } else {
                 return new Map();
             }
@@ -266,7 +268,7 @@ class DataService {
 
     forceHideLoadingModal() {
         this.xhr = 0;
-        this.updateReponses(true);
+        this.updateReponses(false);
     }
 
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -306,6 +308,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         if (!customHeader) customHeader = {};
         return HTTP.get(this).put(url, queryJson, customHeader).then(data => {
             this.updateReponses(hideLoadPanel);
@@ -363,6 +366,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doGet2 Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).get(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -399,6 +403,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPost Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).post(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -3737,6 +3742,10 @@ class DataService {
         return this.doPut('sf/autoGenerateSerialNumbers', params);
     }
 
+    autoAssignCustSerialNumbers(params) {
+        return this.doPut('sf/autoAssignCustSerialNumbers', params);
+    }
+
     reassignSerialNumbersToWO(params) {
         return this.doPut('sf/reassignSerialNumbersToWO', params);
     }
@@ -4233,7 +4242,19 @@ class DataService {
     }
 
     getAllCustomElements(params) {
-        return this.doPut('dataCapture/getAllElements', params);
+        let key = JSON.stringify(params);
+        if (this.customElementIdCache[key]) {
+            return new Promise((resolve, reject) => {
+                resolve(angular.copy(this.customElementIdCache[key]));
+            });
+        } else {
+            return this.doPut('dataCapture/getAllElements', params).then(result => {
+                if (!result.data.message) {
+                    this.customElementIdCache[key] = angular.copy(result);
+                }
+                return result;
+            });
+        }
     }
 
     updateRecordsToElementsRelation(params) {
@@ -5474,6 +5495,10 @@ class DataService {
         return this.doPut("getToolForBuCreate", params);
     }
 
+    getCustomerPartRel(params) {
+        return this.doPut("customer/getCustomerPartRel", params);
+    }
+
     saveUpdateCustomerPartRel(params) {
         return this.doPut("cm/saveUpdateCustomerPartRel", params);
     }
@@ -5564,6 +5589,14 @@ class DataService {
 
     saveUpdateExportLicenseData(params) {
         return this.doPut('exportLicense/update', params);
+    }
+
+    getExportClassificationForCodeMaintenance(params) {
+        return this.doPut('cm/getExportClassificationForCodeMaintenance', params);
+    }
+
+    saveOrUpdateExportClassificationForCodeMaintenance(params) {
+        return this.doPut('cm/saveOrUpdateExportClassificationForCodeMaintenance', params);
     }
 
     getAllLowerLevelPartList(params) {
@@ -6066,6 +6099,10 @@ class DataService {
     }
     getgtProcessData(params) {
         return this.doPut("gt/gtProcessData", params);
+    }
+
+    getCalRecord(params) {
+        return this.doPut("gt/getCalRecord", params);
     }
 
     listTransactionOut(params) {
@@ -7703,6 +7740,10 @@ class DataService {
         return this.doPut("gd/getManufacturingPlanForDashBoard", params);
     }
 
+    getAgentInfo(params) {
+        return this.doPut("interface/getAgentInfo", params);
+    }
+
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
     }
@@ -7741,6 +7782,14 @@ class DataService {
 
     runOnceAgentBackgroundProcess(params) {
         return this.doPut("interface/processAgentToTipQa", params);
+    }
+
+    detectNewUserLogin() {
+        let firstLoginUser =  window.localStorage.getItem('loginId');
+
+        if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
+            $('#newuserDetectMessage').modal('show');
+        }
     }
 
     saveMaterialAllocationListForDataSegment(params) {
@@ -7795,9 +7844,37 @@ class DataService {
         return this.doPut('tcm/getMaterialExpirSupOverrideList', params);
     }
 
+    getCustomDataCalcRunTimeData(params) {
+        return this.doPut('ip/getCustomDataCalcRunTimeData', params);
+    }
+
+    saveIpNumCustomDataCalcHist(params) {
+        return this.doPut('ip/saveIpNumCustomDataCalcHist', params);
+    }
+
+    getCustomElementsByPkList(params) {
+        return this.doPut('dataCapture/getCustomElementsByPkList', params);
+    }
+
+    getRiCustomDataCalcRunTimeData(params) {
+        return this.doPut('ri/getRiCustomDataCalcRunTimeData', params);
+    }
+
+    saveRiNumCustomDataCalcHist(params) {
+        return this.doPut('ri/saveRiNumCustomDataCalcHist', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
+    }
+
+    saveOperationTimeLapseData(params) {
+        return this.doPut('dataCapture/createOrUpdateOperationTimeLapse', params);
+    }
+
+    getOperationTimeLapseData(params) {
+        return this.doPut('dataCapture/getOperationTimeLapseList', params);
     }
 }
 

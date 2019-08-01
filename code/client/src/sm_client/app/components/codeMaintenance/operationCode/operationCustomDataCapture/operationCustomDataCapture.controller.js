@@ -1,4 +1,4 @@
-// LINT_TAG C3D0829E1E5AD7E9EBAC7A200139B15978EA9BD0A2682EDD3A464D6142BA69ED
+// LINT_TAG 3FF0E8C5FD3247A13428164456CF46314F7D6D3CD6845466CBE7A2F19DD52D49
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -22,6 +22,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.whoModified = "";
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
         this.customRecordRev = "";
+        this.originalTimeLapseEvents = [];
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -69,12 +70,15 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "screenName":        "shopData",
                 "businessUnit":      this.userData.businessUnit
             };
-            this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
+            this.saveConfiguration();
+            return this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
                 let message = data.message;
+                let isSuccess = false;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                 } else {
+                    isSuccess = true;
                     if ( data.customRecordDetail ) {
                         this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
                         this.dateModified = data.customRecordDetail.dateModified;
@@ -92,8 +96,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         openOperationUpdateForm(this, formParams);
                     }
                 }
+                return isSuccess;
             } );
-            this.saveConfiguration();
         }
     }
 
@@ -109,6 +113,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             "moduleName": "SN",
         };
         this.customDataCaptureView = [];
+        this.originalTimeLapseEvents = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             this.operationCustomDataCaptureService.getAllCustomElements(params).then(data => {
                 let message = data.message;
@@ -126,7 +131,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     if (data.elements && data.elements.length > 0) {
                         // changing elementType from datetime to datetimewithstamp to enable stamp functionality
                         data.elements.forEach(element => {
-                            if(element.elementType == 'datetime' && element.dataCaptureLevel == 'O'){
+                            if (element.elementType == 'datetime' && element.dataCaptureLevel == 'O') {
                                 element.elementType = 'datetimewithstamp';
                             }
                         });
@@ -134,6 +139,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         this.customDataCaptureView = data.elements;
                         for (let i = 0; i < this.customDataCaptureView.length; i++) {
                             this.prepareElementToDisplay(this.customDataCaptureView[i]);
+
+                            if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
+                                this.prepareTimeLapseEvent(this.customDataCaptureView[i], false, i);
+                            }
                         }
                         this.loadUILayout();
                         this.loadPieceLevelDataCaptureGrid();
@@ -231,11 +240,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         elementToView.isReadOnly = false;
         elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
+        elementToView.isDataModified = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType === 'timeLapseEvent') {
+            elementToView.width = "col-xs-12 col-sm-12 col-md-12";
         }
         //Convert String to JSON object
-        if (elementToView.attributes) {
+        if (elementToView.attributes && elementToView.elementType !== 'timeLapseEvent') {
             let lData = JSON.parse(elementToView.attributes);
             for (var key in lData) {
                 elementToView[key] = lData[key];
@@ -334,6 +346,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     break;
                 }
             }
+            let tempTimeLapseEvent = this.originalTimeLapseEvents.find(x => x.elementId === element.elementId);
+            if ( tempTimeLapseEvent ) {
+                this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
+            }
             angular.element( '#customElementDeleteConfirm' ).modal( 'hide' );
             //Update the Piece Level grid
             let updatedColumns = this.generateColumnsFromElements();
@@ -365,17 +381,94 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     } else {
                         newElementToAdd.isRequired = 'T';
                     }
-                    
-                    this.prepareElementToDisplay( newElementToAdd );
-                    this.customDataCaptureView.push( newElementToAdd );
-                    //Update the Piece Level grid
-                    let updatedColumns = this.generateColumnsFromElements();
-                    let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-                    dataGrid.option("columns", updatedColumns);
-                    this.dataModified();
+
+                    if (newElementToAdd.elementType === 'timeLapseEvent') {
+                        this.prepareTimeLapseEvent(newElementToAdd, true);
+                    } else {
+                        this.prepareElementToDisplay( newElementToAdd );
+                        this.customDataCaptureView.push( newElementToAdd );
+                        //Update the Piece Level grid
+                        let updatedColumns = this.generateColumnsFromElements();
+                        let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+                        dataGrid.option("columns", updatedColumns);
+                        this.dataModified();
+                    }
                 }
             }
         }
+    }
+
+    prepareTimeLapseEvent (timeLapseEvent, isNew, index) {
+        timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
+        let dataSegments = [];
+        this.timeLapseEventListData = [];
+        this.operationCodes = [];
+
+        this.getDataSegments().then( data => {
+            //find segments by matching element Id
+            timeLapseEvent.attributes.forEach(element => {
+                let segment = data.find(x => x.guiElementsPk === element.elementsPk);
+                if ( segment ) {
+                    if ( element.warnMinutes )
+                        segment.warnMinutes = element.warnMinutes;
+                    if ( element.warnPriorToFailure )
+                        segment.warnPriorToFailure = element.warnPriorToFailure;
+
+                    segment.stepOrder = null;
+                    segment.subStepOrder = null;
+                    segment.operationCodeEvaluated = null;
+                    segment.operationCodeCollectionPk = null;
+                    segment.attributes = JSON.parse(segment.attributes);
+                    dataSegments.push(segment);
+                }
+            });
+
+            if (dataSegments.length) {
+                this.getOperationCodes().then( data => {
+                    this.operationCodeCollections = data;
+                    timeLapseEvent.attributes = dataSegments;
+
+                    if ( isNew ) {
+                        this.prepareElementToDisplay( timeLapseEvent );
+                        this.dataModified();
+                        this.customDataCaptureView.push( timeLapseEvent );
+                        this.prepareTimeLapseGridConfig(timeLapseEvent);
+                    } else {
+                        this.getOperationTimeLapseData(this.operationRecord.goperationPk, timeLapseEvent.guiElementsPk).then(data=>{
+                            let attributes = timeLapseEvent.attributes;
+
+                            for (let i = 0; i < attributes.length; i++) {
+                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk);
+                                if (segment) {
+                                    attributes[i].stepOrder = segment.stepOrder;
+                                    attributes[i].subStepOrder = segment.subStepOrder;
+                                    attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
+
+                                    if ( i > 0 ) {
+                                        attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
+                                    }
+                                }
+                            }
+
+                            for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
+                                if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
+                                    this.customDataCaptureView[i] = timeLapseEvent;
+                                    break;
+                                }
+                            }
+                            this.prepareTimeLapseGridConfig(timeLapseEvent);
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    prepareTimeLapseGridConfig(timeLapseEvent) {
+        this.originalTimeLapseEvents.push( angular.copy(timeLapseEvent) );
+        timeLapseEvent.timeLapseEventListGridConainer = this.enums.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
+        timeLapseEvent.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
+        timeLapseEvent.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(timeLapseEvent);
     }
 
     addCustomElement () {
@@ -563,6 +656,222 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 break;
         }
         return doLogout;
+    }
+
+    getTimeLapseEventListGridConfig(selectedRow) {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.operationCustomDataCaptureService.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            'allowUpdating': true,
+        };
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.allowColumnReordering = false;
+
+        let self = this;
+        let superCustomizeColumns = gridConfig.customizeColumns;
+
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'operationCodeCollectionPk') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.operationCodeCollections
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'operationCodeCollectionPk',
+                        "displayExpr": 'operationCode'
+                    };
+                } else if (col.dataField === 'operationCodeEvaluated') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.operationCodeCollections
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'operationCodeCollectionPk',
+                        "displayExpr": 'operationCode'
+                    };
+                }
+            });
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk" && e.row.data.elementType === "datetime") {
+                var valueChangedSuper = e.editorOptions.onValueChanged;
+                e.editorOptions.onValueChanged = (args) => {
+                    selectedRow.attributes.forEach(element => {
+                        if (element.elementType === 'timeControlled') {
+                            element.operationCodeEvaluated = args.value;
+                        }
+                    });
+                    valueChangedSuper(args);
+                };
+            }
+        };
+
+        gridConfig.onRowUpdating = e => {
+            console.log(e);
+            selectedRow.isDataModified = true;
+        };
+
+        gridConfig['height'] = 400;
+        return gridConfig;
+    }
+
+    cancelTimeLapseEventChanges (timeLapseDataSegmentPK) {
+        let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
+
+        for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+            if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
+                this.customDataCaptureView[i].attributes = angular.copy(originalTimeLapseDataSegment.attributes);
+                this.customDataCaptureView[i].isDataModified = false;
+            }
+        }
+    }
+
+    saveTimeLapseEventChanges (timeLapseDataSegmentPK) {
+        let timeLapseDataSegment = this.customDataCaptureView.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
+        let attributes = timeLapseDataSegment.attributes;
+        let error = false;
+        let operationTimeLapseList = [];
+        let warningMessage = "";
+
+        for (var i = 0; i < attributes.length; i++) {
+            if ( !attributes[i].operationCodeCollectionPk ) {
+                warningMessage = this.vari[0].PLEASE_ENTER_AN_OPERATION_CODE_COLLECTION_VALUE_BEFORE_CONTINUING;
+                error = true;
+            } else if ( !attributes[i].stepOrder ) {
+                warningMessage = this.vari[0].PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING;
+                error = true;
+            } else if ( !attributes[i].subStepOrder ) {
+                warningMessage = this.vari[0].PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING;
+                error = true;
+            }
+
+            if ( error ) {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                break;
+            }
+
+            let operationTimeLapseObj = {
+                "gOperationPk":              this.operationRecord.goperationPk,
+                "gUiElementPk":              timeLapseDataSegmentPK,
+                "dataSegmentPk":             attributes[i].guiElementsPk,
+                "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
+                "stepOrder":                 attributes[i].stepOrder,
+                "subStepOrder":              attributes[i].subStepOrder
+            };
+            operationTimeLapseList.push(operationTimeLapseObj);
+        }
+
+        if (!error) {
+            this.isDataModified = true;
+            let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
+            if ( originalTimeLapseDataSegment ) {
+                this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(originalTimeLapseDataSegment), 1 );
+            }
+            this.originalTimeLapseEvents.push(angular.copy(timeLapseDataSegment));
+
+            const promise = this.updateRecordsToElementsRelation();
+            if (promise) {
+                promise.then(isSuccess => {
+                    if (isSuccess) {
+                        operationTimeLapseList = operationTimeLapseList.map(item => {
+                            item.opCodeRevision = this.operationRecord.revision;
+                            return item;
+                        });
+                        let params = {
+                            "timeLapseEventData": operationTimeLapseList
+                        };
+
+                        this.dataService.saveOperationTimeLapseData(params).then(data => {
+                            $log.info('routingList: ', data);
+                            if (data.data.message) {
+                                this.warningMessage = this.getVariMessage(data.data.message);
+                                angular.element('#generalRoutingOpWarningModal').modal('show');
+                            } else {
+                                timeLapseDataSegment.isDataModified = false;
+                                this.loadElements ();
+                            }
+                        });
+                    }
+                });
+            }
+        }
+    }
+
+    getDataSegments() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+        };
+
+        return this.dataService.findCustomElement(params).then(data =>{
+            let dataSegmentListGridData = [];
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                dataSegmentListGridData = data.data.customElements;
+            }
+            return dataSegmentListGridData;
+        });
+    }
+
+    getOperationCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+        };
+
+        return this.dataService.getRoutingOpCodes(params).then(data => {
+            $log.info('routingList: ', data);
+            let temp = [];
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            } else {
+                temp = data.data.operationList.map(item => {
+                    item.operationCodeCollectionPk = item.goperationPk;
+                    delete item.goperationPk;
+                    return item;
+                });
+            }
+            return temp;
+        });
+    }
+
+    getOperationTimeLapseData(gOperationPk, gUiElementPk) {
+        let params = {
+            "gOperationPk": gOperationPk,
+            "gUiElementPk": gUiElementPk
+        };
+
+        return this.dataService.getOperationTimeLapseData(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            } else {
+                return data.data.timeLapseEventData;
+            }
+        });
     }
 }
 

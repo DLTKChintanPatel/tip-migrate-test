@@ -1,4 +1,4 @@
-// LINT_TAG 3E5BD7437E5812F1AD0A05C20F12AD46795141573EE7B06F12B2EE7EBF5E1EC4
+// LINT_TAG 8AFCA8CCEA06F0419459D3239180E37B1C099D281985CF309E68BA5698E618A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -50,7 +50,7 @@ class AuditObjectiveCommentsController extends ComponentController {
             if (self.domain.recordChanged) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                angular.element('#aocSaveWarningModal').modal('show');
             }
         });
     }
@@ -100,7 +100,7 @@ class AuditObjectiveCommentsController extends ComponentController {
     createNewComment() {
         this.domain.currentAOCRecord = {};
         this.domain.currentAOCRecord.whoModified = this.userData.loginId;
-        this.domain.currentAOCRecord.dateModified = new Date();
+        // this.domain.currentAOCRecord.dateModified = new Date();
         this.domain.currentAOCRecord.businessUnit = this.userData.businessUnit;
         this.domain.currentAOCRecord.memoText = "";
         this.domain.setNotCurBU(this.domain.currentAOCRecord, this.userData.businessUnit);
@@ -108,7 +108,7 @@ class AuditObjectiveCommentsController extends ComponentController {
     }
 
     addObjectiveComment() {
-        let params = {}
+        let params = {};
         params.isNew = true;
         this.$state.go('app.auditobjectivecomments.auditobjectivecommentsform', params, { "reload": 'app.auditobjectivecomments.auditobjectivecommentsform' });
         this.relationScope.$broadcast('AOC_RECORD_CREATE');

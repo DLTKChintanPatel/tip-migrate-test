@@ -1,4 +1,4 @@
-// LINT_TAG 4BCFCED8377B9C40A80A55FF5445404E686CA1EAC673003F8F395154B197AC3C
+// LINT_TAG 9269025EF8BD2FDB4E1FBCE2D86588A113D90B35558D489B3FE1196826C0BCD6
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -199,6 +199,16 @@ class mdRoutingListController extends mdRoutingController {
                 "dataType":  'date',
                 "format":    'MM/dd/yyyy hh:mm',
                 "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenterDesc',
+                "caption":   lang.WORK_CENTER_DESCRIPTION
             },
             {
                 "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 54F5BE0BA882FFC2B3F745EC9DC41F6DA61564293EC42576106A7600BCF85CA7
+// LINT_TAG A6B0A761DFEB1ACBC1E09F44A8D5CF14B487A138D5E8E94C147E5B47D66AEAD9
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -9,6 +9,7 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
+import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 class SpecificCriteriaDetailController extends SpecificCriteriaController {
     constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService, $compile ) {
         super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
@@ -149,6 +150,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
 
         console.log(`this.specificcriteriadomain.accessType: ${this.specificcriteriadomain.accessType}`);
+        this.timeout = $timeout;
     }
 
     assetNumberFindFormGridClickOK(selectedRows) {
@@ -852,6 +854,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
+        this.specificcriteriadomain.modifiedCritRecord = angular.copy(this.critRecord);
         this.dataChanged();
         this.manageScreenAccess();
     }
@@ -932,6 +935,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.positiveToleranceDisable = true;
                 this.negativeToleranceDisable = true;
                 this.targetDisable = true;
+            } else if (this.critRecord.toleranceType == "C") {
+                this.specMinDisable = false;
+                this.specMaxDisable = false;
+                this.bilateralToleranceDisable = false;
+                this.positiveToleranceDisable = false;
+                this.negativeToleranceDisable = false;
+                this.targetDisable = false;
             }
             this.emptyCharecteristicFields();
             this.dataChanged();
@@ -1229,6 +1239,56 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.critRecord.componentPartNumber = rowData[0].partNumber;
             this.dataChanged();
         }
+    }
+
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "IP"
+        };
+        openDataSegmentFindForm(this, true, findFormParams, this.timeout);
+    }
+
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements && selectedElements.length > 0) {
+            this.isDataModified = true;
+            this.warningMessage = '';
+            const promise = this.saveRecord();
+            if (promise) {
+                promise.then((isSuccess) => {
+                    if (isSuccess) {
+                        this.isDataModified = false;
+                        this.updateRecordsToElementsRelation(selectedElements[0]);
+                    }
+                });
+            }
+        }
+    }
+
+    updateRecordsToElementsRelation(selectedElement) {
+        let elementIds = {};
+        elementIds[selectedElement.elementId] = "T";
+        let params = {
+            "enableDataCapture": true,
+            "moduleFk":          this.critRecord.ipCriteriaPk,
+            "moduleRev":         this.critRecord.critRev,
+            "moduleName":        "IPS",
+            "loginId":           this.userData.loginId,
+            "elementIds":        elementIds,
+            "screenName":        this.name,
+            "businessUnit":      this.userData.businessUnit
+        };
+        this.dataService.updateRecordsToElementsRelation(params).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#warningMessNc').modal('show');
+            }
+        });
+    }
+
+    disableCustomFunction() {
+        return this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
     }
 }
 

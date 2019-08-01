@@ -1,4 +1,4 @@
-// LINT_TAG CF133F6AF75EDE83294F769DFB2CC2F14B61E455C5CAE417A46D3DF15463144D
+// LINT_TAG 935B9AB9BA1796FAD9C2F4BD331ED1E4A290512C79222806F5F5B5CF7ADE88AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -44,6 +44,7 @@ class SpecificCriteriaController extends ComponentController {
             "processCode":   "PROCESS_CODE"
         };
 
+        this.getIpPwAdmin();
         this.getIpSetup();
         this.gridCanEdit = false;
         this.specCritWizList = [];
@@ -76,6 +77,20 @@ class SpecificCriteriaController extends ComponentController {
                 }
             } );
             this.updateHeaderInfo();
+        }
+    }
+
+    getIpPwAdmin () {
+        if ( !this.domain.ipPwadmin) {
+            this.dataService.getIPPwAdmin().then( data => {
+                $log.info( "getIpPwAdmin: ", data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#specCriteriaParentWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.ipPwadmin = data.data.ipPwadmin;
+                }
+            } );
         }
     }
 
@@ -288,7 +303,7 @@ class SpecificCriteriaController extends ComponentController {
                 }
             }
             this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
+            return this.saveDataToDb();
         }
     }
 
@@ -299,6 +314,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
+        this.domain.headerData = {};
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -385,7 +401,8 @@ class SpecificCriteriaController extends ComponentController {
             "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
-        this.dataService.saveIpCriteriaRecord( params ).then( data =>{
+        return this.dataService.saveIpCriteriaRecord( params ).then( data =>{
+            let isSuccess = false;
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
                 if ( data.data.message == "IP_CRIT_EXIST" ) {
@@ -400,6 +417,7 @@ class SpecificCriteriaController extends ComponentController {
                 }
             } else {
                 // this.domain.modifiedCritRecord = null;
+                isSuccess = true;
                 if ( params.isUpdating ) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else {
@@ -417,6 +435,7 @@ class SpecificCriteriaController extends ComponentController {
                 // }
                 this.setRecord( data.data.critRecord, this.Scope );
             }
+            return isSuccess;
         } );
     }
 
@@ -909,7 +928,20 @@ class SpecificCriteriaController extends ComponentController {
                 "loginId":      this.userData.loginId,
                 "xmlString":    xmlData
             };
-            this.dataService.uploadIpCriteria(params);
+            this.dataService.uploadIpCriteria(params).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                } else {
+                    data.data.savedCriteriaRecords = data.data.ipCriteriaList ? data.data.ipCriteriaList : [];
+                    data.data.savedCriteriaRecords.forEach(criteria => {
+                        this.domain.currentGridResults.push( criteria.critRecord );
+                        this.uploadedCritRecord = criteria.critRecord;
+                    });
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.setRecord(this.uploadedCritRecord, this.Scope);
+                }
+            });
         };
         reader.readAsText(file);
     }

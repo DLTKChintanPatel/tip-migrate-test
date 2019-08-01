@@ -1,4 +1,4 @@
-// LINT_TAG EEAD5157081FC327AFB6A9FA825B6EF6077DFF03D6FFF90024492E41A8614B43
+// LINT_TAG 9EBEF3FCBF764286F5DEDBAF9204FC83BB570F433D566792089928291C932F0A
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -66,6 +66,9 @@ class agentLogController extends configurationInterface {
     }
 
     getAgentLog() {
+        if (this.objectIsEmpty(this.queryData)) {
+            return;
+        }
         let params = {
             "businessUnit": this.userData.businessUnit,
             "serviceType":  this.queryData.mrpType,
@@ -111,16 +114,12 @@ class agentLogController extends configurationInterface {
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
                 .then(result => result.data)
                 .then(data => {
-                    this.dataService.runOnceAgentBackgroundProcess(params)
-                        .then(result2 => result2.data)
-                        .then(data2 => {
-                            if (data2.messageType == 'ERROR' && data2.message) {
-                                // this.showWarningMessage(data2.message);
-                            } else {
-                                // TODO: update log
-                            }
-                            this.getAgentLog();
-                        });
+                    if (data.messageType == 'ERROR' && data.message) {
+                        // this.showWarningMessage(data2.message);
+                    } else {
+                        //todo: update log
+                    }
+                    this.getAgentLog();
                 });
         }
     }

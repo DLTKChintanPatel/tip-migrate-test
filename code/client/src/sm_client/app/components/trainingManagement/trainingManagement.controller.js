@@ -1,3 +1,4 @@
+// LINT_TAG 210E8A7EA1456F1C3CED9655A69655564BE7648D74A7B135B4A96AE1046F08F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,7 +9,7 @@ import * as dx from 'DevExpress';
 
 class TrainingManagementController extends ComponentController {
     constructor ( name, dataService, trainingmanagementdomain, trainingmanagementservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, trainingmanagementdomain );
         this.domain = trainingmanagementdomain;
         this.trainingmanagementservice = trainingmanagementservice;
         this.dataService = dataService;
@@ -23,14 +24,11 @@ class TrainingManagementController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
     }
 }
-
 
 export default TrainingManagementController;

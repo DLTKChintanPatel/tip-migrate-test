@@ -1,4 +1,4 @@
-// LINT_TAG F12CC70F9E949D4877C6D4B5CEF1BAECCAD95D4DF0B6DF81EEF1AF2F2F47E2D3
+// LINT_TAG E1FBC7889B44A9346E94F066D7BCE64CA6758025F5978E632D322980A8E38D67
 'use strict';
 
 class gtCertificationLetterService {
@@ -6,8 +6,8 @@ class gtCertificationLetterService {
         this.dataService = dataService;
     }
 
-    AmTypeToCommCritAuditList(request){
-        return this.dataService.AmTypeToCommCritAuditList(request).then(result => result.data);
+    getCalRecord(request) {
+        return this.dataService.getCalRecord(request).then(result => result.data);
     }
 
     static factory (dataService) {
@@ -15,5 +15,5 @@ class gtCertificationLetterService {
     }
 }
 
-gtCertificationLetterService.factory.$inject = ['dataService'];
+gtCertificationLetterService.factory.$inject = [ 'dataService' ];
 export default gtCertificationLetterService;

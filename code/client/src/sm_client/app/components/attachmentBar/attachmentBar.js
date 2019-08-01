@@ -1,4 +1,4 @@
-// LINT_TAG EF49B0BD389E80495D98AC84C1B36D2457812A06EBDE343039789ED4DBF3DE38
+// LINT_TAG 4B51F8AB18C43850A3B063A69CAA2B93C105EE712DB9EA9EBF8CA93D1ED035C9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -664,36 +664,42 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             var jsonData = JSON.stringify( request );
             var url = API_BASE_URL + "getAttachmentList";
 
-            $http.put( url, jsonData )
-                .then( function ( response ) {
-                    let promises = [];
-                    for (let attachment of response.data) {
-                        if (attachment.dmsn && attachment.dmsnBusinessUnit) {
-                            let params = {
-                                "dmsn":         attachment.dmsn,
-                                "businessUnit": attachment.dmsnBusinessUnit
-                            };
-                            promises.push(dataService.retriveDMDocuments(params).then(data => {
-                                if (data.data.resultList.length > 0) {
-                                    let attachmentExtra = angular.copy(attachment);
-                                    attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
-                                    attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
-                                    return [ attachmentExtra ];
-                                } else {
-                                    return [];
-                                }
-                            }));
-                        } else {
-                            promises.push(Promise.resolve([ attachment ]));
+            if (settings.attachmentGrp || settings.attachmentGrpList) {
+                $http.put( url, jsonData )
+                    .then( function ( response ) {
+                        let promises = [];
+                        for (let attachment of response.data) {
+                            if (attachment.dmsn && attachment.dmsnBusinessUnit) {
+                                let params = {
+                                    "dmsn":               attachment.dmsn,
+                                    "isForAttachmentBar": 'T',
+                                    "businessUnit":       attachment.dmsnBusinessUnit
+                                };
+                                promises.push(dataService.retriveDMDocuments(params).then(data => {
+                                    if (data.data.resultList.length > 0) {
+                                        let attachmentExtra = angular.copy(attachment);
+                                        attachmentExtra.dmStatus = data.data.resultList[0].dmStatus;
+                                        attachmentExtra.docSuperseded = data.data.resultList[0].docSuperseded;
+                                        return [ attachmentExtra ];
+                                    } else {
+                                        return [];
+                                    }
+                                }));
+                            } else {
+                                promises.push(Promise.resolve([ attachment ]));
+                            }
                         }
-                    }
-                    Promise.all(promises).then(attachments => {
-                        thisScope.attachments = [].concat.apply([], attachments);
-                        enableDisableInsertTab();
-                        thisScope.$apply();
-                    });
-                    // $scope.response = response.data;
-                }, function ( response ) { } );
+                        Promise.all(promises).then(attachments => {
+                            thisScope.attachments = [].concat.apply([], attachments);
+                            enableDisableInsertTab();
+                            thisScope.$apply();
+                        });
+                        // $scope.response = response.data;
+                    }, function ( response ) { } );
+            } else {
+                thisScope.attachments = [];
+                enableDisableInsertTab();
+            }
         }
     };
 

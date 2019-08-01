@@ -1,4 +1,4 @@
-// LINT_TAG D33986777E4D54B500E719F2B6641B7026E7B8BB3AB79DC31A411EE824EACBFD
+// LINT_TAG A47F7D90690866921B2AAD136F238147CE68C4C6617CD2F9A607F98E8A9F0D83
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -22,6 +22,7 @@ import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes, gridDoubleClick } from '../../grid/grid.controller';
 import NonconformanceController from '../nonconformance.controller';
 
@@ -35,11 +36,10 @@ class NcIdentificationController extends NonconformanceController {
         $log.info(this.$state.includes.params);
         this.stateParams = $stateParams;
         this.location = $location;
-
         //if redirected from an nc-link
         let url = new URL(window.location.href);
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
-        if (url.searchParams.get("ncsn"))  {
+        if (url && url.searchParams && url.searchParams.get("ncsn"))  {
             let ncsn = url.searchParams.get("ncsn");
             if (ncsn && !this.domain.ignoreUrl) {
                 this.ncsn = ncsn;
@@ -240,6 +240,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.setNcData(data);
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                        this.domain.setNcType(this.ncType);
                         this.ncRecord = this.ncData.ncRecord;
                         this.setHoldRelData();
                         super.setHeaderInfo( this.ncRecord, this.parentScope );
@@ -984,7 +985,6 @@ class NcIdentificationController extends NonconformanceController {
             data = data.data;
             $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
             if (data.message) {
-                validRouting = false;
                 warningMessage = self.vari[0].INVALID_ROUTING_MESSAGE;
                 if ('M' == self.ncType.validateRouting) {
                     warningMessage = warningMessage + self.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
@@ -1001,7 +1001,6 @@ class NcIdentificationController extends NonconformanceController {
                     defer.resolve(false);
                 }
             } else {
-                validRouting = true;
                 defer.resolve(true);
             }
         });
@@ -1415,7 +1414,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = data.data.message;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
                 }
             } else {
                 let serialNum = '';
@@ -2260,13 +2259,14 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "stepOrder",
-            "elementType":             "number",
+            "elementType":             "numbersearchable",
             "displayLabelID":          "STEP_ORDER",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "stepOrder",
+            "ngClickEventName":        "openStepOrderFindForm",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
@@ -2276,13 +2276,14 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "stepOrderSub",
-            "elementType":             "number",
+            "elementType":             "numbersearchable",
             "displayLabelID":          "SUB_STEP_ORDER",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "stepOrderSub",
+            "ngClickEventName":        "openStepOrderFindForm",
             "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
@@ -2299,13 +2300,24 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "workCenter",
-            "ngChangeEventName":       "dataModified",
+            "ngChangeEventName":       "changeWorkCenter",
             "ngClickEventName":        "openWorkCenterFindForm",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
             "isValidationIconVisible": true
+        },
+        {
+            "id":                "workCenterDesc",
+            "elementType":       "input",
+            "displayLabelID":    "WORK_CENTER_DESCRIPTION",
+            "isVisible":         true,
+            "drawRedBorder":     false,
+            "isReadOnly":        true,
+            "dataSourceName":    "ncRecord",
+            "bindValue":         "workCenterDesc",
+            "ngChangeEventName": "dataModified",
         },
         {
             "id":                      "ncInspector",
@@ -3387,71 +3399,71 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    openWorkflowModal() {
-        this.focusId = "";
-        //set temp values for NC data for binding
-        this.currentWorkflow.operationCode = this.ncRecord.operationCode;
-        this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
-        this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
-        this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
-        this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
-        this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
-        this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
-        this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
-        this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
-        angular.element('#workflowModal').modal('show');
-    }
+    // openWorkflowModal() {
+    //     this.focusId = "";
+    //     //set temp values for NC data for binding
+    //     this.currentWorkflow.operationCode = this.ncRecord.operationCode;
+    //     this.currentWorkflow.stepOrder = this.ncRecord.stepOrder;
+    //     this.currentWorkflow.stepOrderSub = this.ncRecord.stepOrderSub;
+    //     this.currentWorkflow.holdOperationCode = this.ncRecord.holdOperationCode;
+    //     this.currentWorkflow.holdStepOrder = this.ncRecord.holdStepOrder;
+    //     this.currentWorkflow.holdStepOrderSub = this.ncRecord.holdStepOrderSub;
+    //     this.currentWorkflow.reworkOperationCode = this.ncRecord.reworkOperationCode;
+    //     this.currentWorkflow.reworkStepOrder = this.ncRecord.reworkStepOrder;
+    //     this.currentWorkflow.reworkStepOrderSub = this.ncRecord.reworkStepOrderSub;
+    //     angular.element('#workflowModal').modal('show');
+    // }
 
-    cancelWorkflow() {
-        angular.element('#workflowModal').modal('hide');
-    }
+    // cancelWorkflow() {
+    //     angular.element('#workflowModal').modal('hide');
+    // }
 
-    workflowWarningClickOk() {
-        angular.element('#workflowModal').modal('show');
-    }
+    // workflowWarningClickOk() {
+    //     angular.element('#workflowModal').modal('show');
+    // }
 
-    saveWorkflow() {
-        let params = {
-            "businessUnit":        this.ncRecord.businessUnit,
-            "workOrder":           this.ncRecord.workOrder,
-            "holdOperationCode":   this.currentWorkflow.holdOperationCode,
-            "holdStepOrder":       this.currentWorkflow.holdStepOrder,
-            "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
-            "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
-            "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
-            "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
-        };
+    // saveWorkflow() {
+    //     let params = {
+    //         "businessUnit":        this.ncRecord.businessUnit,
+    //         "workOrder":           this.ncRecord.workOrder,
+    //         "holdOperationCode":   this.currentWorkflow.holdOperationCode,
+    //         "holdStepOrder":       this.currentWorkflow.holdStepOrder,
+    //         "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
+    //         "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
+    //         "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
+    //         "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
+    //     };
 
-        this.dataService.validateNcWorkFlow(params).then(data => {
-            if (data.data.message) {
-                this.focusId = data.data.message;
-                let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
-                this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
-                angular.element('#workflowModal').modal('hide');
-                angular.element('#workflowWarningMess').modal('show');
-            } else {
-                angular.element('#workflowModal').modal('hide');
-                if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
-                    this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
-                    this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
-                    this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
-                    this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
-                    this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
-                    this.ncRecord.operationCode = this.currentWorkflow.operationCode;
-                    this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
-                    this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
-                    this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
-                    this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
-                    this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
-                    this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
-                    this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
-                    this.domain.isNcUpdating = true;
-                    this.saveNcDataToDb();
-                }
-            }
-        });
-    }
+    //     this.dataService.validateNcWorkFlow(params).then(data => {
+    //         if (data.data.message) {
+    //             this.focusId = data.data.message;
+    //             let field = (this.focusId == "reworkOperationCode") ? "REWORK" : "HOLD";
+    //             this.warningMessage = this.vari[0].OP_DOES_NOT_EXIST_ROUTING;
+    //             this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][field]);
+    //             angular.element('#workflowModal').modal('hide');
+    //             angular.element('#workflowWarningMess').modal('show');
+    //         } else {
+    //             angular.element('#workflowModal').modal('hide');
+    //             if (this.ncRecord.operationCode != this.currentWorkflow.operationCode ||
+    //                 this.ncRecord.stepOrder != this.currentWorkflow.stepOrder ||
+    //                 this.ncRecord.holdOperationCode != this.currentWorkflow.holdOperationCode ||
+    //                 this.ncRecord.reworkOperationCode != this.currentWorkflow.reworkOperationCode ||
+    //                 this.ncRecord.reworkStepOrder != this.currentWorkflow.reworkStepOrder ||
+    //                 this.ncRecord.reworkStepOrderSub != this.currentWorkflow.reworkStepOrderSub) {
+    //                 this.ncRecord.operationCode = this.currentWorkflow.operationCode;
+    //                 this.ncRecord.stepOrder = this.currentWorkflow.stepOrder;
+    //                 this.ncRecord.holdOperationCode = this.currentWorkflow.holdOperationCode;
+    //                 this.ncRecord.holdStepOrder = this.currentWorkflow.holdStepOrder;
+    //                 this.ncRecord.holdStepOrderSub = this.currentWorkflow.holdStepOrderSub;
+    //                 this.ncRecord.reworkOperationCode = this.currentWorkflow.reworkOperationCode;
+    //                 this.ncRecord.reworkStepOrder = this.currentWorkflow.reworkStepOrder;
+    //                 this.ncRecord.reworkStepOrderSub = this.currentWorkflow.reworkStepOrderSub;
+    //                 this.domain.isNcUpdating = true;
+    //                 this.saveNcDataToDb();
+    //             }
+    //         }
+    //     });
+    // }
 
     openPhysicalAccountability() {
         this.currentPhysUpdate = false;
@@ -3866,10 +3878,13 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openNcSupplierFindForm() {
-        if (!this.getIsStatusViewOnly()) {
-            angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this);
-        }
+        this.findFormLoaded.supplier = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            if (!this.getIsStatusViewOnly()) {
+                angular.element('#supplierQuery').modal('show');
+                openSupplierFindForm(this);
+            }
+        }, 0);
     }
 
     supplierFindFormGridClickOK(supplierRowData) {
@@ -3937,7 +3952,10 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partInfoFromItemMaster(rec) {
@@ -3967,8 +3985,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     insertPoNumber() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this, true);
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this, true);
+        }, 0);
     }
 
     poNumberFindFormGridClickOK(selectedRow) {
@@ -3980,8 +4001,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.customer = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -3991,8 +4015,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openNcReceiverFindForm() {
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
+        this.findFormLoaded.receiver = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
     }
 
     receiverFindFormGridClickOK(selectedRow) {
@@ -4037,9 +4064,12 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openLocationForm() {
-        angular.element('#locationQuery').modal('show');
-        this.locationFormFrom = "currentPhysAccountability";
-        openLocationFindForm(this, this.enums.MODULE_NAME.NC);
+        this.findFormLoaded.location = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#locationQuery').modal('show');
+            this.locationFormFrom = "currentPhysAccountability";
+            openLocationFindForm(this, this.enums.MODULE_NAME.NC);
+        }, 0);
     }
 
     // locationFindFormGridClickOK(selectedRow) {
@@ -4048,8 +4078,11 @@ class NcIdentificationController extends NonconformanceController {
     // }
 
     openWorkOrderFindForm() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.workOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedRow) {
@@ -4064,14 +4097,16 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openLocationFindForm() {
-        this.locationFormFrom = "iden";
-        let findFormParams = {};
-        findFormParams.moduleType = "NC";
-        findFormParams.useContractToLocation = this.ncType.useContractToLocation;
-        findFormParams.contract = this.ncRecord.ncContract;
-
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, findFormParams);
+        this.findFormLoaded.location = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.locationFormFrom = "iden";
+            let findFormParams = {};
+            findFormParams.moduleType = "NC";
+            findFormParams.useContractToLocation = this.ncType.useContractToLocation;
+            findFormParams.contract = this.ncRecord.ncContract;
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, findFormParams);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -4086,8 +4121,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openBinLocationFindForm() {
-        angular.element('#binLocationQuery').modal('show');
-        openBinLocationFindForm(this, this.ncRecord.ncLocation);
+        this.findFormLoaded.binLocation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#binLocationQuery').modal('show');
+            openBinLocationFindForm(this, this.ncRecord.ncLocation);
+        }, 0);
     }
 
     binLocFindFormGridClickOK(selectedRows) {
@@ -4099,8 +4137,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProcessCodeFindForm() {
-        angular.element('#processCodeQuery').modal('show');
-        openProcessCodeFindForm(this);
+        this.findFormLoaded.processCode = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#processCodeQuery').modal('show');
+            openProcessCodeFindForm(this);
+        }, 0);
     }
 
     processCodeFindFormGridClickOK(selectedRow) {
@@ -4110,15 +4151,17 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProgramFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "NC";
-        findFormParams.useContractToProgram = this.ncType.useContractToProgram;
-        findFormParams.contract = this.ncRecord.ncContract;
-        findFormParams.useProjectToProgram = this.ncType.useProjectToProgram;
-        findFormParams.project = this.ncRecord.ncProject;
-
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this, findFormParams);
+        this.findFormLoaded.program = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {};
+            findFormParams.moduleType = "NC";
+            findFormParams.useContractToProgram = this.ncType.useContractToProgram;
+            findFormParams.contract = this.ncRecord.ncContract;
+            findFormParams.useProjectToProgram = this.ncType.useProjectToProgram;
+            findFormParams.project = this.ncRecord.ncProject;
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
     }
 
     programFindFormGridClickOK(selectedRow) {
@@ -4128,15 +4171,17 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openOperationFindForm() {
-        let findFormParams = {};
-        findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
-        findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
-        findFormParams.factory = this.ncRecord.ncFactoryCode;
-        findFormParams.workOrder = this.ncRecord.workOrder;
-        findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
-
-        angular.element('#OperationFind').modal('show');
-        openOperationFindForm(this, findFormParams);
+        this.findFormLoaded.operation = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {};
+            findFormParams.appliesTo = [ "APPLIES_TO_NC" ];
+            findFormParams.useFactoryToOperation = this.ncType.useFactoryToOperation;
+            findFormParams.factory = this.ncRecord.ncFactoryCode;
+            findFormParams.workOrder = this.ncRecord.workOrder;
+            findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
+            angular.element('#OperationFind').modal('show');
+            openOperationFindForm(this, findFormParams);
+        }, 0);
     }
 
     selectOperationFind(selectedRow) {
@@ -4146,15 +4191,21 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openSupPartFindForm() {
-        this.focusId = 'ncSupPn';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.ncRecord.ncPn);
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.focusId = 'ncSupPn';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.ncRecord.ncPn);
+        }, 0);
     }
 
     openMfgPartFindForm() {
-        this.focusId = 'mfgPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.ncRecord.ncPn);
+        this.findFormLoaded.alternatePart = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.ncRecord.ncPn);
+        }, 0);
     }
 
     alternatePartGridClickOK(selectedRow) {
@@ -4169,8 +4220,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openFactoryFindForm() {
-        angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this, "NC");
+        this.findFormLoaded.factory = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#factoryQuery').modal('show');
+            openFactoryFindForm(this, "NC");
+        }, 0);
     }
 
     factoryFindFormGridClickOK(selectedRow) {
@@ -4180,8 +4234,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProductGroupFindForm() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
+        this.findFormLoaded.productGroup = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     productGroupFindFormGridClickOK(selectedRow) {
@@ -4191,8 +4248,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openProductSubGroupFindForm() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
+        this.findFormLoaded.productSubGroup = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK(selectedRow) {
@@ -4202,23 +4262,29 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openWorkCenterFindForm() {
-        angular.element('#workCenterQuery').modal('show');
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.workCenter = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#workCenterQuery').modal('show');
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(selectedRow) {
         angular.element('#workCenterQuery').modal('hide');
         this.ncRecord.workCenter = selectedRow.workCenter;
+        this.ncRecord.workCenterDesc = selectedRow.wcDesc;
         this.dataModified();
     }
 
     openProjectFindForm() {
-        let findFormParams = {};
-        findFormParams.useProgramToProject = this.ncType.useProgramToProject;
-        findFormParams.programCode = this.ncRecord.ncProgramcode;
-
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
+        this.findFormLoaded.project = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {};
+            findFormParams.useProgramToProject = this.ncType.useProgramToProject;
+            findFormParams.programCode = this.ncRecord.ncProgramcode;
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this, findFormParams);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRow) {
@@ -4230,8 +4296,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.contract = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -4242,17 +4311,64 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    openStepOrderFindForm() {
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.ncRecord.workOrder, this.ncRecord.operationCode);
+        }, 0);
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow) {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            this.ncRecord.stepOrder = selectedRow[0].stepOrder;
+            this.ncRecord.operationCode = selectedRow[0].operationCode;
+            this.ncRecord.stepOrderSub = selectedRow[0].stepOrderSub;
+            this.dataModified();
+        }
+    }
+
     drilldownAuthor() {
-        this.viewInfoDrilldown(this.ncRecord.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncRecord.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
     drilldownSupervisor() {
-        this.viewInfoDrilldown(this.ncRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
     drilldownBuyer() {
-        this.viewInfoDrilldown(this.ncRecord.ncBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncRecord.ncBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        }, 0);
     }
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.ncRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.ncRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        }, 0);
+    }
+
+    phyAccDrilldownCheckedInBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+    phyAccDrilldownCheckOutBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+    phyAccDrilldownReleaseBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     openAssociatedReceiverModal() {
@@ -4340,10 +4456,13 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     addNewReceivers() {
-        this.addNewReceiversFlag = true;
-        angular.element("#associatedReceiverModal").modal("hide");
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
+        this.findFormLoaded.receiver = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.addNewReceiversFlag = true;
+            angular.element("#associatedReceiverModal").modal("hide");
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
     }
 
     addNewAssociatedReceivers(selectedRowReceiver) {
@@ -4810,8 +4929,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     addAssocWO() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", this.ncRecord.ncPn);
+        this.findFormLoaded.workOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", this.ncRecord.ncPn);
+        }, 0);
     }
 
     addNewAssociatedWO(workOrder) {
@@ -5116,8 +5238,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     openManufacturerFindForm() {
-        angular.element('#manufacturerQuery').modal('show');
-        openManufacturerFindForm(this);
+        this.findFormLoaded.manufacturer = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#manufacturerQuery').modal('show');
+            openManufacturerFindForm(this);
+        }, 0);
     }
 
     manufacturerFindFormGridClickOK(selectedRow) {
@@ -5258,6 +5383,30 @@ class NcIdentificationController extends NonconformanceController {
                     this.saveNcDataToDb();
                 }
             });
+    }
+
+    changeWorkCenter() {
+        this.dataModified();
+        if (this.ncRecord.workCenter && this.ncRecord.workCenter != "" && this.ncRecord.workCenter != null) {
+            let params = {
+                "workCenter":   this.ncRecord.workCenter,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findWorkCenterList(params).then(data =>{
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.data.workCenterList && data.data.workCenterList.length > 0) {
+                        this.ncRecord.workCenterDesc = data.data.workCenterList[0].wcDesc;
+                    } else {
+                        this.ncRecord.workCenterDesc = "";
+                    }
+                }
+            });
+        } else {
+            this.ncRecord.workCenterDesc = "";
+        }
     }
 }
 

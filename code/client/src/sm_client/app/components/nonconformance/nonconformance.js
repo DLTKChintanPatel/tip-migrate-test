@@ -1,4 +1,4 @@
-// LINT_TAG 49B72D1E60F9F78FB415A3D1ACE31BD1BACA5DE22D8B84DABF1E0113CBA3B2E6
+// LINT_TAG C1925AB26DFA1C4FE17146DFEAB2574602CFE5212FFD9BD612A993FBF030FAF5
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,10 +19,8 @@ import nonconformanceService from './nonconformance.svc';
 import 'angular-ui-sortable';
 import template from './nonconformance.html!text';
 import controller from './nonconformanceState.controller';
-import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
-import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
-import LinkedCaCreationPrompt from '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
+import StepOrderFindForm from '../common/stepOrderFindForm/stepOrderFindForm';
 
 let nonconformanceComponent = function () {
     return {
@@ -48,12 +46,10 @@ let nonconformance = angular.module( 'app.nonconformance', [
     ncClosure.name,
     ncTypeList.name,
     ncActionHistory.name,
-    'reassigneefindform',
-    'infodrilldownform',
-    'loginidfindform',
     'linkedcacreationprompt',
     'attachmentBar',
-    messageDialogBox.name
+    messageDialogBox.name,
+    StepOrderFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

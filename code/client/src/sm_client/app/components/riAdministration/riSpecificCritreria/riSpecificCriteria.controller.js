@@ -1,11 +1,11 @@
-// LINT_TAG F7FD6861EDDC7B1B5E85E0DB6C97DD44159F501F2E6B52D8BA8C934AE5D841F5
+// LINT_TAG 48DE6433642E186514D6CC62C6EE46734CEF79BD77E50B64AB9B6BF122111525
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
-import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import ComponentController from '../../components.controller';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
@@ -23,17 +23,17 @@ class RiSpecificCriteriaController extends ComponentController {
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
         let self = this;
 
-        $scope.$on( 'LANGUAGE_READY', function () {
+        $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
             getGridInstance(self.specCritWizListGridContainer).option('columns', self.getListGridColumns(self.vari[0]));
             getGridInstance(self.newSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0], self.showError));
             getGridInstance(self.prevSpecCritGridContainer).option('columns', self.getListGridColumns(self.vari[0]));
-        } );
+        });
 
         this.lookupObj = {
             "partNumber":    "PART_NUMBER",
@@ -62,81 +62,79 @@ class RiSpecificCriteriaController extends ComponentController {
         this.showError = false;
     }
 
-    getIpSetup () {
-        if ( !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getRiSetup( params ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-                } else {
-                    this.domain.ipSetup = data.data.riSetup;
-                }
-            } );
-            this.updateHeaderInfo();
-        }
+    getIpSetup() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getRiSetup(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#specCriteriaParentWarningModal").modal("show");
+            } else {
+                this.domain.ipSetup = data.data.riSetup;
+            }
+        });
+        this.updateHeaderInfo();
     }
 
-    setRecord ( record, scope ) {
+    setRecord(record, scope) {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
         this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
         this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
-        this.updateHeaderInfo( record );
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.updateHeaderInfo(record);
+        this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
-    checkIfUnsavedDataAvailable () {
-        this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        if ( this.domain.modifiedCritRecord && Object.keys( this.domain.modifiedCritRecord ).length > 0 ) {
+    checkIfUnsavedDataAvailable() {
+        this.critCodeScope.$broadcast('UPDATE_DOMAIN_OBJ');
+        if (this.domain.modifiedCritRecord && Object.keys(this.domain.modifiedCritRecord).length > 0) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+            angular.element("#specCriteriaParentWarningModal").modal("show");
             return true;
         }
         return false;
     }
 
     // Navigation
-    prevRecord () {
-        $log.info( 'prevRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex > 0 ) {
+    prevRecord() {
+        $log.info('prevRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex > 0) {
                 this.domain.currentCritRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
 
-    nextRecord () {
-        $log.info( 'nextRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex < this.domain.currentGridResults.length - 1 ) {
+    nextRecord() {
+        $log.info('nextRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentCritRecordIndex < this.domain.currentGridResults.length - 1) {
                 this.domain.currentCritRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
 
-    firstRecord () {
-        $log.info( 'firstRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+    firstRecord() {
+        $log.info('firstRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
 
-    lastRecord () {
-        $log.info( 'lastRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+    lastRecord() {
+        $log.info('lastRecord');
+        if (!this.checkIfUnsavedDataAvailable()) {
+            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
+                this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope);
             }
         }
     }
@@ -201,7 +199,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 "supplier":     this.newHeaderObj.supplier
             };
         }
-        this.dataService.getSupplierName(params).then(data=>{
+        this.dataService.getSupplierName(params).then(data => {
             if (target == 'main') {
                 this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
             } else if (target == 'copyCriteria') {
@@ -235,23 +233,23 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    openPartFind () {
+    openPartFind() {
         this.findFormTarget = 'main';
-        openPartNumberFindForm( this, true );
+        openPartNumberFindForm(this, true);
     }
 
-    openCopyCriteriaPartFind () {
+    openCopyCriteriaPartFind() {
         this.findFormTarget = 'copyCriteria';
-        openPartNumberFindForm( this, true );
+        openPartNumberFindForm(this, true);
     }
 
-    openNewHeaderPartFind () {
+    openNewHeaderPartFind() {
         this.findFormTarget = 'newHeaderCriteria';
-        openPartNumberFindForm( this, true );
+        openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK ( rowData ) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    partNumberFindFormGridClickOK(rowData) {
+        angular.element('#partNumberQuery').modal('hide');
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.headerData.partNumber = rowData[0].partNumber;
@@ -267,75 +265,76 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    openCustomerFindForm () {
-        angular.element( '#customerQuery' ).modal( 'show' );
-        openCustomerFindForm( this );
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
     }
 
-    customerFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#customerQuery' ).modal( 'hide' );
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
         this.domain.headerData.customer = selectedRow[0].customer;
     }
 
-    saveRecord () {
-        this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        if ( this.domain.modifiedCritRecord ) {
-            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
-            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
-            if ( this.domain.recordCreationInProcess ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
-                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
+    saveRecord() {
+        this.critCodeScope.$broadcast('UPDATE_DOMAIN_OBJ');
+        if (this.domain.modifiedCritRecord) {
+            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML(this.domain.modifiedCritRecord.instText);
+            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML(this.domain.modifiedCritRecord.reviewText);
+            if (this.domain.recordCreationInProcess) {
+                this.mergeHeaderInfoToDataToBeSaved(this.domain.headerData, this.domain.modifiedCritRecord);
+                if (!this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '') {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
                     return;
                 }
 
-                if ( this.checkIfHeaderValuesEmpty() ) {
+                if (this.checkIfHeaderValuesEmpty()) {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                    angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+                    angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
                     return;
                 }
             }
             if (this.checkIfInspectionTypesSelected()) {
                 this.warningYesNoMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
-                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+                angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
                 return;
             }
             this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
+            return this.saveDataToDb();
         }
     }
 
-    cancelEdit () {
+    cancelEdit() {
         this.domain.modifiedCritRecord = null;
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
-        this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.domain.headerData = {};
+        this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
-    createNewCrit () {
-        this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+    createNewCrit() {
+        this.critCodeScope.$broadcast('CREATE_NEW_CRIT');
     }
 
     copyHeader() {
-        this.critCodeScope.$broadcast( 'COPY_HEADER' );
+        this.critCodeScope.$broadcast('COPY_HEADER');
     }
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
+    removeHeadAndBodyTagsFromHTML(memoText) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
-        let wrapped = $( "<div>" + htmlText + "</div>" );
-        wrapped.find( "meta" ).remove();
-        wrapped.find( "title" ).remove();
+        $log.info('Original text :' + htmlText);
+        let wrapped = $("<div>" + htmlText + "</div>");
+        wrapped.find("meta").remove();
+        wrapped.find("title").remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        $log.info('Modified text with Head and Body removed :' + memoText);
         return memoText;
     }
 
-    updateHeaderInfo ( critRecord ) {
+    updateHeaderInfo(critRecord) {
         this.domain.headerData.operationCode = critRecord ? critRecord.operationCode : "";
         this.domain.headerData.partNumber = critRecord ? critRecord.partNumber : "";
         this.domain.headerData.processCode = critRecord ? critRecord.processCode : "";
@@ -347,117 +346,119 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
     }
 
-    mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
-        $log.info( "mergeHeaderInfoToDataToBeSaved" );
-        Object.keys( objToBeMerged ).forEach( function ( key ) {
+    mergeHeaderInfoToDataToBeSaved(objToBeMerged, objToBeMergedWith) {
+        $log.info("mergeHeaderInfoToDataToBeSaved");
+        Object.keys(objToBeMerged).forEach(function (key) {
             objToBeMergedWith[key] = objToBeMerged[key];
-        } );
+        });
         return objToBeMergedWith;
     }
 
     deleteWarning() {
         this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
-        angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+        angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
         this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord () {
-        if ( this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0 ) {
+    deleteRecord() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0) {
             let params = {
                 "critRecord":   this.domain.selectedListRow,
                 "businessUnit": this.userData.businessUnit,
                 "isDeleting":   true
             };
-            this.dataService.saveRiCriteriaRecord( params ).then( data =>{
-                if ( data.data.message ) {
+            this.dataService.saveRiCriteriaRecord(params).then(data => {
+                if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
                 } else {
-                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                    if (this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf(this.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            this.domain.criteriaGridData.splice(rowIndex, 1);
                         }
                     }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                    if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+                        let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            this.domain.currentGridResults.splice(rowIndex, 1);
                         }
                     }
                     this.domain.selectedListRow = null;
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go( "app.rispecificcriteria.rispecificcriterialist" );
+                    this.$state.go("app.rispecificcriteria.rispecificcriterialist");
                 }
-            } );
+            });
         }
     }
 
-    reactivateRecord () {
-        if ( this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0 ) {
+    reactivateRecord() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0) {
             let params = {
                 "critRecord":     this.domain.selectedListRow,
                 "businessUnit":   this.userData.businessUnit,
                 "isReactivating": true
             };
-            this.dataService.saveRiCriteriaRecord( params ).then( data =>{
-                if ( data.data.message ) {
+            this.dataService.saveRiCriteriaRecord(params).then(data => {
+                if (data.data.message) {
                     this.warningMessage = this.getVariMessage(data.data.message);
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
                 } else {
-                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                    if (this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf(this.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            this.domain.criteriaGridData.splice(rowIndex, 1);
                         }
                     }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                    if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+                        let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+                        if (rowIndex > -1) {
+                            this.domain.currentGridResults.splice(rowIndex, 1);
                         }
                     }
                     this.domain.selectedListRow = null;
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go( "app.rispecificcriteria.rispecificcriterialist" );
+                    this.$state.go("app.rispecificcriteria.rispecificcriterialist");
                 }
-            } );
+            });
         }
     }
 
-    saveDataToDb () {
-        $log.info( "saveDataToDb" );
+    saveDataToDb() {
+        $log.info("saveDataToDb");
         this.domain.modifiedCritRecord.whoModified = this.userData.loginId;
         let params = {
             "critRecord":           this.domain.modifiedCritRecord,
             "requiredToolsList":    this.domain.requiredToolsList,
             "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0 ) ? false : true,
+            "isCreating":           (this.domain.modifiedCritRecord.riCriteriaPk != 0 && this.domain.modifiedCritRecord.riCriteriaPk > 0) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.riCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
 
-        this.dataService.saveRiCriteriaRecord( params ).then( data =>{
+        return this.dataService.saveRiCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
+            let isSuccess = false;
             if ( data.data.message ) {
                 if ( data.data.message == "RI_CRIT_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.data.message == "RI_CRIT_NOT_FOUND" ) {
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
+                } else if (data.data.message == "RI_CRIT_NOT_FOUND") {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
                 } else {
                     this.saveFunc = this.saveDataToDb;
-                    this.handleValidationErrors( data.data.message );
+                    this.handleValidationErrors(data.data.message);
                 }
             } else {
+                isSuccess = true;
                 // this.domain.modifiedCritRecord = null;
-                if ( params.isUpdating ) {
+                if (params.isUpdating) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else {
-                    this.domain.currentGridResults.push( data.data.critRecord );
+                    this.domain.currentGridResults.push(data.data.critRecord);
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                     // this.domain.criteriaGridData.push( data.data.critRecord );
                     // this.domain.headerDisable = false
@@ -469,26 +470,27 @@ class RiSpecificCriteriaController extends ComponentController {
                 //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
                 //     this.domain.criteriaGridData.push(data.data.critRecord);
                 // }
-                this.setRecord( data.data.critRecord, this.Scope );
+                this.setRecord(data.data.critRecord, this.Scope);
             }
+            return isSuccess;
         } );
     }
 
-    preventWarningMessageClickOk () {
-        switch ( this.warningMessage ) {
+    preventWarningMessageClickOk() {
+        switch (this.warningMessage) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
-                setTimeout( "$( '#critCode' ).focus()", 10 );
+                setTimeout("$( '#critCode' ).focus()", 10);
                 break;
             case this.vari[0].IP_CRIT_EXIST:
-                setTimeout( "$( '#operationCode' ).focus()", 10 );
+                setTimeout("$( '#operationCode' ).focus()", 10);
                 break;
             default:
                 break;
         }
     }
 
-    softWarningMessageClickYes () {
-        switch ( this.warningYesNoMessage ) {
+    softWarningMessageClickYes() {
+        switch (this.warningYesNoMessage) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
             case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 break;
@@ -496,7 +498,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.createCritFromWizard();
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
-                angular.element( '#copyWizardModal' ).modal( 'hide' );
+                angular.element('#copyWizardModal').modal('hide');
                 break;
             default: {
                 let self = this;
@@ -514,8 +516,8 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    softWarningMessageClickNo () {
-        switch ( this.warningYesNoMessage ) {
+    softWarningMessageClickNo() {
+        switch (this.warningYesNoMessage) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
             case this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED:
                 break;
@@ -530,20 +532,20 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    handleValidationErrors ( message ) {
+    handleValidationErrors(message) {
         let errors;
         let isJson = true;
         var self = this;
         try {
-            errors = JSON.parse( message );
-        } catch ( e ) {
+            errors = JSON.parse(message);
+        } catch (e) {
             isJson = false;
         }
-        if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
-            this.warningMessage = this.getVariMessage( message );
-            angular.element( '#specCriteriaParentWarningModal' ).modal( 'show' );
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            this.warningMessage = this.getVariMessage(message);
+            angular.element('#specCriteriaParentWarningModal').modal('show');
         } else {
-            this.warningMessage = '' ;
+            this.warningMessage = '';
             this.domain.focusId = "";
             this.validData = true;
             this.domain.savedDataWarningMsgs = [];
@@ -554,101 +556,101 @@ class RiSpecificCriteriaController extends ComponentController {
             let ekey = "";
             let dkey = "";
 
-            Object.keys( errors ).forEach( key => {
+            Object.keys(errors).forEach(key => {
                 let valType = errors[key][0];
-                if ( valType == 'V' || valType == 'N' ) {
+                if (valType == 'V' || valType == 'N') {
                     self.validData = false;
                     //
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ? self.vari[0][dkey] : dkey ) + '\n' );
-                    if ( self.domain.focusId == "" ) {
+                    errorMsg += (str.replace("%1%", self.vari[0][dkey] ? self.vari[0][dkey] : dkey) + '\n');
+                    if (self.domain.focusId == "") {
                         self.domain.focusId = key;
                     }
                 } else {
                     ekey = errors[key][1];
                     let pair = [ key, ekey ];
-                    self.domain.savedDataWarningMsgs.push( pair );
+                    self.domain.savedDataWarningMsgs.push(pair);
                 }
-            } );
+            });
 
-            if ( !this.validData ) {
+            if (!this.validData) {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                angular.element( '#specCriteriaParentWarningModal' ).modal( 'show' );
+                angular.element('#specCriteriaParentWarningModal').modal('show');
             } else {
                 // If there are Warnings, user must accept them to continue
-                if ( this.domain.savedDataWarningMsgs != [] ) {
+                if (this.domain.savedDataWarningMsgs != []) {
                     this.showNextWarningMessage();
                 }
             }
         }
     }
 
-    showNextWarningMessage () {
-        if ( this.domain.savedDataWarningMsgs.length ) {
+    showNextWarningMessage() {
+        if (this.domain.savedDataWarningMsgs.length) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.lookupObj[key];
 
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
-            this.warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
-            angular.element( '#specCriteriaYesNoParentWarningModal' ).modal( 'show' );
+            this.warningYesNoMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            angular.element('#specCriteriaYesNoParentWarningModal').modal('show');
             return false;
         } else {
-            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            $log.info("showNextWarn-save: ", this.domain.ipDto);
             this.saveFunc();
             return true;
         }
     }
 
-    doFocus () {
-        if ( this.domain.focusId ) { //set focus for validation.
-            $( '#' + this.domain.focusId ).focus();
+    doFocus() {
+        if (this.domain.focusId) { //set focus for validation.
+            $('#' + this.domain.focusId).focus();
             this.domain.focusId = "";
         }
     }
 
-    checkIfHeaderValuesEmpty () {
-        $log.info( "checkIfHeaderValuesEmpty" );
-        if ( !this.domain.headerData || ( this.isEmptyOrNull( this.domain.headerData.partNumber ) && this.isEmptyOrNull( this.domain.headerData.operationCode )
-        && this.isEmptyOrNull( this.domain.headerData.customerNumber ) && this.isEmptyOrNull( this.domain.headerData.partRevision ) &&
-            this.isEmptyOrNull( this.domain.headerData.processCode ) && this.isEmptyOrNull( this.domain.headerData.stepOrder ) &&
-            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) ) ) {
+    checkIfHeaderValuesEmpty() {
+        $log.info("checkIfHeaderValuesEmpty");
+        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
+            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
+            this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
+            this.isEmptyOrNull(this.domain.headerData.stepOrderSub))) {
             return true;
         }
         return false;
     }
 
-    checkIfInspectionTypesSelected () {
-        $log.info( "checkIfInspectionTypesSelected" );
+    checkIfInspectionTypesSelected() {
+        $log.info("checkIfInspectionTypesSelected");
         let result = false;
         if ("F" == this.domain.modifiedCritRecord.firstarticle && "F" == this.domain.modifiedCritRecord.lotByLot &&
-            "F" == this.domain.modifiedCritRecord.periodicInsp && "F" == this.domain.modifiedCritRecord.engineering  &&
+            "F" == this.domain.modifiedCritRecord.periodicInsp && "F" == this.domain.modifiedCritRecord.engineering &&
             "F" == this.domain.modifiedCritRecord.sourceInsp) {
             result = true;
         }
         return result;
     }
 
-    isEmptyOrNull ( fieldValue ) {
-        if ( !fieldValue || fieldValue.trim() == "" ) {
+    isEmptyOrNull(fieldValue) {
+        if (!fieldValue || fieldValue.trim() == "") {
             return true;
         }
     }
 
-    dataChangedParentClass () {
+    dataChangedParentClass() {
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
     }
 
-    checkGoingToStateToSaveModifiedData () {
+    checkGoingToStateToSaveModifiedData() {
         let goingToState = super.getGoingToState();
-        if ( goingToState == "app.rispecificcriteria.rispecificcriteriadetail"
+        if (goingToState == "app.rispecificcriteria.rispecificcriteriadetail"
             || goingToState == "app.rispecificcriteria.rispecificcriteriareview"
             || goingToState == "app.rispecificcriteria.rispecificcriteriausage"
             || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail"
@@ -659,7 +661,7 @@ class RiSpecificCriteriaController extends ComponentController {
         return true;
     }
 
-    checkSaveDataFlag () {
+    checkSaveDataFlag() {
         return this.domain.saveDataDisable;
     }
 
@@ -699,7 +701,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "poLine":       this.copyWizQuery.poLine,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getRiSpecCriteriaList(params).then(data =>{
+        this.dataService.getRiSpecCriteriaList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#specCriteriaParentWarningModal").modal("show");
@@ -708,7 +710,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.newHeaderObj = {};
                 this.selectedCritCopyFromList = [];
                 this.isCritCreated = false;
-                this.specCritWizList = data.data.riCriteriaRecords ?  data.data.riCriteriaRecords : [];
+                this.specCritWizList = data.data.riCriteriaRecords ? data.data.riCriteriaRecords : [];
                 // angular.element("#critQueryResultTab").tab('show');
                 setTimeout(() => {
                     angular.element("#fndContResult").trigger('click');
@@ -740,7 +742,7 @@ class RiSpecificCriteriaController extends ComponentController {
 
     getSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -755,50 +757,50 @@ class RiSpecificCriteriaController extends ComponentController {
         };
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (e.component.getSelectedRowKeys().length == 0) {
                 e.component.selectRowsByIndexes([ 0 ]);
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
             // self.domain.clear();
             this.selectedCritCopyFromList = e.selectedRowsData;
             this.prevSpecCritList = angular.copy(e.selectedRowsData);
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.specCritWizListGridContainer, this.specCritWizListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.specCritWizListGridContainer, this.specCritWizListGenericName, this.gridConfigList, this.vari[0], false );
+        gridConfig.stateStoring = initGridStateStoring(this, this.specCritWizListGridContainer, this.specCritWizListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.specCritWizListGridContainer, this.specCritWizListGenericName, this.gridConfigList, this.vari[0], false);
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.specCritWizList );
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.specCritWizList);
         };
         return gridConfig;
     }
 
     getNewSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0], this.showError );
+        gridConfig.columns = this.getListGridColumns(this.vari[0], this.showError);
         gridConfig.height = 200;
-        gridConfig.stateStoring = initGridStateStoring( this, this.newSpecCritGridContainer, this.newSpecCritGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false );
+        gridConfig.stateStoring = initGridStateStoring(this, this.newSpecCritGridContainer, this.newSpecCritGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false);
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.newSpecCritGridConfig );
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.newSpecCritGridConfig);
         };
         return gridConfig;
     }
 
     getPrevSpecCritWizListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
-        gridConfig.stateStoring = initGridStateStoring( this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName );
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.stateStoring = initGridStateStoring(this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName);
         gridConfig.height = 200;
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false );
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false);
             //Add pivot grid button
-            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.prevSpecCritGridConfig );
+            activatePivotGrid(e, this.vari[0], this.pivotGridConfig, this.prevSpecCritGridConfig);
         };
         return gridConfig;
     }
@@ -832,10 +834,10 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     validateNewHeaderEntry() {
-        if ( !this.newHeaderObj || ( this.isEmptyOrNull( this.newHeaderObj.partNumber ) && this.isEmptyOrNull( this.newHeaderObj.supplier )
-            && this.isEmptyOrNull( this.newHeaderObj.partRevision ) &&
-            this.isEmptyOrNull( this.newHeaderObj.siteCode ) && this.isEmptyOrNull( this.newHeaderObj.manufacturer ) &&
-            this.isEmptyOrNull( this.newHeaderObj.poLine ) && this.isEmptyOrNull( this.newHeaderObj.poNumber ) ) ) {
+        if (!this.newHeaderObj || (this.isEmptyOrNull(this.newHeaderObj.partNumber) && this.isEmptyOrNull(this.newHeaderObj.supplier)
+            && this.isEmptyOrNull(this.newHeaderObj.partRevision) &&
+            this.isEmptyOrNull(this.newHeaderObj.siteCode) && this.isEmptyOrNull(this.newHeaderObj.manufacturer) &&
+            this.isEmptyOrNull(this.newHeaderObj.poLine) && this.isEmptyOrNull(this.newHeaderObj.poNumber))) {
             return false;
         }
         return true;
@@ -847,7 +849,7 @@ class RiSpecificCriteriaController extends ComponentController {
             "riCritList":   this.selectedCritCopyFromList,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.validateRiSpecCritList(params).then(data =>{
+        this.dataService.validateRiSpecCritList(params).then(data => {
             if (data.data.message && data.data.message != "RI_CRIT_EXIST") {
                 this.warningMessage = data.data.message;
                 angular.element("#specCriteriaParentWarningModal").modal("show");
@@ -870,7 +872,7 @@ class RiSpecificCriteriaController extends ComponentController {
 
     mergeNewHeaderWithSelectedCritRows() {
         if (this.selectedCritCopyFromList) {
-            for (let i = 0;i < this.selectedCritCopyFromList.length;i++) {
+            for (let i = 0; i < this.selectedCritCopyFromList.length; i++) {
                 this.selectedCritCopyFromList[i].partNumber = this.newHeaderObj.partNumber ? this.newHeaderObj.partNumber : this.selectedCritCopyFromList[i].partNumber;
                 this.selectedCritCopyFromList[i].partRevision = this.newHeaderObj.partRevision ? this.newHeaderObj.partRevision : this.selectedCritCopyFromList[i].partRevision;
                 this.selectedCritCopyFromList[i].supplier = this.newHeaderObj.supplier ? this.newHeaderObj.supplier : this.selectedCritCopyFromList[i].supplier;
@@ -931,7 +933,7 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     navigateToDetailPage() {
-        this.$state.go( "app.rispecificcriteria.rispecificcriteriadetail" );
+        this.$state.go("app.rispecificcriteria.rispecificcriteriadetail");
     }
 
     getListGridColumns(lang, errorVisible) {
@@ -1257,13 +1259,13 @@ class RiSpecificCriteriaController extends ComponentController {
         return columns;
     }
 
-    openSkillLevelFindFormModal () {
-        angular.element( '#skillLevelQuery' ).modal( 'show' );
-        openSkillLevelFindForm( this, "RI" );
+    openSkillLevelFindFormModal() {
+        angular.element('#skillLevelQuery').modal('show');
+        openSkillLevelFindForm(this, "RI");
     }
 
-    skillLevelFindFormGridClickOK ( rowData ) {
-        angular.element( '#skillLevelQuery' ).modal( 'hide' );
+    skillLevelFindFormGridClickOK(rowData) {
+        angular.element('#skillLevelQuery').modal('hide');
         if (rowData) {
             this.domain.queryObject.skillLevel = rowData.skillLevel;
         }

@@ -1,6 +1,6 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-xs-12" style="height:300px">
+        <div class="col-xs-12">
             <tipgrid
             gridcontainer="vm.caActionHistoryGridContainer"
             gridconfig="vm.caActionHistoryGridConfig"
@@ -26,7 +26,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-12" style"padding-bottom: 25px">
+            <div class="col-sm-12" style="padding-bottom: 25px">
                 <textarea class="form-control" rows="6" ng-model="vm.currentActionHistoryComments" readonly></textarea><!--ng-model=""-->
             </div>
         </div>
@@ -47,4 +47,4 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>

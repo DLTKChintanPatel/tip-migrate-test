@@ -1,4 +1,4 @@
-// LINT_TAG 3BB85674E5BAFE258730FF88C4377224B01C3EA2EE2FB5182731DC8D944E464D
+// LINT_TAG FA419D31AE6DE968C88C8B615D3CF223270B99A205D0736A5B9F600CC3744B0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -32,6 +32,7 @@ class BusinessUnitSetupController extends ComponentController {
                 self.springlogout();
             }
         });
+        this.interfaceTabEnabled = this.userData.menuAccessMap.ACtsAcBumInterface487 && this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'N';
         // this.activate();
     }
 
@@ -110,7 +111,6 @@ class BusinessUnitSetupController extends ComponentController {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.businessUnitList[this.domain.currentRecordIndex]);
         }
-
     }
 
     lastRecord() {
@@ -124,7 +124,7 @@ class BusinessUnitSetupController extends ComponentController {
         }
     }
 
-    setRecord(record){
+    setRecord(record) {
         this.domain.setCurrentRecord(record);
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
@@ -145,49 +145,48 @@ class BusinessUnitSetupController extends ComponentController {
         this.domain.saveDataDisable = false;
     }
 
-    cancelData(){
+    cancelData() {
         this.domain.resetBuObj();
         this.buscope.$broadcast('CANCEL_DATA');
     }
 
-    deleteBuConfirm(){
-        this.warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE
-        angular.element("#menuItemBuWarningYesNoModal").modal("show")
-        this.softWarningMessageClickYes = this.deleteRecord
+    deleteBuConfirm() {
+        this.warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE;
+        angular.element("#menuItemBuWarningYesNoModal").modal("show");
+        this.softWarningMessageClickYes = this.deleteRecord;
         this.softWarningMessageClickNo = null;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         let params = {
-            businessUnitObj :   this.domain.currentBuRecord,
-            isCreating:         false,
-            isUpdating:         false,
-            isDeleting:         true
-        }
+            "businessUnitObj": this.domain.currentBuRecord,
+            "isCreating":      false,
+            "isUpdating":      false,
+            "isDeleting":      true
+        };
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show")
-                this.preventWarningMessageClickOk = null
-            }
-            else{
-                this.domain.businessUnitList = []
+                angular.element("#menuItemBuWarningModal").modal("show");
+                this.preventWarningMessageClickOk = null;
+            } else {
+                this.domain.businessUnitList = [];
                 this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
             }
         });
     }
 
-     // save data
-     saveData(){
-        let buObjReq = {}
-        this.setCommentTextInReqObj(buObjReq)
+    // save data
+    saveData() {
+        let buObjReq = {};
+        this.setCommentTextInReqObj(buObjReq);
         // this.ncscope.$broadcast('SAVE_DATA');
-        
-        if( !this.domain.currentBuRecord.gbusinessUnitPk){
-            if(!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3){
+
+        if ( !this.domain.currentBuRecord.gbusinessUnitPk) {
+            if (!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT;
-                angular.element("#menuItemBuWarningModal").modal("show")
-                // this.preventWarningMessageClickOk = function(){ 
+                angular.element("#menuItemBuWarningModal").modal("show");
+                // this.preventWarningMessageClickOk = function(){
                 //     setTimeout( function () {
                 //         $("#ncTypeFld").focus();
                 // }, 300 );}
@@ -196,61 +195,58 @@ class BusinessUnitSetupController extends ComponentController {
             // else if(!this.validateDispositionForce()){
             //     return;
             // }
-            buObjReq = this.domain.currentBuRecord
+            buObjReq = this.domain.currentBuRecord;
             // buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
-        }
-        else{
+        } else {
             // if(!this.validateDispositionForce()){
             //     return;
             // }
-            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk? this.domain.currentBuRecord.gbusinessUnitPk : 0;
+            buObjReq.gbusinessUnitPk = this.domain.currentBuRecord.gbusinessUnitPk ? this.domain.currentBuRecord.gbusinessUnitPk : 0;
             buObjReq.businessUnit = this.domain.currentBuRecord.businessUnit;
             buObjReq.businessUnitRev = this.domain.currentBuRecord.businessUnitRev;
-            for(var prop in this.domain.currentBuRecord){
-                if(this.domain.currentBuRecord[prop] != this.domain.originalRecord[prop] ){
+            for (var prop in this.domain.currentBuRecord) {
+                if (this.domain.currentBuRecord[prop] != this.domain.originalRecord[prop] ) {
                     buObjReq[prop] = this.domain.currentBuRecord[prop];
                 }
             }
         }
 
-        if(buObjReq.reportHeaderImage){
+        if (buObjReq.reportHeaderImage) {
             var tempReportHeaderImage = angular.copy(buObjReq.reportHeaderImage);
             delete buObjReq.reportHeaderImage;
         }
 
         let params = {
-            businessUnitObj :   buObjReq,
-            isCreating:         buObjReq.gbusinessUnitPk? false: true,
-            isUpdating:         buObjReq.gbusinessUnitPk? true: false,
-            isDeleting:         false,
-            strReportHeaderImage: tempReportHeaderImage? tempReportHeaderImage : null
+            "businessUnitObj":      buObjReq,
+            "isCreating":           buObjReq.gbusinessUnitPk ? false : true,
+            "isUpdating":           buObjReq.gbusinessUnitPk ? true : false,
+            "isDeleting":           false,
+            "strReportHeaderImage": tempReportHeaderImage ? tempReportHeaderImage : null
             // useHistory:         this.useHistory
-        }
+        };
         this.dataService.saveOrUpdateBusinessUnit(params).then(data =>{
-            if(data.data.message == "ACTIVE_DUPLICATE_BU_EXIST"){
+            if (data.data.message == "ACTIVE_DUPLICATE_BU_EXIST") {
                 this.warningMessage = this.vari[0].ACTIVE_DUPLICATE_BU_EXIST;
-                angular.element("#menuItemBuWarningModal").modal("show")
+                angular.element("#menuItemBuWarningModal").modal("show");
                 // this.preventWarningMessageClickOk = null
-            }
-            else if(data.data.message == "INACTIVE_DUPLICATE_BU_EXIST"){
+            } else if (data.data.message == "INACTIVE_DUPLICATE_BU_EXIST") {
                 this.warningYesNoMessage = this.vari[0].INACTIVE_DUPLICATE_BU_EXIST;
-                angular.element("#menuItemBuWarningModal").modal("show")
+                angular.element("#menuItemBuWarningModal").modal("show");
             //     this.typeHist = data.data.ncTypeHist;
             //     this.domain.ncType.typeRev = this.typeHist.typeRev;
             //     this.clickWarningYes = this.setHistoryToData;
             //     this.clickWarningNo = this.saveData;
-            } else if(data.data.message){
+            } else if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show")
-                this.preventWarningMessageClickOk = null
-            }
-            else{
-                if(data.data.businessUnitResponseObj){
+                angular.element("#menuItemBuWarningModal").modal("show");
+                this.preventWarningMessageClickOk = null;
+            } else {
+                if (data.data.businessUnitResponseObj) {
                     // this.useHistory = false
                     this.domain.currentBuRecord = data.data.businessUnitResponseObj;
                     this.domain.currentBuRecord.isCommentRevised = "F";
                     this.domain.originalRecord = angular.copy(this.domain.currentBuRecord);
-                    this.domain.currentBuRecord.commentText ="";
+                    this.domain.currentBuRecord.commentText = "";
                     this.domain.originalNcType = angular.copy(this.domain.currentBuRecord);
                     if ( !params.isCreating ) {
                         this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitResponseObj;
@@ -263,25 +259,25 @@ class BusinessUnitSetupController extends ComponentController {
                     this.domain.saveDataDisable = true;
                 }
             }
-        })
+        });
     }
 
-    setCommentTextInReqObj(buObjReq){
+    setCommentTextInReqObj(buObjReq) {
         buObjReq.isCommentRevised = this.domain.currentBuRecord.isCommentRevised;
-        if(this.domain.currentBuRecord && this.domain.currentBuRecord.isCommentRevised == "T"){
+        if (this.domain.currentBuRecord && this.domain.currentBuRecord.isCommentRevised == "T") {
             buObjReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentBuRecord.commentText);
         }
     }
 
-    createTrigger(){
+    createTrigger() {
         this.parentBuList = [];
-        for(var i=0; i < this.domain.businessUnitList.length; i++){
-            if(this.domain.businessUnitList[i].buIsMasterBu == "T"){
+        for (var i = 0; i < this.domain.businessUnitList.length; i++) {
+            if (this.domain.businessUnitList[i].buIsMasterBu == "T") {
                 this.parentBuList.push(this.domain.businessUnitList[i].businessUnit);
             }
         }
         this.addBusinessUnit = [];
-        this.addBusinessUnit.buType = "CHILD"
+        this.addBusinessUnit.buType = "CHILD";
         //taken out possibly put into clean db
         // this.addBusinessUnit.assocaiteStandalone = false;
         // this.addBusinessUnit.inspMbuLevel = false;
@@ -293,57 +289,52 @@ class BusinessUnitSetupController extends ComponentController {
         angular.element("#buCreateModal").modal("show");
     }
 
-    updateCreateModel(){
+    updateCreateModel() {
         //taken out possibly put into clean db
         // this.addBusinessUnit.assocaiteStandalone = false;
         // this.addBusinessUnit.inspMbuLevel = false;
         this.addBusinessUnit.parentBu = "";
     }
 
-    validateCreateBu(){
-        if(this.addBusinessUnit.businessUnit != null && this.addBusinessUnit.businessUnit != ""){
-            if(this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == ""){
+    validateCreateBu() {
+        if (this.addBusinessUnit.businessUnit != null && this.addBusinessUnit.businessUnit != "") {
+            if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
                 this.buscope.$emit("SET_WARNING_MESS", this.vari[0].A_PARENT_BUSINESS_UNIT_MUST_BE_ACTIVATE_AND_MUST_BE_FLAGGED_AS_A_MASTER_BU);
                 angular.element('#warningMess').modal('show');
-            }
-            else if(this.addBusinessUnit.buType == "MASTER"){
+            } else if (this.addBusinessUnit.buType == "MASTER") {
                 angular.element("#buCreateModal").modal("hide");
                 this.createBusinessUnit();
-            }
-            else{
+            } else {
                 angular.element("#buCreateModal").modal("hide");
                 this.selectToolType();
             }
-        }
-        else{
+        } else {
             this.buscope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING);
             angular.element('#warningMess').modal('show');
         }
     }
 
-    selectToolType(){
+    selectToolType() {
         this.createToolSelect = [];
 
         let params = {
-            businessUnit: this.userData.businessUnit,
-        }
+            "businessUnit": this.userData.businessUnit,
+        };
 
         this.dataService.getToolForBuCreate(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element("#menuItemBuWarningModal").modal("show")
-            }
-            else{
+                angular.element("#menuItemBuWarningModal").modal("show");
+            } else {
                 this.createToolSelect = data.data.toolType;
                 this.gridGtContainer = "gridGtContainer";
                 this.gridGtConfig = this.getGtGridConfigs(this);
                 angular.element("#gtSelectModal").modal("show");
             }
-        }) 
+        });
     }
 
-    
-    createBusinessUnit(){
+    createBusinessUnit() {
         this.domain.createNewRecord(this.addBusinessUnit);
         this.buscope.$broadcast('RECORD_CHANGED');
         this.state.go('app.accesscontrol.businessunitsetup.businessunitactivation');
@@ -359,11 +350,11 @@ class BusinessUnitSetupController extends ComponentController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );            
+            $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -371,142 +362,141 @@ class BusinessUnitSetupController extends ComponentController {
         return gridConfig;
     }
 
-    getGtGridColumns(lang){
+    getGtGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'businessUnit',
-               caption: lang.BUSINESS_UNIT
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'gtype',
-                caption: lang.TOOL_TYPE
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'gtypeDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'gtype',
+                "caption":   lang.TOOL_TYPE
             },
-            {            
-                alignment: 'center',
-                dataField: 'maintScreen',
-                caption: lang.MAINTENANCE_SCREEN
+            {
+                "alignment": 'center',
+                "dataField": 'gtypeDesc',
+                "caption":   lang.DESCRIPTION
             },
-            {            
-                alignment: 'center',
-                dataField: 'typeOrder',
-                caption: lang.ORDER_TYPE
+            {
+                "alignment": 'center',
+                "dataField": 'maintScreen',
+                "caption":   lang.MAINTENANCE_SCREEN
             },
-            {            
-                alignment: 'center',
-                dataField: 'locValidate',
-                caption: lang.LOCATION_VALIDATION
+            {
+                "alignment": 'center',
+                "dataField": 'typeOrder',
+                "caption":   lang.ORDER_TYPE
             },
-            {            
-                alignment: 'center',
-                dataField: 'categoryValidate',
-                caption: lang.CATEGORY_VALIDATION
+            {
+                "alignment": 'center',
+                "dataField": 'locValidate',
+                "caption":   lang.LOCATION_VALIDATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'repairValidate',
-                caption: lang.REPAIR_VALIDATION
+            {
+                "alignment": 'center',
+                "dataField": 'categoryValidate',
+                "caption":   lang.CATEGORY_VALIDATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'employeeValidate',
-                caption: lang.EMPLOYEE_VALIDATION
+            {
+                "alignment": 'center',
+                "dataField": 'repairValidate',
+                "caption":   lang.REPAIR_VALIDATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'calDueConfig',
-                caption: lang.DATE_NEXT_CALIBRATION_DUE,
-                dataType : 'date'
+            {
+                "alignment": 'center',
+                "dataField": 'employeeValidate',
+                "caption":   lang.EMPLOYEE_VALIDATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'dfltNumInvTrans',
-                caption: lang.DFLT_NUM_INV_TRANS
+            {
+                "alignment": 'center',
+                "dataField": 'calDueConfig',
+                "caption":   lang.DATE_NEXT_CALIBRATION_DUE,
+                "dataType":  'date'
             },
-            {            
-                alignment: 'center',
-                dataField: 'calLabelPrint',
-                caption: lang.CALIBRATION_LABEL_COMMAND
+            {
+                "alignment": 'center',
+                "dataField": 'dfltNumInvTrans',
+                "caption":   lang.DFLT_NUM_INV_TRANS
             },
-            {            
-                alignment: 'center',
-                dataField: 'usingNcTrace',
-                caption: lang.NC_USAGE
+            {
+                "alignment": 'center',
+                "dataField": 'calLabelPrint',
+                "caption":   lang.CALIBRATION_LABEL_COMMAND
             },
-            {            
-                alignment: 'center',
-                dataField: 'calDueOnCkIn',
-                caption: lang.CALIBRATION_MESSAGE_BEFORE_CHECK_IN
+            {
+                "alignment": 'center',
+                "dataField": 'usingNcTrace',
+                "caption":   lang.NC_USAGE
             },
-            {            
-                alignment: 'center',
-                dataField: 'calDueBfCkOut',
-                caption: lang.CALIBRATION_MESSAGE_BEFORE_CHECK_OUT
+            {
+                "alignment": 'center',
+                "dataField": 'calDueOnCkIn',
+                "caption":   lang.CALIBRATION_MESSAGE_BEFORE_CHECK_IN
             },
-            {            
-                alignment: 'center',
-                dataField: 'woValidate',
-                caption: lang.WORK_ORDER_VALIDATION
+            {
+                "alignment": 'center',
+                "dataField": 'calDueBfCkOut',
+                "caption":   lang.CALIBRATION_MESSAGE_BEFORE_CHECK_OUT
             },
-            {            
-                alignment: 'center',
-                dataField: 'editCalEmployee',
-                caption: lang.EDIT_CAL_EMPLOYEE
+            {
+                "alignment": 'center',
+                "dataField": 'woValidate',
+                "caption":   lang.WORK_ORDER_VALIDATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'supValidate',
-                caption: lang.SUPPLIER_VALIDATION
+            {
+                "alignment": 'center',
+                "dataField": 'editCalEmployee',
+                "caption":   lang.EDIT_CAL_EMPLOYEE
             },
-            {            
-                alignment: 'center',
-                dataField: 'poValidate',
-                caption: lang.PO_NUMBER_VALIDATION
+            {
+                "alignment": 'center',
+                "dataField": 'supValidate',
+                "caption":   lang.SUPPLIER_VALIDATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'escOverduePm',
-                caption: lang.VERIFY_QUANTITY_ON_HAND
+            {
+                "alignment": 'center',
+                "dataField": 'poValidate',
+                "caption":   lang.PO_NUMBER_VALIDATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'defaultStockRoom',
-                caption: lang.DEFAULT_STOCK_ROOM
+            {
+                "alignment": 'center',
+                "dataField": 'escOverduePm',
+                "caption":   lang.VERIFY_QUANTITY_ON_HAND
             },
-            {            
-                alignment: 'center',
-                dataField: 'typeRev',
-                caption: lang.REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'defaultStockRoom',
+                "caption":   lang.DEFAULT_STOCK_ROOM
             },
-            {            
-                alignment: 'center',
-                dataField: 'revDate',
-                caption: lang.DATE_REVISED,
-                dataType : 'date'
+            {
+                "alignment": 'center',
+                "dataField": 'typeRev',
+                "caption":   lang.REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'revDate',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
             },
-            {            
-                alignment: 'center',
-                dataField: 'sendWarnDirectToEscid',
-                caption: lang.SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'sendWarnDirectToEscid',
+                "caption":   lang.SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP
+            },
+        ];
         return columns;
     }
 
-
     removeHeadAndBodyTagsFromHTML ( memoText ) {
-        if(memoText){
+        if (memoText) {
             let htmlText = memoText;
             $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
@@ -515,25 +505,24 @@ class BusinessUnitSetupController extends ComponentController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
-        }
-        else{
+        } else {
             return memoText;
         }
     }
 
     // BU History
-    getBusinessUnitHistoryList(){
-        let params ={
-            "businessUnit" : this.domain.currentBuRecord.businessUnit
-        }
+    getBusinessUnitHistoryList() {
+        let params = {
+            "businessUnit": this.domain.currentBuRecord.businessUnit
+        };
         this.dataService.getBusinessUnitHistory(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#menuItemBuWarningModal').modal('show');
             } else {
                 if (data.data.businessUnitList) {
-                    this.domain.businessUnitList = data.data.businessUnitList
-                    this.domain.showBuHistory = true
+                    this.domain.businessUnitList = data.data.businessUnitList;
+                    this.domain.showBuHistory = true;
                 } else {
                     this.domain.businessUnitList = [];
                 }
@@ -542,25 +531,23 @@ class BusinessUnitSetupController extends ComponentController {
         });
     }
 
-    getBusinessUnitList(){
+    getBusinessUnitList() {
         this.dataService.getAllBusinessUnitList().then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element('#menuItemBuWarningModal').modal('show');
             } else {
                 if (data.businessUnitList) {
-                    this.domain.businessUnitList = data.businessUnitList
-                    this.domain.showBuHistory = false
+                    this.domain.businessUnitList = data.businessUnitList;
+                    this.domain.showBuHistory = false;
                 } else {
                     this.domain.businessUnitList = [];
                     this.businessUnitListTreeView = [];
                 }
                 this.$state.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
-
             }
         });
     }
-
 }
 
 export default BusinessUnitSetupController;

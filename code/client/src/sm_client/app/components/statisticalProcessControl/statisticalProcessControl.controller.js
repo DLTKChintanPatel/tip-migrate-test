@@ -1,11 +1,11 @@
-// LINT_TAG C66DA9CF928C48CCF1B1F912E0D89F14A0A4CCF5E96437DFED4C5A55ABEDF28
+// LINT_TAG FB6483153D6AC8F708C1D9ECC3B63A461AE6F03C01E2AFF0323191FAEE1E6DD9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 
 class StatisticalProcessControlController extends ComponentController {
     constructor(name, dataService, statisticalProcessControlDomain, $state, $stateParams, $q, $scope) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, statisticalProcessControlDomain);
 
         $log.info('Access Control Constructor for[', name, ']');
 

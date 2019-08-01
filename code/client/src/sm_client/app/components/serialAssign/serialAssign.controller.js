@@ -1,4 +1,4 @@
-// LINT_TAG 4060C236AB437B2767B671D7D09F0FB9EF595BF6BEFF58582F805E62E0830BA3
+// LINT_TAG C89180CA24DF357E37F77B8FD08251F21519D93727226D32B468E81D5C4C9F54
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -11,16 +11,19 @@ import { openOperationFindForm } from '../common/operationFindForm/operationFind
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 
 class SerialAssignController extends ComponentController {
-    constructor ( serialAssignService, dataService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( serialAssignService, dataService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
         super( 'serialAssign', dataService, $state, $q, $scope );
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.serialAssignService = serialAssignService;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         if ($stateParams && $stateParams.accessType) {
             this.accessType = $stateParams.accessType;
         }
+
+        this.seeAutoCustAssign = false;
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -44,6 +47,7 @@ class SerialAssignController extends ComponentController {
                 this.canAutoAssign = false;
                 this.canUnAssign = false;
                 this.canManualAssign = false;
+                this.canAutoCustAssign = false;
                 this.reassignModified = false;
                 this.buildUid = false;
                 this.serialQtyExceeded = false;
@@ -103,7 +107,7 @@ class SerialAssignController extends ComponentController {
     initGrids () {
         this.sfeSnAssignGridContainer = this.enums.SNASSIGN_GRID_CONTAINER;
         this.sfeSnAssignGenericName = this.enums.SNASSIGN_GENERIC_NAME;
-        this.assignGridConfig = this.getAssignGrid( this.vari[0] );
+        this.assignGridConfig = this.getAssignGrid( this );
         this.assignGridData = [];
         this.assignGridCanEdit = false;
 
@@ -183,6 +187,11 @@ class SerialAssignController extends ComponentController {
                     angular.element( "#snAssignWarnModel" ).modal( "show" );
                 } else {
                     self.snPwadmin = data.data.snPwadmin;
+                    if (self.snPwadmin.allowAutoCustSnAssign == 'T') {
+                        this.seeAutoCustAssign = true;
+                    } else {
+                        this.seeAutoCustAssign = false;
+                    }
                 }
             } );
     }
@@ -196,6 +205,36 @@ class SerialAssignController extends ComponentController {
         let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
+    }
+
+    autoCustGen() {
+        let self = this;
+        let ginst = getGridInstance(this.sfeSnAssignGridContainer);
+        let rows = ginst.getSelectedRowsData();
+        // validate
+        for (let i = 0; i < rows.length; i++) {
+            if (rows[i].custSerialNumber) {
+                let message = "CUSTOMER_SERIAL_NUMBER_ALREADY_ASSIGNED";
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+        }
+        // run
+        let params = {
+            "workOrder":         this.workOrderData.workOrder,
+            "customerNumber":    this.workOrderData.customerId,
+            "partNumber":        this.workOrderData.partNumber,
+            "businessUnit":      this.userData.businessUnit,
+            "serialAssignments": rows
+        };
+        this.serialAssignService.autoAssignCustSerialNumbers(params).then(data => {
+            $log.info("autoAssignCustSerialNumbers result: ", data);
+            if (data.message) {
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
+            }
+        });
     }
 
     setScreenViewOnly () {
@@ -213,9 +252,10 @@ class SerialAssignController extends ComponentController {
         this.assignUILayoutDataSources( tccBottomView );
     }
 
-    getAssignGrid ( lang ) {
+    getAssignGrid ( self ) {
+        let lang = self.vari[0];
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.serialAssignService.getAssignListColumns( lang );
+        gridConfig.columns = self.serialAssignService.getAssignListColumns( lang );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -237,8 +277,9 @@ class SerialAssignController extends ComponentController {
             "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
-            this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
-            this.canUnAssign = ( this.canEditThisPage && !this.rejectedItemMasterControl && this.snPwadmin.allowSnUnassign == "T" && selectedRows.selectedRowsData.length > 0 );
+            self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
+            self.canUnAssign = ( self.canEditThisPage && !self.rejectedItemMasterControl && self.snPwadmin.allowSnUnassign == "T" && selectedRows.selectedRowsData.length > 0 );
+            self.canAutoCustAssign = ( self.canEditThisPage && !self.rejectedItemMasterControl && self.snPwadmin.allowAutoCustSnAssign == "T" && self.customerPart && self.customerPart.autoGenSerialNumber == 'S' && self.customerPart.autoAssignSerial != 'T' && selectedRows.selectedRowsData.length > 0 );
         };
         return gridConfig;
     }
@@ -596,7 +637,7 @@ class SerialAssignController extends ComponentController {
     getTccTop () {
         this.tccTopView = [
             {
-                "id":               "operationCode",
+                "id":               "tccOperationCode",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "OPERATION_CODE",
                 "isVisible":        true,
@@ -871,6 +912,7 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign == 'T' );
 
         this.canUnAssign = false;   //Disable button now. Enable on row selection change instead
+        this.canAutoCustAssign = false; //Disable button now. Enable on row selection change instead
         this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
         this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
         this.assignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
@@ -912,6 +954,7 @@ class SerialAssignController extends ComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.serialAssignService.getWorkOrderData( params ).then( data => {
+                $log.info("getWorkOrderData data: ", data);
                 if ( data.message ) {
                     self.warningMessage = this.getVariMessage( data.message );
                     self.setActiveWorkOrder( {} );
@@ -932,7 +975,7 @@ class SerialAssignController extends ComponentController {
     }
 
     setActiveWorkOrder ( workOrderData ) {
-        $log.info( "setActiveWorkOrder" );
+        $log.info( "setActiveWorkOrder: ", workOrderData );
         let self = this;
         if ( this.objectIsEmpty( workOrderData ) ) {
             this.currentWoNumber = "";
@@ -949,7 +992,27 @@ class SerialAssignController extends ComponentController {
             this.assignViewDataSources( this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView );
             this.loadItemMaster().then( () => {
                 self.loadSerialAssign();
+                self.loadCustomerPart();
                 self.getBuildUid();
+            });
+        }
+    }
+
+    loadCustomerPart() {
+        if (this.workOrderData && this.workOrderData.customerId && this.itemMaster && this.itemMaster.partNumber) {
+            let params = {
+                "customerNumber": this.workOrderData.customerId,
+                "partNumber":     this.itemMaster.partNumber,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.serialAssignService.getCustomerPartRel(params).then( data => {
+                $log.info("getCustomerPartRel result: ", data);
+                if (data.message) {
+                    self.warningMessage = this.getVariMessage( data.message );
+                    angular.element( '#snAssignWarnModel' ).modal( 'show' );
+                } else {
+                    this.customerPart = data.gCustomerParts;
+                }
             });
         }
     }
@@ -1512,7 +1575,7 @@ class SerialAssignController extends ComponentController {
                         break;
                     }
                     default: {
-                        self.warningMessage = data.data.message;
+                        self.warningMessage = this.getVariMessage(data.data.message);
                         break;
                     }
                 }
@@ -1761,15 +1824,14 @@ class SerialAssignController extends ComponentController {
     initCreateConfig ( selectedRows ) {
         //check for Part Revision
         this.createConfigRowsData = selectedRows;
-        this.retrievePartRev();
+        this.startCreateConfig();
     }
 
     startCreateConfig () {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
-        //this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
-        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
+        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When qty = 1 and workOrdser is serialized
         if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
@@ -1789,6 +1851,7 @@ class SerialAssignController extends ComponentController {
         this.tccData.dateCode = '';
         this.tccData.heatCode = '';
         this.tccData.traceCode = '';
+        this.lookUpUIElementById.tccOperationCode.isRequired = this.snSetup && this.snSetup.operationValidate == 'V' ? true : false;
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
             this.lookUpUIElementById.tccLotCode.isReadOnly = true;
@@ -1797,11 +1860,11 @@ class SerialAssignController extends ComponentController {
             this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
             this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
         } else {
-            this.lookUpUIElementById.tccLotCode.isReadOnly = true;
-            this.lookUpUIElementById.tccDateCode.isReadOnly = true;
-            this.lookUpUIElementById.tccHeatCode.isReadOnly = true;
-            this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
-            this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
+            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+            this.lookUpUIElementById.tccReceiverNum.isReadOnly = false;
         }
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
@@ -1834,7 +1897,7 @@ class SerialAssignController extends ComponentController {
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1", this.configurationPartRev );
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1%", this.configurationPartRev );
                     angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
@@ -1845,14 +1908,14 @@ class SerialAssignController extends ComponentController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } else {
-                this.startCreateConfig();
+                this.createTCConfig();
             }
         } );
     }
 
     noTcBomModalResponseYes () {
         this.onlyCreateSNUpper = true;
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     noTcBomWarningResponse () {
@@ -1866,7 +1929,7 @@ class SerialAssignController extends ComponentController {
     }
 
     singleTcBomModalResponseYes () {
-        this.startCreateConfig();
+        this.createTCConfig();
     }
 
     getUserPreference () {
@@ -1908,30 +1971,30 @@ class SerialAssignController extends ComponentController {
 
     createTCConfig () {
         $log.info( "createTCConfig" );
-        if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
-            let params = {
-                "workOrder":    this.tccData.workOrder,
-                "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.tccData.partNumber
-            };
-            this.serialAssignService.getTraceableBOMUpper( params ).then ( ( data ) => {
-                $log.info( "getTraceableBOMUpper: ", data );
-                if ( data.message ) {
-                    this.warningMessage = this.getVariMessage( data.message );
-                    angular.element( '#snAssignWarnModel' ).modal( 'show' );
-                } else {
-                    if ( data.snBOMUpperList.length > 0 ) {
-                        this.snBOMUpperList = data.snBOMUpperList;
-                        this.bomPartRevExits = true;
-                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    } else {
-                        this.createConfig();
-                    }
-                }
-            } );
-        } else {
-            this.createConfig();
-        }
+        // if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
+        //     let params = {
+        //         "workOrder":    this.tccData.workOrder,
+        //         "businessUnit": this.userData.businessUnit,
+        //         "partNumber":   this.tccData.partNumber
+        //     };
+        //     this.serialAssignService.getTraceableBOMUpper( params ).then ( ( data ) => {
+        //         $log.info( "getTraceableBOMUpper: ", data );
+        //         if ( data.message ) {
+        //             this.warningMessage = this.getVariMessage( data.message );
+        //             angular.element( '#snAssignWarnModel' ).modal( 'show' );
+        //         } else {
+        //             if ( data.snBOMUpperList.length > 0 ) {
+        //                 this.snBOMUpperList = data.snBOMUpperList;
+        //                 this.bomPartRevExits = true;
+        //                 angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+        //             } else {
+        //                 this.createConfig();
+        //             }
+        //         }
+        //     } );
+        // } else {
+        this.createConfig();
+        // }
     }
 
     createConfig ( useTraceableBomConfirmed ) {
@@ -1948,6 +2011,8 @@ class SerialAssignController extends ComponentController {
         if ( this.bomPartRevExits ) {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
             this.bomPartRevExits = false;
+        } else {
+            params.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
         }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
@@ -1982,7 +2047,7 @@ class SerialAssignController extends ComponentController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                angular.element('#serialAssign').trigger('click');
+                angular.element('#snAssign').trigger('click');
                 self.assignGridData = data.assignedSerialNumberList ? data.assignedSerialNumberList : [];
             }
         } );
@@ -1994,9 +2059,7 @@ class SerialAssignController extends ComponentController {
     }
 
     partRevFromModal () {
-        if ( this.multipleTCBom ) {
-            this.startCreateConfig();
-        }
+        this.createConfig(true);
     }
 
     warningResponse () {

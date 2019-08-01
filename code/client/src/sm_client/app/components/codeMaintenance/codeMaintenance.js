@@ -1,4 +1,4 @@
-// LINT_TAG A0F4BFD0CE929199208CF3A8FED806F10F8B93E0E8FA93F88B8C932A91D5ED64
+// LINT_TAG C712D9652A3DFB0899EE9AB8DF448250F0D062E0ABE962CF5EC0D7BDA36DFBB0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,6 +7,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
+
 import codeMaintenanceComponent from './codeMaintenance.component';
 import codeMaintenanceDomain from './codeMaintenance.domain';
 import capabilityCode from './capabilityCode/capabilityCode';
@@ -43,6 +45,7 @@ import commodityCode from './commodityCode/commodityCode';
 import locationCode from './locationCode/locationCode';
 import partGroup from './partGroup/partGroup';
 import exportLicense from './exportLicense/exportLicense';
+import exportClassification from './exportClassification/exportClassification';
 import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 import dmTaskCode from './dmTaskCode/dmTaskCode';
@@ -87,6 +90,7 @@ import 'angular-ui-sortable';
 let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
+    messageDialogBox.name,
     capabilityCode.name,
     qualitativeIndicator.name,
     supplierStatus.name,
@@ -121,6 +125,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     locationCode.name,
     partGroup.name,
     exportLicense.name,
+    exportClassification.name,
     assetStatus.name,
     keyword.name,
     assetCategory.name,

@@ -1,4 +1,4 @@
-// LINT_TAG 75ABA5D658B7CF44C302EBDC24E89F7D0C1EF46FF4A4545C55492579F2D072B1
+// LINT_TAG 549278B3B20F9A648F6257AC6BCB96DA4239D15D72A2B2529B747576A34A2B7F
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -73,7 +73,7 @@ class globalProductParametersActivationController extends globalProductParameter
     }
 
     transactionLogWarning() {
-        if (this.domain.currentSelectedRecord.enableTransactionLogging == 'T') {
+        if (this.domain.currentSelectedRecord.enableExternalTransLogging == 'T') {
             this.warningMessage = this.vari[0].ENABLE_TRANSACTION_LOG_WARNING_MESSAGE;
             angular.element('#globalActivationWarningModal').modal('show');
         }

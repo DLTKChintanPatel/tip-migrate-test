@@ -25,7 +25,7 @@
                         class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly || !vm.userData.menuAccessMap.MDtsGCustGeneral964"
                     ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.createNewCustomer()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.recordEdited || vm.domain.currentSelectedRecord == null || vm.domain.viewOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
                     ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
@@ -55,25 +55,25 @@
                     {{vm.vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
+            <li role="presentation" ui-sref-active="active" ng-if="vm.userData.menuAccessMap.MDtsGCustGeneral964">
                 <a id="tab_2" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.customermaster.customermastergeneral"
                     aria-controls="tab_customerMaster" role="tab">
                     {{vm.vari[0].GENERAL}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
+            <li role="presentation" ui-sref-active="active" ng-if="vm.userData.menuAccessMap.MDtsGCustAddress964">
                 <a id="tab_3" ng-attr-title="{{vm.vari[0].ADDRESS}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.customermaster.customermasteraddress"
                     aria-controls="tab_customerMaster" role="tab">
                     {{vm.vari[0].ADDRESS}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
+            <li role="presentation" ui-sref-active="active" ng-if="vm.userData.menuAccessMap.MDtsGCustContact964">
                 <a id="tab_4" ng-attr-title="{{vm.vari[0].CONTACT}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.customermaster.customermastercontact"
                     aria-controls="tab_customerMaster" role="tab">
                     {{vm.vari[0].CONTACT}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
+            <li role="presentation" ui-sref-active="active" ng-if="vm.userData.menuAccessMap.MDtsGCustPartRel964">
                 <a id="tab_5" ng-attr-title="{{vm.vari[0].PART_NUMBER_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.customermaster.customermasterpartnumber"
                     aria-controls="tab_customerMaster" role="tab">
                     {{vm.vari[0].PART_NUMBER_RELATION}}

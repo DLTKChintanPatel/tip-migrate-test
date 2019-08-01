@@ -17,6 +17,37 @@
                     </div>
                     
                 </div>
+                <br>
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                    <label class="wrap-lablel equal-margin">{{ vm.vari[0].INTEGRATION }}</label>
+                    <div class="row equal-margin">
+                        <div class="col-sm-8"> 
+                            <label><span><input type="checkbox" ng-model="vm.accessControl.alwAddEditInterfaceProfile" ng-true-value="'T'" ng-false-value="'F'" ></span>&nbsp;{{vm.vari[0].ALLOW_USER_TO_ADD_EDIT_INTERFACE_PROFILE }} </label>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-8"> 
+                            <label><span><input type="checkbox" ng-model="vm.accessControl.alwDeleteInterfaceProfile" ng-true-value="'T'" ng-false-value="'F'" ></span>&nbsp;{{vm.vari[0].ALLOW_USER_TO_DELETE_INTERFACE_PROFILE }} </label>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-8"> 
+                            <label><span><input type="checkbox" ng-model="vm.accessControl.alwAccessConfigureSchema" ng-change="vm.configureSchemaChanged()" ng-true-value="'T'" ng-false-value="'F'" ></span>&nbsp;{{vm.vari[0].ALLOW_USER_TO_ACCESS_CONFIGURE_SCHEMA }} </label>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-1"></div>
+                        <div class="col-sm-8"> 
+                            <label><span><input type="checkbox" ng-disabled="vm.accessControl.alwAccessConfigureSchema != 'T'" ng-model="vm.accessControl.alwApplyView" ng-true-value="'T'" ng-false-value="'F'" ></span>&nbsp;{{vm.vari[0].ALLOW_USER_TO_APPLY_VIEW }} </label>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-1"></div>
+                        <div class="col-sm-8"> 
+                            <label><span><input type="checkbox" ng-disabled="vm.accessControl.alwAccessConfigureSchema != 'T'" ng-model="vm.accessControl.alwPreviewViewResults" ng-true-value="'T'" ng-false-value="'F'" ></span>&nbsp;{{vm.vari[0].ALLOW_USER_TO_PREVIEW_VIEW_RESULTS }} </label>
+                        </div>
+                    </div>
+                </div>
                 <div class="row equal-margin">
                     <div class="col-sm-8">
                         <div dx-check-box="{value: undefined}" ng-model="vm.accessControl.alwApprScheduleRecPurge"></div>

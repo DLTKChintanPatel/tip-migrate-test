@@ -44,6 +44,12 @@
                             <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION}}</label>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowAccessSupplierAudit"/>
+                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_ACCESS_TO_SUPPLIER_AUDIT}}</label>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
         </div>

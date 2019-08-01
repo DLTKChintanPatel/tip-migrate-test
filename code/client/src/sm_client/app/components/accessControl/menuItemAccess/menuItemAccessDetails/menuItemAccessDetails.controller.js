@@ -1,4 +1,4 @@
-// LINT_TAG 571B92D814B165D29A17FF043D9AAD8A1CE07DE86E913B981268C128159CCE81
+// LINT_TAG 3909BA03AE4F9744A17A4E46F16E52ACF16CC4E58A99726DC8F0A0327B2E6C40
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -43,7 +43,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             this.initLanguage($timeout);
         }
         this.defaultAccessType = "N";
-        this.accessTypeOptions = ["E", "V", "N"];
+        this.accessTypeOptions = [ "E", "V", "N" ];
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
             $state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
@@ -122,7 +122,6 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             this.currentRecordIndex = 0;
             this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
         }
-
     }
 
     lastRecord() {
@@ -141,7 +140,6 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         }
 
         for (let menuItem of this.menuItemAccessGridData) {
-
             if (menuItem.menuType == 'M' || menuItem.menuType == 'S') continue;
             if (menuItem.accessType == unChangedMenuItemById[menuItem.menuId].accessType) continue;
 
@@ -152,7 +150,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             acModuleAccess.securityGroup = menuItem.securityGroup;
             acModuleAccess.moduleType = menuItem.moduleType;
             acModuleAccess.accessType = menuItem.accessType;
-            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : ((this.domain.gtTool && this.domain.gtTool.menuGtAccessRecord && this.domain.gtTool.menuGtAccessRecord.acGtsn)? this.domain.gtTool.menuGtAccessRecord.acGtsn : 0);
+            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : ((this.domain.gtTool && this.domain.gtTool.menuGtAccessRecord && this.domain.gtTool.menuGtAccessRecord.acGtsn) ? this.domain.gtTool.menuGtAccessRecord.acGtsn : 0);
             acModuleAccess.menuId = menuItem.menuId;
             acModuleAccess.businessUnit = menuItem.businessUnit;
             if (!acModuleAccess.securityGroup) acModuleAccess.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
@@ -176,10 +174,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
 
     saveMenuItemAccessList() {
         const params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            moduleType: this.domain.currentSelectedModule,
-            acModuleAccessList: this.generateAcModuleAccessListForSave()
+            "businessUnit":       this.userData.businessUnit,
+            "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "moduleType":         this.domain.currentSelectedModule,
+            "acModuleAccessList": this.generateAcModuleAccessListForSave()
         };
         this.menuItemAccessDetailsService.saveMenuItemAccessList(params).then(data => {
             if (data.message) {
@@ -202,10 +200,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
 
     loadMenuItemAccessList() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            moduleType: this.domain.currentSelectedModule,
-            acGtsn: this.domain.gtTool.menuGtAccessRecord.acGtsn ?
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "moduleType":    this.domain.currentSelectedModule,
+            "acGtsn":        this.domain.gtTool.menuGtAccessRecord.acGtsn ?
                 this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
@@ -232,11 +230,11 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = false;
         gridConfig.export = {
-            enabled: false
+            "enabled": false
         };
         gridConfig.editing = {
-            "mode": 'cell',
-            allowUpdating: true,
+            "mode":          'cell',
+            "allowUpdating": true,
         };
         gridConfig.columnChooser = {
             "visible": false,
@@ -249,12 +247,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             "visible": false
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
-        gridConfig.height = 500
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -268,22 +266,21 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                     e.component.selectRowsByIndexes(0);
                     self.menuItemAccessRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.menuItemAccessRowData) {
-                        this.currentSelectedMenuItemAccessRecord = self.menuItemAccessRowData
+                        this.currentSelectedMenuItemAccessRecord = self.menuItemAccessRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-
         };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.currentSelectedMenuItemAccessRecord = e.data
+            this.currentSelectedMenuItemAccessRecord = e.data;
             this.currentRecordIndex = this.menuItemAccessGridData.indexOf(e.data);
             console.log(this);
         };
@@ -298,21 +295,21 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 } else if (column.dataField === 'accessType') {
                     column.allowEditing = true;
                 }
-            })
-        }
+            });
+        };
 
         gridConfig.onEditingStart = (row) => {
-            this.currentSelectedMenuItemAccessRecord = row.data
+            this.currentSelectedMenuItemAccessRecord = row.data;
             this.currentRecordIndex = this.menuItemAccessGridData.indexOf(row.data);
             this.changeSelectedRow();
             if (row.data.menuType == "M" || row.data.menuType == "S") {
                 row.cancel = true;
             }
-        }
+        };
 
         gridConfig.onRowUpdated = (row) => {
             this.domain.accessTypeChanged = true;
-        }
+        };
 
         return gridConfig;
     }
@@ -380,6 +377,18 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         }
         topoSortList.reverse();
 
+        topoSortList = topoSortList.sort((itemA, itemB) => {
+            return menuItemByMenuId[itemA].moduleSeq - menuItemByMenuId[itemB].moduleSeq;
+        });
+
+        for (let menuItem of menuItems) {
+            if (childList[menuItem.menuId]) {
+                childList[menuItem.menuId] = childList[menuItem.menuId].sort((itemA, itemB) => {
+                    return menuItemByMenuId[itemA].moduleSeq - menuItemByMenuId[itemB].moduleSeq;
+                });
+            }
+        }
+
         let hierarchyList = [];
         let traversed = [];
         for (let menuId of topoSortList) {
@@ -389,9 +398,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             }
         }
 
-        hierarchyList = hierarchyList.sort((itemA, itemB) => {
-            return itemA.moduleSeq - itemB.moduleSeq;
-        });
+        // hierarchyList = hierarchyList.sort((itemA, itemB) => {
+        //     return itemA.moduleSeq - itemB.moduleSeq;
+        // });
 
         return hierarchyList;
     }
@@ -425,7 +434,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "TM":
                 openTrainingManagementModule(this);
                 break;
-            case "IP": 
+            case "IP":
                 openInProcessInspectionModule(this);
                 break;
             case "SN":
@@ -450,7 +459,6 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 break;
         }
     }
-
 }
 
 export default MenuItemAccessDetailsController;

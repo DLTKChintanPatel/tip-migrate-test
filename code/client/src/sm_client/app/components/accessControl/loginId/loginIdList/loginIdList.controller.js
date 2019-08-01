@@ -1,4 +1,4 @@
-// LINT_TAG 23FAF7D3B6DE0779C7995794C4340F03F3B47DCA9809E23B8E3CD7BD4CFDDBE2
+// LINT_TAG 9019947C37B3C53EDFEB8C0A382B1E0A86D8E855AB2A01AC463E7562EDC4DFF1
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -11,7 +11,7 @@ import {
     getToolBarConfig,
     initGridStateStoring
 }
-from '../../../grid/grid.controller';
+    from '../../../grid/grid.controller';
 import {
     openDepartmentFindForm
 } from "../../../common/departmentFindForm/departmentFindForm.controller";
@@ -53,17 +53,17 @@ class loginIdListController extends LoginIdController {
         });
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.loginIdGridData.slice(),
-            paginate: false
-        })
+            "store":    this.domain.loginIdGridData.slice(),
+            "paginate": false
+        });
 
-        $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event,arg){
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
     }
 
     loadData() {
-        if(this.domain.loginIdGridData) {
+        if (this.domain.loginIdGridData) {
             this.loginIdGridData = this.domain.loginIdGridData;
         } else {
             this.loginIdGridData = [];
@@ -78,73 +78,73 @@ class loginIdListController extends LoginIdController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        }
+            "enabled": true
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
-        gridConfig.height = 500
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
-        }
+        };
         gridConfig.selection = {
-            mode: 'multiple'
-        }
+            "mode": 'multiple'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.loginIdListGridContainer);
 
-            if(this.domain.loginIdGridData.length > 0){
+            if (this.domain.loginIdGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedLoginIdRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     self.loginIdRowData = e.component.getSelectedRowsData(0)[0];
-                    if(self.loginIdRowData){
-                        this.domain.currentSelectedLoginIdRecord = self.loginIdRowData
+                    if (self.loginIdRowData) {
+                        this.domain.currentSelectedLoginIdRecord = self.loginIdRowData;
+                        this.loadLoginIdDetails();
                     }
-                } else if ( lastSelectedRow ){
+                } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.currentLoginIdGridResults = self.mapSource.store()._array;
 
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self.domain.currentLoginIdGridResults = items;
-                        if(!self.domain.firstLoad) {
-                            const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedLoginIdRecord);
-                            if (newCurrentRecordIndex === -1) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(( self.domain.currentLoginIdGridResults[self.domain.currentRecordIndex]));
-                                self.changeSelectedRow();
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentLoginIdGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedLoginIdRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord(( self.domain.currentLoginIdGridResults[self.domain.currentRecordIndex]));
+                                    self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
                             } else {
-                                self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                self.domain.firstLoad = false;
                             }
-                        }
-                        else{
-                            self.domain.firstLoad = false;
-                        }
-                    });
+                        });
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             this.selectedLoginids = e.selectedRowsData;
-        }
+        };
 
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
@@ -152,17 +152,18 @@ class loginIdListController extends LoginIdController {
                     this.$state.go("app.accesscontrol.loginid.loginiddetails");
                 }
             } else {
-                this.domain.currentSelectedLoginIdRecord = e.data
+                this.domain.currentSelectedLoginIdRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                this.loadLoginIdDetails();
                 //this.domain.currentSelectedLoginIdDetail = {};
                 //this.domain.loginIdCountryCodeGridData = [];
             }
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdListGridContainer, self.loginIdListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.loginIdListGridContainer, self.loginIdListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-        }
+        };
 
         return gridConfig;
     }
@@ -172,7 +173,7 @@ class loginIdListController extends LoginIdController {
         dataGrid.selectRows(this.domain.currentSelectedLoginIdRecord, false);
     }
 
-    openMassUpdateModal(){
+    openMassUpdateModal() {
         if (this.selectedLoginids && this.selectedLoginids.length) {
             angular.element("#loginIdMassUpdateModal").modal('show');
         }
@@ -222,7 +223,7 @@ class loginIdListController extends LoginIdController {
     loginIdFindFormGridClickOK(logins) {
         angular.element("#loginIdQuery").modal('hide');
         let login = logins[0];
-        if(login){
+        if (login) {
             this.massUpdateSupervisor = login.loginId;
         }
     }
@@ -237,7 +238,7 @@ class loginIdListController extends LoginIdController {
     }
     */
 
-    clearMassUpdate(){
+    clearMassUpdate() {
         //this.massUpdateJobCode = null;
         //this.massUpdateWorkCenter = null;
         this.massUpdateSupervisor = null;
@@ -249,19 +250,19 @@ class loginIdListController extends LoginIdController {
 
     massUpdateClickOk() {
         let params = {
-            selectedLoginids: this.selectedLoginids ? this.selectedLoginids.map(logins => {
+            "selectedLoginids": this.selectedLoginids ? this.selectedLoginids.map(logins => {
                 return {
-                    loginid: logins.loginid,
-                    businessUnit: logins.businessUnit
-                }
+                    "loginid":      logins.loginid,
+                    "businessUnit": logins.businessUnit
+                };
             }) : [],
             //jobCode: this.massUpdateJobCode,
             //workCenter: this.massUpdateWorkCenter,
-            supervisor: this.massUpdateSupervisor,
+            "supervisor":         this.massUpdateSupervisor,
             //locationCode: this.massUpdateLocationCode,
-            departmentNumber: this.massUpdateDepartmentNumber,
-            whenViewingScreen: this.massUpdateWhenViewingScreen ? 'T' : 'F',
-            whenPrintingReport: this.massUpdateWhenPrintingReport ? 'T' : 'F'
+            "departmentNumber":   this.massUpdateDepartmentNumber,
+            "whenViewingScreen":  this.massUpdateWhenViewingScreen ? 'T' : 'F',
+            "whenPrintingReport": this.massUpdateWhenPrintingReport ? 'T' : 'F'
         };
 
         this.loginIdListService.massUpdateAcIdBum(params).then(data => {
@@ -285,9 +286,8 @@ class loginIdListController extends LoginIdController {
             }
         }).catch(err => {
             this.clearMassUpdate();
-        })
+        });
     }
-
 }
 
 export default loginIdListController;

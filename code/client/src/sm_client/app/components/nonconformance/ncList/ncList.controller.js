@@ -1,4 +1,4 @@
-// LINT_TAG F1A28ED0A3488735455FD941B922A2FD8FC110C1E490B683DFA5C15144909823
+// LINT_TAG 14D9B9FD1A08796A7C93FB31728834EE86220B9F6DEFFCB94618CB50C8E7B16C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -17,6 +17,8 @@ class NcListController extends NonconformanceController {
             $log.info("passedQuery: ", this.passedQuery);
         }
         this.ncListService = ncListService;
+        this.filter = null;
+        this.sortOptions = null;
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = (this.userData.restrictSupplier == null ? true : false);
@@ -36,7 +38,7 @@ class NcListController extends NonconformanceController {
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of NC list when we switch back to NC from SFE
         let prevState = this.$state.previousState.name;
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) && prevState.includes("sfenonconformance")) {
+        if (this.domain.listGridLoadModule != this.getCurrentModule(this.$state.current.name) && (prevState.includes("sfenonconformance") || !prevState.includes("app.nonconformance"))) {
             this.domain.setNcList([]);
             this.domain.query = '';
             this.domain.sfeWorkOrder = {};
@@ -109,8 +111,10 @@ class NcListController extends NonconformanceController {
             this.ncListGridData = this.domain.getNcList();
             this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
-                "store":    this.ncListGridData,
-                "paginate": false
+                "store": this.ncListGridData,
+
+                "paginate": false,
+                "pageSize": 8
             });
         } else if (this.passedQuery) {
             this.loadNcListGrid(this.passedQuery);
@@ -176,7 +180,10 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -186,7 +193,10 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -196,7 +206,10 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -206,7 +219,10 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -216,7 +232,10 @@ class NcListController extends NonconformanceController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -294,13 +313,14 @@ class NcListController extends NonconformanceController {
             "enabled": this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T'
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
+
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -315,13 +335,13 @@ class NcListController extends NonconformanceController {
             $log.info('ncList onContentReady', e);
             superOnContentReady(e);
 
-            if (this.domain.getNcList().length > 0 && this.firstLoad) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance(self.ncListGridContainer);
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
+            var dataGrid = getGridInstance(self.ncListGridContainer);
+            if (self.domain.getNcList().length > 0 && self.firstLoad) {
+                self.firstLoad = false;
+                self.filter = dataGrid.getCombinedFilter();
+                $log.info('filter', self.filter);
+                self.sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                dataGrid.pageIndex(0);
                 var lastSelectedRow = self.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
@@ -334,30 +354,25 @@ class NcListController extends NonconformanceController {
                         $('#ncDisposition').show();
                     }
                 } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
-
+                self.mapSource.filter(self.filter ? self.filter : null);
+                self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
                 self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
                 let self_ = this;
-                if (filter || sortOptions) {
+                if (self.filter || self.sortOptions) {
                     self_.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self_.domain.setCurrentGridResults(items);
-                            if (!self_.firstLoad) {
+                            if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
                                 self_.domain.currentRecordIndex = 0;
-                                self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                                // } else {
-                                //     self_.firstLoad = false;
+                                self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
                             }
+                            self_.changeSelectedRow();
                         });
-                    // } else {
-                    //     self_.firstLoad = false;
                 }
 
                 if (Object.keys(self.domain.getNcData()).length == 0) {
@@ -373,6 +388,30 @@ class NcListController extends NonconformanceController {
                     $log.info("repaint grid");
                     self.repaintGrid = false;
                     dataGrid.repaint();
+                }
+            }
+            if (self.domain.getNcList().length > 0) {
+                let newFilter = dataGrid.getCombinedFilter();
+                let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
+                    self.sortOptions = newSortOptions;
+                    self.filter = newFilter;
+                    self.mapSource.filter(self.filter  ? self.filter  : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    let self_ = this;
+                    if (newFilter || newSortOptions) {
+                        self_.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self_.domain.setCurrentGridResults(items);
+                                if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
+                                    self_.domain.currentRecordIndex = 0;
+                                    self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
+                                }
+                                self_.changeSelectedRow();
+                            });
+                    }
                 }
             }
         };
@@ -425,7 +464,7 @@ class NcListController extends NonconformanceController {
             };
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
-            activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
+            activatePivotGrid(e, self.vari[0], self.findFormLoaded);
         };
         return gridConfig;
     }
@@ -463,16 +502,20 @@ class NcListController extends NonconformanceController {
                         self.$state.go('error', { "data": data.data.message });
                     } else {
                         self.ncListGridData = data.data.ncList ? data.data.ncList : [];
+                        for (var i = 0; i < self.ncListGridData.length; i++) {
+                            self.ncListGridData[i].ncDateCreated = new Date(self.ncListGridData[i].ncDateCreated);
+                        }
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    self.ncListGridData,
-                            "paginate": false
+                            "paginate": false,
+                            "pageSize": 8
                         });
                         self.domain.pwAdmin = data.data.ncPwadmin;
                         self.ncPwAdmin = data.data.ncPwadmin;
                         self.setGridOptions();
-                        self.domain.setNcList(data.data.ncList);
+                        self.domain.setNcList(self.ncListGridData);
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
                         self.repaintGrid = true;
@@ -591,7 +634,10 @@ class NcListController extends NonconformanceController {
     }
 
     createNcRecCopy() {
-        openCopyMultiNcForm(this);
+        this.findFormLoaded.copyMultiNc = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openCopyMultiNcForm(this);
+        }, 0);
     }
 
     createNcRecCopyAllowed() {
@@ -691,8 +737,8 @@ class NcListController extends NonconformanceController {
         }
         let dataGrid = getGridInstance(this.ncListGridContainer);
         if ( dataGrid ) {
-            dataGrid.selectRows(this.domain.selectedListRow, false);
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentNcRecordIndex);
+            dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentGridResults.indexOf(this.domain.selectedListRow));
         }
     }
 
