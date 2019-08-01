@@ -1,4 +1,4 @@
-// LINT_TAG BE09C1068AD9B15F26BDA7F2A9C9B5C26F2FB4DB5C59CC2555D10D1947CE9B05
+// LINT_TAG 3E75DC3C8C9C627760E8C36DF51933BEAC5FA0B94F90AE37D5AC45FB156AFF34
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -667,8 +667,8 @@ class IpInspectInspectController extends IpInspectController {
         plist.push(p);
         p = this.requireTextValidation( this, rows );
         plist.push(p);
-        p = this.requirePassFailValidation( this, rows );
-        plist.push(p);
+        // p = this.requirePassFailValidation( this, rows );
+        // plist.push(p);
         p = this.measurementsValidation( this, rows );
         plist.push(p);
         p = this.duplicateSnCheckValidation( this );

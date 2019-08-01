@@ -1,4 +1,4 @@
-// LINT_TAG C7B33DF8316729B1519C92A2EE56DE828931589A019372E65E989B3785C8933F
+// LINT_TAG D766DA6D3D116A463EB39D82DC1230B49D2123A56507B74F38C9E71FD37C1514
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -9,11 +9,12 @@ var parentScope = {};
 var woff;
 
 class WorkOrderFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, $compile, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService ) {
         super( 'WorkOrderFindFormController', dataService, $state, $q, $scope );
         this.name = 'workOrderFindForm';
         this.dataService = dataService;
-        
+        this.messageDialogBoxService = messageDialogBoxService;
+
         this.workOrderListGridContainer = 'workOrderListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -28,32 +29,32 @@ class WorkOrderFindFormController extends ComponentController {
     init() {
         this.lang = this.vari[0];
         this.workOrderListGridConfig = this.getWorkOrderListGridConfig();
-            this.workOrderListGridData = [];
-            this.findForm = {};
-            this.isOKDisabled = true;
-            this.woMRU = this.dataService.getMRUList( "workOrderMRU" );
-            this.pnMRU = this.dataService.getMRUList( "partNumberMRU" );
+        this.workOrderListGridData = [];
+        this.findForm = {};
+        this.isOKDisabled = true;
+        this.woMRU = this.dataService.getMRUList( "workOrderMRU" );
+        this.pnMRU = this.dataService.getMRUList( "partNumberMRU" );
 
-            let item = {
-                "id":   "P",
-                "name": this.lang.PRIMARY
-            };
-            this.routeTypes.push( item );
-            item = {
-                "id":   "S",
-                "name": this.lang.STANDARD
-            };
-            this.routeTypes.push( item );
-            item = {
-                "id":   "R",
-                "name": this.lang.REWORK
-            };
-            this.routeTypes.push( item );
-            item = {
-                "id":   "O",
-                "name": this.lang.OTHER
-            };
-            this.routeTypes.push( item );
+        let item = {
+            "id":   "P",
+            "name": this.lang.PRIMARY
+        };
+        this.routeTypes.push( item );
+        item = {
+            "id":   "S",
+            "name": this.lang.STANDARD
+        };
+        this.routeTypes.push( item );
+        item = {
+            "id":   "R",
+            "name": this.lang.REWORK
+        };
+        this.routeTypes.push( item );
+        item = {
+            "id":   "O",
+            "name": this.lang.OTHER
+        };
+        this.routeTypes.push( item );
     }
 
     setup ( forcedPartNumber, traceMethod ) {
@@ -110,15 +111,21 @@ class WorkOrderFindFormController extends ComponentController {
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element( '#workOrderQuery' ).modal( 'hide' );
-                angular.element( '#warningMess' ).modal( 'show' );
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.data.messageType == "INFO") {
+                    this.workOrderListGridData = data.data.list;
+                    if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
+                        this.isOKDisabled = true;
+                    }
+                    let dataGrid = getGridInstance( this.workOrderListGridContainer );
+                    dataGrid.repaint();
+                }
             } else {
                 this.workOrderListGridData = data.data.list;
                 if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
                 }
-                var dataGrid = getGridInstance( this.workOrderListGridContainer );
+                let dataGrid = getGridInstance( this.workOrderListGridContainer );
                 dataGrid.repaint();
             }
         } );
@@ -168,7 +175,7 @@ class WorkOrderFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'adddate',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_ADDED_TO_SYSTEM
             },
             {
@@ -179,7 +186,7 @@ class WorkOrderFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'jobdate',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_RELEASED
             },
             {
@@ -198,11 +205,11 @@ class WorkOrderFindFormController extends ComponentController {
                 "caption":   lang.PART_REVISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'planner',
-                "caption":   lang.PLANNER,
-                cellTemplate: (container, options) => {
-                    if(options.data.workSupervisor) {
+                "alignment":    'center',
+                "dataField":    'planner',
+                "caption":      lang.PLANNER,
+                "cellTemplate": (container, options) => {
+                    if (options.data.workSupervisor) {
                         container.append(`${options.data.workSupervisor} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
                     }
@@ -249,11 +256,11 @@ class WorkOrderFindFormController extends ComponentController {
                 "caption":   lang.BUSINESS_UNIT
             },
             {
-                "alignment": 'center',
-                "dataField": 'workSupervisor',
-                "caption":   lang.WORK_SUPERVISOR,
-                cellTemplate: (container, options) => {
-                    if(options.data.workSupervisor) {
+                "alignment":    'center',
+                "dataField":    'workSupervisor',
+                "caption":      lang.WORK_SUPERVISOR,
+                "cellTemplate": (container, options) => {
+                    if (options.data.workSupervisor) {
                         container.append(`${options.data.workSupervisor} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownWorkSupervisor(${options.rowIndex})"></i>`)(this.$scope));
                     }
@@ -363,7 +370,6 @@ export function openWorkOrderFindForm ( pageScope, context, traceMethod, forcedP
     woff.context = context;
     angular.element( '#WorkOrderFind' ).modal('show');
     angular.element( '#fwoQueryTab' ).trigger( 'click' );
-    
 }
 
 export default WorkOrderFindFormController;
