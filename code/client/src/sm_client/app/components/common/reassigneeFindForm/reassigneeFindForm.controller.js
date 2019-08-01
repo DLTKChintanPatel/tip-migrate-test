@@ -71,7 +71,7 @@ class ReassigneeFindFormController {
         if ((fromModuleScreen == "AM_IDENTIFICATION") || (fromModuleScreen == "NC_APPROVALS") || (fromModuleScreen == "CH_APPROVALS") ||
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
-            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR")) {
+            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD")) {
             angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
@@ -321,8 +321,12 @@ class ReassigneeFindFormController {
         }
 
         angular.element('#reassignModel').modal('hide');
+        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+            this.getAppIds();
+        } else {
             this.reassign();
         }
+    }
 
     getModuleForScreenName(moduleScreenName) {
         let result = "";
@@ -596,6 +600,8 @@ class ReassigneeFindFormController {
                 } else if (fromModuleScreen == "DM_DEPT_TO_APPROVAL") {
                     parentScope.approverFindFormGridClickOK(multiResults);
                     angular.element('#findAssigneeModel').modal('hide');
+                } else if (fromModuleScreen == "NC_TYPE_FIELD") {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
@@ -617,9 +623,6 @@ class ReassigneeFindFormController {
             case "CH":
             case "CH_APPROVALS":
                 parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
-                break;
-            case "NC_TYPE_FIELD":
-                parentScope.reassignNcTypeId(this.newWhoResp, this.reassignComntText);
                 break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp, this.reassignComntText);

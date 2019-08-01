@@ -2474,7 +2474,7 @@ class NonconformanceController extends ComponentController {
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                             customElementData[dataFromDb[i].elementId] = data.text;
                                             this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
-                                            this.customElementMemoUpdating = true;
+                                            this.customElementMemoUpdating = false;
                                         });
                                         this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }

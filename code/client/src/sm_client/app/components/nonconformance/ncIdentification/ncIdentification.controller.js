@@ -95,6 +95,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
         this.addNewReceiversFlag = false;
+        this.associatedWoListGridData = [];
         // this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
         if (this.$state.current.name.includes('nctypesetupuiconfig')) {
@@ -1742,7 +1743,13 @@ class NcIdentificationController extends NonconformanceController {
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
-
+        if (this.lookUpUIElementById.workOrder.isAddButtonEnable) {
+            if (!this.ncRecord || (this.ncRecord && (
+                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
+                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+                this.lookUpUIElementById.ncRecNum.isAddButtonEnable = false;
+            }
+        }
         //  Per discussion w/Jim on clarifying the requirements for Site Code:
         //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
@@ -4079,6 +4086,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openWorkOrderFindForm() {
         this.findFormLoaded.workOrder = true;
+        this.addingAssociatedWO = false;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
@@ -4088,6 +4096,7 @@ class NcIdentificationController extends NonconformanceController {
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
         if (this.addingAssociatedWO) {
+            //this.addingAssociatedWO = false;
             this.addNewAssociatedWO(selectedRow);
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
@@ -4894,7 +4903,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
                 this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
                 this.addingAssociatedWO = true;
-                this.associatedWoListGridData = data.data.workOrderList;
+                this.associatedWoListGridData = data.data.workOrderList ? data.data.workOrderList : [];
                 this.assocWoCount = this.associatedWoListGridData.length;
                 this.assocWoIndex = 0;
                 self.repaintGrid = true;
@@ -4932,7 +4941,7 @@ class NcIdentificationController extends NonconformanceController {
         this.findFormLoaded.workOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", this.ncRecord.ncPn);
+            openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
         }, 0);
     }
 
@@ -4969,7 +4978,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     assocWoQtyAccept() {
-        angular.element('#asssocWoQty').modal('hide');
+        angular.element('#assocWoQty').modal('hide');
         this.appendAssocWO(this.assocWo);
         this.updateAssociatedWO(null, null);
     }
@@ -5057,7 +5066,7 @@ class NcIdentificationController extends NonconformanceController {
 
         let params = {
             "partNumber":   this.ncRecord.ncPn,
-            "workOrder":    workOrder,
+            "workOrder":    workOrder.workOrder,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -5196,7 +5205,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessNcIdent').modal('show');
             } else {
-                this.associatedWoListGridData = data.workOrderList;
+                this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
 
                 let reqParams = {
                     "ncnumber":       this.ncRecord.ncnumber,

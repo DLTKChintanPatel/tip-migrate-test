@@ -806,6 +806,9 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     saveData ( cleanup, riskAssesment ) {
+        if (!this.caRecord) {
+            return this.$q.resolve(false);
+        }
         let promise;
         if (this.caLineItem.riskInitiated) {
             if (!riskAssesment) {
