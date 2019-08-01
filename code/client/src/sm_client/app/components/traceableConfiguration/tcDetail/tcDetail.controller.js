@@ -1,4 +1,4 @@
-// LINT_TAG 27FA194DE642F0826D9F1082237E8598DA1471C12EEDE742BC083A99C1981399
+// LINT_TAG 65F2439AC558CE12C68C3B7DB101BF3FD93F8B50A09234978D4AB96E166DC424
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -786,6 +786,32 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.onEditorPreparing = ( e ) => {
             this.tcDetailService.onEditorPreparing( e );
         };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            e.editorOptions.onValueChanged = function (args) {
+                let barCodeString = args.value;
+                if (barCodeString && barCodeString.startsWith('PN:')) {
+                    let keyValuePair = self.parseValueFromBarcodeString(barCodeString);
+                    if (keyValuePair['INV']) {
+                        e.row.data.inventoryItemNumber = keyValuePair['INV'];
+                    }
+
+                    if (keyValuePair['SN']) {
+                        e.row.data.llSerialNumber = keyValuePair['SN'];
+                    }
+
+                    if (keyValuePair['RR']) {
+                        e.row.data.lotCode = keyValuePair['RR'];
+                    }
+
+                    if (keyValuePair['EXPIR']) {
+                        e.row.data.shelfLifeExpiration = keyValuePair['EXPIR'];
+                    }
+                }
+            };
+        };
+
         gridConfig.onEditorPrepared = ( e ) => {
             this.tcDetailService.onEditorPrepared( e );
         };

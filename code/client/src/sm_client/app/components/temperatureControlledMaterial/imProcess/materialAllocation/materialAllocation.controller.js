@@ -1,4 +1,4 @@
-// LINT_TAG 6329C6DCA3460FF1D4D592F424AC849E1E013D1A0C2E65FC0E936CFE1E8B2DB3
+// LINT_TAG B2EA425F74F84473BD908CC0D3E0F008084D6AAAF19E895E249E6498A550417E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -238,7 +238,20 @@ class MaterialAllocationController extends ComponentController {
 
     keypressOnInvItemNumber(keyEvent) {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
-            this.getLowerGridDataListByInvItemNumber();
+            this.barCodeHandleMethod();
+            this.$timeout(() => {
+                this.getLowerGridDataListByInvItemNumber();
+            }, 0);
+        }
+    }
+
+    barCodeHandleMethod() {
+        let barCodeString = this.submitData.invItemNumber;
+        if (barCodeString && barCodeString.startsWith('PN:')) {
+            let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+            if (keyValuePair['INV']) {
+                this.submitData.invItemNumber = keyValuePair['INV'];
+            }
         }
     }
 

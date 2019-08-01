@@ -1,4 +1,4 @@
-// LINT_TAG 30F66BB2154311006A166CB4F91B94AE2DBBBFF9B8D44D0D504CB5A9BA715B8D
+// LINT_TAG C4CDFA908674E93A12CE184AD8B6BF0F78DF49B487E5193E6C8201861BE47C19
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -38,13 +38,14 @@ class InventoryMasterListController extends InventoryMasterController {
         this.inventoryMasterListGridConfig = this.getListGridConfig(this);
 
         this.queryArg = {
-            "queryType":    'TCM',
-            "accessName":   '',
-            "useDefault":   true,
-            "loadFunction": this.loadIMListGrid,
-            "autoLoad":     false,
-            "ctx":          this,
-            "addCol":       this.domain.addCol,
+            "queryType":           'TCM',
+            "accessName":          '',
+            "useDefault":          true,
+            "loadFunction":        this.loadIMListGrid,
+            "autoLoad":            false,
+            "ctx":                 this,
+            "addCol":              this.domain.addCol,
+            "barCodeHandleMethod": this.barCodeHandleMethod
         };
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -54,6 +55,22 @@ class InventoryMasterListController extends InventoryMasterController {
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
             setupConditionFormat(self, "SN");
         });
+    }
+
+    barCodeHandleMethod() {
+        let barCodeString = this.valsrc['criteria-1'];
+        if (barCodeString && barCodeString.startsWith('PN:')) {
+            let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+            if (this.colsrc.quickFields.find(item => item.id == this.colsrc['column-1']).name == 'Part Number') {
+                if (keyValuePair['PN']) {
+                    this.valsrc['criteria-1'] = keyValuePair['PN'];
+                }
+            } else if (this.colsrc.quickFields.find(item => item.id == this.colsrc['column-1']).name == 'Inventory Item Number') {
+                if (keyValuePair['INV']) {
+                    this.valsrc['criteria-1'] = keyValuePair['INV'];
+                }
+            }
+        }
     }
 
     loadIMListGrid(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG 1838632CED3416DA760BCF8F3BEA7AC279CD2154094449D028F7E25D26181C9C
+// LINT_TAG 2C50835CA841ADEB59D53931F364364F508D8A329A19CDD05BEDC6511A0B20A9
 /**
  * Base controller class
  */
@@ -1489,6 +1489,20 @@ class ComponentController {
         if (userData.gtData && !userData.gtData.gtAccessMap) {
             this.$state.go('app.dashboard');
         }
+    }
+
+    parseValueFromBarcodeString(barCodeString) {
+        let codeEntries = barCodeString.split(';');
+        let keyValuePair = {};
+        if (codeEntries && codeEntries.length > 0) {
+            let i = 0;
+            for (; i < codeEntries.length; i++) {
+                let codeEntryKeyValuePair = codeEntries[i].split(':');
+                keyValuePair[codeEntryKeyValuePair[0].trim()] = codeEntryKeyValuePair[1];
+            }
+        }
+
+        return keyValuePair;
     }
 }
 //ComponentController.controller.$inject = [$timeout];

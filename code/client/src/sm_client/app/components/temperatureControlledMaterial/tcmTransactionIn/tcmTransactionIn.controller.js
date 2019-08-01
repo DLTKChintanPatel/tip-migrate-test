@@ -1,4 +1,4 @@
-// LINT_TAG 12793641DFF1EADAC65B3BC178B9A8BA0022CEF89E5DD3D831BF51B7D558A892
+// LINT_TAG 778D3A6C57FF32CE9B23BF2299924C59D5CBADFC7297654934008E09EF899B48
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -290,10 +290,23 @@ class TcmTransactionInController extends ComponentController {
         if (this.currentRecord[fieldName]) {
             if (event.keyCode == 13 || event.keyCode == 9) {
                 if (this.currentRecord.transactionType == 'Inventory' && fieldName == 'inventoryItemNumber') {
-                    this.reloadForInventoryItemNumber();
+                    this.barCodeHandleMethod();
+                    this.$timeout(() => {
+                        this.reloadForInventoryItemNumber();
+                    }, 0);
                 } else if (this.currentRecord.transactionType == 'WorkOrder' && fieldName == 'workOrder') {
                     this.reloadForWorkOrder();
                 }
+            }
+        }
+    }
+
+    barCodeHandleMethod() {
+        let barCodeString = this.currentRecord.inventoryItemNumber;
+        if (barCodeString && barCodeString.startsWith('PN:')) {
+            let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+            if (keyValuePair['INV']) {
+                this.currentRecord.inventoryItemNumber = keyValuePair['INV'];
             }
         }
     }

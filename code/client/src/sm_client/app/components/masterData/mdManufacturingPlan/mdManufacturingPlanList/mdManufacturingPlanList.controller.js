@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG DF419B06C7275B5F6183F7B13497FCE1052161665DB90ED8DD328ABE271C2743
+// LINT_TAG 7687BFAC1D3FA5F9AC3D5FFC76AD14EEAAE6214F1DCC135C8847BE12DF6A12FF
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -28,15 +28,16 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         }
 
         this.queryArg = {
-            "queryType":        'MANUFAC_PLAN',
-            "accessName":       '',
-            "useDefault":       true,
-            "loadFunction":     this.queryData,
-            "autoLoad":         false,
-            "ctx":              this,
-            "addCol":           this.domain.addCol,
-            "hideQueryBuilder": true,
-            "hideSavedQueries": true
+            "queryType":           'MANUFAC_PLAN',
+            "accessName":          '',
+            "useDefault":          true,
+            "loadFunction":        this.queryData,
+            "autoLoad":            false,
+            "ctx":                 this,
+            "addCol":              this.domain.addCol,
+            "hideQueryBuilder":    true,
+            "hideSavedQueries":    true,
+            "barCodeHandleMethod": this.barCodeHandleMethod
             //TO DO update domain.addCol
         };
 
@@ -51,6 +52,18 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
 
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+    }
+
+    barCodeHandleMethod() {
+        let barCodeString = this.valsrc['criteria-1'];
+        if (barCodeString && barCodeString.startsWith('PN:')) {
+            let keyValuePair = this.parseValueFromBarcodeString(barCodeString);
+            if (this.colsrc.quickFields.find(item => item.id == this.colsrc['column-1']).name == 'Part Number') {
+                if (keyValuePair['PN']) {
+                    this.valsrc['criteria-1'] = keyValuePair['PN'];
+                }
+            }
         }
     }
 
