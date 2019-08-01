@@ -1,4 +1,4 @@
-// LINT_TAG 6C2C9B22E3ADA57C196D1AF69DDCE521A605C81796C4F3D4081804C8784A0C7E
+// LINT_TAG 25B79DEC3D840C0822ECFE20F38DCC79A61ABB5390337EA1CEB5C6EC11083626
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -8,7 +8,7 @@ import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegrat
 
 class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegrationController {
     constructor(dataService, businessUnitSetupDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout) {
-        super(dataService, businessUnitSetupDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout);
+        super('emailIntegrationEventViewer', dataService, businessUnitSetupDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.emailIntegrationEventViewerService = emailIntegrationEventViewerService;
         this.vari = this.dataService.returnLanguage();
@@ -22,7 +22,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
 
     getEventViewerEmailRecordGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.getEventViewerEmailRecordColumns(this.vari);
+        gridConfig.columns = this.getEventViewerEmailRecordColumns(this.vari[0]);
         return gridConfig;
     }
 

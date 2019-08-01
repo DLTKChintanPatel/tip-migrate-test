@@ -1,12 +1,12 @@
-// LINT_TAG D51E45070735C45A0E79A244AF36426896CC5DEDC7ECAD0F760E9D8AFF7C5990
+// LINT_TAG E0A78DC107E416B8027261FCF25B7B7E6FEE77BC0D912B1CD149B87E01D2810B
 'use strict';
 import $log from 'hlog';
 
 import BusinessUnitIntegrationController from '../businessUnitIntegration.controller';
 
 class BusinessUnitEmailIntegrationController extends BusinessUnitIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
-        super(dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(name, dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
+        super(name, dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout);
         super.activate();
         this.dataService = dataService;
         this.$scope = $scope;
