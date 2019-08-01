@@ -127,9 +127,12 @@ import java.util.stream.Stream;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import java.io.InputStream;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import org.apache.commons.io.IOUtils;
 
 
 /**
@@ -531,6 +534,15 @@ public class InterfaceToTipQaDAO {
 
     public Boolean processAgentBom(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE)) {
+            return processAgentBomForOracle(businessUnit, agentInfo, logId);
+        } else {
+            return processAgentBomForDeltek(businessUnit, agentInfo, logId);
+        }
+    }
+
+    public Boolean processAgentBomForOracle(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws Exception {
         Boolean response = false;
         Boolean lowerBomResponse = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -731,6 +743,186 @@ public class InterfaceToTipQaDAO {
                                 }
                             }
 
+                        }
+                    }
+                }
+                ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
+                stgBomUpper.setrStatus(response ? "C" : "E");
+
+                try {
+                    stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
+                } catch (Exception e) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                }
+
+            }
+            response = true;
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed BOM");
+        }
+        return response;
+    }
+
+    public Boolean processAgentBomForDeltek(String businessUnit, AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        Boolean lowerBomResponse = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
+
+            List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
+            for (StgBomUpper stgBomUpper : stgBomUppers) {
+
+                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Bom record: " + stgBomUpper.getUlPartNumber()));
+                String errorMessage = null;
+
+                SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
+
+                Boolean newRecord = !(snBomUpper.getSnBomUpperPk() > 0L);
+                if ("A".equals(snBomUpper.getRStatus())) {
+
+                    if ("D".equals(stgBomUpper.getTransType()) && !newRecord) {
+                        snBomUpper.setRStatus("I");
+                    }
+                    String[] defaultProperties = {"attachmentGrp", "RStatus"};
+
+                    GItemMaster itemMaster = itemDAO.getItemMaster(stgBomUpper.getUlPartNumber(), stgBomUpper.getBusinessUnit());
+
+                    if (itemMaster == null) {
+                        String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
+                        logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(), missingPartNumber));
+                        stgBomUpper.setrStatus("E");
+                        ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
+                        try {
+                            stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
+                        } catch (Exception ex) {
+                            response = false;
+                            errorMessage = ex.getMessage();
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                        }
+
+                        continue;
+                    }
+
+                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
+
+                    BigDecimal previousUlRev = BigDecimal.ONE;
+
+                    if (newRecord) {
+                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
+                        snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
+                        snBomUpper.setUlRev(previousUlRev);
+                        snBomUpper.setAttachmentGrp(0);
+
+                    } else {
+                        previousUlRev = snBomUpper.getUlRev();
+                        snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
+                    }
+
+
+                    applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
+                            new HashMap<>(), defaultProperties);
+
+                    try {
+                        response = stgBomDAO.saveOrUpdateWithoutTransaction(snBomUpper);
+                    } catch (Exception ex) {
+                        response = false;
+                        errorMessage = ex.getMessage();
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                    }
+                    
+                    SnBomLower snBomLower = null;
+
+                    //process lower
+                    List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+                    for (StgBomLower stgBomlower : stgBomLowers) {
+                        Long hostItemId = null;
+                        errorMessage = null;
+
+                        snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
+                                stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+
+                        Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
+
+                        String[] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
+                                "traceBySerialNumber", "traceByUid", "traceByWorkOrder", "traceByTraceCode"};
+
+                        Boolean shouldProcessSnLower = "A".equals(stgBomlower.getrStatus())
+                                && (!"D".equals(stgBomlower.getTransType()) || stgBomlower.getLlRefDesignator() != null);
+
+                        if (shouldProcessSnLower) {
+
+                            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+
+                            if (itemMasterForBom == null) {
+                                String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
+                                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING.getValue(), missingPartNumber));
+                                stgBomlower.setrStatus("E");
+                                ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
+
+                                try {
+                                    stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+                                } catch (Exception e) {
+                                    errorMessage = e.getMessage();
+                                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                                }
+
+                                continue;
+                            }
+
+                            snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
+                            snBomLower.setLlUlsn(snBomUpper.getUlsn());
+                            snBomLower.setUlRev(snBomUpper.getUlRev());
+                            snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
+                            snBomLower.setLlPnRev(stgBomlower.getLlPartRev());
+
+                            if (newLowerRecord) {
+                                if ("ORACLE".equals(agentInfo.getMrpType())) {
+                                    snBomLower.setHostItemid(hostItemId);
+                                }
+
+                                ZNextId zNextIdSnLowerLevel = itemDAO.getNext("SN_BOM_LOWER", businessUnit, "LLSN");
+                                snBomLower.setLlsn(zNextIdSnLowerLevel.getNextId());
+                            } else {
+                                String[] lowerNullPropertyNames = getNullPropertyNames(stgBomlower);
+                                String[] defaultLowerProperties = {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp"};
+                                lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerNullPropertyNames), Arrays.stream(defaultLowerProperties))
+                                        .toArray(String[]::new);
+                            }
+
+                            copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
+
+                            try {
+                                lowerBomResponse = stgBomDAO.saveOrUpdateWithoutTransaction(snBomLower);
+                            } catch (Exception ex) {
+                                lowerBomResponse = false;
+                                errorMessage = ex.getMessage();
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                            }
+                        }
+
+                        ErrorHandler.handleError(ErrorHandler.getStat(lowerBomResponse), errorMessage, stgBomlower);
+                        stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");
+
+                        try {
+                            stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+                        } catch (Exception e) {
+                            errorMessage = e.getMessage();
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                         }
                     }
                 }
@@ -2502,7 +2694,12 @@ public class InterfaceToTipQaDAO {
 
                         ZNextId zNextIdForMemoText = itemDAO.getNext("G_MEMO_TEXT", businessUnit, "MTSN");
                         long mtsn = zNextIdForMemoText.getNextId();
-                        mtsn = memosDAO.updateMemo("G", "", businessUnit, mtsn);
+                        Clob clauseTextClob = stgClauseCode.getClauseText();
+                        InputStream in = clauseTextClob.getAsciiStream();
+                        StringWriter w = new StringWriter();
+                        IOUtils.copy(in, w);
+                        String clauseText = w.toString();
+                        mtsn = memosDAO.updateMemo("G", clauseText, businessUnit, mtsn);
                         gClauseCode.setClauseMtsn(mtsn);
 
                         Blob attachment = stgClauseCode.getFileAttachment();

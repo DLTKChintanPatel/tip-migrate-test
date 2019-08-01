@@ -1,4 +1,4 @@
-// LINT_TAG D631F20864C18439BE43A08F5768295DF2CB0F8538699977EE01A29B498081FF
+// LINT_TAG 23FECF70C897FE9EDB9291E850BAEA0E614D75EAA59295FF46A4A4F59EBC29D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -249,9 +249,5 @@ public final class StringHelper {
     public static String getStringValueFromQueryResult(Object queryResult, String replacedStr) {
         return queryResult == null ? replacedStr : (String) queryResult;
     }
-
-   public static String setNotApplicableForNullString(String result) {
-        return  result == null ? "N/A" : result;
-   }
 
 }

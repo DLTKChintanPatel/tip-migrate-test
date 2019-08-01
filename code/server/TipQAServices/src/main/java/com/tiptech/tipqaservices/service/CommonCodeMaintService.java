@@ -3394,12 +3394,32 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws SQLException, Exception{
+    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws Exception{
+        if ( isNull(gtsn) ) {
+            return new ArrayList<gtToolCriteriaDTO>();
+        }
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         if(isGetToolData && !isNull(gtsn) && (isNull(critList) || critList.isEmpty())){
             gageAndToolService.addMeasurmentRowsCauseItDoesnotExist(gtsn, businessUnits);
             critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         }
+        // check each to make sure it has num result
+        for(int i = critList.size() - 1; i >= 0; i--) {
+            gtToolCriteriaDTO cur = critList.get(i);
+            if ( cur.getNumResultSn() == 0 ) {
+                // build num result for this one
+                List<gtToolCriteriaDTO> tres = gageAndToolService.addMeasurementRows(cur, businessUnits);
+                if (tres.size() == 1) {
+                    critList.set(i, tres.get(0));
+                } else if (tres.size() > 1) {
+                    critList.set(i, tres.get(0));
+                    for(int j = 1; j < tres.size(); j++) {
+                        critList.add(i+j, tres.get(j));
+                    }
+                }
+            }
+        }
+        
         for(gtToolCriteriaDTO crit : critList){
             
             //get Common or Specific Criteria
