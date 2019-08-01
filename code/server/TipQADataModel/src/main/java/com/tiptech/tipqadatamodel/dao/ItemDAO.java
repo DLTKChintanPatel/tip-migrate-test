@@ -1526,7 +1526,10 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
-            sql.append("SELECT TOP(:maxRecordCount) \n");
+            sql.append("SELECT \n");
+            if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+                sql.append(" TOP(:maxRecordCount) \n");
+            }
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -1540,7 +1543,10 @@ public class ItemDAO extends BaseDAO {
                                 " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
                     + " WHERE \n");
         } else {
-            sql.append(" SELECT * FROM (SELECT \n"); 
+             if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+                sql.append(" SELECT * FROM ( \n");
+            }
+            sql.append("SELECT \n"); 
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -2098,16 +2104,17 @@ public class ItemDAO extends BaseDAO {
         
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
-        if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " ) WHERE ROWNUM <= :maxRecordCount ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)
+                && request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+            sql.append(" ) WHERE ROWNUM <= :maxRecordCount ");
         }
-        
-        
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        query.setParameter("maxRecordCount", -1L == request.getMaxRecordCount() ? Long.valueOf(1000) : request.getMaxRecordCount());
+        if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+            query.setParameter("maxRecordCount", request.getMaxRecordCount());
+        }
 
         if(!isNullorEmpty(request.getRStatus())){
             query.setParameter("RStatus", request.getRStatus());

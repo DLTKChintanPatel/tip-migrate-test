@@ -217,7 +217,7 @@ public class NcTypeService {
                     return response;
                 }
 
-                boolean realtionExist = isApprovalGroupExist(request.getTypeCode(),element.getBusinessUnit(), element.getDisposition(), element.getApprovalGroup(), element.getLocateCode(), response);
+                boolean realtionExist = element.getIsNew().equals("T") && isApprovalGroupExist(request.getTypeCode(),element.getBusinessUnit(), element.getDisposition(), element.getApprovalGroup(), element.getLocateCode(), response);
                 if(realtionExist){
                     return response;
                 }
@@ -249,7 +249,7 @@ public class NcTypeService {
     
     private boolean isApprovalGroupExist(String ncType, String businessUnit, String disposition, String approvalGroup, String locateCode, BaseDTO response){
         boolean isRelationExist = false;
-        NcApprovals result = ncTypeDAO.getNcApprovalsByTypeDispositionAndApprovalGrp(ncType, businessUnit,  disposition,  approvalGroup, locateCode);
+        NcApprovals result = ncTypeDAO.getNcApprovalsByTypeDispositionAndApprovalGrp(ncType, businessUnit,  disposition, locateCode, approvalGroup);
         if(result != null){
             isRelationExist = true;
             response.setMessage("RELATION_EXIST");

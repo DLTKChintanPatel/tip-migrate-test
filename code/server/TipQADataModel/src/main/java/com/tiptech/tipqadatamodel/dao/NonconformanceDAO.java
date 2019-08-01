@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
@@ -2723,8 +2724,10 @@ public class NonconformanceDAO extends BaseDAO {
                 Nonconform nonconform = getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcLotQty(newCount);
+                if(nonconform.getNcQtyInsp() != null) {
                 newCount = nonconform.getNcQtyInsp().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcQtyInsp(newCount);
+                }
                 newCount = nonconform.getNcQtyNc().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcQtyNc(newCount);
 
@@ -2800,9 +2803,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines) throws Exception {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
+        Session session = sessionFactory.getCurrentSession();
 
         try {
             BigDecimal transQty = BigDecimal.ZERO;
@@ -2855,11 +2856,7 @@ public class NonconformanceDAO extends BaseDAO {
                 }
             }
 
-            tx.commit();
-            session.close();
         } catch (Exception e) {
-            tx.rollback();
-            session.close();
             throw e;
         }
 
@@ -2978,12 +2975,21 @@ public class NonconformanceDAO extends BaseDAO {
                 + " WHERE G_CONTRACT.BUSINESS_UNIT = :businessUnit \n"
                 + " AND G_CONTRACT.USE_PROJ_MRB_APPR = 'T' \n"); 
         
-        sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
                 + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        } else {
+            sb.append(" AND SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR0( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+                    + " AND (SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        }
         if(!"A".equals(userBuInfo.getProjectAccess())){
             sb.append(" NOT ");
         }
+         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
         sb.append(" IN (SELECT SUBSTRING(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+         } else {
+             sb.append(" IN (SELECT SUBSTR(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+         }
         
 //        String projFilteredQuery = projectAccess.CreateProjectSQL("G_CONTRACT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
 //        sb.append(projFilteredQuery);

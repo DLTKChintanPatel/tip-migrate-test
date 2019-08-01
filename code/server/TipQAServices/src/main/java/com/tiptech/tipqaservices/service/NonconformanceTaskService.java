@@ -254,7 +254,7 @@ public class NonconformanceTaskService {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);                        
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS");                        
                     }
 // rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
 //  Why would we process to closed if autoprocess isn't enabled?
@@ -266,12 +266,12 @@ public class NonconformanceTaskService {
 //                    }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN");
                     }
                 }
             } else if (!isNullorEmpty(whoResp)) {
                 ncRecord.setNcWhoResp(whoResp);
-                ncResponse = nonconformanceService.updateNc(ncRecord, null, true);                
+                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN");                
             }
         }
         
@@ -405,7 +405,7 @@ public class NonconformanceTaskService {
         
         emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
                                         userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, "", aNonconformance.getNcsn(),
-                                        0, aNonconformance.getNcQtyNc(), null, null, ncTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc());
+                                        0, aNonconformance.getNcQtyNc(), null, null, ncTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc(), aNonconformance.getNcSummary(), null, null);
                 
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 9FA6A033CA29F0DCF827D24C6E1B2E1BF1D5CA3B79484248C0FDC88C18BBEBF9
+// LINT_TAG AC464BF265EFF24BD886D9366CA65EA1C77027627155E7900BA9416AC0C1A95
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -54,7 +54,7 @@ public class NcAssocWorkOrder {
         this.acctClassCode = (String) queryResult[8];
         this.workOrderType = (String) queryResult[9];
         this.woOffset = ( queryResult[10] != null ) ? ( (BigDecimal) queryResult[10] ) : BigDecimal.ZERO;
-        this.woPriority = ( queryResult[11] != null ) ? ( (BigDecimal) queryResult[10] ).longValue() : 0;
+        this.woPriority = ( queryResult[11] != null ) ? ( (BigDecimal) queryResult[11] ).longValue() : 0;
         this.workSupervisor = (String) queryResult[12];
         this.adddate = (Date) queryResult[13];
         this.jobdate = (Date) queryResult[14];

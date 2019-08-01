@@ -15,7 +15,7 @@ import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Join;
+//import javax.persistence.criteria.Join;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
@@ -43,47 +43,98 @@ public class ExportLicenseDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
     
-    public boolean doesExportLicenseRelationExist(String loginId, List<String> businessUnits, String partNumber, String countryCode) {
+    public List<String> doesExportLicenseRelationExist(String loginId, List<String> businessUnits) {
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        CriteriaBuilder builder = session.getCriteriaBuilder();
+//        CriteriaQuery<AcExportLicenseDetail> criteria = builder.createQuery(AcExportLicenseDetail.class);
+//        Root<AcExportLicenseDetail> root = criteria.from(AcExportLicenseDetail.class);
+//        Join<AcExportLicenseDetail, AcExportLicense> detailToLicenseJoin = root.join("AC_EXPORT_LICENSE");
+//        /**
+//         * Build Predicate List Begins
+//         */
+//        final List<Predicate> predicates = new ArrayList<>();
+//        predicates.add(builder.equal(root.get("permission"), "T"));
+//        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+//
+//        predicates.add(builder.equal(detailToLicenseJoin.get("RStatus"), "A"));
+//
+//        predicates.add(builder.equal(root.get("elsn"), detailToLicenseJoin.get("elsn")));
+//        predicates.add(builder.equal(root.get("businessUnit"), detailToLicenseJoin.get("businessUnit")));
+//
+//        predicates.add(builder.or(
+//                builder.and(builder.equal(root.get("recordType"), "L"),
+//                        builder.equal(root.get("loginid"), loginId)),
+//                builder.and(builder.equal(root.get("recordType"), "C"),
+//                        builder.equal(root.get("countryCode"), countryCode)),
+//                builder.equal(root.get("partNumber"), partNumber)));
+//
+//        predicates.add(builder.or(
+//                builder.isNull(detailToLicenseJoin.get("isLicenseDeleted")),
+//                builder.equal(detailToLicenseJoin.get("isLicenseDeleted"), "F")));
+//        predicates.add(builder.or(
+//                builder.isNull(detailToLicenseJoin.<Date>get("exportDateValid")),
+//                builder.greaterThanOrEqualTo(detailToLicenseJoin.<Date>get("exportDateValid"), utilDAO.getDBCurrentDate())));
+//        /**
+//         * Build Predicate List Ends
+//         */
+//
+//        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+//        List<AcExportLicenseDetail> queryResultsList = session.createQuery(criteria).getResultList();
+//        isExportLicenseRelationExist = (queryResultsList != null && queryResultsList.size() > 0);
+
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(exportLicenseString());  
+        sql.append(" AND (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE = 'L' AND AC_EXPORT_LICENSE_DETAIL.LOGINID = :loginId ) \n");      
+        
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        query.setParameterList("businessUnitList", businessUnits);
+        query.setParameter("dateValid", utilDAO.getDBCurrentDate());
+  //      List<String> result = new ArrayList<>();
+        List<String> qryResult = query.list();
+//        for(Object[] tmp : qryResult) {
+//            result.add((String) tmp[0]);
+//        }
+
+        return qryResult;
+    }
+
+    public boolean doesExportLicenseRelationExist(List<String> exportLicense, List<String> businessUnits, String partNumber, String countryCode) {
         boolean isExportLicenseRelationExist = false;
 
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(exportLicenseString());  
+        sql.append(" AND AC_EXPORT_LICENSE.EXPORT_LICENSE IN (:exportLicense) \n");
+        sql.append(" AND ( (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE = 'C' AND AC_EXPORT_LICENSE_DETAIL.COUNTRY_CODE = :countryCode ) \n");
+        sql.append(" OR (AC_EXPORT_LICENSE_DETAIL.RECORD_TYPE NOT IN ('L','C') AND AC_EXPORT_LICENSE_DETAIL.PART_NUMBER = :partNumber )) \n"); 
+
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<AcExportLicenseDetail> criteria = builder.createQuery(AcExportLicenseDetail.class);
-        Root<AcExportLicenseDetail> root = criteria.from(AcExportLicenseDetail.class);
-        Join<AcExportLicenseDetail, AcExportLicense> detailToLicenseJoin = root.join("AC_EXPORT_LICENSE");
-        /**
-         * Build Predicate List Begins
-         */
-        final List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("permission"), "T"));
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
-
-        predicates.add(builder.equal(detailToLicenseJoin.get("RStatus"), "A"));
-
-        predicates.add(builder.equal(root.get("elsn"), detailToLicenseJoin.get("elsn")));
-        predicates.add(builder.equal(root.get("businessUnit"), detailToLicenseJoin.get("businessUnit")));
-
-        predicates.add(builder.or(
-                builder.and(builder.equal(root.get("recordType"), "L"),
-                        builder.equal(root.get("loginid"), loginId)),
-                builder.and(builder.equal(root.get("recordType"), "C"),
-                        builder.equal(root.get("countryCode"), countryCode)),
-                builder.equal(root.get("partNumber"), partNumber)));
-
-        predicates.add(builder.or(
-                builder.isNull(detailToLicenseJoin.get("isLicenseDeleted")),
-                builder.equal(detailToLicenseJoin.get("isLicenseDeleted"), "F")));
-        predicates.add(builder.or(
-                builder.isNull(detailToLicenseJoin.<Date>get("exportDateValid")),
-                builder.greaterThanOrEqualTo(detailToLicenseJoin.<Date>get("exportDateValid"), utilDAO.getDBCurrentDate())));
-        /**
-         * Build Predicate List Ends
-         */
-
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<AcExportLicenseDetail> queryResultsList = session.createQuery(criteria).getResultList();
-        isExportLicenseRelationExist = (queryResultsList != null && queryResultsList.size() > 0);
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("countryCode", countryCode);
+        query.setParameter("partNumber", partNumber);
+        query.setParameterList("businessUnitList", businessUnits);
+        query.setParameterList("exportLicense", exportLicense);
+        query.setParameter("dateValid", utilDAO.getDBCurrentDate());
+        List result = query.list();
+        isExportLicenseRelationExist = (result != null && result.size() > 0);
         return isExportLicenseRelationExist;
+    }
+    
+    private StringBuilder exportLicenseString(){
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT AC_EXPORT_LICENSE.EXPORT_LICENSE \n");
+        sql.append(" FROM AC_EXPORT_LICENSE \n");
+        sql.append(" LEFT JOIN AC_EXPORT_LICENSE_DETAIL ON (AC_EXPORT_LICENSE_DETAIL.BUSINESS_UNIT = AC_EXPORT_LICENSE.BUSINESS_UNIT AND AC_EXPORT_LICENSE_DETAIL.ELSN = AC_EXPORT_LICENSE.ELSN) \n");
+        sql.append(" WHERE AC_EXPORT_LICENSE.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append(" AND AC_EXPORT_LICENSE.R_STATUS = 'A' \n");
+        sql.append(" AND AC_EXPORT_LICENSE_DETAIL.PERMISSION = 'T' \n");
+        sql.append(" AND AC_EXPORT_LICENSE.IS_LICENSE_DELETED = 'F' \n");
+        sql.append(" AND AC_EXPORT_LICENSE.EXPORT_DATE_VALID >= :dateValid \n");   
+        return sql;
     }
     
     public Boolean getAllowPropAttachments(String loginId, List<String> businessUnits) {

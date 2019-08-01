@@ -657,7 +657,7 @@ public class NonconformanceService {
                             nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
                             null, aRequest.getLoginId(), nonconformance.getBusinessUnit());
 
-        createNcEmail(nonconformance, aRequest.getLoginId());
+        createNcEmail(nonconformance, aRequest.getLoginId(), null, null);
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
 //        aRequest.setNcnumber(nonconformance.getNcnumber());
@@ -679,7 +679,7 @@ public class NonconformanceService {
         return aRequest;
     }
 
-    public NonconformanceDTO updateNonconformance(NonconformanceDTO aRequest) throws Exception {
+    public NonconformanceDTO updateNonconformance(NonconformanceDTO aRequest, String notificationType) throws Exception {
         if (isNull(aRequest)){
             throw new IllegalArgumentException(DebugUtility.objToString(aRequest, NonconformanceDTO.class));
         }
@@ -694,7 +694,7 @@ public class NonconformanceService {
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
         updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258
 
-        long revision = updateNonconformance(updates, aRequest.getLoginId(), PropertyHelper.getAllPropertyNames(aRequest));
+        long revision = updateNonconformance(updates, aRequest.getLoginId(), notificationType, PropertyHelper.getAllPropertyNames(aRequest));
         BeanUtils.copyProperties(updates, aRequest);  //Copy changes made by DB triggers back to response.  
 
         if (revision > -1) {
@@ -709,7 +709,7 @@ public class NonconformanceService {
         return aRequest;
     }
 
-    private long updateNonconformance(Nonconform updates, String loginId, String... updateProperties) throws Exception {
+    private long updateNonconformance(Nonconform updates, String loginId, String notificationType, String... updateProperties) throws Exception {
         if (isNull(updates)){
             throw new IllegalArgumentException(DebugUtility.objToString(updates, Nonconform.class));
         }
@@ -743,7 +743,7 @@ public class NonconformanceService {
             }
 
             if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-                createNcEmail(fetched, loginId);
+                createNcEmail(fetched, loginId, previousStatus, notificationType);
             }
             
             BeanUtils.copyProperties(fetched, updates);  //Copy all changes back to updates so the caller/client can have them.  
@@ -884,7 +884,7 @@ public class NonconformanceService {
         } while (!done);
 
         if (!"CLS".equals(tempStatus)){
-            if (updateNonconformance(nonconformance, aRequest.getLoginId(), PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
+            if (updateNonconformance(nonconformance, aRequest.getLoginId(), "PROCESS", PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
                 doMrbUploadHold(nonconformance);   //JPC 12/27/15
 
                 BeanUtils.copyProperties(nonconformance, responseDTO);
@@ -1049,7 +1049,7 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
-    private void createNcEmail(Nonconform aNonconformance, String loginId) throws Exception{
+    private void createNcEmail(Nonconform aNonconformance, String loginId, String previousStatus, String notificationType) throws Exception{
         if (isNull(aNonconformance)){
             throw new IllegalArgumentException(DebugUtility.objToString(aNonconformance, Nonconform.class));
         }
@@ -1085,7 +1085,7 @@ public class NonconformanceService {
 
         emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
                                         loginId, aNonconformance.getBusinessUnit(), null, null, customEmailValue, aNonconformance.getNcsn(),
-                                        0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "", "", "");
+                                        0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "", "", "", aNonconformance.getNcSummary(), previousStatus, notificationType);
     }
 
     public void doMrbUpdloadCreate(Nonconform aNonconformance) throws Exception {
