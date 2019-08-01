@@ -1,4 +1,4 @@
-// LINT_TAG F7E8A8EAF3C3814CC154AF98B067123FDD906C9848A29DA6D6C590B83E5FF7AF
+// LINT_TAG 2123F140360663F78D538690B8F2A86E6DE5E582A1E1FDCA6F36335382B9B8D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -703,6 +703,13 @@ class DataService {
         } else {
             return this.doPut('j_spring_security_logout', {});
         }
+    }
+    updateLoggedInUsers(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('/deleteLoggedInUsers', params);
     }
     // Start NonconformanceClosureController
 

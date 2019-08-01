@@ -1,4 +1,4 @@
-// LINT_TAG 2A1A1807892B79F7416E74F43A09E7B12EF67FA06BC829B6667761AE2F4B54BB
+// LINT_TAG 3342FA6ED785171C773C5098289DC99D90D533926EB8C6D8C3F9C310DE315B61
 /**
  * Base controller class
  */
@@ -385,6 +385,7 @@ class ComponentController {
         let user = this.getUser();
         if (dologout) {
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
+            this.dataService.updateLoggedInUsers(user.getLoginId(), user.getBusinessUnit());
         }
         this.springlogout();
     }

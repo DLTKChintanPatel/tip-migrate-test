@@ -1,4 +1,4 @@
-// LINT_TAG A3BEF21E161E09EF94B6FFE9346846763E526CA396D70340E3E89969032FE972
+// LINT_TAG A44EA2566F7DDF5507FD19EAD98977F9B168366CD0CEF40F59C002CCAC0327B9
 'use strict';
 import $log from 'hlog';
 
@@ -26,17 +26,21 @@ class loggedInUsersListListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'connectTime',
-                "caption":   lang.CONNECT_TIME
-            },
-            {
-                "alignment": "center",
                 "dataField": "businessUnit",
                 "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment": "center",
+                "dataField": 'connectTime',
+                "dataType":  "date",
+                "format":    "dd/MM/yyyy HH:mm:ss",
+                "caption":   lang.CONNECT_TIME
+            },
+            {
+                "alignment": "center",
                 "dataField": "lastActive",
+                "dataType":  "date",
+                "format":    "dd/MM/yyyy HH:mm:ss",
                 "caption":   lang.LAST_ACTIVE
             }
         ];
