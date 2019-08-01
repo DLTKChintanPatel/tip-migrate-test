@@ -204,6 +204,13 @@
                         </div>                 
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6">
+                        <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.addDataSegment()">
+                            {{vm.vari[0].CUSTOM}}
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -329,6 +336,13 @@
                     <div class="col-md-3 col-sm-3 col-xs-6">  
                         <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}" >
                             <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
+                        </label>                   
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <label ng-attr-title="{{vm.vari[0].CUSTOM }}" >
+                            <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable" ng-model="vm.critRecord.toleranceType" value="C"> {{ vm.vari[0].CUSTOM }}
                         </label>                   
                     </div>
                 </div>        
@@ -784,3 +798,4 @@
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
 <tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
 <tipassetfamilyfindform lang='vm.vari[0]' pagescope='vm'></tipassetfamilyfindform>
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
