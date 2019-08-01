@@ -1,4 +1,4 @@
-// LINT_TAG 23EEEA925D77F4B6C2F6877991636D098C83A68DF23A24C4DA9A7C4F2F257464
+// LINT_TAG BE10F0C47EA71C78C5B171D7E88C9B4A316F817B95AE5CE82666C5DD680E47C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,22 +156,25 @@ public class StgWorkOrderDAO extends BaseDAO{
         query.setParameter("partRev", partRev);
         
         query.setResultTransformer(AliasToEntityMapResultTransformer.INSTANCE);
-        
-        Map<String, Object> woInfo = (Map<String, Object>) query.uniqueResult();
-        
-        return woInfo;
+
+        try {
+            Map<String, Object> woInfo = (Map<String, Object>) query.uniqueResult();
+            return woInfo;
+        } catch (Exception e) {
+            return null;
+        }
     }
     
     public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
+//        Transaction tx = null;
         
         Session session = sessionFactory.openSession();
         try {
             validateWorkOrder(workOrder, logId, agentInfo, logs);
             if (workOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+//                tx = session.beginTransaction();
+//                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(workOrder);
@@ -180,7 +183,7 @@ public class StgWorkOrderDAO extends BaseDAO{
                     session.update(workOrder);
                 }
 
-                tx.commit();
+//                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order: " + workOrder.getWorkOrder(), logs);
             }
@@ -190,9 +193,9 @@ public class StgWorkOrderDAO extends BaseDAO{
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
         } finally {
