@@ -1,4 +1,4 @@
-// LINT_TAG F0BD5593E15F1BAC47257FE24F46492F6C1D500D70D05542FB04385DA0AEB66
+// LINT_TAG 942C7C1843EFD11213BF732A381BBF567DBAFE5C66320BF6173A84804BB10B4D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1898,7 +1898,9 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             };
             this.dataService.getSupplierName(params).then(data => {
                 this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
-                if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
+                if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList.length == 2) {
+                    this.domain.modifiedRiIdentRec.riRecord.siteCode = this.domain.modifiedRiIdentRec.riRecord.siteCodeList[0];
+                } else if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
                 this.domain.modifiedRiIdentRec.riRecord.vname = data.data.supplierName;
@@ -1909,10 +1911,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openRiSupplierFindForm() {
         this.findFormLoaded.supplier = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        if (!this.domain.isFieldsReadOnly) {
-            angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this);
-        }
+            if (!this.domain.isFieldsReadOnly) {
+                angular.element('#supplierQuery').modal('show');
+                openSupplierFindForm(this);
+            }
         }, 0);
     }
 
@@ -1982,7 +1984,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openPartFind () {
         this.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openPartNumberFindForm( this, true );
+            openPartNumberFindForm( this, true );
         }, 0);
     }
 
@@ -1997,7 +1999,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openPartCriticalityFindForm() {
         this.findFormLoaded.partCriticality = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openPartCriticalityFindForm(this);
+            openPartCriticalityFindForm(this);
         }, 0);
     }
 
@@ -2012,8 +2014,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openProjectFindForm() {
         this.findFormLoaded.project = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
         }, 0);
     }
     projectFindFormGridClickOK(rowData) {
@@ -2027,8 +2029,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openContractFindForm() {
         this.findFormLoaded.contract = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
         }, 0);
     }
     contractFindFormGridClickOK(rowData) {
@@ -2042,7 +2044,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openFactoryFindForm() {
         this.findFormLoaded.factory = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openFactoryFindForm(this);
+            openFactoryFindForm(this);
         }, 0);
     }
     factoryFindFormGridClickOK(rowData) {
@@ -2056,8 +2058,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openProgramFindForm() {
         this.findFormLoaded.program = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this);
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this);
         }, 0);
     }
     programFindFormGridClickOK(rowData) {
@@ -2070,8 +2072,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openWarehouseFindForm() {
         this.findFormLoaded.warehouse = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#warehouseQuery').modal('show');
-        openWarehouseFindForm(this);
+            angular.element('#warehouseQuery').modal('show');
+            openWarehouseFindForm(this);
         }, 0);
     }
     warehouseFindFormGridClickOK(rowData) {
@@ -2085,8 +2087,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openLocationFindForm() {
         this.findFormLoaded.location = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this);
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this);
         }, 0);
     }
     locationFindFormGridClickOK(rowData) {
@@ -2100,8 +2102,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openWorkOrderFindForm() {
         this.findFormLoaded.workOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
         }, 0);
     }
 
@@ -2116,8 +2118,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openCommodityFindForm() {
         this.findFormLoaded.commodity = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#commodityQuery').modal('show');
-        openCommodityFindForm(this, false);
+            angular.element('#commodityQuery').modal('show');
+            openCommodityFindForm(this, false);
         }, 0);
     }
 
@@ -2132,8 +2134,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openPartFamilyFindForm() {
         this.findFormLoaded.partFamily = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#partFamilyQuery').modal('show');
-        openPartFamilyFindForm(this);
+            angular.element('#partFamilyQuery').modal('show');
+            openPartFamilyFindForm(this);
         }, 0);
     }
     partFamilyFindFormGridClickOK(data) {
@@ -2147,8 +2149,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openCustomerFindForm() {
         this.findFormLoaded.customer = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element("#customerQuery").modal("show");
-        openCustomerFindForm(this);
+            angular.element("#customerQuery").modal("show");
+            openCustomerFindForm(this);
         }, 0);
     }
 
@@ -2163,18 +2165,18 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openSupPartFindForm() {
         this.findFormLoaded.alternatePart = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.focusId = 'supplierPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
+            this.focusId = 'supplierPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
         }, 0);
     }
 
     openMfgPartFindForm() {
         this.findFormLoaded.alternatePart = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.focusId = 'mfgPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.domain.modifiedRiIdentRec.riRecord.partNumber);
         }, 0);
     }
 
@@ -2195,8 +2197,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openPartGroupFindForm() {
         this.findFormLoaded.partgroup = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#partGroupQuery').modal('show');
-        openPartGroupFindForm(this);
+            angular.element('#partGroupQuery').modal('show');
+            openPartGroupFindForm(this);
         }, 0);
     }
 
@@ -2211,8 +2213,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     openManufacturerFindForm(data) {
         this.findFormLoaded.manufacturer = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#manufacturerQuery').modal('show');
-        openManufacturerFindForm(this);
+            angular.element('#manufacturerQuery').modal('show');
+            openManufacturerFindForm(this);
         }, 0);
     }
 
