@@ -36,11 +36,15 @@ class DataSegmentFindFormController {
     findDataSegment(){
         let self = this;
         angular.element('#fdatasegmentResult').trigger('click');
-        
+        var elementType = self.segmentType? self.segmentType.id : "";
+        // reset elementType
+        if(elementType == "datetimewithstamp"){
+            elementType = 'datetime';
+        }
         self.dataSegmentListGridData = [];
         let params = {
             label: self.segmentName,
-            elementType: self.segmentType? self.segmentType.id : "",
+            elementType: elementType,
             businessUnit: self.userData.businessUnit,
             appliesToNC: lookupParams.appliesTo == 'NC' ? "T" : null,
             appliesToCH: lookupParams.appliesTo == 'CH' ? "T" : null,
