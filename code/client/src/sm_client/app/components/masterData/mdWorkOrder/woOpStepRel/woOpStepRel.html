@@ -6,25 +6,25 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="number" class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
+            <input type="number" class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="vm.isScreenReadOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
         </div>  
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly"
                     ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -53,12 +53,12 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.isScreenReadOnly" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
+            <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
         </div>
     </div>
 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 378C3A48B85CFE4BF813A181708974CBE3A6698B28A3BA35940C35B2B90DB384
+// LINT_TAG 4BCBDE4B5DBCDE67C8C65D370A979D1D1F3017D5180480F878350DC8455F983F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -23,6 +23,11 @@ class WOOpStepRelController extends MasterDataController {
         this.woOpStepRelService = woOpStepRelService;
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
+        this.isScreenReadOnly = true;
+
+        if (this.domain.mdSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS') {
+            this.isScreenReadOnly = false;
+        }
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -359,7 +364,7 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.domain.active,
+            "allowUpdating": self.domain.active && !this.isScreenReadOnly,
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);

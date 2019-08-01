@@ -1,4 +1,4 @@
-// LINT_TAG 41479C090BA21ED37F037C25E116600AD13EF970457DD5ADBED9A0B9C8A4A9BA
+// LINT_TAG 8A57F5FCE753929C29C07AC9AB552280730A63613C44AA6E4AAA79B7F74E4CD
 'use strict';
 import $log from 'hlog';
 
@@ -16,7 +16,7 @@ class MdWorkOrderDomain {
         this.active = true;
         this.alreadyCreated = false;
         this.memoMap = new Map();
-       
+        this.mdSetup = {};
     }
 
     // Object that holds the current selected grid row data
@@ -63,7 +63,6 @@ class MdWorkOrderDomain {
 
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {
@@ -72,7 +71,6 @@ class MdWorkOrderDomain {
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
     //  ie. caRecord, caTypeObject, various CALines, isCaEditing, isCaCreating, etc
-   
 
     static factory () {
         return new MdWorkOrderDomain();

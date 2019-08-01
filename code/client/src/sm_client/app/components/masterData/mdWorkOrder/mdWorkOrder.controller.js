@@ -1,4 +1,4 @@
-// LINT_TAG 998C6A93A31397CEB93F2FAA0BAEF9891B554BF9054422DDA5FF0DEB346FCB7C
+// LINT_TAG 44E3DC4FE4F7EFCFF238C9EA8512E8263614C415528EEE3DC0662307141578B5
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -15,6 +15,10 @@ class MDWorkOrderController extends MasterDataController {
         this.mdWorkOrderService = mdWorkOrderService;
         this.userData = this.dataService.getUser().getUserData();
         this.parentScope = $scope.$parent.$parent.vm;
+
+        if (this.objectIsEmpty(this.domain.mdSetup)) {
+            this.getMdSetup();
+        }
 
         var self = this;
 
@@ -278,6 +282,18 @@ class MDWorkOrderController extends MasterDataController {
         } else {
             return false;
         }
+    }
+
+    getMdSetup() {
+        let params = {
+            "moduleType":   "MD",
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getModuleSetupData(params)
+            .then(result => result.data)
+            .then(data => {
+                this.domain.mdSetup = data.mdPwadmin;
+            });
     }
 }
 
