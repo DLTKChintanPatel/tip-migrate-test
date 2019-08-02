@@ -1,4 +1,4 @@
-// LINT_TAG BA5A0E6DB3CAEE36AB79C79A93D66C69AA9F8FFB53F7640F37989367F511E793
+// LINT_TAG BDF9AE5FE24DF5A237AD42360B8CACDC8991CCE78BE4CA267B77B17D3C7E2F23
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -47,6 +47,9 @@ class GtProcessIdentController extends GtProcessController {
         self.domain.gtProcessIdent = {};
         if (self.domain.gtCalRecord) {
             self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
+        } else {
+            self.domain.gtProcessIdent.toolNum = self.domain.gtSelectRow.toolNum;
+            self.domain.gtProcessIdent.calDueDate = self.domain.gtSelectRow.calDueDate;
         }
         self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
         self.domain.gtProcessIdent.toolCriticalityCode = self.domain.gtSelectRow.toolCriticalityCode;
