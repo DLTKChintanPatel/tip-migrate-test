@@ -1,4 +1,4 @@
-// LINT_TAG 1C6C28C00CD917B9A676961A0F145B4763745E6E51A8D4E605075C9ACD288278
+// LINT_TAG 8D6D123B596214E0805C69599AE8EC5722B2B9AAC1E08A6E3DECA1EBA19D2A61
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1275,6 +1275,9 @@ class IpInspectController extends ComponentController {
                     this.domain.inspectDetails.ipRec.dueDate = this.frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
                     angular.copy( this.domain.inspectDetails, this.domain.origDetails );
                     this.domain.setFlagChange( false );
+                    setTimeout(() => {
+                        this.scope.$apply();
+                    });
                 }
             } );
         }
