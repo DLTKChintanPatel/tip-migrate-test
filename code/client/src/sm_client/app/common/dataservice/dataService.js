@@ -1,4 +1,4 @@
-// LINT_TAG B96ED081AC3DCDB32B29C3F13A43B8B4D2AC30552407FB4D247478895CFF7D88
+// LINT_TAG CC5A5B5C8AB100F71EA30ABE68023A41C5A41C7D81BDC965C42FF30295245C8D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2077,6 +2077,10 @@ class DataService {
 
     saveCaClosure(params) {
         return this.doPut('ca/saveClosure', params);
+    }
+
+    getCaClsLetter(params) {
+        return this.doPut('ca/getClsLetter', params);
     }
 
     // validatePO(params){

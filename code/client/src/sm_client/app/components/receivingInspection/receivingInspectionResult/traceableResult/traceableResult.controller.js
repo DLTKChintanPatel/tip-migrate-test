@@ -1,4 +1,4 @@
-// LINT_TAG 738323E44FF7943E5B73970E6BD9F4A308B781B1D5FAF34CACC33430D157DDE5
+// LINT_TAG 2F467966631F3A03B98E905D31AF05D1B106280C81B13777FD9AFB74B3A326B0
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -370,39 +370,84 @@ class TraceableResultController extends RIResultController {
         ];
     }
 
-    singleOpAllowed () {
+    nonOpenAllowed () {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
-        return dataGrid ? dataGrid.getSelectedRowsData().length == 1 : true;
+        for (let row of dataGrid.getSelectedRowsData()) {
+            if (row.action != 'O') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    openAllowed () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        for (let row of dataGrid.getSelectedRowsData()) {
+            if (!row.action || (row.action == 'O') || (row.action == 'N' && row.riNcsn)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     openTraceable() {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows.length == 1) {
-            let qty = selectedRows[0].qtySn;
-            this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.qtySn;
+                this.decrementQtyBasedOnAction(selectedRow.action, qty);
+                // this.Timeout(() => {
+                //     selectedRow.action = 'O';
+                //     dataGrid.selectRows(selectedRow, false);
+                // }, 0);
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
+            }
             this.Timeout(() => {
-                selectedRows[0].action = 'O';
-                dataGrid.selectRows(selectedRows[0], false);
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = 'O';
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.Timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
             }, 0);
-            this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
             this.domain.setFlagChange(true);
-            dataGrid.repaint();
+            // dataGrid.repaint();
         }
     }
 
     actionOnTraceable(action, varName) {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows.length == 1) {
-            let qty = selectedRows[0].qtySn;
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.qtySn;
+                // this.Timeout(() => {
+                //     selectedRow.action = action;
+                //     dataGrid.selectRows(selectedRow, false);
+                // }, 0);
+                this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
+            }
             this.Timeout(() => {
-                selectedRows[0].action = action;
-                dataGrid.selectRows(selectedRows[0], false);
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = action;
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.Timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
             }, 0);
-            this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
-            this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
-            dataGrid.repaint();
+            // dataGrid.repaint();
             this.domain.setFlagChange(true);
         }
     }
