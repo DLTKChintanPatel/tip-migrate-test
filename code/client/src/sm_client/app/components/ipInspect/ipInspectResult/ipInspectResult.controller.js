@@ -1,4 +1,4 @@
-// LINT_TAG C59FA23A6C01DD7C196B3D5BB46FBEA40764F847283E41694BD89C0CC16C1EC3
+// LINT_TAG AF5B345A30C8DAE422F4654B64B48E59FD598178B764D56A166E65849858A8A9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1161,7 +1161,8 @@ class IpInspectResultController extends IpInspectController {
                                 resolve([]);
                             }
                         } else {
-                            reject('SPC_NO_CRITERIA');
+                            // reject('SPC_NO_CRITERIA');   
+                            resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                         }
                     }
                 }).catch(err => reject(err));
