@@ -1,4 +1,4 @@
-// LINT_TAG 6BBF2BA105DE67541132125C83A9F14CD165DAA57505D3301D6A3B1B69F27A3A
+// LINT_TAG A2404412E48E72DDA8AA210A95B43ECA2595BDF8B7DD5CE5065E3F0F2DA0F523
 
 'use strict';
 import $log from 'hlog';
@@ -232,12 +232,24 @@ class caDiscrepancyController extends CorrectiveActionController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.closureAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
 
         this.setupAttachBars( this.discrepancyAttachSettings );
         this.setupAttachBars( this.eraAttachSettings );
         this.setupAttachBars( this.containmentAttachSettings );
         this.setupAttachBars( this.riskAssessmentAttachSettings );
         this.setupAttachBars( this.standardTextAttachSettings );
+        this.setupAttachBars( this.closureAttachmentSettings );
     }
 
     assingViewDataSources ( generalView, responseActionView, containmentActionView, riskAssessmentView, adminDrawerView ) {
@@ -2019,6 +2031,59 @@ class caDiscrepancyController extends CorrectiveActionController {
             super.setHeaderInfo(this.caRecord, this.parentScope);
             this.saveData(false, true);
         }
+    }
+
+    openClosureComments() {
+        this.closureCommentsModel = "";
+        this.closureAttachmentSettings.attachmentGrp = 0;
+        angular.element('#closureCommentModel').modal('show');
+
+        let params = {
+            "businessUnit": this.caLineItem.businessUnit,
+            "casn":         this.caLineItem.casn,
+            "caLetter":     this.caLineItem.caLetter
+        };
+        this.caDiscrepancyService.getCaClsLetter( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
+                    this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
+                    let params1 = {
+                        "moduleType":   "CA",
+                        "rStatus":      "A",
+                        "mtsn":         data.calineCls.closureMtsn,
+                        "businessUnit": data.calineCls.businessUnit
+                    };
+                    if ( params1.mtsn != null && params1.mtsn != 0 ) {
+                        this.caDiscrepancyService.getMemoText(params1).then(data1 => {
+                            if ( data1.message ) {
+                                this.$state.go( 'error', { "data": data1.message } );
+                            } else {
+                                this.closureCommentsModel = data1.text;
+                            }
+                        });
+                    }
+                }
+            } );
+    }
+
+    saveClosureComments() {
+        angular.element('#closureCommentModel').modal('hide');
+        this.caLineItem.closureComments = this.closureCommentsModel;
+        this.caLineItem.closureCommentsEdited = true;
+        this.caLineItem.clsAttachmentGrp = this.closureAttachmentSettings.attachmentGrp;
+        this.saveData();
+    }
+
+    cancelClosureComments() {
+        this.caLineItem.closureCommentsEdited = false;
+    }
+
+    saveClosureAttachment(attach) {
+        this.closureAttachmentSettings.attachmentGrp = attach;
     }
 }
 
