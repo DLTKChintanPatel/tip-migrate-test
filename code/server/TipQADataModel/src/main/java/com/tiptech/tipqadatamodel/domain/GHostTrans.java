@@ -1,4 +1,4 @@
-// LINT_TAG C5D64B7DD6C3A560841ACCD4ACEF190C311C2CD3DF0E26EDCEA567145357F13A
+// LINT_TAG B5C7F9317D591FCE35FD243FB03499BF41F04A04A1811B3A757E98FB2C5D218C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -70,6 +70,11 @@ public class GHostTrans extends DomainBase {
     private Date dateModified;//Added in issue 31427.
     private String mfgCageCode;
     private String inspOrigin;
+    private String locationAcceptBin;
+    private String locationRejectBin;
+    private String locationMrbBin;
+    private String locationScrapBin;
+    private String locationDitBin;
     
     public GHostTrans() {
         super();
@@ -564,6 +569,46 @@ public class GHostTrans extends DomainBase {
 
     public void setInspOrigin(String inspOrigin) {
         this.inspOrigin = inspOrigin;
+    }
+
+    public String getLocationAcceptBin() {
+        return locationAcceptBin;
+    }
+
+    public void setLocationAcceptBin(String locationAcceptBin) {
+        this.locationAcceptBin = locationAcceptBin;
+    }
+
+    public String getLocationRejectBin() {
+        return locationRejectBin;
+    }
+
+    public void setLocationRejectBin(String locationRejectBin) {
+        this.locationRejectBin = locationRejectBin;
+    }
+
+    public String getLocationMrbBin() {
+        return locationMrbBin;
+    }
+
+    public void setLocationMrbBin(String locationMrbBin) {
+        this.locationMrbBin = locationMrbBin;
+    }
+
+    public String getLocationScrapBin() {
+        return locationScrapBin;
+    }
+
+    public void setLocationScrapBin(String locationScrapBin) {
+        this.locationScrapBin = locationScrapBin;
+    }
+
+    public String getLocationDitBin() {
+        return locationDitBin;
+    }
+
+    public void setLocationDitBin(String locationDitBin) {
+        this.locationDitBin = locationDitBin;
     }
 
 }
