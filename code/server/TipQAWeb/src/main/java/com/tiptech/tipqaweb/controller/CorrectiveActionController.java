@@ -1,4 +1,4 @@
-// LINT_TAG B3FDB5E4D48130B601B2942CDB7CCE333E268527E89C08B2AA3EA7FCFFEDB101
+// LINT_TAG 65F97D545107297C0BF2889AC5F296A6FF88D304065397D13AD2733BCB5B6104
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,8 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
 import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -1424,6 +1426,21 @@ public class CorrectiveActionController {
             }
         } catch (Exception e) {
             response = new Correct();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getClsLetter", method = RequestMethod.PUT)
+    public @ResponseBody CaClsLetterResponseDTO getCaClsLetter(@RequestBody CaClsLetterRequestDTO req) {
+        CaClsLetterResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = correctiveActionService.getCaClsLetter(req);
+            }
+        } catch (Exception e) {
+            response = new CaClsLetterResponseDTO();
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
         }

@@ -1447,6 +1447,7 @@ public class GageAndToolService {
         for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
+            commonData.setStockRoom(request.getStockRoom());
             Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
             if(!fails.isEmpty()){
                 failsList.put(transaction.getToolNum(), fails);
@@ -1946,6 +1947,7 @@ public class GageAndToolService {
         for(GtTransactionInTransferInDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
+            commonData.setStockRoom(request.getStockRoom());
             Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
             if(!fails.isEmpty()){
                 failsList.put(transaction.getToolNum(), fails);
