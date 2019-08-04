@@ -1,22 +1,11 @@
-// LINT_TAG 754CD5C8122FF7545A66E5BB9894024C6D9AD12D767C6BC6CC555C85578113D7
+// LINT_TAG 57FC6E2314CCC85E86118AA512DFEF3C104F3B8D486DD1E4068525BF838613EA
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class MdWorkOrderDomain {
     constructor () {
-        AP.set( this, {} );
-        this.mapSource = [];
-        this.woData = {};
-        this.currentWorkOrderData = {};
-        this.currentGridResults = [];
-        this.selectedListRow = null;
-        this.workOrderNotesData = null;
-        this.currentWoRecordIndex = 0;
-        this.active = true;
-        this.alreadyCreated = false;
-        this.memoMap = new Map();
-        this.mdSetup = {};
+        this.clear();
     }
 
     // Object that holds the current selected grid row data
@@ -63,6 +52,17 @@ class MdWorkOrderDomain {
 
     clear () {
         AP.set( this, {} );
+        this.mapSource = [];
+        this.woData = {};
+        this.currentWorkOrderData = {};
+        this.currentGridResults = [];
+        this.selectedListRow = null;
+        this.workOrderNotesData = null;
+        this.currentWoRecordIndex = 0;
+        this.active = true;
+        this.alreadyCreated = false;
+        this.memoMap = new Map();
+        this.mdSetup = {};
     }
 
     dumpToLog () {
