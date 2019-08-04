@@ -1,3 +1,4 @@
+// LINT_TAG 8BA3849647E3F3F919675375062D1CCD41C6AC3B642E1C44C643DB9519BF366E
 'use strict';
 import {
     cloneDeep,
@@ -239,12 +240,9 @@ class NotificationTemplateFindFormController {
         this.recordEdited = false;
         this.contentEdited = false;
         angular.element('#editTemplateModalFindForm').modal('show');
-        this.getMemoText(this.currentSelectedTemplate.contentMtsn)
-            .then(memoHtml => {
-                this.$timeout(() => {
-                    this.currentSelectedTemplate.content = memoHtml;
-                }, 0);
-            });
+        this.$timeout(() => {
+            this.currentSelectedTemplate.content = this.currentSelectedTemplate.contentText;
+        });
     }
 
     getVariMessage(keyFori18nTranslation) {
@@ -271,7 +269,7 @@ class NotificationTemplateFindFormController {
             params.contentEdited = true;
             params.content = template.content;
         }
-        params.template.content = '';
+        params.template.content = null;
         return new Promise((resolve, reject) => {
             this.dataService.saveNotificationTemplate(params)
                 .then(result => result.data)
@@ -299,37 +297,6 @@ class NotificationTemplateFindFormController {
                     this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
                 }
             });
-    }
-
-    getMemoText(mtsn) {
-        if (!mtsn) {
-            return new Promise((resolve) => {
-                resolve('');
-            });
-        }
-        return new Promise((res, rej) => {
-            if (this.currentSelectedTemplate) {
-                let memoTextRequestDTO = {
-                    "moduleType":   "G",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
-                    "businessUnit": this.currentSelectedTemplate.businessUnit
-                };
-                if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
-                    this.dataService.getMemo(memoTextRequestDTO).then(result => result.data).then(data => {
-                        if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                        } else {
-                            res(data.memoHtml);
-                        }
-                    });
-                } else {
-                    res('');
-                }
-            } else {
-                res('');
-            }
-        });
     }
 
     getInsertFieldList(moduleType) {

@@ -1,4 +1,4 @@
-// LINT_TAG 165BA32569C2E4EF44E68B54784952AB272B456B78C2D4671AD43C887BA8A0FA
+// LINT_TAG 4F0EE75C91142FEF0EA5508D8919498F3F1C34F2CC06950EB412BD025F81732B
 'use strict';
 import ComponentController from '../../components.controller';
 import { cloneDeep, merge } from 'lodash';
@@ -207,12 +207,9 @@ class genericNotificationTemplateController extends ComponentController {
         this.recordEdited = false;
         this.contentEdited = false;
         angular.element('#editTemplateModal').modal('show');
-        this.getMemoText(this.currentSelectedTemplate.contentMtsn)
-            .then(memoHtml => {
-                this.$timeout(()=> {
-                    this.currentSelectedTemplate.content = memoHtml;
-                });
-            });
+        this.$timeout(()=> {
+            this.currentSelectedTemplate.content = this.currentSelectedTemplate.contentText;
+        });
     }
 
     showWarningMessage(message) {
@@ -242,7 +239,7 @@ class genericNotificationTemplateController extends ComponentController {
             return Promise.resolve();
         } else {
             let params = {
-                "template":     template,
+                "template":     { ...template, "content": null },
                 "businessUnit": this.userData.businessUnit
             };
             return new Promise((resolve, reject) => {
@@ -264,14 +261,16 @@ class genericNotificationTemplateController extends ComponentController {
 
     saveTemplateInDb(template) {
         let params = {
-            "template":     cloneDeep(template),
+            "template": {
+                ...template,
+            },
             "businessUnit": this.userData.businessUnit
         };
         if (this.contentEdited) {
             params.contentEdited = true;
             params.content = template.content;
         }
-        params.template.content = '';
+        params.template.content = null;
         return new Promise((resolve, reject) => {
             this.dataService.saveNotificationTemplate(params)
                 .then(result => result.data)
@@ -299,37 +298,6 @@ class genericNotificationTemplateController extends ComponentController {
                     this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
                 }
             });
-    }
-
-    getMemoText(mtsn) {
-        if (!mtsn) {
-            return new Promise((resolve) => {
-                resolve('');
-            });
-        }
-        return new Promise((res, rej) => {
-            if (this.currentSelectedTemplate) {
-                let memoTextRequestDTO = {
-                    "moduleType":   "G",
-                    "rStatus":      "A",
-                    "mtsn":         mtsn,
-                    "businessUnit": this.currentSelectedTemplate.businessUnit
-                };
-                if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
-                    this.genericNotificationTemplateService.getMemoText(memoTextRequestDTO).then(data => {
-                        if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                        } else {
-                            res(data.memoHtml);
-                        }
-                    });
-                } else {
-                    res('');
-                }
-            } else {
-                res('');
-            }
-        });
     }
 }
 
