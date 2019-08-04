@@ -1,4 +1,4 @@
-// LINT_TAG C672F677ED9D08C13E98E80F6D3DBC11462FD007737A6416113D26F93332EB06
+// LINT_TAG BD7F749E9C56FEA7418AF836EE2722826615657766FB5261038AA241D414BD4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1542,9 +1542,7 @@ public class InterfaceToTipQaDAO {
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrderId(), logs);
-                
-                
-                
+
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
                 if ("A".equals(workOrder.getRStatus())) {
@@ -1607,8 +1605,8 @@ public class InterfaceToTipQaDAO {
                     }
 
                     stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
-//                    stgWorkOrderDAO.saveObject(stgWorkOrder);
-// process Work Oder Sn
+
+                    // process Work Oder Sn
                     processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder);
                 }
             }
@@ -1954,7 +1952,8 @@ public class InterfaceToTipQaDAO {
 
                             Boolean newLowerRecord = !(snBomLower.getSnBomLowerPk() > 0L);
 
-                            if (agentOptions.explodeBOM && stgBomlower.getLlRefDesignator() != null) {
+                            if (!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
+                                    agentOptions.explodeBOM && stgBomlower.getLlRefDesignator() != null) {
                                 if (newRecord) {
                                     snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                             stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
@@ -2026,7 +2025,9 @@ public class InterfaceToTipQaDAO {
                             stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
                         }
 
-                        if (snBomLower != null && snBomLower.getLlQuantity() != null && (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()))) {
+                        if (snBomLower != null && snBomLower.getLlQuantity() != null &&
+                                ((!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && agentOptions.explodeBOM) ||
+                                        "T".equals(snBomLower.getTraceBySerialNumber()))) {
                             String llRefDesignator = agentOptions.explodeBOM ? "N/A": null;
                             snBomLower.setLlRefDesignator(llRefDesignator);
                             snBomLower.setSnBomLowerPk(0);
@@ -2085,7 +2086,11 @@ public class InterfaceToTipQaDAO {
                         "T".equals(gOperation.getOpControlInspection())) {
                     isOutbound = true;
                 }
-                snProcDAO.executeSnProc(snReqDto, isOutbound);
+                try {
+                    snProcDAO.executeSnProc(snReqDto, isOutbound);
+                } catch (Exception e) {
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error executing snProc: " + e.getMessage());
+                }
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Serial/Lot assignments: " + intSn.getLotCode());
             }
 
@@ -2140,7 +2145,12 @@ public class InterfaceToTipQaDAO {
 
                     TcCreateRequestDTO traceableReqDto = getTraceableReqDtoFromIntSn(transTmp, partRev, lotQty);
 
-                    traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto);
+                    try {
+                        traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto);
+                    } catch (Exception e) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "Exception on traceableconfiguration : " + e.getMessage());
+                    }
 
                     transTmp.setRStatus("D");
                     response = stgWorkOrderDAO.saveIntSnTransTmp(transTmp, false, logId, agentInfo);

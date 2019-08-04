@@ -1,4 +1,4 @@
-// LINT_TAG 6E5A6AD690BDAE4A6B3A2154149855390A331EF3278CF54BBD95B00B96B8B354
+// LINT_TAG 23A2E79076C4A6C0402132CD1C53015F182C476A7F58E60FDB1959B49A811747
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,7 @@ public class StgWoPickListDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgWoPickList.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        String statusValues[] = {"P", "I"};
+        String statusValues[] = {"A", "P", "I"};
         cr.add(Restrictions.in("rStatus", statusValues));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));

@@ -1,4 +1,4 @@
-// LINT_TAG BE10F0C47EA71C78C5B171D7E88C9B4A316F817B95AE5CE82666C5DD680E47C2
+// LINT_TAG BD3FA76099FB4846304E5DC78A7A5C0A6F1015D5BEFF63D32E8C11A1D86CF4B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,7 +139,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
         sql.append(" (select count(ULSN) from SN_BOM_UPPER "); 
         sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
-        sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev as DOES_BOM_UPPER_EXIST, \n");
+        sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev) as DOES_BOM_UPPER_EXIST, \n");
         sql.append(" (select count(distinct LL_ULSN) from SN_BOM_LOWER \n");
         sql.append("            join SN_BOM_UPPER on SN_BOM_LOWER.LL_ULSN = SN_BOM_UPPER.ULSN and SN_BOM_LOWER.UL_REV = SN_BOM_UPPER.UL_REV \n");
         sql.append("            and SN_BOM_UPPER.BUSINESS_UNIT = :businessUnit and SN_BOM_UPPER.UL_PART_NUMBER = :partNumber and SN_BOM_UPPER.R_STATUS = 'A' \n");
@@ -169,8 +169,9 @@ public class StgWorkOrderDAO extends BaseDAO{
         Boolean response = false;
 //        Transaction tx = null;
         
-        Session session = sessionFactory.openSession();
+        Session session = null;
         try {
+            session = sessionFactory.getCurrentSession();
             validateWorkOrder(workOrder, logId, agentInfo, logs);
             if (workOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
 //                tx = session.beginTransaction();
@@ -196,10 +197,9 @@ public class StgWorkOrderDAO extends BaseDAO{
 //            if (tx != null) {
 //                tx.rollback();
 //            }
-            session.close();
-            throw e;
+//            session.close();
         } finally {
-            session.close();
+//            session.close();
         }
         
         return response;
