@@ -24,11 +24,11 @@
         <property name="fromEmail" type="string">
             <column name="FROM_EMAIL" length="100" not-null="true"/>
         </property>
-        <property name="contentMtsn" type="long">
-            <column name="CONTENT_MTSN" precision="10" scale="0" not-null="true"/>
-        </property>
         <property name="revisedBy" type="string">
             <column name="REVISED_BY" length="20"/>
+        </property>
+        <property name="content" type="clob">
+            <column name="CONTENT"/>
         </property>
         <property name="dateRevised" type="timestamp">
             <column name="DATE_REVISED"/>

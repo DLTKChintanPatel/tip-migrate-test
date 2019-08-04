@@ -1,4 +1,4 @@
-// LINT_TAG BC6D6B2E5F7A80A6530976238A1B375B88640EB19775A9860A92AA2475FD2B43
+// LINT_TAG 2764955A666F406ED1BFC8FEB5E325ED4393B50B804B624AE0112D5BE68391F2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -34,9 +34,6 @@ public class NotificationTemplateService {
 
     @Autowired
     private NotificationTemplateDAO notificationTemplateDAO;
-    
-    @Autowired
-    private MemoService memoService;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -63,7 +60,7 @@ public class NotificationTemplateService {
             template.setDateRevised(dateUtils.getCurrentDBDate());
             template.setRevisedBy(userInfo.getLoginId());
             if(request.isContentEdited()) {
-                template.setContentMtsn(memoService.saveMemoHtml("G", template.getBusinessUnit(), request.getContent(), template.getContentMtsn(), false));
+                template.setContentText(request.getContent());
             }
             notificationTemplateDAO.saveNotificationTemplate(template);
             response.setTemplate(notificationTemplateDAO.getNotificationTemplate(
