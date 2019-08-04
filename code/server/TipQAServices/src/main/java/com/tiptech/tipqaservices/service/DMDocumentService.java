@@ -1,4 +1,4 @@
-// LINT_TAG 60788742B27FCA7D7E5201B72A2BBB155D5E3E4D9335FB4D10C28335AB40DBB
+// LINT_TAG F50B8A0ED555240B500E75FE4F7C5AB3253E2E1679F673E1F7FA9FF4712AEAF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1317,7 +1317,7 @@ public class DMDocumentService {
                     emailService.createEmailRecord(null,dmsn, "DM", dmDocument.getWhoResp(), dmDocument.getDmStatus(),
                               userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
                               null, dmDocument.getDmsn(), 0, null,  null,
-                              null, null,  false, false, "", "", "");
+                              null, null,  false, false, "", "", "", null, null, null);
 
                     response.setDmApprGroup(approvalResponse);
                 }
@@ -1684,7 +1684,7 @@ public class DMDocumentService {
                                   userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
                                   null, returnDmObject.getDmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", ""); 
+                                  false,"", "", "", null, null, null); 
 
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),

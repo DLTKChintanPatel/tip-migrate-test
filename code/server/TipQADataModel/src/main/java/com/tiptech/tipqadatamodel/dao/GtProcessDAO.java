@@ -1,4 +1,4 @@
-// LINT_TAG 1972AA2D1E487F38FF6D51583125D85714509768D9BB0310EC78D4E881CA69D2
+// LINT_TAG 4667637CD9C93813AFB77D13E060765F24649DA77EF5E19709D483772C691482
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,10 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
@@ -363,14 +367,38 @@ public class GtProcessDAO extends BaseDAO {
     
     public List<GtCommToCrit> getGtComToCritList ( String businessUnit, String commRefNum ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtCommToCrit.class );
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtCommToCrit> criteria = builder.createQuery(GtCommToCrit.class);
+        Root<GtCommToCrit> root = criteria.from(GtCommToCrit.class);
 
-        cr.add( Restrictions.eq( "commRefNum", commRefNum ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        final List<Predicate> predicates = new ArrayList<>(2);
 
-        List<GtCommToCrit> inspections = cr.list();
+        predicates.add(builder.equal(root.get("commRefNum"), commRefNum));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GtCommToCrit> critList = session.createQuery(criteria).getResultList();
+        
+        return critList;
+    }
+    
+    public List<GtCommToCrit> getGtComToCritList ( List<String> buList, String commRefNum ) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtCommToCrit> criteria = builder.createQuery(GtCommToCrit.class);
+        Root<GtCommToCrit> root = criteria.from(GtCommToCrit.class);
 
-        return inspections;
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("commRefNum"), commRefNum));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GtCommToCrit> critList = session.createQuery(criteria).getResultList();
+        
+        return critList;
     }
     
 }

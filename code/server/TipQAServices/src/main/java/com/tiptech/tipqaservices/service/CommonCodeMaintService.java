@@ -1,4 +1,4 @@
-// LINT_TAG 6221A448D56487E2FDC7C4DBACED94E07F7817AD7306C794FA89189ECF1FBF5A
+// LINT_TAG 3005309E01C4DFDECA6808AC3FAC83E7BBFC2C5E3B91E801F713D4106AF65440
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4793,9 +4793,7 @@ public class CommonCodeMaintService {
 
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
-//        List<String> businessUnitList = new ArrayList<>();
-//        businessUnitList.add(request.getBusinessUnit());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
         List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCodeWithAQL(businessUnitList, request.getPlanCode());
         for(GAqlSample temp : aqlList) {

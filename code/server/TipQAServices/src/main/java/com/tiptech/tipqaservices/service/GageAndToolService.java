@@ -1,4 +1,4 @@
-// LINT_TAG D175CE1077C1FAA915117BD099037E14EBB5707F114884C5617E9CC89D64B8F0
+// LINT_TAG 91DA9A30A0F96D8CFAB3720442DF5ECC57E663660DFC5FF3EE313402E89D2638
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1447,6 +1447,7 @@ public class GageAndToolService {
         for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
+            commonData.setStockRoom(request.getStockRoom());
             Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
             if(!fails.isEmpty()){
                 failsList.put(transaction.getToolNum(), fails);
@@ -1946,6 +1947,7 @@ public class GageAndToolService {
         for(GtTransactionInTransferInDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
+            commonData.setStockRoom(request.getStockRoom());
             Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
             if(!fails.isEmpty()){
                 failsList.put(transaction.getToolNum(), fails);
@@ -3035,7 +3037,7 @@ public class GageAndToolService {
                 prevMaintenance.setPmStatus("S");
                 gtProcessDAO.saveOrUpdate(prevMaintenance);
             }
-            List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtMaster.getBusinessUnit(), prevMaintenance.getCommRefNum());
+            List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(businessUnitList, prevMaintenance.getCommRefNum());
             for(GtCommToCrit rel : comCritList) {
                 GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
                 // might need to add check for matching prevMaintenance interval type to comm interval type
@@ -3118,7 +3120,7 @@ public class GageAndToolService {
         List<GtCriteriaDTO> criteriaList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         //get common criteria list
-        List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtCalRecord.getBusinessUnit(), gtMaster.getCommRefNum());
+        List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(businessUnitList, gtMaster.getCommRefNum());
         for(GtCommToCrit rel : comCritList) {
             GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
             if((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
@@ -3150,12 +3152,12 @@ public class GageAndToolService {
         } else {
             GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
             if(!isNull(dflt)){
-            GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
-            copyProperties( dflt, gtCriteriaDTO );
-            gtCriteriaDTO.setCritType("D");
-            gtCriteriaDTO.setCritCodeOrder(0L);
-            criteriaList.add(gtCriteriaDTO);
-        }
+                GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                copyProperties( dflt, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("D");
+                gtCriteriaDTO.setCritCodeOrder(0L);
+                criteriaList.add(gtCriteriaDTO);
+            }
         }
         
         if(!isPreviewCrit){
@@ -4044,6 +4046,7 @@ public class GageAndToolService {
         gtMaster.setToolNum(req.getToolNum());
         
         GtProcessInitDTO initObject = new GtProcessInitDTO();
+        initObject.setToolsType(req.getToolsType());
         
         if(("P").equals(req.getCalType())){
             //check if nonCompleted GtCalRecord Exists

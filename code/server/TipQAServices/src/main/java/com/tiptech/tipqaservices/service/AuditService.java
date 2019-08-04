@@ -1,4 +1,4 @@
-// LINT_TAG F99BD8CAAB1562587F83B6DB3D18A63461D761EC7B8E87188EF7FC5060EB0BEF
+// LINT_TAG E6D24503546782000F9193BBA644E74EC68FDB36F9F307E9E7A5660CD2D3401B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -374,7 +374,7 @@ public class AuditService {
         }else{
             amTypeRecord  = auditDAO.getAmType(mainRecord.getAuditType(), mainRecord.getAuditTypeRev(), businessUnits);
         }
-        
+        response.setAmType(amTypeRecord);
         if (amTypeRecord != null) {
             response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
             response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -1255,7 +1255,7 @@ public class AuditService {
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                                   null, amRecord.getAmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", "");
+                                  false,"", "", "", null, null, null);
             
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);

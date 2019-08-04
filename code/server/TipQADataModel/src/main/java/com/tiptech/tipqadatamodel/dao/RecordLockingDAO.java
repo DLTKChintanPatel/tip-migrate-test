@@ -1,4 +1,4 @@
-// LINT_TAG AF81B799FE7EFF64BED48AD818ED1629DACCF5640ABF316BDE5C6ECFD734A81F
+// LINT_TAG 6A517F0744973B6933A8A2770A0D8F185A1D1FFAED76DB980B4EC46C2019B0B4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -85,14 +85,16 @@ public class RecordLockingDAO extends BaseDAO{
 //        return (deleteCount > 0);
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("DELETE FROM G_LOCK_FILE \n");
+        sql.append("DELETE FROM G_LOCK_FILE WHERE \n");
         if (lockSN > 0L) {
-            sql.append("WHERE LOCK_SN = :LOCK_SN \n");
+            sql.append(" LOCK_SN = :LOCK_SN \n");
+            sql.append(" AND \n");
         }
         if (moduleCode != null && moduleCode.trim().length() > 0) {
-            sql.append("AND MODULE_CODE = :MODULE_CODE \n");
+            sql.append(" MODULE_CODE = :MODULE_CODE \n");
+            sql.append(" AND \n");
         }
-        sql.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append(" BUSINESS_UNIT = :BUSINESS_UNIT \n");
         sql.append("AND RECORD_LOCKED = 'T' \n");
         sql.append("AND LOCK_BY = :LOGINID \n");
         //Get current session and create query:
@@ -107,10 +109,8 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
         //int updated = 
-        int deleteCount = query.executeUpdate();
-        return (deleteCount > 0);
-        //if (updated == 1) return true;
-        //else return false;
+        query.executeUpdate();
+        return true;
     }
     
     public List<GLockFile> getRecordLocks(Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {
