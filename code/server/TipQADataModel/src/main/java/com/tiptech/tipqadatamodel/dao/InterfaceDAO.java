@@ -1,4 +1,4 @@
-// LINT_TAG C05CF7414E9397354924CE715ED44520EF908D8410AB3A708386806452BF32BB
+// LINT_TAG 958F85EEB9FC858A952EE4981D7D1B9345B662028C82CDDB332077AAC5F79B31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -312,6 +312,31 @@ public class InterfaceDAO {
             response.add(dto);
         }    
 
+        return response;
+    }
+    
+    public List<AgentInfoDTO> getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+        List<AgentInfoDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where BUSINESS_UNIT = :businessUnit ");
+		sql.append("and AGENT_TYPE = :agentType ");
+                sql.append("and INTERFACE_TYPE = :interfaceType ");
+                sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("agentType", agentType);
+        query.setParameter("interfaceType", interfaceType);
+
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
         return response;
     }
 
