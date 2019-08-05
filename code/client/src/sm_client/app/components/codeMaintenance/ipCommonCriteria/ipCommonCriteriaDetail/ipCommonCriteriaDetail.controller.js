@@ -1,4 +1,4 @@
-// LINT_TAG 96DB1B793513EA48554266F586F35A4EA2A5D0EF95FDD0B4B2923D8F97F68568
+// LINT_TAG 28FE80D5B1CE566ED6A4485E184AA1530157F9948557A9412BB4DD63319BCCA1
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -373,7 +373,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         //Setup the data items
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
