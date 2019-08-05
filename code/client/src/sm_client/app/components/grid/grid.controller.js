@@ -289,7 +289,7 @@ class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
         this.gridDefaultConfig = null;
-        $(".recordNumInfoSelector").hide();
+        //$(".recordNumInfoSelector").hide();
     }
 
     getGridDefaultConfig () {
@@ -369,9 +369,9 @@ class GridController {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );
                 }
-                const gridContainer = e.element[0].id;
+                /*const gridContainer = e.element[0].id;
                 $(".recordNumInfoSelector").show();
-                $("#" + gridContainer + "recordNum").val(e.component.totalCount());
+                $("#" + gridContainer + "recordNum").val(e.component.totalCount());*/
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {
