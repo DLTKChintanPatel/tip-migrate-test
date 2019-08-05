@@ -1,4 +1,4 @@
-// LINT_TAG A6B0A761DFEB1ACBC1E09F44A8D5CF14B487A138D5E8E94C147E5B47D66AEAD9
+// LINT_TAG 4349B606866AC94A5309CA99F9371D7CF6AE7D2FD4598BF08C68ADF5D693A1CD
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1288,7 +1288,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
     }
 }
 
