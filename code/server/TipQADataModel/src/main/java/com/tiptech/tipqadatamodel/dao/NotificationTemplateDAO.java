@@ -1,4 +1,4 @@
-// LINT_TAG 115029AC834CD4FAEC1290AC21685CAAB6901953A66653807926BF2DA441C2A
+// LINT_TAG EF05356B0CB3CE00861348A26BFD2E24122D75D1F0F2505EC7FEA6B9A6F8FE5A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -227,9 +227,11 @@ public class NotificationTemplateDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public void insertDefaultNotificationTemplates(String busiessUnit) {
-        insertNCDefaultNotificationTemplate(busiessUnit);
-        insertNCDefaultEscalationTemplate(busiessUnit);
+    public void insertDefaultNotificationTemplates(String businessUnit) {
+        insertNCDefaultNotificationTemplate(businessUnit);
+        insertNCDefaultEscalationTemplate(businessUnit);
+        insertDefaultNotificationTemplate(businessUnit, "DM", "Notification", "'Document Management Default Notification DM Document &lt;DM_DOCUMENT.DMSN&gt; at Status &lt;DM Status&gt; in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; was assigned to &lt;DM_DOCUMENT.WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) on &lt;DM_DOCUMENT.DATE_MODIFIED&gt;.'");
+        insertDefaultNotificationTemplate(businessUnit, "DM", "Escalation", "'Document &lt;DM_DOCUMENT.DMSN&gt; Title &lt;DM Title&gt; Owner &lt;DM_DOCUMENT.OWNER&gt; (&lt;DM_OWNER.FIRSTNAME_LASTNAME_EMAIL&gt;) in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; is assigned to &lt;DM_DOCUMENT.DM_WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated.'");
     }
     
     public boolean insertNCDefaultNotificationTemplate(String businessUnit) {
@@ -266,6 +268,30 @@ public class NotificationTemplateDAO extends BaseDAO {
                     + " 'SMTP_USERNAME',"
                     + " 'Nonconformance &lt;NC Number&gt; Part Number &lt;Part Number&gt; Quantity &lt;NC_QTY_NC&gt; is assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated. Last Action &lt;NONCONFORM.DATE_MODIFIED&gt; Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt;. NC Summary: &lt;NONCONFORM.NC_SUMMARY&gt;' "
                     + " )");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            isSuccess = true;
+        } catch (Exception e){
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public boolean insertDefaultNotificationTemplate(String businessUnit, String moduleType, String notificationType, String content) {
+        boolean isSuccess = false;
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
+                    + " VALUES ('Default " + moduleType + " " + notificationType + " Template',"
+                    + " :businessUnit ,"
+                    + " '" + moduleType + "',"
+                    + " 'TIPQA Alert',"
+                    + " 'SMTP_USERNAME',"
+                    + " " + content + " "
+                    + " )");
+
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("businessUnit", businessUnit);
