@@ -1,4 +1,4 @@
-// LINT_TAG EEBC9DAFC3A468F371C3D5D4D37F6E1B146E4D2C999A8835ED5B5FFE36F6F44D
+// LINT_TAG B6D9BC4B7427278CFF787BC75AAF6EFFB03478394405C4200B13EECCA45A9B47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -223,6 +223,22 @@ public class InterfaceController {
         try {
             if (request != null && request.validate()) {
                 response = interfaceService.getAgentsInfo(request.getBusinessUnit(), request.getServiceType());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AgentInfoListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/getAgentDetail", method = RequestMethod.PUT)
+    public @ResponseBody
+    AgentInfoListResponseDTO getAgentDetail(@RequestBody AgentsInfoRequestDTO request) {
+        AgentInfoListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getAgentDetail(request.getBusinessUnit(), request.getAgentType(), request.getInterfaceType());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

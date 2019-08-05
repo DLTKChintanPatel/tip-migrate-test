@@ -20,8 +20,8 @@
             <column name="TRANS_TYPE" length="1" not-null="true"/>
         </property>
         
-        <property name="organizationId" type="long">
-            <column name="ORGANIZATION_ID" precision="10" scale="0" not-null="true"/>
+        <property name="organizationId" type="string">
+            <column name="ORGANIZATION_ID" length="10" not-null="true"/>
         </property>
         <property name="operationCode" type="string">
             <column name="OPERATION_CODE" length="4" not-null="true"/>
