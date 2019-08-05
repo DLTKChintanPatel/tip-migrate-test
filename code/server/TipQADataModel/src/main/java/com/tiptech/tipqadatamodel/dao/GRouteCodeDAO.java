@@ -1,4 +1,4 @@
-// LINT_TAG E1C72B0559AF0F2B7625535AF9BC9331AD052C297CD6901DB4391589AD2E3D6F
+// LINT_TAG 6593D63B1FC3C2497E6F947FDB9EC27772FF2EB5D9F47B8A0F006046C39532B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -222,10 +222,8 @@ public class GRouteCodeDAO extends BaseDAO{
 //        }
 //        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc()))
         
-        if (!StringHelper.isNullorEmpty(req.getrStatus()) && req.getrStatus().equals("I")) {
-            sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
-            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
-        }
+        sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
+        sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
         
         sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");
         
