@@ -1,4 +1,4 @@
-// LINT_TAG 9846B00D74530EEF2A18FE9CF064C9FFA68A2A2B93172FA5AB0482F8320184B1
+// LINT_TAG A9177C3B57CD4CDB890903E12A01377B0DE4C720EA99A323C910FB713313F45E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2693,12 +2693,14 @@ public class InspectionDAO extends BaseDAO {
             PropertyHelper.copyProperties( ipCommonCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCommonCriteria ) );
             session.saveOrUpdate( ipCommonCriteria );
             session.save( ipResultHist );
-            for(IpCritRequiredTools item: requiredToolList){
-                item.setCritCode(ipCommonCriteria.getCritCode());
-                item.setCritSn(0);
-                item.setCritRev(ipCommonCriteria.getCritRev());
-                item.setBusinessUnit(ipCommonCriteria.getBusinessUnit());
-                session.save(item);
+            if (requiredToolList != null) {
+                for (IpCritRequiredTools item : requiredToolList) {
+                    item.setCritCode(ipCommonCriteria.getCritCode());
+                    item.setCritSn(0);
+                    item.setCritRev(ipCommonCriteria.getCritRev());
+                    item.setBusinessUnit(ipCommonCriteria.getBusinessUnit());
+                    session.save(item);
+                }
             }
             tx.commit();
             session.close();

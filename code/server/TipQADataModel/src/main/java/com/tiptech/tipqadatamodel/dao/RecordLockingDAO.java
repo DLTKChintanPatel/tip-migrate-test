@@ -1,4 +1,4 @@
-// LINT_TAG EFE96CE1DBEFEDF65D817A9DA20E0526EF6B8B4827E5A86CA7D8417EE3D0026E
+// LINT_TAG F6AE974AC7C98AEB6002F349E1ACCCB78D0EF96B533733705C4781AF39D7B8EE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -85,16 +85,20 @@ public class RecordLockingDAO extends BaseDAO{
 //        return (deleteCount > 0);
         
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("DELETE FROM G_LOCK_FILE \n");
+        
+        sql.append("DELETE FROM G_LOCK_FILE WHERE \n");
         if (lockSN > 0L) {
-            sql.append("WHERE LOCK_SN = :LOCK_SN \n");
+            sql.append(" LOCK_SN = :LOCK_SN \n");
+            sql.append(" AND \n");
         }
         if (moduleCode != null && moduleCode.trim().length() > 0) {
-            sql.append("AND MODULE_CODE = :MODULE_CODE \n");
+            sql.append(" MODULE_CODE = :MODULE_CODE \n");
+            sql.append(" AND \n");
         }
-        sql.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append(" BUSINESS_UNIT = :BUSINESS_UNIT \n");
         sql.append("AND RECORD_LOCKED = 'T' \n");
         sql.append("AND LOCK_BY = :LOGINID \n");
+
         //Get current session and create query:
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters to query:
