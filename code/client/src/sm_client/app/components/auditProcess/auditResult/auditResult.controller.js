@@ -1,4 +1,4 @@
-// LINT_TAG 6AE785F6B9D0E4F39C572B9022FB44E667E49E560D131D83F9022B36A8B10388
+// LINT_TAG B3E251CF115EA86E08812F47AD795D1CD18214BC5FA73D5B5935548F8C1F9396
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -472,13 +472,13 @@ class AuditResultController extends AuditProcessController {
                 "ngChangeEventName":       "recChanged",
                 "zoomMemoEventName":       "openZoomMemoForm"
             }, {
-                "id":             6,
+                "id":                6,
                 "elementType":       "dropdown",
-                "displayLabelID": "PASS_OR_FAIL",
-                "isVisible":      true,
+                "displayLabelID":    "PASS_OR_FAIL",
+                "isVisible":         true,
                 // "isReadOnly":        true,
-                "dataSourceName": "uiDataSource",
-                "bindValue":      "passFail",
+                "dataSourceName":    "uiDataSource",
+                "bindValue":         "passFail",
                 "dropdownselection": "fracasIdentifierList",
                 "ngChangeEventName": "recChanged",
             }, {
@@ -537,7 +537,7 @@ class AuditResultController extends AuditProcessController {
     drilldownStandaloneRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -551,7 +551,7 @@ class AuditResultController extends AuditProcessController {
     drilldownCompletedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -843,9 +843,9 @@ class AuditResultController extends AuditProcessController {
             if (success) {
                 let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
                 let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
-        this.updateRecordsToElementsRelation();
-        this.saveUILayout(auditType, auditTypeRev);
-    }
+                this.updateRecordsToElementsRelation();
+                this.saveUILayout(auditType, auditTypeRev);
+            }
         });
     }
 
@@ -1002,7 +1002,7 @@ class AuditResultController extends AuditProcessController {
     getCriteriaSectionMemoText(rowData) {
         let instMemoReqDto = {
             "mtsn":         rowData.instMtsn,
-            "businessUnit": rowData.amResult.doSave
+            "businessUnit": rowData.amResult.businessUnit
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto)
@@ -1071,14 +1071,14 @@ class AuditResultController extends AuditProcessController {
                 }
             } else {
                 if (this.validateCritStatus()) {
-                this.continueComplete();
-            }
+                    this.continueComplete();
+                }
             }
         } else {
             if (this.validateCritStatus()) {
-            this.continueComplete();
+                this.continueComplete();
+            }
         }
-    }
     }
 
     validateCritStatus() {
@@ -1290,7 +1290,7 @@ class AuditResultController extends AuditProcessController {
             "auditTypeRev":   amRecord.auditTypeRev,
             "revision":       1,
             "whoModified":    'system',
-            "dateModified":  this.frmtDateDetailedToDate(new Date(currentDate), true),
+            "dateModified":   this.frmtDateDetailedToDate(new Date(currentDate), true),
             "auditStatus":    'W',
             "toBeAudited":    amRecord.toBeAudited,
             "assignedTo":     amRecord.assignedTo,
@@ -2077,18 +2077,18 @@ class AuditResultController extends AuditProcessController {
     reassignAmPrompt() {
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        if ( !this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0 ) {
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMess').modal('show');
+            if ( !this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0 ) {
+                if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.uiDataSource.auditType, this, "AM");
+                }
             } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.uiDataSource.auditType, this, "AM");
+                this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+                angular.element('#warningMess').modal('show');
             }
-        } else {
-            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
-            angular.element('#warningMess').modal('show');
-        }
         }, 0);
     }
 
@@ -2138,13 +2138,13 @@ class AuditResultController extends AuditProcessController {
     drilldownRevisedBy(index) {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+            let datagrid = getGridInstance(this.gridContainer);
+            let key = datagrid.getKeyByRowIndex(index);
+            if (key) {
+                datagrid.byKey(key).then(data => {
+                    this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                });
+            }
         }, 0);
     }
 
