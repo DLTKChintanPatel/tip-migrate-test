@@ -1,4 +1,4 @@
-// LINT_TAG 20F676830E55191FDBAD1C02BFFA02C8B2C9B1CB04170C0D61F2D7DCF8493A3C
+// LINT_TAG 8B1A1048EDD04C9B2328193A7E3C4C26128F3AD3BB45F4129F6788AAB8EC83D3
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1201,6 +1201,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     deleteRequiredTool() {
         this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        if (this.critRecord.minimumNumberToolsRequired > 0) {
+            this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired - 1;
+        }
+        this.dataChanged();
     }
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
