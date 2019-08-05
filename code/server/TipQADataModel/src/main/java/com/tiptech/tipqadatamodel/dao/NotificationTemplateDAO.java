@@ -226,4 +226,54 @@ public class NotificationTemplateDAO extends BaseDAO {
         }
         return isSuccess;
     }
+    
+    public void insertDefaultNotificationTemplates(String busiessUnit) {
+        insertNCDefaultNotificationTemplate(busiessUnit);
+        insertNCDefaultEscalationTemplate(busiessUnit);
+    }
+    
+    public boolean insertNCDefaultNotificationTemplate(String businessUnit) {
+        boolean isSuccess = false;
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
+                    + " VALUES ('Default NC Notification Template',"
+                    + " :businessUnit ,"
+                    + " 'NC',"
+                    + " 'TIPQA Alert',"
+                    + " 'SMTP_USERNAME',"
+                    + " 'NC document &lt;NC Number&gt; Quantity Nonconforming &lt;NC_QTY_NC&gt; at Status &lt;NC Status&gt; in Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt; was assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) by &lt;NONCONFORM.WHO_MODIFIED&gt; ( &lt;WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL&gt; ) on &lt;NONCONFORM.DATE_MODIFIED&gt; &lt;WITH_COMMENTS&gt;' "
+                    + " )");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            isSuccess = true;
+        } catch (Exception e){
+            throw e;
+        }
+        return isSuccess;
+    }
+    public boolean insertNCDefaultEscalationTemplate(String businessUnit) {
+        boolean isSuccess = false;
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
+                    + " VALUES ('Default NC Escalation Template',"
+                    + " :businessUnit ,"
+                    + " 'NC',"
+                    + " 'TIPQA Alert',"
+                    + " 'SMTP_USERNAME',"
+                    + " 'Nonconformance &lt;NC Number&gt; Part Number &lt;Part Number&gt; Quantity &lt;NC_QTY_NC&gt; is assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated. Last Action &lt;NONCONFORM.DATE_MODIFIED&gt; Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt;. NC Summary: &lt;NONCONFORM.NC_SUMMARY&gt;' "
+                    + " )");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            isSuccess = true;
+        } catch (Exception e){
+            throw e;
+        }
+        return isSuccess;
+    }
 }

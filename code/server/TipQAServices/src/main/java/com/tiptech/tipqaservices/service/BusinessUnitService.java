@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -69,6 +70,9 @@ public class BusinessUnitService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+    
+    @Autowired
+    private NotificationTemplateDAO notificationTemplateDAO;
     
     @Autowired
     private BusinessUnitHelperDAO businessUnitHelperDao;
@@ -407,7 +411,6 @@ public class BusinessUnitService {
                 this.handleSpcModuleDefaultData(businessUnit, session);                
             }
             this.handleAgentsDefaultData(businessUnit, session); // TODO
-            
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -415,6 +418,7 @@ public class BusinessUnitService {
             session.close();
             throw e;
         }
+        notificationTemplateDAO.insertDefaultNotificationTemplates(businessUnit.getBusinessUnit());
     }
     
     private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{
