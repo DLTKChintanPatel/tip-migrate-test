@@ -1,4 +1,4 @@
-// LINT_TAG 565A8A30F49663DDC28C1EAFDA1FCFA115224719F1B3C9CFDBEF541428FF1CF2
+// LINT_TAG 31A2DBFF40E376E9D19A272596B71D86F1AAB81B340F9C399F115E2BE611C477
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -657,7 +657,12 @@ public class WorkOrderService {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
                 BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
-                gWorkOrderOperationSteps.setOperationStatus("W");
+                if(opSp.getAltOperation().equals("N")) {
+                    gWorkOrderOperationSteps.setOperationStatus("W");
+                } else {
+                    gWorkOrderOperationSteps.setOperationStatus("A");
+                }
+                
                 if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
                     gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
                 }
