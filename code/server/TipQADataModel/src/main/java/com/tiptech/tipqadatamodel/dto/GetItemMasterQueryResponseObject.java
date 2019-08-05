@@ -138,8 +138,10 @@ public class GetItemMasterQueryResponseObject {
     public void setModelLoginId(String modelLoginId) {
         this.modelLoginId = modelLoginId;
     }
-     
 
+    public GetItemMasterQueryResponseObject() {
+    }
+     
     public GetItemMasterQueryResponseObject(Object[] queryResult) {
 //        this.partDesc2 = (queryResult[3] != null) ? ((BigDecimal)queryResult[3]).longValue() : 0;
         this.partNumber = (String)queryResult[0];

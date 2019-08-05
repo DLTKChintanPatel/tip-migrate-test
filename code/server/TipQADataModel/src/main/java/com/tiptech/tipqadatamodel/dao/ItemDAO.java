@@ -1,4 +1,4 @@
-// LINT_TAG C234145926441B7F11B0F835CF40BC32D6267403755C361B14D88E76EE511A7E
+// LINT_TAG 9507D1021A5B969BAC60010F4E2B112FBB64E4616C03F207764B47B835FB52B6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -276,7 +276,7 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SN_LOWER_LEVEL.CUSTOMER_REPORTABLE, SN_LOWER_LEVEL.LL_PART_PLANNER, SN_LOWER_LEVEL.PHANTOM_NEXT_ASSEMBLY, ");
         sb.append(" SN_LOWER_LEVEL.ECP_NUMBER, SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK, G_ITEM_MASTER.PART_DESC, SN_LOWER_LEVEL.TOTAL_QUANTITY, ");
         sb.append(" G_ITEM_MASTER.PART_CRITICALITY_CODE, G_ITEM_MASTER.EXTERNALLY_MANAGED, ");
-        sb.append(" SN_LOWER_LEVEL.STEP_ORDER ");
+        sb.append(" SN_LOWER_LEVEL.STEP_ORDER, SN_LOWER_LEVEL.STEP_ORDER_SUB ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN G_ITEM_MASTER ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)  ");
@@ -1526,7 +1526,10 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
-            sql.append("SELECT TOP(:maxRecordCount) \n");
+            sql.append("SELECT \n");
+            if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+                sql.append(" TOP(:maxRecordCount) \n");
+            }
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -1540,7 +1543,10 @@ public class ItemDAO extends BaseDAO {
                                 " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
                     + " WHERE \n");
         } else {
-            sql.append(" SELECT * FROM (SELECT \n"); 
+             if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+                sql.append(" SELECT * FROM ( \n");
+            }
+            sql.append("SELECT \n"); 
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -2098,16 +2104,17 @@ public class ItemDAO extends BaseDAO {
         
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
-        if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " ) WHERE ROWNUM <= :maxRecordCount ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)
+                && request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+            sql.append(" ) WHERE ROWNUM <= :maxRecordCount ");
         }
-        
-        
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        query.setParameter("maxRecordCount", -1L == request.getMaxRecordCount() ? Long.valueOf(1000) : request.getMaxRecordCount());
+        if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+            query.setParameter("maxRecordCount", request.getMaxRecordCount());
+        }
 
         if(!isNullorEmpty(request.getRStatus())){
             query.setParameter("RStatus", request.getRStatus());

@@ -374,7 +374,7 @@ public class AuditService {
         }else{
             amTypeRecord  = auditDAO.getAmType(mainRecord.getAuditType(), mainRecord.getAuditTypeRev(), businessUnits);
         }
-        
+        response.setAmType(amTypeRecord);
         if (amTypeRecord != null) {
             response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
             response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -1255,7 +1255,7 @@ public class AuditService {
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                                   null, amRecord.getAmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", "");
+                                  false,"", "", "", null, null, null);
             
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);

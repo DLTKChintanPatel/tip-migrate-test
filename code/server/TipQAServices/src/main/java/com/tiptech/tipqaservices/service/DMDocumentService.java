@@ -1317,7 +1317,7 @@ public class DMDocumentService {
                     emailService.createEmailRecord(null,dmsn, "DM", dmDocument.getWhoResp(), dmDocument.getDmStatus(),
                               userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
                               null, dmDocument.getDmsn(), 0, null,  null,
-                              null, null,  false, false, "", "", "");
+                              null, null,  false, false, "", "", "", null, null, null);
 
                     response.setDmApprGroup(approvalResponse);
                 }
@@ -1684,7 +1684,7 @@ public class DMDocumentService {
                                   userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
                                   null, returnDmObject.getDmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", ""); 
+                                  false,"", "", "", null, null, null); 
 
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),

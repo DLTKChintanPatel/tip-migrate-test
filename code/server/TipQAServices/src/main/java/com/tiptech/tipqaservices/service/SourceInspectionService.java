@@ -391,7 +391,7 @@ public class SourceInspectionService {
             emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW",
                     siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
                     null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-                    null, null, false, false, "", "", "");
+                    null, null, false, false, "", "", "", null, null, null);
         }else{
             String errorMessage = "";
             if(!siConfig.getDfltContact1().equals("")){
@@ -1927,7 +1927,7 @@ public class SourceInspectionService {
         emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
             siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
             null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-            null, null, false, false, "", "", "");
+            null, null, false, false, "", "", "", null, null, null);
         
         riRecordDAO.UpdateSIRecord(siRecord);
         response.setSiRecords(siRecord);
