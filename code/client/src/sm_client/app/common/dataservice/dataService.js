@@ -1,4 +1,4 @@
-// LINT_TAG CC5A5B5C8AB100F71EA30ABE68023A41C5A41C7D81BDC965C42FF30295245C8D
+// LINT_TAG 665F7C0717F09BFF5A5EA44352D18A6D02F73B1374C6104B5993C0CA1EADE84C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -301,11 +301,42 @@ class DataService {
             }
         });
     }
+
+    updateLoggedInUsers(api) {
+        // this.updateRequests(hideLoadPanel);
+        if (this.getUser() == undefined) {
+            return;
+        }
+        if (this.getUser().getUserData() == undefined) {
+            return;
+        }
+        if (this.getUser().getUserData().loginId == undefined) {
+            return;
+        }
+        if ((this.getUser().getUserData().businessUnit == undefined)) {
+            return;
+        } else {
+            let loginId = this.getUser().getUserData().loginId;
+            let businessUnit = this.getUser().getUserData().businessUnit;
+            let params = {
+                "loginId":      loginId,
+                "businessUnit": businessUnit,
+                "api":          api
+            };
+            let queryUrl = this.API_BASE_URL + "/saveOrUpdateLoggedInUsers";
+            let queryParams = angular.toJson(params);
+
+            //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+            return HTTP.get(this).put(queryUrl, queryParams);
+        }
+    }
+
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
+        this.updateLoggedInUsers(api);
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
@@ -707,7 +738,7 @@ class DataService {
             return this.doPut('j_spring_security_logout', {});
         }
     }
-    updateLoggedInUsers(loginId, businessUnit) {
+    deleteLoggedInUsers(loginId, businessUnit) {
         let params = {
             "loginId":      loginId,
             "businessUnit": businessUnit
