@@ -1,4 +1,4 @@
-// LINT_TAG B3E251CF115EA86E08812F47AD795D1CD18214BC5FA73D5B5935548F8C1F9396
+// LINT_TAG 10FD4382CB4ED8D2F09D9259F543B223E15163919C14FF92C08ACA1B7D9FD596
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -557,6 +557,7 @@ class AuditResultController extends AuditProcessController {
 
     saveCriteriaRow(modifiedData, rowData, key) {
         let result = true;
+        this.checkForCaRequired();
         //If user do not have required skill to pass/fail criteria then allow row change without saving
         if (!this.domain.isAuditReadOnly && this.hasRequiredSkill) {
             let params = {
@@ -640,7 +641,7 @@ class AuditResultController extends AuditProcessController {
                 angular.element('#warningMess').modal('show');
             }
             this.domain.amRecord = data1.auditIdentificationData.amRecord;
-            this.auditCriteriaAndDetails.auditRecord = this.domain.auditRecord;
+            this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
             this.setHeaderInfo(this.domain.amRecord, this.parentScope);
             this.updateResultSection(this.domain.amRecord);
             this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
