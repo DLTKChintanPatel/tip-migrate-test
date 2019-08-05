@@ -1,4 +1,4 @@
-// LINT_TAG 3E75DC3C8C9C627760E8C36DF51933BEAC5FA0B94F90AE37D5AC45FB156AFF34
+// LINT_TAG 492ADD365C7412B90B402257547CE01B92F24692C33B15AB84C193F5360C67B6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -653,8 +653,8 @@ class IpInspectInspectController extends IpInspectController {
     //on rowChange with same criteria
     validateSingleRow (rows) {
         let plist = [];
-        let p = this.measurementsValidation( this, rows );
-        plist.push(p);
+        // let p = this.measurementsValidation( this, rows );
+        // plist.push(p);
         // p = this.duplicateSnCheckValidation( this );
         // plist.push(p);
         return Promise.all(plist);
@@ -669,8 +669,8 @@ class IpInspectInspectController extends IpInspectController {
         plist.push(p);
         // p = this.requirePassFailValidation( this, rows );
         // plist.push(p);
-        p = this.measurementsValidation( this, rows );
-        plist.push(p);
+        // p = this.measurementsValidation( this, rows );
+        // plist.push(p);
         p = this.duplicateSnCheckValidation( this );
         plist.push(p);
         return Promise.all(plist);
