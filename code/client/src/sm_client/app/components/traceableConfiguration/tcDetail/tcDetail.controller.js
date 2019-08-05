@@ -1,4 +1,4 @@
-// LINT_TAG 4A0A965CB3361E24A33EA126FD8C8ED34991940EBC1EBBDC61D635B8F9369997
+// LINT_TAG FE0D189F1AD04A5BBF408B6031054C91CAD7CC1D918571F9A20E1EBE27C9791F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -835,6 +835,23 @@ class TcDetailController extends TraceableConfigurationController {
                             template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openPartNumberFindFormModalForGrid()">`;
                             template += `</i>`;
                             container.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.llPartNumber,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPartNumberFindFormModalForGrid()">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
