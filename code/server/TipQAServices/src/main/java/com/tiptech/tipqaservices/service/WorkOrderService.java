@@ -1,4 +1,4 @@
-// LINT_TAG 8E511D01DC83B91A6D173CAE27B4A65F9CEAD009B87AB09E31BB060C7A202380
+// LINT_TAG 565A8A30F49663DDC28C1EAFDA1FCFA115224719F1B3C9CFDBEF541428FF1CF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -925,11 +925,11 @@ public class WorkOrderService {
 
         gItemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(workOrderCompleteRequest.getOrderNum(), businessUnits);
         if(isNull(gItemMaster)) {
-            throw new IllegalArgumentException(objToString(gItemMaster, GItemMaster.class));
+            gItemMaster = new GItemMaster();
         }
 
         // Check for open NCs 
-        if((gBusinessUnit.getPrvntWoCloseOpenNc().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseOpenNc().equals(TRUE_FLAG))) {
+        if((gBusinessUnit.getPrvntWoCloseOpenNc().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseOpenNc()))) {
             BigDecimal openNcCount = inspectionDAO.getNonConformCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
             if(isNull(openNcCount)) {
                 throw new IllegalArgumentException(objToString(openNcCount, BigDecimal.class));
@@ -940,7 +940,7 @@ public class WorkOrderService {
             }
         }
         // Check for open IPs
-        if((gBusinessUnit.getPrvntWoCloseOpenIp().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseOpenIp().equals(TRUE_FLAG))) {
+        if((gBusinessUnit.getPrvntWoCloseOpenIp().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseOpenIp()))) {
             int inspectionsInProgress = inspectionDAO.getOpenInspectionCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
             if(inspectionsInProgress > 0) {
                 workOrderCompleteResponse.setCanClose("N");
@@ -952,7 +952,7 @@ public class WorkOrderService {
             throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
         }
         if((gBusinessUnit.getPrvntWoCloseMissingConfig().equals(TRUE_FLAG))
-                && (gItemMaster.getPrvntWoCloseMissingConfig().equals(TRUE_FLAG))
+                && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseMissingConfig()))
                 && (TRUE_FLAG.equals(gItemMaster.getConfigurationRequired()))) {
 
             BigDecimal configCount = itemDAO.getSnUpperLevelSumUlQuantity(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit());
@@ -980,10 +980,7 @@ public class WorkOrderService {
         if(isNull(gBusinessUnit.getPrvntWoCloseIncompConfig())) {
             throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
         }
-        if(isNull(gItemMaster.getPrvntWoCloseIncompConfig())) {
-            throw new IllegalArgumentException(objToString(gItemMaster, GItemMaster.class));
-        }
-        if((gBusinessUnit.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG))) {
+        if((gBusinessUnit.getPrvntWoCloseIncompConfig().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseIncompConfig()))) {
             //First check and see if any non-serialized configuration have been created for this work order that are not marked complete
             BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "F", "");
             if(isNull(configCount)) {
@@ -1007,10 +1004,7 @@ public class WorkOrderService {
         if(isNull(gBusinessUnit.getPrvntWoCloseDeviceConfig())) {
             throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
         }
-        if(isNull(gItemMaster.getPrvntWoCloseDeviceConfig())) {
-            throw new IllegalArgumentException(objToString(gItemMaster, GItemMaster.class));
-        }
-        if((gBusinessUnit.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG)) && (gItemMaster.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG))) {
+        if((gBusinessUnit.getPrvntWoCloseDeviceConfig().equals(TRUE_FLAG)) && (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseDeviceConfig()))) {
             BigDecimal configCount = itemDAO.getSnUpperLevelConfigCount(workOrderCompleteRequest.getOrderNum(), workOrderCompleteRequest.getBusinessUnit(), "", "F");
             if(isNull(configCount)) {
                 throw new IllegalArgumentException(objToString(configCount, BigDecimal.class));
@@ -1028,10 +1022,8 @@ public class WorkOrderService {
         }
 
         // Check for Routed Operations do not have full Order Quantity completed           
-        if(isNull(gItemMaster.getPrvntWoCloseRoutedQty())) {
-            throw new IllegalArgumentException(objToString(gItemMaster, GItemMaster.class));
-        }
-        if((gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG))
+
+        if((TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseRoutedQty()))
                 && (routeRev > 0)) {
             logger.debug("WO NUM : " + workOrderCompleteRequest.getOrderNum() + ", BUSINESS UNIT : " + workOrderCompleteRequest.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
@@ -1042,7 +1034,7 @@ public class WorkOrderService {
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
                 
-                if (gItemMaster.getPrvntWoCloseRoutedQty().equals(TRUE_FLAG) && "A".equals(gWorkOrderOperationSteps.getRStatus()) && "Y".equals(gWorkOrderOperationSteps.getAltOperation())) {
+                if (TRUE_FLAG.equals(gItemMaster.getPrvntWoCloseRoutedQty()) && "A".equals(gWorkOrderOperationSteps.getRStatus()) && "Y".equals(gWorkOrderOperationSteps.getAltOperation())) {
                     continue;
                 }
                 orderQtySN = new BigDecimal(0L);
