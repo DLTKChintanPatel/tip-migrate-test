@@ -1,4 +1,4 @@
-// LINT_TAG 8AB259C9F0A117956FADCEF3F3AB68D9ED35E225FE0AF6C3F1FDF98450F3AC6D
+// LINT_TAG 96DB1B793513EA48554266F586F35A4EA2A5D0EF95FDD0B4B2923D8F97F68568
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1290,7 +1290,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
     }
 }
 
