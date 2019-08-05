@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
@@ -244,7 +245,11 @@ public class CaTypeDAO {
         String[] excluded = {"caTypePk"};
         BeanUtils.copyProperties(caType, caTypeNew, excluded);
         CaTypeHist caTypeHist = new CaTypeHist();
+        CaTypeExtHist caTypeExtHist = new CaTypeExtHist();
         BeanUtils.copyProperties(caTypeNew, caTypeHist);
+        BeanUtils.copyProperties(caTypeNew.getCaTypeExt(), caTypeExtHist);
+        caTypeHist.setCaTypeExt(caTypeExtHist);
+        caTypeExtHist.setCaTypeHist(caTypeHist);
         session.save(caTypeHist);
     }
     

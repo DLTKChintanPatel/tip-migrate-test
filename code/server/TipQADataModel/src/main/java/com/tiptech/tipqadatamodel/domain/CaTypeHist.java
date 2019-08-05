@@ -233,6 +233,8 @@ public class CaTypeHist  extends DomainBase {
      private String calcWflDueWithDefFlwDays;
      private String subtierSupplierValidate;
 
+     private CaTypeExtHist caTypeExt;
+
     public CaTypeHist() {
     }
 
@@ -2200,6 +2202,14 @@ public class CaTypeHist  extends DomainBase {
 
     public void setSubtierSupplierValidate(String subtierSupplierValidate) {
         this.subtierSupplierValidate = subtierSupplierValidate;
+    }
+
+    public CaTypeExtHist getCaTypeExt() {
+        return  this.caTypeExt;
+    }
+
+    public void setCaTypeExt(CaTypeExtHist caTypeExt) {
+        this.caTypeExt = caTypeExt;
     }
 
     @Override

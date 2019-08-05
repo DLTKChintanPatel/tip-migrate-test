@@ -101,6 +101,11 @@ public class NotificationTemplateService {
                     relatedRecordType = notificationTemplateDAO.getCcRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
                     isRelatedToRecordType = relatedRecordType != null;
                     break;
+                case "CA":
+                    relatedModuleType = "CA";
+                    relatedRecordType = notificationTemplateDAO.getCARecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
+                    isRelatedToRecordType = relatedRecordType != null;
+                    break;
                 default:
                     break;
             }
