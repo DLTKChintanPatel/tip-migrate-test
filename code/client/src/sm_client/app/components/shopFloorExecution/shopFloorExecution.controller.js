@@ -1,4 +1,4 @@
-// LINT_TAG 875AC31C8C0C2FDC7B06FD30F9858DE067C4B88BC79415B66E63290421B92D5D
+// LINT_TAG CC1FE6C7135AD1D6775F06241260E26209EEDAFA022E9E69385EB56E5CD92CBC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5220,7 +5220,8 @@ class ShopFloorExecutionController extends ComponentController {
                     // [ "stepOrder", "=", null ],
                     // "or",
                     // [
-                    [ "stepOrder", "=", currentOp.stepOrder ]
+                    [ "stepOrder", "=", currentOp.stepOrder ],
+                    [ "stepOrderSub", "=", currentOp.stepOrderSub ]
                     // ]
                 ];
             }

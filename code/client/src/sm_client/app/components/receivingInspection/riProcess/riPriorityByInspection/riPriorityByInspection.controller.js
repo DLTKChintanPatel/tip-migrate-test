@@ -1,4 +1,4 @@
-// LINT_TAG 728868C49CA419167FDFFA15F510FACD2CAF5E4224D157642B576749AB4AA3B2
+// LINT_TAG DAAFC738DB974375762B6B3296A8A2BE1CDFCC3232C2CD16D64C769233E4358A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components.controller';
@@ -14,13 +14,14 @@ class RiPriorityByInspectionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.riPriorityByInspectionService = riprioritybyinspectionservice;
         this.vari = this.dataService.returnLanguage();
+        this.findFormLoaded = {};
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
         this.updateReadOnly();
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -38,15 +39,14 @@ class RiPriorityByInspectionController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     // save data
-    saveData(){
+    saveData() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    cancelData(){
+    cancelData() {
         this.segmentScope.$broadcast('CANCEL_DATA');
     }
 
@@ -93,7 +93,7 @@ class RiPriorityByInspectionController extends ComponentController {
     }
 
     dataChanged() {
-        if(!this.domain.dataLoading) {
+        if (!this.domain.dataLoading) {
             this.domain.saveDataDisable = false;
         }
     }
@@ -105,8 +105,6 @@ class RiPriorityByInspectionController extends ComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
-
-
 }
 
 export default RiPriorityByInspectionController;

@@ -1,4 +1,4 @@
-// LINT_TAG FC3925CD3C9C7CE5CACFF820EAEB8ED14E2B81E2EB74DC69536AD7E9EB44E6AE
+// LINT_TAG F3EB2D268EE9ACA18B77AED44C6FF98161E1A87659C2148512F487BC29BFBBCB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStat
 
 class AuditProcessController extends ComponentController {
     constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, auditprocessdomain);
         this.domain = auditprocessdomain;
         this.auditProcessService = auditprocessservice;
         this.amTypeListGridContainer = 'amTypeListGridContainer';
@@ -16,6 +16,7 @@ class AuditProcessController extends ComponentController {
         this.dataService = dataService;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
+        this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
@@ -56,7 +57,10 @@ class AuditProcessController extends ComponentController {
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     setHeaderInfo(rowData, thisScope) {
@@ -106,7 +110,7 @@ class AuditProcessController extends ComponentController {
             if (selectedRow && selectedRow.businessUnit == this.userData.businessUnit) {
                 if (!this.isAmSchedulingDisabled && this.domain.getSelectedListRow()) {
                     if (params.alwDelStatWa == "T" && selectedRow.auditStatus == "W") {
-                        disableDelete = true;
+                        disableDelete = false;
                     }
                     if (params.alwDelStatAll == "T") {
                         disableDelete = false;
@@ -430,7 +434,6 @@ class AuditProcessController extends ComponentController {
     setRecord(record, scope) {
         this.setHeaderInfo(record, scope);
         this.domain.setSelectedListRow(record);
-        this.domain.setAmType([]);
         this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
     }
@@ -497,7 +500,11 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name != 'app.auditprocess.auditidentification') {
             return canView;
         }
-        if (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W' && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0 && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
+        if (
+            (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W'
+            && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
+            && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
         }
         return canView;
@@ -571,7 +578,9 @@ class AuditProcessController extends ComponentController {
         // if (this.domain.amRecord) {
         //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
         // }
-        return this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' && this.domain.amRecord && this.domain.amRecord.auditStatus == 'S';
+        return  (!this.domain.isAuditReadOnly &&
+                this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
+                this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
     }
 
     clickComplete () {
@@ -587,12 +596,12 @@ class AuditProcessController extends ComponentController {
         }
         if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
             if (this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null) {
-                if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
-                    if (this.domain.getSelectedListRow().auditStatus == "C" || this.domain.getSelectedListRow().auditStatus == "S") {
+                if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && !this.domain.isAuditReadOnly) {
+                    if (this.domain.getSelectedListRow().auditStatus == "C" ) { //|| this.domain.getSelectedListRow().auditStatus == "S"
                         canView = true;
                     }
                 }
-                if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
+                if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && !this.domain.isAuditReadOnly) {
                     if (this.domain.getSelectedListRow().auditStatus == "S") {
                         canView = true;
                     }
@@ -727,10 +736,13 @@ class AuditProcessController extends ComponentController {
 
     /**Called when user click on Add Data segment from AM Type setup */
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "AM"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.findFormLoaded.dataSegment = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let findFormParams = {
+                "appliesTo": "AM"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        }, 0);
     }
 
     /**Called when user click on Ok button in data segment find form*/
@@ -1050,6 +1062,46 @@ class AuditProcessController extends ComponentController {
                 }
             });
         }
+    }
+
+    updateSaveAmType() {
+        const params = {
+            "amType":         this.amTypeDomain.currentSelectedRecord,
+            "isDeleting":     false,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.amTypeDomain.memoText,
+            "memoTextEdited": this.amTypeDomain.memoTextEdited
+        };
+
+        return this.dataService.updateSaveAmTypeRecord(params)
+            .then(data => {
+                if (data.data.message) {
+                    // if (data.data.message === 'USE_AM_TYPE_HISTORY') {
+                    //     this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
+                    //     angular.element( '#amTypeYesNoParentWarningModal' ).modal( 'show' );
+                    // } else {
+                    this.warningMessage = this.vari[0][data.data.message] || data.data.message;
+                    angular.element('#warningMess').modal('show');
+                    // }
+                    return false;
+                } else {
+                    if (this.amTypeDomain.newRecord) {
+                        this.amTypeDomain.amTypeGridData = this.amTypeDomain.amTypeGridData.filter(row => row.amTypePk > 0);
+                        this.amTypeDomain.amTypeGridData.push(data.data.amType);
+                        this.amTypeDomain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                        this.amTypeDomain.currentRecordIndex = this.amTypeDomain.amTypeGridData.length - 1;
+                        this.amTypeDomain.currentSelectedRecord = data.data.amType;
+                    } else {
+                        this.amTypeDomain.amTypeGridData[this.amTypeDomain.currentRecordIndex] = data.data.amType;
+                        this.amTypeDomain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
+                        this.amTypeDomain.currentSelectedRecord = data.data.amType;
+                    }
+                    this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
+                    this.domain.setAuditIdentificationParams(this.amTypeDomain.currentSelectedRecord);
+                    this.amTypeDomain.clearFlags();
+                    return true;
+                }
+            });
     }
 
     canClickDone() {

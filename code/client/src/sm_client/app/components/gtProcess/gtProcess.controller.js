@@ -1,4 +1,4 @@
-// LINT_TAG F017839891BE33CBAF6892DAE96D9561E06B2B5250BADE2A2407A35EABF4F179
+// LINT_TAG 905735B3FEFC6370300F75859731A0FCFDCB6B130A6888A30D8678C71C9BAC55
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, gtprocessdomain);
         this.name = "gtProcess";
         this.dataService = dataService;
         this.domain = gtprocessdomain;
@@ -289,6 +289,7 @@ class GtProcessController extends ComponentController {
                 gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
                 gtProcessParams.assetNumber = this.domain.gtSelectRow.toolNum;
                 this.dataService.saveUpdateGtProcess(gtProcessParams).then(data => {
+                    $log.info("saveUpdateGtProcess: ", data);
                     data = data.data;
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -338,10 +339,14 @@ class GtProcessController extends ComponentController {
                 "businessUnit": this.userData.businessUnit,
                 "gtsn":         this.domain.gtSelectRow.gtsn,
                 "calType":      this.domain.processChoice,
-                "commRefNum":   this.domain.gtSelectRow.crCommRefNum,
-                "toolNum":      this.domain.gtSelectRow.toolNum,
-                "toolsType":    this.domain.gtSelectRow.pmType
+                "commRefNum":   this.domain.gtSelectRow.commRefNum,
+                "toolNum":      this.domain.gtSelectRow.toolNum
             };
+            if (this.domain.gtSelectRow.gtsn) {
+                params.toolsType = "I";
+            } else {
+                params.toolsType = "N";
+            }
             this.dataService.getGtPreviewCrit(params).then(data => {
                 $log.info('get pwadmin: ', data);
                 if (data.data.message) {

@@ -38,26 +38,37 @@
         </div>
         <div class="col-sm-8 " ng-show="vm.resultType == 'bySupplier'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-            <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierBySupp" ng-model="vm.supplier" name="supplierBySupp" autocomplete="off"/>
-            <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer"><i class="fa fa-ellipsis-v"/></span>
+            <div class="input-group add-on" style="width: 17%;">
+                <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierBySupp" ng-model="vm.supplier" name="supplierBySupp" autocomplete="off"/>
+                <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+            </div>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionBySupplier" readonly ng-model="vm.supplierDescription" name="supplierDescriptionBySupplier" name="supplierDescriptionBySupplier" autocomplete="off">
         </div>
         <div class="col-sm-8" ng-show="vm.resultType == 'byPartNumber'">
-             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-            <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierByPartNum" ng-model="vm.supplier" name="supplierByPartNum" autocomplete="off">
-            <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer"><i class="fa fa-ellipsis-v"/></span>
+            <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+            <div class="input-group add-on" style="width: 17%;">
+                <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierByPartNum" ng-model="vm.supplier" name="supplierByPartNum" autocomplete="off">
+                <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+            </div>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByPartNum" readonly ng-model="vm.supplierDescription" name="supplierDescriptionByPartNum" name="supplierDescriptionByPartNum" autocomplete="off">
             <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" size="30" class="form-control input-sm" id="partNumber" placeholder="{{vm.vari[0].PART_NUMBER}}" ng-model="vm.partNumber" name="partNumber" autocomplete="off">
+            <div class="input-group add-on" style="width: 25%;">
+                <input type="text" size="30" class="form-control input-sm" id="partNumber" placeholder="{{vm.vari[0].PART_NUMBER}}" ng-model="vm.partNumber" name="partNumber" autocomplete="off">
+                <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+            </div>
         </div>
         <div class="col-sm-8" ng-show="vm.resultType == 'byCommodityCode'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-            <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierByCommodityCode" ng-model="vm.supplier" name="supplierByCommodityCode" autocomplete="off">
-            <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer"><i class="fa fa-ellipsis-v"/></span>
+            <div class="input-group add-on" style="width: 17%;">
+                <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-disabled="vm.userData.restrictSupplier" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierByCommodityCode" ng-model="vm.supplier" name="supplierByCommodityCode" autocomplete="off">
+                <span ng-click="vm.userData.restrictSupplier || vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+            </div>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByCommodityCode" readonly ng-model="vm.supplierDescription" name="supplierDescriptionByCommodityCode" name="supplierDescriptionByCommodityCode" autocomplete="off">
             <label for="commodityCode">{{vm.vari[0].COMMODITY_CODE}}</label>
-            <input type="text" size="30" class="form-control input-sm" id="commodityCode" placeholder="{{vm.vari[0].COMMODITY_CODE}}"
-                ng-model="vm.commodityCode" name="commodityCode" autocomplete="off">
+            <div class="input-group add-on" style="width: 25%;">
+                <input type="text" size="30" class="form-control input-sm" id="commodityCode" placeholder="{{vm.vari[0].COMMODITY_CODE}}" ng-model="vm.commodityCode" name="commodityCode" autocomplete="off">
+                <span ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                </div>
         </div>
         <div class="col-sm-6">
             <label for="distributionGroup">{{vm.vari[0].DISTRIBUTION_GROUP}}</label>
@@ -178,3 +189,7 @@
 >
 <!-- Supplier Find Form -->
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<!-- PartNumber Find Form -->
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+<!-- CommodityCode Find Form -->
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcommodityfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG E7526B9AE13BB19E6FE78F58F8FE28B3FE73106CDA1894A323ACD0846EE80FFF
+// LINT_TAG E7D4C69D1CB76D78406185E9AFE4989CB52AF0338C6E22F978DAFFBB94F5CE8B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,18 +12,18 @@ import customerMasterGeneralService from './customerMasterGeneral.svc';
 import customerFindForm from '../../../common/customerFindForm/customerFindForm';
 
 let customerMasterGeneral = angular.module('customerMasterGeneral', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', customerFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.codemaintenance.customermaster.customermastergeneral', {
-                url: '/customermastergeneral',
-                template: '<customermastergeneral></customermastergeneral>'
+                "url":      '/customermastergeneral',
+                "template": '<customermastergeneral></customermastergeneral>'
             });
     })
-.directive('customermastergeneral', customerMasterGeneralComponent)
-.factory('customerMasterGeneralService', customerMasterGeneralService.factory);
+    .directive('customermastergeneral', customerMasterGeneralComponent)
+    .factory('customerMasterGeneralService', customerMasterGeneralService.factory);
 
 export default customerMasterGeneral;

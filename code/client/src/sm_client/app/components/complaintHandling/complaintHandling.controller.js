@@ -16,7 +16,7 @@ import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/l
 
 class ComplaintHandlingController extends ComponentController {
     constructor ( name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, complainthandlingdomain );
         this.domain = complainthandlingdomain;
         this.complainthandlingservice = complainthandlingservice;
         this.dataService = dataService;

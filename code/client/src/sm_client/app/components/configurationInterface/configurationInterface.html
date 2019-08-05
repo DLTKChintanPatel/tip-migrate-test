@@ -22,7 +22,7 @@
                         <div ng-click="vm.clickAgent(agents)"
                             class="row {{(vm.domain.currentSelectedAgent.agentType == agents.agentType && vm.domain.currentSelectedAgent.interfaceType == agents.interfaceType) ? 'selectedAgent':''}}">
                             <div class="col-md-8">
-                                <a >{{agents.agentType}}</a>
+                                <a >{{agents.agentType == 'Contract'? 'Project' : agents.agentType}}</a>
                             </div> 
                             <div class="col-md-4" style="padding-top:10px">   
                                 <label class="switch">
@@ -45,7 +45,7 @@
                          <div ng-click="vm.clickAgent(agents)"
                             class="row {{(vm.domain.currentSelectedAgent.agentType == agents.agentType && vm.domain.currentSelectedAgent.interfaceType == agents.interfaceType) ? 'selectedAgent':''}}">
                              <div class="col-md-8">
-                                 <a >{{agents.agentType}}</a>
+                                 <a >{{agents.agentType == 'Contract'? 'Project' : agents.agentType}}</a>
                              </div> 
                              <div class="col-md-4" style="padding-top:10px">   
                                  <label class="switch">
@@ -72,7 +72,7 @@
                 <div class="col-md-6 text-right">
                     <label
                         style="padding-right: 30px; line-height: 30px;"
-                        ng-attr-title="{{vm.domain.currentSelectedAgent.agentType}}">{{vm.domain.currentSelectedAgent.agentType}}</label>
+                        ng-attr-title="{{vm.domain.currentSelectedAgent.agentType}}">{{vm.domain.currentSelectedAgent.agentType == 'Contract'? 'Project' : vm.domain.currentSelectedAgent.agentType}}</label>
                     <button class="btn btn-default pull-right" style="padding-left: 30px; padding-right: 30px;" ng-disabled="vm.domain.recordEdited" ng-click="vm.goBackToBusinessScreen()">{{vm.vari[0].UPPER_OK}}</button>
                 </div>
             </div>

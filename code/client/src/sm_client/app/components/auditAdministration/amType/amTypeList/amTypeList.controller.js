@@ -1,7 +1,7 @@
 // LINT_TAG FA298DCB19C00F9EC09284519356F92504BC607855B0C8D0F5C5FAF0D3486371
 'use strict';
 import $log from 'hlog';
-import AmTypeController from '../amType.controller'
+import AmTypeController from '../amType.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class AmTypeListController extends AmTypeController {
     constructor(amTypeListService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService, messageDialogBoxService) {
-        super("amTypeList", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("amTypeList", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -26,11 +26,16 @@ class AmTypeListController extends AmTypeController {
         this.domain.amTypeGridData = [];
         let self = this;
 
-        
         // if(!this.$state.previousState.name.includes("app.amtype")) {
         //     this.loadAuditTypeListGridData();
         // }
-        this.loadAuditTypeListGridData().then(() => this.loadData())
+        this.loadAuditTypeListGridData().then(() => {
+            this.loadData();
+            this.domain.mapSource = new DevExpress.data.DataSource({
+                "store":    this.domain.amTypeGridData.slice(),
+                "paginate": false
+            });
+        });
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeList tip:logout" );
@@ -46,9 +51,9 @@ class AmTypeListController extends AmTypeController {
             }
         } );
         this.domain.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.amTypeGridData.slice(),
-            paginate: false
-        })
+            "store":    this.domain.amTypeGridData.slice(),
+            "paginate": false
+        });
 
         this.scope.$on('AM_TYPE_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -57,9 +62,9 @@ class AmTypeListController extends AmTypeController {
         this.scope.$on('AM_SHOW_HISTORY_CHANGED', (event, arg) => {
             this.loadData();
             this.domain.mapSource = new DevExpress.data.DataSource({
-                store: this.domain.amTypeGridData.slice(),
-                paginate: false
-            })
+                "store":    this.domain.amTypeGridData.slice(),
+                "paginate": false
+            });
         });
 
         this.domain.createMapSource();
@@ -76,14 +81,14 @@ class AmTypeListController extends AmTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -101,7 +106,7 @@ class AmTypeListController extends AmTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.amTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.amTypeRowData) {
-                        this.domain.currentSelectedRecord = self.amTypeRowData
+                        this.domain.currentSelectedRecord = self.amTypeRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {
@@ -120,7 +125,7 @@ class AmTypeListController extends AmTypeController {
                             self.domain.amTypeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.domain.currentRecordIndex = 0;
                                     self.setRecord(self.domain.amTypeGridResults[self.domain.currentRecordIndex]);
                                     self.changeSelectedRow();
@@ -128,7 +133,7 @@ class AmTypeListController extends AmTypeController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -140,7 +145,7 @@ class AmTypeListController extends AmTypeController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.amtype.amtypeactivation');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                 this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
                 this.changeSelectedRow();

@@ -16,7 +16,7 @@ import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+        super(name, dataService, $state, $q, $scope, nonconformancedomain);
         this.domain = nonconformancedomain;
         this.nonconformanceservice = nonconformanceservice;
         this.dataService = dataService;
@@ -2474,7 +2474,7 @@ class NonconformanceController extends ComponentController {
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                             customElementData[dataFromDb[i].elementId] = data.text;
                                             this.lookUpUIElementById[key].memoTextOriginal = angular.copy(customElementData[dataFromDb[i].elementId]);
-                                            this.customElementMemoUpdating = true;
+                                            this.customElementMemoUpdating = false;
                                         });
                                         this.lookUpUIElementById[key].textMtsn = dataFromDb[i].textMtsn;
                                     }

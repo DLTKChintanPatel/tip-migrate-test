@@ -1,5 +1,6 @@
-// LINT_TAG 35EA8B0E88B62E726822EBAFA2A705A3407EB9ED249723885428893600383C3C
+// LINT_TAG 6ED3B8BE11D2142168C64574FECD484D0590888141D8D10D850E21277F21BBB2
 'use strict';
+import $log from 'hlog';
 var parentScope = {};
 var currentScope = {};
 import Enums from "../../enums";
@@ -28,6 +29,7 @@ class SerialNumberModuleController {
             'allowLowerQaConfirm',
             'allowLowerConfigInsert',
             'allowDevhistPriorConfig',
+            'allowAutoCustSnAssign'
         ];
         this.checkBoxesDefaultTrue = [
             'modSpecificMotd',
@@ -71,13 +73,14 @@ class SerialNumberModuleController {
     initializeData() {
         this.snPwadmin = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
+            $log.info("initializeData result: ".result);
             let data = result.data;
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -99,9 +102,9 @@ class SerialNumberModuleController {
     performUpdate() {
         let snPwadmin = this.processRequestForSave(lodash.cloneDeep(this.snPwadmin));
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            snPwadmin: snPwadmin
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "snPwadmin":     snPwadmin
         };
 
         this.dataService.saveOrUpdateSerialNumberModule(params).then(result => {

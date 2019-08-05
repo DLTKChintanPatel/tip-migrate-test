@@ -829,6 +829,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 } else if (data.data.dmDocument) {
                     this.agingCommentModel = "";
                     this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.domain.makeDmCopy();
                     this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
                 }
             });
@@ -850,6 +851,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 angular.element("#warningMess").modal("show");
             } else if (data.data.dmDocument) {
                 this.domain.dmData.dmRecord = data.data.dmDocument;
+                this.domain.makeDmCopy();
                 this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
             }
         });
@@ -983,27 +985,30 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     checkOut() {
+        let self = this;
         this.downloadFile(this.domain.dmData.dmRecord).then(success => {
             if (success) {
                 let params = {
                     "checkIn":       true,
-                    "dmsn":          this.domain.dmData.dmRecord.dmsn,
-                    "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
-                    "agingComments": this.agingCommentModel,
+                    "dmsn":          self.domain.dmData.dmRecord.dmsn,
+                    "businessUnit":  self.domain.dmData.dmRecord.businessUnit,
+                    "agingComments": self.agingCommentModel,
                     "checkOut":      true,
-                    "loginId":       this.userData.loginId
+                    "loginId":       self.userData.loginId
                 };
                 this.dataService.checkInCheckOutDmDocument(params).then(data => {
                     if (data.data.message) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
+                        self.warningMessage = self.getVariMessage(data.data.message);
                         angular.element("#warningMess").modal("show");
                     } else if (data.data.dmDocument) {
-                        this.agingCommentModel = "";
-                        this.domain.dmData.dmRecord = data.data.dmDocument;
+                        self.agingCommentModel = "";
+                        self.domain.dmData.dmRecord = data.data.dmDocument;
+                        self.domain.makeDmCopy();
+                        self.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
                     }
                 });
             } else {
-                this.warningMessage = this.getVariMessage('UNABLE_TO_CHECK_OUT_DUE_TO_UNKNOWN_ERROR');
+                self.warningMessage = this.getVariMessage('UNABLE_TO_CHECK_OUT_DUE_TO_UNKNOWN_ERROR');
                 angular.element("#warningMess").modal("show");
             }
         });

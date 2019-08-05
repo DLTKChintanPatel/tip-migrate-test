@@ -1,4 +1,4 @@
-// LINT_TAG 842D9E4031D4A003C8DDB4B78630A32EEADA8D7A6EA8F0B95C9943446D762BD2
+// LINT_TAG DEB2917D96DB4C9636CF96CD64408DAAECB1CE7FE925B9D8F426E666FEC5351E
 
 'use strict';
 import $log from 'hlog';
@@ -37,7 +37,7 @@ class ExportClassificationFindFormController {
             "rStatus":                  "A",
             "businessUnit":             this.userData.businessUnit 
         };
-        this.dataService.getExportClassificationList(params).then(data =>{
+        this.dataService.getExportClassificationForCodeMaintenance(params).then(data =>{
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');

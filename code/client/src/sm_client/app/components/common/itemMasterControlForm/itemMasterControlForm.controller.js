@@ -1,3 +1,4 @@
+// LINT_TAG 4126CA68C46E3161C728E6B20045654A6B755DE59540AB236A2602A3A01D7F99
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -112,15 +113,14 @@ class ItemMasterControlFormController extends ComponentController {
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.itemMasterHoldData.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-    
+
     drilldownHeldBy() {
         this.viewInfoDrilldown(this.itemMasterHoldData.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-    
+
     drilldownReleasedBy() {
         this.viewInfoDrilldown(this.itemMasterHoldData.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-
 }
 
 function isHoldCheckError ( holdCheckEnum ) {

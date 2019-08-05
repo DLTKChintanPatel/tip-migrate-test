@@ -662,7 +662,7 @@ class LoginIdController extends ComponentController {
                     if (message) {
                         self.error = self.vari[0][message];
                     }
-                    angular.element('#modifyPassword').modal('hide');
+                    //angular.element('#modifyPassword').modal('hide');
                     angular.element('#pwChangeFailed').modal('show');
                 }
             });

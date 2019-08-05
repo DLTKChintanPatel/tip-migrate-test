@@ -1,4 +1,4 @@
-// LINT_TAG C98D3A288CB0E1B16DC54C030A2B3461526E1D7390AB225EFFEF130AD08CBDA6
+// LINT_TAG 3E75DC3C8C9C627760E8C36DF51933BEAC5FA0B94F90AE37D5AC45FB156AFF34
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -667,8 +667,8 @@ class IpInspectInspectController extends IpInspectController {
         plist.push(p);
         p = this.requireTextValidation( this, rows );
         plist.push(p);
-        p = this.requirePassFailValidation( this, rows );
-        plist.push(p);
+        // p = this.requirePassFailValidation( this, rows );
+        // plist.push(p);
         p = this.measurementsValidation( this, rows );
         plist.push(p);
         p = this.duplicateSnCheckValidation( this );
@@ -2078,7 +2078,14 @@ class IpInspectInspectController extends IpInspectController {
                 "xmlString":      xmlData,
                 "inspectionData": saveInspectionRowRequestDTO
             };
-            this.dataService.uploadIpCriteriaResults(params);
+            this.dataService.uploadIpCriteriaResults(params).then( data => {
+                if ( data.data.message ) {
+                    let warningMessage = self.getVariMessage(data.data.message);
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.getData();
+                }
+            });
         };
         reader.readAsText(file);
     }

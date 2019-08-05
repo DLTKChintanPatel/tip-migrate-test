@@ -1,4 +1,4 @@
-// LINT_TAG C62CDF857715D13E72898D169E4D599F38CC3D766B7F78888CD558FF95452136
+// LINT_TAG FD3660315CDC956CE2BC3BC7001C7E83A9826CE02E8E46722DA59A11950AA870
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -89,7 +89,7 @@ class PartNumberFindFormController {
             superOnContentReady( e );
             if ( singleSelect ) {
                 getGridInstance( this.partNumberListGridContainer ).option( 'selection.mode', 'single' );
-            } else{
+            } else {
                 getGridInstance( this.partNumberListGridContainer ).option( 'selection.mode', 'multiple' );
             }
 
@@ -250,40 +250,37 @@ class PartNumberFindFormController {
 }
 
 export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
-    if(pageScope.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
-       angular.element( '#partNumberQuery' ).modal( 'show' );
-    
+    if (pageScope.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+
         angular.element( '#fpnumQuery' ).trigger( 'click' );
         parentScope = pageScope;
         if ( selectionModeSingle ) {
             if ( selectionModeSingle == true ) {
                 singleSelect = true;
-            }
-            else {
+            } else {
                 singleSelect = false;
             }
         } else {
             singleSelect = false;
         }
         $log.info("singleSelect: ", singleSelect);
-        if(parentScope.pnQueryRouteCode){
+        if (parentScope.pnQueryRouteCode) {
             $log.info("openPartNumberFindForm-parentScope.pnQueryRouteCode: ", parentScope.pnQueryRouteCode);
             angular.element( '#fpnumResult' ).trigger( 'click' );
             pnff.partNumberQueryListGridData = [];
-            pnff.partNumberQueryListGridData= parentScope.pnData;
+            pnff.partNumberQueryListGridData = parentScope.pnData;
             // pnff.findPartNumbers();
-        } else{
+        } else {
             pnff.initialize();
-        } 
+        }
 
         // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
-    } 
-    else {
-            angular.element( '#partNumberQuery' ).modal( 'hide' );
-            angular.element("#partNumberQueryPrevent").modal('show');
-        }
+    } else {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        angular.element("#partNumberQueryPrevent").modal('show');
+    }
 }
 
- 
 // export default PartNumberFindFormController;
 export default PartNumberFindFormController;

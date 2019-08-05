@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, correctiveactiondomain);
         this.domain = correctiveactiondomain;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
@@ -384,7 +384,6 @@ class CorrectiveActionController extends ComponentController {
             .then( data => {
                 if ( data.caResults && (!data.message || data.messageType === 'INFO' )) {
                     this.updateDomainData( data, scope );
-                    this.lockCa( data.caResults.casn );
                     this.scope.$broadcast( 'CA_RECORD_CHANGED' );
                 }
             } );
@@ -1899,7 +1898,7 @@ class CorrectiveActionController extends ComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
         let dataToSave = this.createCustomElementDataDto();
-        if (this.domain.getCaRecord().casn) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,

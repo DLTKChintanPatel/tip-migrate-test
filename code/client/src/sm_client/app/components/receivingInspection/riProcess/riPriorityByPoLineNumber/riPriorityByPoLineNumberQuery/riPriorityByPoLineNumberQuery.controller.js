@@ -1,4 +1,4 @@
-// LINT_TAG 167855C714DFB3771B53BA264BCD543B70DB9A6ED8732032D10DEAF9EBB49E57
+// LINT_TAG A7CECCDF7FCC0DED80DB5DC16CA738242FD1D12E6D1A1888196ECBED0C36E56E
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
@@ -6,27 +6,27 @@ import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumb
 
 class RiPriorityByPoLineNumberQueryController extends RiPriorityByPoLineNumberController {
     constructor(riPriorityByPoLineNumberQueryService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $location, $timeout, riPriorityByPoLineNumberService, messageDialogBoxService) {
-        super("riPriorityByPoLineNumberQuery", riPriorityByPoLineNumberService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riPriorityByPoLineNumberQuery", riPriorityByPoLineNumberService, dataService, $state, riPriorityByPoLineNumberDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riPriorityByPoLineNumberQueryService = riPriorityByPoLineNumberQueryService;
         this.parentScope = $scope.$parent.$parent;
         this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.query = {};
     }
 
-    query(){
+    query() {
         $log.info( 'query' );
         this.updateMRUs();
         let params = {
-            poNumber: this.domain.query.poNumber,
-            lineNumber: this.domain.query.lineNumber,
-            inspPriority: this.domain.query.inspPriority,
-            businessUnit: this.userData.businessUnit
+            "poNumber":     this.domain.query.poNumber,
+            "lineNumber":   this.domain.query.lineNumber,
+            "inspPriority": this.domain.query.inspPriority,
+            "businessUnit": this.userData.businessUnit
         };
         this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params )
             .then( data => {
@@ -49,23 +49,25 @@ class RiPriorityByPoLineNumberQueryController extends RiPriorityByPoLineNumberCo
     }
 
     updateMRUs () {
-        if(this.domain.query.poNumber) {
+        if (this.domain.query.poNumber) {
             this.dataService.addMRUEntry('poNumberMRU', this.domain.query.poNumber);
         }
     }
-    
+
     openPoNumberFindForm () {
-        angular.element( '#poNumberQuery' ).modal( 'show' );
-        openPoNumberFindForm( this );
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => {
+            angular.element( '#poNumberQuery' ).modal( 'show' );
+            openPoNumberFindForm( this );
+        }, 0);
     }
 
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
+        if (selectedRow && selectedRow[0] && selectedRow[0].poNumber) {
             this.domain.query.poNumber = selectedRow[0].poNumber;
         }
     }
-  
 }
 
 export default RiPriorityByPoLineNumberQueryController;

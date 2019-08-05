@@ -1,4 +1,4 @@
-// LINT_TAG 6A44826DCF9789560EC3313C3FC0288E302229789103FCB7A4689C0AE102B1AA
+// LINT_TAG 67305953CFCF8095E9269C72CBD3FA18400ED30B1CC730EE02C12ECE04462DBF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ import moment from 'moment';
 const REST = new WeakMap();
 
 class TransferController extends ComponentController {
-    constructor (dataService, TransferService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
+    constructor (dataService, TransferService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
         super('transfer', dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.transferService = TransferService;
@@ -26,37 +26,37 @@ class TransferController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
 
         let hasLangObj = this.userData.hasLangObj;
-        if(!hasLangObj){
-            let loginIdObj ={loginId:this.userData.loginId};
+        if (!hasLangObj) {
+            let loginIdObj = { "loginId": this.userData.loginId };
             REST.get(this).getLanguagePreferanceFromDB(loginIdObj).then(result =>{
-                console.log("PREFERED LANGUAGE",result.data);
-                    // console.log("LDATA",JSON.parse(resultLang.data.ldata));
-                    // let tempLData = JSON.parse(result.data.ldata);
-                    let tempLData = null;
-                    let langObj = {}
-                    let mruObj = {}
-                    if(tempLData == null){
-                        mruObj = {
-                            workorder: [],
-                        }
-                        langObj = {
-                        language: 'en_US'
-                        }
-                        tempLData = {workorder: [],language: 'en_US'}
-                    }else{
-                        langObj = {
-                            language: tempLData.language
-                        }
-                    }
-                    REST.get(this).getLanguage(langObj).then(resultLang => {
-                        this.language = resultLang.data;
-                        REST.get(this).setLanguage(this.language);
-                        console.log("usersvc",this.language);
-                        this.userData.hasLangObj = true;
-                        this.setLanguage();
-                    });
-                    console.log("tempLData",tempLData);
-                    //REST.get(this).setMRUToDataService(tempLData);
+                console.log("PREFERED LANGUAGE", result.data);
+                // console.log("LDATA",JSON.parse(resultLang.data.ldata));
+                // let tempLData = JSON.parse(result.data.ldata);
+                let tempLData = null;
+                let langObj = {};
+                let mruObj = {};
+                if (tempLData == null) {
+                    mruObj = {
+                        "workorder": [],
+                    };
+                    langObj = {
+                        "language": 'en_US'
+                    };
+                    tempLData = { "workorder": [], "language": 'en_US' };
+                } else {
+                    langObj = {
+                        "language": tempLData.language
+                    };
+                }
+                REST.get(this).getLanguage(langObj).then(resultLang => {
+                    this.language = resultLang.data;
+                    REST.get(this).setLanguage(this.language);
+                    console.log("usersvc", this.language);
+                    this.userData.hasLangObj = true;
+                    this.setLanguage();
+                });
+                console.log("tempLData", tempLData);
+                //REST.get(this).setMRUToDataService(tempLData);
             });
         } else {
             this.setLanguage();
@@ -64,7 +64,7 @@ class TransferController extends ComponentController {
 
         var self = this;
 
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
 
@@ -82,7 +82,6 @@ class TransferController extends ComponentController {
             }
         });
 
-
         this.currentUserType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
         this.scope = $scope;
 
@@ -96,9 +95,9 @@ class TransferController extends ComponentController {
             } else {
                 $scope.$on( 'LANGUAGE_READY', function () {
                     self.vari = self.dataService.returnLanguage();
-                    if(!self.vari){
+                    if (!self.vari) {
                         self.initLanguage($timeout);
-                    }else{
+                    } else {
                         self.doTransfer();
                     }
                 } );
@@ -113,38 +112,37 @@ class TransferController extends ComponentController {
 
         //This is for redirecting to nonconformance identification from other app
         let url = new URL(window.location.href);
-        if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) { 
-            if (this.userData.menuAccessMap.NCfrmNcProcess65) {
+        if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
+            if (this.userData.menuAccessMap.NCfrmNcProcess65 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.nonconformance")) {
                     let params = {
-                        ncsn: url.searchParams.get("ncsn")
-                    }
+                        "ncsn": url.searchParams.get("ncsn")
+                    };
                     if (state !== "" && params.ncsn !== "") {
                         //url.search = "";
                         //window.location.replace(url.href);
 
-                            //Clear the url-params by setting inherit to false
-                            this.$state.go(state, params, {inherit: false});
+                        //Clear the url-params by setting inherit to false
+                        this.$state.go(state, params, { "inherit": false });
                         return;
                     }
                 }
             }
 
             //This is for redirecting to CA identification from other app
-            if (this.userData.menuAccessMap.CAfrmCaProcess1) {
+            if (this.userData.menuAccessMap.CAfrmCaProcess1 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.correctiveaction")) {
                     let params = {
-                        ncsn: url.searchParams.get("casn")
-                    }
+                        "ncsn": url.searchParams.get("casn")
+                    };
                     if (state !== "" && params.casn !== "") {
-                        this.$state.go(state, params, {inherit: false});
+                        this.$state.go(state, params, { "inherit": false });
                         return;
                     }
                 }
             }
-
         }
 
         if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || this.userData.moduleId != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
@@ -195,13 +193,11 @@ class TransferController extends ComponentController {
             this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
             return;
         }
-        if(this.userData.moduleId == this.enums.MODULE_NAME.SFE){
-            this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE});
+        if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+        } else {
+            this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
         }
-        else{
-            this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE});
-        }
-        
     }
 
     openForcePassword() {
@@ -217,34 +213,36 @@ class TransferController extends ComponentController {
         angular.element('#successForce').modal('hide');
         angular.element('#forcePassword').modal('hide');
         angular.element('#forceChangeFailed').modal('hide');
-        this.$timeout(() => { this.doTransfer();}, 200);
+        this.$timeout(() => {
+            this.doTransfer();
+        }, 200);
         //
         // this.doTransfer();
     }
 
     forceChangePSW() {
         let params = {
-            loginId : this.userData.loginId,//this.loginId,
-            password : this.password,
-            newpassword: this.newpassword,
-            confirmpassword : this.confirmpassword
-        }
+            "loginId":         this.userData.loginId, //this.loginId,
+            "password":        this.password,
+            "newpassword":     this.newpassword,
+            "confirmpassword": this.confirmpassword
+        };
         let self = this;
         this.dataService.changePassword(params).then(result =>{
             let message = result.data.message;
             console.log(message);
-            if(message == "SUCCESS") {
+            if (message == "SUCCESS") {
                 self.frcPasswordChange = false;
                 angular.element('#forcePassword').modal('hide');
                 angular.element('#successForce').modal('show');
                 angular.element('#forcePassword').modal('hide');
-                self.loginId ="";
+                self.loginId = "";
                 self.password = "";
-                self.newpassword="";
-                self.confirmpassword="";
+                self.newpassword = "";
+                self.confirmpassword = "";
             } else {
                 let messageMap = self.vari[0];
-                if(message){
+                if (message) {
                     self.error = messageMap[message];
                 }
                 angular.element('#forcePassword').modal('hide');
@@ -252,10 +250,9 @@ class TransferController extends ComponentController {
             }
         });
     }
- 
+
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
     }
-
 }
 export default TransferController;

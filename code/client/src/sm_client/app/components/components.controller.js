@@ -14,7 +14,7 @@ import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
 class ComponentController {
-    constructor(name, dataService, $state, $q, $scope) {
+    constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
         MYSCOPE.set(this, $scope);
         this.result = {};
@@ -35,6 +35,16 @@ class ComponentController {
         this.securityGroups = {};
         this.enums = new Enums();
         this.auditTrailModule = "";
+        //Added to clear domain on business Unit change
+        if (domain) {
+            this.userData = dataService.getUser().getUserData();
+            if (this.userData) {
+                if (!domain.businessUnit || (domain.businessUnit && domain.businessUnit != this.userData.businessUnit)) {
+                    domain.businessUnit = this.userData.businessUnit;
+                    domain.constructor();
+                }
+            }
+        }
 
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
@@ -42,6 +52,7 @@ class ComponentController {
             $log.info("CAPTURED StateChange.");
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
+            self.buChanged = true;
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });

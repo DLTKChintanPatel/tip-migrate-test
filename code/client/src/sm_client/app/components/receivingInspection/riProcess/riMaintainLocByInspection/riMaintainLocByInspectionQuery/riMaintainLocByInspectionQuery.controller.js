@@ -1,4 +1,4 @@
-// LINT_TAG CF612106D0B855E2F4BF165CDEFDD39E46510DBF7C37B3C456C20261FE7F9C37
+// LINT_TAG 11696F6D4E047B123702D157D454F267B3390EF59EE240BB78AFDF4E7DAA7F86
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -130,7 +130,10 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openPartFind () {
-        openPartNumberFindForm( this, true );
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm( this, true );
+        }, 0);
     }
 
     partNumberFindFormGridClickOK ( rowData ) {
@@ -141,8 +144,11 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openReceiverFindForm () {
-        angular.element( '#receiverQuery' ).modal( 'show' );
-        openReceiverFindForm( this );
+        this.findFormLoaded.receiver = true;
+        setTimeout(() => {
+            angular.element( '#receiverQuery' ).modal( 'show' );
+            openReceiverFindForm( this );
+        }, 0);
     }
 
     receiverFindFormGridClickOK ( selectedRow ) {
@@ -153,8 +159,11 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openSupplierFindForm () {
-        angular.element( '#supplierQuery' ).modal( 'show' );
-        openSupplierFindForm( this );
+        this.findFormLoaded.supplier = true;
+        setTimeout(() => {
+            angular.element( '#supplierQuery' ).modal( 'show' );
+            openSupplierFindForm( this );
+        }, 0);
     }
 
     supplierFindFormGridClickOK ( selectedRow ) {
@@ -166,8 +175,11 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openPoNumberFindForm () {
-        angular.element( '#poNumberQuery' ).modal( 'show' );
-        openPoNumberFindForm( this );
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => {
+            angular.element( '#poNumberQuery' ).modal( 'show' );
+            openPoNumberFindForm( this );
+        }, 0);
     }
 
     poNumberFindFormGridClickOK ( selectedRow ) {
@@ -178,10 +190,13 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "RI";
-        openLocationFindForm(this, findFormParams, false);
+        this.findFormLoaded.location = true;
+        setTimeout(() => {
+            angular.element( '#locationQuery' ).modal( 'show' );
+            let findFormParams = {};
+            findFormParams.moduleType = "RI";
+            openLocationFindForm(this, findFormParams, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(data) {
@@ -192,8 +207,11 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openWarehouseFindForm() {
-        angular.element('#warehouseQuery').modal('show');
-        openWarehouseFindForm(this);
+        this.findFormLoaded.warehouse = true;
+        setTimeout(() => {
+            angular.element( '#warehouseQuery' ).modal( 'show' );
+            openWarehouseFindForm( this );
+        }, 0);
     }
 
     warehouseFindFormGridClickOK(rowData) {
@@ -204,8 +222,11 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
     }
 
     openFactoryFindForm () {
-        angular.element( '#factoryQuery' ).modal( 'show' );
-        openFactoryFindForm( this );
+        this.findFormLoaded.factory = true;
+        setTimeout(() => {
+            angular.element( '#factoryQuery' ).modal( 'show' );
+            openFactoryFindForm( this );
+        }, 0);
     }
 
     factoryFindFormGridClickOK ( selectedRow ) {

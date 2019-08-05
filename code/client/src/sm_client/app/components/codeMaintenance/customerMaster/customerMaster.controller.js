@@ -1,19 +1,24 @@
-// LINT_TAG 4B0424A53B82B76B1597AC37AD07754658D8907B37A00F838E1913B93308B741
+// LINT_TAG 31474E306C07DBBAF5C5AA27D222C6B32E9E00059BBEDE514EC76D79D981656D
 'use strict';
 import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
+import ComponentController from '../../components.controller';
 
-class CustomerMasterController extends CodeMaintenanceController {
-    constructor(customermasterservice, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout) {
-        super('customerMaster', dataService, customermasterdomain, $state, $stateParams, $q, $scope, $timeout);
+class CustomerMasterController extends ComponentController {
+    constructor(name, customermasterservice, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        //super('customerMaster', dataService, customermasterdomain, $state, $stateParams, $q, $scope, $timeout);
         this.domain = customermasterdomain;
         this.Scope = $scope.vm;
         this.customerScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.customerMasterService = customermasterservice;
-        this.vari = this.dataService.returnLanguage();
 
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        this.timeout = $timeout;
+
+        this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -41,7 +46,6 @@ class CustomerMasterController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
     triggerSave() {
@@ -61,14 +65,13 @@ class CustomerMasterController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.customerScope.$broadcast('CANCEL_DATA');
         }
-
     }
 
     createNewCustomer() {
         this.domain.createRecord();
         // let self = this;
         // setTimeout(function(){self.customerScope.$broadcast('CREATE_DATA')},150);
-        this.customerScope.$broadcast('CREATE_DATA')
+        this.customerScope.$broadcast('CREATE_DATA');
         this.navToGeneralTab();
     }
 
@@ -79,11 +82,11 @@ class CustomerMasterController extends CodeMaintenanceController {
 
     inactiveCustomer() {
         let params = {
-            gCustomerPk: this.domain.currentSelectedRecord.gCustomerPk,
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            businessUnit: this.userData.businessUnit,
-            RStatus: "I"
-        }
+            "gCustomerPk":    this.domain.currentSelectedRecord.gCustomerPk,
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "RStatus":        "I"
+        };
 
         this.dataService.inactivateOrActiveCustomer(params)
             .then(data => {
@@ -111,13 +114,12 @@ class CustomerMasterController extends CodeMaintenanceController {
     }
 
     reactivateCustomer() {
-
         let params = {
-            gCustomerPk: this.domain.currentSelectedRecord.gCustomerPk,
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            businessUnit: this.userData.businessUnit,
-            RStatus: "A"
-        }
+            "gCustomerPk":    this.domain.currentSelectedRecord.gCustomerPk,
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "RStatus":        "A"
+        };
 
         this.dataService.inactivateOrActiveCustomer(params)
             .then(data => {
@@ -144,13 +146,12 @@ class CustomerMasterController extends CodeMaintenanceController {
             });
     }
 
-
     loadCustomerSiteData(onClick) {
         $log.info('loadCustomerSiteData');
         let params = {
-            customerNumber: this.domain.currentSelectedRecord.customerNumber,
-            RStatus: this.domain.currentSelectedRecord.RStatus,
-            businessUnit: this.userData.businessUnit
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "RStatus":        this.domain.currentSelectedRecord.RStatus,
+            "businessUnit":   this.userData.businessUnit
         };
         this.dataService.getCustomerSites(params)
             .then(data => {
@@ -162,7 +163,17 @@ class CustomerMasterController extends CodeMaintenanceController {
                     this.domain.selectedCustomerSiteData = data.data.customerSitesData;
                     this.domain.selectedCustomerPartRel = data.data.customerPartNumberRel;
                     if (onClick) {
-                        this.navToGeneralTab();
+                        if (this.userData.menuAccessMap.MDtsGCustGeneral964) {
+                            this.navToGeneralTab();
+                        } else if (this.userData.menuAccessMap.MDtsGCustAddress964) {
+                            this.$state.go('app.codemaintenance.customermaster.customermasteraddress');
+                        } else if (this.userData.menuAccessMap.MDtsGCustContact964) {
+                            this.$state.go('app.codemaintenance.customermaster.customermastercontact');
+                        } else if (this.userData.menuAccessMap.MDtsGCustPartRel964) {
+                            this.$state.go('app.codemaintenance.customermaster.customermasterpartnumber');
+                        } else {
+                            this.navToQueryTab();
+                        }
                     } else {
                         this.customerScope.$broadcast('CUSTOMER_CHANGED');
                     }
@@ -221,8 +232,6 @@ class CustomerMasterController extends CodeMaintenanceController {
     navToGeneralTab() {
         this.$state.go('app.codemaintenance.customermaster.customermastergeneral');
     }
-
-
 }
 
 export default CustomerMasterController;

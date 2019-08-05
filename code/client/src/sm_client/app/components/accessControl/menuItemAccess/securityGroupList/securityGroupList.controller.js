@@ -37,9 +37,9 @@ class SecurityGroupListController extends MenuItemAccessController {
         });
     }
 
-    loadData(){
+    loadData() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.securityGroupListService.getSecurityGroupList(params).then(data => {
             if (data.message) {
@@ -53,8 +53,8 @@ class SecurityGroupListController extends MenuItemAccessController {
                     });
                     this.securityGroupGridData = this.domain.securityGroupGridData;
                     this.mapSource = new DevExpress.data.DataSource({
-                        store: this.domain.securityGroupGridData.slice(),
-                        paginate: false
+                        "store":    this.domain.securityGroupGridData.slice(),
+                        "paginate": false
                     });
                 } else {
                     this.domain.securityGroupGridData = [];
@@ -72,15 +72,15 @@ class SecurityGroupListController extends MenuItemAccessController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        }
+            "enabled": true
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
-        gridConfig.height = 500
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -98,7 +98,7 @@ class SecurityGroupListController extends MenuItemAccessController {
                     e.component.selectRowsByIndexes(0);
                     self.securityGroupRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.securityGroupRowData) {
-                        this.domain.currentSelectedSecurityGroupRecord = self.securityGroupRowData
+                        this.domain.currentSelectedSecurityGroupRecord = self.securityGroupRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -124,19 +124,19 @@ class SecurityGroupListController extends MenuItemAccessController {
                         });
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-
-        }
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedSecurityGroupRecord = e.data
+            this.domain.currentSelectedSecurityGroupRecord = e.data;
             this.domain.currentRecordIndex = this.domain.currentSecurityGroupGridResults.indexOf(e.data);
+            this.securityGroupListScope.$emit("SEC_GROUP_CHANGED");
             console.log(this.domain);
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.securityGroupListGridContainer, self.securityGroupListGenericName);
         gridConfig.onToolbarPreparing = (e) => {

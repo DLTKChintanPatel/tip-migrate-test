@@ -1,4 +1,4 @@
-// LINT_TAG 9078386923E6021956582F8C4438E58FF6D0F1667F6C76572EA0BD8D46D2BD4F
+// LINT_TAG 8D6D123B596214E0805C69599AE8EC5722B2B9AAC1E08A6E3DECA1EBA19D2A61
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -25,7 +25,7 @@ class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
     constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+        super( name, dataService, $state, $q, $scope, ipinspectdomain );
         this.name = "ipInspect";
         this.dataService = dataService;
         this.domain = ipinspectdomain;
@@ -1275,6 +1275,9 @@ class IpInspectController extends ComponentController {
                     this.domain.inspectDetails.ipRec.dueDate = this.frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
                     angular.copy( this.domain.inspectDetails, this.domain.origDetails );
                     this.domain.setFlagChange( false );
+                    setTimeout(() => {
+                        this.scope.$apply();
+                    });
                 }
             } );
         }
@@ -1982,8 +1985,18 @@ class IpInspectController extends ComponentController {
             return this.domain.woInfo && this.domain.woInfo.woSerialCount ? true : false ;
         } else {
             //TODO figure out for standalone
-            if ( (this.unassigned && this.unassigned.length > 0) || (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0)) {
+            if (this.unassigned && this.unassigned.length > 0) {
                 return true;
+            }
+            if (this.domain.ipDto && this.domain.ipDto.serialList && this.domain.ipDto.serialList.length > 0) {
+                for (let i = 0; i < this.domain.ipDto.serialList.length; i++) {
+                    let item = this.domain.ipDto.serialList[i];
+                    if (item.serialNum) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
             }
             return false;
         }

@@ -44,7 +44,7 @@ class AuditResultController extends AuditProcessController {
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
-            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().auditTypeRev);
+            this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
         }
 
         var self = this;
@@ -153,7 +153,7 @@ class AuditResultController extends AuditProcessController {
             this.offlineStatus(this.params);
             this.loadCriteria(this.params);
         } else {
-            this.loadUILayout(this.params.auditTypeCode, this.params.auditTypeRev);
+            this.loadUILayout(this.params.auditTypeCode, this.params.typeRev);
         }
         this.selRowKey = null;
         this.selRowData = null;
@@ -199,6 +199,12 @@ class AuditResultController extends AuditProcessController {
 
         $scope.$on('AM_OFFLINE_AUDIT', () => {
             self.offlineAudit();
+        });
+
+        $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
+            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
+            self.uiDataSource = self.amTypeDomain.currentSelectedRecord;
+            self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
         });
 
         var displayAdminPane = false;
@@ -467,12 +473,14 @@ class AuditResultController extends AuditProcessController {
                 "zoomMemoEventName":       "openZoomMemoForm"
             }, {
                 "id":             6,
-                "elementType":    "input",
+                "elementType":       "dropdown",
                 "displayLabelID": "PASS_OR_FAIL",
                 "isVisible":      true,
-                "isReadOnly":     true,
+                // "isReadOnly":        true,
                 "dataSourceName": "uiDataSource",
                 "bindValue":      "passFail",
+                "dropdownselection": "fracasIdentifierList",
+                "ngChangeEventName": "recChanged",
             }, {
                 "id":             8,
                 "elementType":    "input",
@@ -499,18 +507,52 @@ class AuditResultController extends AuditProcessController {
                 "isReadOnly":              true,
                 "dataSourceName":          "uiDataSource",
                 "bindValue":               "completedByName",
-                "isDrilldown":             true,
+                "isDrilldown":             false,
                 "drilldownClickEventName": 'drilldownCompletedBy'
-            }
+            },
+            {
+                "id":             11,
+                "elementType":    "input",
+                "displayLabelID": "DATE_STARTED",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "uiDataSource",
+                "bindValue":      "dateStarted",
+            },
+            {
+                "id":                      12,
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "PERFORMED_BY",
+                "isVisible":               true,
+                // "isReadOnly":              true,
+                "dataSourceName":          "uiDataSource",
+                "bindValue":               "auditPerformedBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": 'drilldownStandalonePerfromedBy',
+                "ngChangeEventName":       "recChanged",
+            },
         ];
     }
 
     drilldownStandaloneRevisedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
+    }
+
+    drilldownStandalonePerfromedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.viewInfoDrilldown(this.uiDataSource.auditPerformedBy, this.vari[0].PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     drilldownCompletedBy() {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         this.viewInfoDrilldown(this.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     saveCriteriaRow(modifiedData, rowData, key) {
@@ -660,6 +702,8 @@ class AuditResultController extends AuditProcessController {
                 if (this.isRecordViewOnly) {
                     this.lookUpUIElementById[5].isReadOnly = true;
                     this.auditorsRemarksAttachSettings.isViewOnly = true;
+                    this.lookUpUIElementById[6].isReadOnly = true;
+                    this.lookUpUIElementById[12].isReadOnly = true;
                 }
                 if (this.internalUser) {
                     this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
@@ -730,7 +774,9 @@ class AuditResultController extends AuditProcessController {
                     "amSn":             self2.uiDataSource.amsn,
                     "inspMtsn":         self2.uiDataSource.inspMtsn,
                     "auditRemarksText": '',
-                    "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp
+                    "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp,
+                    "passFailCode":     self2.uiDataSource.passFail,
+                    "auditPerformedBy": self2.uiDataSource.auditPerformedBy
                 };
 
                 if (self2.auditorsRemarksText != self2.uiDataSource.auditorsRemarks) {
@@ -739,6 +785,7 @@ class AuditResultController extends AuditProcessController {
                     params.memoChanged = true;
                     if (cleanup) {
                         self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                        self2.clearRecordChanged();
                     } else {
                         self2.auditResultService.saveAuditRecord(params).then(data => {
                             if (data.message) {
@@ -751,8 +798,9 @@ class AuditResultController extends AuditProcessController {
                     }
                 } else {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup);
+                    self2.clearRecordChanged();
                 }
-                this.saveCustomElementsData();
+                self2.saveCustomElementsData();
             }
             self2.unsavedDataIsOk = true;
         });
@@ -791,10 +839,14 @@ class AuditResultController extends AuditProcessController {
     }
 
     saveConfiguration() {
-        let auditType = this.uiDataSource.auditType ? this.uiDataSource.auditType : this.params.auditTypeCode;
-        let auditTypeRev = this.uiDataSource.auditTypeRev ? this.uiDataSource.auditTypeRev : this.params.auditTypeRev;
+        this.updateSaveAmType().then(success =>{
+            if (success) {
+                let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
+                let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
         this.updateRecordsToElementsRelation();
         this.saveUILayout(auditType, auditTypeRev);
+    }
+        });
     }
 
     displayErrorMessage(message) {
@@ -805,7 +857,11 @@ class AuditResultController extends AuditProcessController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if ((this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "V") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.auditStatus != "S") || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I") || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)) {
+        if ((this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "V") || !this.auditCriteriaAndDetails
+            || ( this.auditCriteriaAndDetails && (this.auditCriteriaAndDetails.auditRecord.auditStatus == "W" || (this.auditCriteriaAndDetails.auditRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) )
+            || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.RStatus == "I")
+            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)
+            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' ) ) {
             this.setScreenViewOnly();
         }
     }
@@ -929,6 +985,8 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.completedByName = auditRecord.inspBy;
         this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
+        this.uiDataSource.auditPerformedBy = auditRecord.auditPerformedBy;
+        this.uiDataSource.dateStarted = auditRecord.dateStarted;
         this.uiDataSource.revisedBy = auditRecord.whoModified;
         this.uiDataSource.totalPossible = auditRecord.totalPossible;
         this.uiDataSource.totalScore = auditRecord.totalScore;
@@ -937,6 +995,7 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.pcntMaxWeighted = auditRecord.pcntMaxWeighted;
         this.uiDataSource.totalPassed = auditRecord.totalPassed;
         this.uiDataSource.totalFailed = auditRecord.totalFailed;
+        this.uiDataSource.fracasIdentifierList = [ '', 'P', 'F' ];
         this.clearRecordChanged();
     }
 
@@ -1011,11 +1070,29 @@ class AuditResultController extends AuditProcessController {
                     angular.element('#warningMess').modal('show');
                 }
             } else {
+                if (this.validateCritStatus()) {
                 this.continueComplete();
             }
+            }
         } else {
+            if (this.validateCritStatus()) {
             this.continueComplete();
         }
+    }
+    }
+
+    validateCritStatus() {
+        let isValid = true;
+        if (this.auditCriteriaAndDetails.amType.statusRequired == 'T') {
+            let offendingRecords = [];
+            offendingRecords = this.auditCriteriaGridData.filter(row => !row.amResult.operationStatus ).map(row => row.amResult.critCode);
+            if (offendingRecords.length > 0) {
+                this.warningMessage = this.getVariMessage('PLEASE_ENTER_CRIT_STATUS_BEFORE_COMPLETING').replace('%1%', offendingRecords.join(', '));
+                angular.element('#warningMess').modal('show');
+                isValid = false;
+            }
+        }
+        return isValid;
     }
 
     continueComplete () {
@@ -1047,6 +1124,13 @@ class AuditResultController extends AuditProcessController {
     }
 
     continueComplete1 () {
+        if (this.auditCriteriaAndDetails.amType && this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete == 'T' &&
+            (!this.params.auditApproved || 'T' != this.params.auditApproved)) {
+            this.warningMessage = this.vari[0]["AUDIT_MUST_BE_APPROVED_BEFORE_COMPLETION"];
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+
         let auditParams = this.domain.getAuditIdentificationParams();
         let request = {
             "amSn":          auditParams.amsn,
@@ -1083,9 +1167,10 @@ class AuditResultController extends AuditProcessController {
                             angular.element('#warningMess').modal('show');
                         }
                         this.domain.amRecord = data1.auditIdentificationData.amRecord;
-                        this.auditCriteriaAndDetails.auditRecord = this.domain.auditRecord;
+                        this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
                         this.setHeaderInfo(this.domain.amRecord, this.parentScope);
                         this.updateResultSection(this.domain.amRecord);
+                        this.applyMenuItemAccess();
                         if (this.auditCriteriaAndDetails.amType.freqNumber > 0) {
                             this.createFutureAmRecord(angular.copy(this.domain.amRecord),
                                 angular.copy(data.amAuditToCommCodeTabDTO),
@@ -1103,7 +1188,9 @@ class AuditResultController extends AuditProcessController {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
-        amRecord.dateCompleted = this.dateToFrmtDate(new Date());
+        amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
+        amRecord.inspBy = this.userData.loginId;
+        amRecord.auditPerformedBy = this.uiDataSource.auditPerformedBy || this.userData.loginId;
         amRecord.inspBy = this.userData.loginId;
     }
 
@@ -1203,7 +1290,7 @@ class AuditResultController extends AuditProcessController {
             "auditTypeRev":   amRecord.auditTypeRev,
             "revision":       1,
             "whoModified":    'system',
-            "dateModified":   this.dateToFrmtDate(new Date(currentDate)),
+            "dateModified":  this.frmtDateDetailedToDate(new Date(currentDate), true),
             "auditStatus":    'W',
             "toBeAudited":    amRecord.toBeAudited,
             "assignedTo":     amRecord.assignedTo,
@@ -1988,6 +2075,8 @@ class AuditResultController extends AuditProcessController {
     }
 
     reassignAmPrompt() {
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         if ( !this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0 ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
@@ -2000,6 +2089,7 @@ class AuditResultController extends AuditProcessController {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
             angular.element('#warningMess').modal('show');
         }
+        }, 0);
     }
 
     reassignAm(toWho) {
@@ -2046,6 +2136,8 @@ class AuditResultController extends AuditProcessController {
     }
 
     drilldownRevisedBy(index) {
+        this.findFormLoaded.infoDrillDown = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
         let datagrid = getGridInstance(this.gridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
@@ -2053,6 +2145,7 @@ class AuditResultController extends AuditProcessController {
                 this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+        }, 0);
     }
 
     canMarkApproved() {
@@ -2060,7 +2153,7 @@ class AuditResultController extends AuditProcessController {
             return false;
         }
         let amType = this.auditCriteriaAndDetails.amType;
-        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T') {
+        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditApprove != 'T' || this.params.auditApproved == 'T' || this.domain.isAuditReadOnly) {
             return false;
         }
         return true;

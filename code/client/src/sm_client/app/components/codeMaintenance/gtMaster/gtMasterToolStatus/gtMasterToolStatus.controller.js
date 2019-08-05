@@ -220,6 +220,7 @@ class GTMasterToolStatusController extends GTMasterController {
         this.setIsStatusViewOnly(true);
         let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+        this.commentAttachSettings.isViewOnly = true;
         if (this.domain.gtMaster.message) {
             this.warningMessage = this.domain.gtMaster.message;
             angular.element('#warningMessGTMasterIdentification').modal('show');

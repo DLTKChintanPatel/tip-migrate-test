@@ -1,4 +1,4 @@
-// LINT_TAG 2123F140360663F78D538690B8F2A86E6DE5E582A1E1FDCA6F36335382B9B8D3
+// LINT_TAG CC5A5B5C8AB100F71EA30ABE68023A41C5A41C7D81BDC965C42FF30295245C8D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -308,6 +308,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).put(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -364,6 +365,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doGet2 Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).get(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -400,6 +402,7 @@ class DataService {
         //    debugger;
         $log.info('DataService::doPost Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
+        this.detectNewUserLogin();
         return HTTP.get(this).post(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
             return data;
@@ -2083,6 +2086,10 @@ class DataService {
         return this.doPut('ca/saveClosure', params);
     }
 
+    getCaClsLetter(params) {
+        return this.doPut('ca/getClsLetter', params);
+    }
+
     // validatePO(params){
     //     return this.doPut('ca/validateAndGetPart', params);
     // }
@@ -3723,6 +3730,10 @@ class DataService {
 
     autoGenerateSerialNumbers(params) {
         return this.doPut('sf/autoGenerateSerialNumbers', params);
+    }
+
+    autoAssignCustSerialNumbers(params) {
+        return this.doPut('sf/autoAssignCustSerialNumbers', params);
     }
 
     reassignSerialNumbersToWO(params) {
@@ -5441,6 +5452,10 @@ class DataService {
 
     getToolForBuCreate(params) {
         return this.doPut("getToolForBuCreate", params);
+    }
+
+    getCustomerPartRel(params) {
+        return this.doPut("customer/getCustomerPartRel", params);
     }
 
     saveUpdateCustomerPartRel(params) {
@@ -7613,6 +7628,14 @@ class DataService {
 
     runOnceAgentBackgroundProcess(params) {
         return this.doPut("interface/processAgentToTipQa", params);
+    }
+
+    detectNewUserLogin() {
+        let firstLoginUser =  window.localStorage.getItem('loginId');
+
+        if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
+            $('#newuserDetectMessage').modal('show');
+        }
     }
 
     saveMaterialAllocationListForDataSegment(params) {

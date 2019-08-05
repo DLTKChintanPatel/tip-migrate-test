@@ -1,4 +1,4 @@
-// LINT_TAG C0AD352C7D173A7A29706FFD43CCC0C111A30865EFB206449AECF35F600ADBC5
+// LINT_TAG 641CD3B3233D794A93B000353AE990AE889B42D7BA4934DC7B2705A7674E1B41
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,6 +7,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
+
 import codeMaintenanceComponent from './codeMaintenance.component';
 import codeMaintenanceDomain from './codeMaintenance.domain';
 import capabilityCode from './capabilityCode/capabilityCode';
@@ -88,6 +90,7 @@ import 'angular-ui-sortable';
 let codemaintenance = angular.module('app.codemaintenance', [
     'ui.router',
     'ui.bootstrap',
+    messageDialogBox.name,
     capabilityCode.name,
     qualitativeIndicator.name,
     supplierStatus.name,
