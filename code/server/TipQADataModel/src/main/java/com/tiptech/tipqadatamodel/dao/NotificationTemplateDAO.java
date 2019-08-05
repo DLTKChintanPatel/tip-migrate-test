@@ -113,6 +113,28 @@ public class NotificationTemplateDAO extends BaseDAO {
         }
         return response.get(0);
     }
+
+    public String getDmRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT DM_TYPE_CODE FROM DM_TYPE_EXT ")
+                .append(" WHERE ")
+                .append(" BUSINESS_UNIT IN (:businessUnitList) ")
+                .append(" AND ( ")
+                .append(" NOTI_TEMPLT_WARN_USER = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_ESCALATION = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_REASSIGNED = :templateDescription ")
+                .append(" ) ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("templateDescription", template.getDescription());
+        List<Object> recordTypeList = query.list();
+        String response = null;
+        if(recordTypeList != null && !recordTypeList.isEmpty()) {
+            response = (String) recordTypeList.get(0);
+        }
+        return response;
+    }
     
     public String getNcRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
@@ -250,12 +272,13 @@ public class NotificationTemplateDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public void insertDefaultNotificationTemplates(String busiessUnit) {
-        insertNCDefaultNotificationTemplate(busiessUnit);
-        insertNCDefaultEscalationTemplate(busiessUnit);
-        insertCHDefaultNotificationTemplate(busiessUnit);
-        insertCHDefaultEscalationTemplate(busiessUnit);
-
+    public void insertDefaultNotificationTemplates(String businessUnit) {
+        insertNCDefaultNotificationTemplate(businessUnit);
+        insertNCDefaultEscalationTemplate(businessUnit);
+        insertDefaultNotificationTemplate(businessUnit, "DM", "Notification", "'Document Management Default Notification DM Document &lt;DM_DOCUMENT.DMSN&gt; at Status &lt;DM Status&gt; in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; was assigned to &lt;DM_DOCUMENT.WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) on &lt;DM_DOCUMENT.DATE_MODIFIED&gt;.'");
+        insertDefaultNotificationTemplate(businessUnit, "DM", "Escalation", "'Document &lt;DM_DOCUMENT.DMSN&gt; Title &lt;DM Title&gt; Owner &lt;DM_DOCUMENT.OWNER&gt; (&lt;DM_OWNER.FIRSTNAME_LASTNAME_EMAIL&gt;) in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; is assigned to &lt;DM_DOCUMENT.DM_WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated.'");
+        insertCHDefaultNotificationTemplate(businessUnit);
+        insertCHDefaultEscalationTemplate(businessUnit);
     }
     
     public boolean insertNCDefaultNotificationTemplate(String businessUnit) {
@@ -339,6 +362,30 @@ public class NotificationTemplateDAO extends BaseDAO {
                     + " 'SMTP_USERNAME',"
                     + " 'CH Document &lt;CH_IDENTIFICATION.CANUMBER&gt; Customer &lt;CUSTOMER_NUMBER&gt; in Business Unit &lt;CH_IDENTIFICATION.BUSINESS_UNIT&gt; is assigned to &lt;CH_IDENTIFICATION.CH_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.' "
                     + " )");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            isSuccess = true;
+        } catch (Exception e){
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public boolean insertDefaultNotificationTemplate(String businessUnit, String moduleType, String notificationType, String content) {
+        boolean isSuccess = false;
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
+                    + " VALUES ('Default " + moduleType + " " + notificationType + " Template',"
+                    + " :businessUnit ,"
+                    + " '" + moduleType + "',"
+                    + " 'TIPQA Alert',"
+                    + " 'SMTP_USERNAME',"
+                    + " " + content + " "
+                    + " )");
+
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("businessUnit", businessUnit);

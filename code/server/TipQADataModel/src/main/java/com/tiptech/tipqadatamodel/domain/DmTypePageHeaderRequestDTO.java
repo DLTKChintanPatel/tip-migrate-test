@@ -1,4 +1,4 @@
-// LINT_TAG 4B8B8EFC675FA4DA7FEFC26F77BCECE234FF67F1E67E0668CB4C80BB666BE2EE
+// LINT_TAG DBFCBD92E817545366432AF722004EF4DDC9558AF1694D322CB26330375ED77B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -98,7 +98,9 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
      private String editOwnerWoReverse;
      private String editDocRevisionWoReverse;
      private String activeViewReleasedNoti;
-     
+
+     private DmTypeExt dmTypeExt;
+
      private String useHistory;
 
     public String getUseHistory() {
@@ -678,7 +680,14 @@ public class DmTypePageHeaderRequestDTO  extends DomainBase {
     public void setCommentsStringMtsn(String commentsStringMtsn) {
         this.commentsStringMtsn = commentsStringMtsn;
     }
-    
+
+    public DmTypeExt getDmTypeExt() {
+        return dmTypeExt;
+    }
+
+    public void setDmTypeExt(DmTypeExt dmTypeExt) {
+        this.dmTypeExt = dmTypeExt;
+    }
 }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3E0BC3ACC936C5D820AA60C29E4FCB28951C057971C2E6C1481D464DF67D53E1
+// LINT_TAG 40C8EC7A2480DF52F3196AA7C27FE9F676ED16C73203900B588C419594A5C732
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -92,6 +92,9 @@ public class DmTypeHist  extends DomainBase {
      private String editOwnerWoReverse;
      private String editDocRevisionWoReverse;
       private String activeViewReleasedNoti;
+
+    // one-to-one
+    private DmTypeExtHist dmTypeExtHist;
 
     public DmTypeHist() {
     }
@@ -816,9 +819,13 @@ public class DmTypeHist  extends DomainBase {
         this.activeViewReleasedNoti = activeViewReleasedNoti;
     }
 
+    public DmTypeExtHist getDmTypeExtHist() {
+        return dmTypeExtHist;
+    }
 
-
-
+    public void setDmTypeExtHist(DmTypeExtHist dmTypeExtHist) {
+        this.dmTypeExtHist = dmTypeExtHist;
+    }
 }
 
 

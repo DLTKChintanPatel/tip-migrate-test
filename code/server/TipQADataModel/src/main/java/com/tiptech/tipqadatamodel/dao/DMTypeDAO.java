@@ -1,4 +1,4 @@
-// LINT_TAG 9B8DBAF1BDEA7A25CEFB948D551A3DA649EAE1716E4DB6E27257BBFA7218D648
+// LINT_TAG CF38006B44363C1B38085EB7CE6B7BB1C4C5243BA8F7B189253E6E6B6BA0252C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
@@ -106,8 +107,13 @@ public class DMTypeDAO {
             tx.setTimeout(1000);
             session.saveOrUpdate(dmType);
             DmTypeHist dmTypeHist=new DmTypeHist();
+            DmTypeExtHist dmTypeExtHist = new DmTypeExtHist();
             org.apache.commons.beanutils.BeanUtils.copyProperties(dmTypeHist, dmType);
+            org.apache.commons.beanutils.BeanUtils.copyProperties(dmTypeExtHist, dmType.getDmTypeExt());
+            dmTypeHist.setDmTypeExtHist(dmTypeExtHist);
+            dmTypeExtHist.setDmTypeHist(dmTypeHist);
             session.save(dmTypeHist);
+            session.save(dmTypeExtHist);
             tx.commit();
         } catch (Throwable e) { 
             if (tx != null) {

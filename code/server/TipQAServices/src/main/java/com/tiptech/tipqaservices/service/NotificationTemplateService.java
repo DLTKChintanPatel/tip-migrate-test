@@ -86,6 +86,11 @@ public class NotificationTemplateService {
             String relatedModuleType = "";
             String relatedRecordType = "";
             switch(template.getModuleType()) {
+                case "DM":
+                    relatedModuleType = "DM";
+                    relatedRecordType = notificationTemplateDAO.getDmRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
+                    isRelatedToRecordType = relatedRecordType != null;
+                    break;
                 case "NC":
                     relatedModuleType = "NC";
                     relatedRecordType = notificationTemplateDAO.getNcRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
@@ -99,7 +104,7 @@ public class NotificationTemplateService {
                 default:
                     break;
             }
-            // TODO: check for ModuleType = CH, CA, DM
+            // TODO: check for ModuleType = CH, CA
             if(isRelatedToRecordType) {
                 response.setMessage("THIS_NOTIFICATION_TEMPLATE_IS_USED_IN_THE_FOLLOWING_MODULETYPE_TYPES_RECORDTYPE_CANNOT_DELETE");
                 response.setModuleType(relatedModuleType);
