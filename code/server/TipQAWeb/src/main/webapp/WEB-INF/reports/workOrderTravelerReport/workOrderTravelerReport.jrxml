@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2019-07-23T08:02:32 -->
+<!-- 2019-08-05T13:06:37 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -33,7 +33,7 @@
 	<title>
 		<band height="115" splitType="Stretch">
 			<staticText>
-				<reportElement x="303" y="39" width="106" height="20" uuid="5e365122-64d4-441d-ad26-3c56c4569712"/>
+				<reportElement x="303" y="39" width="111" height="20" uuid="5e365122-64d4-441d-ad26-3c56c4569712"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -47,98 +47,98 @@
 				<text><![CDATA[Priority:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="303" y="53" width="107" height="20" uuid="818e0949-cfac-4432-a877-81a369131f0d"/>
+				<reportElement x="303" y="53" width="111" height="20" uuid="818e0949-cfac-4432-a877-81a369131f0d"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Quantity Completed:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="464" y="58" width="53" height="21" uuid="0a080e8c-8175-44ac-9825-c570055c0e3c"/>
+				<reportElement x="450" y="58" width="67" height="21" uuid="0a080e8c-8175-44ac-9825-c570055c0e3c"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[WO Type:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="214" y="47" width="50" height="20" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
+				<reportElement x="216" y="47" width="53" height="20" uuid="4a84fecc-3dff-429f-b493-20b79f9dfc8e"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Revision:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="52" width="70" height="20" uuid="8147f1be-b2e0-445e-a2e3-d2b9afa933bf"/>
+				<reportElement x="0" y="52" width="75" height="20" uuid="8147f1be-b2e0-445e-a2e3-d2b9afa933bf"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Part Number:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="277" y="79" width="42" height="16" uuid="a35affd2-a904-4a35-a09b-fbd9db995632"/>
+				<reportElement x="277" y="79" width="53" height="16" uuid="a35affd2-a904-4a35-a09b-fbd9db995632"/>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Added: ]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="348" y="79" width="52" height="16" uuid="c8f3abac-6c3a-40e5-8330-a6431d028dbe"/>
+				<reportElement x="336" y="79" width="68" height="16" uuid="c8f3abac-6c3a-40e5-8330-a6431d028dbe"/>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Released:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="420" y="79" width="124" height="16" uuid="d0dc5957-16d1-4f80-98cd-393427964924"/>
-				<textElement>
+				<reportElement x="410" y="79" width="134" height="16" uuid="d0dc5957-16d1-4f80-98cd-393427964924"/>
+				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Completion Scheduled:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="85" width="69" height="20" uuid="82b1d07c-9f40-4137-9c3e-1302e1d86ab6"/>
+				<reportElement x="0" y="85" width="75" height="20" uuid="82b1d07c-9f40-4137-9c3e-1302e1d86ab6"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Project:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="71" y="20" width="118" height="20" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
+				<reportElement x="76" y="20" width="118" height="20" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{workOrder}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="70" y="53" width="117" height="20" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64"/>
+				<reportElement x="75" y="53" width="117" height="20" uuid="aa3e1fa9-a010-45d7-ba94-7b87bd558e64"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="70" y="86" width="138" height="20" uuid="8f8dade9-2713-4e28-86ba-84430ca13c2b"/>
+				<reportElement x="75" y="86" width="138" height="20" uuid="8f8dade9-2713-4e28-86ba-84430ca13c2b"/>
 				<textElement>
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{project}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="264" y="47" width="34" height="20" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
+				<reportElement x="269" y="47" width="34" height="20" uuid="2de99bc0-8fd4-4271-a09c-cf257b421d58"/>
 				<textElement>
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partRevision}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="410" y="39" width="26" height="20" uuid="3cdefe0c-2215-4884-969d-6409d2e25b2d"/>
+				<reportElement x="414" y="39" width="26" height="20" uuid="3cdefe0c-2215-4884-969d-6409d2e25b2d"/>
 				<textElement>
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{orderQty}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="410" y="53" width="26" height="20" uuid="116deffd-29e9-4d79-a0b2-3323c4616f15"/>
+				<reportElement x="414" y="53" width="26" height="20" uuid="116deffd-29e9-4d79-a0b2-3323c4616f15"/>
 				<textElement>
 					<font isBold="false"/>
 				</textElement>
@@ -158,22 +158,22 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{workOrderType}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement x="277" y="95" width="42" height="20" uuid="fa72faf5-f54e-4835-833d-5e74cb60d2fc"/>
+			<textField pattern="M/d/yy," isBlankWhenNull="true">
+				<reportElement x="277" y="95" width="53" height="20" uuid="fa72faf5-f54e-4835-833d-5e74cb60d2fc"/>
 				<textElement textAlignment="Center">
 					<font isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{adddate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{adddate} == null ? " " : $P{adddate}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement x="348" y="95" width="52" height="20" uuid="2f1c4294-8e44-4338-9a5e-f1747381ad9a"/>
+			<textField pattern="M/d/yy," isBlankWhenNull="true">
+				<reportElement x="336" y="95" width="68" height="20" uuid="2f1c4294-8e44-4338-9a5e-f1747381ad9a"/>
 				<textElement textAlignment="Center">
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{jobdate}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement x="420" y="95" width="124" height="20" uuid="9f3e8d68-0003-4018-b7d3-7463670c8228"/>
+			<textField pattern="M/d/yy," isBlankWhenNull="true">
+				<reportElement x="410" y="95" width="134" height="20" uuid="9f3e8d68-0003-4018-b7d3-7463670c8228"/>
 				<textElement textAlignment="Center">
 					<font isBold="false"/>
 				</textElement>
@@ -194,20 +194,20 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="18" width="70" height="17" backcolor="#A1A1A1" uuid="1faf1ba2-060e-4d90-9e0f-1dbc4f288183"/>
+				<reportElement mode="Opaque" x="0" y="18" width="75" height="17" backcolor="#A1A1A1" uuid="1faf1ba2-060e-4d90-9e0f-1dbc4f288183"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Work Order:]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement positionType="Float" x="71" y="33" width="138" height="18" isRemoveLineWhenBlank="true" uuid="7e471f7b-ada9-443b-9fcb-bd3eb30a9767"/>
+				<reportElement positionType="Float" x="76" y="33" width="138" height="18" isRemoveLineWhenBlank="true" uuid="7e471f7b-ada9-443b-9fcb-bd3eb30a9767"/>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$P{workOrder}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="71" y="66" width="138" height="18" isRemoveLineWhenBlank="true" uuid="770799be-d95e-4d30-a93a-c7ea905324a9"/>
+				<reportElement positionType="Float" x="76" y="66" width="138" height="18" isRemoveLineWhenBlank="true" uuid="770799be-d95e-4d30-a93a-c7ea905324a9"/>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$P{partNumber}]]></jr:codeExpression>
 				</jr:barbecue>
