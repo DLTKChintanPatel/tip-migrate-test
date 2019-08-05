@@ -1,4 +1,4 @@
-// LINT_TAG FC00CB0E6F7B7DDE80FAF4254D1FECE66BA8D0B9DB5CE8108CFF598591B918AB
+// LINT_TAG 9A0170D3F59EF9C6C5E00E03CD8D10C03046A7A67D08F36F3624C0BF86498A19
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -252,7 +252,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
             "businessUnit":            this.userData.businessUnit ? this.userData.businessUnit : null,
             "rStatus":                 this.domain.dataObject.mdActive ? "A" : "I",
             "workOrder":               this.domain.dataObject.mdWorkOrder ? this.domain.dataObject.mdWorkOrder.toUpperCase() : null,
-            "workOrderStatus":         this.domain.dataObject.mdWOStatus ? this.domain.dataObject.mdWOStatus : null,
+            "workOrderStatus":         this.domain.dataObject.mdWOStatus ? Array(this.domain.dataObject.mdWOStatus) : [],
             "workOrderType":           this.domain.dataObject.mdWOType ? this.domain.dataObject.mdWOType : null,
             "partNumber":              this.domain.dataObject.mdPartNumber ? this.domain.dataObject.mdPartNumber : null,
             "partRevision":            this.domain.dataObject.mdPartRevision ? this.domain.dataObject.mdPartRevision : null,

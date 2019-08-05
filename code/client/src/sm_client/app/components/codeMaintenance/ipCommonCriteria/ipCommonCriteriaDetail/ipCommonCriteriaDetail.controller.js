@@ -1,4 +1,4 @@
-// LINT_TAG 8AB259C9F0A117956FADCEF3F3AB68D9ED35E225FE0AF6C3F1FDF98450F3AC6D
+// LINT_TAG 28FE80D5B1CE566ED6A4485E184AA1530157F9948557A9412BB4DD63319BCCA1
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -373,7 +373,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         //Setup the data items
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
@@ -1290,7 +1289,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
     }
 }
 

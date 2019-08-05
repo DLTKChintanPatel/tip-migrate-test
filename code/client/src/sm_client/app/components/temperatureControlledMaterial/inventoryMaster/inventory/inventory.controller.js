@@ -1,10 +1,10 @@
-// LINT_TAG 14D85ECCCA214FFBDDF24324520D8146A1CD88416C70D1C22486DE802A18D99D
+// LINT_TAG 4A5EB600F788DBB1D8F72A67594A1E3D2683541FD9EF773E6958104F81B2E267
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberFindForm.controller";
 import { showInfoDrilldown } from "../../../common/infoDrilldownForm/infoDrilldownForm.controller";
-import {openWorkOrderFindForm} from "../../../common/workOrderFindForm/workOrderFindForm.controller";
+import { openWorkOrderFindForm } from "../../../common/workOrderFindForm/workOrderFindForm.controller";
 import moment from 'moment';
 
 class inventoryController extends InventoryMasterController {
@@ -252,7 +252,7 @@ class inventoryController extends InventoryMasterController {
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
                         } else if (data.data.message !== 'DUPLICATE_INVENTORY' && data.data.message !== null) {
-                            let warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.message;
+                            let warningMessage = self.vari[0][data.data.message] ? self.vari[0][data.data.message] : data.data.message;
                             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();
                         } else if (data.data.inventory) {
@@ -337,7 +337,7 @@ class inventoryController extends InventoryMasterController {
             } else if (!inventory.container) {
                 let warningMessage = this.vari[0].ENTER_VALID_CONTAINER;
                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#containerInput' });
-            } else if (inventory.poLine === null || inventory.poReleaseNum === null) {
+            } else if ((!inventory.workOrder || inventory.poNumber)  && (inventory.poLine == null || inventory.poReleaseNum == null)) {
                 let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                 resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
             } else if (!inventory.toolNum) {
@@ -347,7 +347,7 @@ class inventoryController extends InventoryMasterController {
                 } else {
                     resolve({ "data": true });
                 }
-            } else {
+            } else if (!inventory.workOrder || inventory.poNumber) {
                 const poValidationParam = {
                     "poLine":     inventory.poLine,
                     "releaseNum": inventory.poReleaseNum,
@@ -388,6 +388,8 @@ class inventoryController extends InventoryMasterController {
                             resolve({ "data": true });
                         }
                     });
+            } else {
+                resolve({ "data": true });
             }
         });
     }

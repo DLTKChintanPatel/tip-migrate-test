@@ -1,4 +1,4 @@
-// LINT_TAG C1CD02D37C1671B5FE4B38CF44A604BB671A1DD1E7AC10206960435D1BDB83B4
+// LINT_TAG 88A49094695B74A4F5A1C0208B7DD0BE1CD5FDC58ED48804E242CFDFB944FB9A
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -308,6 +308,7 @@ class WOQueryController extends MasterDataController {
     }
 
     clearAllFields() {
+        this.domain.clear();
         this.dataObject.mdWorkOrder = "";
         this.dataObject.mdWOStatus = [];
         this.dataObject.mdWOType = "";

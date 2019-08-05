@@ -1,4 +1,4 @@
-// LINT_TAG A6B0A761DFEB1ACBC1E09F44A8D5CF14B487A138D5E8E94C147E5B47D66AEAD9
+// LINT_TAG 8B1A1048EDD04C9B2328193A7E3C4C26128F3AD3BB45F4129F6788AAB8EC83D3
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -831,6 +831,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
+        this.requiredToolsList = [];
         if (isFromCopyHeader) {
             this.copyHeaderFromCurrentRecord();
         }
@@ -1200,6 +1201,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     deleteRequiredTool() {
         this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        if (this.critRecord.minimumNumberToolsRequired > 0) {
+            this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired - 1;
+        }
+        this.dataChanged();
     }
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
@@ -1219,6 +1224,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
 
         this.cancelEdit();
+        this.dataChanged();
     }
 
     cancelEdit() {
@@ -1288,7 +1294,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     disableCustomFunction() {
-        return this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.domain.saveDataDisable ? false : true) : true : true;
     }
 }
 

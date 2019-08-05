@@ -1,4 +1,4 @@
-// LINT_TAG 8C946CC58961E61988C29A884442C41238BB6A45D9E7EC3810481B8B7FE4DC95
+// LINT_TAG 509B9F008C0E7BE6E50401175721EE0F0969C8C94F18C460FE87A35CC9EDECDA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2335,6 +2335,7 @@ class IpInspectInspectController extends IpInspectController {
 
         gridConfig['onRowUpdated'] = (e) => {
             self.editCustomDataRow = true;
+            this.evaluateFormula();
         };
 
         // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -2439,7 +2440,7 @@ class IpInspectInspectController extends IpInspectController {
         this.ipInspectService.getCustomDataCalcRunTimeData(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+            } else if (data.customData) {
                 this.currentIpNumCustomData = data.customData;
                 let customData = data.customData.customDataCalc;
                 let gridData = JSON.parse(customData).customGrid;
@@ -2488,7 +2489,7 @@ class IpInspectInspectController extends IpInspectController {
             }
             let prevMeasure = rows[0].measure;
             rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
-            if (rows[0].measure && prevMeasure && rows[0].measure != prevMeasure) {
+            if (rows[0].measure && rows[0].measure != prevMeasure) {
                 this.domain.setFlagChange(true);
             }
             angular.element('#ipCustomModal').modal('hide');
@@ -2555,6 +2556,23 @@ class IpInspectInspectController extends IpInspectController {
             return (rowIndex == 0);
         }
         return true;
+    }
+
+    evaluateFormula() {
+        for (let item in this.customDataCalcGridData) {
+            if (!this.isNullOrEmpty(this.customDataCalcGridData[item].formula)) {
+                let identifierValues = {};
+                this.customDataCalcGridData.forEach(element => {
+                    identifierValues[element.identifier] = element.measure ? Number(element.measure) : 0;
+                });
+                let currentFormula = this.customDataCalcGridData[item].formula;
+                for (let key in identifierValues) {
+                    currentFormula = currentFormula.split(key).join(identifierValues[key]);
+                }
+                this.customDataCalcGridData[item].measure = eval(currentFormula);
+            }
+        }
+        getGridInstance(this.customDataCalcGridContainer).refresh();
     }
 }
 

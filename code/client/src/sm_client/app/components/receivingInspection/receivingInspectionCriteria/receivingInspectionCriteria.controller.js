@@ -1,4 +1,4 @@
-// LINT_TAG 31922B2D77E0F229F36148DED32BD3376EB2538B51C83A6D2D2668B2573F59F1
+// LINT_TAG 7219B6EC3A66B75360BBDB6BD6895573D3D2A010803E1A4881289C7A0FA5924
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2531,9 +2531,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "caption":      lang.TOLERANCE_MAX
             },
             {
-                "alignment": 'center',
-                "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "alignment":    'center',
+                "dataField":    'formula',
+                "allowEditing": false,
+                "caption":      lang.FORMULA
             }
         ];
         return columns;
@@ -2569,6 +2570,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig['onRowUpdated'] = (e) => {
             self.editCustomDataRow = true;
+            this.evaluateFormula();
         };
 
         return gridConfig;
@@ -2659,7 +2661,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.receivingInspectionCriteriaService.getRiCustomDataCalcRunTimeData(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
+            } else if (data.riCustomData) {
                 this.currentRiNumCustomData = data.riCustomData;
                 let customData = data.riCustomData.customDataCalc;
                 let gridData = JSON.parse(customData).customGrid;
@@ -2708,7 +2710,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }
             let prevMeasure = rows[0].measure;
             rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
-            if (rows[0].measure && prevMeasure && rows[0].measure != prevMeasure) {
+            if (rows[0].measure && rows[0].measure != prevMeasure) {
                 this.domain.setFlagChange(true);
             }
             angular.element('#riCustomModal').modal('hide');
@@ -2775,6 +2777,23 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             return (rowIndex == 0);
         }
         return true;
+    }
+
+    evaluateFormula() {
+        for (let item in this.customDataCalcGridData) {
+            if (!this.isNullOrEmpty(this.customDataCalcGridData[item].formula)) {
+                let identifierValues = {};
+                this.customDataCalcGridData.forEach(element => {
+                    identifierValues[element.identifier] = element.measure ? Number(element.measure) : 0;
+                });
+                let currentFormula = this.customDataCalcGridData[item].formula;
+                for (let key in identifierValues) {
+                    currentFormula = currentFormula.split(key).join(identifierValues[key]);
+                }
+                this.customDataCalcGridData[item].measure = eval(currentFormula);
+            }
+        }
+        getGridInstance(this.customDataCalcGridContainer).refresh();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 83E00B5D86C7ADC4941EA3587BE385C27F1038C00D4CFA39B7FEEC6A45CC3904
+// LINT_TAG 369FDB83EE95A6A0CBB5836F31A8363FCB233CDB346008F3855AE78334D72C74
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -254,7 +254,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         };
         gridConfig.onRowClick = (e) => {
             this.reToolsEditRowIndex = e.rowIndex;
-            if (this.operationRecord.toolNumbersRequired === 'F') return;
+            if (this.operationRecord.reqToolUsage === 'F') return;
             if (gridDoubleClick(e)) {
                 this.requiredToolsEdit = true;
                 self.customEditField.assetName = e.data.assetName;
@@ -301,8 +301,8 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.requiredToolsList.push(angular.copy(NewRecord));
             this.customEditField.assetName = '';
             this.assetRecordType = '';
-            if (this.operationRecord.minimumNumberToolsRequired < this.requiredToolsList.length) {
-                this.operationRecord.minimumNumberToolsRequired = this.operationRecord.minimumNumberToolsRequired + 1;
+            if (this.operationRecord.minToolsRequired < this.requiredToolsList.length) {
+                this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired + 1;
             }
         } else {
             this.requiredToolsEdit = false;
@@ -324,15 +324,15 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     requiredToolChanged () {
-        if ( this.operationRecord.toolNumbersRequired == "T" ) {
-            this.operationRecord.minimumNumberToolsRequired = 1;
+        if ( this.operationRecord.reqToolUsage == "T" ) {
+            this.operationRecord.minToolsRequired = 1;
             this.isToolNumberDisable = false;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         } else {
-            this.operationRecord.minimumNumberToolsRequired = 0;
+            this.operationRecord.minToolsRequired = 0;
             this.isToolNumberDisable = true;
             this.toolNumberBtnDisable.add = true;
             this.toolNumberBtnDisable.delete = true;

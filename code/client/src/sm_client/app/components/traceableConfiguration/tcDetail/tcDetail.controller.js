@@ -1,4 +1,4 @@
-// LINT_TAG DD5E9C415BB17C455A3BDF9F5188231691A1D3B287604E5D70B70B7478F86FDB
+// LINT_TAG 72B634A8D76F2AB9010A4D6C28FA356FA3A17C22470B9752BAE0C250B45084FE
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -12,7 +12,7 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
-    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile ) {
         super( 'tcDetail', dataService, traceableconfigurationdomain, tcDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
@@ -21,6 +21,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
+        this.$compile = $compile;
         this.isTcDetailFromChange = false;
         this.UlCompleteDefer = [];
 
@@ -727,7 +728,7 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
             "mode":          'row',
-            'allowUpdating': 'vm.gridcanedit'
+            'allowUpdating': this.gridCanEdit
         };
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
@@ -789,7 +790,10 @@ class TcDetailController extends TraceableConfigurationController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
+            const superOnValueChanged = e.editorOptions.onValueChanged;
             e.editorOptions.onValueChanged = function (args) {
+                this.lowerEditingStart = true;
+                this.enableApplyChanges = true;
                 let barCodeString = args.value;
                 if (barCodeString && barCodeString.startsWith('PN:')) {
                     let keyValuePair = self.parseValueFromBarcodeString(barCodeString);
@@ -809,7 +813,52 @@ class TcDetailController extends TraceableConfigurationController {
                         e.row.data.shelfLifeExpiration = keyValuePair['EXPIR'];
                     }
                 }
+                superOnValueChanged(args);
             };
+        };
+        const superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'llPartNumber') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.llPartNumber) {
+                            container.append(`${options.data.llPartNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openPartNumberFindFormModalForGrid()">`;
+                            template += `</i>`;
+                            container.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.llPartNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPartNumberFindFormModalForGrid()">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                }
+            });
         };
 
         gridConfig.onEditorPrepared = ( e ) => {
@@ -886,6 +935,7 @@ class TcDetailController extends TraceableConfigurationController {
         gridConfig.onRowClick = ( e ) =>{
             $log.info( 'onRowClick', e );
             this.tcDetailService.onRowClick( e );
+            this.customEditField = e.data;
         };
         gridConfig.onRowUpdated = ( e ) => {
             if ( !this.skipDupRowValidation ) {
@@ -1584,6 +1634,8 @@ class TcDetailController extends TraceableConfigurationController {
 
     cancel () {
         this.getTcLowerLevelList();
+        this.lowerEditingStart = false;
+        this.enableApplyChanges = false;
         this.isTcDetailFromChange = false;
     }
 
@@ -1689,6 +1741,8 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             this.getTcLowerLevelList();
         }
+        this.lowerEditingStart = false;
+        this.enableApplyChanges = false;
         this.isApplyClicked = false;
     }
 
@@ -2115,6 +2169,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.skipDupRowValidation = true;
         if (this.validateStepOrderSub()) {
             this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
+            this.lowerEditingStart = false;
         }
     }
 
@@ -2257,6 +2312,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     // Create Tc Find Form Start
     openPartNumberFindFormModal() {
+        this.llPartNumberFindFormOpened = false;
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
             openPartNumberFindForm(this, true);
         } else {
@@ -2264,10 +2320,28 @@ class TcDetailController extends TraceableConfigurationController {
             angular.element("#warningMessageTcDetail").modal("show");
         }
     }
+    openPartNumberFindFormModalForGrid() {
+        this.llPartNumberFindFormOpened = true;
+        openPartNumberFindForm(this, true);
+    }
 
     partNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0]) {
-            this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
+            if (this.llPartNumberFindFormOpened) {
+                this.currentLowerRecord.llPartNumber = selectedRows[0].partNumber;
+                this.currentLowerRecord.partDesc = selectedRows[0].partDesc;
+                this.currentLowerRecord.traceByTraceCode = selectedRows[0].traceByTraceCode;
+                this.currentLowerRecord.traceByHeatCode = selectedRows[0].traceByHeatCode;
+                this.currentLowerRecord.traceByDateCode = selectedRows[0].traceByDateCode;
+                this.currentLowerRecord.traceByReceiverNumber = selectedRows[0].traceByReceiverNumber;
+                this.currentLowerRecord.traceBySerialNumber = selectedRows[0].traceBySerialNumber;
+                this.currentLowerRecord.traceByWorkOrder = selectedRows[0].traceByWorkOrder;
+                this.currentLowerRecord.traceByUid = selectedRows[0].traceByUid;
+                this.lowerEditingStart = true;
+                this.enableApplyChanges = true;
+            } else {
+                this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
+            }
         }
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
