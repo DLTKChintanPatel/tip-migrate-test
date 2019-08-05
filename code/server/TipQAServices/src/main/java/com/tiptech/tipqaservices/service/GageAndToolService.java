@@ -1,4 +1,4 @@
-// LINT_TAG 71E479873E9B505105BD62DF87AA65E5590C6C685C8B4B91A3DF7888048BBA12
+// LINT_TAG 3F9D18A4400B667BBE478043F0CDC5E1CDCABA917384AA0CDD6BD83A74F11CFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2849,16 +2849,19 @@ public class GageAndToolService {
             	calRecord.setGtsn(toolCritDTO.getGtsn());
                 if(!isNullorEmpty(toolCritDTO.getMessage())){
                     response.setMessage(toolCritDTO.getMessage());
-        }
+                }
             }
         }
-        if(!isNull(req.getGtCalRecord())){
-            gtCalRecordDAO.saveUpdateGtCalRecord(req.getGtCalRecord());
-            GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtCalRecord().getGtsn());
+        if(!isNull(req.getGtCalRecord()) && req.getGtCalRecord().getGtsn() > 0){
+            GtCalRecord reqCal = req.getGtCalRecord();
+            
+            gtCalRecordDAO.saveUpdateGtCalRecord(reqCal);
+            GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(reqCal.getBusinessUnit(), reqCal.getGtsn());
             response.setGtCalRecord(gtCalRecord);
         }
         
         if(isNullorEmpty(response.getMessage()) && calRecord != null){
+            response.setGtCalRecord(calRecord);
             response.setToolCriteria(commonCodeMaintService.transformToolCriteriaResults(businessUnitList, calRecord.getGtsn(), false));
         }
            
@@ -2977,6 +2980,7 @@ public class GageAndToolService {
         //calibration
         if(("C").equals(initObject.getCalType())){
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());
+            gtCalRecord.setCalDueDate(gtMaster.getCalDueDate());
             List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
             if(calList.size() <= 0){
                 gtCalRecord = null;

@@ -8141,3 +8141,4 @@ MANUFACTURING_OPERATION_COMPLETION = Manufacturing Operation Completion
 QC_OPERATION_COMPLETION = QC Operation Completion
 WORK_ORDER_SERIAL_NUMBER_ASSIGNMENTS = Work Order Serial Number Assignments
 PRE_FILL_CLOSURE_COMMENTS= Pre-Fill Closure Comments
+NULL_POINTER_EXCEPTION=Failed to process: Null Pointer Exception. Please contact your administrator.

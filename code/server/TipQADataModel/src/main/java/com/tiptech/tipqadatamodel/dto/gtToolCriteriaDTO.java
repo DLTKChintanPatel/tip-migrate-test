@@ -1,4 +1,4 @@
-// LINT_TAG 8E3F57129D09FEA77E76D3BD8EBA902A17953E335F0B0647C203DEBDCBF7F82
+// LINT_TAG 75C34273E3E7F33FFA10FAE1CC967FBBC6260C3630B720135CD8CC40F79F1D2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,11 +93,17 @@ public class gtToolCriteriaDTO extends BaseDTO{
         this.loginId = (String) element[6];
         this.skillLevel = (String) element[7];
         this.operationStatus = (String) element[8];
-        this.calResultMtsn = ((BigDecimal) element[9]).longValue();
+        if (element[9] != null) {
+            this.calResultMtsn = ((BigDecimal) element[9]).longValue();
+        }
         this.revisionDate = (Date) element[10];
         this.critType = (String) element[11];
-        this.critCodeOrder = ((BigDecimal) element[12]).longValue();
-        this.critGroupOrder = ((BigDecimal) element[13]).longValue();
+        if (element[12] != null) {
+            this.critCodeOrder = ((BigDecimal) element[12]).longValue();
+        }
+        if (element[13] != null) {
+            this.critGroupOrder = ((BigDecimal) element[13]).longValue();
+        }
         this.businessUnit = (String) element[14];
         this.revision = ((BigDecimal) element[15]).longValue();
         this.isTextRevised = (String) element[16];
