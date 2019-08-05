@@ -1,4 +1,4 @@
-// LINT_TAG 598836B68A4F3835F9EA606CCD37100DF75F7793EB0E570FE3D01C49655B6AB0
+// LINT_TAG 426689CE838DEFECC78DE73D22E46B5BD595CA92CB777CC62E59F0A17E76CF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -686,14 +686,20 @@ public class DMDocumentService {
         List<DmType> finalResult = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
+
         List<DmType> result = dmTypeDAO.getDmTypeDocumentList(buList, req.getDmTypeCode(), req.getTypeDesc());
         if (result.size() > 0) {
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
             for (DmType dmType : result) {
                 dmType.setCommentsStringMtsn(gTaskPlanTemplateService.getConvertedTextOfMemo("DM", dmType.getBusinessUnit(), dmType.getCommentsMtsn(), null));
 
                 if (dmType.getDmTypeExt() == null ) {
                     DmTypeExt dmTypeExt = new DmTypeExt();
                     dmType.setDmTypeExt(dmTypeExt);
+                }
+
+                if (dmType.getDmTypeExt().getUseEmailForDm() == null) {
+                    dmType.getDmTypeExt().setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
                 }
 
                 dmType.getDmTypeExt().setDmType(null);
