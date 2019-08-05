@@ -1,4 +1,4 @@
-// LINT_TAG EEACAAB667A26A18BD5F6DFDC6ECE5A105EAA83AAE9118B76B2BB87E75575111
+// LINT_TAG A2BCDDC9BD2E46D58B4CF5434C823EA69CE01A7CD99B02CFA3F9FEE8A503CED1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3688,7 +3688,20 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmNotificationTemplate506') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.chnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.CHfrmNotificationTemplate506 ? this.userData.menuAccessMap.CHfrmNotificationTemplate506.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+
                     }
                 ]
             }

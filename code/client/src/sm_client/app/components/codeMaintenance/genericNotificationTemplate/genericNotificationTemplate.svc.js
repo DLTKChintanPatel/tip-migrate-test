@@ -1,4 +1,4 @@
-// LINT_TAG F12CC70F9E949D4877C6D4B5CEF1BAECCAD95D4DF0B6DF81EEF1AF2F2F47E2D3
+// LINT_TAG FE65D2AD7610A28CD61CB14C56E4249AA4E664FA661D11DA58B1BEB53A87E849
 'use strict';
 
 class genericNotificationTemplateService {
@@ -25,6 +25,19 @@ class genericNotificationTemplateService {
                 'Receiver Number',
                 'PO Number',
                 'Project',
+            ];
+        }
+        if (moduleType == 'CH') {
+            return [
+                'Record Link',
+                'CH Number',
+                'CH Type',
+                'CH Status',
+                'Date Created',
+                'Customer Number',
+                'Customer Name',
+                'Part Number',
+                'RMA Number',
             ];
         }
         return [];

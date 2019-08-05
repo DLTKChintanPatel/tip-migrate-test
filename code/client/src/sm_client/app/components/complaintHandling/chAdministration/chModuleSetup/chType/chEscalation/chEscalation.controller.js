@@ -1,18 +1,31 @@
-// LINT_TAG 4EBFCD982B034D8128D49DAA7ED947B196A60D68978EE0A858C2801F9F948D52
+// LINT_TAG 8D48D105A6DFDB9C57332688621F7B953CEE4E3E6E74EB5205E730E98D146A37
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../chType.controller';
+import { openNotificationTemplateFindForm } from "../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
 
-class EscalationController extends ChTypeController {
-    constructor(chEscalationService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, chTypeService, messageDialogBoxService) {
-        super("chEscalation", chTypeService, $state, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+class ChTypeEscalationController extends ChTypeController {
+    constructor(chTypeEscalationService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, chTypeService, messageDialogBoxService) {
+        super("chTypeEscalation", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
-        this.chEscalationService = chEscalationService;
+        this.chEscalationService = chTypeEscalationService;
         this.parentScope = $scope.$parent.$parent;
         //let self = this;
     }
+
+    openNotificationTemplateFindForm(dataField) {
+        this.dataField = dataField;
+        openNotificationTemplateFindForm(this, 'CH');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.currentSelectedRecord.chTypeExt[this.dataField] = template.description;
+            this.dataModified();
+        }
+    }
 }
 
-export default EscalationController;
+export default ChTypeEscalationController;

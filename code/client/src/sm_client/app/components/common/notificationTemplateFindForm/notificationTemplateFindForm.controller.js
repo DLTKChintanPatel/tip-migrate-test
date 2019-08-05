@@ -1,4 +1,4 @@
-// LINT_TAG 8BA3849647E3F3F919675375062D1CCD41C6AC3B642E1C44C643DB9519BF366E
+// LINT_TAG 92D6E0CA15D87DB8D6803B674E0B1DA26C78173DBC3C36BE2ECC96FBB81A7796
 'use strict';
 import {
     cloneDeep,
@@ -60,6 +60,8 @@ class NotificationTemplateFindFormController {
         this.insertFieldList = this.getInsertFieldList(this.moduleType);
         if (this.moduleType == 'NC') {
             this.readOnly = !this.userData.menuAccessMap["NCfrmNotificationTemplate372"] || this.userData.menuAccessMap["NCfrmNotificationTemplate372"].accessType !== 'E';
+        } else if (this.moduleType == 'CH') {
+            this.readOnly = !this.userData.menuAccessMap["CHfrmNotificationTemplate506"] || this.userData.menuAccessMap["CHfrmNotificationTemplate506"].accessType !== 'E';
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -316,6 +318,20 @@ class NotificationTemplateFindFormController {
                 'Project',
             ];
         }
+        if (moduleType == 'CH') {
+            return [
+                'Record Link',
+                'CH Number',
+                'CH Type',
+                'CH Status',
+                'Date Created',
+                'Customer Number',
+                'Customer Name',
+                'Part Number',
+                'RMA Number',
+            ];
+        }
+
         return [];
     }
 
