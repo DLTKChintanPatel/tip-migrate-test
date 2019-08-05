@@ -1,4 +1,4 @@
-// LINT_TAG A0F96FE108685FF0B8713F799F37DEE2CA8E08F06A80A2708A0DD008D0FF430F
+// LINT_TAG 20F676830E55191FDBAD1C02BFFA02C8B2C9B1CB04170C0D61F2D7DCF8493A3C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -831,6 +831,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
+        this.requiredToolsList = [];
         if (isFromCopyHeader) {
             this.copyHeaderFromCurrentRecord();
         }
