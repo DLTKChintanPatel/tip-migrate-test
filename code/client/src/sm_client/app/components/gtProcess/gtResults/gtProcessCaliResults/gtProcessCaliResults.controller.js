@@ -1,4 +1,4 @@
-// LINT_TAG 12D3497643D269F04EBFA349757BB5A577AD36993B70B88DB83BDB00524E106E
+// LINT_TAG 5D10FE127D721EF9F3AF6627600BC3130BE63B016AE06B2BFB89F7DA9475D005
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -19,8 +19,8 @@ import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/ass
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 class GtProcessCaliResultsController extends GtResultController {
-    constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile) {
-        super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice);
+    constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
+        super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

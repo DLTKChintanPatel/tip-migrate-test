@@ -1,4 +1,4 @@
-// LINT_TAG 3EFA12C22EBAF892942505468DBC219879539C7903F7071453E1C5809881909D
+// LINT_TAG B124D8CCAEF8009AC5C8D34F261252C9F29CEE543C41FF1BBEB5481F710673E3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,6 +7,8 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+
+import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
 import gtProcessComponent from './gtProcess.component';
 import gtProcessDomain from './gtProcess.domain';
@@ -22,7 +24,7 @@ import GtProcessPmResults from './gtResults/gtProcessPmResults/gtProcessPmResult
 // import RINonTraceableResult from './receivingInspectionResult/nonTraceableResult/nonTraceableResult';
 //'warehousefindform',
 let gtProcessModule = angular.module( 'app.gtprocess', [
-    'ui.router', 'ui.bootstrap',
+    'ui.router', 'ui.bootstrap', messageDialogBox.name,
     gtProcessList.name,
     gtProcessIdent.name,
     gtProcessToolCriteria.name,
