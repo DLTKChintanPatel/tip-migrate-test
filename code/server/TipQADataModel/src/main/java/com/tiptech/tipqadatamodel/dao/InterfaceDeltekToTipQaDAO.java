@@ -1,4 +1,4 @@
-// LINT_TAG 7B09F95993BCFDB8241F4D5B6C1F6A06CD851909BD1DF24047E9390CA730DD89
+// LINT_TAG 43628E36BFA4B18D01B4E522745F000FBB854B50F2A974C94368F34E197D4D69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1453,8 +1453,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setrStatus("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
 
-                        //@TODO
-                        stgOperation.setOrganizationId(0L);  // default not given
+                        stgOperation.setOrganizationId(queryResult[1].toString());
                         stgOperation.setOperationCode(StringHelper.getStringValueFromQueryResult(queryResult[9]));
 
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
@@ -2558,7 +2557,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setTransType("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
 
-                        stgOperation.setOrganizationId((queryResult[1] != null) ? Long.parseLong((String) queryResult[1]) : 0L);  // default not given
+                        stgOperation.setOrganizationId(queryResult[1].toString());
                         stgOperation.setOperationCode((String) queryResult[2]);
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
 

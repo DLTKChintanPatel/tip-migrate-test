@@ -1,4 +1,4 @@
-// LINT_TAG EDD25525F0611B401C75B91993DCB79E516E5CAC5F7A90552610121FE5C6119D
+// LINT_TAG 269DA6941857E8690C23480DCB5AC903CEB614B0D9F2FC4B85D23E657E267398
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3150,6 +3150,7 @@ public class InterfaceToTipQaDAO {
 
                     gOperation.setHostMrpType(agentInfo.getMrpType());
                     gOperation.setHostLastImportDate(dateUtils.getDateTime());
+                    gOperation.setHostOrganization(stgOperation.getOrganizationId());
 
                         Boolean saveResult = true;
                         try {
