@@ -1,4 +1,4 @@
-// LINT_TAG 4BB0805A70A759A0E3416C6967069299ED5990AAC5FF2905566585411791F101
+// LINT_TAG 7518202CB43A84EC8468C550804EA1693D60A67420E022C58CF7DFB9BE2ADB52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 //import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChEnvironmentDAO;
@@ -55,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.ChTypeExt;
 import com.tiptech.tipqadatamodel.domain.ChTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.ChTypeToComplaint;
@@ -64,6 +66,7 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToProgramCode;
 import com.tiptech.tipqadatamodel.domain.ChTypeToSource;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
@@ -351,6 +354,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         ChIdentification request = req.getChRecord();
@@ -3287,7 +3293,27 @@ public class ComplaintHandlingService {
             businessUnitList = new ArrayList<>(1);
             businessUnitList.add(request.getBusinessUnit());
         }
-        response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
+        //response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
+        List<ChType> chTypeList = chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(chTypeList != null) {
+            for (ChType chType : chTypeList) {
+                if (chType.getChTypeExt() == null) {
+                    ChTypeExt chTypeExt = new ChTypeExt();
+                    chTypeExt.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
+                    chTypeExt.setNotiTempltEscalation("Default CH Escalation Template");
+                    chTypeExt.setNotiTempltReassigned("Default CH Notification Template");
+                    chTypeExt.setNotiTempltWarnUser("Default CH Escalation Template");
+                    chType.setChTypeExt(chTypeExt);
+                } else {
+                    chType.getChTypeExt().setChType(null);
+                    if (chType.getChTypeExt().getUseEmailForCh() == null) {
+                        chType.getChTypeExt().setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
+                    }
+                }
+            }
+        }
+        response.setChTypeList(chTypeList);
         return response;
     }
     
@@ -3409,15 +3435,24 @@ public class ComplaintHandlingService {
                         .saveMemoHtml("CH", businessUnit, request.getMemoText(), chType.getCommentsMtsn()));
             }
         }
-        
         chType.setWhoModified(userInfo.getLoginId());
         chType.setDateRevised(dateUtils.getCurrentDBDate());
         chType.setTypeRev(chType.getTypeRev() + 1);
         chType.setChTypePk(0);
+        ChTypeExt chTypeExt = new ChTypeExt();
+        chTypeExt.setTypeCode(chType.getChType());
+        chTypeExt.setBusinessUnit(chType.getBusinessUnit());
+        chTypeExt.setTypeRev(chType.getTypeRev());
+        chTypeExt.setUseEmailForCh(chType.getChTypeExt().getUseEmailForCh());
+        chTypeExt.setNotiTempltEscalation(chType.getChTypeExt().getNotiTempltEscalation());
+        chTypeExt.setNotiTempltReassigned(chType.getChTypeExt().getNotiTempltReassigned());
+        chTypeExt.setNotiTempltWarnUser(chType.getChTypeExt().getNotiTempltWarnUser());
+        chType.setChTypeExt(chTypeExt);
+        chTypeExt.setChType(chType);
         chTypeListToSave.add(chType);
         complaintHandlingDAO.saveOrUpdateObjects(chTypeListToSave);
-
         ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
+        updatedChType.getChTypeExt().setChType(null);
         response.setChType(updatedChType);
         return response;
     }
@@ -3933,6 +3968,7 @@ public class ComplaintHandlingService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
 
         List<ChType> chTypeList = chTypeDAO.getChTypeHistory(chType, businessUnitList);
+
         response.setChTypeList(chTypeList);
 
         return response;

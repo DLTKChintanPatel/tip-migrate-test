@@ -1,4 +1,4 @@
-// LINT_TAG 2764955A666F406ED1BFC8FEB5E325ED4393B50B804B624AE0112D5BE68391F2
+// LINT_TAG 54E99A9BBDE3282AC618598882485962B14142954EDF98263794823ECC0DFBF0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
@@ -89,6 +89,11 @@ public class NotificationTemplateService {
                 case "NC":
                     relatedModuleType = "NC";
                     relatedRecordType = notificationTemplateDAO.getNcRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
+                    isRelatedToRecordType = relatedRecordType != null;
+                    break;
+                case "CH":
+                    relatedModuleType = "CH";
+                    relatedRecordType = notificationTemplateDAO.getCcRecordTypeRelatedToTemplate(existingTemplate, businessUnitList);
                     isRelatedToRecordType = relatedRecordType != null;
                     break;
                 default:
