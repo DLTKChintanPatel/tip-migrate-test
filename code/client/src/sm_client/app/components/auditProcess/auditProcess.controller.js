@@ -1,4 +1,4 @@
-// LINT_TAG F3EB2D268EE9ACA18B77AED44C6FF98161E1A87659C2148512F487BC29BFBBCB
+// LINT_TAG E1B8F5E827879AE9422E38A90CE7B0923978D2492AB450850544A23722C7A551
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -520,7 +520,9 @@ class AuditProcessController extends ComponentController {
             //
         }
         if (this.$state.current.name == 'app.auditprocess.auditidentification') {
-            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
+            let havePerm = (this.domain.selectedListRow.auditStatus == 'C' && this.domain.amPwadmin.alwRvrsRvsCls) || (
+                this.domain.selectedListRow.auditStatus == 'S' && this.domain.amPwadmin.alwRvrsRvsOther);
+            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && havePerm) {
                 canView = true;
             } else {
                 canView = false;
