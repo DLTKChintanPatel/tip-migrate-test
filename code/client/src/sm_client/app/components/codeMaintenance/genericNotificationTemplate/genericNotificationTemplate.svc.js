@@ -1,4 +1,4 @@
-// LINT_TAG FE65D2AD7610A28CD61CB14C56E4249AA4E664FA661D11DA58B1BEB53A87E849
+// LINT_TAG BF82002C2C57EBDBC2A8E3E10C322B994C15746AAA9A835EB670ADB4D9D96A78
 'use strict';
 
 class genericNotificationTemplateService {
@@ -25,6 +25,14 @@ class genericNotificationTemplateService {
                 'Receiver Number',
                 'PO Number',
                 'Project',
+            ];
+        } else if (moduleType == 'DM') {
+            return [
+                'Record Link',
+                'DM Number',
+                'DM Type',
+                'DM Status',
+                'DM Title'
             ];
         }
         if (moduleType == 'CH') {

@@ -172,6 +172,7 @@ import './fracas/fracas';
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
 import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
+import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -333,6 +334,7 @@ export default angular.module('app.components', [
     riSkipLotGeneral.name,
     "app.fracas",
     ncNotificationTemplate.name,
-    chNotificationTemplate.name
+    chNotificationTemplate.name,
+    dmNotificationTemplate.name
 ])
     .controller('ComponentController', ComponentController);

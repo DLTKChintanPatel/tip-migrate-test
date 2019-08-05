@@ -1,4 +1,4 @@
-// LINT_TAG A2BCDDC9BD2E46D58B4CF5434C823EA69CE01A7CD99B02CFA3F9FEE8A503CED1
+// LINT_TAG 44309DFC8B8C7FC30F38F477991E6B818330C56A8E2F65693F08177675FF4C9E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2485,6 +2485,12 @@ class AppController extends ComponentController {
                                         "name":       lang.HEADER_PAGE_SETUP,
                                         "url":        "app.dmheaderpage.dmheaderpagelist",
                                         "accessType": this.userData.menuAccessMap.DMfrmDMRptSetup651 ? this.userData.menuAccessMap.DMfrmDMRptSetup651.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('DMfrmNotificationTemplate651') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.dmnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.DMfrmNotificationTemplate651 ? this.userData.menuAccessMap.DMfrmNotificationTemplate651.accessType : "N"
                                     }
                                 ]
                             }

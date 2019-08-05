@@ -1,7 +1,8 @@
-// LINT_TAG DF04E9A66391FEA2B6A946E2A94A1A465454C910C05BA05B04249B8E10662452
+// LINT_TAG 5B336A858AE58B50D99332ABF17EC683C52C9D4052BAC073E264C7797AC41E38
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
+import { openNotificationTemplateFindForm } from "../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
 
 class dmTypeEscalationController extends dmTypeController {
     constructor(dmTypeEscalationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
@@ -47,6 +48,18 @@ class dmTypeEscalationController extends dmTypeController {
         if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.screenIsViewOnly = true;
             this.gridCanEdit = !this.screenIsViewOnly;
+        }
+    }
+
+    openNotificationTemplateFindForm(dataField) {
+        this.templateFindFormDataField = dataField;
+        openNotificationTemplateFindForm(this, 'DM');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.dmType.dmTypeExt[this.templateFindFormDataField] = template.description;
+            this.dataModified();
         }
     }
 

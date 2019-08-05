@@ -1,4 +1,4 @@
-// LINT_TAG 92D6E0CA15D87DB8D6803B674E0B1DA26C78173DBC3C36BE2ECC96FBB81A7796
+// LINT_TAG CFEFC8B614DBED5A4A7B06E50C97937EF87795EF71FE9CEF37B7CAD7EDE14D60
 'use strict';
 import {
     cloneDeep,
@@ -60,6 +60,8 @@ class NotificationTemplateFindFormController {
         this.insertFieldList = this.getInsertFieldList(this.moduleType);
         if (this.moduleType == 'NC') {
             this.readOnly = !this.userData.menuAccessMap["NCfrmNotificationTemplate372"] || this.userData.menuAccessMap["NCfrmNotificationTemplate372"].accessType !== 'E';
+        } else if (this.moduleType == 'DM') {
+            this.readOnly = !this.userData.menuAccessMap["DMfrmNotificationTemplate651"] || this.userData.menuAccessMap["DMfrmNotificationTemplate651"].accessType !== 'E';
         } else if (this.moduleType == 'CH') {
             this.readOnly = !this.userData.menuAccessMap["CHfrmNotificationTemplate506"] || this.userData.menuAccessMap["CHfrmNotificationTemplate506"].accessType !== 'E';
         }
@@ -316,6 +318,14 @@ class NotificationTemplateFindFormController {
                 'Receiver Number',
                 'PO Number',
                 'Project',
+            ];
+        } else if (moduleType == 'DM') {
+            return [
+                'Record Link',
+                'DM Number',
+                'DM Type',
+                'DM Status',
+                'DM Title'
             ];
         }
         if (moduleType == 'CH') {
