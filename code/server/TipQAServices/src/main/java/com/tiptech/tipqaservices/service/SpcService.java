@@ -284,7 +284,7 @@ public class SpcService {
         }
         List<SpcSetupDTO> setups = spcSetupDAO.listSpcSetups(businessUnits, null);
         SpcSetupDTO setup = setups.get(0);
-        if (!isNull(criterion)) {
+        if (!isNull(criterion) && (criterion.getSpecMax() != null && criterion.getSpecMin() != null && criterion.getSpecMin().compareTo(criterion.getSpecMax()) <= 0)) {
             long critSn = criterion.getCritSn();
             spcDAO.registerNumResult(businessUnit, sessionSn, critSn, measure);
             List<SpcSession> allSessions = spcDAO.listSessions(businessUnits, null, criterion.getPartNumber(), criterion.getPartRevision(), criterion.getOperationCode(), 25);

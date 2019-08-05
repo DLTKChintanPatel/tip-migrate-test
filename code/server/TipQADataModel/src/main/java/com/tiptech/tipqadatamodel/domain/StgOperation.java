@@ -1,4 +1,4 @@
-// LINT_TAG 6A7803B4D66C0F2520A47200D5C72B9EA5EE36661E3018709055D312DF8EFAF6
+// LINT_TAG BE20D030A18CB2350A759804946EBDEE8668220578306D4B6082105D30FFBE48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class StgOperation extends StgBase {
     private long operationId;
-    private long organizationId;
+    private String organizationId;
     private String operationCode;
     private String departmentCode;
     private Date lastUpdateDate;
