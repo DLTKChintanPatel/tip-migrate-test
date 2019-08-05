@@ -1,4 +1,4 @@
-// LINT_TAG B303E16E65674778DC7E1E504E5BA20BA13ED157B0419EBC7A2BD49B9509B816
+// LINT_TAG ED0F6ED54BCA373B017292D00D63862F8ECA35A6304341B2EA0D0B5F6CB6548F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -209,7 +209,6 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "classCodeReset";
                 angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
-                this.enableDisableBasedOnPlanCode();
             }
         } else {
             this.oldClassification = this.critRecord.classification;
@@ -384,7 +383,6 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
-                this.enableDisableBasedOnPlanCode();
                 return;
             } else {
                 this.oldMethod = this.critRecord.planCode;
@@ -750,8 +748,8 @@ class RiDefaultCriteriaController extends ComponentController {
     resetMethod() {
         $log.info("resetMethod: ", this.oldMethod);
         this.critRecord.planCode = this.oldMethod;
-        this.critRecord.percentQty = null;
-        this.critRecord.aql = null;
+        // this.critRecord.percentQty = null;
+        // this.critRecord.aql = null;
         this.getAqlSampleListByPlanCode();
         if (this.critRecord.planCode != '1916') {
             this.enableDisableBasedOnPlanCode();
