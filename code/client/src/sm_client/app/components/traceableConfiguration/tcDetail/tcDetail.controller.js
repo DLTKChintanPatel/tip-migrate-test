@@ -1,4 +1,4 @@
-// LINT_TAG FE0D189F1AD04A5BBF408B6031054C91CAD7CC1D918571F9A20E1EBE27C9791F
+// LINT_TAG 72B634A8D76F2AB9010A4D6C28FA356FA3A17C22470B9752BAE0C250B45084FE
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -841,7 +841,10 @@ class TcDetailController extends TraceableConfigurationController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.llPartNumber,
+                                "value":     options.data.llPartNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
                                 }
