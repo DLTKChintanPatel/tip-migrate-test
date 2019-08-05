@@ -2414,6 +2414,7 @@ public class ShopFloorService {
         GtMaster toolRecord = updateToolUsageSN(recordToolUsageRequestDTO); // updateRelation GT_Master and GtPreventMaintenance
         if(toolRecord != null) {
             req.setToolNumDesc(toolRecord.getToolNumDesc());
+            req.setToolFamily(toolRecord.getToolFamily());
         }
         resp.setSfeToolUsageDTO(req);  //return new values to caller.
         return resp;
