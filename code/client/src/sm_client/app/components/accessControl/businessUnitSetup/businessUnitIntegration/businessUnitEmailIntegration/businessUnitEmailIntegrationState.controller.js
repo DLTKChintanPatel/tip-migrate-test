@@ -1,10 +1,10 @@
-// LINT_TAG 5C67CD1058DC51F2ED30D2D0A1C606AB9EBB6B3BDB4ADF553C54C42BE1F9D1D0
+// LINT_TAG 5915AD5FA163174ED1BE4AA191C037924CE47782EA2AFDCE3F95114200BDC5AA
 'use strict';
 import BusinessUnitEmailIntegrationController from './businessUnitEmailIntegration.controller';
 
 class BusinessUnitEmailIntegrationStateController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
-        super('businessUnitEmailIntegration', dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitEmailIntegrationDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
+        super('businessUnitEmailIntegration', dataService, businessUnitEmailIntegrationDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
     }
