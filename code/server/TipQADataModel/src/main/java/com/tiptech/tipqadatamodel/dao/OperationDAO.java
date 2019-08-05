@@ -1,4 +1,4 @@
-// LINT_TAG 3D8DD5D3333FF0C9B2F855BD64AF7EDA7801B8D71FC1307E5A173165C2036F0A
+// LINT_TAG 5A8ED4244E42473B1F391CB0B73356105CC2D240E74B30C231020C01238EA527
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -75,7 +75,9 @@ public class OperationDAO extends BaseDAO {
         //grab and add any extension parameters (or default the value) to GOperation
         if(gOp != null){
             GOperationExt ext = getOperationCodeExtension(gOp);
-            BeanUtils.copyProperties(ext, gOp, "GOperationPk");
+            if(ext != null) {
+                BeanUtils.copyProperties(ext, gOp, "GOperationPk");
+            }
             gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
         }
         return gOp;
