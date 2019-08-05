@@ -1,4 +1,4 @@
-// LINT_TAG 6A1E49C97F30E475449665DE92BDF2EF1F41F2B77725D13E3EE44A1B321D89DE
+// LINT_TAG 6E0115C80FE97177F9A273F645F42CE9B1D2D80CB422A9934707DD39A5DCE981
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2237,7 +2237,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     if (data.data.sfeToolUsage) {
                         this.shopToolsGridData = data.data.sfeToolUsage;
-                        this.domain.setSnSetup(data.data.snSetup);
+                        //this.domain.setSnSetup(data.data.snSetup);
                     } else {
                         this.shopToolsGridData = [];
                     }
