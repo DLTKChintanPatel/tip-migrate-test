@@ -1,4 +1,4 @@
-// LINT_TAG 8CF16F1A3BDCBD9B7F7B5D356ECA7438D4F583055D8D2CD829CE1F6FE6778998
+// LINT_TAG 44D3C712214DB1A32D89C741EEE88842C0F04F3BC17D5521CE6AD84D90A1630C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2390,6 +2390,11 @@ public class CommonCodeMaintController {
             if (req != null) {
                 response = commonCodeMaintService.gtProcessData(req);
             }
+        } catch (NullPointerException e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GtProcessResponseDTO();
+            response.setMessage("NULL_POINTER_EXCEPTION");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } catch (Throwable e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtProcessResponseDTO();
