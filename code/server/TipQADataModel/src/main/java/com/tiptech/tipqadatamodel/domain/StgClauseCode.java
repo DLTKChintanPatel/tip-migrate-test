@@ -1,14 +1,16 @@
-// LINT_TAG 9D7DB68E4001A513B3553AE641EBB5997E5799504FCA24A5313D76076467613D
+// LINT_TAG 809195C507722FA17C7496975028DD5CD628F19E44C5654E0FFCCF79147AE99F
 
 package com.tiptech.tipqadatamodel.domain;
 
 
 import java.sql.Blob;
+import java.sql.Clob;
 
 public class StgClauseCode extends StgMasterBase {
     private long clauseCodeId;
     private String clauseCode;
     private String clauseDesc;
+    private Clob clauseText;
     private String attachmentFileName;
     private Blob fileAttachment;
 
@@ -35,6 +37,14 @@ public class StgClauseCode extends StgMasterBase {
 
     public void setClauseDesc(String clauseDesc) {
       this.clauseDesc = clauseDesc;
+    }
+
+    public Clob getClauseText() {
+        return clauseText;
+    }
+
+    public void setClauseText(Clob clauseText) {
+        this.clauseText = clauseText;
     }
 
     public String getAttachmentFileName() {

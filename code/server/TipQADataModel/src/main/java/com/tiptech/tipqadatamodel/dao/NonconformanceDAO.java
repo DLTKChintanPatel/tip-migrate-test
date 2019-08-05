@@ -1,4 +1,4 @@
-// LINT_TAG B3FA45DA985E020A9F66497A227B2FFCA0E4AC1EA44D5D1F38034EC9D5B9AE65
+// LINT_TAG 74B2D942DBB18498AC01945AFAE65AF811649ABD2418D665ECD19860D3EA5A53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
@@ -1231,6 +1232,17 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncLetter", aLetter));
         cr.add(Restrictions.eq("lineNumber", lineNumber));
         cr.add(Restrictions.eq("ncTransactSn", anNcTransactSn));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        NcSerialCls record = (NcSerialCls)cr.uniqueResult();
+        return record;
+    }
+    
+    public NcSerialCls getNcSerialCls(long ncsn, String aLetter, String aBusinessUnit, long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialCls.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         NcSerialCls record = (NcSerialCls)cr.uniqueResult();
         return record;
@@ -2723,8 +2735,10 @@ public class NonconformanceDAO extends BaseDAO {
                 Nonconform nonconform = getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcLotQty(newCount);
+                if(nonconform.getNcQtyInsp() != null) {
                 newCount = nonconform.getNcQtyInsp().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcQtyInsp(newCount);
+                }
                 newCount = nonconform.getNcQtyNc().subtract(BigDecimal.valueOf(serialCnt));
                 nonconform.setNcQtyNc(newCount);
 
@@ -2800,9 +2814,7 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     public void insertNcSerialMasterCascading(long ncsn, String businessUnit, String loginId, List<NcSerialMaster> serialMasterList, List<String> selectedNcLetterLines) throws Exception {
-        Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
+        Session session = sessionFactory.getCurrentSession();
 
         try {
             BigDecimal transQty = BigDecimal.ZERO;
@@ -2855,11 +2867,7 @@ public class NonconformanceDAO extends BaseDAO {
                 }
             }
 
-            tx.commit();
-            session.close();
         } catch (Exception e) {
-            tx.rollback();
-            session.close();
             throw e;
         }
 
@@ -2978,12 +2986,21 @@ public class NonconformanceDAO extends BaseDAO {
                 + " WHERE G_CONTRACT.BUSINESS_UNIT = :businessUnit \n"
                 + " AND G_CONTRACT.USE_PROJ_MRB_APPR = 'T' \n"); 
         
-        sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append(" AND SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTRING( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
                 + " AND (SUBSTRING(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        } else {
+            sb.append(" AND SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") LIKE SUBSTR0( '" + project + "', 1, " + businessUnit.getSigNumOfPrjCh() + ") \n"
+                    + " AND (SUBSTR(G_CONTRACT.PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") ");
+        }
         if(!"A".equals(userBuInfo.getProjectAccess())){
             sb.append(" NOT ");
         }
+         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
         sb.append(" IN (SELECT SUBSTRING(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+         } else {
+             sb.append(" IN (SELECT SUBSTR(PROJECT, 1, " + businessUnit.getSigNumOfPrjCh() + ") FROM G_PROJECT_ID_REL WHERE LOGINID = :loginId AND BUSINESS_UNIT = :businessUnit)) \n");
+         }
         
 //        String projFilteredQuery = projectAccess.CreateProjectSQL("G_CONTRACT", userBuInfo.getProjectAccess(), loginId, businessUnit.getBusinessUnit(), businessUnit.getSigNumOfPrjCh(), "T");
 //        sb.append(projFilteredQuery);

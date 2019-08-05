@@ -1,4 +1,4 @@
-// LINT_TAG 32A34FBBEE1475046E233394E6CEB94FF381A16ABC4AE2CAB1D72AB3B1A0AB0E
+// LINT_TAG 8D3D16A30D648FC8E0B3C0A58F6516B58EC560A163283F584880A05BB6F1795A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -345,11 +345,12 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " WHERE loginid = :loginid \n" );
         sql.append( " AND business_unit = d.business_unit) \n" );
         sql.append( " AND deny_view_edit = 'T') \n" );
-        sql.append( " AND ( (d.dm_status <> 'VD')) \n" );
         if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
             sql.append( " AND (r.doc_superseded = 'F') \n" );
         } else {
-            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
+            if (!"T".equals(req.getIsForAttachmentBar())) {
+                sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
+            }
         }
 
 //        else {
@@ -365,11 +366,15 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " (SELECT dmsn \n" );
         sql.append( " FROM dm_document \n" );
         if ( "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) ) {
-            sql.append( " WHERE (dm_status <> 'OBS') \n" );
+            sql.append( " WHERE (dm_status NOT IN ('OBS', 'VD')) AND \n" );
         } else {
-            sql.append( " WHERE (t.alw_view_obs_doc <> 'P') \n" );
+            if (!"T".equals(req.getIsForAttachmentBar())) {
+                sql.append( " WHERE ((t.alw_view_obs_doc <> 'P') OR (dm_status NOT IN ('OBS', 'VD'))) AND \n" );
+            } else {
+                sql.append( " WHERE ");
+            }
         }
-        sql.append( " AND (business_unit = d.business_unit)) \n" );
+        sql.append( " (business_unit = d.business_unit)) \n" );
 
 //        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
 //            sql.append( " AND (r.doc_superseded = 'F') \n" );

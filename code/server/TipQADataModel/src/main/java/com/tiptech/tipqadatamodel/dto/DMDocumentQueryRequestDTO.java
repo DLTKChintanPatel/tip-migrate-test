@@ -1,3 +1,4 @@
+// LINT_TAG 7CD5FB8FDB7785BDFE4DE05F5FF414C606A96D25CC758DBC8B8FEED914CC46DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +46,7 @@ public class DMDocumentQueryRequestDTO {
     //show where used
     private String isParentDocument;
     private String isOwnedByParent;
+    private String isForAttachmentBar;
 
     public String getLoginId() {
         return loginId;
@@ -269,8 +271,14 @@ public class DMDocumentQueryRequestDTO {
     public void setIsOwnedByParent(String isOwnedByParent) {
         this.isOwnedByParent = isOwnedByParent;
     }
-    
-    
+
+    public String getIsForAttachmentBar() {
+        return isForAttachmentBar;
+    }
+
+    public void setIsForAttachmentBar(String isForAttachmentBar) {
+        this.isForAttachmentBar = isForAttachmentBar;
+    }
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

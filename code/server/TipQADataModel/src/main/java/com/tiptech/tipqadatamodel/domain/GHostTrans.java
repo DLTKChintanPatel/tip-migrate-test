@@ -1,4 +1,4 @@
-// LINT_TAG EC769D8F19C8504A2D45D0B05CF70BBE9D3567A3E4F631BB42199C0194C88332
+// LINT_TAG DBD116F57B4A7EF717987080028A373C34A98D70B8FF343A23484E1DC499870F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -68,6 +68,13 @@ public class GHostTrans extends DomainBase {
     private String locationDit;
     private String holdStatus;//Added in issue 31427.
     private Date dateModified;//Added in issue 31427.
+    private String mfgCageCode;
+    private String inspOrigin;
+    private String locationAcceptBin;
+    private String locationRejectBin;
+    private String locationMrbBin;
+    private String locationScrapBin;
+    private String locationDitBin;
     
     public GHostTrans() {
         super();
@@ -546,6 +553,62 @@ public class GHostTrans extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getMfgCageCode() {
+        return mfgCageCode;
+    }
+
+    public void setMfgCageCode(String mfgCageCode) {
+        this.mfgCageCode = mfgCageCode;
+    }
+
+    public String getInspOrigin() {
+        return inspOrigin;
+    }
+
+    public void setInspOrigin(String inspOrigin) {
+        this.inspOrigin = inspOrigin;
+    }
+
+    public String getLocationAcceptBin() {
+        return locationAcceptBin;
+    }
+
+    public void setLocationAcceptBin(String locationAcceptBin) {
+        this.locationAcceptBin = locationAcceptBin;
+    }
+
+    public String getLocationRejectBin() {
+        return locationRejectBin;
+    }
+
+    public void setLocationRejectBin(String locationRejectBin) {
+        this.locationRejectBin = locationRejectBin;
+    }
+
+    public String getLocationMrbBin() {
+        return locationMrbBin;
+    }
+
+    public void setLocationMrbBin(String locationMrbBin) {
+        this.locationMrbBin = locationMrbBin;
+    }
+
+    public String getLocationScrapBin() {
+        return locationScrapBin;
+    }
+
+    public void setLocationScrapBin(String locationScrapBin) {
+        this.locationScrapBin = locationScrapBin;
+    }
+
+    public String getLocationDitBin() {
+        return locationDitBin;
+    }
+
+    public void setLocationDitBin(String locationDitBin) {
+        this.locationDitBin = locationDitBin;
     }
 
 }

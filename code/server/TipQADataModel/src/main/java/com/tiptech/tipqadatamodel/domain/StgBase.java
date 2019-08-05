@@ -1,4 +1,4 @@
-// LINT_TAG 32CDA9AB29DC0C4A422D90B29BAC3A55C71A3A70D08374711C3E86B5926360BF
+// LINT_TAG E2D878BA1D18A07640B2D1F569DD602B1FEE7F2C621482BE898F6B60010DADFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,12 @@ public class StgBase extends DomainBase {
     
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
+    }
+
+    public void generateDefaultValues(AgentInfoDTO agentInfo) {
+        this.setTransType("A");
+        this.setrStatus("A");
+        this.setBusinessUnit(agentInfo.getBusinessUnit());
     }
     
     public String validate(String propName, String value, int length, boolean required, long logId, 

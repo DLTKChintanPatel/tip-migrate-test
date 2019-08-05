@@ -1,4 +1,4 @@
-// LINT_TAG 74C4995A363071D34E4DB9D54C75770750A4534C2E53918BC5C77ABA67DA7CF9
+// LINT_TAG F5A29F7C610D5E74E1CF82DD73287325F655FAA93D50181AFD0A3AFE6662B394
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -161,6 +161,29 @@ public class NotificationTemplateDAO extends BaseDAO {
         return response;
     }
 
+    public String getCcRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT A.TYPE_CODE FROM CH_TYPE_EXT A JOIN CH_TYPE B ")
+                .append(" ON A.CH_TYPE_PK = B.CH_TYPE_PK  ")
+                .append(" AND B.R_STATUS = 'A'  ")
+                .append(" AND A.BUSINESS_UNIT IN (:businessUnitList) ")
+                .append(" AND ( ")
+                .append(" NOTI_TEMPLT_WARN_USER = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_ESCALATION = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_REASSIGNED = :templateDescription ")
+                .append(" ) ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("templateDescription", template.getDescription());
+        List<Object> recordTypeList = query.list();
+        String response = null;
+        if(recordTypeList != null && !recordTypeList.isEmpty()) {
+            response = (String) recordTypeList.get(0);
+        }
+        return response;
+    }
+
     public boolean saveNotificationTemplate(GNotificationTemplate template) {
         boolean isSuccess = false;
         try {
@@ -254,6 +277,8 @@ public class NotificationTemplateDAO extends BaseDAO {
         insertNCDefaultEscalationTemplate(businessUnit);
         insertDefaultNotificationTemplate(businessUnit, "DM", "Notification", "'Document Management Default Notification DM Document &lt;DM_DOCUMENT.DMSN&gt; at Status &lt;DM Status&gt; in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; was assigned to &lt;DM_DOCUMENT.WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) on &lt;DM_DOCUMENT.DATE_MODIFIED&gt;.'");
         insertDefaultNotificationTemplate(businessUnit, "DM", "Escalation", "'Document &lt;DM_DOCUMENT.DMSN&gt; Title &lt;DM Title&gt; Owner &lt;DM_DOCUMENT.OWNER&gt; (&lt;DM_OWNER.FIRSTNAME_LASTNAME_EMAIL&gt;) in Business Unit &lt;DM_DOCUMENT.BUSINESS_UNIT&gt; is assigned to &lt;DM_DOCUMENT.DM_WHO_RESP&gt; (&lt;DM_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated.'");
+        insertCHDefaultNotificationTemplate(businessUnit);
+        insertCHDefaultEscalationTemplate(businessUnit);
     }
     
     public boolean insertNCDefaultNotificationTemplate(String businessUnit) {
@@ -278,6 +303,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         }
         return isSuccess;
     }
+
     public boolean insertNCDefaultEscalationTemplate(String businessUnit) {
         boolean isSuccess = false;
         try {
@@ -289,6 +315,52 @@ public class NotificationTemplateDAO extends BaseDAO {
                     + " 'TIPQA Alert',"
                     + " 'SMTP_USERNAME',"
                     + " 'Nonconformance &lt;NC Number&gt; Part Number &lt;Part Number&gt; Quantity &lt;NC_QTY_NC&gt; is assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) with action overdue and has been escalated. Last Action &lt;NONCONFORM.DATE_MODIFIED&gt; Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt;. NC Summary: &lt;NONCONFORM.NC_SUMMARY&gt;' "
+                    + " )");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            isSuccess = true;
+        } catch (Exception e){
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public boolean insertCHDefaultNotificationTemplate(String businessUnit) {
+        boolean isSuccess = false;
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
+                    + " VALUES ('Default CH Notification Template',"
+                    + " :businessUnit ,"
+                    + " 'CH',"
+                    + " 'TIPQA Alert',"
+                    + " 'SMTP_USERNAME',"
+                    + " 'Complaint Handling Default Notification CH Document &lt;Ch Number&gt; at Status &lt;Ch Status&gt; in Business Unit &lt;CH IDENTIFICATION BUSINESS UNIT&gt; was assigned to &lt;CH_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CH_IDENTIFICATION.DATE_MODIFIED&gt;.' "
+                    + " )");
+            Session session = sessionFactory.getCurrentSession();
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            isSuccess = true;
+        } catch (Exception e){
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public boolean insertCHDefaultEscalationTemplate(String businessUnit) {
+        boolean isSuccess = false;
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
+                    + " VALUES ('Default CH Escalation Template',"
+                    + " :businessUnit ,"
+                    + " 'CH',"
+                    + " 'TIPQA Alert',"
+                    + " 'SMTP_USERNAME',"
+                    + " 'CH Document &lt;CH_IDENTIFICATION.CANUMBER&gt; Customer &lt;CUSTOMER_NUMBER&gt; in Business Unit &lt;CH_IDENTIFICATION.BUSINESS_UNIT&gt; is assigned to &lt;CH_IDENTIFICATION.CH_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.' "
                     + " )");
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sql.toString());
@@ -324,4 +396,5 @@ public class NotificationTemplateDAO extends BaseDAO {
         }
         return isSuccess;
     }
+
 }

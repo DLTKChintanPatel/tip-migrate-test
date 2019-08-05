@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2019-07-23T06:53:46 -->
+<!-- 2019-08-05T08:40:34 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationScheduleObjreport" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="NoPages" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -28,6 +28,8 @@
 	<field name="gtStatusCode" class="java.lang.String"/>
 	<field name="statusCodeLogin" class="java.lang.String"/>
 	<field name="count" class="java.lang.Long"/>
+	<field name="statCodeLoginFullName" class="java.lang.String"/>
+	<field name="locationCode" class="java.lang.String"/>
 	<variable name="subCount" class="java.lang.Long" calculation="Sum">
 		<variableExpression><![CDATA[$F{count}]]></variableExpression>
 	</variable>
@@ -36,10 +38,10 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="19" splitType="Immediate">
+		<band height="33" splitType="Immediate">
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="FixRelativeToBottom" x="0" y="0" width="150" height="14" uuid="143de3f6-86ea-473c-bcaa-1555b23a4408"/>
-				<textElement textAlignment="Center">
+				<textElement textAlignment="Left">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
@@ -120,6 +122,20 @@
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{statusCodeLogin} == null ? " " : $F{statusCodeLogin}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="720" y="14" width="90" height="14" uuid="65c9a687-9cc4-46ff-a03d-a557171dfa3e"/>
+				<textElement textAlignment="Center">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{statCodeLoginFullName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="0" y="14" width="150" height="14" uuid="da6d3f8f-979f-4a9a-b202-5d02cfbec21d"/>
+				<textElement textAlignment="Center">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{locationCode}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

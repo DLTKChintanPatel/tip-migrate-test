@@ -1,4 +1,4 @@
-// LINT_TAG 81E75840FEAC1561ECAAE5CE57526952E0B216764468F441733DA8E668172E6
+// LINT_TAG 5506A03A4F30D7B1D65BBDAB6864202E43398DF0DF706BD1FF82C2D73FD2FB96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -74,7 +73,7 @@ public class SrReceiverDAO extends BaseDAO {
     }
         
     public void updateSaveSrReceiver(SrReceiver srReceiver, boolean isNew) throws Exception {
-        Transaction tx = null;
+        //Transaction tx = null;
         if(srReceiver.getSrReceiverId() == 0 && isNew) {
             ZNextId zNextIdSrReceiver = null;
             zNextIdSrReceiver = getNext("SR_RECEIVER", srReceiver.getBusinessUnit(), "SR_RECEIVER_ID");
@@ -82,21 +81,23 @@ public class SrReceiverDAO extends BaseDAO {
         }
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+           // tx = session.beginTransaction();
+            //tx.setTimeout(1000);
             if(isNew) {
                 session.save(srReceiver);
             } else {
                 session.update(srReceiver);
             }
-            tx.commit();
+            //tx.commit();
             session.close();
         } catch (Exception e) {
-            if(tx != null) {
-                tx.rollback();
-            }
-            session.close();
+            //if(tx != null) {
+              //  tx.rollback();
+            //}
+            //session.close();
             throw e;
+        }finally {
+            session.close();
         }
     }
 

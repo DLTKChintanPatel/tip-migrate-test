@@ -1,4 +1,4 @@
-// LINT_TAG 6158BB99B9971C353C9C03CBEBB31E5B7BAE5E1F62B476C3BB59933A0E58180
+// LINT_TAG BB01D2D79614031327586D16F2749EE05960C5E427EA7B93DA15E9BA07D2A2C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -41,6 +42,7 @@ import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
+import java.util.Iterator;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
@@ -81,6 +83,9 @@ public class ItemMasterService {
     
     @Autowired
     private SerialNumberRangeService serialNumberRangeService;
+
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
 
     final static Logger logger = LogManager.getLogger( ItemMasterService.class );
 
@@ -130,6 +135,14 @@ public class ItemMasterService {
     public GetItemMasterQueryResponseDTO getItemMasterQueryResult(GetItemMasterQueryRequestDTO request){
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetItemMasterQueryResponseDTO response = itemDAO.getItemMasterQueryResult(request, businessUnitList);
+        List<GetItemMasterQueryResponseObject> partNumberList = response.getItemMasterList();
+        for(Iterator<GetItemMasterQueryResponseObject> iterator = partNumberList.iterator(); iterator.hasNext(); ){
+            GetItemMasterQueryResponseObject item = iterator.next();
+            if( exportLicenseSvc.exportRestricted(item.getPartNumber(), "", Boolean.TRUE) ) {
+               iterator.remove(); 
+            }
+        }
+        response.setItemMasterList(partNumberList);
         return response;
     }
     

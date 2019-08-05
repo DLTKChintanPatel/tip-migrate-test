@@ -1,4 +1,4 @@
-// LINT_TAG 78558196F890C741DDE7CE9F014E1E20E17D88F49E5E8F7879DB1E8EC5307CF1
+// LINT_TAG 91B6BE0EE49AEE8D8830665BF29021DFCA55DDED627DE8418357E33404717B56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,9 @@ public class AgentOptions {
     @JsonProperty("TInterfaceAgentOptions.Data")
     //Create only a separate getter getInterfaceAgentOptionsData property (see below)
     public InterfaceAgentOptions interfaceAgentOptions;
+    
+    @JsonProperty("TEmailOptions.Data")
+    public TEmailOptions tEmailOptions;
 
     public AgentOptions() {
         
@@ -27,7 +30,6 @@ public class AgentOptions {
     public InterfaceAgentOptions getInterfaceAgentOptionsData() {
         return interfaceAgentOptions;
     }
-
 
     @Override
     public String toString() {

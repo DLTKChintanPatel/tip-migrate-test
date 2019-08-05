@@ -1,4 +1,4 @@
-// LINT_TAG 815188B0A017179D7DF9A9E24AAACE91014D3886C58202A931678DAB268D259B
+// LINT_TAG A3737A171C10F5AF8071166B0FA0E6235D5EED29FC314FC1AE6F2EABDD19462B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -374,7 +374,7 @@ public class AuditService {
         }else{
             amTypeRecord  = auditDAO.getAmType(mainRecord.getAuditType(), mainRecord.getAuditTypeRev(), businessUnits);
         }
-        
+        response.setAmType(amTypeRecord);
         if (amTypeRecord != null) {
             response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
             response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -1168,6 +1168,8 @@ public class AuditService {
            amRecord.setAttachmentGrp(request.getAttachmentGrp());
         }
         
+        amRecord.setAuditPerformedBy(request.getAuditPerformedBy());
+        amRecord.setPassFail(request.getPassFailCode());
         amRecord.setRevision(amRecord.getRevision() + 1);        
         amRecord.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentDBDate();
@@ -1253,7 +1255,7 @@ public class AuditService {
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                                   null, amRecord.getAmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", "");
+                                  false,"", "", "", null, null, null);
             
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
@@ -2209,6 +2211,7 @@ public class AuditService {
             isNew = true;
             rec.setBusinessUnit(userInfo.getBusinessUnit());
             rec.setrStatus("A");
+            rec.setObjCommentMtsn(0L);
         }
 
         if(req.isCommentChanged()) {

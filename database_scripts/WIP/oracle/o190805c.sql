@@ -1,0 +1,2 @@
+-- Change datatype of ORGANIZATION_ID from number to nvarchar
+ALTER STG_OPERATION MODIFY ORGANIZATION_ID VARCHAR2(10 char);

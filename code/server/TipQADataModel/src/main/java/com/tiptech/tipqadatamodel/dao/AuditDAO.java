@@ -1,4 +1,4 @@
-// LINT_TAG A88E0ED2BFE6D36F6556273F178D8A1D5700A1C7A26A827B0500D0A5CC228F9
+// LINT_TAG 62B87BDD5844DC7E983887C6543526CE316F72D0018F995028EADD6D11C536FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1962,7 +1962,7 @@ public class AuditDAO extends BaseDAO{
             AmObjComments temp = new AmObjComments();
             temp.setUniquesn(((Number)item[0]).longValue());
             temp.setShortDesc((String)item[1]);
-            temp.setObjCommentMtsn(((Number)item[2]).longValue());
+            temp.setObjCommentMtsn(item[2] != null ? ((Number)item[2]).longValue() : 0L);
             temp.setWhoModified((String)item[3]);
             temp.setDateModified((Date)item[4]);
             temp.setBusinessUnit((String)item[5]);
@@ -2155,8 +2155,8 @@ public class AuditDAO extends BaseDAO{
         
         StringBuilder sql = new StringBuilder(512);
         sql.append("Select DISTINCT am.amsn, am.AUDIT_TYPE, am.SUPPLIER \n");
-        sql.append(" from AM_RECORD as am \n");
-        sql.append(" LEFT JOIN CORRECT as ca on am.amsn = ca.MOD_LINK_SN and am.BUSINESS_UNIT = ca.BUSINESS_UNIT \n");
+        sql.append(" from AM_RECORD am \n");
+        sql.append(" LEFT JOIN CORRECT ca on am.amsn = ca.MOD_LINK_SN and am.BUSINESS_UNIT = ca.BUSINESS_UNIT \n");
         sql.append(" Where am.BUSINESS_UNIT in :businessUnitList \n");
         sql.append(" and ca.MOD_LINK_FROM = 'AM' \n");
         sql.append(" and am.AUDIT_TYPE in :auditType \n");
@@ -2273,10 +2273,10 @@ public class AuditDAO extends BaseDAO{
         }
         
         if(!StringHelper.isNullorEmpty(req.getDateTo())){
-            sql.append(" and am.DATE_STARTED < '" + req.getDateTo() + "' \n");
+            sql.append(" and am.DATE_STARTED < :dateTo \n");
         }
         if(!StringHelper.isNullorEmpty(req.getDateFrom())){
-            sql.append(" and am.DATE_STARTED > '" + req.getDateFrom() + "' \n");
+            sql.append(" and am.DATE_STARTED > :dateFrom \n");
         }
          
          Session session = sessionFactory.getCurrentSession();
@@ -2326,7 +2326,12 @@ public class AuditDAO extends BaseDAO{
          query.setParameterList("businessUnitList", businessUnitList);
          query.setParameterList("auditType", req.getAuditType());
          
-        
+        if(req.getToDate() != null){
+            query.setParameter("dateTo", req.getToDate());
+        }
+        if(req.getFromDate() != null){
+            query.setParameter("dateFrom", req.getFromDate());
+        } 
 
         List<Object[]> queryResponse = query.list();
         List<AmToCaRelationDTO> response = new ArrayList();
@@ -2388,9 +2393,13 @@ public class AuditDAO extends BaseDAO{
         
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
-                
-        sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n" +
-                " from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
+            
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" AND ( SUBSTR(am_record.Project,1,25)  not in (select  SUBSTR(PROJECT,1,25) \n"); 
+        } else {
+            sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n");
+        } 
+        sql.append(" from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
                 " AND (BUSINESS_UNIT in :businessUnitList))) \n" +
                 " AND (AM_RECORD.DATE_COMPLETED is not null) \n" +
                 " AND (AM_PF_CODES.PF_CODE_STATUS = 'P'  or \n" +
@@ -2443,7 +2452,12 @@ public class AuditDAO extends BaseDAO{
         if(amsn != 0){
             query.setParameter("amsn", amsn);
         }  
-        
+        if(req.getToDate() != null){
+            query.setParameter("dateTo", req.getToDate());
+        }
+        if(req.getFromDate() != null){
+            query.setParameter("dateFrom", req.getFromDate());
+        }
         List<Object[]> queryResponse = query.list();
         List<AmCompletionReportDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
@@ -2492,9 +2506,12 @@ public class AuditDAO extends BaseDAO{
                 
         //add in query parameters     
         sql.append(setAmCompletionQuery(req));
-                
-        sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n" +
-                " from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" AND ( SUBSTR(am_record.Project,1,25)  not in (select  SUBSTR(PROJECT,1,25) \n"); 
+        } else {
+            sql.append(" AND ( SUBSTRING(am_record.Project,1,25)  not in (select  SUBSTRING(PROJECT,1,25) \n");
+        }        
+        sql.append(" from G_PROJECT_ID_REL WHERE  ( LOGINID = :loginId ) \n" +
                 " AND (BUSINESS_UNIT in :businessUnitList))) \n" +
                 " AND (AM_RECORD.DATE_COMPLETED is not null) \n" +
                 " AND (AM_PF_CODES.PF_CODE_STATUS = 'P'  or \n" +
@@ -2533,7 +2550,7 @@ public class AuditDAO extends BaseDAO{
                 sql.append(" AND AM_RECORD.INSP_BY IS NULL \n"); 
             }
         }
-           
+              
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         
@@ -2543,7 +2560,12 @@ public class AuditDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(group)){
             query.setParameter("group", group);   
         } 
-        
+        if(req.getToDate() != null){
+            query.setParameter("dateTo", req.getToDate());
+        }
+        if(req.getFromDate() != null){
+            query.setParameter("dateFrom", req.getFromDate());
+        }  
         List<Object[]> queryResponse = query.list();
         List<Long> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
@@ -2620,7 +2642,12 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
-        
+        if(req.getToDate() != null){
+            query.setParameter("dateTo", req.getToDate());
+        }
+        if(req.getFromDate() != null){
+            query.setParameter("dateFrom", req.getFromDate());
+        }
         List<Object[]> queryResponse = query.list();
         List<AuditCompletionDetailGroupsDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
@@ -2731,11 +2758,11 @@ public class AuditDAO extends BaseDAO{
            }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDateTo())){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE < '" + req.getDateTo() + "' \n");
+        if(req.getToDate() != null){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE < :dateTo \n");
         }
-        if(!StringHelper.isNullorEmpty(req.getDateFrom())){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE > '" + req.getDateFrom() + "' \n");
+        if(req.getFromDate() != null){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
         
         return sql.toString();
@@ -2866,11 +2893,12 @@ public class AuditDAO extends BaseDAO{
            }
         }
         
-        if(!StringHelper.isNullorEmpty(req.getDateTo())){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE < '" + req.getDateTo() + "' \n");
+        if(req.getToDate() != null){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE < :dateTo \n");
         }
-        if(!StringHelper.isNullorEmpty(req.getDateFrom())){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE > '" + req.getDateFrom() + "' \n");
+        
+        if(req.getFromDate() != null){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
         
         if(req.getGroupBy().equals("A")){
@@ -2890,7 +2918,12 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
         query.setParameterList("auditStatus", req.getAuditStatus());
-                
+        if(req.getToDate() != null){
+            query.setParameter("dateTo", req.getToDate());
+        }
+        if(req.getFromDate() != null){
+            query.setParameter("dateFrom", req.getFromDate());
+        }        
         List<Object[]> queryResponse = query.list();
         List<auditScheduleDataDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {
@@ -2935,11 +2968,16 @@ public class AuditDAO extends BaseDAO{
                 " and AM_RECORD.AUDIT_STATUS IN :auditStatus \n" +
                 " and ( (AM_RECORD.R_STATUS = 'A')) \n" +
                 " AND (AM_RECORD.BUSINESS_UNIT IN :businessUnitList) \n" +
-                " AND  AM_RECORD.AUDIT_TYPE IN :auditType \n" +
-                " AND ( SUBSTRING(AM_RECORD.PROJECT,1,25)  not in (select  SUBSTRING(PROJECT,1,25)  from \n" +
-                " G_PROJECT_ID_REL WHERE  (LOGINID = :loginId) \n" +
-                " AND (BUSINESS_UNIT IN :businessUnitList)) ) \n");
+                " AND  AM_RECORD.AUDIT_TYPE IN :auditType \n" );
+                
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" AND ( SUBSTR(AM_RECORD.PROJECT,1,25)  not in (select  SUBSTR(PROJECT,1,25) from \n"); 
+        } else {
+            sql.append(" AND ( SUBSTRING(AM_RECORD.PROJECT,1,25)  not in (select  SUBSTRING(PROJECT,1,25) from \n");
+        }
         
+        sql.append(" G_PROJECT_ID_REL WHERE  (LOGINID = :loginId) \n" +
+                " AND (BUSINESS_UNIT IN :businessUnitList)) ) \n");
         if(req.getAmSn() != null){
             sql.append("and AM_RECORD.AMSN = " + req.getAmSn() + " \n");
         }
@@ -3033,12 +3071,11 @@ public class AuditDAO extends BaseDAO{
                sql.append("and AM_AUDIT_TO_PN.CA_PN = '" + req.getPartNumber() + "' \n");
            }
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getDateTo())){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE < '" + req.getDateTo() + "' \n");
+        if(req.getToDate() != null){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE < :dateTo \n");
         }
-        if(!StringHelper.isNullorEmpty(req.getDateFrom())){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE > '" + req.getDateFrom() + "' \n");
+        if(req.getFromDate() != null){
+            sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
         }
         
         if(req.getGroupBy().equals("A")){
@@ -3058,7 +3095,12 @@ public class AuditDAO extends BaseDAO{
         query.setParameterList("auditType", req.getAuditType());
         query.setParameter("loginId", loginId);
         query.setParameterList("auditStatus", req.getAuditStatus());
-                
+        if(req.getToDate() != null){
+            query.setParameter("dateTo", req.getToDate());
+        }
+        if(req.getFromDate() != null){
+            query.setParameter("dateFrom", req.getFromDate());
+        }          
         List<Object[]> queryResponse = query.list();
         List<auditScheduleCalendarDataDTO> response = new ArrayList<>();
         for (Object item[] : queryResponse) {

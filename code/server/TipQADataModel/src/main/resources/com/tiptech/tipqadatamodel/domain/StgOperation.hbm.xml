@@ -20,23 +20,23 @@
             <column name="TRANS_TYPE" length="1" not-null="true"/>
         </property>
         
-        <property name="organizationId" type="long">
-            <column name="ORGANIZATION_ID" precision="10" scale="0" not-null="true"/>
+        <property name="organizationId" type="string">
+            <column name="ORGANIZATION_ID" length="10" not-null="true"/>
         </property>
         <property name="operationCode" type="string">
             <column name="OPERATION_CODE" length="4" not-null="true"/>
         </property>
         <property name="operationDesc" type="string">
-            <column name="OPERATION_DESC" length="240" not-null="true"/>
+            <column name="OPERATION_DESC" length="240"/>
         </property>
         <property name="departmentCode" type="string">
-            <column name="DEPARTMENT_CODE" length="10" not-null="true"/>
+            <column name="DEPARTMENT_CODE" length="10"/>
         </property>
         <property name="departmentId" type="long">
-            <column name="DEPARTMENT_ID" precision="10" scale="0" not-null="true"/>
+            <column name="DEPARTMENT_ID" precision="10" scale="0"/>
         </property>
         <property name="standardOperationId" type="long">
-            <column name="STANDARD_OPERATION_ID" precision="10" scale="0" not-null="true"/>
+            <column name="STANDARD_OPERATION_ID" precision="10" scale="0"/>
         </property>
         
         <property name="lastUpdateDate" type="timestamp">

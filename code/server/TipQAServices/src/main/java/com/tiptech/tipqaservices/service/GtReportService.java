@@ -1,4 +1,4 @@
-// LINT_TAG 9EB7C4B8B6BFB4039703B562F6FEF09A7C1BF2BD307638A2ED0E4B524CC6E13F
+// LINT_TAG 6638F83F2CBEC75952BCAE3B873810A6AE00788A39962F42969365E7F135ED9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -180,7 +180,7 @@ public class GtReportService {
         parameters.put("calibrationDate", gtsnRecord.getCompleteDate());
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
         parameters.put("certNumber", gtsnRecord.getGtsn());
-        parameters.put("gType", gtsnRecord.getgType());
+        parameters.put("gType", gtsnRecord.getCategory());
         parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
         parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
         parameters.put("temperature", gtsnRecord.getTempature());

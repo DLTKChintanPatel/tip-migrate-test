@@ -1,4 +1,4 @@
-// LINT_TAG EB15E465D32D8FBC1B86F6549DF4E82E461ABCCB8D9BA80871DA72D165CA786F
+// LINT_TAG 2419FF1DC1FCF13C60FD23FB9B51EA58343187E963011BFEF06931DB9B32E3B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,7 +65,7 @@ public class GCauseCodesDAO {
             cr.add(Subqueries.propertyIn("causeCode", detachedCr));
         }
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("ncTrace","T"));
+//        cr.add(Restrictions.eq("ncTrace","T")); Issue # 37119
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.addOrder(Order.asc("causeCode"));
         List<GCauseCodes> causeCodesForNc = cr.list();   
