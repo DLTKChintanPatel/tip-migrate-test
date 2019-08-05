@@ -1,4 +1,4 @@
-// LINT_TAG EF05356B0CB3CE00861348A26BFD2E24122D75D1F0F2505EC7FEA6B9A6F8FE5A
+// LINT_TAG 74C4995A363071D34E4DB9D54C75770750A4534C2E53918BC5C77ABA67DA7CF9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -112,6 +112,28 @@ public class NotificationTemplateDAO extends BaseDAO {
             return null;
         }
         return response.get(0);
+    }
+
+    public String getDmRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT DM_TYPE_CODE FROM DM_TYPE_EXT ")
+                .append(" WHERE ")
+                .append(" BUSINESS_UNIT IN (:businessUnitList) ")
+                .append(" AND ( ")
+                .append(" NOTI_TEMPLT_WARN_USER = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_ESCALATION = :templateDescription ")
+                .append(" OR NOTI_TEMPLT_REASSIGNED = :templateDescription ")
+                .append(" ) ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("templateDescription", template.getDescription());
+        List<Object> recordTypeList = query.list();
+        String response = null;
+        if(recordTypeList != null && !recordTypeList.isEmpty()) {
+            response = (String) recordTypeList.get(0);
+        }
+        return response;
     }
     
     public String getNcRecordTypeRelatedToTemplate(GNotificationTemplate template, List<String> businessUnitList) {
