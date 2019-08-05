@@ -27,7 +27,7 @@
             <column name="OPERATION_CODE" length="4" not-null="true"/>
         </property>
         <property name="operationDesc" type="string">
-            <column name="OPERATION_DESC" length="240" not-null="true"/>
+            <column name="OPERATION_DESC" length="240"/>
         </property>
         <property name="departmentCode" type="string">
             <column name="DEPARTMENT_CODE" length="10"/>

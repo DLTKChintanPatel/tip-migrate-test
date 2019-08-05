@@ -1,4 +1,4 @@
-// LINT_TAG E10D15DFC2CC568EC887BBFC9FD196B15C80643A32BCF4ED8BFDC5E6EBB77637
+// LINT_TAG A4839D43ED325481A14BCA65AC7AA006C8393BA748998ED81AC0CA2B256662C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,8 +77,9 @@ public class StgOperationDAO {
     public Boolean saveOperation(StgOperation stgOperation, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
 //        Transaction tx = null;
-        Session session = sessionFactory.openSession();
+        Session session = null;
         try {
+            session = sessionFactory.getCurrentSession();
             validateOperation(stgOperation, logId, agentInfo);
             if (stgOperation.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
 //                tx = session.beginTransaction();
@@ -104,10 +105,10 @@ public class StgOperationDAO {
 //            if (tx != null) {
 //                tx.rollback();
 //            }
-            session.close();
+//            session.close();
             throw e;
         } finally {
-            session.close();
+//            session.close();
         }
         return response;
     }
@@ -117,7 +118,7 @@ public class StgOperationDAO {
         stgOperation.setrStatus(stgOperation.validate("R_STATUS", stgOperation.getrStatus(), 1, true, logId, agentInfo, agentLog));
         stgOperation.setTransType(stgOperation.validate("TRANS_TYPE", stgOperation.getTransType(), 1, true, logId, agentInfo, agentLog));
         stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog));
-        stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, true, logId, agentInfo, agentLog));
+        stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, false, logId, agentInfo, agentLog));
         stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, false, logId, agentInfo, agentLog));
     }
 }
