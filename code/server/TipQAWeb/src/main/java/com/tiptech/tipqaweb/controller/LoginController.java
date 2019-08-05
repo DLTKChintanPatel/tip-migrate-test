@@ -1,9 +1,7 @@
-// LINT_TAG E496A00C3E6127670C442A9729FD582A570D4E260A83DF41E02CF138E190E994
+// LINT_TAG ABDEA71B08DAEC57347922D59CD05192654765FE3A2B6010EEFD1F104834756
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
-import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
-import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -39,11 +37,9 @@ import com.tiptech.tipqaservices.dto.ValidatePasswordResponseDTO;
 import com.tiptech.tipqaweb.security.TipUser;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.InetAddress;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
@@ -75,9 +71,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class LoginController {
 
     final static Logger logger = LogManager.getLogger(LoginController.class);
-
-    @Autowired
-    private LoggedInUsersDAO loggedInUsersDAO;
 
     @Autowired
     private ServletContext context;
@@ -262,18 +255,6 @@ public class LoginController {
             SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
-        }
-
-        if (response.getMessageType() != EnumTypes.MESSAGE_TYPE.ERROR) {
-            GLoggedInUsers userDetails = new GLoggedInUsers();
-            userDetails.setLoginid(userLoginRequestDTO.getLoginId());
-            userDetails.setBusinessUnit(response.getBusinessUnit());
-            userDetails.setMachine(InetAddress.getLocalHost().getHostName());
-            userDetails.setrStatus("A");
-            Date date = new Date();
-            userDetails.setConnectTime(date);
-            userDetails.setLastActive(date);
-            loggedInUsersDAO.saveOrUpdateLoggedInUsers(userDetails);
         }
         logger.info("response: "+ response);
         return response;

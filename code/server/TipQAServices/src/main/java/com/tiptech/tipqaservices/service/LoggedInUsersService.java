@@ -1,12 +1,14 @@
-// LINT_TAG 7084E4D15FC384641FE61AFAB8F9AAEFE6E7A03B727613CCC9CB9ED83DB8800C
+// LINT_TAG 9F074FD0E7FE0312B5577F6A7B984254C344F76A999DCFAC8BBA4BB51A4E5D82
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
+import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import java.util.List;
 
@@ -24,5 +26,19 @@ public class LoggedInUsersService {
 
     public boolean deleteLoggedInUsers(LoggedInUsersRequestDTO request) throws Throwable {
         return loggedInUsersDAO.deleteLoggedInUsers(request.getLoginId(), request.getBusinessUnit());
+    }
+
+    public void saveOrUpdateLoggedInUsers(LoggedInUsersRequestDTO request) throws Throwable {
+        try {
+            GLoggedInUsers userDetails = new GLoggedInUsers();
+            String sessionId = RequestContextHolder.currentRequestAttributes().getSessionId();
+            userDetails.setLoginid(request.getLoginId());
+            userDetails.setBusinessUnit(request.getBusinessUnit());
+            userDetails.setSessionId(sessionId);
+            boolean isLoginApi = request.getApi().toLowerCase().contains("login");
+            loggedInUsersDAO.saveOrUpdateLoggedInUsers(userDetails, isLoginApi);
+        } catch (Throwable e) {
+            throw e;
+        }
     }
 }

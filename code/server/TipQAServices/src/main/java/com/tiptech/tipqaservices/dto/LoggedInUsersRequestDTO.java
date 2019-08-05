@@ -1,9 +1,18 @@
-// LINT_TAG A19F0870E52D46FCCE98FE1369E4D3D7592F55BB3C386526F63FA74F9105483E
+// LINT_TAG B8573D3F6B4B2DB68B6D89437EF4CAA0054C70E1528B51FD836877B8CBF559A9
 package com.tiptech.tipqaservices.dto;
 
 public class LoggedInUsersRequestDTO {
     private String loginId;
     private String businessUnit;
+    private String api;
+
+    public String getApi() {
+        return api;
+    }
+
+    public void setApi(String api) {
+        this.api = api;
+    }
 
     public LoggedInUsersRequestDTO() {
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 83FFD523DCFC1141E6AEB9985158090D3411428B8343DC4FD3FD778CA89CD72B
+// LINT_TAG 2A96A87749F601B2E6AEC413D0A4077852EDEDD8A8F800EDADC185F7D6EA62B8
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -38,6 +38,19 @@ public class LoggedInUsersController {
     public void deleteLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
         try {
             loggedInUsersService.deleteLoggedInUsers(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+        }
+    }
+
+    @RequestMapping(value = "/saveOrUpdateLoggedInUsers", method = RequestMethod.PUT)
+    public void saveOrUpdateLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
+        try {
+            if (request.getApi().toLowerCase().contains("logout")) {
+                loggedInUsersService.deleteLoggedInUsers(request);
+            } else {
+                loggedInUsersService.saveOrUpdateLoggedInUsers(request);
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
         }
