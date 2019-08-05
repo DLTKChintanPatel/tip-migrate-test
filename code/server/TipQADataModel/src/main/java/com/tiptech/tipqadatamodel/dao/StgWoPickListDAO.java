@@ -1,4 +1,4 @@
-// LINT_TAG 23A2E79076C4A6C0402132CD1C53015F182C476A7F58E60FDB1959B49A811747
+// LINT_TAG 1063A8E5446CF5C9F4E5C8C41073553F6E25052967A3AE892B4A723E9E6DFC69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,6 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,14 +59,14 @@ public class StgWoPickListDAO {
     
     public Boolean saveWoPickList(StgWoPickList stgWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
-        
-        Session session = sessionFactory.openSession();
+//        Transaction tx = null;
+        Session session = null;
         try {
+            session = sessionFactory.getCurrentSession();
             validateWoPickList(stgWoPickList, logId, agentInfo, logs);
             if (stgWoPickList.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+//                tx = session.beginTransaction();
+//                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgWoPickList);
@@ -76,7 +75,7 @@ public class StgWoPickListDAO {
                     session.update(stgWoPickList);
                 }
 
-                tx.commit();
+//                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order: " + stgWoPickList.getWorkOrder(), logs);
             }
@@ -86,13 +85,12 @@ public class StgWoPickListDAO {
             stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Saved work order: " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
         } finally {
-            session.close();
+//            session.close();
         }
         
         return response;
@@ -168,6 +166,28 @@ public class StgWoPickListDAO {
         }
         return gWoPickList;
     }
+
+    public GWorkOrdersPickList getGWoPickListWithMaxSeqNo(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        cr.addOrder(Order.desc("picklistSeqNo"));
+        cr.setMaxResults(1);
+
+        GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        if (Objects.isNull(gWoPickList)) {
+            gWoPickList = new GWorkOrdersPickList();
+            gWoPickList.setWorkOrder(workOrder);
+            gWoPickList.setBusinessUnit(businessUnit);
+            //defaults for new record
+            gWoPickList.setRStatus("A");
+        }
+        return gWoPickList;
+    }
     
     public Object[] getSerializedHeatCode(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -215,13 +235,14 @@ public class StgWoPickListDAO {
     
     public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
+//        Transaction tx = null;
         
-        Session session = sessionFactory.openSession();
+        Session session = null;
         try {
+            session = sessionFactory.getCurrentSession();
 //            validateWoPickList(stgWoPickList, logId, agentInfo);
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
 
             if (isNewRecord) {
                 session.save(gWoPickList);
@@ -230,7 +251,7 @@ public class StgWoPickListDAO {
                 session.update(gWoPickList);
             }
 
-            tx.commit();
+//            tx.commit();
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                     "Saved work order: " + gWoPickList.getWorkOrder()));
             
@@ -240,13 +261,12 @@ public class StgWoPickListDAO {
 //            stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage()));
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
         } finally {
-            session.close();
+//            session.close();
         }
         
         return response;

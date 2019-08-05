@@ -1,4 +1,4 @@
-// LINT_TAG BD7F749E9C56FEA7418AF836EE2722826615657766FB5261038AA241D414BD4C
+// LINT_TAG EDD25525F0611B401C75B91993DCB79E516E5CAC5F7A90552610121FE5C6119D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1736,6 +1736,25 @@ public class InterfaceToTipQaDAO {
                         } else if (createConfig) {
                             // WIP
                         }
+                    } else if ("A".equals(stgWoPickList.getrStatus()) &&
+                            EnumTypes.MRP_TYPE.DELTEK.getValue().equals(stgWoPickList.getHostMrpType())) {
+                        gWoPickList = stgWoPickListDAO.getGWoPickListWithMaxSeqNo(stgWoPickList.getWorkOrder(), businessUnit);
+                        newRecord = !(gWoPickList.getGWorkOrdersPickListPk() > 0);
+
+                        String[] ignoreProperties = {"picklistSeqNo"};
+                        String[] nullProperties = getNullPropertyNames(stgWoPickList);
+                        propertiesToSkip = Stream.concat(Arrays.stream(nullProperties), Arrays.stream(ignoreProperties)).toArray(String[]::new);
+                        copyProperties(stgWoPickList, gWoPickList, propertiesToSkip);
+
+                        if(newRecord) {
+                            gWoPickList.setPicklistSeqNo(BigDecimal.valueOf(stgWoPickList.getPicklistSeqNo()));
+                        } else {
+                            gWoPickList.setPicklistSeqNo(gWoPickList.getPicklistSeqNo().add(BigDecimal.ONE));
+                        }
+
+                        saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                        stgWoPickList.setrStatus(saveResult? "C" : "E");
+                        stgWoPickListDAO.saveWoPickList(stgWoPickList, false, logId, agentInfo, logs);
                     }
                 }
                 response = true;
@@ -3128,6 +3147,9 @@ public class InterfaceToTipQaDAO {
 
 
                     copyProperties(stgOperation, gOperation, propertiesToSkip);
+
+                    gOperation.setHostMrpType(agentInfo.getMrpType());
+                    gOperation.setHostLastImportDate(dateUtils.getDateTime());
 
                         Boolean saveResult = true;
                         try {
