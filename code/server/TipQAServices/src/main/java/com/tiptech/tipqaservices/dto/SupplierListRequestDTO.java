@@ -1,3 +1,4 @@
+// LINT_TAG 55F6A5F658C0F24B851A664D15034C64FC2C860E490F88EC04FE9B8FD8584160
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,9 +51,8 @@ public class SupplierListRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null || this.getSiteCode() == null) {
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null) {
             String message = "Supplier List request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
-                    + ":\nSite Code : " + getSiteCode()
                     + ":\nSupplier Number : " + getSupplierNumber();
             throw new IllegalArgumentException(message);
         } 

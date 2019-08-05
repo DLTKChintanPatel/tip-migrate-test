@@ -1,4 +1,4 @@
-// LINT_TAG 127093D4A76D28E09D0C04AEA6B89D49F24517648F6BF727EB092C759EA91623
+// LINT_TAG 88ABFDEBB828CDF47754F56996B160D04BE7DD84BD97BDF55EE0AD917D623445
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -658,8 +658,17 @@ public class SupplierMasterService {
     }
 
     public SubtierSupplierListResponseDTO getSupplierSubtiersList ( SupplierListRequestDTO req ) {
-
-        SubtierSupplierListResponseDTO response = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit() );
+        SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+        if(businessUnit.getActivateSupplierBySiteCode().equals("F")) {
+            req.setSiteCode("N/A");
+        }
+        
+        if(!isNullorEmpty(req.getSiteCode())) {
+            response = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit());
+        } else {
+            response.setSubtiers(new ArrayList());
+        }
 
         return response;
     }
