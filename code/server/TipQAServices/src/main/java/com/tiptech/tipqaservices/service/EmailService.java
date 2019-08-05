@@ -1,4 +1,4 @@
-// LINT_TAG 4F7870EF3E27A71380A7E78D329AE1B40ED4792B4992EBB481935E3C2CCE2778
+// LINT_TAG 9A6FCB81F4DE547203561122CB2DB9113CB622E4FFEBC1F96067B9DFDEC68AA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,7 +67,7 @@ public class EmailService {
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
                                   String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
                                   Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
-                                  boolean canActivateReleaseNotification, String emailFor, String taskPlan, String taskPlanDesc) throws Exception {
+                                  boolean canActivateReleaseNotification, String emailFor, String taskPlan, String taskPlanDesc, String docSummary, String previousStatus ,String notificationType) throws Exception {
 
         String messageText = "";
         boolean canSendPrimaryEmail = false;
@@ -231,8 +231,51 @@ public class EmailService {
             }
         }
         
-        for(String recipient : extraRecipients) {
-            writeEmailRecord(session, recipient, "U", module, messageText, recipient, "", businessUnit, "", docSn, mtsn, true, "", null, false, null, null);
+        if(!extraRecipients.isEmpty()) {
+            String subscriptionMessage = this.generateSubscriptionEmailText(module, docSn, docSummary, previousStatus, status, loginId, whoByFormattedName, whoByEmail, whoResp, whoRespFormattedName, whoRespEmail, businessUnit, memoText, notificationType);
+            for(String recipient : extraRecipients) {
+                if(!StringHelper.isNullorEmpty(subscriptionMessage)) {
+                    writeEmailRecord(session, recipient, "U", module, subscriptionMessage, recipient, "", businessUnit, "", docSn, mtsn, true, "", null, false, null, null);
+                }
+            } 
+        }
+    }
+    
+    public String generateSubscriptionEmailText(String moduleName, long documentNumber, String summary, 
+                    String prevStatus, String newStatus, 
+                    String actionBy, String actionByFullName, String actionByEmail, 
+                    String whoRespBy, String whoRespByFullName, String whoRespByEmail, 
+                    String businessUnit, String memoText, String notificationType) throws Exception {
+        if(!StringHelper.isNullorEmpty(notificationType)) {
+            String emailText = moduleName+" document" + " " + documentNumber;
+            if (!StringHelper.isNullorEmpty(summary)) {
+                emailText = emailText + " - "+summary +";";
+            }
+
+            emailText = emailText + " Business Unit: "+businessUnit+"; ";
+            if("PROCESS".equals(notificationType)) {
+                emailText = emailText + "was Processed from status " +prevStatus+ " to " + newStatus;
+            }
+            if("REVERSE".equals(notificationType)) {
+                emailText = emailText + "was Reversed from status " +prevStatus+ " to " + newStatus;
+            }
+            if("REASSIGN".equals(notificationType)) {
+                emailText = emailText + "was Reassigned to user "+whoRespBy+"  ("+whoRespByFullName+" – "+whoRespByEmail+") ";
+            }
+            emailText = emailText +" by user "+actionBy+"  ("+actionByFullName+" – "+actionByEmail+") "
+                    + "on "+dateUtils.getCurrentDBDate().toString();
+            
+            if("REVERSE".equals(notificationType) || "REASSIGN".equals(notificationType)) {
+                if ((StringHelper.isNullorEmpty(memoText))) {
+                    emailText = emailText + " without comment.";
+                } else {
+                    emailText = emailText + " with the following comments: " + memoText;    
+                }
+            }
+           
+            return emailText;
+        } else {
+            return null;
         }
     }
     

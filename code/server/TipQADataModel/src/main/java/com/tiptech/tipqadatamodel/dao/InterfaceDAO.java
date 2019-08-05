@@ -1,4 +1,4 @@
-// LINT_TAG AB89CDC6238275D7BFE061AE7B7F2C117E0C08B805827417F30E9ACBA0E88E51
+// LINT_TAG 64AEE74C362BEFDF0460F56DE06088DFD0E0F9631F5AFEE25DF3103CDE39AA0B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -314,17 +314,45 @@ public class InterfaceDAO {
 
         return response;
     }
+    
+    public List<AgentInfoDTO> getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+        List<AgentInfoDTO> response = new ArrayList();
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select * ");
+		sql.append("from G_AGENT_STATUS_V ");
+		sql.append("where BUSINESS_UNIT = :businessUnit ");
+		sql.append("and AGENT_TYPE = :agentType ");
+                sql.append("and INTERFACE_TYPE = :interfaceType ");
+                sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
+		
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("agentType", agentType);
+        query.setParameter("interfaceType", interfaceType);
+
+        List<Object[]> agentsInfo = query.list();
+        for (Object[] queryResult : agentsInfo) {
+            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            response.add(dto);
+        }    
+        return response;
+    }
 
     public List<AgentInfoDTO> getAgentsInfoByServer(EnumTypes.MRP_TYPE mrpType, String agentServer, Long agentStatusPk) throws SQLException, IOException {
         List<AgentInfoDTO> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-		sql.append("select * ");
-		sql.append("from G_AGENT_STATUS_V ");
+        sql.append("select V.*, P.MRP_VERSION ");
+        sql.append("from G_AGENT_STATUS_V V, G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
 		sql.append("where AGENT_SERVER = :agentServer ");
+        sql.append(" AND P.PROFILE_NAME = PB.PROFILE_NAME ");
+        sql.append("  and V.SERVICE_TYPE = P.MRP_TYPE ");
+        sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
 
         if (mrpType != null) {
-            sql.append("  and SERVICE_TYPE = :mrpType ");
+            sql.append("  and V.SERVICE_TYPE = :mrpType ");
         }
 
         if (agentStatusPk != null) {
@@ -348,8 +376,13 @@ public class InterfaceDAO {
 
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
-            AgentInfoDTO dto = new AgentInfoDTO(queryResult);
-            response.add(dto);
+
+            try {
+                AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+                response.add(dto);
+            } catch (Exception ex) {
+                logger.error(ex);
+            }
         }    
 
         return response;

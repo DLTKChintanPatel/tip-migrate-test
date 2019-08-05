@@ -1,4 +1,4 @@
-// LINT_TAG F7106991F30BC141102648495712780ACC70F2297AA698E4DE5DD47838C703F4
+// LINT_TAG 19CAB92A00D55852439311863D28DB566444EDDD58ABCC43C8874B78CC49304C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3394,12 +3394,32 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws SQLException, Exception{
+    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws Exception{
+        if ( isNull(gtsn) ) {
+            return new ArrayList<gtToolCriteriaDTO>();
+        }
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         if(isGetToolData && !isNull(gtsn) && (isNull(critList) || critList.isEmpty())){
             gageAndToolService.addMeasurmentRowsCauseItDoesnotExist(gtsn, businessUnits);
             critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         }
+        // check each to make sure it has num result
+        for(int i = critList.size() - 1; i >= 0; i--) {
+            gtToolCriteriaDTO cur = critList.get(i);
+            if ( cur.getNumResultSn() == 0 ) {
+                // build num result for this one
+                List<gtToolCriteriaDTO> tres = gageAndToolService.addMeasurementRows(cur, businessUnits);
+                if (tres.size() == 1) {
+                    critList.set(i, tres.get(0));
+                } else if (tres.size() > 1) {
+                    critList.set(i, tres.get(0));
+                    for(int j = 1; j < tres.size(); j++) {
+                        critList.add(i+j, tres.get(j));
+                    }
+                }
+            }
+        }
+        
         for(gtToolCriteriaDTO crit : critList){
             
             //get Common or Specific Criteria
@@ -3566,11 +3586,7 @@ public class CommonCodeMaintService {
     public GtProcessResponseListDTO queryGtProcess(QueryRequestDTO req) throws Throwable {
         GtProcessResponseListDTO response = new GtProcessResponseListDTO();
 
-        List<String> buList = new ArrayList();
-        buList.add(userInfo.getBusinessUnit());
-        if(userInfo.getMasterBusinessUnit() != null) {
-            buList.add(userInfo.getMasterBusinessUnit());
-        }
+        List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         List<GtAllowPairDTO> pairs = securityDao.getGtAllowedPairs(userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
 
@@ -4777,11 +4793,9 @@ public class CommonCodeMaintService {
 
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
-//        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
-        List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCode(businessUnitList, request.getPlanCode());
+        List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCodeWithAQL(businessUnitList, request.getPlanCode());
         for(GAqlSample temp : aqlList) {
             GAqlSampleDTO mergedRecord = new GAqlSampleDTO();
             copyProperties(temp, mergedRecord);
@@ -4810,7 +4824,7 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
 //        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GAqlSample sample = gAqlSampleDAO.getAqlSample(businessUnitList, request.getAqlSample().getAql(), request.getAqlSample().getSampleCode());
+        GAqlSample sample = gAqlSampleDAO.getGAqlSample(request.getBusinessUnit(), request.getAqlSample().getAql(), request.getAqlSample().getPlanCode(), request.getAqlSample().getSampleCode(), null);
         if(request.isIsNew() && sample != null && !request.isUseHistory()) {
             //duplicate record already exists in history
             response.setMessage("A_DUPLICATE_AQL_LOT_QUANTITY_CODE_COMBINATION_ALREADY_EXISTS_PLEASE_REENTER");
@@ -4834,7 +4848,7 @@ public class CommonCodeMaintService {
             copyProperties(request.getAqlSample(), aqlRecord);
             gAqlSampleDAO.saveOrUpdate(aqlRecord);
             GAqlSampleExt extLetter = new GAqlSampleExt();
-            GAqlSample aqlRecordCopy = gAqlSampleDAO.getAqlSample(businessUnitList, aqlRecord.getAql(), aqlRecord.getSampleCode());
+            GAqlSample aqlRecordCopy = gAqlSampleDAO.getGAqlSample(aqlRecord.getBusinessUnit(), aqlRecord.getAql(), aqlRecord.getPlanCode(), aqlRecord.getSampleCode(), null);
             if(!isNull(aqlRecordCopy)) {
                 copyProperties(aqlRecordCopy, extLetter);
             } else {

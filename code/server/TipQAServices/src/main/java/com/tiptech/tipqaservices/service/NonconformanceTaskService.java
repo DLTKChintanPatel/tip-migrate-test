@@ -1,4 +1,4 @@
-// LINT_TAG F5BB647BC9F2AFCDC9D9B8383AFB663D746F503A108B177AE607C42AA8C7F1CF
+// LINT_TAG 98C96F81F08EA697AD16D5EE8A3FA18579912F662EF626A9B5EE0C544D174AE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -254,7 +254,7 @@ public class NonconformanceTaskService {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);                        
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS");                        
                     }
 // rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
 //  Why would we process to closed if autoprocess isn't enabled?
@@ -266,12 +266,12 @@ public class NonconformanceTaskService {
 //                    }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false);
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN");
                     }
                 }
             } else if (!isNullorEmpty(whoResp)) {
                 ncRecord.setNcWhoResp(whoResp);
-                ncResponse = nonconformanceService.updateNc(ncRecord, null, true);                
+                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN");                
             }
         }
         
@@ -405,7 +405,7 @@ public class NonconformanceTaskService {
         
         emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
                                         userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, "", aNonconformance.getNcsn(),
-                                        0, aNonconformance.getNcQtyNc(), null, null, ncTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc());
+                                        0, aNonconformance.getNcQtyNc(), null, null, ncTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc(), aNonconformance.getNcSummary(), null, null);
                 
     }
     

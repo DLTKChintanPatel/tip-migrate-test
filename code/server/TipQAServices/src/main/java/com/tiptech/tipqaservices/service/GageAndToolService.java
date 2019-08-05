@@ -1,4 +1,4 @@
-// LINT_TAG D6F5A8533783E63CCDA5FA16052FC35A5E2113B7CF6B11A68C44CB9E73EBDA91
+// LINT_TAG EB47C7B8C896084C73E94D3B8E734ABD74BD14CAE31809A728D179E3BFB111D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,6 +183,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -1446,6 +1447,7 @@ public class GageAndToolService {
         for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
+            commonData.setStockRoom(request.getStockRoom());
             Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
             if(!fails.isEmpty()){
                 failsList.put(transaction.getToolNum(), fails);
@@ -1945,6 +1947,7 @@ public class GageAndToolService {
         for(GtTransactionInTransferInDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
+            commonData.setStockRoom(request.getStockRoom());
             Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
             if(!fails.isEmpty()){
                 failsList.put(transaction.getToolNum(), fails);
@@ -2835,6 +2838,10 @@ public class GageAndToolService {
         //generate toolCriteria a num results - on init find criteria else check for newly created
         if(req.isIsInit()){
             calRecord = generateGtCalRecord(gtMaster, req.getProcessInit());
+            if(isNull(calRecord)){
+                response.setMessage("NO_CRITERIA_ON_FILE");
+                return response;
+            }
         } else {
             if(!isNull(req.getToolCriteria())){
                 //updateToolCriteria(gtMaster, req.getToolCriteria());
@@ -2955,6 +2962,13 @@ public class GageAndToolService {
             gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
             if(gtCalRecord == null){
                 gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum());
+                //preview criteria
+                List<GtCriteriaDTO> calList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);
+                if(calList.size() <= 0){
+                    gtCalRecord = null;
+                    return gtCalRecord;
+                }
+                
                 gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
             }
             initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, false);  
@@ -2963,13 +2977,19 @@ public class GageAndToolService {
         //calibration
         if(("C").equals(initObject.getCalType())){
             gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum());
+            List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
+            if(calList.size() <= 0){
+                gtCalRecord = null;
+                return gtCalRecord;
+            }
+            
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
+            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
             
             //update GtMaster.CalStatus
             gtMaster.setCalStatus("S");
             gtProcessDAO.saveOrUpdate(gtMaster);
             
-            initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
         }
         
         return gtCalRecord;
@@ -3017,7 +3037,7 @@ public class GageAndToolService {
                 prevMaintenance.setPmStatus("S");
                 gtProcessDAO.saveOrUpdate(prevMaintenance);
             }
-            List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtMaster.getBusinessUnit(), prevMaintenance.getCommRefNum());
+            List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(businessUnitList, prevMaintenance.getCommRefNum());
             for(GtCommToCrit rel : comCritList) {
                 GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
                 // might need to add check for matching prevMaintenance interval type to comm interval type
@@ -3071,6 +3091,7 @@ public class GageAndToolService {
             if(gtCalResultList.isEmpty()){
                 GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                if(!isNull(dflt)) {
                 copyProperties( dflt, gtCriteriaDTO );
                 gtCriteriaDTO.setCritType("D");
                 gtCriteriaDTO.setCritCodeOrder(0L);
@@ -3079,6 +3100,7 @@ public class GageAndToolService {
                     createGtToolCriteria(gtCalRecord, criteriaList);
                 }
             }
+        }
         }
         
         if(!isPreviewCrit){
@@ -3098,7 +3120,7 @@ public class GageAndToolService {
         List<GtCriteriaDTO> criteriaList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());
         //get common criteria list
-        List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(gtCalRecord.getBusinessUnit(), gtMaster.getCommRefNum());
+        List<GtCommToCrit> comCritList = gtProcessDAO.getGtComToCritList(businessUnitList, gtMaster.getCommRefNum());
         for(GtCommToCrit rel : comCritList) {
             GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
             if((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
@@ -3129,11 +3151,13 @@ public class GageAndToolService {
             criteriaList = removeDuplicates(criteriaList);
         } else {
             GtCalCriteria dflt = gtCalCriteriaSpecificCalibrationDAO.getGtCalCriteriaDefault(gtMaster.getBusinessUnit());
-            GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
-            copyProperties( dflt, gtCriteriaDTO );
-            gtCriteriaDTO.setCritType("D");
-            gtCriteriaDTO.setCritCodeOrder(0L);
-            criteriaList.add(gtCriteriaDTO);
+            if(!isNull(dflt)){
+                GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
+                copyProperties( dflt, gtCriteriaDTO );
+                gtCriteriaDTO.setCritType("D");
+                gtCriteriaDTO.setCritCodeOrder(0L);
+                criteriaList.add(gtCriteriaDTO);
+            }
         }
         
         if(!isPreviewCrit){
@@ -4022,6 +4046,7 @@ public class GageAndToolService {
         gtMaster.setToolNum(req.getToolNum());
         
         GtProcessInitDTO initObject = new GtProcessInitDTO();
+        initObject.setToolsType(req.getToolsType());
         
         if(("P").equals(req.getCalType())){
             //check if nonCompleted GtCalRecord Exists
@@ -4058,6 +4083,73 @@ public class GageAndToolService {
         return response;
     }
     
+    public List<gtToolCriteriaDTO> addMeasurementRows(gtToolCriteriaDTO dto, List<String> buList) throws Exception {
+        List<GtCalResultInfoObj> critInfoList = new ArrayList<>();
+        long gtsn = dto.getGtsn();
+        critInfoList.addAll(gtCommCritDAO.getGtCalResultWithCommonCritInfo(buList, gtsn));
+        critInfoList.addAll(gtCalCriteriaSpecificCalibrationDAO.getGtCalResultWithSpecCritInfo(buList, gtsn));
+        
+        List<gtToolCriteriaDTO> critList = new LinkedList();
+        boolean updated = false;
+                
+        if(critInfoList.size() > 0){
+            for(GtCalResultInfoObj gtCalResultInfoObj : critInfoList){
+                if(dto.getCritSn() != gtCalResultInfoObj.getCritSn() || !dto.getCritCode().equals(gtCalResultInfoObj.getCritCode())) {
+                    continue;
+                }
+                long numRows = 1;
+                long sampleSize = ( ( gtCalResultInfoObj.getSampleSize() == 0 ) ? 1 : gtCalResultInfoObj.getSampleSize() );
+
+                GtNumResult numRes;
+                gtToolCriteriaDTO newNumDTO;
+                String[] excludes = {"gtsn", "businessUnit", "critCode", "critSn", "critType"};
+                if ( gtCalResultInfoObj.getPreloadQtyType() != null ) {
+                    
+                    switch ( gtCalResultInfoObj.getPreloadQtyType() ) {
+                        case "M":
+                            // Tools do not have quantity so "M" is technically invalid param
+                        case "1":
+                            numRes = insertMeasurement( gtCalResultInfoObj, gtsn, 0, 1 );
+                            newNumDTO = new gtToolCriteriaDTO();
+                            copyProperties( dto, newNumDTO, getNullPropertyNames( dto ) );
+                            copyProperties( numRes, newNumDTO, excludes);
+                            critList.add(newNumDTO);
+                            updated = true;
+                            break;
+                        case "S":
+                            numRows = (gtCalResultInfoObj.getNumberRowsPerPiece() == 0) ? 1 : gtCalResultInfoObj.getNumberRowsPerPiece();
+                            int order = 0;
+                            for ( int i = 1; i <= sampleSize; i++ ) {
+                                for ( int j = 1; j <= numRows; j++ ) {
+                                    order++;
+                                    numRes = insertMeasurement( gtCalResultInfoObj, gtsn, i, order );
+                                    newNumDTO = new gtToolCriteriaDTO();
+                                    copyProperties( dto, newNumDTO, getNullPropertyNames( dto ) );
+                                    copyProperties( numRes, newNumDTO, excludes);
+                                    critList.add(newNumDTO);
+                                }
+                            }
+                            updated = true;
+                            break;
+                        default:
+                            break;
+                    }
+                } else if ( gtCalResultInfoObj.getCritType().equals( "X" ) ) {
+                    numRes = insertMeasurement( gtCalResultInfoObj, gtsn, 0, 1 );
+                    newNumDTO = new gtToolCriteriaDTO();
+                    copyProperties( dto, newNumDTO, getNullPropertyNames( dto ) );
+                    copyProperties( numRes, newNumDTO, excludes);
+                    critList.add(newNumDTO);
+                    updated = true;
+                }
+                if(updated) {
+                    break;
+                }
+            }
+        }
+        return critList;
+    }
+    
     public void addMeasurmentRowsCauseItDoesnotExist(long gtsn, List<String> businessUnits) throws Exception{
         List<GtCalResultInfoObj> critInfoList = new ArrayList<>();
         critInfoList.addAll(gtCommCritDAO.getGtCalResultWithCommonCritInfo(businessUnits, gtsn));
@@ -4073,7 +4165,7 @@ public class GageAndToolService {
                 // Blank Criteria
                 if ( gtCalResultInfoObj.getPreloadQtyType() != null ) {
                     switch ( gtCalResultInfoObj.getPreloadQtyType() ) {
-                        // Tools do not have quantity so "M" is techiniclly invalid param
+                        // Tools do not have quantity so "M" is technically invalid param
                         case "M":
         //                    numRows = sampleSize;
         //                    for ( int i = 1; i <= numRows; i++ ) {
@@ -4102,7 +4194,7 @@ public class GageAndToolService {
         }
     }
     
-    private void insertMeasurement ( GtCalResultInfoObj dto, long gtsn, int piece, long displayNum ) throws Exception {
+    private GtNumResult insertMeasurement ( GtCalResultInfoObj dto, long gtsn, int piece, long displayNum ) throws Exception {
         GtNumResult gtNumResult = new GtNumResult();
         gtNumResult.setGtsn( gtsn );
         gtNumResult.setCritCode( dto.getCritCode() );
@@ -4119,6 +4211,8 @@ public class GageAndToolService {
         gtNumResult.setDisplayNumber( displayNum );
         
         gtProcessDAO.saveGtNumResult( gtNumResult );
+        
+        return gtNumResult;
     }
     
      public GetCalRecordResponseDTO getCalRecord(GetCalRecordRequestDTO request) throws SQLException{

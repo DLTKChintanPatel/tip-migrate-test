@@ -257,9 +257,30 @@
     <property name="locationDit" type="string">
       <column length="60" name="LOCATION_DIT"/>
     </property>
+    <property name="locationAcceptBin" type="string">
+      <column length="81" name="LOCATION_ACCEPT_BIN"/>
+    </property>
+    <property name="locationRejectBin" type="string">
+      <column length="81" name="LOCATION_REJECT_BIN"/>
+    </property>
+    <property name="locationMrbBin" type="string">
+      <column length="81" name="LOCATION_MRB_BIN"/>
+    </property>
+    <property name="locationScrapBin" type="string">
+      <column length="81" name="LOCATION_SCRAP_BIN"/>
+    </property>
+    <property name="locationDitBin" type="string">
+      <column length="81" name="LOCATION_DIT_BIN"/>
+    </property>
     <!-- These last three fields were added for issues 31427 & 31046 -->
     <property name="holdStatus" type="string">
       <column length="1" name="HOLD_STATUS"/>
+    </property>
+    <property name="mfgCageCode" type="string">
+      <column length="5" name="MFG_CAGE_CODE"/>
+    </property>
+    <property name="inspOrigin" type="string">
+      <column length="1" name="INSP_ORIGIN"/>
     </property>
     <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED"/>

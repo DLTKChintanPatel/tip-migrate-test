@@ -1,4 +1,4 @@
-// LINT_TAG 6E8D92AF3771DD3F6856562073B54DC1053B2724FBC698970D83D1864435FECA
+// LINT_TAG 8A08C88C17DD4B562AF48F22497AF146798993B72842182CBBD29C4605F239E7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaDelete;
 import javax.persistence.criteria.CriteriaUpdate;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
@@ -68,42 +67,50 @@ public class RecordLockingDAO extends BaseDAO{
     public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder cb = session.getCriteriaBuilder();
-        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
-        Root root = cd.from(GLockFile.class);
+//        CriteriaBuilder cb = session.getCriteriaBuilder();
+//        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
+//        Root root = cd.from(GLockFile.class);
+//        if (lockSN > 0L) {
+//            cd.where(cb.equal(root.get("lockSn"), lockSN));
+//        }
+//        if (moduleCode != null && moduleCode.trim().length() > 0) {
+//            cd.where(cb.equal(root.get("moduleCode"), moduleCode));
+//        }
+//        cd.where(cb.equal(root.get("businessUnit"), businessUnit));
+//        cd.where(cb.equal(root.get("recordLocked"), "T"));
+//        cd.where(cb.equal(root.get("lockBy"), loginId));
+//        
+//        int deleteCount = session.createQuery(cd).executeUpdate();
+//        
+//        return (deleteCount > 0);
+        
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("DELETE FROM G_LOCK_FILE WHERE \n");
         if (lockSN > 0L) {
-            cd.where(cb.equal(root.get("lockSn"), lockSN));
+            sql.append(" LOCK_SN = :LOCK_SN \n");
+            sql.append(" AND \n");
         }
         if (moduleCode != null && moduleCode.trim().length() > 0) {
-            cd.where(cb.equal(root.get("moduleCode"), moduleCode));
+            sql.append(" MODULE_CODE = :MODULE_CODE \n");
+            sql.append(" AND \n");
         }
-        cd.where(cb.equal(root.get("businessUnit"), businessUnit));
-        cd.where(cb.equal(root.get("recordLocked"), "T"));
-        cd.where(cb.equal(root.get("lockBy"), loginId));
-        
-        int deleteCount = session.createQuery(cd).executeUpdate();
-        
-        return (deleteCount > 0);
-        
-        /*StringBuilder sql = new StringBuilder(2048);
-        sql.append("DELETE FROM G_LOCK_FILE \n");
-        sql.append("WHERE LOCK_SN = :LOCK_SN \n");
-        sql.append("AND MODULE_CODE = :MODULE_CODE \n");
-        sql.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append(" BUSINESS_UNIT = :BUSINESS_UNIT \n");
         sql.append("AND RECORD_LOCKED = 'T' \n");
         sql.append("AND LOCK_BY = :LOGINID \n");
         //Get current session and create query:
         SQLQuery query = session.createSQLQuery(sql.toString());
         //Add parameters to query:
-        query.setParameter("LOCK_SN", lockSN);
-        query.setParameter("MODULE_CODE", moduleCode);
+        if (lockSN > 0L) {
+            query.setParameter("LOCK_SN", lockSN);
+        }
+        if (moduleCode != null && moduleCode.trim().length() > 0) {
+            query.setParameter("MODULE_CODE", moduleCode);
+        }
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
         //int updated = 
         query.executeUpdate();
-        return true;  */
-        //if (updated == 1) return true;
-        //else return false;
+        return true;
     }
     
     public List<GLockFile> getRecordLocks(Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {

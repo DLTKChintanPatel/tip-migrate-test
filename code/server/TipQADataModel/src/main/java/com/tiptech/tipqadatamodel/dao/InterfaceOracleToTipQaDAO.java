@@ -1,4 +1,4 @@
-// LINT_TAG FBAB0368AAD6FA18C74D26256003BE3E21EFA19D632316A40A18519094B98C38
+// LINT_TAG BAE32696FA1DC3DE7527D4804C19E1122FBC4CEAD558FF514194D0BC685FFECB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,27 +187,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
-        super.getEBSConnection(MRP_TYPE.ORACLE);
-    }
-
-    public Boolean isViewPresent(SessionFactory sessionFactoryORA, String viewName) {
-        Session session = sessionFactoryORA.openSession();
-
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT * FROM user_views ");
-        sql.append("WHERE view_name = :viewName ");
-
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("viewName", viewName);
-        
-        List<Object[]> viewList = query.list();
-
-        Boolean isPresent = true;
-        if (viewList.size() == 0) {
-            isPresent = false;
-        }
-        session.close();
-        return isPresent;
+        getEBSConnection(MRP_TYPE.ORACLE);
     }
 
     public StringBuilder appendLastRun(StringBuilder sql, Date lastRan) {
@@ -301,15 +281,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Session session = sessionFactoryORA.openSession();
                 try {
 
-                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_V");
-                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_DV");
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_V", agentInfo);
+                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_DV", agentInfo);
 
                     Boolean isRedesViewPresent = false;
                     Boolean isRedesDeletionViewPresent = false;
 
                     if (agentOptions.explodeBOM) {
-                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_V");
-                        isRedesDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_DV");
+                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_V", agentInfo);
+                        isRedesDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_MBOM_RDES_DV", agentInfo);
                     }
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
@@ -852,7 +832,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if (!isNull(sessionFactoryORA)) {
                     session = sessionFactoryORA.openSession();
                     try {
-                        Boolean routingDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WO_ROUTING_DV");
+                        Boolean routingDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WO_ROUTING_DV", agentInfo);
 
                         if (routingDeletionViewPresent) {
                             woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV ");
@@ -907,7 +887,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 stgWoRouteHeader.setTemplateRouteNumberUsed(1L);
                                 stgWoRouteHeader.setWorkOrderStatus("REL");
                                 
-                                response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo);
+                                response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo, logs);
                                 
                                 prevHeader = Arrays.copyOf(curHeader, curHeader.length);
                                 
@@ -996,13 +976,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
                 try {
-                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_V");
-                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_DV");
+                    Boolean isMainViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_V", agentInfo);
+                    Boolean isDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_DV", agentInfo);
 
                     Boolean isRedesViewPresent = false;
 
                     if (agentOptions.explodeBOM) {
-                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_RDES_V");
+                        isRedesViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WOBOM_RDES_V", agentInfo);
                     }
 
                     if (!isMainViewPresent || (agentOptions.explodeBOM && !isRedesViewPresent)) {
@@ -3184,7 +3164,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 sql.append("AND (LAST_UPDATE_DATE > :lastRan) ");
             }
             
-            Boolean deletionViewExists = isViewPresent(sessionFactoryORA, "TIPQA_ROUTING_DV");
+            Boolean deletionViewExists = isViewPresent(sessionFactoryORA, "TIPQA_ROUTING_DV", agentInfo);
             
             if (deletionViewExists) {
                 sql.append(" union all select * from TIPQA_ROUTING_DV ");
@@ -3328,7 +3308,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setrStatus("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
 
-                        stgOperation.setOrganizationId((queryResult[1] != null) ? ((BigDecimal) queryResult[1]).longValue() : 0L);  // default not given
+                        stgOperation.setOrganizationId(queryResult[1].toString());
                         stgOperation.setOperationCode((String) queryResult[2]);
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
                         stgOperation.setDepartmentCode((String) queryResult[4]);

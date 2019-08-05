@@ -1,4 +1,4 @@
-// LINT_TAG B4F5F7D4F313D8936BF81418B7FD164B96529764355E89341ED1CEC482308713
+// LINT_TAG 895930F117EDBED09D4EE4113AAEDCCDC15DB2016C3986DFE238BD9587720B3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1791,6 +1791,9 @@ public class ShopFloorService {
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         Integer dcnt = 0;
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        int maxCnt = (int) gSetup.getMaxRecordCount();
 
         String customer = userInfo.getRestrictCustomer();
         String bu = userInfo.getBusinessUnit();
@@ -1940,8 +1943,12 @@ public class ShopFloorService {
             criteria.add( str );
         }
 
-        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates );
-
+        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
+        if(temp != null && maxCnt > 0 && temp.size() > maxCnt) {
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            temp.remove(maxCnt);
+        }
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
 
         for ( SFEWorkOrderDTO rec : temp ) {

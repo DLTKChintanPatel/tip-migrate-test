@@ -1,4 +1,4 @@
-// LINT_TAG 29BC1F0B53B4140503D6F4FF9B40D8317F3E08140FA389EBBA8238C548AA4DF1
+// LINT_TAG E1366D849214A928282508308773BDD0F0543EE470C9D7B1511538AB3301BC9
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -52,13 +52,22 @@ public class DeltekToQAOptions {
     public Boolean activateWorkOrderPickList;
     
     @JsonProperty("OrganizationID")
-    public String organizationID;
+    public String organizationID; // TODO: need to be removed
 
     @JsonProperty("WarehouseID")
-    public String warehouseID;
+    public String warehouseID; // TODO: need to be removed
     
     @JsonProperty("NumberOfLeftMostCharacters")
-    public Integer numberOfLeftMostCharacters;
+    public Integer numberOfLeftMostCharacters; // TODO: need to be removed
+    
+    @JsonProperty("Organizations")
+    public List<OrganizationFilterItem> organizations;
+
+    @JsonProperty("Warehouses")
+    public List<WarehouseFilterItem> warehouses;
+    
+    @JsonProperty("NLCharsForOrgFilter")
+    public Integer NLCharsForOrgFilter;
 
     @Override
     public String toString() {

@@ -1,4 +1,4 @@
-// LINT_TAG 529A74C9B0028D252F11053391121FAAFE64E0ACC60C9DC2A8BB5B40C84AE8D8
+// LINT_TAG 527AB503B80EE29874C89CC89AADF7531A99EB9FC4DA9A09AEE1E5EE3107F3D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -43,10 +44,18 @@ public class GtReportsDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT DISTINCT \n");
         //Select proper group by fields
-        if("T".equals(req.getGroupBy())) {
-            sql.append(" ISNULL(GT_MASTER.TECHNICIAN,'') as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");     
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            if("T".equals(req.getGroupBy())) {
+                sql.append(" NVL(GT_MASTER.TECHNICIAN,'') as Group_By_Field, (select FIRSTNAME || '  ' || LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");     
+            } else {
+                sql.append(" NVL(GT_MASTER.LOCATION,'') as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc, \n");
+            }
         } else {
-            sql.append(" ISNULL(GT_MASTER.LOCATION,'') as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc, \n");
+            if("T".equals(req.getGroupBy())) {
+                sql.append(" ISNULL(GT_MASTER.TECHNICIAN,'') as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");     
+            } else {
+                sql.append(" ISNULL(GT_MASTER.LOCATION,'') as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc, \n");
+            }
         }
         //Keeping all joins in because it does they may be used by conditions and does not hurt if no conditions are present
         sql.append(" GT_MASTER.GTYPE,  GT_MASTER.STOCK_ROOM \n");
@@ -78,7 +87,11 @@ public class GtReportsDAO {
     
     public List<CalibrationScheduleObjDTO> calibrationScheduleObj(GtCalibrationScheduleDTO req, List<String> businuessUnitList, String groupBy, String groupByToolType, String groupByStockRoom){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT cast(count(*) as numeric(32,8)) AS COUNT, GT_MASTER.GTYPE,GT_MASTER.STOCK_ROOM, \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" SELECT count(*) AS COUNT, GT_MASTER.GTYPE,GT_MASTER.STOCK_ROOM, \n");
+        } else {
+            sql.append(" SELECT cast(count(*) as numeric(32,8)) AS COUNT, GT_MASTER.GTYPE,GT_MASTER.STOCK_ROOM, \n");
+        }
         sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.CATEGORY,GT_MASTER.LOCATION, GT_MASTER.BUSINESS_UNIT, \n");
         sql.append(" GT_MASTER.LOCATION_CODE,GT_MASTER.TOOL_NUM_DESC, GT_MASTER.FREQUENCY, \n");
         sql.append(" GT_MASTER.COMM_REF_NUM, GT_MASTER.TECHNICIAN,GT_MASTER.CAL_DUE_DATE, \n");
@@ -88,11 +101,19 @@ public class GtReportsDAO {
         sql.append(" GT_LOCATION.LOCATION_DESC, GT_TOOL_USE.WORK_CENTER, \n");
         //Select proper group by fields
         if("T".equals(req.getGroupBy())) {
-            sql.append(" GT_MASTER.TECHNICIAN as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append(" GT_MASTER.TECHNICIAN as Group_By_Field, (select FIRSTNAME || '  ' || LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");
+            } else {
+                sql.append(" GT_MASTER.TECHNICIAN as Group_By_Field, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.TECHNICIAN = AC_IDS.LOGINID)) As Group_By_Field_Desc, \n");
+            }
         } else {
             sql.append(" GT_MASTER.LOCATION as Group_By_Field, GT_LOCATION.LOCATION_DESC As Group_By_Field_Desc,  \n");
         }
-        sql.append(" (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As \n");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" (select FIRSTNAME || '  ' || LASTNAME from AC_IDS where (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As \n");
+        } else {
+            sql.append(" (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As \n");
+        }
         sql.append(" STAT_CODE_LOGIN_FULLNAME , \n");
         sql.append(" GT_STATUS.PREVENT_TOOLS_FROM_REPORT FROM  GT_MASTER LEFT JOIN GT_LOCATION ON \n");
         sql.append(" (GT_MASTER.LOCATION=GT_LOCATION.LOCATION)  AND  \n");
@@ -164,6 +185,9 @@ public class GtReportsDAO {
     public StringBuilder calibrationScheduleConditions(GtCalibrationScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            df = new SimpleDateFormat("dd/MMM/yyyy");
+        }
         if(!isNull(req.getDateCreatedFrom())){
             sql.append(" AND (GT_MASTER.CAL_DUE_DATE >= '"+ df.format(req.getDateCreatedFrom()) +"') \n");
         }
@@ -255,6 +279,9 @@ public class GtReportsDAO {
         }
         if("P".equals(req.getReportSelection())) {
             String date = new SimpleDateFormat("dd-MM-yyyy").format(new Date());
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                date = new SimpleDateFormat("dd/MMM/yyyy").format(new Date());
+            }
             sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
         }
         if(!isNullorEmpty(req.getSupplier())) {
@@ -313,7 +340,11 @@ public class GtReportsDAO {
         sql.append(" SELECT DISTINCT \n");
         sql.append(" GT_MASTER.GTYPE, \n");
         sql.append(" GT_MASTER.STOCK_ROOM, \n");
-        sql.append(" ISNULL(GT_MASTER.LOCATION,'') as location, GT_LOCATION.LOCATION_DESC \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" NVL(GT_MASTER.LOCATION,'') as location, GT_LOCATION.LOCATION_DESC \n");
+        } else {
+            sql.append(" ISNULL(GT_MASTER.LOCATION,'') as location, GT_LOCATION.LOCATION_DESC \n");
+        }
         sql.append(" FROM  GT_MASTER LEFT \n");
         //Keeping all joins in because it does they may be used by conditions and does not hurt if no conditions are present
         sql.append(" JOIN GT_LOCATION ON  (GT_MASTER.LOCATION=GT_LOCATION.LOCATION)  AND  \n");
@@ -376,7 +407,11 @@ public class GtReportsDAO {
     
     public List<PmScheduleObjDTO> pmScheduleObj(GtPmScheduleDTO req, List<String> businuessUnitList, String stockRoom, String groupByToolType, String groupByStockRoom){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT cast(count(*) as numeric(32,8)) AS COUNT, GT_MASTER.GTYPE, \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" SELECT count(*) AS COUNT, GT_MASTER.GTYPE, \n");
+        } else {
+            sql.append(" SELECT cast(count(*) as numeric(32,8)) AS COUNT, GT_MASTER.GTYPE, \n");
+        }
         sql.append(" GT_PREVENT_MAINTENANCE.PM_TYPE, GT_MASTER.STOCK_ROOM, GT_MASTER.TOOL_NUM, \n");
         sql.append(" GT_MASTER.CATEGORY, GT_MASTER.LOCATION, GT_MASTER.BUSINESS_UNIT, \n");
         sql.append(" GT_MASTER.LOCATION_CODE, GT_MASTER.TOOL_NUM_DESC, \n");
@@ -386,7 +421,11 @@ public class GtReportsDAO {
         sql.append(" GT_PREVENT_MAINTENANCE.PM_FREQUENCY, \n");
         sql.append(" GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, GT_MASTER.PM_STATUS as MasterStatus, \n");
         sql.append(" GT_PREVENT_MAINTENANCE.PM_STATUS as PMStatus, GT_LOCATION.LOCATION_DESC, \n");
-        sql.append(" GT_TOOL_USE.WORK_CENTER, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where \n");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" GT_TOOL_USE.WORK_CENTER, (select FIRSTNAME || '  ' || LASTNAME from AC_IDS where \n");
+        } else {
+            sql.append(" GT_TOOL_USE.WORK_CENTER, (select FIRSTNAME+ '  ' +LASTNAME from AC_IDS where \n");
+        }
         sql.append(" (GT_MASTER.STATUS_CODE_LOGIN = AC_IDS.LOGINID)) As STAT_CODE_LOGIN_FULLNAME , \n");
         sql.append(" GT_STATUS.PREVENT_TOOLS_FROM_REPORT FROM  GT_MASTER LEFT \n");
         sql.append(" JOIN GT_LOCATION ON  (GT_MASTER.LOCATION=GT_LOCATION.LOCATION)  AND   \n");

@@ -1,4 +1,4 @@
-// LINT_TAG 23EEEA925D77F4B6C2F6877991636D098C83A68DF23A24C4DA9A7C4F2F257464
+// LINT_TAG 72826579848B20AB74895D0A6203A66E8B20E5FC7553A0A3DA5D3EC190A14D80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,7 +139,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
         sql.append(" (select count(ULSN) from SN_BOM_UPPER "); 
         sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
-        sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev as DOES_BOM_UPPER_EXIST, \n");
+        sql.append("            and R_STATUS = 'A' and WORK_ORDER = :workOrder and UL_PART_REV = :partRev) as DOES_BOM_UPPER_EXIST, \n");
         sql.append(" (select count(distinct LL_ULSN) from SN_BOM_LOWER \n");
         sql.append("            join SN_BOM_UPPER on SN_BOM_LOWER.LL_ULSN = SN_BOM_UPPER.ULSN and SN_BOM_LOWER.UL_REV = SN_BOM_UPPER.UL_REV \n");
         sql.append("            and SN_BOM_UPPER.BUSINESS_UNIT = :businessUnit and SN_BOM_UPPER.UL_PART_NUMBER = :partNumber and SN_BOM_UPPER.R_STATUS = 'A' \n");
@@ -156,22 +156,26 @@ public class StgWorkOrderDAO extends BaseDAO{
         query.setParameter("partRev", partRev);
         
         query.setResultTransformer(AliasToEntityMapResultTransformer.INSTANCE);
-        
-        Map<String, Object> woInfo = (Map<String, Object>) query.uniqueResult();
-        
-        return woInfo;
+
+        try {
+            Map<String, Object> woInfo = (Map<String, Object>) query.uniqueResult();
+            return woInfo;
+        } catch (Exception e) {
+            return null;
+        }
     }
     
     public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
+//        Transaction tx = null;
         
-        Session session = sessionFactory.openSession();
+        Session session = null;
         try {
+            session = sessionFactory.getCurrentSession();
             validateWorkOrder(workOrder, logId, agentInfo, logs);
             if (workOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+//                tx = session.beginTransaction();
+//                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(workOrder);
@@ -180,7 +184,7 @@ public class StgWorkOrderDAO extends BaseDAO{
                     session.update(workOrder);
                 }
 
-                tx.commit();
+//                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order: " + workOrder.getWorkOrder(), logs);
             }
@@ -190,13 +194,12 @@ public class StgWorkOrderDAO extends BaseDAO{
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
         } finally {
-            session.close();
+//            session.close();
         }
         
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG B32058565A751D5AE47E3AF81395EF88C8650403210EC71466E9892929D0683B
+// LINT_TAG 90FA1C5FDF39E2317EBF72E99B5083F6724DD766B61D04C373819F7333B639BC
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.CalineD;
@@ -12,8 +12,35 @@ public class CalineDDTO extends CalineD {
     private Long discrepSourceMtsn;
     private String discrepSourceModule;
     private String discrepSourceBU;
+    private String closureComments;
+    private Boolean closureCommentsEdited;
+    private long clsAttachmentGrp; 
 
     public CalineDDTO() {
+    }
+
+    public long getClsAttachmentGrp() {
+        return clsAttachmentGrp;
+    }
+
+    public void setClsAttachmentGrp(long clsAttachmentGrp) {
+        this.clsAttachmentGrp = clsAttachmentGrp;
+    }
+
+    public String getClosureComments() {
+        return closureComments;
+    }
+
+    public void setClosureComments(String closureComments) {
+        this.closureComments = closureComments;
+    }
+
+    public Boolean getClosureCommentsEdited() {
+        return closureCommentsEdited;
+    }
+
+    public void setClosureCommentsEdited(Boolean closureCommentsEdited) {
+        this.closureCommentsEdited = closureCommentsEdited;
     }
 
     public Long getDiscrepSourceMtsn() {
