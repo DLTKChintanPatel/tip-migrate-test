@@ -1,4 +1,4 @@
-// LINT_TAG 44309DFC8B8C7FC30F38F477991E6B818330C56A8E2F65693F08177675FF4C9E
+// LINT_TAG 948428A113A3109CA98CA370166DDDFCABF89267C6688AC8A159FC58AB0016A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3091,6 +3091,12 @@ class AppController extends ComponentController {
                                         "name":       lang.CA_TYPE,
                                         "url":        "app.catype.catypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaType416 ? this.userData.menuAccessMap.CAfrmCaType416.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmNotificationTemplate416'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.canotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.CAfrmNotificationTemplate416 ? this.userData.menuAccessMap.CAfrmNotificationTemplate416.accessType : "N"
                                     }
                                 ]
                             }

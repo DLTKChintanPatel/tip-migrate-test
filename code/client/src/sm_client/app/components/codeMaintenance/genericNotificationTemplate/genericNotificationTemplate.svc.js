@@ -1,4 +1,4 @@
-// LINT_TAG BF82002C2C57EBDBC2A8E3E10C322B994C15746AAA9A835EB670ADB4D9D96A78
+// LINT_TAG 1B4E8BA76EF6C0371904973C6175682F56D8F74101388E56D26D22E8B9416700
 'use strict';
 
 class genericNotificationTemplateService {
@@ -11,6 +11,21 @@ class genericNotificationTemplateService {
     }
 
     getInsertFieldList(moduleType) {
+        if (moduleType == 'CA') {
+            return [
+                'Record Link',
+                'CA Number',
+                'CA Type',
+                'CA Status',
+                'Date Created',
+                'Supplier Number',
+                'Supplier Name',
+                'Part Number',
+                'Work Order',
+                'PO Number',
+                'Project',
+            ];
+        }
         if (moduleType == 'NC') {
             return [
                 'Record Link',

@@ -1,4 +1,4 @@
-// LINT_TAG CFEFC8B614DBED5A4A7B06E50C97937EF87795EF71FE9CEF37B7CAD7EDE14D60
+// LINT_TAG F8E07FCF6C4D1E278387F12A8BBE65BD5BBB3013F079083AA43C68DB09437D8B
 'use strict';
 import {
     cloneDeep,
@@ -58,6 +58,9 @@ class NotificationTemplateFindFormController {
     activate() {
         this.templateList = this.templateList ? this.templateList : [];
         this.insertFieldList = this.getInsertFieldList(this.moduleType);
+        if (this.moduleType == 'CA') {
+            this.readOnly = !this.userData.menuAccessMap["CAfrmNotificationTemplate416"] || this.userData.menuAccessMap["CAfrmNotificationTemplate416"].accessType !== 'E';
+        }
         if (this.moduleType == 'NC') {
             this.readOnly = !this.userData.menuAccessMap["NCfrmNotificationTemplate372"] || this.userData.menuAccessMap["NCfrmNotificationTemplate372"].accessType !== 'E';
         } else if (this.moduleType == 'DM') {
@@ -304,6 +307,21 @@ class NotificationTemplateFindFormController {
     }
 
     getInsertFieldList(moduleType) {
+        if (moduleType == 'CA') {
+            return [
+                'Record Link',
+                'CA Number',
+                'CA Type',
+                'CA Status',
+                'Date Created',
+                'Supplier Number',
+                'Supplier Name',
+                'Part Number',
+                'Work Order',
+                'PO Number',
+                'Project',
+            ];
+        }
         if (moduleType == 'NC') {
             return [
                 'Record Link',

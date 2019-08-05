@@ -170,6 +170,7 @@ import './fracas/fracas';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
+import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
 import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
 import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
@@ -335,6 +336,7 @@ export default angular.module('app.components', [
     "app.fracas",
     ncNotificationTemplate.name,
     chNotificationTemplate.name,
-    dmNotificationTemplate.name
+    dmNotificationTemplate.name,
+    caNotificationTemplate.name
 ])
     .controller('ComponentController', ComponentController);

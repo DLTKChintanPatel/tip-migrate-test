@@ -1,4 +1,4 @@
-// LINT_TAG EB4FD7F7D71B77DFBDC2292099465A62E9EF486BE8605F275A4E5D48D1386712
+// LINT_TAG 6262B472F6D14143B8E520749DF4D413E0B81EECB45C8BEEDAC1B4DA57374F58
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -436,6 +436,15 @@ class CaTypeController extends ComponentController {
             //whoModified: this.userData.loginId,
             "woValidate":                      "O",
             "workSupervisorValidate":          "O",
+            "caTypeExt":                       {
+                'notiTempltWarnUser':      'Default CA Escalation Template',
+                'notiTempltEscalation':    'Default CA Escalation Template',
+                'notiTempltAssigned':      'Default CA Escalation Template',
+                'notiTempltApproved':      'Default CA Escalation Template',
+                'notiTempltTaskCompleted': 'Default CA Escalation Template',
+                'notiTempltReassigned':    'Default CA Notification Template',
+                'useEmailForCa':           'T'
+            }
         };
     }
 
@@ -466,6 +475,7 @@ class CaTypeController extends ComponentController {
                         this.domain.caTypeGridOriginalData = dateModifiedData;
                         this.domain.caTypeGridData = angular.copy(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
+
                         this.domain.currentSelectedRecord = this.domain.caTypeGridData[0];
                         this.domain.caTypeGridResults = angular.copy(this.domain.caTypeGridData);
                         this.domain.caTypeFilterValue = "";
