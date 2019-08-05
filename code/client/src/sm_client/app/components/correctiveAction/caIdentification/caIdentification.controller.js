@@ -1,4 +1,4 @@
-// LINT_TAG 70BB270BA692B8E4D7E130F32383FE8E7C7E0E90CA161EF602E81E77739F4E96
+// LINT_TAG 11AA69CCBCC293368006BDE54A4FEACD453151BE8E851D3E10F72AE2F2F9D407
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1568,6 +1568,8 @@ class CaIdentificationController extends CorrectiveActionController {
                             } else {
                                 if (this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM) {
                                     this.domain.isCAFromAM = false;
+                                    this.domain.setIsCaCreating(false);
+                                    this.domain.setIsCaUpdating(false);
                                     this.$state.go('app.auditprocess.auditresult', this.stateParams);
                                 } else {
                                     this.domain.setIsCaCreating(false);

@@ -1,4 +1,4 @@
-// LINT_TAG C88DFC6B764A264F39857967140EF36E6CEC63F71592D6DFFF845466E881A177
+// LINT_TAG 2528A2003F2FBC59BA98EA1C6B82AF37BC6D3CE275BE71C12CB4980B11B0C58E
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -298,7 +298,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "classCodeReset";
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-                // this.enableDisableBasedOnPlanCode();
             }
         } else {
             this.oldClassification = this.domain.selectedListRow.classification;
@@ -317,7 +316,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-                this.enableDisableBasedOnPlanCode();
                 return;
             } else {
                 this.oldMethod = this.domain.selectedListRow.planCode;
@@ -340,9 +338,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     resetMethod () {
         $log.info( "resetMethod: ", this.oldMethod );
         this.domain.selectedListRow.planCode = this.oldMethod;
-        this.domain.selectedListRow.inspectionLevel = null;
-        this.domain.selectedListRow.percentQty = null;
-        this.domain.selectedListRow.aql = null;
+        // this.domain.selectedListRow.inspectionLevel = null;
+        // this.domain.selectedListRow.percentQty = null;
+        // this.domain.selectedListRow.aql = null;
         this.getAqlSampleListByPlanCode();
         this.getInspectionLevelListByPlanCode();
         if (this.domain.selectedListRow.planCode != '1916') {
