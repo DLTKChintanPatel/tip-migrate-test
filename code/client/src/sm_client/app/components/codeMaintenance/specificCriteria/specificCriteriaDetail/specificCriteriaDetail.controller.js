@@ -1,4 +1,4 @@
-// LINT_TAG 4349B606866AC94A5309CA99F9371D7CF6AE7D2FD4598BF08C68ADF5D693A1CD
+// LINT_TAG A0F96FE108685FF0B8713F799F37DEE2CA8E08F06A80A2708A0DD008D0FF430F
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1219,6 +1219,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
 
         this.cancelEdit();
+        this.dataChanged();
     }
 
     cancelEdit() {
