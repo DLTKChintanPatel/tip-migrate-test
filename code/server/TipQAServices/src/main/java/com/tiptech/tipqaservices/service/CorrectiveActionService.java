@@ -1,4 +1,4 @@
-// LINT_TAG 3C981147A353B49EEDC7B2AE80410F64D462F85CE01F2543517943B2E23536B1
+// LINT_TAG DEEDD925DCDFE742E12D66A83AA831CFAD94F2749660D84C1891B01A6CC58345
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1075,11 +1075,15 @@ public class CorrectiveActionService extends BaseDAO {
                 } else {
                     caType = caTypeDAO.getCaType(requestCaRecord.getCaType(), requestCaRecord.getTypeRev(), businessUnitList);
                 }
-                String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
-                if (!isNullorEmpty(resp)) {
-                    response.setMessage(resp);
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+                
+                
+                if(request.isIsCaCreating() && (isNullorEmpty(caRecord.getModLinkFrom()) || !("AM").equals(caRecord.getModLinkFrom()))){ // #37304 : Ignore validation when creating CA from AM, perform validation in all other cases
+                    String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
+                    if (!isNullorEmpty(resp)) {
+                        response.setMessage(resp);
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
                 }
 
                 //changed caType

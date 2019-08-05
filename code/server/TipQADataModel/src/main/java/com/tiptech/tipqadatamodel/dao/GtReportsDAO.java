@@ -524,6 +524,9 @@ public class GtReportsDAO {
     public StringBuilder pmScheduleConditions(GtPmScheduleDTO req) {
         StringBuilder sql = new StringBuilder(1024);
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            df = new SimpleDateFormat("dd/MMM/yyyy");
+        }
         if(!isNull(req.getDateCreatedFrom())){
             sql.append(" AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE >= '"+ df.format(req.getDateCreatedFrom()) +"') \n");
         }
@@ -607,6 +610,9 @@ public class GtReportsDAO {
         }
         if("P".equals(req.getReportSelection())) {
             String date = new SimpleDateFormat("dd-MM-yyyy").format(new Date());
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                date = new SimpleDateFormat("dd/MMM/yyyy").format(new Date());
+            }
             sql.append(" AND GT_MASTER.CAL_DUE_DATE < " + date + " \n");
         }
         if(("E").equals(req.getReportOption())) {
