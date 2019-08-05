@@ -185,11 +185,11 @@
                 <div class="col-sm-6">
                     <div>
                         <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                        <label><input type="checkbox" ng-model="vm.operationRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                        <label><input type="checkbox" ng-model="vm.operationRecord.reqToolUsage" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                     </div>
                     <div class="col-sm-12" >
                         <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                        <input type="number" ng-model="vm.operationRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                        <input type="number" ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                     </div>
                 </div>
             </div>
