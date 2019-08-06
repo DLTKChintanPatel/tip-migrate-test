@@ -1,4 +1,4 @@
-// LINT_TAG 646DD25F241CA8AC24688741E0A3BE5141104A4904D9A3662195C35DCD5A6D5B
+// LINT_TAG 7D802DA51545E665EA68FE0E58D2900AA3520F6A52A6F34BC2F4BA4E85004785
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,8 +47,8 @@ class MenuItemAccessController extends ComponentController {
 
     loadGtToolData() {
         const params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup
         };
 
         return this.dataService
@@ -59,7 +59,7 @@ class MenuItemAccessController extends ComponentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.domain.gtTool.init(response.data);
-            })
+            });
     }
     gtToolFirstRecord() {
         this.domain.gtTool.currentRecordIndex = 0;
@@ -81,7 +81,7 @@ class MenuItemAccessController extends ComponentController {
 
     loadAllowedModules() {
         this.menuItemAccessService
-            .getAllowedModules({ businessUnit: this.userData.businessUnit })
+            .getAllowedModules({ "businessUnit": this.userData.businessUnit })
             .then(data => {
                 if (data.message) {
                     let warningMessage = data.message;
@@ -93,7 +93,7 @@ class MenuItemAccessController extends ComponentController {
                         this.domain.moduleList = [];
                     }
                 }
-            })
+            });
     }
 
     switchTabs(tab) {
@@ -121,9 +121,10 @@ class MenuItemAccessController extends ComponentController {
 
         if (this.domain.currentSelectedModule == 'GT') {
             //let that = this;
-            this.timeout(() => { this.loadGtToolData(); }, 0)
-        }
-        else {
+            this.timeout(() => {
+                this.loadGtToolData();
+            }, 0);
+        } else {
             this.menuItemAccessScope.$broadcast('MODULE_TYPE_CHANGED');
             this.domain.gtTool.reset();
         }
@@ -180,7 +181,6 @@ class MenuItemAccessController extends ComponentController {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentSecurityGroupGridResults[this.domain.currentRecordIndex]);
         }
-
     }
 
     lastRecord() {
@@ -194,6 +194,36 @@ class MenuItemAccessController extends ComponentController {
         }
     }
 
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    if (super.getGoingToState().includes("menuitemaccessdetails") && !this.domain.currentSelectedModule) {
+                        event.preventDefault();
+                    }
+                    if (super.getGoingToState().includes("securitygrouplist") && this.domain.accessTypeChanged) {
+                        event.preventDefault();
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                this.unlockDocument(true);
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default MenuItemAccessController;
