@@ -31,6 +31,7 @@ import caTypeRelTaskPlanTemplate from './caTypeRelations/caTypeRelTaskPlanTempla
 import caTypeRelCategoryCode from './caTypeRelations/caTypeRelCategoryCode/caTypeRelCategoryCode';
 import caTypeComments from './caTypeComments/caTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
+import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
 
 let caType = angular.module('app.caType', [
         'ui.router',
@@ -54,7 +55,8 @@ let caType = angular.module('app.caType', [
         caTypeRelTaskPlanTemplate.name,
         caTypeRelCategoryCode.name,
         caTypeComments.name,
-        messageDialogBox.name
+        messageDialogBox.name,
+        notificationTemplateFindForm.name
     ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
