@@ -2,14 +2,17 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride" optimistic-lock="version" table="MATERIAL_EXPIR_SUP_OVERRIDE">
-        
-        <composite-id>
-          <key-property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true">
-              <comment>Business Unit</comment>
-            </column>
-          </key-property>
-        </composite-id>
+        <id name="materialExpirSupOverridePk" type="long">
+            <column name="MATERIAL_EXPIR_SUP_OVERRIDE_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">MATERIAL_EXPIR_SUP_OVERRIDE_SEQ</param>
+            </generator>
+        </id>
+        <property name="businessUnit" type="string">
+          <column length="3" name="BUSINESS_UNIT" not-null="true">
+            <comment>Business Unit</comment>
+          </column>
+        </property>
         <property name="dateApproved" type="timestamp">
           <column length="7" name="DATE_APPROVED" not-null="true">
             <comment>Date Approved</comment>

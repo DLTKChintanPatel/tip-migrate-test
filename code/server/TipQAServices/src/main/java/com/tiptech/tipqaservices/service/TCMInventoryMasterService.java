@@ -1,4 +1,4 @@
-// LINT_TAG FCDB613ADD726F8ECD850448C5BD938524D665F6BDD8300B23D6BC7761470CB6
+// LINT_TAG DE5EEF159BC45673F81264F11FFE7045B3EB681E6EA9B2267970E7664B1CA0A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,7 @@ import com.tiptech.tipqaservices.dto.GetMaterialAllocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
 import com.tiptech.tipqaservices.dto.ViewAllocationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ViewTransactionQueryResponseDTO;
@@ -698,6 +699,14 @@ public class TCMInventoryMasterService {
         materialAllocationPkList.addAll(materialAllocations.stream().map(item -> item.getImMaterialAllocationPk()).collect(Collectors.toList()));
         if(materialAllocationPkList != null && materialAllocationPkList.size() > 0){
             response.setMaterialExpirSupOverrideList(tcmInventoryDAO.getMaterialExpirSupOverrideList(materialAllocationPkList, request.getModLinkFrom(), request.getBusinessUnit()));
+        }
+        if(response.getMaterialExpirSupOverrideList() != null){
+            for(MaterialExpirSupOverride record : response.getMaterialExpirSupOverrideList()){
+                MemoRequestDTO memoDto = new MemoRequestDTO("G", "A", record.getOverrideMtsn());
+                memoDto.setBusinessUnit(record.getBusinessUnit());
+                String comment = memoService.getMemoText(memoDto, record.getBusinessUnit()).getText();
+                record.setComments(comment);
+            }
         }
         return response;
     }
