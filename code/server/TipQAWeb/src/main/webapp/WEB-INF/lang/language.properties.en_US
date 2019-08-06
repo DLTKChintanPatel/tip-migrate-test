@@ -8806,3 +8806,5 @@ PLEASE_ENTER_AN_OPERATION_CODE_COLLECTION_VALUE_BEFORE_CONTINUING = Please enter
 PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING = Please enter an Step Order value before continuing
 PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING = Please enter an Sub-Step Order value before continuing
 MANUFACTURING_PLAN_REQUIRED_FIELD = Manufacturing Plan Required
+NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN_FOR_OPERATION = Not all Required Tools have been recorded. The Following Operation still need tools recorded: %1%
+NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN_FOR_OPERATION = Not all Required Tools have been recorded. The Following Operation still need tools recorded: %1% Do you wish to continue?
