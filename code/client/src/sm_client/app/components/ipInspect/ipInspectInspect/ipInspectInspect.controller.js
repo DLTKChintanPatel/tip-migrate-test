@@ -1,4 +1,4 @@
-// LINT_TAG 509B9F008C0E7BE6E50401175721EE0F0969C8C94F18C460FE87A35CC9EDECDA
+// LINT_TAG B78A317637BF56230D2CD0E41F1DE668C6609149EC653B4112915DCCB0B7FB28
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1375,7 +1375,6 @@ class IpInspectInspectController extends IpInspectController {
         if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
             this.toolNumEntry.toolNum = angular.uppercase( this.toolNumEntry.toolNum );
             this.validateAndSaveToolNumberEntry();
-            this.reqToolSatisfied();
         }
     }
 
@@ -1411,6 +1410,7 @@ class IpInspectInspectController extends IpInspectController {
         this.ipInspectService.saveToolNumEntered( this.toolNumEntry, this.selectedCriteria, this.inspectionData.ipRec.ipsn, this.inspectionData.ipRec.businessUnit, this.userData.loginId, this.ipToolUsageData, this.criteriaToolUsageData ).then( () => {
             let dataGrid = getGridInstance( this.ipToolUsageGridContainer );
             dataGrid.refresh();
+            this.reqToolSatisfied();
             this.toolNumEntry.toolBeingValidated = false;
             $( '#txtToolNumber' ).focus();
         } );
