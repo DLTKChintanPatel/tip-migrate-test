@@ -1,4 +1,4 @@
-// LINT_TAG 269DA6941857E8690C23480DCB5AC903CEB614B0D9F2FC4B85D23E657E267398
+// LINT_TAG 1F922BF7DDE0ED8A8CA1F2C00110ACF376724C9D0DE8AD54739CE4AC1C0B17B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 
 import java.io.IOException;
 
@@ -335,7 +337,13 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private RiPoDistributionsDAO riPoDistributionsDAO;
-    
+
+    @Autowired
+    private StgDepartmentDAO stgDepartmentDAO;
+
+    @Autowired
+    private DepartmentDAO departmentDAO;
+
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
             return false;
@@ -3898,6 +3906,61 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             throw  e;
         }
+    }
+
+    public Boolean processAgentDepartment(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(businessUnit);
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Department");
+            List<StgDepartment> stgDepartments = stgDepartmentDAO.getStgDepartmentList(businessUnit);
+            try {
+                for (StgDepartment stgDepartment : stgDepartments) {
+                    String errorMessage = null;
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Department record: " + stgDepartment.getDeptCode(), logs);
+
+                    GDepartments gDepartment = departmentDAO.getDepartmentByDeptNumber(businessUnitList, stgDepartment.getDeptNumber());
+                    Boolean newRecord = !(gDepartment.getGdepartmentsPk() > 0L);
+
+                    if ("A".equals(gDepartment.getRStatus())) {
+                        if ("D".equals(stgDepartment.getTransType()) && !newRecord) {
+                            gDepartment.setRStatus("I");
+                        }
+                        
+                        copyProperties(stgDepartment, gDepartment, getNullPropertyNames(stgDepartment));
+
+                        Boolean saveResult = true;
+                        try {
+                            departmentDAO.saveOrUpdateDepartmentRecord(gDepartment, newRecord);
+                        } catch (Exception e) {
+                            saveResult = false;
+                            errorMessage = e.getMessage();
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                        }
+                        stgDepartment.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgDepartment);
+                        stgDepartmentDAO.saveStgDepartment(stgDepartment, false, logId, agentInfo, logs);
+                    }
+                }
+            } catch (Exception e) {
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        e.getMessage(), logs);
+            }
+            response = true;
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Department");
+        }
+        return  response;
     }
 
 }

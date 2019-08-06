@@ -1,8 +1,9 @@
-// LINT_TAG 54E118408916D5F5C69665DDD47D00CF01B2056C177B0B04CD06FFC1496E3C00
+// LINT_TAG 5D70342A531836DA8C0A78C69EEFEFFA6D87C5F4E4FE1929D8C5E2144A3BFA13
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 
@@ -20,7 +21,11 @@ public class GDepartments  extends DomainBase {
      private String businessUnit;
      private String appliesToDmViewer;
      private String RStatus;
-     
+
+     private Date hostLastImportDate;
+     private String hostMrpType;
+     private String hostOrganization;
+
      private List<GDepartmentToAprovals> gDepartmentToAprovalsList = new ArrayList<GDepartmentToAprovals>();
      
      
@@ -102,7 +107,29 @@ public class GDepartments  extends DomainBase {
         this.gDepartmentToAprovalsList = gDepartmentToAprovalsList;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
 }
 
 
