@@ -1,4 +1,4 @@
-// LINT_TAG 85D367F69CA69DA0170CA65ACEEDFF01FCFA5B2EE6F0B395076E82980EA41EAB
+// LINT_TAG EEB1CE51BC94804286BC44347933DD52E5A86858C4DF73DE91A2C878BEDDFCB6
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -10,20 +10,20 @@ public class GLoggedInUsers extends DomainBase {
     private String machine;
     private Date connectTime;
     private Date lastActive;
-    private String rStatus;
+    private String sessionId;
 
 
     public GLoggedInUsers() {
     }
 
-    public GLoggedInUsers(long gLoggedInUsersPk, String loginid, String businessUnit, String machine, Date connectTime, Date lastActive, String rStatus) {
+    public GLoggedInUsers(long gLoggedInUsersPk, String loginid, String businessUnit, String machine, Date connectTime, Date lastActive, String sessionId) {
         this.gLoggedInUsersPk = gLoggedInUsersPk;
         this.loginid = loginid;
         this.businessUnit = businessUnit;
         this.machine = machine;
         this.connectTime = connectTime;
         this.lastActive = lastActive;
-        this.rStatus = rStatus;
+        this.sessionId = sessionId;
     }
 
     public long getgLoggedInUsersPk() {
@@ -74,11 +74,11 @@ public class GLoggedInUsers extends DomainBase {
         this.lastActive = lastActive;
     }
 
-    public String getrStatus() {
-        return rStatus;
+    public String getSessionId() {
+        return sessionId;
     }
 
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
     }
 }
