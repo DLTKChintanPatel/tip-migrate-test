@@ -135,8 +135,8 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WARN_USER_NOTIFICATIONS}}">{{vm.vari[0].WARN_USER_NOTIFICATIONS}}</legend>
                 <div class="row margin-btn-rows">
 
-                    <div class="col-md-6 col-sm-12">
-                        <div class="row margin-btn-rows">
+
+                    <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
                                 <label>{{vm.vari[0].REL}}</label>
                             </div>
@@ -146,22 +146,24 @@
                                     ng-change="vm.domain.setEditedDMType('escNotifyRelViewNoti', vm.domain.dmType.escNotifyRelViewNoti);" />
                             </div>
                         </div>
+
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <input type="text" class="form-control" ng-model="vm.domain.dmType.dmTypeExt.notiTempltWarnUser"
+                                   ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                            <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
+                                  ng-hide="vm.screenIsViewOnly"
+                                  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                  class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
                     </div>
+
                 </div>
 
-                <div class="row margin-btn-rows">
-                    <div class="col-md-4 col-sm-6">
-                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
-                    </div>
-                    <div class="col-md-6 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.domain.dmType.dmTypeExt.notiTempltWarnUser"
-                               ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
-                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
-                              ng-hide="vm.screenIsViewOnly"
-                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                              class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                    </div>
-                </div>
+
 
             </fieldset>
         </div>
