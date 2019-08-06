@@ -1,4 +1,4 @@
-// LINT_TAG F3DAC340B298616294C503DF0BF4737F7DF37C15E4C758465C3B7A22F065F8E0
+// LINT_TAG B3A686A22D3BC95A649FF8A72DD1E5B1103071188A48FCC02DDC1145FCB496DD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,6 +9,8 @@ import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFind
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
 import ReceivingInspectionController from '../receivingInspection.controller';
+
+var inputElem = null;
 
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
     constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
@@ -2336,6 +2338,49 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.toolNumEntry.toolNum = dataList[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
+    }
+
+    importRiCriteriaResults() {
+        if ( inputElem == null ) {
+            inputElem = document.createElement( "INPUT" );
+            inputElem.setAttribute( "type", "file" );
+            inputElem.setAttribute( "ng-model", "file" );
+            inputElem.setAttribute( "ng-change", "uploadCriteriaResultsFile()" );
+            inputElem.setAttribute( "accept", ".qif, .xml" );
+
+            var self = this;
+            inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                var fileRef = selectedFiles[0];
+                self.uploadCriteriaResultsFile(fileRef);
+                evt.target.value = null;
+            }, false );
+        }
+        inputElem.click();
+    }
+
+    uploadCriteriaResultsFile(file) {
+        if ( !file ) {
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = (e) => {
+            var xmlData = e.target.result;
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "xmlString":    xmlData,
+                "risn":         this.domain.currentSelectedRI.risn
+            };
+            this.dataService.uploadRiCriteriaResults(params).then( data => {
+                if ( data.data.message ) {
+                    this.showWarningMessages(data.data.message);
+                } else {
+                    this.loadData();
+                }
+            });
+        };
+        reader.readAsText(file);
     }
 }
 

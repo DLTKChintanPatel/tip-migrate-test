@@ -1,4 +1,4 @@
-// LINT_TAG 14AC2AB8078667145023B1DCBFB6E9A97FC9099CFD8C84EF84D83EA6ECCF23AB
+// LINT_TAG 7B29BBB8B438737CA65F824F11AF405F5DC17450CC2E3072B96FB06F383979EB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -474,10 +474,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
                 switch ( level ) {
                     case 'Minor':
-                        this.critRecord.inspectionLevel = this.rispecificcriteriadomain.ipSetup.initMinorSampLvl1916;
+                        this.critRecord.inspectionLevel = this.rispecificcriteriadomain.riSetup.initMinorSampLvl1916;
                         break;
                     case 'Major':
-                        this.critRecord.inspectionLevel = this.rispecificcriteriadomain.ipSetup.initMajorSampLvl1916;
+                        this.critRecord.inspectionLevel = this.rispecificcriteriadomain.riSetup.initMajorSampLvl1916;
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
@@ -510,13 +510,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.inspectionLevelDisable = true;
             this.percentQtyDisable = false;
         } else if ( this.critRecord.planCode == "Z14" ) {
-            if ( this.rispecificcriteriadomain.ipSetup.lockoutZCritAql == "T" ) {
+            if ( this.rispecificcriteriadomain.riSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
             } else {
                 this.aqlDisable = false;
             }
 
-            if ( this.rispecificcriteriadomain.ipSetup.lockoutZCritInspLevel == "T" ) {
+            if ( this.rispecificcriteriadomain.riSetup.lockoutZCritInspLevel == "T" ) {
                 this.inspectionLevelDisable = true;
             } else {
                 this.inspectionLevelDisable = false;
@@ -736,17 +736,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.rispecificcriteriadomain.createNewDisable = true;
         this.critRecord = {};
         this.critRecord.measurementType = "A";
-        this.critRecord.planCode = this.rispecificcriteriadomain.ipSetup.sampMthdDflt ? this.rispecificcriteriadomain.ipSetup.sampMthdDflt : "";
-        this.critRecord.aql = this.rispecificcriteriadomain.ipSetup.aqlDflt ? this.rispecificcriteriadomain.ipSetup.aqlDflt : "";
-        this.critRecord.inspectionLevel = this.rispecificcriteriadomain.ipSetup.inspLevelDflt ? this.rispecificcriteriadomain.ipSetup.inspLevelDflt : "";
-        this.critRecord.units2 = this.rispecificcriteriadomain.ipSetup.defUnits ? this.rispecificcriteriadomain.ipSetup.defUnits : "";
-        this.critRecord.classification = this.rispecificcriteriadomain.ipSetup.dfltClassification ? this.rispecificcriteriadomain.ipSetup.dfltClassification : "";
-        this.critRecord.firstarticle = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "F" ? "T" : "F";
-        this.critRecord.lotByLot = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "L" ? "T" : "F";
-        this.critRecord.periodicInsp = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "P" ? "T" : "F";
+        this.critRecord.planCode = this.rispecificcriteriadomain.riSetup.sampMthdDflt ? this.rispecificcriteriadomain.riSetup.sampMthdDflt : "";
+        this.critRecord.aql = this.rispecificcriteriadomain.riSetup.aqlDflt ? this.rispecificcriteriadomain.riSetup.aqlDflt : "";
+        this.critRecord.inspectionLevel = this.rispecificcriteriadomain.riSetup.inspLevelDflt ? this.rispecificcriteriadomain.riSetup.inspLevelDflt : "";
+        this.critRecord.units2 = this.rispecificcriteriadomain.riSetup.defUnits ? this.rispecificcriteriadomain.riSetup.defUnits : "";
+        this.critRecord.classification = this.rispecificcriteriadomain.riSetup.dfltClassification ? this.rispecificcriteriadomain.riSetup.dfltClassification : "";
+        this.critRecord.firstarticle = this.rispecificcriteriadomain.riSetup.inspTypeDflt == "F" ? "T" : "F";
+        this.critRecord.lotByLot = this.rispecificcriteriadomain.riSetup.inspTypeDflt == "L" ? "T" : "F";
+        this.critRecord.periodicInsp = this.rispecificcriteriadomain.riSetup.inspTypeDflt == "P" ? "T" : "F";
         this.critRecord.sourceInsp = "F";
         this.critRecord.appliesToCertify = "F";
-        this.critRecord.engineering = this.rispecificcriteriadomain.ipSetup.inspTypeDflt == "E" ? "T" : "F";
+        this.critRecord.engineering = this.rispecificcriteriadomain.riSetup.inspTypeDflt == "E" ? "T" : "F";
         this.critRecord.partNumber = this.getPartNumberBasedOnState();
         this.critRecord.operationCode = null;
         this.critRecord.processCode = null;
@@ -778,7 +778,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
-        this.oldMethod = this.rispecificcriteriadomain.ipSetup.sampMthdDflt ? this.rispecificcriteriadomain.ipSetup.sampMthdDflt : "";
+        this.oldMethod = this.rispecificcriteriadomain.riSetup.sampMthdDflt ? this.rispecificcriteriadomain.riSetup.sampMthdDflt : "";
         this.oldClassification = null;
         if (isFromCopyHeader) {
             this.copyHeaderFromCurrentRecord();
@@ -817,14 +817,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     getCritStatusBasedOnParams () {
         let critStatus = "";
-        if ( this.rispecificcriteriadomain.ipSetup.reqCritApproval == "F" ) {
+        if ( this.rispecificcriteriadomain.riSetup.reqCritApproval == "F" ) {
             critStatus = "A";
         } else {
-            // if ( this.rispecificcriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
             critStatus = "W";
-            // } else {
-            //     critStatus = "N";
-            // }
         }
 
         return critStatus;
