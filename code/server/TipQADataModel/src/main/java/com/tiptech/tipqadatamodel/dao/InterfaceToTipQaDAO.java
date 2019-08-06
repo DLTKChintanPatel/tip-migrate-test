@@ -1,4 +1,4 @@
-// LINT_TAG 1F922BF7DDE0ED8A8CA1F2C00110ACF376724C9D0DE8AD54739CE4AC1C0B17B4
+// LINT_TAG 732252A82245268DECF4678EA75204A4D5AD8FF504E60A21C0DE2594D78F6BFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3912,9 +3912,6 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
 
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(businessUnit);
-
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Department");
             List<StgDepartment> stgDepartments = stgDepartmentDAO.getStgDepartmentList(businessUnit);
@@ -3924,7 +3921,7 @@ public class InterfaceToTipQaDAO {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Department record: " + stgDepartment.getDeptCode(), logs);
 
-                    GDepartments gDepartment = departmentDAO.getDepartmentByDeptNumber(businessUnitList, stgDepartment.getDeptNumber());
+                    GDepartments gDepartment = stgDepartmentDAO.getGDepartment(stgDepartment.getDeptNumber(), businessUnit);
                     Boolean newRecord = !(gDepartment.getGdepartmentsPk() > 0L);
 
                     if ("A".equals(gDepartment.getRStatus())) {
@@ -3933,6 +3930,10 @@ public class InterfaceToTipQaDAO {
                         }
                         
                         copyProperties(stgDepartment, gDepartment, getNullPropertyNames(stgDepartment));
+
+                        if (newRecord) {
+                            gDepartment.setAppliesToDmViewer("F");
+                        }
 
                         Boolean saveResult = true;
                         try {

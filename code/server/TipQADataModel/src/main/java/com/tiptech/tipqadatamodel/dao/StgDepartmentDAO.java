@@ -1,6 +1,7 @@
-// LINT_TAG 61539DC6BBD29391B3EEA5CC6DC7A53F4A6844E15F91620FD20485F094102A1F
+// LINT_TAG D8A67E0665AA6A4696F3E07AFD9460C67A3A592E30A23E6872A4549B7B55CD47
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -17,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 @Repository(value = "StgDepartmentDAO")
 public class StgDepartmentDAO {
@@ -41,6 +43,25 @@ public class StgDepartmentDAO {
         cr.add(Restrictions.in("transType", transType));
         List<StgDepartment> departmentList = (List<StgDepartment>) cr.list();
         return  departmentList;
+    }
+
+    public GDepartments getGDepartment(String deptNumber, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDepartments.class);
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("deptNumber", deptNumber));
+
+        GDepartments department = (GDepartments) cr.uniqueResult();
+
+        if (Objects.isNull(department)) {
+            department = new GDepartments();
+            department.setRStatus("A");
+            department.setBusinessUnit(businessUnit);
+        }
+
+        return department;
     }
 
     public Boolean saveStgDepartment(StgDepartment stgDepartment, Boolean isNewRecord, long logId,

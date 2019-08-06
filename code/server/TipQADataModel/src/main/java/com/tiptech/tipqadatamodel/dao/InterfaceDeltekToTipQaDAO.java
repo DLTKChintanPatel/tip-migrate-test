@@ -1,4 +1,4 @@
-// LINT_TAG 9DFA6E2FD6BB3CD696967299CE23229485CA42B251D81B0FBE7E6447D98CAA6D
+// LINT_TAG 637BC7579508021F12FFFBF0A250EEC2D36D9CC9CC92FBC689E138FB3650373E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2861,6 +2861,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     stgDepartment.setrStatus("A");
                     stgDepartment.setTransType("A");
+                    stgDepartment.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgDepartment.setHostLastImportDate(dateUtils.getDateTime());
                     stgDepartment.setHostMrpType(agentInfo.getMrpType());
                     stgDepartment.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[4]));
