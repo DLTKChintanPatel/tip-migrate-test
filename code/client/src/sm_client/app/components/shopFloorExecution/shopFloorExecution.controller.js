@@ -1,4 +1,4 @@
-// LINT_TAG 1FE9381ADDB36B8CBC649592DCC358DE7822AA8527F5CA9265E0D522B767C616
+// LINT_TAG 2ED00B644B38E6CFE95138C892107899EEFD483697247B994C9BC3491917867D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1917,6 +1917,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getMaterialExpirViewOverrideList() {
         this.materialExpirViewOverrideGridData = [];
+        this.viewOverrideAttachSettings.attachmentGrp = 0;
         let params = {
             "modLinkFrom":  "SFE_MAT_ALLOC",
             "matAllocSnsn": this.elementIdSn,
@@ -1960,9 +1961,9 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
 
-        gridConfig.onRowClick = (e) => {
-            this.viewOverrideAttachSettings.attachmentGrp = e.data.overrideAttachmentGrp;
-            this.currentSelectedViewOverrideRecord = e.data;
+        gridConfig.onSelectionChanged = (e) => {
+            this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
+            this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
         };
 
         return gridConfig;
