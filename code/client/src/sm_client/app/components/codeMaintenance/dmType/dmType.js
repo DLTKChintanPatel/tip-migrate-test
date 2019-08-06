@@ -29,6 +29,7 @@ import dmTypeEscalation from './dmTypeEscalation/dmTypeEscalation';
 import dmTypeHistory from './dmTypeHistory/dmTypeHistory';
 import dmTypeCodeUsage from './dmTypeCodeUsage/dmTypeCodeUsage';
 import dmTypeUiConfig from './dmTypeUiConfig/dmTypeUiConfig';
+import notificationTemplateFindForm from '../../common/notificationTemplateFindForm/notificationTemplateFindForm';
 
 let dmtype = angular.module( 'app.dmtype', [
     'ui.router',
@@ -49,7 +50,8 @@ let dmtype = angular.module( 'app.dmtype', [
     dmTypeEscalation.name,
     dmTypeHistory.name,
     dmTypeCodeUsage.name,
-    dmTypeUiConfig.name
+    dmTypeUiConfig.name,
+    notificationTemplateFindForm.name
     //dmTypeCauseCodeRelation.name,
     //dmTypeDefectCodeRelation.name,
     //dmTypeDispCodeRelation.name

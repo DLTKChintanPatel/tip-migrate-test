@@ -33,6 +33,7 @@ import chTypeRelProgramCode from './chTypeRelations/chTypeRelProgramCode/chTypeR
 import chTypeRelApprovalGroup from './chTypeRelations/chTypeRelApprovalGroup/chTypeRelApprovalGroup';
 import chTypeUiConfig from './chTypeUiConfig/chTypeUiConfig';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
+import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
 
 let chType = angular.module('app.chType', [
     'ui.router',
@@ -58,7 +59,8 @@ let chType = angular.module('app.chType', [
     chTypeRelProgramCode.name,
     chTypeRelApprovalGroup.name,
     chTypeUiConfig.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    notificationTemplateFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
