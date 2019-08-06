@@ -1,4 +1,4 @@
-// LINT_TAG DD80D5C12F44936911EC5077AC0F68176C2E948E26F81D8317C0CCC08E309677
+// LINT_TAG E508C9C7A9C16480234D454D0DF622DCB7AC04EA21F643908EB232179146B332
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2777,33 +2777,78 @@ class ShopFloorExecutionController extends ComponentController {
         return columns;
     }
 
+    getLatestRequiredTools() {
+        let self = this;
+        if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.selectedWorkOrderData.routeRev) {
+            let params = {
+                "workOrder":     this.domain.selectedWorkOrderData.workOrder,
+                "routeRev":      this.domain.selectedWorkOrderData.routeRev,
+                "businessUnit":  this.userData.businessUnit,
+                "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F",
+                "partNumber":    this.domain.selectedWorkOrderData.partNumber
+            };
+            return this.dataService.getOperationsList(params).then(data => {
+                if (data.data.message) {
+                    self.warningMessage = data.data.message;
+                    self.openWarningModel();
+                } else {
+                    self.allShopToolsGridData = data.data.sfeToolUsage ? data.data.sfeToolUsage : [];
+                    self.critReqToolListingData = data.data.requiredToolsList ? data.data.requiredToolsList : [];
+                }
+            });
+        }
+    }
+
     //Validate required tools usage
     validateRequiredTools(completeAll) {
-        let isValid = true;
-        let opToolUsageData = this.allShopToolsGridData;
-        let critRequiredTools = angular.copy(this.critReqToolListingData);
-        let operationCodeList = this.domain.originalOperationGridData;
-        this.reqToolSatisfiedValid(opToolUsageData, critRequiredTools, operationCodeList);
-        let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
-        if (unSatisfiedRequiredTools.length > 0) {
-            let operationCodes = unSatisfiedRequiredTools.map(item => item.operationCode).join(", ");
-            if (this.domain.snSetup.toolNumbersEntered == 'P') {
-                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
-                warningMessage = warningMessage.replace("%1%", operationCodes);
-                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (this.domain.snSetup.toolNumbersEntered == 'M') {
-                let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
-                warningMessage = warningMessage.replace("%1%", operationCodes);
-                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.completions(completeAll, true);
-                        }
+        const promise = this.getLatestRequiredTools();
+        if (promise) {
+            promise.then(() => {
+                let opToolUsageData = this.allShopToolsGridData;
+                let critRequiredTools = angular.copy(this.critReqToolListingData);
+                let currentOperation = this.domain.originalOperationGridData.find(item => {
+                    return this.domain.currentOperationInfo.operation.operationCode == item.operationCode
+                        && this.domain.currentOperationInfo.operation.businessUnit == item.businessUnit
+                        && this.domain.currentOperationInfo.operation.revision == item.opcodeRevision;
+                });
+
+                if (currentOperation != null && opToolUsageData.length > 0 && critRequiredTools.length > 0) {
+                    let filteredToolUsageData = opToolUsageData.filter(item => {
+                        return ( currentOperation.operationCode === item.operation )
+                        // && ( currentOperation.partNumber === item.partNumber )
+                        && ( currentOperation.stepOrder === item.stepOrder )
+                        && ( currentOperation.stepOrderSub === item.stepOrderSub );
                     });
-            }
-            isValid = false;
+                    critRequiredTools = critRequiredTools.filter(item => {
+                        return (currentOperation.operationCode === item.operationCode)
+                        && (currentOperation.opcodeRevision === item.revision)
+                        && (currentOperation.businessUnit === item.businessUnit);
+                    });
+                    this.normalizeAllReqAssetValid(critRequiredTools);
+                    this.compareToolNumAndAssetNumValid(filteredToolUsageData, critRequiredTools);
+                }
+                let unSatisfiedRequiredTools = critRequiredTools.filter(item => item.req_satisfied == false);
+                if (unSatisfiedRequiredTools.length > 0) {
+                    let operationCode = currentOperation.operationCode;
+                    if (this.domain.snSetup.toolNumbersEntered == 'P') {
+                        let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN_FOR_OPERATION");
+                        warningMessage = warningMessage.replace("%1%", operationCode);
+                        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (this.domain.snSetup.toolNumbersEntered == 'M') {
+                        let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN_FOR_OPERATION");
+                        warningMessage = warningMessage.replace("%1%", operationCode);
+                        this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.completions(completeAll, true);
+                                }
+                            });
+                    }
+                } else {
+                    this.completions(completeAll, true);
+                }
+            });
         }
-        return isValid;
     }
 
     reqToolSatisfiedValid(toolUsageData, critRequiredToolsData, operationCodeList) {
@@ -2865,7 +2910,8 @@ class ShopFloorExecutionController extends ComponentController {
         //     return;
         // }
 
-        if (!(ignoreReqToolValidation || this.validateRequiredTools(completeAll))) {
+        if (!ignoreReqToolValidation) {
+            this.validateRequiredTools(completeAll);
             return;
         }
 
