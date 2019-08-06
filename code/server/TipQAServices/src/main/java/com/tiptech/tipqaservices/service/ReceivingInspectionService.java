@@ -1,4 +1,4 @@
-// LINT_TAG 96DF6C4A4C50E0BCD330B121EC2CA5E3021584679D4007964BCAA30035EC3AE0
+// LINT_TAG 1A69D327714BE16A9D124B488009F91F0208787D563BC08964F30F5E7EC0EB20
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5197,7 +5197,7 @@ public class ReceivingInspectionService {
                 riRecord.getQtyRejected().equals(oldRecord.getQtyRejected()) &&
                 riRecord.getQtyMrb().equals(oldRecord.getQtyMrb()) &&
                 riRecord.getQtyScrap().equals(oldRecord.getQtyScrap()) &&
-                riRecord.getQtyDestroyed().equals(oldRecord.getQtyAccepted())) {
+                riRecord.getQtyDestroyed().equals(oldRecord.getQtyDestroyed())) {
             return;
         }
         GHostTrans gHostTrans = null;
@@ -5319,7 +5319,7 @@ public class ReceivingInspectionService {
         
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         
-        if(!isNullorEmpty(riRecord.getTraceFromHost())) {
+        if(!isNullorEmpty(riRecord.getTraceFromHost()) && !("DELTEK".equals(bu.getInterfaceType()) && "Receipt".equals(bu.getSerialLotAssignmentAt()) && "F".equals(riRecord.getTraceFromHost()))) {
             for (RiTransactDTO riTransactDTO : inspectionResponseDTO.getTransactList()) {
                 GHostTransDisp gHostTransDisp = null;
                 //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
@@ -5337,6 +5337,34 @@ public class ReceivingInspectionService {
                         continue;
                     }
                 }
+                if(!"DELTEK".equals(bu.getInterfaceType()) || "Receipt".equals(bu.getSerialLotAssignmentAt()) || ("Accept".equals(bu.getSerialLotAssignmentAt()) && !"F".equals(riRecord.getTraceFromHost()))) {
+                    switch (riRecord.getTraceFromHost()) {
+                        case "SERIAL":
+                            gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
+                            break;
+                        case "LOT":
+                            gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
+                            break;
+                        case "DATE":
+                            gHostTransDisp.setDateCode(riTransactDTO.getDateCode());
+                            break;
+                        case "HEAT":
+                            gHostTransDisp.setHeatCode(riTransactDTO.getHeatCode());
+                            break;
+                        case "TRACE":
+                            gHostTransDisp.setTraceCode(riTransactDTO.getTraceCode());
+                            break;
+                        default:
+                            break;
+                    }
+                } else {
+                    if("T".equals(gItemMaster.getTraceBySerialNumber())) {
+                        gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
+                    }
+                    if("T".equals(gItemMaster.getTraceByLotCode())) {
+                        gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
+                    }
+                }
                 gHostTransDisp.setTranstat("R");
                 gHostTransDisp.setModuleCode("RI");
                 gHostTransDisp.setinspId(riRecord.getRisn());
@@ -5350,34 +5378,12 @@ public class ReceivingInspectionService {
                 gHostTransDisp.setSystemLot(riTransactDTO.getSystemLot());
                 gHostTransDisp.setArdNumber(riTransactDTO.getArdNumber());
                 gHostTransDisp.setHostOrderNumber(riTransactDTO.getHostOrderNumber());
-                switch(riRecord.getTraceFromHost()) {
-                    case "SERIAL":
-                        gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
-                        break;
-                    case "LOT":
-                        gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
-                        break;
-                    case "DATE":
-                        gHostTransDisp.setDateCode(riTransactDTO.getDateCode());
-                        break;
-                    case "HEAT":
-                        gHostTransDisp.setHeatCode(riTransactDTO.getHeatCode());
-                        break;
-                    case "TRACE":
-                        gHostTransDisp.setTraceCode(riTransactDTO.getTraceCode());
-                        break;
-                    default:
-                        break;
-                }
                 gHostTransDisp.setInspId(riRecord.getRisn());
                 gHostTransDisp.setShelfLifeExpire(riTransactDTO.getShelfLifeExpire());
                 if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
                     gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
                 } else {
                     gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransactDTO, riRecord.getBusinessUnit()));
-                }
-                if("DELTEK".equals(bu.getInterfaceType())) {
-                    
                 }
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
                 gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());

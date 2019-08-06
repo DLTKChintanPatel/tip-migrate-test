@@ -1,4 +1,4 @@
-// LINT_TAG 46EF5ABC788644BBC046CD1395C936368B3D7EE6084B25B97724D29A8DD4C05
+// LINT_TAG E41E9ACE1E26ABDD3099D69BFE01BF652A5BE82A8E6150BF83BC51B40F24777C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,6 +175,7 @@ public class BusinessUnitDTO{
      private String sendOnlyCompletedReceiver;
      private String autoCreateLotConfiguration;
      private String workOrderAsLotCode;
+     private String useCauseCodePaymentDisp;
      // Non db field for tree list AC
      private String parentId;
 
@@ -1428,6 +1429,14 @@ public class BusinessUnitDTO{
 
     public void setWorkOrderAsLotCode(String workOrderAsLotCode) {
         this.workOrderAsLotCode = workOrderAsLotCode;
+    }
+
+    public String getUseCauseCodePaymentDisp() {
+        return useCauseCodePaymentDisp;
+    }
+
+    public void setUseCauseCodePaymentDisp(String useCauseCodePaymentDisp) {
+        this.useCauseCodePaymentDisp = useCauseCodePaymentDisp;
     }
     
     
