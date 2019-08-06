@@ -1,4 +1,4 @@
-// LINT_TAG C3012AE46CCAEACF9DD462FE7251BBCF925943DC3BA8334D2FAC20BB31D4115B
+// LINT_TAG 8261A5121BAA2AB19347963281592A91B3C0E4F1E816351879FC05E44E260BC4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5337,24 +5337,20 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(!"DELTEK".equals(bu.getInterfaceType()) || "Receipt".equals(bu.getSerialLotAssignmentAt()) || ("Accept".equals(bu.getSerialLotAssignmentAt()) && !"F".equals(riRecord.getTraceFromHost()))) {
-                    switch (riRecord.getTraceFromHost()) {
-                        case "SERIAL":
-                            gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
-                            break;
-                        case "LOT":
-                            gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
-                            break;
-                        case "DATE":
-                            gHostTransDisp.setDateCode(riTransactDTO.getDateCode());
-                            break;
-                        case "HEAT":
-                            gHostTransDisp.setHeatCode(riTransactDTO.getHeatCode());
-                            break;
-                        case "TRACE":
-                            gHostTransDisp.setTraceCode(riTransactDTO.getTraceCode());
-                            break;
-                        default:
-                            break;
+                    if(riRecord.getTraceFromHost().contains("SERIAL")) {
+                        gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
+                    }
+                    if(riRecord.getTraceFromHost().contains("LOT")) {
+                        gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
+                    }
+                    if(riRecord.getTraceFromHost().contains("DATE")) {
+                        gHostTransDisp.setDateCode(riTransactDTO.getDateCode());
+                    }
+                    if(riRecord.getTraceFromHost().contains("HEAT")) {
+                        gHostTransDisp.setHeatCode(riTransactDTO.getHeatCode());
+                    }
+                    if(riRecord.getTraceFromHost().contains("TRACE")) {
+                        gHostTransDisp.setTraceCode(riTransactDTO.getTraceCode());
                     }
                 } else {
                     if("T".equals(gItemMaster.getTraceBySerialNumber())) {
