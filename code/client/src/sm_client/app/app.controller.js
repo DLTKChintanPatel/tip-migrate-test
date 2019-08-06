@@ -1,4 +1,4 @@
-// LINT_TAG FF18729533FBD33E38BE6EBAB7B601A0DB0B83C6C13147717F1DEFF1E03BAFE4
+// LINT_TAG 2A94686FCA22D03E4B5945C8EF1C0DE8DFFEF0CF4F7C52992A0B064858830768
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4193,7 +4193,7 @@ class AppController extends ComponentController {
                 if (data.data.message) {
                     this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.gtStockRoomListWithDups = data.data.gtAccess;
+                    this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
                     this.stockRoomMap = {};
                     for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
                         let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;

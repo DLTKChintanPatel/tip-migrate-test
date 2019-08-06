@@ -1,4 +1,4 @@
-// LINT_TAG BDF9AE5FE24DF5A237AD42360B8CACDC8991CCE78BE4CA267B77B17D3C7E2F23
+// LINT_TAG 309639E2DD298332C3520B91CF01212206A9A8ECA27B97BAB8001F12156B4064
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -7,10 +7,11 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../g
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class GtProcessIdentController extends GtProcessController {
-    constructor ( gtProcessIdentService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("gtProcessIdent", dataService, gtprocessdomain, gtProcessIdentService, $state, $stateParams, $q, $scope, $timeout);
+    constructor ( gtProcessIdentService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("gtProcessIdent", dataService, gtprocessdomain, gtProcessIdentService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.gtProcessIdentService = gtProcessIdentService;
+
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "processIdent tip:logout", event );
             this.removeOrAddListeners( false );
@@ -43,12 +44,14 @@ class GtProcessIdentController extends GtProcessController {
             self.$state.go(self.$state.current, {}, { "reload": true });
         } );
 
-        self.defaultUiFields();
+        this.sro = true;
+        
         self.domain.gtProcessIdent = {};
         if (self.domain.gtCalRecord) {
             self.domain.gtProcessIdent = angular.copy(self.domain.gtCalRecord);
         } else {
             self.domain.gtProcessIdent.toolNum = self.domain.gtSelectRow.toolNum;
+            self.domain.gtProcessIdent.businessUnit = self.domain.gtSelectRow.businessUnit;
             self.domain.gtProcessIdent.calDueDate = self.domain.gtSelectRow.calDueDate;
         }
         self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
@@ -63,6 +66,11 @@ class GtProcessIdentController extends GtProcessController {
         self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
         self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
         self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
+        if (self.domain.gtProcessIdent.gtsn) {
+            this.sro = false;
+        }
+
+        self.defaultUiFields();
 
         self.updateViews(self);
     }
@@ -297,7 +305,7 @@ class GtProcessIdentController extends GtProcessController {
                 "elementType":             "number",
                 "displayLabelID":          "TEMPERATURE",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.sro,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.gtProcessIdent",
@@ -315,7 +323,7 @@ class GtProcessIdentController extends GtProcessController {
                 "elementType":             "number",
                 "displayLabelID":          "HUMIDITY",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.sro,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.gtProcessIdent",

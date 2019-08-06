@@ -1,4 +1,4 @@
-// LINT_TAG 25C3711527E18B026D5ECCE59FACA40366767AF82C05A4DA97FDC42DFE0048A9
+// LINT_TAG 69A354CD72148DCB2EB0E38D723AC83DBE382BD4F1EF066BBFE7DAB3574BD66B
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -11,11 +11,10 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 
 class GtProcessToolCriteriaController extends GtProcessController {
     constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout);
+        super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.domain = gtprocessdomain;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
         this.userData = this.dataService.getUser().getUserData();

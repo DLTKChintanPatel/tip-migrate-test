@@ -1,4 +1,4 @@
-// LINT_TAG 4E6B42BD96105809851C07923A1FE1A8B7EEBA516FBF01DEF641647F576BBBD0
+// LINT_TAG 781132D27C43EF1A14C8A0B755472319026A2FD7B7883D5DEE6D2BABE22EDC65
 'use strict';
 import $log from 'hlog';
 
@@ -16,25 +16,24 @@ class GTMasterDomain {
         this.currentSelectedRecord = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
-        
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.commentUpdated = false;
         this.attachmentUpdated = false;
         this.saveDataDisable = true;
-        if( this.gtMaster ) {
+        if ( this.gtMaster ) {
             this.gtMaster.isInitilized = false;
         }
     }
@@ -53,7 +52,7 @@ class GTMasterDomain {
 
     dumpToLog () {
         $log.info( 'GTMasterDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new GTMasterDomain();

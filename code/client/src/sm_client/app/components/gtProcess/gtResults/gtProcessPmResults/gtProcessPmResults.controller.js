@@ -1,4 +1,4 @@
-// LINT_TAG 8858AFEAE3073A283CC058A40D4D09558E21626F2C7CDD656D7318B965AE3085
+// LINT_TAG BCE8DCED8611D3C40518641D16508EAD2B720A03FCB729E4FA55654D7AD1E5AE
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -20,8 +20,8 @@ import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationProm
 import { openMaintenanceDetails } from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.controller';
 
 class GtProcessPmResultsController extends GtResultController {
-    constructor(gtProcessPmResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile) {
-        super("gtProcessPmResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice);
+    constructor(gtProcessPmResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
+        super("gtProcessPmResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

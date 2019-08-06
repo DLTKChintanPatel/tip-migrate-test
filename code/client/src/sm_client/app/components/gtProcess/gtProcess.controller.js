@@ -1,4 +1,4 @@
-// LINT_TAG 905735B3FEFC6370300F75859731A0FCFDCB6B130A6888A30D8678C71C9BAC55
+// LINT_TAG 1ADE13B9708285C479505A420661828AD43F62F6745F89E1A5A8F026E966042A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { gridGetSelectedRowsDataAll, getGridInstance } from '../grid/grid.contro
 class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope, gtprocessdomain);
         this.name = "gtProcess";
         this.dataService = dataService;
@@ -18,6 +18,7 @@ class GtProcessController extends ComponentController {
         this.$stateParams = $stateParams;
         this.timeout = $timeout;
         this.$state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
@@ -81,6 +82,7 @@ class GtProcessController extends ComponentController {
 
     initiate() {
         this.init();
+        this.isInit = true;
         this.assetNumber = this.domain.gtSelectRow.toolNum;
         if (this.domain.processChoice == 'C') { //Calibration
             this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
@@ -101,7 +103,7 @@ class GtProcessController extends ComponentController {
 
     initOkClick() {
         let params = {
-            "isInit":       true,
+            "isInit":       this.isInit,
             "businessUnit": this.userData.businessUnit,
             "assetNumber":  this.assetNumber,
             "processInit":  {
@@ -113,6 +115,10 @@ class GtProcessController extends ComponentController {
         if (this.domain.processChoice == 'C') { //Calibration
             angular.element('#initCalModal').modal('hide');
             params.processInit.toolsType = this.dynamicPrefixType.id;
+            if (!this.isInit) {
+                this.runPreviewCrit(params);
+                return;
+            }
         } else {
             angular.element('#initPmModal').modal('hide');
             params.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
@@ -120,16 +126,23 @@ class GtProcessController extends ComponentController {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
         }
+        let self = this;
         this.dataService.saveUpdateGtProcess(params).then( data => {
+            $log.info("saveUpdateGtProcess: ", data);
             data = data.data;
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#gtWarn').modal('show');
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.toolCriteria = data.toolCriteria;
-                if (data.toolCriteria.length > 0) {
-                    this.reloadData(data.toolCriteria[0]);
-                }
+                self.domain.toolCriteria = data.toolCriteria;
+                self.domain.selectedGtProcessData = data;
+                self.domain.gtCalRecord = data.gtCalRecord;
+                self.domain.setToolCriteria(data.toolCriteria);
+                this.domain.gtSelectRow.inspStatus = "S";
+                this.domain.gtSelectRow.gtsn = data.gtCalRecord.gtsn;
+                // if (data.toolCriteria.length > 0) {
+                //     this.reloadData(data.toolCriteria[0]);
+                // }
+                self.scope.$broadcast('GT_PROCESS_CHANGED');
                 //this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
             }
         });
@@ -147,8 +160,7 @@ class GtProcessController extends ComponentController {
         this.dataService.getgtProcessData(request)
             .then(data => {
                 if ( data.data.message ) {
-                    self.warningMessage = self.getVariMessage(data.data.message);
-                    angular.element( '#gtWarn' ).modal( 'show' );
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.selectedGtProcessData = data.data;
                     self.domain.gtCalRecord = data.data.gtCalRecord;
@@ -292,8 +304,7 @@ class GtProcessController extends ComponentController {
                     $log.info("saveUpdateGtProcess: ", data);
                     data = data.data;
                     if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#gtWarn').modal('show');
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.toolCriteria) {
                             this.domain.toolCriteria = data.toolCriteria;
@@ -334,29 +345,40 @@ class GtProcessController extends ComponentController {
 
     getPreviewCrit() {
         if (!this.objectIsEmpty(this.domain.gtSelectRow)) {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "calType":      this.domain.processChoice,
-                "commRefNum":   this.domain.gtSelectRow.commRefNum,
-                "toolNum":      this.domain.gtSelectRow.toolNum
-            };
-            if (this.domain.gtSelectRow.gtsn) {
-                params.toolsType = "I";
+            if (this.domain.processChoice == 'C') { //Calibration
+                this.isInit = false;
+                this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+                this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
+                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
+                angular.element('#initCalModal').modal('show');
             } else {
-                params.toolsType = "N";
+                this.runPreviewCrit();
             }
-            this.dataService.getGtPreviewCrit(params).then(data => {
-                $log.info('get pwadmin: ', data);
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.domain.gtPreviewCriteria = data.data.gtPreviewCriteria;
-                    angular.element('#previewCritModal').modal('show');
-                }
-            });
         }
+    }
+
+    runPreviewCrit(iobj) {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "gtsn":         this.domain.gtSelectRow.gtsn,
+            "calType":      this.domain.processChoice,
+            "commRefNum":   this.domain.gtSelectRow.commRefNum,
+            "toolNum":      this.domain.gtSelectRow.toolNum
+        };
+
+        if (iobj) {
+            params.toolsType = iobj.processInit.toolsType;
+        }
+        this.dataService.getGtPreviewCrit(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.data.message) {
+                this.$state.go('error', { "data": data.data.message });
+            } else {
+                this.domain.gtPreviewCriteria = data.data.gtPreviewCriteria;
+                angular.element('#previewCritModal').modal('show');
+            }
+        });
     }
 
     IsCritSelected() {
@@ -477,9 +499,9 @@ class GtProcessController extends ComponentController {
         };
         this.dataService.getgtProcessData(request)
             .then(data => {
+                $log.info("changeRecord getgtProcessData: ", data);
                 if ( data.data.message ) {
-                    self.ipInspectMessage = self.getVariMessage(data.data.message);
-                    angular.element( '#inspectionWarning' ).modal( 'show' );
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.selectedGtProcessData = data.data;
                     self.domain.gtCalRecord = data.data.gtCalRecord;

@@ -1,4 +1,4 @@
-// LINT_TAG 96C0AD50EFED16B3FCB4D6DCA8EE0158A0817E05666B251730B7030D2E45A381
+// LINT_TAG 1BDF44880A24EFF185FA751379D89803525DAF6EE3DD4C6C924879F6C4B75688
 'use strict';
 import $log from 'hlog';
 
@@ -19,27 +19,26 @@ class GtProcessDomain {
         this.toolCriteria = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
     }
-    
-    saveCancel(){
+
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.commentUpdated = false;
         this.attachmentUpdated = false;
     }
 
-    setToolCriteria(data){
+    setToolCriteria(data) {
         this.toolCriteria = angular.copy(data);
         this.toolCriteriaOrg = angular.copy(data);
     }
 
-    resetToolCriteria(){
+    resetToolCriteria() {
         this.toolCriteria = angular.copy(this.toolCriteriaOrg);
     }
-
 
     static factory () {
         return new GtProcessDomain();
