@@ -1,4 +1,4 @@
-// LINT_TAG FCB5118701ED0DBB280ACB268FEAB51E64DE036A099168987B948FA13748D174
+// LINT_TAG F813BE872CD0FB41D27875AE92EFD707853CA397FBD88BED3FC720AE907DEBDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -18,7 +19,10 @@ import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.CaTypeExt;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -105,15 +109,36 @@ public class CaTypeService {
     
     @Autowired
     private MemoService memoService;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     public CaTypeListResponseDTO getCaTypeList(CaTypeRequestDTO request) {
         CaTypeListResponseDTO response = new CaTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<CaType> caTypeList = new ArrayList<>();
         if(isNullorEmpty(request.getUseRisk())) {
             caTypeList = caTypeDAO.getCaTypeList(request.getType(), businessUnitList);
         } else {
             caTypeList = caTypeDAO.getCaTypeListUsingRisk(request.getType(), businessUnitList, request.getUseRisk());
+        }
+        if(caTypeList != null) {
+            for (CaType caType : caTypeList) {
+                if (caType.getCaTypeExt() == null) {
+                    CaTypeExt caTypeExt = new CaTypeExt();
+                    caTypeExt.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+                    caTypeExt.setNotiTempltEscalation("Default CA Escalation Template");
+                    caTypeExt.setNotiTempltReassigned("Default CA Notification Template");
+                    caTypeExt.setNotiTempltWarnUser("Default CA Escalation Template");
+                    caType.setCaTypeExt(caTypeExt);
+                } else {
+                    caType.getCaTypeExt().setCaType(null);
+                    if (caType.getCaTypeExt().getUseEmailForCa() == null) {
+                        caType.getCaTypeExt().setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+                    }
+                }
+            }
         }
         response.setCaTypeList(caTypeList);
         return response;
@@ -122,7 +147,25 @@ public class CaTypeService {
     public CaTypeHistListResponseDTO getCaTypeHistList(CaTypeRequestDTO request) {
         CaTypeHistListResponseDTO response = new CaTypeHistListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<CaTypeHist> caTypeHistList = caTypeDAO.getCaTypeHistList(request.getType(), businessUnitList);
+        if(caTypeHistList != null) {
+            for (CaTypeHist caTypeHist : caTypeHistList) {
+                if (caTypeHist.getCaTypeExt() == null) {
+                    CaTypeExtHist caTypeExt = new CaTypeExtHist();
+                    caTypeExt.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+                    caTypeExt.setNotiTempltEscalation("Default CA Escalation Template");
+                    caTypeExt.setNotiTempltReassigned("Default CA Notification Template");
+                    caTypeExt.setNotiTempltWarnUser("Default CA Escalation Template");
+                    caTypeHist.setCaTypeExt(caTypeExt);
+                } else {
+                    caTypeHist.getCaTypeExt().setCaTypeHist(null);
+                    if (caTypeHist.getCaTypeExt().getUseEmailForCa() == null) {
+                        caTypeHist.getCaTypeExt().setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+                    }
+                }
+            }
+        }
         response.setCaTypeHistList(caTypeHistList);
         return response;
     }
@@ -154,6 +197,10 @@ public class CaTypeService {
         if(request.getCaTypeRecord().isCaTypeCommentsUpdated()) {
             newCaTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), request.getCaTypeRecord().getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
         }
+        newCaTypeRecord.getCaTypeExt().setCaType(newCaTypeRecord);
+        newCaTypeRecord.getCaTypeExt().setBusinessUnit(newCaTypeRecord.getBusinessUnit());
+        newCaTypeRecord.getCaTypeExt().setTypeCode(newCaTypeRecord.getType());
+        newCaTypeRecord.getCaTypeExt().setTypeRev(newCaTypeRecord.getTypeRev());
         caTypeDAO.updateSaveCaTypeRecord(newCaTypeRecord, request.isIsNew());
         caTypeRecord = caTypeDAO.getCaType(businessUnits, request.getCaTypeRecord().getType());
         response.setCaTypeRecord(caTypeRecord);

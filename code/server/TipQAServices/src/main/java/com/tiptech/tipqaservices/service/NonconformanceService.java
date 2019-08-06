@@ -1,4 +1,4 @@
-// LINT_TAG B8C1DB5F1A25909C2009BDA9F3FF1544031970C517FE713F366E3BCB4DFA51EC
+// LINT_TAG A098B83047C97338AD7C3C8C7FDF1D873CC09CE37B9F50BB5FB9AD5B01CA6867
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1996,6 +1996,15 @@ public class NonconformanceService {
         NcTypeListResponseDTO response = new NcTypeListResponseDTO();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
+        List<NcTypeExtDTO> ncTypeList = ncTypeDAO.getNcTypeList(buList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(ncTypeList != null) {
+            for(NcTypeExtDTO ncType: ncTypeList) {
+                if(ncType.getUseEmailForNc() == null) {
+                    ncType.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+                }
+            }
+        }
         response.setNcTypeList(ncTypeDAO.getNcTypeList(buList));
         return response;
     }
@@ -2037,6 +2046,11 @@ public class NonconformanceService {
                 //request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
             }
             request.getNcType().setWhoModified(userInfo.getLoginId());
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getNcType().getBusinessUnit());
+            
+            if(request.getNcType().getUseEmailForNc() == null) {
+                request.getNcType().setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+            }
             NcTypeExtDTO savedNcType = ncTypeDAO.saveOrUpdateNcType(session, request.getNcType(), request.isNewNcType());
             response.setNcType(savedNcType);
         }
