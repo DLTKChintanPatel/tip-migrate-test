@@ -1,4 +1,4 @@
-// LINT_TAG CA059BB48D95138FC13D45A114570ADA59ACDF16D32CCAE2A8ADF12D36B0B3EF
+// LINT_TAG B2AA7854CB0C3B73ECFA77EADA30D457EFCD05A466F931AB3740E584C2996B08
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -604,6 +604,54 @@ public class RiCriteriaDAO extends BaseDAO{
             response.add(record);
         }
         return response;
+    }
+    
+    public RiCriteria getRiSpecificCritForImport(String critCode, String partNumber, String supplier, String partRevision, String customerNumber, String siteCode, String manufacturer, String poNumber, Long poLine, String businessUnit){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT * \n");
+        sql.append( " FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
+        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine));
+        sql.append(" AND CRIT_REV = (").append("SELECT MAX(CRIT_REV) FROM RI_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n");
+        sql.append(" AND R_STATUS = 'A' AND CRIT_STATUS = 'A' \n");
+        sql.append(this.getRiSpecCritQueryString( partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer, poNumber, poLine)).append(")");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        //Add parameters in:
+        query.setParameter("businessUnit", businessUnit);
+         if ( !isNullorEmpty( supplier ) ) {
+            query.setParameter( "supplier", supplier );
+        }
+        if ( poLine != null ) {
+            query.setParameter( "poLine", poLine );
+        }
+        if ( !isNullorEmpty(poNumber) ) {
+            query.setParameter( "poNumber", poNumber );
+        }
+        if ( !isNullorEmpty( partNumber ) ) {
+            query.setParameter( "partNumber", partNumber);
+        }
+        if ( !isNullorEmpty( partRevision ) ) {
+            query.setParameter( "partRevision", partRevision );
+        }
+        if ( !isNullorEmpty( critCode ) ) {
+            query.setParameter( "critCode", critCode );
+        }
+        if ( !isNullorEmpty( customerNumber ) ) {
+            query.setParameter( "customerNumber", customerNumber );
+        }
+        if ( !isNullorEmpty( siteCode) ) {
+            query.setParameter( "siteCode", siteCode );
+        }
+        if ( !isNullorEmpty( manufacturer) ) {
+            query.setParameter( "manufacturer", manufacturer );
+        }
+        query.addEntity(RiCriteria.class);
+
+        RiCriteria riCriteria = (RiCriteria) query.uniqueResult();
+       
+        return riCriteria;
     }
     
 }
