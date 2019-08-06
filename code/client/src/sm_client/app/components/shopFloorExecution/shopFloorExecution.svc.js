@@ -1,4 +1,4 @@
-// LINT_TAG AEF6A2EFD5D7B5F911CDB86BD60EBCC1A5846AAF852BA9D8E6AD6E49CA37041
+// LINT_TAG 15AE6036BA716F2A4B12035ECA549D8C0130CBAD6CB328197C708A4412602C5B
 'use strict';
 import $log from 'hlog';
 
@@ -535,6 +535,9 @@ class ShopFloorExecutionService {
         return columns;
     }
 
+    getMaterialExpirViewOverrideList(params) {
+        return this.dataService.getMaterialExpirViewOverrideList(params).then(result => result.data);
+    }
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ShopFloorExecutionService(dataService);

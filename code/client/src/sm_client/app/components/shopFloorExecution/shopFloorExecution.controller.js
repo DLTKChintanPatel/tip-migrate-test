@@ -1,4 +1,4 @@
-// LINT_TAG 6E0115C80FE97177F9A273F645F42CE9B1D2D80CB422A9934707DD39A5DCE981
+// LINT_TAG 1FE9381ADDB36B8CBC649592DCC358DE7822AA8527F5CA9265E0D522B767C616
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1922,16 +1922,11 @@ class ShopFloorExecutionController extends ComponentController {
             "matAllocSnsn": this.elementIdSn,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getMaterialExpirViewOverrideList(params).then(res => {
-            if (res.data.message) {
-                this.domain.messageDialogBoxService.show(res.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.shopFloorExecutionService.getMaterialExpirViewOverrideList(params).then(res => {
+            if (res.message) {
+                this.domain.messageDialogBoxService.show(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.materialExpirViewOverrideGridData = res.data.materialExpirSupOverrideList;
-                if (this.materialExpirViewOverrideGridData && this.materialExpirViewOverrideGridData.length > 0) {
-                    this.materialExpirViewOverrideGridData.forEach(item => {
-                        this.loadViewOverrideMemoText(item);
-                    });
-                }
+                this.materialExpirViewOverrideGridData = res.materialExpirSupOverrideList;
                 angular.element('#materialExpirViewOverrideModal').modal('show');
             }
         });
@@ -4646,7 +4641,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "elementId":    elementId
+            "elementId":    this.elementIdSn
         };
         this.fromStartTimeStamp = true;
         this.dataService.getMaterialAllocationListWithBlankDataSegment(params).then(result => result.data)
@@ -5954,18 +5949,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     isRecordSelected() {
         return this.domain.selectedWorkOrderData.workOrder ? true : false;
-    }
-
-    loadViewOverrideMemoText(item) {
-        let descriptionMemoReqDto = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         item.overrideMtsn ? item.overrideMtsn : 0,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getMemoText(descriptionMemoReqDto).then(data => {
-            item.comments = (data.data.message == null) ? data.data.text : "";
-        });
     }
 
     //get SN PwAdmin Data
