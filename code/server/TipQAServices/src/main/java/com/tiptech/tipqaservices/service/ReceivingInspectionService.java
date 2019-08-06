@@ -1,4 +1,4 @@
-// LINT_TAG 1A69D327714BE16A9D124B488009F91F0208787D563BC08964F30F5E7EC0EB20
+// LINT_TAG C3012AE46CCAEACF9DD462FE7251BBCF925943DC3BA8334D2FAC20BB31D4115B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -188,7 +188,6 @@ import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
 import static java.util.stream.Collectors.toMap;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -2634,7 +2633,7 @@ public class ReceivingInspectionService {
         for(RiRecord rirecord : receivingInspection) {
             if(!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) {
                 ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
-                BeanUtils.copyProperties(receivingInspectionDTO, rirecord);
+                copyProperties(rirecord, receivingInspectionDTO);
                 receivingInspectionDTOList.add(receivingInspectionDTO);
             }
         }
@@ -5190,7 +5189,7 @@ public class ReceivingInspectionService {
         buList.add(riRecord.getBusinessUnit());
         long gHostTransPk = 0;
         if(isNullorEmpty(bu.getInterfaceType()) || !"F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
-                !"W".equals(riRecord.getInspStatus())) {
+                "W".equals(riRecord.getInspStatus())) {
             return;
         }
         if(riRecord.getQtyAccepted().equals(oldRecord.getQtyAccepted()) &&
@@ -5202,7 +5201,7 @@ public class ReceivingInspectionService {
         }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
-        BeanUtils.copyProperties( gHostTrans, riRecord );
+        copyProperties( riRecord, gHostTrans );
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
@@ -5420,7 +5419,7 @@ public class ReceivingInspectionService {
                         }
                         gHostTrans.setOrigLotQty(partQty);
                         GHostTrans gHostTransCopy = new GHostTrans();
-                        BeanUtils.copyProperties(gHostTransCopy, gHostTrans);
+                        copyProperties(gHostTrans, gHostTransCopy);
                         inspectionDAO.saveGHostTrans(gHostTransCopy);
                     }
                 }
