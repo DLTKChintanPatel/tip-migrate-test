@@ -1,9 +1,10 @@
-// LINT_TAG B9E51CBF62D57D53AB45AAD0E4F8083A013D34B5C2E9AEAB910C9FA36F4751FE
+// LINT_TAG 336C825E261E528282C7AAD3E3B896C9E0360C43DA6642FB3F98B710B6963513
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class ActivationController extends CaTypeController {
     constructor(activationService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, caTypeService, messageDialogBoxService) {
@@ -44,6 +45,17 @@ class ActivationController extends CaTypeController {
     approvalGroupFindFormGridClickOK(newAssignee) {
         this.domain.currentSelectedRecord[this.assigneeFindFor] = newAssignee;
         this.dataModified();
+    }
+
+    openNotificationTemplateFindForm() {
+        openNotificationTemplateFindForm(this, 'CA');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned = template.description;
+            this.dataModified();
+        }
     }
 
     changedTypeStyle() {

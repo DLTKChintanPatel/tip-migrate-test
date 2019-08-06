@@ -7643,6 +7643,18 @@ class DataService {
         return this.doPut("ri/validateInspectionCompleteForInventoryList", params);
     }
 
+    getNotificationTemplates(params) {
+        return this.doPut("notificationTemplate/getNotificationTemplates", params);
+    }
+
+    saveNotificationTemplate(params) {
+        return this.doPut("notificationTemplate/saveNotificationTemplate", params);
+    }
+
+    deleteNotificationTemplate(params) {
+        return this.doPut("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
