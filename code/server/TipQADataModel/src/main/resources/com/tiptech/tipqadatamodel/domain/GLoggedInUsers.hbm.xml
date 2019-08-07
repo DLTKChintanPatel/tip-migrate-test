@@ -25,8 +25,8 @@
         <property name="lastActive" type="timestamp">
             <column name="LAST_ACTIVE" length="8"/>
         </property>
-        <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+        <property name="sessionId" type="string">
+            <column name="SESSION_ID" length="100" not-null="true"/>
         </property>
     </class>
 </hibernate-mapping>

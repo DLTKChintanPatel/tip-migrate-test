@@ -1,4 +1,4 @@
-// LINT_TAG 5823095DF0AD20F47AB421A0F9DD7CD9B39D1A1D738B5E64A4300AF6B80A85F5
+// LINT_TAG E74FA5812E85E6DE58E489E6307BF4C8CC543F2494B3F7455F0D915701C9CCFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +66,9 @@ public class BusinessUnitHelperDAO {
                 //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData);
                 Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(lData.getBytes(Charset.forName("UTF-8")));
                 businessUnitObj.setReportHeaderImage(blob);
+            }
+            if(businessUnitObj.getNcTransType() == null || businessUnitObj.getNcTransType().isEmpty()) {
+                businessUnitObj.setNcTransType("C");
             }
             session.save(businessUnitObj);
          
