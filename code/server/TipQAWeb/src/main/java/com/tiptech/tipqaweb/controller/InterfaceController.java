@@ -1,4 +1,4 @@
-// LINT_TAG B6D9BC4B7427278CFF787BC75AAF6EFFB03478394405C4200B13EECCA45A9B47
+// LINT_TAG 327A53855DC595C66EB929D46166C8C65665342F151C8A5A4AD54DA1D3A43CD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentsInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EmailMsgRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -243,6 +245,22 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AgentInfoListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/interface/getEmailMsg", method = RequestMethod.PUT)
+    public @ResponseBody
+    EmailMsgResponseDTO getEmailMsg(@RequestBody EmailMsgRequestDTO request) {
+        EmailMsgResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = interfaceService.getEmailMsg(request.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EmailMsgResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;
