@@ -1,2 +1,0 @@
--- Change datatype of ORGANIZATION_ID from number to nvarchar
-ALTER TABLE STG_OPERATION ALTER COLUMN ORGANIZATION_ID nvarchar(10) NOT NULL;

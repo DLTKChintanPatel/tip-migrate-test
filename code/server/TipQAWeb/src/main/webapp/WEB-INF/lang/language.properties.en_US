@@ -8159,3 +8159,8 @@ USE_PAYMENT_DISPOSITION_FROM_RECEIPT_NC_CAUSE_CODE_IF_EXISTS = Use Payment Dispo
 DEFAULT_PAYMENT_DISPOSITION = Default Payment Disposition
 PAYMENT_DISPOSITION_FOR_DESTROYED_IN_TEST = Payment Disposition for Destroyed in Test
 COSTPOINT_ORDER_PAYMENT_DISPOSITION = Costpoint Order / Payment Disposition
+LOGGED_IN_USERS = Logged In Users
+LOGIN_ID = Login Id
+CONNECT_TIME = Connect Time
+LAST_ACTIVE = Last Active
+

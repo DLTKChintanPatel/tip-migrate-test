@@ -1,4 +1,4 @@
-// LINT_TAG 425FDA35E3AB34E3F40292E49B6F782207E56D02217471527732AC4970B8EDE4
+// LINT_TAG EB259F3F236DDE38922D953C451D232169009B037743DAB48B6F8A39CB09A4AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -69,6 +70,9 @@ public class BusinessUnitService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDao;
+    
+    @Autowired
+    private NotificationTemplateDAO notificationTemplateDAO;
     
     @Autowired
     private BusinessUnitHelperDAO businessUnitHelperDao;
@@ -407,7 +411,6 @@ public class BusinessUnitService {
                 this.handleSpcModuleDefaultData(businessUnit, session);                
             }
             this.handleAgentsDefaultData(businessUnit, session); // TODO
-            
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -415,6 +418,7 @@ public class BusinessUnitService {
             session.close();
             throw e;
         }
+        notificationTemplateDAO.insertDefaultNotificationTemplates(businessUnit.getBusinessUnit());
     }
     
     private void handleInsertingSecurityGroupAndPwAdmin(GBusinessUnit businessUnitObj, Session session) throws Exception{

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.CaTypeExt" optimistic-lock="version" table="CA_TYPE_EXT">
+        <comment></comment>
+        <id name="caTypePk" column="CA_TYPE_PK">
+            <generator class="foreign">
+                <param name="property">caType</param>
+            </generator>
+        </id>
+        <one-to-one name="caType" constrained="true"/>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="typeCode" type="string">
+            <column name="TYPE_CODE" length="2" not-null="true"/>
+        </property>
+        <property name="typeRev" type="long">
+            <column name="TYPE_REV" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="useEmailForCa" type="string">
+            <column name="USE_EMAIL_FOR_CA" length="1"/>
+        </property>
+        <property name="notiTempltWarnUser" type="string">
+            <column name="NOTI_TEMPLT_WARN_USER" length="100"/>
+        </property>
+        <property name="notiTempltReassigned" type="string">
+            <column name="NOTI_TEMPLT_REASSIGNED" length="100"/>
+        </property>
+        <property name="notiTempltEscalation" type="string">
+            <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
+        </property>
+
+    </class>
+</hibernate-mapping>
+
