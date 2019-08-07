@@ -1,4 +1,4 @@
-// LINT_TAG 2F467966631F3A03B98E905D31AF05D1B106280C81B13777FD9AFB74B3A326B0
+// LINT_TAG DAD2234510024AC8E18CF2F6BA0B1DDC16DF6B855CBB985BFF16C37C71F0712E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1080,7 +1080,7 @@ class TraceableResultController extends RIResultController {
                     }
                 }
             }
-            this.skipSerialNUmberValidation = false;
+            this.tccData.skipSerialPartValidation = false;
             this.serialNumberValidationFailed = false;
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
@@ -1102,13 +1102,15 @@ class TraceableResultController extends RIResultController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 
