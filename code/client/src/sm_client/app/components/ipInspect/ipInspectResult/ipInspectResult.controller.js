@@ -1,4 +1,4 @@
-// LINT_TAG 4F41E3E8EC5A849986E5311FF6006D6DBB785488C5858930E623884F9B2AA582
+// LINT_TAG CF1287683CD1E96EB9A4773F77FDD7670388BBC1D1BC76317D3A74121C54B753
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2817,7 +2817,7 @@ class IpInspectResultController extends IpInspectController {
                     }
                 }
             }
-            this.skipSerialNUmberValidation = false;
+            this.tccData.skipSerialPartValidation = false;
             this.serialNumberValidationFailed = false;
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
@@ -2839,13 +2839,15 @@ class IpInspectResultController extends IpInspectController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BEEEBED844FAA7F31F558CAA327B00A3B46CF995562DAC9A4D91CBF64DC088F7
+// LINT_TAG 1A00F09B355E592FC16B5A8BB1E06F2D46196AF347DEEE00666AE0FD2CD61E5A
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
@@ -11,14 +11,14 @@ class LoggedInUsersListController extends LoggedInUsersController {
 
         this.loggedInUsersListService = loggedInUsersListService;
         this.userData = this.dataService.getUser().getUserData();
-        
+
         this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
-        
+
         this.loggedInUsersGridContainer = this.enums.LOGGED_IN_USERS_GRID_CONTAINER;
         this.loggedInUsersGenericName = this.enums.LOGGED_IN_USERS_GRID_GENERIC_NAME;
-        
+
         let self = this;
         this.loggedInUsersGridConfig = this.getGridConfig(self);
 
@@ -40,7 +40,7 @@ class LoggedInUsersListController extends LoggedInUsersController {
 
     loadData() {
         let params = {
-            "loginId":  this.userData.loginId,
+            "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.loggedInUsersListService.getLoggedInUsersList(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG B63A140D51D14D8627E8A2E0CE4F04260688F14AA9E44B93D3408E39251F443F
+// LINT_TAG FC3189C807EE3E16FA25FDC577C59365E8A7B44357842A8C6BD0BCF42D7563CF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -483,16 +483,21 @@ class ChTypeController extends ComponentController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                let shouldPreventStateChange = this.checkShouldPreventStateChange();
-                if (shouldPreventStateChange) {
-                    event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                {
+                    super.cleanup();
+                    $log.info( "goingtostate=", super.getGoingToState() );
+                    let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                    if (shouldPreventStateChange) {
+                        event.preventDefault();
+                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    doLogout = false;
                 }
-                doLogout = false;
                 break;
+            default: {
+                break;
+            }
         }
         return doLogout;
     }

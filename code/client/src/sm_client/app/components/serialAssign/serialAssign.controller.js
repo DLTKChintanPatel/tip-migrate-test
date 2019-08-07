@@ -1,4 +1,4 @@
-// LINT_TAG F6F6F61D88A82A8B2D32E4CE7B77257C0C5ED845E252E2F9CFD97953B45B2202
+// LINT_TAG 89A56A9756C488FD34D6177A65B68E9EE53167CEFD14D931D1883B47EB969374
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2096,6 +2096,7 @@ class SerialAssignController extends ComponentController {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

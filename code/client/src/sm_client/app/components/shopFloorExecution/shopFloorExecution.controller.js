@@ -1,4 +1,4 @@
-// LINT_TAG CC1FE6C7135AD1D6775F06241260E26209EEDAFA022E9E69385EB56E5CD92CBC
+// LINT_TAG 231626702CCA25E459521A8EF040C8DAFD63447A89ECB64C2AF5E738CC989CD1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5768,13 +5768,15 @@ class ShopFloorExecutionController extends ComponentController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

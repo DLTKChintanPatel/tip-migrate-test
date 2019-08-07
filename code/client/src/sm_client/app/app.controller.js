@@ -1,4 +1,4 @@
-// LINT_TAG 948428A113A3109CA98CA370166DDDFCABF89267C6688AC8A159FC58AB0016A4
+// LINT_TAG EADAABCDE1F1847F5CB992D4608BA86763447A89D7ED22FD02C3F3C4994F5EE6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3454,11 +3454,11 @@ class AppController extends ComponentController {
                                     "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
                                 },
                                 {
-                                    "name":         lang.LOGGED_IN_USERS,
-                                    "url":          "app.accesscontrol.loggedinusers.loggedinuserslist",
+                                    "name":       lang.LOGGED_IN_USERS,
+                                    "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
                                     /*TODO: Add menuAccessMap*/
-                                    "isVisible":    true,
-                                    "accessType":   "V"
+                                    "isVisible":  true,
+                                    "accessType": "V"
                                 },
                                 {
                                     "name":       lang.TRANSACTION_LOG,

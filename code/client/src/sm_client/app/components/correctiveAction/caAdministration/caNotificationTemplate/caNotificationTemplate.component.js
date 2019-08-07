@@ -1,4 +1,4 @@
-// LINT_TAG 9DC0ED5D7E757E28FC7067F025D1DE0B995F282A697ABB18A48C464FA2915F75
+// LINT_TAG 2E35F2E86E4F3E839BAE4909070001120B1815DE0212552EC0A8F9B7D10987C5
 'use strict';
 import template from './caNotificationTemplate.html!text';
 import controller from './caNotificationTemplate.controller';
