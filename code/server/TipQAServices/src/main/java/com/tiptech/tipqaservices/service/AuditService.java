@@ -1,4 +1,4 @@
-// LINT_TAG 61FE48C1E5F341A8B31A90730EA8FC71C6E5444285101056B2B0390CB096516F
+// LINT_TAG C88BEC5DBB9261E7E24EEE4F13B35DFEDF862CD5A8C63F262570B5F5957C7089
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,6 +187,7 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -1079,6 +1080,43 @@ public class AuditService {
             }
         }
 
+        return response;
+    }
+    
+    @Transactional
+    public CriteriaDetailsResponseDTO addAuditResult(AuditResultAddRequestDTO req) throws Exception {
+        CriteriaDetailsResponseDTO response = new CriteriaDetailsResponseDTO();
+        
+        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        AmCommCrit amCommCrit = null;
+        if ("Common".equals(req.getCritType())) {
+            // get criteria
+            amCommCrit = auditDAO.getAmCommonCriteria(req.getCritCode(), buList);
+        }
+        
+        AmResult amres = new AmResult();
+        PropertyHelper.copyProperties(req, amres);
+        amres.setRevision(1);
+        amres.setWhoModified(userInfo.getLoginId());
+        Date now = utilDAO.getDBCurrentDate(session);
+        amres.setRevisionDate(now);
+        
+        if(StringUtils.isNotEmpty(req.getBlankInstructions())) {
+            //TODO
+            long mtsn = memosDAO.updateMemo(session, "AM", req.getBlankInstructions(), req.getBusinessUnit(), 0);
+            amres.setBlankInstMtsn(mtsn);
+        }
+        
+        auditDAO.updateAmResult(session, amres, true);
+        
+        response.setAmResult(amres);
+        if (amCommCrit != null) {
+            response.setCritDesc(amCommCrit.getCritDesc());
+        }
+        
         return response;
     }
     

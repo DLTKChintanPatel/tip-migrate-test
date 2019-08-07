@@ -1,4 +1,4 @@
-// LINT_TAG 58B7543DA2F8B612AE23A94F568F2E765D4FA7A303F4369EB7917B70A11B00FB
+// LINT_TAG BFA78E0298D20217F98C0926032E6147A911DB5B9AAE21A22FF211C03CCBC964
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -100,9 +102,11 @@ public class EmailDAO extends BaseDAO {
         session.saveOrUpdate(anEmail);
     }
     
-    public GEmailMsg getEmailMsg(long GEmailMsgPk) {
-     
-        return null;
+    public List<GEmailMsg> getEmailMsg(String businessUnit) {
+       List<QueryCondition> conditions = new ArrayList<>();
+       conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+       List<GEmailMsg> response =  queryList(GEmailMsg.class, conditions);
+       return response;
     }
 
 }
