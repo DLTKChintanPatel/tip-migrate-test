@@ -1,4 +1,4 @@
-// LINT_TAG FF319DD675A20B06EA1981EE845733BED167CF8100BAE89E2762C2C642F239
+// LINT_TAG 558A5D3B9FD6819F79E54F02B9CAB573A7A349A624D027534BF31870ABFE18B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFStatisticalDataDTO;
+import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
 import java.util.HashMap;
 
 /**
@@ -56,7 +57,7 @@ public class QIFService {
                                         partData.getElementsByTagName("ModelNumber").item(0).getTextContent() != null ) {
                                     partNumber = partData.getElementsByTagName("ModelNumber").item(0).getTextContent();
                                 }
-                                if (partData.getElementsByTagName("Vesrion").getLength() > 0 &&
+                                if (partData.getElementsByTagName("Version").getLength() > 0 &&
                                         partData.getElementsByTagName("Version").item(0).getTextContent() != null ) {
                                     partRevision = partData.getElementsByTagName("Version").item(0).getTextContent();
                                 }
@@ -526,5 +527,98 @@ public class QIFService {
         response.setFailQuantities(failQuantities);
         
         return response;
-    }    
+    } 
+    
+    public QIFTraceabilityDataDTO getQIFTraceabilityInfo(Document doc){
+        QIFTraceabilityDataDTO response =  new QIFTraceabilityDataDTO();
+        String customerNumber = "";
+        String supplierNumber = "";
+        String poNumber = "";
+        
+        NodeList preInspectionNodeList = doc.getElementsByTagName("PreInspectionTraceability");  
+        for (int temp = 0; temp < preInspectionNodeList.getLength(); temp++) {
+            Node preInspectionNode = preInspectionNodeList.item(temp);
+            
+            if (preInspectionNode.getNodeType() == Node.ELEMENT_NODE) {
+                Element preInspectionData = (Element) preInspectionNode;
+                if (preInspectionData.getElementsByTagName("SupplierCode").getLength() > 0 &&
+                        preInspectionData.getElementsByTagName("SupplierCode").item(0).getTextContent() != null) {
+                    supplierNumber = preInspectionData.getElementsByTagName("SupplierCode").item(0).getTextContent(); 
+                }
+                if (preInspectionData.getElementsByTagName("PurchaseOrderNumber").getLength() > 0 &&
+                        preInspectionData.getElementsByTagName("PurchaseOrderNumber").item(0).getTextContent() != null) {
+                    poNumber = preInspectionData.getElementsByTagName("PurchaseOrderNumber").item(0).getTextContent();
+                }
+                NodeList preInspectionTraceNodeList = preInspectionNode.getChildNodes();
+                for (int preInspectionTrace = 0; preInspectionTrace < preInspectionTraceNodeList.getLength(); preInspectionTrace++) {
+                    Node preInspectionTraceNode = preInspectionTraceNodeList.item(preInspectionTrace);
+                    if ("CustomerOrganization".equals(preInspectionTraceNode.getNodeName())) {
+                        Node customerOrganizationNode = preInspectionTraceNode;
+                        if (customerOrganizationNode.getNodeType() == Node.ELEMENT_NODE) {
+                            Element customerOrganization = (Element) customerOrganizationNode;
+                            if (customerOrganization.getElementsByTagName("CustomerNumber").getLength() > 0 &&
+                                    customerOrganization.getElementsByTagName("CustomerNumber").item(0).getTextContent() != null ) {
+                                customerNumber = customerOrganization.getElementsByTagName("CustomerNumber").item(0).getTextContent();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        NodeList measurementResultsParentNodeList = doc.getElementsByTagName("MeasurementsResults");
+        for (int temp = 0; temp < measurementResultsParentNodeList.getLength(); temp++) {
+            Node measurementResultsParentNode = measurementResultsParentNodeList.item(temp);
+            NodeList measurementResultsChildNodeList = measurementResultsParentNode.getChildNodes();
+            for (int measurementResultsChild = 0; measurementResultsChild < measurementResultsChildNodeList.getLength(); measurementResultsChild++) {
+                Node measurementResultsChildNode = measurementResultsChildNodeList.item(measurementResultsChild);
+                if ("MeasurementResultsSet".equals(measurementResultsChildNode.getNodeName())) {
+                    NodeList measurementResultsSetNodeList = measurementResultsChildNode.getChildNodes();
+                    for (int measurementResultsSetChild = 0; measurementResultsSetChild < measurementResultsSetNodeList.getLength(); measurementResultsSetChild++ ) {
+                        Node measurementResultsSetChildNode = measurementResultsSetNodeList.item(measurementResultsSetChild);
+                        if ("MeasurementResults".equals(measurementResultsSetChildNode.getNodeName())) {
+                            NodeList measurementResultsNodeList = measurementResultsSetChildNode.getChildNodes();
+                            for (int measurementResultsSubChild = 0; measurementResultsSubChild < measurementResultsNodeList.getLength(); measurementResultsSubChild++ ) {
+                                Node measurementResultsSubChildNode =  measurementResultsNodeList.item(measurementResultsSubChild);
+                                if ("InspectionTraceability".equals(measurementResultsSubChildNode.getNodeName())) {
+                                    Node inspectionNode = measurementResultsChildNode;
+                                    if (inspectionNode.getNodeType() == Node.ELEMENT_NODE) {
+                                        Element inspectionData = (Element) inspectionNode;
+                                        if (inspectionData.getElementsByTagName("SupplierCode").getLength() > 0 &&
+                                                inspectionData.getElementsByTagName("SupplierCode").item(0).getTextContent() != null) {
+                                            supplierNumber = inspectionData.getElementsByTagName("SupplierCode").item(0).getTextContent(); 
+                                        }
+                                        if (inspectionData.getElementsByTagName("PurchaseOrderNumber").getLength() > 0 &&
+                                                inspectionData.getElementsByTagName("PurchaseOrderNumber").item(0).getTextContent() != null) {
+                                            poNumber = inspectionData.getElementsByTagName("PurchaseOrderNumber").item(0).getTextContent();
+                                        }
+                                        NodeList inspectionTraceNodeList = inspectionNode.getChildNodes();
+                                        for (int inspectionTrace = 0; inspectionTrace < inspectionTraceNodeList.getLength(); inspectionTrace++) {
+                                            Node inspectionTraceNode = inspectionTraceNodeList.item(inspectionTrace);
+                                            if ("CustomerOrganization".equals(inspectionTraceNode.getNodeName())) {
+                                                Node customerOrganizationNode = inspectionTraceNode;
+                                                if (customerOrganizationNode.getNodeType() == Node.ELEMENT_NODE) {
+                                                    Element customerOrganization = (Element) customerOrganizationNode;
+                                                    if (customerOrganization.getElementsByTagName("CustomerNumber").getLength() > 0 &&
+                                                            customerOrganization.getElementsByTagName("CustomerNumber").item(0).getTextContent() != null ) {
+                                                        customerNumber = customerOrganization.getElementsByTagName("CustomerNumber").item(0).getTextContent();
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }      
+        
+        response.setCustomerNumber(customerNumber);
+        response.setSupplierNumber(supplierNumber);
+        response.setPoNumber(poNumber);
+        
+        return response;
+    }
 }

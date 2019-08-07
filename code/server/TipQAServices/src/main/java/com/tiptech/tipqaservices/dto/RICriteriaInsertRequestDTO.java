@@ -1,7 +1,8 @@
-// LINT_TAG 31B328DDCCC2C739539BA40745A8DEDF1731F0D0C99A2BA1DCD4838E16D71BA1
+// LINT_TAG AEA59CF131247B111BD1B504768C711CE4852C296506B84973B476F1B945DA96
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
+import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import org.apache.commons.lang3.StringUtils;
 
@@ -14,6 +15,7 @@ public class RICriteriaInsertRequestDTO extends RequestDTO {
     private String businessUnit;
     private Long risn;
     private RiCommCrit commonCriteria;
+    private RiCriteria specificCriteria;
 
     public RICriteriaInsertRequestDTO() {
     }
@@ -42,6 +44,14 @@ public class RICriteriaInsertRequestDTO extends RequestDTO {
         this.commonCriteria = commonCriteria;
     }
 
+    public RiCriteria getSpecificCriteria() {
+        return specificCriteria;
+    }
+
+    public void setSpecificCriteria(RiCriteria specificCriteria) {
+        this.specificCriteria = specificCriteria;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
@@ -62,7 +72,7 @@ public class RICriteriaInsertRequestDTO extends RequestDTO {
 
     @Override
     public String toString() {
-        return "RICriteriaInsertRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", commonCriteria=" + commonCriteria + '}';
+        return "RICriteriaInsertRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", commonCriteria=" + commonCriteria + ", specificCriteria=" + specificCriteria + '}';
     }
 
 }
