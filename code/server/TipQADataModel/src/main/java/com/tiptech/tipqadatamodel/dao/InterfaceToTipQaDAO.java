@@ -1,4 +1,4 @@
-// LINT_TAG 806C6F96BBD4F6EA7732A9D66059A0F43754D2D3525A8E3336DAF55AB0FFB145
+// LINT_TAG B4C14CAA47A83E088614D270749BABBF2B8F8B6CD2DE461DE860CEFC1E43843D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3915,42 +3915,39 @@ public class InterfaceToTipQaDAO {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Department");
             List<StgDepartment> stgDepartments = stgDepartmentDAO.getStgDepartmentList(businessUnit);
-            try {
-                for (StgDepartment stgDepartment : stgDepartments) {
-                    String errorMessage = null;
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Department record: " + stgDepartment.getDeptCode(), logs);
+            for (StgDepartment stgDepartment : stgDepartments) {
+                String errorMessage = null;
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Department record: " + stgDepartment.getDeptNumber(), logs);
 
-                    GDepartments gDepartment = stgDepartmentDAO.getGDepartment(stgDepartment.getDeptNumber(), businessUnit);
-                    Boolean newRecord = !(gDepartment.getGdepartmentsPk() > 0L);
+                GDepartments gDepartment = stgDepartmentDAO.getGDepartment(stgDepartment.getDeptNumber(), businessUnit);
+                Boolean newRecord = !(gDepartment.getGdepartmentsPk() > 0L);
 
-                    if ("A".equals(gDepartment.getRStatus())) {
-                        if ("D".equals(stgDepartment.getTransType()) && !newRecord) {
-                            gDepartment.setRStatus("I");
-                        }
-                        
-                        copyProperties(stgDepartment, gDepartment, getNullPropertyNames(stgDepartment));
-
-                        if (newRecord) {
-                            gDepartment.setAppliesToDmViewer("F");
-                        }
-
-                        Boolean saveResult = true;
-                        try {
-                            departmentDAO.saveOrUpdateDepartmentRecord(gDepartment, newRecord);
-                        } catch (Exception e) {
-                            saveResult = false;
-                            errorMessage = e.getMessage();
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
-                        }
-                        stgDepartment.setrStatus(saveResult ? "C" : "E");
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgDepartment);
-                        stgDepartmentDAO.saveStgDepartment(stgDepartment, false, logId, agentInfo, logs);
+                if ("A".equals(gDepartment.getRStatus())) {
+                    if ("D".equals(stgDepartment.getTransType()) && !newRecord) {
+                        gDepartment.setRStatus("I");
                     }
+
+//                        copyProperties(stgDepartment, gDepartment, getNullPropertyNames(stgDepartment));
+                    applyOverwriteSettings(logId, agentInfo, stgDepartment, gDepartment, newRecord,
+                            new HashMap<>(), getNullPropertyNames(stgDepartment));
+
+                    if (newRecord) {
+                        gDepartment.setAppliesToDmViewer("F");
+                    }
+
+                    Boolean saveResult = true;
+                    try {
+                        departmentDAO.saveOrUpdateDepartmentRecord(gDepartment, newRecord);
+                    } catch (Exception e) {
+                        saveResult = false;
+                        errorMessage = e.getMessage();
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                    }
+                    stgDepartment.setrStatus(saveResult ? "C" : "E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgDepartment);
+                    stgDepartmentDAO.saveStgDepartment(stgDepartment, false, logId, agentInfo, logs);
                 }
-            } catch (Exception e) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        e.getMessage(), logs);
             }
             response = true;
 
