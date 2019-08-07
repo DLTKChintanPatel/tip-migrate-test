@@ -1,4 +1,4 @@
-// LINT_TAG 28F84E34CA39AE424360C094F83F2165932FE0474DE16907B17DD5F7D52A1588
+// LINT_TAG E1AB922B2EF9954A31F83D07E7B650216BCDC1FD7721F3EEF387BFB19D72BC26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1541,6 +1541,10 @@ class DataService {
 
     getAuditCriteria(params) {
         return this.doPut('audit/getAuditResult', params);
+    }
+
+    addAuditResult(params) {
+        return this.doPut('audit/addAuditResult', params);
     }
 
     getAmMemoText(params) {
@@ -7703,6 +7707,10 @@ class DataService {
 
     deleteNotificationTemplate(params) {
         return this.doPut("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
+    getEmailMsg(params) {
+        return this.doPut("interface/getEmailMsg", params);
     }
 
     static factory($q, $http, restService) {

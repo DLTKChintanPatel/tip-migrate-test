@@ -1,4 +1,4 @@
-// LINT_TAG E1B8F5E827879AE9422E38A90CE7B0923978D2492AB450850544A23722C7A551
+// LINT_TAG 38859819BAC57027E845E05131FDFDAF0703D86A8D44186CBBC82A08CC01C6DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -520,9 +520,7 @@ class AuditProcessController extends ComponentController {
             //
         }
         if (this.$state.current.name == 'app.auditprocess.auditidentification') {
-            let havePerm = (this.domain.selectedListRow.auditStatus == 'C' && this.domain.amPwadmin.alwRvrsRvsCls) || (
-                this.domain.selectedListRow.auditStatus == 'S' && this.domain.amPwadmin.alwRvrsRvsOther);
-            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && havePerm) {
+            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
                 canView = true;
             } else {
                 canView = false;
@@ -596,18 +594,12 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
-            if (this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null) {
-                if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && !this.domain.isAuditReadOnly) {
-                    if (this.domain.getSelectedListRow().auditStatus == "C" ) { //|| this.domain.getSelectedListRow().auditStatus == "S"
-                        canView = true;
-                    }
-                }
-                if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && !this.domain.isAuditReadOnly) {
-                    if (this.domain.getSelectedListRow().auditStatus == "S") {
-                        canView = true;
-                    }
-                }
+        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
+            if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
+                canView = true;
+            }
+            if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S") {
+                canView = true;
             }
         }
         return canView;
