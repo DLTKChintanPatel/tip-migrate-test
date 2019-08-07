@@ -1,4 +1,4 @@
-// LINT_TAG 17EC72E29C23858AE06F50D9062A42C83F642DF6B9DC6F0EF13F8042C260F19B
+// LINT_TAG 109D5375C45EFAEB0C65F894A2BC453E84028DD76558371D80212F82CD70B2BF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import caTypeList from './caTypeList/caTypeList';
 import activation from './activation/activation';
 import integration from './integration/integration';
 import codeUsage from './codeUsage/codeUsage';
+import caPopUp from './caPopUp/caPopUp';
 import escalation from './escalation/escalation';
 import validation from './validation/validation';
 import uiConfig from './uiConfig/uiConfig';
@@ -33,41 +34,42 @@ import caTypeComments from './caTypeComments/caTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let caType = angular.module('app.caType', [
-        'ui.router',
-        'ui.bootstrap',
-        caTypeList.name,
-        activation.name,
-        integration.name,
-        codeUsage.name,
-        escalation.name,
-        validation.name,
-        voidRevisionReassignment.name,
-        uiConfig.name,
-        caTypeRelations.name,
-        caTypeRelApprovalGroup.name,
-        caTypeRelCauseCode.name,
-        caTypeRelCorrectiveAction.name,
-        caTypeRelDefectLocation.name,
-        caTypeRelFactoryCode.name,
-        caTypeRelProcessCode.name,
-        caTypeRelStandardText.name,
-        caTypeRelTaskPlanTemplate.name,
-        caTypeRelCategoryCode.name,
-        caTypeComments.name,
-        messageDialogBox.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    caTypeList.name,
+    activation.name,
+    integration.name,
+    codeUsage.name,
+    caPopUp.name,
+    escalation.name,
+    validation.name,
+    voidRevisionReassignment.name,
+    uiConfig.name,
+    caTypeRelations.name,
+    caTypeRelApprovalGroup.name,
+    caTypeRelCauseCode.name,
+    caTypeRelCorrectiveAction.name,
+    caTypeRelDefectLocation.name,
+    caTypeRelFactoryCode.name,
+    caTypeRelProcessCode.name,
+    caTypeRelStandardText.name,
+    caTypeRelTaskPlanTemplate.name,
+    caTypeRelCategoryCode.name,
+    caTypeComments.name,
+    messageDialogBox.name
+])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.catype', {
-                abstract: true,
-                url: '/catype',
-                template: '<catype></catype>'
+                "abstract": true,
+                "url":      '/catype',
+                "template": '<catype></catype>'
             });
     })
     .directive('catype', caTypeComponent)
     .factory('caTypeDomain', caTypeDomain.factory)
-    .factory('caTypeService', caTypeService.factory)
-    
+    .factory('caTypeService', caTypeService.factory);
+
 export default caType;
