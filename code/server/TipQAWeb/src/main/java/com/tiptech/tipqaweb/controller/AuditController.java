@@ -1,4 +1,4 @@
-// LINT_TAG 54FD8BBD520110354764B42F5F98AE0B6830E9206B6237EDEE5703F10E116BEA
+// LINT_TAG 2C78DF13604F4B642ECCF9B0F1399C94B3A3C57F17A487FDAFAF77AE99D9BCEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,6 +112,8 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import java.util.List;
 import javax.servlet.ServletContext;
@@ -229,6 +231,22 @@ public class AuditController {
             }
         } catch (Exception e) {
             response = new SavedCriteriaListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/addAuditResult", method = RequestMethod.PUT)
+    public @ResponseBody CriteriaDetailsResponseDTO addAuditResult(@RequestBody AuditResultAddRequestDTO req){
+        CriteriaDetailsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.addAuditResult(req);
+            }
+        } catch (Exception e) {
+            response = new CriteriaDetailsResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
