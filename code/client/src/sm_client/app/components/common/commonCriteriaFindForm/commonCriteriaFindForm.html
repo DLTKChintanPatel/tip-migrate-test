@@ -48,7 +48,7 @@
                                     <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row" ng-if="vm.moduleType != 'AM'">
                                 <div class="col-sm-4">
                                     <label for="CommonCriteria">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                                 </div>

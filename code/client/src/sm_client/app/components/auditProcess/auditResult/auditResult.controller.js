@@ -1,4 +1,4 @@
-// LINT_TAG 10FD4382CB4ED8D2F09D9259F543B223E15163919C14FF92C08ACA1B7D9FD596
+// LINT_TAG A44B677B48D31226A006A076673B9DB068D8879D1DA0ED3C12DB2896F747DC6F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -8,6 +8,7 @@ import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStat
 import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 //import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class AuditResultController extends AuditProcessController {
@@ -581,6 +582,7 @@ class AuditResultController extends AuditProcessController {
         }
         return result;
     }
+
     validateRowSave(modifiedData, rowData, key, rowDataToSave) {
         this.doSave(rowDataToSave, key, true);
         let contin = true;
@@ -2234,6 +2236,124 @@ class AuditResultController extends AuditProcessController {
             this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
         }
         this.recChanged();
+    }
+
+    openInsertCriteria() {
+        $log.info("openInsertCriteria");
+        angular.element( '#amInsertCriteria' ).modal( 'show' );
+    }
+
+    insertCriteriaType(common) {
+        $log.info("insertCriteriaType common: ", common);
+        this.insertCriteriaObj = {};
+        this.insertCriteriaObj.insertCommon = common;
+        this.insertCriteriaObj.insertBlank = !common;
+    }
+
+    deleteCriteria() {
+        $log.info("deleteCriteria");
+    }
+
+    editCriteria(val) {
+        $log.info("editCriteria val: ", val);
+    }
+
+    changedMemotext() {
+        $log.info("changedMemotext");
+    }
+
+    insertCriteriaDone() {
+        $log.info("insertCriteriaDone: ", this.insertCriteriaObj);
+        if ( this.insertCriteriaObj.commonCriteria) {
+            //
+            if (this.insertCriteriaObj.crit.critCode != this.insertCriteriaObj.commonCriteria) {
+                // get the common criteria
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "critCode":     this.insertCriteriaObj.commonCriteria
+                };
+                this.auditResultService.findCommonCriteriaAmList(params).then( data => {
+                    $log.info("findCommonCriteriaAmList: ", data);
+                    if (data.commonCriteriaList && data.commonCriteriaList.length == 1) {
+                        //
+                        this.insertCriteriaObj.crit = data.commonCriteriaList[0];
+                        this.createCommonRow();
+                    }
+                });
+            } else {
+                // we have that info, go ahead and insert
+                this.createCommonRow();
+            }
+        } else if ( this.insertCriteriaObj.blankCriteria != null ) {
+            let params = {
+                "amsn":                this.domain.auditIdentificationTabParams.amsn,
+                "blankCritDesc":       this.insertCriteriaObj.blankCriteria,
+                "blankInstMtsn":       0,
+                "blankInstructions":   "",
+                "critSn":              0,
+                "critCode":            "",
+                "critCodeOrder":       this.selRowData.critCodeOrder,
+                "critRev":             null,
+                "critType":            "X",
+                "passFailCode":        null,
+                "score":               null,
+                "operationStatus":     "",
+                "caRequired":          "F",
+                "caNumber":            null,
+                "instAttachmentGrp":   0,
+                "resultAttachmentGrp": 0,
+                "businessUnit":        this.userData.businessUnit,
+                "origBusinessUnit":    this.userData.businessUnit,
+                "amCommCritPk":        0
+            };
+            this.newRow( params );
+            // this.inspectionData.specificCriteriaDTOList.push( blankCriteria );
+        }
+    }
+
+    createCommonRow() {
+        let params = {
+            "amsn":                this.domain.auditIdentificationTabParams.amsn,
+            "blankCritDesc":       "",
+            "blankInstMtsn":       0,
+            "blankInstructions":   "",
+            "critSn":              this.insertCriteriaObj.crit.critSn,
+            "critCode":            this.insertCriteriaObj.crit.critCode,
+            "critCodeOrder":       this.insertCriteriaObj.crit.critCodeOrder,
+            "critRev":             this.insertCriteriaObj.crit.critRev,
+            "critType":            "Common",
+            "passFailCode":        null,
+            "score":               null,
+            "operationStatus":     "",
+            "caRequired":          "F",
+            "caNumber":            null,
+            "instAttachmentGrp":   0,
+            "resultAttachmentGrp": 0,
+            "businessUnit":        this.userData.businessUnit,
+            "origBusinessUnit":    this.insertCriteriaObj.crit.businessUnit,
+            "amCommCritPk":        this.insertCriteriaObj.crit.amCommCritPk
+        };
+        this.newRow( params );
+    }
+
+    newRow(params) {
+        this.auditResultService.addAuditResult( params ).then( data => {
+            $log.info("addAuditResult: ", data);
+            //TODO
+        });
+    }
+
+    findFormCommonCrit() {
+        $log.info("findFormCommonCrit");
+        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
+        openCommonCriteriaFindForm( this, "AM", false );
+    }
+
+    commonCriteriaFindFormGridClickOK(rows) {
+        $log.info("commonCriteriaFindFormGridClickOK: ", rows);
+        angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
+        this.insertCriteriaObj.crit = rows[0];
+        this.insertCriteriaObj.commonCriteria = rows[0].critCode;
     }
 
     // memoTextFindFormGridClickOK(data) {

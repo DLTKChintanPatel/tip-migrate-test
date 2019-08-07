@@ -1,4 +1,4 @@
-// LINT_TAG 2D09A3DD1ABC3E5E43D33C4B4C3BC0E16F0D8FA84C79666A654DEB5869C1CC83
+// LINT_TAG 921FD7C5DCF0E2F0C6D598972F0378562B4123A4025E402F26736C8C3DDE809F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,11 +18,13 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 import MemoTextFindForm from '../../common/memoTextFindForm/memoTextFindForm';
 import StandardTextFindForm from '../../common/standardTextFindForm/standardTextFindForm';
+import CommonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 let auditResult = angular.module('auditResult', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'adminuidrawer', 'datasegmentfindform', 'tipqauicomponent', 'zoommemoform', 'infodrilldownform',
     MemoTextFindForm.name,
-    StandardTextFindForm.name
+    StandardTextFindForm.name,
+    'commoncriteriafindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
