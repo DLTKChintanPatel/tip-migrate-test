@@ -1,4 +1,4 @@
-// LINT_TAG A6691AD14692035737EBE1261D6B6DF839FA82A55141A0052A57E28994A2E1A
+// LINT_TAG B6B0C0F8C3BA9C77F207173417C9C83F5A2F425D90E89EE43E75F18D0468464F
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -40,6 +40,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         super.activate();
         this.initializeVariables();
         this.screenIsViewOnly = false;
+        this.initializeCustomVariable();
         this.loadElements();
     }
 
@@ -202,6 +203,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.prepareTimeLapseEvent(this.customDataCaptureView[i], false, i);
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
+                                if (this.customDataCaptureView[i].customGrid) {
+                                    this.customDataCalcGridData[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].customGrid;
+                                } else {
+                                    this.customDataCalcGridData[this.customDataCaptureView[i].elementId] = [];
+                                }
                             }
                         }
                         this.loadUILayout();
@@ -447,6 +455,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     } else {
                         this.prepareElementToDisplay( newElementToAdd );
                         this.customDataCaptureView.push( newElementToAdd );
+
+                        if (newElementToAdd.elementType === 'customDataCalculation') {
+                            if (newElementToAdd.customGrid) {
+                                this.customDataCalcGridData[newElementToAdd.elementId] = newElementToAdd.customGrid;
+                            } else {
+                                this.customDataCalcGridData[newElementToAdd.elementId] = [];
+                            }
+                        }
                         //Update the Piece Level grid
                         let updatedColumns = this.generateColumnsFromElements();
                         let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
@@ -911,6 +927,175 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 return data.data.timeLapseEventData;
             }
         });
+    }
+
+    initializeCustomVariable() {
+        this.retrievalMethods = [
+            {
+                "Method": "Entry"
+            },
+            {
+                "Method": "Formula"
+            },
+            {
+                "Method": "Polling"
+            },
+            {
+                "Method": "Static"
+            }
+        ];
+        this.customDataCalcGridData = {};
+        this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'displayOrder',
+                "allowEditing": true,
+                "caption":      lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'valueDesc',
+                "caption":   lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": "retrievalMethod",
+                "caption":   lang.RETRIEVAL_METHOD,
+                "lookup":    {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "method",
+                    "displayExpr": "method"
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deviceId',
+                "caption":   lang.DEVICE_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMin',
+                "caption":   lang.TOLERANCE_MIN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMax',
+                "caption":   lang.TOLERANCE_MAX
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'formula',
+                "caption":   lang.FORMULA
+            }
+        ];
+        return columns;
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+
+        gridConfig['selection'] = { "mode": 'single' };
+
+        gridConfig['editing'] =  { "mode": 'cell' };
+
+        gridConfig.onContentReady = ( e ) => {
+            this.customDataCalcGridInstance = e.component;
+        };
+
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.finalChekbox == "F") {
+                    if (e.dataField == "retrievalMethod") {
+                        e.editorOptions.readOnly = false;
+                    } else if (e.dataField == "deviceId") {
+                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
+                            e.editorOptions.readOnly = true;
+                        } else {
+                            e.editorOptions.readOnly = false;
+                        }
+                    } else if (e.dataField == "formula") {
+                        if (e.row.data.retrievalMethod != "Formula") {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
+                } else {
+                    e.row.data.retrievalMethod = "Formula";
+                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId") {
+                        e.editorOptions.readOnly = true;
+                    } else if (e.dataField == "formula") {
+                        e.editorOptions.readOnly = false;
+                    }
+                }
+            }
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
     }
 }
 

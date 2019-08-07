@@ -48,7 +48,7 @@
         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
         <div ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
-            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
                 <div class="row">
                     <div class="col-sm-12">
                         <input type="checkbox" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
@@ -89,6 +89,32 @@
                                             lang= "vm.vari[0]"
                                             savestate= "vm.saveGridConfigOkClick"
                                             deletestate= "vm.onGridConfigDeleteClick"
+                                            pagescope= "vm">
+                                        </tipgrid>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="equal-margin" ng-if="element.elementType == 'customDataCalculation'">
+                            <div class="scheduler-border"  ng-show="true">
+                                <div class="row margin-btn-rows" ng-show="true">
+                                    <div class = "col-md-6">
+                                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                                    </div>
+                                    <div class = "col-md-3"></div>
+                                    <div class = "col-mid-3">
+                                        <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                        <button class="btn" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                        <button class="btn" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                        <button class="btn" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                    </div>
+                                    <div class='col-xs-12' >
+                                        <tipgrid
+                                            gridcontainer="vm.customDataCalcGridContainer"
+                                            gridconfig="vm.customDataCalcGridConfig"
+                                            results="vm.customDataCalcGridData[element.elementId]"
+                                            lang= "vm.vari[0]"
                                             pagescope= "vm">
                                         </tipgrid>
                                     </div>
