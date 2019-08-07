@@ -1,4 +1,4 @@
-// LINT_TAG 665F7C0717F09BFF5A5EA44352D18A6D02F73B1374C6104B5993C0CA1EADE84C
+// LINT_TAG E91208697086561A9A8D7DF3051E82018F1896CEE95654B524BA8F4802ED75FD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6353,6 +6353,14 @@ class DataService {
 
     splitRiTransact(params) {
         return this.doPut("ri/splitRiTransact", params);
+    }
+
+    uploadRiCriteria(params) {
+        return this.doPut("ri/uploadRiCriteria", params);
+    }
+
+    uploadRiCriteriaResults(params) {
+        return this.doPut("ri/uploadRiCriteriaResults", params);
     }
 
     listSpcCriteria(params) {

@@ -106,8 +106,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
-                data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
-                data.riRecord.dateCreated = data.riRecord.dateCreated ? new Date(data.riRecord.dateCreated) : null;
+                this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).refresh();
@@ -118,8 +117,16 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
     }
 
+    formatDate(riRecord) {
+        riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
+        riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+    }
+
     initializeUILayout() {
         this.loadUILayout().then(()=>{
+            if (this.domain && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                this.formatDate(this.domain.modifiedRiIdentRec.riRecord);
+            }
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.RIDrawerView);
             this.assignUILayoutDataSources(this.criticalView);

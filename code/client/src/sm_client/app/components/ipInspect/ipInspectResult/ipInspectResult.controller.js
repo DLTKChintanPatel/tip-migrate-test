@@ -1,4 +1,4 @@
-// LINT_TAG AF5B345A30C8DAE422F4654B64B48E59FD598178B764D56A166E65849858A8A9
+// LINT_TAG 4F41E3E8EC5A849986E5311FF6006D6DBB785488C5858930E623884F9B2AA582
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1161,7 +1161,7 @@ class IpInspectResultController extends IpInspectController {
                                 resolve([]);
                             }
                         } else {
-                            // reject('SPC_NO_CRITERIA');   
+                            // reject('SPC_NO_CRITERIA');
                             resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                         }
                     }
@@ -2702,9 +2702,10 @@ class IpInspectResultController extends IpInspectController {
                 angular.element( '#warningMessYesNoUseTraceableBom' ).modal( 'show' );
                 this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
                 return;
-            } else if (this.snPwadmin.promptUserForBom === 'F') {
-                this.tccData.useTraceBom = 'T';
             }
+            //  else if (this.snPwadmin.promptUserForBom === 'F') {
+            //     this.tccData.useTraceBom = 'T';
+            // }
         }
         let self = this;
         let params = angular.copy( this.tccData );

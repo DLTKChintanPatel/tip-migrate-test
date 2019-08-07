@@ -1,4 +1,4 @@
-// LINT_TAG 11AA69CCBCC293368006BDE54A4FEACD453151BE8E851D3E10F72AE2F2F9D407
+// LINT_TAG 217937BBA752A5ABCBD8AB5978A2F17D59F8D2058524A970A46C0BE3F1A364B8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2002,8 +2002,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     enableDisableFields() {
         if (this.caType) {
+            let caRevsStat = this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/);
             this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
-            this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F");
+            this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", this.caType.editProjContWoReverse);
             this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");
             this.setElementState("caDrawNum", "F", this.caType.drawingNumValidate, "F");
             this.setElementState("caDrawRev", "F", this.caType.drawingRevValidate, "F");
@@ -2059,6 +2060,15 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caSupplier", this.caType.lockSupplierFld, this.caType.snValidate, "F", this.caType.editSupplierWoReverse);
             let siteValidate = (this.caType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.caType.siteCodeValidate : this.caType.snValidate;
             this.setElementState("siteCode", this.caType.lockSiteCode, siteValidate, "F", this.caType.editSupplierWoReverse);
+
+            if (!caRevsStat) {
+                this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", "F");
+                this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", "F");
+                this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", "F");
+                this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", "F");
+                this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, "F");
+                this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
+            }
         }
     }
 
@@ -2835,7 +2845,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+            return !this.caLinkedDocumentModified && this.caRecord && (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse)) && !this.isStatusViewOnly;
         }
     }
 
