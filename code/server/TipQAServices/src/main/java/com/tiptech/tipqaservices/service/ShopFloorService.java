@@ -3174,15 +3174,16 @@ public class ShopFloorService {
                     TimeLapseOperationDataResponseDTO timeLapseEventData = getTimeLapseOperationData(dataRequest);
                     TimeLapseOperationDataRowDTO dateTimeRow = timeLapseEventData.getDateTimeRow();
 
-                    // copied from here: https://stackoverflow.com/questions/23696317/find-first-element-by-predicate
-                    WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
-                            .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
-                            .findFirst()
-                            .orElse(null);
+                    if(dateTimeRow != null){
+                        WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
+                                .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
+                                .findFirst()
+                                .orElse(null);
 
-                    if (!"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseEventData.getCompletionDate() != null && endDate == null) {
-                        response.setShowTimeLapseWarning(true);
-                        eventList.add(timeLapseEventData);
+                        if (!"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseEventData.getCompletionDate() != null && endDate == null) {
+                            response.setShowTimeLapseWarning(true);
+                            eventList.add(timeLapseEventData);
+                        }
                     }
                 }
             }
