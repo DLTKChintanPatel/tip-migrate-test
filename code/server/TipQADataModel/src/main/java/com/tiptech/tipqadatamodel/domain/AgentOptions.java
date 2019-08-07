@@ -1,4 +1,4 @@
-// LINT_TAG 76C0BD067DA8BE308CFF67A5C478802512279309939ECE919E92DDEA055F5B64
+// LINT_TAG 15B88171E740D18FFF0B1F46B5A6A88B0B55ADAE4A545DF7F99EB95CE147C074
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,9 @@ public class AgentOptions {
     
     @JsonProperty("TEmailOptions.Data")
     public TEmailOptions tEmailOptions;
+    
+    @JsonProperty("TEscalationOptions.Data")
+    public TEscalationOptions tEscalationOptions;
 
     public AgentOptions() {
         
@@ -33,7 +36,7 @@ public class AgentOptions {
 
     @Override
     public String toString() {
-        return "AgentOptions{" + "interfaceAgentOptions=" + interfaceAgentOptions + '}';
+        return "AgentOptions{" + "interfaceAgentOptions=" + interfaceAgentOptions + ", tEmailOptions=" + tEmailOptions + ", tEscalationOptions=" + tEscalationOptions + '}';
     }
 
 }
