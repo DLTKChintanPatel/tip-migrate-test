@@ -1,4 +1,4 @@
-// LINT_TAG 3285F8E1F3A2A17926C9494EE916B0BD8E469D3EF63EB2345188AD9002201D07
+// LINT_TAG 571BDBB5D3A8D8D6C429E48D593A71213BFD6348BC48E4895D43B20FB4BC40F0
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2367,10 +2367,11 @@ class TcDetailController extends TraceableConfigurationController {
             this.softWarningClickYes2 = this.useTcBom;
             this.softWarningClickNo2 = this.doNotUseTcBom;
             return false;
-        } else if (this.domain.snPwadmin.promptUserForBom === 'F') {
-            this.newTcRecord.useTraceBom = "T";
-            this.isTraceBomConfirmed = true;
         }
+        // else if (this.domain.snPwadmin.promptUserForBom === 'F') {
+        //     this.newTcRecord.useTraceBom = "T";
+        //     this.isTraceBomConfirmed = true;
+        // }
         return true;
     }
 

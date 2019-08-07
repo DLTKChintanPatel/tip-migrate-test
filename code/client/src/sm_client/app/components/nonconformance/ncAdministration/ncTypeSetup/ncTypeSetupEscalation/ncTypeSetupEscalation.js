@@ -1,4 +1,4 @@
-// LINT_TAG 10731534A28D841FB6B9EA65B12A1FEECCB6A24098915669ACDF1233D720DA2C
+// LINT_TAG 939B4F9083DC2CAF1A1F61F23039D2BD3E79011581375EDEA4F5A14F4246AC16
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,7 +15,7 @@ let nctypesetupescalation = angular.module( 'nctypesetupescalation', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.nctypesetup.nctypesetupescalation', {
+            .state( 'app.nctypesetup.nctypesetupnotifications.escalation', {
                 "url":      '/escalation',
                 "template": '<nctypesetupescalation></nctypesetupescalation>'
             } );

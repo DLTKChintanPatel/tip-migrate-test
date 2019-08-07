@@ -1,10 +1,10 @@
-// LINT_TAG 672BEDA27D824C55C30ED1EAD04E43E940AB1F3D74945885002359FF990FD1A5
+// LINT_TAG 84D7E610D1B6E6EF4E8B01DBB1BFA295EA01C905E60FDB38FB3D28EED1474E9A
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
 
-class dmTypeDomain{
-    constructor(){
+class dmTypeDomain {
+    constructor() {
         this.screenIsViewOnly = false;
         this.createNewDisable = false;
         this.deleteDisable = false;
@@ -22,93 +22,99 @@ class dmTypeDomain{
         this.disCodeList = [];
         this.originalGridData = [];
         this.dmTypeListGridData = [];
-
     }
 
     /**Call on new DM Type creation */
-    setDefaults(userData){
+    setDefaults(userData) {
         this.dmType = {
-            "dmTypePk": 0,
-            "dmTypeCode": "",
-            "typeDesc": "",
-            "typeRestricted": "R",
-            "frequencyType": null,
-            "frequencyNumber": null,
-            "assignAuthOwner": "O",
-            "reqReviewScheduled": "F",
-            "alwViewObsDoc": "P",
-            "alwViewExpReviewDateDoc": "M",
-            "alwViewSupersededDoc": "P",
+            "dmTypePk":                  0,
+            "dmTypeCode":                "",
+            "typeDesc":                  "",
+            "typeRestricted":            "R",
+            "frequencyType":             null,
+            "frequencyNumber":           null,
+            "assignAuthOwner":           "O",
+            "reqReviewScheduled":        "F",
+            "alwViewObsDoc":             "P",
+            "alwViewExpReviewDateDoc":   "M",
+            "alwViewSupersededDoc":      "P",
             "promptForCommentsReassign": "F",
-            "promptForCommentsReverse": "F",
-            "reassignResetEscalation": "F",
-            "escNotifyWe": null,
-            "escNotifyWa": null,
-            "escNotifyWr": null,
-            "escNotifyRel": null,
-            "escOverdueWe": null,
-            "escOverdueWa": null,
-            "escOverdueWr": null,
-            "escOverdueRel": null,
-            "revisedBy": userData.loginId,
-            "revisionDate": new Date(),
-            "commentsMtsn": null,
-            "attachmentGrp": 0,
-            "businessUnit": userData.businessUnit,
-            "revision": 1,
-            "enableLinkedPc": "F",
-            "appliesToDmViewer": "F",
-            "autoReleaseDoc": "F",
-            "autoLinkDoc": "O",
-            "autoAssignDocAuthor": "F",
-            "autoAssignDocOwner": "",
-            "alwVdFromWe": "F",
-            "alwVdFromApp": "F",
-            "alwVdFromWrel": "F",
-            "alwVdFromRel": "F",
-            "autoFillTitle": "F",
-            "autoSaveDoc": "F",
-            "autoProcessFromWe": "F",
-            "usingNcTrace": "F",
-            "forceReassignComment": "F",
-            "forceReverseComment": "F",
-            "forcePriorRevSuperseded": "F",
-            "rptHeader": null,
-            "contractValidate": "O",
-            "projectValidate": "O",
-            "priorityValidate": "O",
-            "lockProjectFld": "F",
-            "lockContractFld": "F",
-            "lockPriorityFld": "F",
-            "pnValidate": "O",
-            "lockSupersededFld": "F",
-            "useAsFillInTemplate": "F",
-            "useDmTypeToCatRel": "F",
+            "promptForCommentsReverse":  "F",
+            "reassignResetEscalation":   "F",
+            "escNotifyWe":               null,
+            "escNotifyWa":               null,
+            "escNotifyWr":               null,
+            "escNotifyRel":              null,
+            "escOverdueWe":              null,
+            "escOverdueWa":              null,
+            "escOverdueWr":              null,
+            "escOverdueRel":             null,
+            "revisedBy":                 userData.loginId,
+            "revisionDate":              new Date(),
+            "commentsMtsn":              null,
+            "attachmentGrp":             0,
+            "businessUnit":              userData.businessUnit,
+            "revision":                  1,
+            "enableLinkedPc":            "F",
+            "appliesToDmViewer":         "F",
+            "autoReleaseDoc":            "F",
+            "autoLinkDoc":               "O",
+            "autoAssignDocAuthor":       "F",
+            "autoAssignDocOwner":        "",
+            "alwVdFromWe":               "F",
+            "alwVdFromApp":              "F",
+            "alwVdFromWrel":             "F",
+            "alwVdFromRel":              "F",
+            "autoFillTitle":             "F",
+            "autoSaveDoc":               "F",
+            "autoProcessFromWe":         "F",
+            "usingNcTrace":              "F",
+            "forceReassignComment":      "F",
+            "forceReverseComment":       "F",
+            "forcePriorRevSuperseded":   "F",
+            "rptHeader":                 null,
+            "contractValidate":          "O",
+            "projectValidate":           "O",
+            "priorityValidate":          "O",
+            "lockProjectFld":            "F",
+            "lockContractFld":           "F",
+            "lockPriorityFld":           "F",
+            "pnValidate":                "O",
+            "lockSupersededFld":         "F",
+            "useAsFillInTemplate":       "F",
+            "useDmTypeToCatRel":         "F",
             "activateSecdDocManagement": "F",
-            "alwProcessPrimaryOnly": "N",
-            "alwReleaseSecdOnly": "F",
-            "lockReleaseSecdOnly": "F",
-            "alwEditPeriodicReview": "M",
-            "identifierValidate": "F",
-            "titleValidate": "F",
-            "referencedocValidate": "F",
-            "categoryValidate": "O",
-            "documentrevValidate": "F",
-            "factoryValidate": "O",
-            "editCommentsWoReverse": "F",
-            "editKeywordsWoReverse": "F",
-            "editParentdocWoReverse": "F",
-            "promptForCommentsStatus": "F",
-            "activateParallelEmails": "F",
-            "alwRvrsFromObs": "F",
-            "resetObsStatusToWe": "F",
-            "editTitleWoReverse": "F",
-            "editIdentifierWoReverse": "F",
-            "editAuthorWoReverse": "F",
-            "editOwnerWoReverse": "F",
-            "editDocRevisionWoReverse": "F",
-            "activeViewReleasedNoti":"P"
-        }
+            "alwProcessPrimaryOnly":     "N",
+            "alwReleaseSecdOnly":        "F",
+            "lockReleaseSecdOnly":       "F",
+            "alwEditPeriodicReview":     "M",
+            "identifierValidate":        "F",
+            "titleValidate":             "F",
+            "referencedocValidate":      "F",
+            "categoryValidate":          "O",
+            "documentrevValidate":       "F",
+            "factoryValidate":           "O",
+            "editCommentsWoReverse":     "F",
+            "editKeywordsWoReverse":     "F",
+            "editParentdocWoReverse":    "F",
+            "promptForCommentsStatus":   "F",
+            "activateParallelEmails":    "F",
+            "alwRvrsFromObs":            "F",
+            "resetObsStatusToWe":        "F",
+            "editTitleWoReverse":        "F",
+            "editIdentifierWoReverse":   "F",
+            "editAuthorWoReverse":       "F",
+            "editOwnerWoReverse":        "F",
+            "editDocRevisionWoReverse":  "F",
+            "activeViewReleasedNoti":    "P",
+            "dmTypeExt":                 {
+                "useEmailForDm":        userData.businessUnitObj.useEmailForDm,
+                "notiTempltWarnUser":   'Default DM Escalation Template',
+                "notiTempltEscalation": 'Default DM Escalation Template',
+                "notiTempltReassigned": 'Default DM Notification Template'
+            }
+
+        };
     }
 
     setDMType( dmType ) {
@@ -118,8 +124,8 @@ class dmTypeDomain{
         this.edited = false;
         this.saveDataDisable = true;
     }
-    
-    resetDMType(){
+
+    resetDMType() {
         this.dmType = angular.copy(this.dmTypeOriginal);
         this.editedDMType = {};
         this.edited = false;
@@ -127,13 +133,13 @@ class dmTypeDomain{
     }
 
     //used to set message on save
-    setEditedDMType(param, value){
+    setEditedDMType(param, value) {
         this.editedDMType[param] = value;
         this.edited = true;
         this.saveDataDisable = false;
     }
 
-    setDMTypeAndEditedType(param, value){
+    setDMTypeAndEditedType(param, value) {
         this.dmType[param] = value;
         this.setEditedDMType(param, value);
     }
@@ -141,30 +147,30 @@ class dmTypeDomain{
     //if a param change needs to be called outside the current controller, the method is extended here.
     //ex: "activation/general activation -- WCL - waiting close" disables activation/auto-assign/task plan,
     //which in turn alters assignAuthorAfterTaskplan in activation/generalActivation
-    autoAssignTaskplanWclEdit(){
-        if(this.dmType.autoAssignTaskplanWcl == 'F' && this.dmType.assignAuthorAfterTaskplan == 'T'){
+    autoAssignTaskplanWclEdit() {
+        if (this.dmType.autoAssignTaskplanWcl == 'F' && this.dmType.assignAuthorAfterTaskplan == 'T') {
             this.setDMTypeAndEditedType('assignAuthorAfterTaskplan', 'F');
         }
     }
 
     getSaveDMTypeReqDto() {
-        let dmTypeReq = {}
-        dmTypeReq.dmTypePk = this.dmType.dmTypePk? this.dmType.dmTypePk : 0;
+        let dmTypeReq = {};
+        dmTypeReq.dmTypePk = this.dmType.dmTypePk ? this.dmType.dmTypePk : 0;
         dmTypeReq.typeCode = this.dmType.typeCode;
         dmTypeReq.typeRev = this.dmType.typeRev;
         dmTypeReq.businessUnit = this.dmType.businessUnit;
-        for(var prop in this.dmType){
-            if(this.dmType[prop] != this.originalDMType[prop] ){
+        for (var prop in this.dmType) {
+            if (this.dmType[prop] != this.originalDMType[prop] ) {
                 dmTypeReq[prop] = this.dmType[prop];
             }
         }
         let params = {
-            dmType : dmTypeReq,
-            newDMType: dmTypeReq.dmTypePk? false: true
-        }
+            "dmType":    dmTypeReq,
+            "newDMType": dmTypeReq.dmTypePk ? false : true
+        };
         return params;
     }
-    
+
     saveDMTypeCallback( savedDMType, newDMType ) {
         this.dmType = savedDMType;
         if ( !newDMType ) {

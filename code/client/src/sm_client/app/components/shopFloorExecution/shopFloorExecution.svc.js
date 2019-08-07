@@ -1,4 +1,4 @@
-// LINT_TAG CA4A296A750F21262C791183E93B4B3BC803072E3CF6F0AA75141626C1B7297B
+// LINT_TAG 3D6117C86B958D4AFFEF2BD574967327D6F054031908B1612DECCA2687BFD221
 'use strict';
 import $log from 'hlog';
 
@@ -275,6 +275,14 @@ class ShopFloorExecutionService {
                 "allowEditing": false,
                 "visible":      true,
                 "caption":      lang.STEP_ORDER,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "allowEditing": false,
+                "visible":      true,
+                "caption":      lang.SUB_STEP_ORDER,
                 "cssClass":     'readonly'
             },
             {

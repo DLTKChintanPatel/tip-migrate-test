@@ -1,4 +1,4 @@
-// LINT_TAG EB4FD7F7D71B77DFBDC2292099465A62E9EF486BE8605F275A4E5D48D1386712
+// LINT_TAG A9199A4648643B490F6FBDA3E2ECA2B258D6B0E57C950BEABA97FB9F0A86EB9C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -436,6 +436,15 @@ class CaTypeController extends ComponentController {
             //whoModified: this.userData.loginId,
             "woValidate":                      "O",
             "workSupervisorValidate":          "O",
+            "caTypeExt":                       {
+                'notiTempltWarnUser':      'Default CA Escalation Template',
+                'notiTempltEscalation':    'Default CA Escalation Template',
+                'notiTempltAssigned':      'Default CA Escalation Template',
+                'notiTempltApproved':      'Default CA Escalation Template',
+                'notiTempltTaskCompleted': 'Default CA Escalation Template',
+                'notiTempltReassigned':    'Default CA Notification Template',
+                'useEmailForCa':           'T'
+            }
         };
     }
 
@@ -466,6 +475,7 @@ class CaTypeController extends ComponentController {
                         this.domain.caTypeGridOriginalData = dateModifiedData;
                         this.domain.caTypeGridData = angular.copy(dateModifiedData);
                         this.domain.currentRecordIndex = 0;
+
                         this.domain.currentSelectedRecord = this.domain.caTypeGridData[0];
                         this.domain.caTypeGridResults = angular.copy(this.domain.caTypeGridData);
                         this.domain.caTypeFilterValue = "";
@@ -491,11 +501,11 @@ class CaTypeController extends ComponentController {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
         let relationTabList = [ 'caTypeRelApprovalGroup', 'caTypeRelCategoryCode', 'caTypeRelCauseCode', 'caTypeRelCorrectiveAction', 'caTypeRelDefectLocation', 'caTypeRelFactoryCode', 'caTypeRelProcessCode', 'caTypeRelTaskPlanTemplate', 'caTypeRelStandardText' ];
-        let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
+        let caTypeTabListWithoutListAndUiConfigTab = [ 'activation', 'caTypeComments', 'codeUsage', 'caPopup', 'escalation', 'integration', 'validation', 'voidRevisionReassignment' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (caTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
+            let allowedState = [ 'app.catype.activation', 'app.catype.integration', 'app.catype.codeusage', 'app.catype.capopup', 'app.catype.escalation', 'app.catype.validation', 'app.catype.voidrevisionreassignment', 'app.catype.catypecomments' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;

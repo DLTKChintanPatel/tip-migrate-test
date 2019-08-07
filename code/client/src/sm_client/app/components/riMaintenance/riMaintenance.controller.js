@@ -1,4 +1,4 @@
-// LINT_TAG 68B93B5E6C1DD6B60F0613DEF3A0E2404F391C0D2D7E29367F35A92AD8ED441F
+// LINT_TAG 3A776B314078D519C4E21E2EB1D36928F2DF6E1CB5C61E122B42C530BA3FC55
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -347,7 +347,7 @@ class RiMaintenanceController extends ComponentController {
                     data.trace.heatFromHost = true;
                 } else if (part == 'TRACE') {
                     data.trace.traceFromHost = true;
-                } else if (part == 'SYSTEM_LOT') {
+                } else if (part == 'SYSTEM') {
                     data.trace.systemLotFromHost = true;
                 }
             }

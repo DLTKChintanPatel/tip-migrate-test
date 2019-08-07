@@ -1,4 +1,4 @@
-// LINT_TAG 25B79DEC3D840C0822ECFE20F38DCC79A61ABB5390337EA1CEB5C6EC11083626
+// LINT_TAG 331EAA41343E59A63ABE27E658783F81FA81D8ED607DD0A97FFE01E37449C0B4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -7,22 +7,126 @@ import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/login
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
 
 class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout) {
-        super('emailIntegrationEventViewer', dataService, businessUnitSetupDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout) {
+        super('emailIntegrationEventViewer', dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.emailIntegrationEventViewerService = emailIntegrationEventViewerService;
-        this.vari = this.dataService.returnLanguage();
 
         this.agentServer = null;
-        this.agentServerList = [ "Oracle", "Deltek" ];
+        this.eventViewerEmailRecords = [];
+        this.agentServerList = [];
+        this.agentInfoListEmail = {};
+        this.TEmailOptions = {};
+
+        self = this;
 
         this.eventViewerEmailRecordGridContainer = this.enums.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER;
-        this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig();
+        this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig(this);
+
+        this.getAgentDetailForEmail();
+        this.getAgentServerList();
+        this.getEmailMsg();
     }
 
-    getEventViewerEmailRecordGridConfig() {
+    valueChanged() {
+        this.recordEdited = true;
+    }
+
+    saveScheduleData() {
+        let agentOptionsJson = {};
+        agentOptionsJson["TEmailOptions.Data"] = angular.copy(this.TEmailOptions);
+        let agentOptionsString = JSON.stringify(agentOptionsJson);
+        let params = {
+            "agentStatusPk":  this.queryData.agentStatusPk,
+            "businessUnit":   this.userData.businessUnit,
+            "agentOptions":   agentOptionsString,
+            "updateSchedule": true,
+            "updateOptions":  false
+        };
+        this.dataService.saveAgentsInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.recordEdited = false;
+                    this.queryData = angular.copy(data.agentInfo);
+                    this.agentInfoListEmail = angular.copy(data.agentInfo);
+                    this.TEmailOptions = angular.copy(data.agentInfo.agentOptions['TEmailOptions.Data']);
+                    this.OriginalTEmailOptions = angular.copy(data.agentInfo.agentOptions['TEmailOptions.Data']);
+                }
+            });
+    }
+
+    cancelSaving() {
+        this.recordEdited = false;
+        this.TEmailOptions = angular.copy(this.OriginalTEmailOptions);
+        this.agentInfoListEmail = angular.copy(this.queryData);
+    }
+
+    getAgentServerList() {
+        this.dataService.getAgentServers().then(data => {
+            if (data.data.agentServers) {
+                this.agentServerList = data.data.agentServers;
+            } else {
+                this.agentServerList = [];
+            }
+        });
+    }
+
+    getEmailMsg() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+        };
+
+        this.dataService.getEmailMsg(params).then(data => {
+            this.eventViewerEmailRecords = data.data.gEmailMsg;
+        });
+    }
+
+    getAgentDetailForEmail() {
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "agentType":     "EMAIL",
+            "interfaceType": "CRONS"
+        };
+
+        this.dataService.getAgentDetail(params).then(data => {
+            if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
+                this.queryData = angular.copy(data.data.agentInfoList[0]);
+                this.agentInfoListEmail = angular.copy(data.data.agentInfoList[0]);
+                this.TEmailOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
+                this.OriginalTEmailOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
+            } else {
+                this.agentInfoListEmail = {};
+                this.TEmailOptions = {};
+            }
+        });
+    }
+
+    getEventViewerEmailRecordGridConfig(self) {
+        if (!self) {
+            self = this;
+        }
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getEventViewerEmailRecordColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.onContentReady = (e) => {
+        };
+        gridConfig.onRowClick = (e) => {
+            this.currentSelectedMsg = e.data;
+            this.currentSelectedMsg.createdDate = this.dateToFrmtDateDetailed(e.data.enteredDate);
+            this.currentSelectedMsg.sentMsgDate = this.dateToFrmtDateDetailed(e.data.sentDate);
+            this.emailModalShow();
+        };
         return gridConfig;
     }
 
@@ -48,30 +152,45 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             },
             {
                 "alignment":    'center',
-                "dataField":    'createdDate',
+                "dataField":    'enteredDate',
+                "dataType":     'datetime',
                 "caption":      lang.CREATED_DATE,
                 "allowEditing": false,
             },
             {
                 "alignment":    'center',
                 "dataField":    'sentDate',
+                "dataType":     'datetime',
                 "caption":      lang.SENT_DATE,
                 "allowEditing": false,
             },
             {
                 "alignment":    'center',
-                "dataField":    'recordStatus',
+                "dataField":    'rstatus',
                 "caption":      lang.RECORD_STATUS,
                 "allowEditing": false,
             },
             {
                 "alignment":    'center',
-                "dataField":    'errorMessage',
+                "dataField":    'messageText',
                 "caption":      lang.ERROR_MESSAGE,
                 "allowEditing": false,
             }
         ];
         return columns;
+    }
+
+    emailModalShow() {
+        angular.element('#emailViewerModal').modal('show');
+    }
+
+    resendEmailMsg() {
+        //TODO:
+        this.emailModalHide();
+    }
+
+    emailModalHide() {
+        angular.element('#emailViewerModal').modal('hide');
     }
 
     lookupAssignedTo() {
@@ -81,7 +200,8 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        this.adminLoginId = rows[0].loginId;
+        this.TEmailOptions.AdminLoginId = rows[0].loginId;
+        this.valueChanged();
     }
 }
 
