@@ -1,4 +1,4 @@
-// LINT_TAG 5D10FE127D721EF9F3AF6627600BC3130BE63B016AE06B2BFB89F7DA9475D005
+// LINT_TAG 9A582DCD60C38FAFDC21A64DC3022AB991EB0A67A6733CE856E4236FEBC4DFAD
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1184,7 +1184,8 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     remarkChanged() {
-        this.currentCalibRec.remarkText = $("inspRemarks").html();
+        //this.currentCalibRec.remarkText = $("inspRemarks").html();
+        this.currentCalibRec.remarkText = this.remarkText;
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
