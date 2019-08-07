@@ -1,4 +1,4 @@
-// LINT_TAG 732252A82245268DECF4678EA75204A4D5AD8FF504E60A21C0DE2594D78F6BFC
+// LINT_TAG 806C6F96BBD4F6EA7732A9D66059A0F43754D2D3525A8E3336DAF55AB0FFB145
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3956,7 +3956,7 @@ public class InterfaceToTipQaDAO {
 
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), logs);
+                    "InterfaceToTipQaDAO.processAgentDepartment Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Department");

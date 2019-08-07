@@ -1,4 +1,4 @@
-// LINT_TAG 637BC7579508021F12FFFBF0A250EEC2D36D9CC9CC92FBC689E138FB3650373E
+// LINT_TAG 99A549A88191657FCE263E2CCBDCED5CBD1595E474F35CB6C65E5FC31228263A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2827,6 +2827,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append("select * from ");
         sql.append(viewName);
         sql.append(" where HOST_ORGANIZATION IN (:companyIdFilter) ");
+        if (!agentOptions.organizationID.isEmpty()) {
+            sql.append(" AND ORG_ID IN (:orgIdFilter) ");
+        }
         if(!isNull(lastRan)) {
             sql.append(" and (TIME_STAMP > :lastRan)  ");
         }
@@ -2842,11 +2845,14 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Boolean isMainViewPresent = isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
 
                 if (!isMainViewPresent) {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver View: " + viewName + " is missing", logs);
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Department View: " + viewName + " is missing", logs);
                     return false;
                 }
 
                 query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
+                if (!agentOptions.organizationID.isEmpty()) {
+                    query.setParameterList("orgIdFilter", agentOptions.organizationID.split(";"));
+                }
                 if (!isNull(lastRan)) {
                     String lastRanString = lastRunDateFormat.format(lastRan);
                     query.setParameter("lastRan", lastRanString);
@@ -2881,7 +2887,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             } catch (Exception e) {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaDAO.processAgentDeltek Exception: " + e.getMessage(),logs);
+                        "InterfaceDeltekToTipQaDAO.processAgentDepartment Exception: " + e.getMessage(),logs);
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);
