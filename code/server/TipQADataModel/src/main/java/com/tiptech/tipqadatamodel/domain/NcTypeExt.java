@@ -1,5 +1,7 @@
-// LINT_TAG 85ACD255A73A1BA49DAF76C28F271A6DF738FFEA076ACC543A915EE6132E2F35
+// LINT_TAG DA5AFB132DFB4309E026F776FEF08821A4F8CB85289F73F38AC404EDCEA880AD
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  *
@@ -34,6 +36,7 @@ public class NcTypeExt {
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
 
+    @JsonIgnore
     private NcType ncType;
 
     public NcTypeExt() {

@@ -8170,3 +8170,5 @@ RECIPIENT_EMAIL_ADDR = Recipient Email
 CC_EMAIL_ADDR = CC Email
 MSG_TYPE = Message Type
 SMTP_PRT = SMTP Port
+CA_6M_POPUP=CA 6M Popup
+MUST_COMPLETE=Must Complete
