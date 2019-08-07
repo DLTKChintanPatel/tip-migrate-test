@@ -70,6 +70,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.materialExpirViewOverrideGridGenericName = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
         this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
+        this.sfeTimeLapseCommencementGridContainer = this.enums.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER;
+        this.sfeTimeLapseCompletionGridContainer = this.enums.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER;
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
@@ -978,16 +980,19 @@ class ShopFloorExecutionController extends ComponentController {
 
         let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
         let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+        let timeLapseWarningPromise = self.checkForTimeLapseWarning();
 
         // rjw: we need the record changed broadcast to fire after Operations are loaded,
         // otherwise the SFE Nonconformance list cannot load and be configured correctly.
         promise1.then(function () {
             promise2.then(function () {
-                let promise3 = self.verifyOrCorrectActivePage(self);
-                promise3.then(function () {
-                    $log.info("SFE WOrkOrder changed & Operations loaded");
-                    self.scope.$broadcast('SFE_RECORD_CHANGED');
-                    deferred.resolve();
+                timeLapseWarningPromise.then(function() {
+                    let promise3 = self.verifyOrCorrectActivePage(self);
+                    promise3.then(function () {
+                        $log.info("SFE WOrkOrder changed & Operations loaded");
+                        self.scope.$broadcast('SFE_RECORD_CHANGED');
+                        deferred.resolve();
+                    });
                 });
             });
         });
@@ -1817,26 +1822,28 @@ class ShopFloorExecutionController extends ComponentController {
     performClockOn() {
         var self = this;
         this.doExtendChecks = true;
-        runClockOn(this.userData.loginId, this.domain, this).then(result => {
-            $log.info("performClockOn: ", result);
-            let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList');
-            if (result.clockedOn) {
-                if (result.userId == self.userData.loginId) {
-                    self.getClockState();
+        this.checkForTimeLapseWarning().then(() => {
+            runClockOn(this.userData.loginId, this.domain, this).then(result => {
+                $log.info("performClockOn: ", result);
+                let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList');
+                if (result.clockedOn) {
+                    if (result.userId == self.userData.loginId) {
+                        self.getClockState();
+                    } else {
+                        self.getClockState(result.userId);
+                    }
+                    this.setWorkOrderToWIPIfStatusIsREL();
+                    if (hasOpenNcList) {
+                        this.domain.currentOperationInfo.isOperationEditable = true;
+                        this.domain.currentOperationInfo.isOperationReadOnly = false;
+                    }
                 } else {
-                    self.getClockState(result.userId);
+                    if (hasOpenNcList) {
+                        this.domain.currentOperationInfo.isOperationEditable = false;
+                        this.domain.currentOperationInfo.isOperationReadOnly = false;
+                    }
                 }
-                this.setWorkOrderToWIPIfStatusIsREL();
-                if (hasOpenNcList) {
-                    this.domain.currentOperationInfo.isOperationEditable = true;
-                    this.domain.currentOperationInfo.isOperationReadOnly = false;
-                }
-            } else {
-                if (hasOpenNcList) {
-                    this.domain.currentOperationInfo.isOperationEditable = false;
-                    this.domain.currentOperationInfo.isOperationReadOnly = false;
-                }
-            }
+            });
         });
     }
 
@@ -2879,60 +2886,62 @@ class ShopFloorExecutionController extends ComponentController {
             "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
             "controlMfg":   currentOp.operation.opControlManufacturing
         };
-        let promise1 = this.loadCustomElements();
-        Promise.all([ promise1 ]).then(() => {
-            let promise2 = this.getSavedElementsData();
-            Promise.all([ promise2 ]).then(() => {
-                this.dataService.getGSerialAssignRecords(params).then(data => {
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningModalParent").modal("show");
-                    } else {
-                        console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
-                        this.scrapQty = 0;
-                        this.hasDestroyedSerial = false;
-                        if (data.data.serializedWorkOrder == true) {
-                            // Serializes WO
-                            this.serialNumbers = [];
-                            this.assignedSerialNumbers = [];
-                            this.serialNumbers = data.data.gSerialUnassigned;
-                            this.scrapStatusBySerial = {};
-                            for (let key in data.data.gSerialAssignList) {
-                                this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
-                            }
-                            for (let key in this.scrapStatusBySerial) {
-                                this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
-                            }
-                            for (let key in this.scrapStatusBySerial) {
-                                if (this.scrapStatusBySerial[key]) {
-                                    this.scrapQty++;
+        this.checkForTimeLapseWarning().then(() => {
+            let promise1 = this.loadCustomElements();
+            Promise.all([promise1]).then(() => {
+                let promise2 = this.getSavedElementsData();
+                Promise.all([promise2]).then(() => {
+                    this.dataService.getGSerialAssignRecords(params).then(data => {
+                        if (data.data.message) {
+                            this.warningMessage = data.data.message;
+                            angular.element("#warningModalParent").modal("show");
+                        } else {
+                            console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
+                            this.scrapQty = 0;
+                            this.hasDestroyedSerial = false;
+                            if (data.data.serializedWorkOrder == true) {
+                                // Serializes WO
+                                this.serialNumbers = [];
+                                this.assignedSerialNumbers = [];
+                                this.serialNumbers = data.data.gSerialUnassigned;
+                                this.scrapStatusBySerial = {};
+                                for (let key in data.data.gSerialAssignList) {
+                                    this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
                                 }
-                            }
-                            this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
-                            if (completeAll) {
-                                this.serialNumbers = this.serialNumbers.filter(function (x) {
-                                    return !self.scrapStatusBySerial[x];
-                                });
-                                if (this.serialNumbers.length > 0) {
-                                    this.completionQty = this.serialNumbers.length;
-                                    this.completionSerialNumbersValidation(this.serialNumbers);
+                                for (let key in this.scrapStatusBySerial) {
+                                    this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
+                                }
+                                for (let key in this.scrapStatusBySerial) {
+                                    if (this.scrapStatusBySerial[key]) {
+                                        this.scrapQty++;
+                                    }
+                                }
+                                this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
+                                if (completeAll) {
+                                    this.serialNumbers = this.serialNumbers.filter(function (x) {
+                                        return !self.scrapStatusBySerial[x];
+                                    });
+                                    if (this.serialNumbers.length > 0) {
+                                        this.completionQty = this.serialNumbers.length;
+                                        this.completionSerialNumbersValidation(this.serialNumbers);
+                                    }
+                                } else {
+                                    angular.element("#serialCompletionModal").modal("show");
                                 }
                             } else {
-                                angular.element("#serialCompletionModal").modal("show");
-                            }
-                        } else {
-                            // Nonserializes WO
-                            if (!this.priorStepOrdersIncomplete()) {
-                                //Proceed
-                                if (completeAll) {
-                                    this.getCompletionQty(completeAll);
-                                    this.nonSerializedCompleteClickOk();
-                                } else {
-                                    this.nonSerializedCompletionModalOpen();
+                                // Nonserializes WO
+                                if (!this.priorStepOrdersIncomplete()) {
+                                    //Proceed
+                                    if (completeAll) {
+                                        this.getCompletionQty(completeAll);
+                                        this.nonSerializedCompleteClickOk();
+                                    } else {
+                                        this.nonSerializedCompletionModalOpen();
+                                    }
                                 }
                             }
                         }
-                    }
+                    });
                 });
             });
         });
@@ -6752,6 +6761,110 @@ class ShopFloorExecutionController extends ComponentController {
 
     getTimeLapseDuration (endTime, completionDate){
         return Math.round((endTime - completionDate)/(1000*60));
+    }
+
+    getTimeLapseCommencementGridConfig(columns){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCommencementGridColumns(this.vari[0]);
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.height = 120;
+        return gridConfig
+    }
+
+    getTimeLapseCompletionGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCompletionGridColumns(this.vari[0]);
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.height = 200;
+        return gridConfig;
+    }
+
+    checkForTimeLapseWarning() {
+        this.timeLapseWarningDeferred = this.$q.defer();
+        var params = {
+            businessUnit: this.userData.businessUnit,
+            workOrder: this.domain.selectedWorkOrderData.workOrder,  
+            routeRev: this.domain.selectedWorkOrderData.routeRev,
+            moduleName: "SN"
+        }
+
+        this.shopFloorExecutionService.checkForTimeLapseWarning(params).then(data => {
+            if(data.message){
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#sfeWarningMess').modal('show'); 
+                this.timeLapseWarningDeferred.resolve();
+            }
+            else{
+                if(data.showTimeLapseWarning){
+                    this.initiateTimeLapseWarning(data);
+                }
+                else{
+                    this.timeLapseWarningDeferred.resolve();
+                }
+            }
+        });
+
+        return this.timeLapseWarningDeferred.promise;
+    }
+
+    initiateTimeLapseWarning(warningData){
+        this.timeLapseCommencementGridConfig = this.getTimeLapseCommencementGridConfig();
+        this.timeLapseCompletionGridConfig = this.getTimeLapseCompletionGridConfig();
+        var firstData = warningData.timeLapseEventsData[0];
+        var dateTimeRow = firstData.dateTimeRow;
+        dateTimeRow.completionDate = this.frmtDateToDate(firstData.completionDate);
+        this.timeLapseCommencementGridData = [dateTimeRow];
+        this.timeLapseWarningData = {};
+        this.timeLapseWarningData.currentTime = this.frmtDateToDate(warningData.currentDate);
+        this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
+        var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
+        var maxDurationRow = firstData.gridRows.find(x=> x.maxDuration);
+        var warnMinuteRow = firstData.gridRows.find(x=> x.warnMinutes);
+        this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
+        this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
+        firstData.gridRows.forEach(row => {
+            row.elapsedTime = elapsedTime;
+        });
+        this.timeLapseCompletionGridData = firstData.gridRows;
+        angular.element('#timeLapseWarningModal').modal('show'); 
+
+        function getDateAfterDuration(duration){
+            var warnDate = angular.copy(dateTimeRow.completionDate);
+            warnDate.setMinutes( warnDate.getMinutes() + duration );
+            return warnDate;
+        }
+    }
+
+    closeTimeLapseWarning(){
+        angular.element('#timeLapseWarningModal').modal('hide'); 
+        this.timeLapseWarningDeferred.resolve();
     }
 }
 

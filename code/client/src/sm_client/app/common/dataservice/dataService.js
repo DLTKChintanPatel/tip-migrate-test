@@ -7868,6 +7868,10 @@ class DataService {
         return this.doPut('sf/getTimeLapseOperationData', params)
     }
 
+    getTimeLapseWarningData(params){
+        return this.doPut('sf/getTimeLapseWarningData', params)
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

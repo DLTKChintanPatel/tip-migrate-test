@@ -1604,3 +1604,104 @@
         </div>
     </div>
 </div>
+
+<!-- Time Lapse Warning Prompt -->
+<div class="modal" id="timeLapseWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">{{vm.vari[0].WORK_ORDER_IN_TIME_MANAGED_PROCESS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <h5 class="col-sm-12"><strong>{{vm.vari[0].COMMENCEMENT_OPERATION}}</strong></h5>
+                </div>
+                <div class="row">
+                    <div class='col-xs-12 col-sm-9 margin-btn-rows'>
+                        <tipgrid 
+                            gridcontainer="vm.sfeTimeLapseCommencementGridContainer"
+                            gridconfig="vm.timeLapseCommencementGridConfig" 
+                            results="vm.timeLapseCommencementGridData"
+                            gridcanedit="false" 
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9" style="padding: 0px">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].CURRENT_OPERATION}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].CURRENT_DATE_TIME}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9" style="padding: 0px">
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="text" ng-readonly="true" ng-model="vm.domain.currentOperationInfo.operation.operationCode" />
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="text" ng-readonly="true"
+                                ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrder" />
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="text" ng-readonly="true"
+                                ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" />
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM"
+                                ng-readonly="true" ng-model="vm.timeLapseWarningData.currentTime" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-7 pull-right" style="padding:0px;">
+                        <div class="col-sm-6">
+                            <h5><strong>{{vm.vari[0].WARNING_DATE}}</strong></h5>
+                        </div>
+                        <div class="col-sm-6">
+                            <h5><strong>{{vm.vari[0].MUST_COMPLETE_EXPIRATION_DATE}}</strong></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-7 pull-right" style="padding:0px;">
+                        <div class="col-sm-6">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="vm.timeLapseWarningData.warningDate" />
+                        </div>
+                        <div class="col-sm-6">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="vm.timeLapseWarningData.mustCompletionDate" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <h5 class="col-sm-12"><strong>{{vm.vari[0].COMPLETION_OPERATION}}</strong></h5>
+                </div>
+                <div class="row">
+                    <div class='col-xs-12 col-sm-12 margin-btn-rows'>
+                        <tipgrid 
+                            gridcontainer="vm.sfeTimeLapseCompletionGridContainer"
+                            gridconfig="vm.timeLapseCompletionGridConfig" 
+                            results="vm.timeLapseCompletionGridData"
+                            gridcanedit="false" 
+                            lang="vm.vari[0]" 
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.closeTimeLapseWarning()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

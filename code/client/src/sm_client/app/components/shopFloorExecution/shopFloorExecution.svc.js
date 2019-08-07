@@ -634,6 +634,103 @@ class ShopFloorExecutionService {
         return this.dataService.getTimeLapseOperationData(params).then(result => result.data);
     }
 
+    getTimeLapseCompletionGridColumns(lang) {
+        var columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_DASH_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'segmentName',
+                "caption":   lang.SEGMENT_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'elapsedTime',
+                "dataType":  'number',
+                "caption":   lang.ELAPSED_TIME,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime, 
+                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
+                    container[0].innerText = options.data.elapsedTime || "";
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warnMinutes',
+                "dataType":  'number',
+                "caption":   lang.WARN_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType":  'number',
+                "caption":   lang.MIN_DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType":  'number',
+                "caption":   lang.MAX_DURATION
+            }
+        ];
+
+        return columns;
+    }
+
+    getTimeLapseCommencementGridColumns(lang){
+        var columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'segmentName',
+                "caption":   lang.SEGMENT_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'completionDate',
+                "dataType":  'date',
+                "caption":   lang.COMPLETION_DATE_TIME
+            }
+        ];
+
+        return columns;
+    }
+
+    checkForTimeLapseWarning(params){
+        return this.dataService.getTimeLapseWarningData(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new ShopFloorExecutionService(dataService);
