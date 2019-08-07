@@ -719,7 +719,7 @@ class ShopFloorExecutionService {
             {
                 "alignment": 'center',
                 "dataField": 'completionDate',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.COMPLETION_DATE_TIME
             }
         ];
