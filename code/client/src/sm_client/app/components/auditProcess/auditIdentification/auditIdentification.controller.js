@@ -1,4 +1,4 @@
-// LINT_TAG 2CAE49E680702CCF047CCB1D28F6F9FACABE6B7BC6A49AE941D242C02B50B7DB
+// LINT_TAG 64D84A713DF618A863F31EC3D6E02AF74A4207E36739CFAD41E2229B1CCFCA09
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -208,6 +208,7 @@ class AuditIdentificationController extends AuditProcessController {
         }
         return doLogout;
     }
+
     initAttachmentBars() {
         this.standardAuditObjectiveAttachSettings = {
             "isViewOnly":          true,
@@ -225,6 +226,7 @@ class AuditIdentificationController extends AuditProcessController {
         }
         this.setupAttachBars(this.standardAuditObjectiveAttachSettings);
     }
+
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsAdminDrawer = {
@@ -444,11 +446,11 @@ class AuditIdentificationController extends AuditProcessController {
         //Get auditType eigther from audit record or domain
         this.updateSaveAmType().then(success =>{
             if (success) {
-        let auditType = this.auditIdentificationData.amRecord ? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
-        let auditTypeRev = this.auditIdentificationData.auditTypeRev ? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
-        this.updateRecordsToElementsRelation();
-        this.saveUILayout(auditType, auditTypeRev);
-    }
+                let auditType = this.auditIdentificationData.amRecord ? this.auditIdentificationData.amRecord.auditType : this.domain.getAuditIdentificationParams().auditTypeCode;
+                let auditTypeRev = this.auditIdentificationData.auditTypeRev ? this.auditIdentificationData.amRecord.auditTypeRev : (this.domain.getAuditIdentificationParams().auditTypeRev ? this.domain.getAuditIdentificationParams().auditTypeRev : this.domain.getAuditIdentificationParams().typeRev) ;
+                this.updateRecordsToElementsRelation();
+                this.saveUILayout(auditType, auditTypeRev);
+            }
         });
     }
 
@@ -1218,9 +1220,9 @@ class AuditIdentificationController extends AuditProcessController {
         $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier || this.isRecordLocked 
-            || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I") 
-            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit) 
+        if (this.userData.restrictSupplier || this.isRecordLocked || this.domain.isAuditReadOnly
+            || ( this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.rstatus == "I")
+            || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.businessUnit != this.userData.businessUnit)
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.auditIdentificationData.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
             || (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             this.setScreenViewOnly();
@@ -1554,8 +1556,8 @@ class AuditIdentificationController extends AuditProcessController {
     insertCommodityCode() {
         this.findFormLoaded.commodity = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#commodityQuery').modal('show');
-        openCommodityFindForm(this);
+            angular.element('#commodityQuery').modal('show');
+            openCommodityFindForm(this);
         }, 0);
     }
 
@@ -1649,8 +1651,8 @@ class AuditIdentificationController extends AuditProcessController {
     openCustomerFindForm() {
         this.findFormLoaded.customer = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this, 'AM');
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this, 'AM');
         }, 0);
     }
 
@@ -1664,7 +1666,7 @@ class AuditIdentificationController extends AuditProcessController {
     insertPartNumber() {
         this.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openPartNumberFindForm(this);
+            openPartNumberFindForm(this);
         }, 0);
     }
 
@@ -1769,8 +1771,8 @@ class AuditIdentificationController extends AuditProcessController {
     openFindFormForPartGroup() {
         this.findFormLoaded.partgroup = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openPartGroupFindForm(this);
-        angular.element("#partGroupQuery").modal("show");
+            openPartGroupFindForm(this);
+            angular.element("#partGroupQuery").modal("show");
         }, 0);
     }
 
@@ -1865,8 +1867,8 @@ class AuditIdentificationController extends AuditProcessController {
     openFindFormForProcessCode() {
         this.findFormLoaded.processCode = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openProcessCodeFindForm(this, true);
-        angular.element("#processCodeQuery").modal("show");
+            openProcessCodeFindForm(this, true);
+            angular.element("#processCodeQuery").modal("show");
         }, 0);
     }
 
@@ -1960,8 +1962,8 @@ class AuditIdentificationController extends AuditProcessController {
     insertMemoText() {
         this.findFormLoaded.memotext = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openMemoTextFindForm(this);
-        angular.element("#memoTextQuery").modal("show");
+            openMemoTextFindForm(this);
+            angular.element("#memoTextQuery").modal("show");
         }, 0);
     }
 
@@ -1979,20 +1981,20 @@ class AuditIdentificationController extends AuditProcessController {
     openAssignedToFindForm() {
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        if (!this.domain.isAuditReadOnly) {
-            this.fromAssignedTo = true;
-            openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
-        }
+            if (!this.domain.isAuditReadOnly) {
+                this.fromAssignedTo = true;
+                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+            }
         }, 0);
     }
 
     openToBeAuditedFindForm() {
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        if (!this.domain.isAuditReadOnly) {
-            this.fromToBeAudited = true;
-            openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
-        }
+            if (!this.domain.isAuditReadOnly) {
+                this.fromToBeAudited = true;
+                openPersonApprovalGroupModal(this, "AM_IDENTIFICATION");
+            }
         }, 0);
     }
 
@@ -2010,10 +2012,10 @@ class AuditIdentificationController extends AuditProcessController {
     openAmSupplierFindForm() {
         this.findFormLoaded.supplier = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        if (this.isNcViewOnly != true) {
-            angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this);
-        }
+            if (this.isNcViewOnly != true) {
+                angular.element('#supplierQuery').modal('show');
+                openSupplierFindForm(this);
+            }
         }, 0);
     }
 
@@ -2067,18 +2069,18 @@ class AuditIdentificationController extends AuditProcessController {
     reassignAmPrompt() {
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        if ( !this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0 ) {
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element('#warningMess').modal('show');
+            if ( !this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0 ) {
+                if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.amRecord.auditType, this, "AM");
+                }
             } else {
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.amRecord.auditType, this, "AM");
+                this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+                angular.element('#warningMess').modal('show');
             }
-        } else {
-            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
-            angular.element('#warningMess').modal('show');
-        }
         }, 0);
     }
 
@@ -2232,8 +2234,8 @@ class AuditIdentificationController extends AuditProcessController {
     programFindForm() {
         this.findFormLoaded.program = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this);
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this);
         }, 0);
     }
 
@@ -2247,8 +2249,8 @@ class AuditIdentificationController extends AuditProcessController {
     projectFindForm() {
         this.findFormLoaded.project = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
         }, 0);
     }
 
@@ -2268,8 +2270,8 @@ class AuditIdentificationController extends AuditProcessController {
     openAmFactoryFindForm() {
         this.findFormLoaded.factory = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this);
+            angular.element('#factoryQuery').modal('show');
+            openFactoryFindForm(this);
         }, 0);
     }
     factoryFindFormGridClickOK(RowData) {
@@ -2282,11 +2284,11 @@ class AuditIdentificationController extends AuditProcessController {
     openLocationFindForm() {
         this.findFormLoaded.location = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let findFormParams = {};
-        findFormParams.moduleType = "AM";
+            let findFormParams = {};
+            findFormParams.moduleType = "AM";
 
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, findFormParams);
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, findFormParams);
         }, 0);
     }
 
@@ -2299,87 +2301,87 @@ class AuditIdentificationController extends AuditProcessController {
     drilldownApprovedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.auditIdentificationData.amRecord.whoApproved, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.auditIdentificationData.amRecord.whoApproved, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownAuditPerformedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.auditIdentificationData.amRecord.auditPerformedBy, this.vari[0].AUDIT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.auditIdentificationData.amRecord.auditPerformedBy, this.vari[0].AUDIT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownCompletedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.auditIdentificationData.amRecord.inspBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.auditIdentificationData.amRecord.inspBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownStartedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.auditIdentificationData.amRecord.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.auditIdentificationData.amRecord.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.auditIdentificationData.amRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.auditIdentificationData.amRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownProcessCodeRevisedBy(index) {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let datagrid = getGridInstance(this.gridContainerForProcessCodeList);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+            let datagrid = getGridInstance(this.gridContainerForProcessCodeList);
+            let key = datagrid.getKeyByRowIndex(index);
+            if (key) {
+                datagrid.byKey(key).then(data => {
+                    this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                });
+            }
         }, 0);
     }
 
     drilldownCommodityCodeRevisedBy(index) {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let datagrid = getGridInstance(this.gridContainerForCommodityCodeList);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+            let datagrid = getGridInstance(this.gridContainerForCommodityCodeList);
+            let key = datagrid.getKeyByRowIndex(index);
+            if (key) {
+                datagrid.byKey(key).then(data => {
+                    this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                });
+            }
         }, 0);
     }
 
     drilldownPartGroupRevisedBy(index) {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let datagrid = getGridInstance(this.gridContainerForPartGroupList);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+            let datagrid = getGridInstance(this.gridContainerForPartGroupList);
+            let key = datagrid.getKeyByRowIndex(index);
+            if (key) {
+                datagrid.byKey(key).then(data => {
+                    this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                });
+            }
         }, 0);
     }
 
     drilldownPartNumberRevisedBy(index) {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let datagrid = getGridInstance(this.gridContainerForPartNumberList);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+            let datagrid = getGridInstance(this.gridContainerForPartNumberList);
+            let key = datagrid.getKeyByRowIndex(index);
+            if (key) {
+                datagrid.byKey(key).then(data => {
+                    this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                });
+            }
         }, 0);
     }
 

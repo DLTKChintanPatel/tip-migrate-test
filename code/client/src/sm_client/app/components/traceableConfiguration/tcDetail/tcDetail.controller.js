@@ -1,4 +1,4 @@
-// LINT_TAG 571BDBB5D3A8D8D6C429E48D593A71213BFD6348BC48E4895D43B20FB4BC40F0
+// LINT_TAG 84407E2F5F144913D52D8B43A117BE867D895BCFE9E8689592EE47B5403BCF25
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2743,7 +2743,10 @@ class TcDetailController extends TraceableConfigurationController {
             return dataGrid.getRowIndexByKey(key);
         });
 
-        getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()[0].isDeleted = true;
+        dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        if (dataGrid && dataGrid.getSelectedRowsData() && dataGrid.getSelectedRowsData()[0]) {
+            dataGrid.getSelectedRowsData()[0].isDeleted = true;
+        }
         //angular.merge(this.rowDelta, theKey);
         dataGrid.deleteRow(indices[0]);
         // dataGrid.refresh();

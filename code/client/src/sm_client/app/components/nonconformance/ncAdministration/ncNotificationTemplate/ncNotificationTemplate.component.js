@@ -1,4 +1,4 @@
-// LINT_TAG BD9227E02BCC3635BC58C34498770FEDE4083345A24DCB5963748FD159031EDC
+// LINT_TAG 5B6B499C24E03EB0D3926114F04438A0CAA334BAD7D8DCE61A8EA54C8186B20C
 'use strict';
 import template from './ncNotificationTemplate.html!text';
 import controller from './ncNotificationTemplate.controller';

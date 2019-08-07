@@ -1,4 +1,4 @@
-// LINT_TAG 6BFBCA37312415BC079CECC1F9FA302097B102581D7FB3706E798B5172698268
+// LINT_TAG CF97E79B81D8C8BF8430D1A8774601DF2C6187FCEF08CE72A226E00BEEE522A6
 'use strict';
 import template from './dmNotificationTemplate.html!text';
 import controller from './dmNotificationTemplate.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 795537A78F5F0252EA255D5A2613EB77D8546E1765C44517EE29F91DA9A786E2
+// LINT_TAG E1AB922B2EF9954A31F83D07E7B650216BCDC1FD7721F3EEF387BFB19D72BC26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1541,6 +1541,10 @@ class DataService {
 
     getAuditCriteria(params) {
         return this.doPut('audit/getAuditResult', params);
+    }
+
+    addAuditResult(params) {
+        return this.doPut('audit/addAuditResult', params);
     }
 
     getAmMemoText(params) {

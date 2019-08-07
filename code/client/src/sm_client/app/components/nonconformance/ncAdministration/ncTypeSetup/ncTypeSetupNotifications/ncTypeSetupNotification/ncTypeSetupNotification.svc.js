@@ -1,3 +1,4 @@
+// LINT_TAG D303BFA0B48F5D6E0ECDEFC76C79C2742496144BAF53D862837AB5F8903B23FA
 'use strict';
 import $log from 'hlog';
 
@@ -11,5 +12,5 @@ class ncTypeSetupCommentsService {
     }
 }
 
-ncTypeSetupCommentsService.factory.$inject = ['dataService'];
+ncTypeSetupCommentsService.factory.$inject = [ 'dataService' ];
 export default ncTypeSetupCommentsService;
