@@ -347,5 +347,8 @@
     <property name="overrideMtsn" type="java.lang.Long">
       <column name="OVERRIDE_MTSN" precision="10" scale="0"/>
     </property>
+    <property name="workShift" type="string">
+      <column length="20" name="WORK_SHIFT" />
+    </property>
   </class>
 </hibernate-mapping>
