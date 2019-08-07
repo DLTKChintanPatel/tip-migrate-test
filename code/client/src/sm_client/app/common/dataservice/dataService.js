@@ -1,4 +1,4 @@
-// LINT_TAG E91208697086561A9A8D7DF3051E82018F1896CEE95654B524BA8F4802ED75FD
+// LINT_TAG 795537A78F5F0252EA255D5A2613EB77D8546E1765C44517EE29F91DA9A786E2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7703,6 +7703,10 @@ class DataService {
 
     deleteNotificationTemplate(params) {
         return this.doPut("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
+    getEmailMsg(params) {
+        return this.doPut("interface/getEmailMsg", params);
     }
 
     static factory($q, $http, restService) {
