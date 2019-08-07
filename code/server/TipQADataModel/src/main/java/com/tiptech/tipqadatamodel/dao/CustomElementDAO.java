@@ -1,4 +1,4 @@
-// LINT_TAG 52A26250B6AC28CFB16F8F160E88061D9847B6C50A8BE3986801B2EF6FCF3A7A
+// LINT_TAG B36F7962E5632FBF8F7305CC5148D90DBD8B122C8611526AE190FBC9AC3C487B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,12 +22,17 @@ import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -1060,5 +1065,36 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("gUiCustomRecordsPk", gUiCustomRecordsPk);
         List<GUiElements> result = query.list();
         return result;
+    }
+
+    public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long opCodePk, long gUiElementFk) {
+        SnCustDataCalcHist response = null;
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnCustDataCalcHist> criteria = builder.createQuery(SnCustDataCalcHist.class);
+        Root<SnCustDataCalcHist> root = criteria.from(SnCustDataCalcHist.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.equal(root.get("snsn"), snsn));
+        predicates.add(builder.equal(root.get("opCodePk"), opCodePk));
+        predicates.add(builder.equal(root.get("gUiElementsFk"), gUiElementFk));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("revision")));
+        List<SnCustDataCalcHist> list = session.createQuery(criteria).getResultList();
+        if(list != null && list.size() > 0) {
+            response = list.get(0);
+        }
+        return response;
+    }
+    
+    public SnCustDataCalcHist saveSnCustDataCalcHist(SnCustDataCalcHist snCustData, String customDataCalc){
+        Session session = sessionFactory.getCurrentSession();
+        Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(customDataCalc);
+        snCustData.setCustomDataCalc(clob);
+        boolean success = saveObject(snCustData);
+        if(success) {
+            return snCustData;
+        } else {
+            return null;
+        }
     }
 }

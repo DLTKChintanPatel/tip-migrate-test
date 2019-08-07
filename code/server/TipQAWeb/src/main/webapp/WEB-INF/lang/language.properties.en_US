@@ -8817,3 +8817,4 @@ COMPLETION_OPERATION = Completion Operation
 WARNING_DATE = Warning Date
 MUST_COMPLETE_EXPIRATION_DATE = Must Complete Expiration Date
 WORK_ORDER_IN_TIME_MANAGED_PROCESS = This Work Order is currently under a time managed process
+THE_CUSTOM_DATA_CALCULATION_FORM_ASSOCIATED_HAVE_NOT_BEEN_COMPLETED = The Custom Data Calculation form associated with the Characteristic %1% have not been completed

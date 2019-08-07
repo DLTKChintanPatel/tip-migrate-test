@@ -1,4 +1,4 @@
-// LINT_TAG 22C211C5FFBB7800E9975D0F4AD8162DA138AE43D92EC48364916266CA4E0973
+// LINT_TAG D298115A442B9DA9BB0C0D3C43D15095F09EC9F0FCF979E3CFC05A5756D7384C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,12 +50,16 @@ import com.tiptech.tipqaservices.dto.CaCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOperationTimeLapseResponseDTO;
 import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
 import org.apache.logging.log4j.LogManager;
@@ -525,5 +529,34 @@ public class CustomDataCaptureController {
             response.setMessage(e.getMessage());
         }
         return response;
+    }
+    
+    @RequestMapping(value = "sn/dataCapture/getCustDataCalcRunTimeForSn", method =  RequestMethod.PUT) 
+    public GetCustomDataCalcRunTimeDataForSnResponseDTO getCustomDataCalcRunTimeDataForSn(@RequestBody GetCustomDataCalcRunTimeDataForSnRequestDTO request) {
+        GetCustomDataCalcRunTimeDataForSnResponseDTO response = new GetCustomDataCalcRunTimeDataForSnResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = customDataCaptureService.getCustomDataCalcRunTimeDataForSn(request);
+            }
+        } catch(Throwable e) {
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sn/dataCapture/saveCustDataCalcRunTimeForSn", method = RequestMethod.PUT)
+    public SaveCustomDataCalcRunTimeForSnResponseDTO saveCustomDataCalcRunTimeDataForSn(@RequestBody SaveCustomDataCalcRunTimeForSnRequestDTO request) {
+        SaveCustomDataCalcRunTimeForSnResponseDTO response = new SaveCustomDataCalcRunTimeForSnResponseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response = customDataCaptureService.saveCustomDataCalcRunTimeDataForSn(request);
+            }
+        } catch(Throwable e){
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+
     }
 }
