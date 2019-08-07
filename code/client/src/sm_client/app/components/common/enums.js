@@ -1118,6 +1118,10 @@ class Enums {
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
+
+        // Logged In Users
+        this.LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer';
+        this.LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName';
     }
 }
 
