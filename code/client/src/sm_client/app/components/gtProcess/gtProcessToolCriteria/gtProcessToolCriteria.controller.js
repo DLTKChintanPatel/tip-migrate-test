@@ -1,4 +1,4 @@
-// LINT_TAG 69A354CD72148DCB2EB0E38D723AC83DBE382BD4F1EF066BBFE7DAB3574BD66B
+// LINT_TAG CDF7BA794DDADBBD5C6241A9E4728D296824AE2FD6EFAFFDE02A32DB4DF21F78
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -54,20 +54,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.$state.go(self.$state.current, {}, { "reload": true });
         } );
-
-        $scope.$on('tip:logout', () => {
-            $log.info("gtToolCriteria tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
 
         this.activateCal();
     }
@@ -1106,20 +1092,21 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 break;
             case "stateChange": {
                 $log.info( "cleanup event: ", event );
+                let goingTo = super.getGoingToState();
+                $log.info( "goingtostate=", goingTo );
                 if ( event ) {
-                    //Need to show warning when user wants to navigate to different screen without saving
-                    if ( this.domain.recordEdited ) {
-                        this.goingToStateWithoutSaving = super.getGoingToState();
+                    if (this.domain.recordEdited) {
                         event.preventDefault();
                         doLogout = false;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element( '#gToolCriteriatWarn' ).modal( 'show' );
-                        break;
+                        this.messageDialogBoxService.show("WARN_ON_NAVIGATION", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.domain.recordEdited = false;
+                                this.$state.go(goingTo, {});
+                            }
+                        });
                     }
                 }
                 super.cleanup();
-                let goingTo = super.getGoingToState();
-                $log.info( "goingtostate=", goingTo );
                 doLogout = false;
                 break;
             }
