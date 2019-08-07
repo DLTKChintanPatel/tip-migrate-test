@@ -3170,9 +3170,13 @@ public class ShopFloorService {
     }
 
     private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk) {
-        long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-        SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit);
-        return customData != null ? customData.getDateValue() : null;
+        try{
+            long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit);
+            return customData != null ? customData.getDateValue() : null;
+        } catch (NullPointerException e){
+            return null;
+        }
     }
     
     public TimeLapseWarningDataResponseDTO getTimeLapseWarningData(TimeLapseWarningDataRequestDTO request) throws SQLException{
@@ -3201,7 +3205,7 @@ public class ShopFloorService {
                                 .findFirst()
                                 .orElse(null);
 
-                        if (!"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseEventData.getCompletionDate() != null && endDate == null) {
+                        if (dateTimeOperation != null && !"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseEventData.getCompletionDate() != null && endDate == null) {
                             response.setShowTimeLapseWarning(true);
                             eventList.add(timeLapseEventData);
                         }
