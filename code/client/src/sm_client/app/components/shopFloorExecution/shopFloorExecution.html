@@ -611,6 +611,85 @@
                                             </tipgrid>
                                         </div>
                                     </div>
+                                    <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <h3><strong>{{vm.vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label>{{vm.vari[0].OPERATION_CODE}}</label>
+                                            </div>
+                                            <div class="col-sm-3" style="padding: 0px">
+                                                <div class="col-sm-6">
+                                                    <label>{{vm.vari[0].STEP_ORDER}}</label>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label>{{vm.vari[0].SEGMENT_NAME}}</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label>{{vm.vari[0].COMPLETION_DATE_TIME}}</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" />
+                                            </div>
+                                            <div class="col-sm-3" style="padding: 0px">
+                                                <div class="col-sm-6">
+                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" />
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" />
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" />
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" />
+                                            </div>
+                                        </div>
+                                        <hr class="sqm-hr">
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <label>{{vm.vari[0].END_TIME}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementData[element.id]" />
+                                                    </div>
+                                                    <div class="col-sm-1">
+                                                        <button class="btn btn-default btn-sm" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                                                            {{vm.vari[0].STAMP}}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="padding-top: 5px;">
+                                            <div class='col-xs-12 col-sm-12 margin-btn-rows'>
+                                                <!--+ element.id-->
+                                                <tipgrid 
+                                                    gridcontainer="vm.sfeTimeLapseInfoGridContainer + element.id"
+                                                    gridconfig="vm.timeLapseInfoGridConfig"
+                                                    results="vm.timeLapseInfoGridDataCollection[element.id]" 
+                                                    gridcanedit="false"
+                                                    stategenericname="vm.sfeTimeLapseInfoGridGenericName" 
+                                                    lang="vm.vari[0]" 
+                                                    pagescope="vm">
+                                                </tipgrid>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

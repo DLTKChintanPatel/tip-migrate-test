@@ -7864,6 +7864,10 @@ class DataService {
         return this.doPut('ri/saveRiNumCustomDataCalcHist', params);
     }
 
+    getTimeLapseOperationData(params){
+        return this.doPut('sf/getTimeLapseOperationData', params)
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
