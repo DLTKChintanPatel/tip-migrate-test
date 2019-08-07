@@ -170,6 +170,7 @@ import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
@@ -380,6 +381,7 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<Long> timeControlledElements = new ArrayList<>();
+        List<Long> timeLapseElements = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false);
@@ -420,9 +422,9 @@ public class ShopFloorService {
                     operationCustomElement.setDisplayName(String.valueOf(elementDto.getLabel()));
                     customDataSegments.put(String.valueOf(elementDto.getElementId()), operationCustomElement);
                     //Create columns for custom elements
-                    if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) {
-                        //if not timeControlled
-                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader")) {
+                    if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeLapseWarning") == null && elementDto.getElementType().equals("timeLapseEvent"))) {
+                        //if not timeControlled and timeLapseEvent
+                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader") && !elementDto.getElementType().equals("timeLapseEvent")) {
                             CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
                             customDataField.setElementId(String.valueOf(elementDto.getElementId()));
                             customDataField.setDisplayName(elementDto.getLabel());
@@ -443,9 +445,19 @@ public class ShopFloorService {
                             CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
                             customDataFields.put("duration", duration);
                         }
+                        else if(elementDto.getElementType().equals("timeLapseEvent")){
+                            timeLapseElements.add(elementDto.getElementId());
+                            CustomDataFieldDTO timeLapseExpirationDate = new CustomDataFieldDTO("timeLapseExpirationDate", "Time Lapse Expiration Date");
+                            customDataFields.put("timeLapseExpirationDate", timeLapseExpirationDate);
+                            CustomDataFieldDTO timeLapseWarning = new CustomDataFieldDTO("timeLapseWarning", "Time Lapse Warning");
+                            customDataFields.put("timeLapseWarning", timeLapseWarning);
+                        }
                     } else {
                         if(elementDto.getElementType().equals("timeControlled")) {
                             timeControlledElements.add(elementDto.getElementId());
+                        }
+                        else if(elementDto.getElementType().equals("timeLapseEvent")) {
+                            timeLapseElements.add(elementDto.getElementId());
                         }
                     }
                 }
@@ -461,7 +473,7 @@ public class ShopFloorService {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
                 }
                 for(CustomElementDTO elementDto : customElementResponse.getElements()){ 
-                    if(!timeControlledElements.contains(elementDto.getElementId())) {
+                    if(!timeControlledElements.contains(elementDto.getElementId()) && !timeLapseElements.contains(elementDto.getElementId())) {
                         //Fill data for the elements other than time duration
                         if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
                             switch(elementDto.getElementType()) {
@@ -488,14 +500,17 @@ public class ShopFloorService {
                                     break;
                             }
                         }
-                    } else {
+                    } else if(timeControlledElements.contains(elementDto.getElementId())){
                         //Fill data for Time Duration Fields
                         if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
                             this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, savedDataMap.get(String.valueOf(elementDto.getElementId())), currentTime);
                         } else {
                             this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, new SnCustomData(), currentTime);
                         }
-                    } 
+                    } else if(timeLapseElements.contains(elementDto.getElementId())){
+                        //Fill data for Time Lapse Fields
+                        this.fillTimeLapseElementData(elementDto, customDataSegmentsResponse, row, currentTime);
+                    }
                 }
                     
 //                }
@@ -3198,5 +3213,87 @@ public class ShopFloorService {
         response.setTimeLapseEventsData(eventList);
         response.setCurrentDate(utilDAO.getDBCurrentDate());
         return response;
+    }
+    
+    private void fillTimeLapseElementData(CustomElementDTO currentElement,  Map<String, OperationCustomElement> customDataSegmentsResponse, SFEWorkOrderDTO workOrderRecord, Date currentTime) throws SQLException, IOException {
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+        
+        // get time Lapse Event Data
+        TimeLapseOperationDataRequestDTO timeLapseDataRequest = new TimeLapseOperationDataRequestDTO();
+        timeLapseDataRequest.setBusinessUnit(workOrderRecord.getBusinessUnit());
+        timeLapseDataRequest.setgOperationPk(workOrderRecord.getGOperationPk());
+        timeLapseDataRequest.setWorkOrder(workOrderRecord.getWorkOrder());
+        timeLapseDataRequest.setgUiElementPk(currentElement.getGUiElementsPk());
+        timeLapseDataRequest.setOpCodeRevision(workOrderRecord.getOpcodeRevision());
+        TimeLapseOperationDataResponseDTO timeLapseEventData = getTimeLapseOperationData(timeLapseDataRequest);
+        
+        //timeLapse warning Date
+        OperationCustomElement timeLapseWarningElement = new OperationCustomElement();
+        timeLapseWarningElement.setElementId("timeLapseWarning");
+        
+        // get warn minutes from element attributes
+        Long warnMinutes = null;
+        if (!StringHelper.isNullorEmpty(currentElement.getAttributes())){
+            ObjectMapper mapper = new ObjectMapper();
+            List<TimeLapseEventAttributesDTO> rows = mapper.readValue(currentElement.getAttributes(), mapper.getTypeFactory().constructCollectionType(List.class, TimeLapseEventAttributesDTO.class));
+            rows.sort((x1, x2) -> {
+                long diff = x2.getRowId() - x1.getRowId();
+                if(diff > 0){
+                    return 1;
+                }
+                else {
+                    return -1;
+                }
+            });
+            
+            for(TimeLapseEventAttributesDTO row : rows) {
+                if(row.getWarnMinutes() != null) {
+                    warnMinutes = row.getWarnMinutes();
+                    break;
+                }
+            }
+        }
+        Date warnDate = null;
+        if (warnMinutes != null && timeLapseEventData.getCompletionDate() != null) {
+            long time = timeLapseEventData.getCompletionDate().getTime();
+            warnDate = new Date(time + warnMinutes * 60 * 1000);
+        }
+        
+        timeLapseWarningElement.setElementValue(warnDate != null ? sdf.format(warnDate) : null);
+        timeLapseWarningElement.setTimeControlElementId(currentElement.getElementId());
+        timeLapseWarningElement.setElementType(currentElement.getElementType());
+        timeLapseWarningElement.setDisplayName(currentElement.getLabel());
+        customDataSegmentsResponse.put(String.valueOf("timeLapseWarning"), timeLapseWarningElement);
+        
+        // Time Lapse Expiration Date
+        OperationCustomElement timeLapseExpirationElement = new OperationCustomElement();
+        timeLapseExpirationElement.setElementId("timeLapseExpirationDate");
+        
+        Long maxDuration = null;
+        for (TimeLapseOperationDataRowDTO durationRow : timeLapseEventData.getGridRows()) {
+            if (!StringHelper.isNullorEmpty(durationRow.getAttributes())) {
+                String jsonString = durationRow.getAttributes();
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode actualObj = mapper.readTree(jsonString);
+                JsonNode jsonNode1 = actualObj.get("maxDuration");
+                Long duration = jsonNode1 != null ? jsonNode1.asLong() : null;
+                if(duration != null) {
+                    maxDuration = duration;
+                    break;
+                }
+            }
+        }
+        
+        Date expireDate = null;
+        if (maxDuration != null && timeLapseEventData.getCompletionDate() != null) {
+            long time = timeLapseEventData.getCompletionDate().getTime();
+            expireDate = new Date(time + maxDuration * 60 * 1000);
+        }
+        
+        timeLapseExpirationElement.setElementValue(expireDate != null ? sdf.format(expireDate) : null);
+        timeLapseExpirationElement.setTimeControlElementId(currentElement.getElementId());
+        timeLapseExpirationElement.setElementType(currentElement.getElementType());
+        timeLapseExpirationElement.setDisplayName(currentElement.getLabel());
+        customDataSegmentsResponse.put(String.valueOf("timeLapseExpirationDate"), timeLapseExpirationElement);
     }
 }
