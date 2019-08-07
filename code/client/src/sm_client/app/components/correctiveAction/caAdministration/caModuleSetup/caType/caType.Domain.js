@@ -1,4 +1,4 @@
-// LINT_TAG 76718915CC14998A9B8D1CBBDE0297CE4C7E23B3219DB23AF624B166A6586C0C
+// LINT_TAG F9B564D53EE40D9F6C858FCB458EC5C5EAA7C283FD96504521CE33367C16084E
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,17 @@ class CaTypeDomain {
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
-        this.currentSelectedRecord = {};
+        this.currentSelectedRecord = {
+            "caTypeExt": {
+                "notiTempltWarnUser":      'Default CA Escalation Template',
+                "notiTempltEscalation":    'Default CA Escalation Template',
+                "notiTempltAssigned":      'Default CA Escalation Template',
+                "notiTempltApproved":      'Default CA Escalation Template',
+                "notiTempltTaskCompleted": 'Default CA Escalation Template',
+                "notiTempltReassigned":    'Default CA Notification Template',
+                "useEmailForCa":           'T'
+            }
+        };
         this.caTypeGridOriginalData = [];
         this.caTypeGridData = [];
         this.caTypeGridResults = [];

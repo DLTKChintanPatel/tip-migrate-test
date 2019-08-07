@@ -1,4 +1,4 @@
-// LINT_TAG DF8CF7961AE4E41EE5AE6E63428042B8C81269C31387D625E34AE3B34BA775DC
+// LINT_TAG 1DEA9F45C7EA3EE909581521F6A9650FF89317BD4BC2735F9C5064F69CCCB996
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -557,11 +557,11 @@ class RIResultController extends ReceivingInspectionController {
         }
         this.faiSave = fai ? true : false;
         let params = {
-            "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-            "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            "riRecord":             this.domain.modifiedRiIdentRec.riRecord,
+            "risn":                 angular.copy(this.domain.modifiedRiIdentRec.riRecord.risn),
+            "businessUnit":         angular.copy(this.domain.modifiedRiIdentRec.riRecord.businessUnit),
+            "riRecord":             angular.copy(this.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         this.domain.modifiedRiIdentRec.transactList,
+            "transactList":         angular.copy(this.domain.modifiedRiIdentRec.transactList),
             "userAcceptedWarnings": angular.copy(this.resultAcceptedWarnings),
         };
         this.resultAcceptedWarnings = [];

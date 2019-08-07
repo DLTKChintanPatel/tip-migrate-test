@@ -1,4 +1,4 @@
-// LINT_TAG 3F598D9668276D7BFFB02650F2904EA9A96F8C2B251685585FDE06668840F52
+// LINT_TAG 2D4B5BFFF57BA157B6B62BD9F2BAC4CD8608F6A8FE31579CD15CCD84B3C18C66
 'use strict';
 import $log from 'hlog';
 
@@ -14,46 +14,46 @@ class RiSpecificCriteriaDomain {
         this.recordCreationInProcess = false;
 
         this.mapSource = [];  
-        this.criteriaGridData = []
-        this.selectedListRow = null
-        this.currentCritRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
-        this.headerDisable = false
+        this.criteriaGridData = [];
+        this.selectedListRow = null;
+        this.currentCritRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.headerDisable = false;
 
-        this.modifiedCritRecord = null
+        this.modifiedCritRecord = null;
 
-        this.ipSetup = null
+        this.riSetup = null;
 
-        this.headerData = {}
-        this.isFromSfeWorkIns = false
+        this.headerData = {};
+        this.isFromSfeWorkIns = false;
 
-        this.queryObject = {}
+        this.queryObject = {};
     }
 
     clear () {
-        this.mapSource = [];  
-        this.criteriaGridData = []
-        this.selectedListRow = null
-        this.currentCritRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.mapSource = [];
+        this.criteriaGridData = [];
+        this.selectedListRow = null;
+        this.currentCritRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
-        this.selectedListRow = selectedListRow
+    setSelectedListRow(selectedListRow) {
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {

@@ -1,4 +1,4 @@
-// LINT_TAG F3CA910541FC3AAB2425C4DC1C3C6EEDC1255A0E221B3FACE8363D8E168492A2
+// LINT_TAG 89A56A9756C488FD34D6177A65B68E9EE53167CEFD14D931D1883B47EB969374
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1834,7 +1834,7 @@ class SerialAssignController extends ComponentController {
         this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When qty = 1 and workOrdser is serialized
-        if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
+        if ( selectedRows.length == 1 && selectedRows[0].serialNum ) {
             this.tccData.serialNumber = selectedRows[0].serialNum;
             this.tccData.serialNumberList.push( this.tccData.serialNumber );
             //this.lookUpUIElementById.tccSerialNumber.isVisible = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 603924D6F9081698DDDB21DF107EF314CF051DD59ED688DF45F81385FD3CD2B
+// LINT_TAG C51244B8B837732675777D4CE8F6117CA39B3E7B755B6D77133A53FE2DB38D1F
 'use strict';
 
 class Enums {
@@ -1118,6 +1118,10 @@ class Enums {
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
+
+        // Logged In Users
+        this.LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer';
+        this.LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName';
     }
 }
 

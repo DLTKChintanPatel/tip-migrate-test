@@ -1,4 +1,4 @@
-// LINT_TAG 52744882D395FBF42B545CB76E6B90562AD8304A7064E291E8174CAE7D126C7F
+// LINT_TAG 89F6B298F4470A1A38B49B0EC1B3DF13303FDE64C17966E13DD3F141E220225F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,6 +27,8 @@ import ncTypeSetupDispCodeRelation from './ncTypeSetupDispCodeRelation/ncTypeSet
 import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
 import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
 import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
+import ncTypeSetupNotifications from './ncTypeSetupNotifications/ncTypeSetupNotifications';
+import notificationTemplateFindForm from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
 
 let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.router',
@@ -36,7 +38,7 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupUiConfig.name,
     ncTypeSetupIntegration.name,
     ncTypeSetupCodeUsage.name,
-	ncTypeSetupPopup.name,
+    ncTypeSetupPopup.name,
     ncTypeSetupValidation.name,
     ncTypeSetupVoidRevReassign.name,
     ncTypeSetupApprovalGroup.name,
@@ -48,7 +50,9 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupHistory.name,
     ncTypeSetupCauseCodeRelation.name,
     ncTypeSetupDefectCodeRelation.name,
-    ncTypeSetupDispCodeRelation.name
+    ncTypeSetupDispCodeRelation.name,
+    notificationTemplateFindForm.name,
+    ncTypeSetupNotifications.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
