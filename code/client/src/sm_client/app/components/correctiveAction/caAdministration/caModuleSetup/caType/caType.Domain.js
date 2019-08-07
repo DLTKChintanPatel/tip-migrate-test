@@ -1,4 +1,4 @@
-// LINT_TAG 76718915CC14998A9B8D1CBBDE0297CE4C7E23B3219DB23AF624B166A6586C0C
+// LINT_TAG 7A636EE4720B3B97C5575CC7E22BCD68D826272738EEC71EDED82DB9C55E9A97
 'use strict';
 import $log from 'hlog';
 
@@ -180,7 +180,7 @@ class CaTypeDomain {
         item.editCatOnDiscrepTabValue =  item.editCatOnDiscrepTab == 'T' ? true : false;
         item.editProcessOnDiscrepTabValue =  item.editProcessOnDiscrepTab == 'T' ? true : false;
         item.editDefLocOnDiscrepTabValue =  item.editDefLocOnDiscrepTab == 'T' ? true : false;
-        item.editDiscDescOnDiscrepTabValue =  item.restrictCls == 'T' ? true : false;
+        item.editDiscDescOnDiscrepTabValue =  item.editDiscDescOnDiscrepTab == 'T' ? true : false;
         item.editPopupWoReverseDiscValue =  item.editPopupWoReverseDisc == 'T' ? true : false;
         item.editCauseOnCauseTabValue =  item.editCauseOnCauseTab == 'T' ? true : false;
         item.editCauseDescOnCauseTabValue =  item.editCauseDescOnCauseTab == 'T' ? true : false;
@@ -283,7 +283,7 @@ class CaTypeDomain {
         item.editCatOnDiscrepTab =  item.editCatOnDiscrepTabValue == true ? 'T' : 'F';
         item.editProcessOnDiscrepTab =  item.editProcessOnDiscrepTabValue == true ? 'T' : 'F';
         item.editDefLocOnDiscrepTab =  item.editDefLocOnDiscrepTabValue == true ? 'T' : 'F';
-        item.editDiscDescOnDiscrepTab =  item.restrictClsValue == true ? 'T' : 'F';
+        item.editDiscDescOnDiscrepTab =  item.editDiscDescOnDiscrepTabValue == true ? 'T' : 'F';
         item.editPopupWoReverseDisc =  item.editPopupWoReverseDiscValue == true ? 'T' : 'F';
         item.editCauseOnCauseTab =  item.editCauseOnCauseTabValue == true ? 'T' : 'F';
         item.editCauseDescOnCauseTab =  item.editCauseDescOnCauseTabValue == true ? 'T' : 'F';
