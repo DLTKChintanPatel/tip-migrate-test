@@ -1,4 +1,4 @@
-// LINT_TAG 231626702CCA25E459521A8EF040C8DAFD63447A89ECB64C2AF5E738CC989CD1
+// LINT_TAG B8B0DD9C19BFCF447BDDF5805A215803CBBC1F9C7677C139279B968D9D5E14CE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5498,11 +5498,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
-        let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
-        Promise.all( [ promise1 ] ).then( data => {
+        this.getUserPreference().then( () => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -5536,6 +5535,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                 } else {
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );

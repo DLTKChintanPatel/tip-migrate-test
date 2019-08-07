@@ -1,4 +1,4 @@
-// LINT_TAG CF1287683CD1E96EB9A4773F77FDD7670388BBC1D1BC76317D3A74121C54B753
+// LINT_TAG A469C9EB76B65DFB4117F605E2B41AD439845598A3B32E41EE95CC0D0710D32E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2563,11 +2563,10 @@ class IpInspectResultController extends IpInspectController {
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
-        let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
-        Promise.all( [ promise1 ] ).then( data => {
+        this.getUserPreference().then( () => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -2588,7 +2587,7 @@ class IpInspectResultController extends IpInspectController {
             "partRevision": this.domain.inspectDetails.ipRec.partRevision
         };
         return this.ipInspectResultService.getConfigurationPartRev( params ).then( data =>{
-            this.configurationPartRev = data.partRev;
+            this.configurationPartRev = data.partRev ? data.partRev : this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup.substPartRev;
             if ( data.message ) {
                 if ( data.message == "NO_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -2601,6 +2600,9 @@ class IpInspectResultController extends IpInspectController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                 } else {
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );

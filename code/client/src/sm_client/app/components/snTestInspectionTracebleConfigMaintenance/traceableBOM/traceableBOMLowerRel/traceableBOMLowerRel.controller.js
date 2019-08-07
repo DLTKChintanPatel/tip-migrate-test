@@ -1,4 +1,4 @@
-// LINT_TAG 9376FC9AC398D085B970C7D4049BA48C4FB05FDBC748EE80EB8F5E7CFDF27FE
+// LINT_TAG 3BED901F6D2C3D4D9E8A1B2A15293CD09969836006DCCD2F0A358D5982524430
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -378,7 +378,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     completeModification() {
-        gridInstance(this.traceableBOMLowerRelGridContainer).saveEditData().then(() => {
+        getGridInstance(this.traceableBOMLowerRelGridContainer).saveEditData().then(() => {
             if (this.validateStepOrderSub()) {
                 this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
                 this.domain.lowerRelDataEdited = false;

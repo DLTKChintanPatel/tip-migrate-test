@@ -1,4 +1,4 @@
-// LINT_TAG C51244B8B837732675777D4CE8F6117CA39B3E7B755B6D77133A53FE2DB38D1F
+// LINT_TAG 297F922737EE0FA13562245CFCDA1343C2CDDBB762A6D996FD0460CF5D7B4AE9
 'use strict';
 
 class Enums {
@@ -1122,6 +1122,9 @@ class Enums {
         // Logged In Users
         this.LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer';
         this.LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName';
+
+        // Select BOM part revision container
+        this.SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer';
     }
 }
 

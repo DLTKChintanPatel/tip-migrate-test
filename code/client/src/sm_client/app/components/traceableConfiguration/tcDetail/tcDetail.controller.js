@@ -1,4 +1,4 @@
-// LINT_TAG 84407E2F5F144913D52D8B43A117BE867D895BCFE9E8689592EE47B5403BCF25
+// LINT_TAG BAAF1272EC3CF52587AC463F3BB5D3CC0CF9E3DB4F8D12E78DBEF457E498B6B4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2072,10 +2072,12 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
-        this.isApplyClicked = true;
-        if (this.validateStepOrderSub()) {
-            this.validateRowChanges();
-        }
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData(() => {
+            this.isApplyClicked = true;
+            if (this.validateStepOrderSub()) {
+                this.validateRowChanges();
+            }
+        });
         // else{
         //      this.warningMessage = "An error occured while saving changes.";
         //      angular.element('#warningMess').modal('show');
@@ -2083,11 +2085,13 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     saveGridChanges() {
-        this.isApplyClicked = true;
-        this.skipDupRowValidation = true;
-        if (this.validateStepOrderSub()) {
-            this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
-        }
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData(() => {
+            this.isApplyClicked = true;
+            this.skipDupRowValidation = true;
+            if (this.validateStepOrderSub()) {
+                this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
+            }
+        });
     }
 
     validateStepOrderSub () {
@@ -2432,6 +2436,9 @@ class TcDetailController extends TraceableConfigurationController {
                     } else {
                         this.ulPartRevFromServer = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
                         this.openBomPartRevModal(data.snBomUpperList);
+                        if (this.snBOMUpperList.length > 0) {
+                            getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        }
                     }
                 }
             } else {
