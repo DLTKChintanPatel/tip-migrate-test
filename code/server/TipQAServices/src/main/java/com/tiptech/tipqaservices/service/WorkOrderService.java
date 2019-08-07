@@ -1,4 +1,4 @@
-// LINT_TAG 31A2DBFF40E376E9D19A272596B71D86F1AAB81B340F9C399F115E2BE611C477
+// LINT_TAG 106BF25431FDBAB11FBD88CBAE1F8A27E61B24397D01524EA988A5EAEC83A1EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -841,6 +841,7 @@ public class WorkOrderService {
 
         ReportResponseDTO response = new ReportResponseDTO();
         List<JasperPrint> reportList = new ArrayList();
+        boolean isAllStepInclude = true;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
         List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null);
@@ -849,6 +850,11 @@ public class WorkOrderService {
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter());
             if(request.getSelectedWorkOrderSteps() != null){
                 String[] stepOrdersToPrint = request.getSelectedWorkOrderSteps().split("\\s+");
+
+                if(workOrderTravelerDetailReportData.size() > stepOrdersToPrint.length){
+                    isAllStepInclude = false;
+                }
+
                 for(int i = workOrderTravelerDetailReportData.size() - 1; i >= 0; i--){
                     if(!ArrayUtils.contains(stepOrdersToPrint, workOrderTravelerDetailReportData.get(i).getStepOrder().toString())) {
                         workOrderTravelerDetailReportData.remove(i);
@@ -870,6 +876,7 @@ public class WorkOrderService {
             parameters.put("partRevision", workORder.getPartRevision());
             parameters.put("project", workORder.getProject());
             parameters.put("partDesc", workORder.getPartDesc());
+            parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
             if(jasperPrint != null) {
