@@ -172,6 +172,8 @@ import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
@@ -3152,4 +3154,42 @@ public class ShopFloorService {
         return customData != null ? customData.getDateValue() : null;
     }
     
+    public TimeLapseWarningDataResponseDTO getTimeLapseWarningData(TimeLapseWarningDataRequestDTO request) throws SQLException{
+        TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()));
+        List<TimeLapseOperationDataResponseDTO> eventList = new ArrayList<>();
+        for(WorkOrderOperationsResponseDTO operation : operationList){
+            GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getOpcodeRevision(), request.getModuleName());
+            if (customRecord != null) {
+                List<GUiElements> timeLapseElements = customElementDao.getTimeLapseEvents(customRecord.getGUiCustomRecordsPk());
+                for (GUiElements element : timeLapseElements) {
+                    Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getGUiElementsPk());
+                    TimeLapseOperationDataRequestDTO dataRequest = new TimeLapseOperationDataRequestDTO();
+                    dataRequest.setBusinessUnit(request.getBusinessUnit());
+                    dataRequest.setWorkOrder(request.getWorkOrder());
+                    dataRequest.setgOperationPk(operation.getGOperationPk());
+                    dataRequest.setgUiElementPk(element.getGUiElementsPk());
+                    dataRequest.setOpCodeRevision(operation.getOpcodeRevision());
+                    TimeLapseOperationDataResponseDTO timeLapseEventData = getTimeLapseOperationData(dataRequest);
+                    TimeLapseOperationDataRowDTO dateTimeRow = timeLapseEventData.getDateTimeRow();
+
+                    // copied from here: https://stackoverflow.com/questions/23696317/find-first-element-by-predicate
+                    WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
+                            .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
+                            .findFirst()
+                            .orElse(null);
+
+                    if (!"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseEventData.getCompletionDate() != null && endDate == null) {
+                        response.setShowTimeLapseWarning(true);
+                        eventList.add(timeLapseEventData);
+                    }
+                }
+            }
+        }
+
+        response.setTimeLapseEventsData(eventList);
+        response.setCurrentDate(utilDAO.getDBCurrentDate());
+        return response;
+    }
 }

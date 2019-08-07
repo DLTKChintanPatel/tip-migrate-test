@@ -76,6 +76,8 @@ import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -917,6 +919,21 @@ public class ShopFloorController {
             }
         } catch (Throwable e) {
             response = new TimeLapseOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getTimeLapseWarningData", method = RequestMethod.PUT)
+    public @ResponseBody TimeLapseWarningDataResponseDTO getTimeLapseWarningData(@RequestBody TimeLapseWarningDataRequestDTO request) {
+        TimeLapseWarningDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = shopFloorService.getTimeLapseWarningData(request);
+            }
+        } catch (Throwable e) {
+            response = new TimeLapseWarningDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
