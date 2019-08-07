@@ -1,4 +1,4 @@
-// LINT_TAG 1A8CB8D80648D4A4948F56862959E3CE5D25409E03FC2B9A46BC1241F458820C
+// LINT_TAG 454653D625B90AC1FB395647F59541C006EB904D64831E4AC6E8E8D002BFCB34
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -269,6 +269,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.notificationService = notificationService;
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
+
+        this.initializeCustomDataMeasurementVariables();
     }
 
     onNotificationArrived(data) {
@@ -2896,57 +2898,61 @@ class ShopFloorExecutionController extends ComponentController {
             Promise.all([ promise1 ]).then(() => {
                 let promise2 = this.getSavedElementsData();
                 Promise.all([ promise2 ]).then(() => {
-                    this.dataService.getGSerialAssignRecords(params).then(data => {
-                        if (data.data.message) {
-                            this.warningMessage = data.data.message;
-                            angular.element("#warningModalParent").modal("show");
-                        } else {
-                            console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
-                            this.scrapQty = 0;
-                            this.hasDestroyedSerial = false;
-                            if (data.data.serializedWorkOrder == true) {
-                                // Serializes WO
-                                this.serialNumbers = [];
-                                this.assignedSerialNumbers = [];
-                                this.serialNumbers = data.data.gSerialUnassigned;
-                                this.scrapStatusBySerial = {};
-                                for (let key in data.data.gSerialAssignList) {
-                                    this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
-                                }
-                                for (let key in this.scrapStatusBySerial) {
-                                    this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
-                                }
-                                for (let key in this.scrapStatusBySerial) {
-                                    if (this.scrapStatusBySerial[key]) {
-                                        this.scrapQty++;
+                    if (!this.validateCustomDataCalculationSegment()) {
+                        this.$state.go('sfeoperations');
+                    } else {
+                        this.dataService.getGSerialAssignRecords(params).then(data => {
+                            if (data.data.message) {
+                                this.warningMessage = data.data.message;
+                                angular.element("#warningModalParent").modal("show");
+                            } else {
+                                console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
+                                this.scrapQty = 0;
+                                this.hasDestroyedSerial = false;
+                                if (data.data.serializedWorkOrder == true) {
+                                    // Serializes WO
+                                    this.serialNumbers = [];
+                                    this.assignedSerialNumbers = [];
+                                    this.serialNumbers = data.data.gSerialUnassigned;
+                                    this.scrapStatusBySerial = {};
+                                    for (let key in data.data.gSerialAssignList) {
+                                        this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
                                     }
-                                }
-                                this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
-                                if (completeAll) {
-                                    this.serialNumbers = this.serialNumbers.filter(function (x) {
-                                        return !self.scrapStatusBySerial[x];
-                                    });
-                                    if (this.serialNumbers.length > 0) {
-                                        this.completionQty = this.serialNumbers.length;
-                                        this.completionSerialNumbersValidation(this.serialNumbers);
+                                    for (let key in this.scrapStatusBySerial) {
+                                        this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
+                                    }
+                                    for (let key in this.scrapStatusBySerial) {
+                                        if (this.scrapStatusBySerial[key]) {
+                                            this.scrapQty++;
+                                        }
+                                    }
+                                    this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
+                                    if (completeAll) {
+                                        this.serialNumbers = this.serialNumbers.filter(function (x) {
+                                            return !self.scrapStatusBySerial[x];
+                                        });
+                                        if (this.serialNumbers.length > 0) {
+                                            this.completionQty = this.serialNumbers.length;
+                                            this.completionSerialNumbersValidation(this.serialNumbers);
+                                        }
+                                    } else {
+                                        angular.element("#serialCompletionModal").modal("show");
                                     }
                                 } else {
-                                    angular.element("#serialCompletionModal").modal("show");
-                                }
-                            } else {
-                                // Nonserializes WO
-                                if (!this.priorStepOrdersIncomplete()) {
-                                    //Proceed
-                                    if (completeAll) {
-                                        this.getCompletionQty(completeAll);
-                                        this.nonSerializedCompleteClickOk();
-                                    } else {
-                                        this.nonSerializedCompletionModalOpen();
+                                    // Nonserializes WO
+                                    if (!this.priorStepOrdersIncomplete()) {
+                                        //Proceed
+                                        if (completeAll) {
+                                            this.getCompletionQty(completeAll);
+                                            this.nonSerializedCompleteClickOk();
+                                        } else {
+                                            this.nonSerializedCompletionModalOpen();
+                                        }
                                     }
                                 }
                             }
-                        }
-                    });
+                        });
+                    }
                 });
             });
         });
@@ -3810,6 +3816,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     loadCustomElements() {
+        this.customDataCalculationElements = [];
+        this.elementIdtoCustomElement = {};
         this.isCustomElementEdited = false;
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
@@ -3963,6 +3971,17 @@ class ShopFloorExecutionController extends ComponentController {
                                         this.timeLapseInfoGridDataCollection[this.customDataCaptureView[i].elementId] = data.gridRows || [];
                                     }
                                 });
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
+                                this.customDataCaptureView[i].dataFetched = false;
+                                this.customDataCaptureView[i].gridGenerated = false;
+                                let customDataCalcGridMaintData = this.customDataCaptureView[i].customGrid ? this.customDataCaptureView[i].customGrid : [];
+                                this.customDataCalcGridData[this.customDataCaptureView[i].id] = customDataCalcGridMaintData;
+                                this.currentCustomGrid[this.customDataCaptureView[i].id] = angular.copy(this.customDataCalcGridData[this.customDataCaptureView[i].id]);
+                                this.editCustomDataRow[this.customDataCaptureView[i].id] = false;
+                                this.numOfCustomRows[this.customDataCaptureView[i].id] = this.currentCustomGrid[this.customDataCaptureView[i].id].length;
+                                this.customDataCalculationElements.push(this.customDataCaptureView[i]);
+                                this.elementIdtoCustomElement[this.customDataCaptureView[i].id] = this.customDataCalculationElements.length - 1;
                             }
                         }
                         // this.getSavedElementsData();
@@ -4266,6 +4285,11 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             }
+                            case 'customDataCalculation': {
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb[i].elementId]].gridGenerated = true;
+                                break;
+                            }
                             default: {
                                 break;
                             }
@@ -4274,6 +4298,9 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
+
+        this.customDataCalcIndex = 0;
+        this.customDataCalc();
     }
 
     /**Return memotext for mtsn*/
@@ -4543,11 +4570,21 @@ class ShopFloorExecutionController extends ComponentController {
                             data.textValue = this.customElementData[key + 'oven'];
                             break;
                         }
+                        case 'customDataCalculation': {
+                            if(this.savedCustomDataCalcElementId && element.elementId == this.savedCustomDataCalcElementId) {
+                                data.numberValue = this.customElementData[key];
+                            } else {
+                                data = null;
+                            }
+                            break;
+                        }
                         default: {
                             break;
                         }
                     }
-                    customElementDataDTO.push(data);
+                    if(data) {
+                        customElementDataDTO.push(data);
+                    }
                 }
             }
         }
@@ -6868,6 +6905,465 @@ class ShopFloorExecutionController extends ComponentController {
     closeTimeLapseWarning() {
         angular.element('#timeLapseWarningModal').modal('hide');
         this.timeLapseWarningDeferred.resolve();
+    }
+    initializeCustomDataMeasurementVariables() {
+        this.retrievalMethods = [
+            {
+                "Method": "Entry"
+            },
+            {
+                "Method": "Formula"
+            },
+            {
+                "Method": "Polling"
+            },
+            {
+                "Method": "Static"
+            }
+        ];
+        this.customDataCalculationElements = [];
+        this.elementIdtoCustomElement = {};
+        this.customDataCalcGridContainer = "sfeCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.customDataCalcGridData = {};
+        this.currentCustomGrid = {};
+        this.currentSnCustomData = {};
+        this.editCustomDataRow = {};
+        this.numOfCustomRows = {};
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang.VARIABLE_ACTUAL,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.measure;
+                    if ( options.data.retrievalMethod == 'Formula' ) {
+                        container.addClass('readonly');
+                    } else {
+                        container.css('background-color', '#ffef00');
+                    }
+                    if (options.data.toleranceMin && options.data.toleranceMax) {
+                        if (options.data.measure) {
+                            let measureVar = options.data.measure ? Number(options.data.measure) : 0;
+                            let minVar = Number(options.data.toleranceMin);
+                            let maxVar = Number(options.data.toleranceMax);
+                            if (measureVar >= minVar
+                                && measureVar <= maxVar) {
+                                container.css('background-color', 'green');
+                            } else {
+                                container.css('background-color', 'red');
+                            }
+                        } else  {
+                            if (options.data.retrievalMethod != 'Formula') {
+                                container.css('background-color', '#ffef00');
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    "retrievalMethod",
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.RETRIEVAL_METHOD,
+                "lookup":       {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "Method",
+                    "displayExpr": "Method"
+                },
+            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'deviceId',
+            //     "caption":   lang.DEVICE_ID
+            // },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MIN
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MAX
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'formula',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.FORMULA
+            }
+        ];
+        return columns;
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.onContentReady = ( e ) => {
+            let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+            var dataGrid = getGridInstance(this.customDataCalcGridContainer + id);
+            self.customDataCalcGridInstance = e.component;
+        };
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.retrievalMethod == "Formula") {
+                    if (e.dataField == "measure") {
+                        e.editorOptions.readOnly = true;
+                    }
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+            let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+            self.editCustomDataRow[id] = true;
+            self.evaluateFormula(id);
+        };
+
+        // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        // gridConfig.onToolbarPreparing = (e) => {
+        //     getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        // };
+
+        return gridConfig;
+    }
+
+    cancelCustomDataChanges(customCalcElement) {
+        this.customDataCalcGridData[customCalcElement.id] = angular.copy(this.currentCustomGrid[customCalcElement.id]);
+        this.editCustomDataRow[customCalcElement.id] = false;
+    }
+
+    saveCustomDataChanges(customCalcElement) {
+        let index = 0;
+        for (; index < this.customDataCalcGridData[customCalcElement.id].length ; index++) {
+            let row = this.customDataCalcGridData[customCalcElement.id][index];
+            if (row.measure && row.toleranceMin && row.toleranceMax) {
+                if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
+                    let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
+                    this.warningMessage = message.replace("%1%", customCalcElement.label);
+                    angular.element('#sfeWarningMess').modal('show');
+                    return;
+                }
+            }
+        }
+        this.saveCustomDataToDb(customCalcElement);
+    }
+
+    saveCustomDataToDb(customCalcElement) {
+        let customDataCalc = {};
+        var gridData = [];
+        customDataCalc.customGrid = this.customDataCalcGridData[customCalcElement.id];
+        let gridString = JSON.stringify(customDataCalc);
+        let snCustomDataCalc = this.currentSnCustomData[customCalcElement.id] ? this.currentSnCustomData[customCalcElement.id] : null;
+        if (snCustomDataCalc) {
+            snCustomDataCalc.customDataCalc = gridString;
+        }
+        let params = {
+            "snCustDataCalc": snCustomDataCalc,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.dataService.saveCustomDataCalcRunTimeDataForSn(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.messsage;
+                angular.element('#sfeWarningMess').modal('show');
+            } else {
+                if (data.data.snCustDataCalc) {
+                    this.currentSnCustomData[customCalcElement.id] = data.data.snCustDataCalc;
+                    let customData = data.data.snCustDataCalc.customDataCalc;
+                    gridData = JSON.parse(customData).customGrid;
+                    this.editCustomDataRow[customCalcElement.id] = false;
+                    let finalValue = 0;
+                    var i = 0;
+                    for (; i < this.customDataCalcGridData[customCalcElement.id].length ; i++) {
+                        if (this.customDataCalcGridData[customCalcElement.id][i].finalChekbox == "T") {
+                            this.customElementData[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id][i].measure;
+                        }
+                    }
+                    this.savedCustomDataCalcElementId = customCalcElement.id; 
+                    this.saveInitCustomElementsData();
+                } else {
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                }
+                for (let i = 0 ;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+            }
+        });
+    }
+
+    customDataCalc() {
+        if (this.customDataCalcIndex < this.customDataCalculationElements.length) {
+            if (this.customDataCalculationElements[this.customDataCalcIndex].gridGenerated) {
+                this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn);
+            } else {
+                let customCalcElement = this.customDataCalculationElements[this.customDataCalcIndex];
+                var gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                let customJson = {
+                    "customGrid": gridData
+                };
+                this.currentSnCustomData[customCalcElement.id] = {};
+                let gridString = JSON.stringify(customJson);
+                let snCustomDataCalc = {
+                    "customDataCalc": gridString,
+                    "businessUnit":   this.userData.businessUnit,
+                    "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                    "gUiElementsFk":  customCalcElement.guiElementsPk,
+                    "elementId":      customCalcElement.elementId,
+                    "snsn":           this.elementIdSn,
+                    "moduleName":     "SN"
+                };
+                this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
+
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        }
+    }
+
+    getCustomDataCalcRunTimeData(customCalcElement, stepSn) {
+        var gridData = [];
+        let params = {
+            "snsn":         stepSn,
+            "gUiElementFk": customCalcElement.guiElementsPk,
+            "opCodePk":     this.domain.currentOperationInfo.operation.goperationPk,
+            "businessUnit": this.userData.businessUnit
+
+        };
+        this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
+            if (data.data.message) {
+                this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.customData) {
+                    this.currentSnCustomData[customCalcElement.id] = data.data.customData;
+                    let customData = data.data.customData.customDataCalc;
+                    gridData = this.sortCustomDataByDisplayOrder(JSON.parse(customData).customGrid);
+                } else {
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    let customJson = {
+                        "customGrid": gridData
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = {};
+                    let gridString = JSON.stringify(customJson);
+                    let snCustomDataCalc = {
+                        "customDataCalc": gridString,
+                        "businessUnit":   this.userData.businessUnit,
+                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk":  customCalcElement.guiElementsPk,
+                        "elementId":      customCalcElement.elementId,
+                        "snsn":           this.elementIdSn,
+                        "moduleName":     "SN"
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
+                }
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        });
+    }
+
+    sortCustomDataByDisplayOrder(gridData) {
+        var i = 0;
+        if (gridData && gridData.length > 0) {
+            gridData.sort((a, b)=>{
+                if (a.displayOrder < b.displayOrder) {
+                    return -1;
+                }
+                if (a.displayOrder > b.displayOrder) {
+                    return 1;
+                }
+                return 0;
+            });
+        }
+        return gridData;
+    }
+
+    goBackCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != 0) {
+                    rowIndex = rowIndex - 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
+            }
+        }
+    }
+
+    goForwardCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != (rows.length - 1)) {
+                    rowIndex = rowIndex + 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
+            }
+        }
+    }
+
+    goFirstCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rowIndex = 0;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
+    }
+
+    goLastCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let rowIndex = rows.length - 1;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
+    }
+
+    disableForwardCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == rows.length - 1);
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    disableBackCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == 0);
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    evaluateFormula(id) {
+        for (let item in this.customDataCalcGridData[id]) {
+            if (!this.isNullOrEmpty(this.customDataCalcGridData[id][item].formula)) {
+                let identifierValues = {};
+                this.customDataCalcGridData[id].forEach(element => {
+                    identifierValues[element.identifier] = element.measure ? Number(element.measure) : 0;
+                });
+                let currentFormula = this.customDataCalcGridData[id][item].formula;
+                for (let key in identifierValues) {
+                    currentFormula = currentFormula.split(key).join(identifierValues[key]);
+                }
+                this.customDataCalcGridData[id][item].measure = eval(currentFormula);
+            }
+        }
+        getGridInstance(this.customDataCalcGridContainer + id).refresh();
+    }
+
+    validateCustomDataCalculationSegment() {
+        var i = 0;
+        for (; i < this.customDataCaptureView.length;) {
+            if (this.customDataCaptureView[i].elementType == 'customDataCalculation'
+               && this.customDataCaptureView[i].dataCaptureLevel == 'O'
+               && !this.customElementData[this.customDataCaptureView[i].elementId]) {
+                let warningMessage = this.getVariMessage("THE_CUSTOM_DATA_CALCULATION_FORM_ASSOCIATED_HAVE_NOT_BEEN_COMPLETED");
+                warningMessage = warningMessage.replace("%1%", this.customDataCaptureView[i].label);
+                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            } else {
+                i++;
+            }
+        }
+        return true;
     }
 }
 

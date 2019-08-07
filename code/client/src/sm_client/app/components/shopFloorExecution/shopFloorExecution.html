@@ -573,9 +573,48 @@
                     <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
                     <hr style="margin-top: 0px;"/>
                     <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                        <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
                             <div>
-                                <div class="col-sm-12 tipqaui-dotted-border">
+                                <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
+                                        <div class='col-sm-3 text-left'>
+                                                <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goFirstCustom(element)">
+                                                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                                            </button>
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goBackCustom(element)">
+                                                <i class="glyphicon glyphicon-backward noMargin"></i>
+                                            </button>
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goForwardCustom(element)">
+                                                <i class="glyphicon glyphicon-forward noMargin"></i>
+                                            </button>
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
+                                                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                                            </button>
+                                            <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                            <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                            <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
+                                        </div>
+                                </div>
+                                <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
+                                        <div class='col-xs-12 margin-btn-rows' style="height: 400px">
+                                                <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
+                                                gridconfig="vm.customDataCalcGridConfig"
+                                                results="vm.customDataCalcGridData[element.id]"
+                                                lang= "vm.vari[0]"
+                                                pagescope= "vm"></tipgrid>
+                                        </div>
+                                </div>
+                                <div class="col-sm-12 tipqaui-dotted-border" ng-show = "element.elementType != 'customDataCalculation'">
                                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                     <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'timeControlled'">
                                         <div class="col-sm-6" style="padding-left: 0px">
