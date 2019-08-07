@@ -1,4 +1,4 @@
-// LINT_TAG AFED34DE1EDEF738F40998FECA09E3DFF5BACD188A6A946D8ECB87C5085E5E3A
+// LINT_TAG B7D8421446C3E0FCA591EBFD75980B320DD6FBE06BBC43A201630D097568B943
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4466,7 +4466,7 @@ public class CommonCodeMaintService {
             } else {
                 request.getCriteriaStatus().setRevision(operationStatus.getRevision() + 1L);
                 GOperationStatusHist statusHist = new GOperationStatusHist();
-                PropertyHelper.copyProperties(operationStatus, statusHist);
+                PropertyHelper.copyProperties(request.getCriteriaStatus(), statusHist);
                 gOperationStatusDAO.saveOrUpdate(statusHist);
             }
             gOperationStatusDAO.saveOrUpdate(request.getCriteriaStatus());
