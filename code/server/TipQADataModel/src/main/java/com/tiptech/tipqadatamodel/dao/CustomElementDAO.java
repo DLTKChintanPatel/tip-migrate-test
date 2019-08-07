@@ -1021,4 +1021,44 @@ public class CustomElementDAO extends BaseDAO {
         List<OperationTimeLapseData> result = query.list();
         return result;
     }
+    
+    public List<OperationTimeLapseData> getOperationTimeLapseList(long gOperationPk, long gUiElementPk, long opCodeRevision) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT * FROM OPERATION_TIME_LAPSE_DATA A");
+        sb.append(" INNER JOIN ");
+        sb.append(" (SELECT MAX(X.OP_CODE_REVISION) AS OP_CODE_REVISION");
+        sb.append(" FROM OPERATION_TIME_LAPSE_DATA X");
+        sb.append(" WHERE X.G_OPERATION_PK = :gOperationPk AND X.G_UI_ELEMENT_PK = :gUiElementPk");
+        sb.append(" AND X.OP_CODE_REVISION <= :opCodeRevision) B");
+        sb.append(" ON A.OP_CODE_REVISION = B.OP_CODE_REVISION");
+        sb.append(" WHERE A.G_OPERATION_PK = :gOperationPk AND A.G_UI_ELEMENT_PK = :gUiElementPk");
+        
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(OperationTimeLapseData.class);
+        query.setParameter("gOperationPk", gOperationPk);
+        query.setParameter("gUiElementPk", gUiElementPk);
+        query.setParameter("opCodeRevision", opCodeRevision);
+        List<OperationTimeLapseData> result = query.list();
+        return result;
+    }
+    
+    public List<GUiElements> getTimeLapseEvents(long gUiCustomRecordsPk){
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT * FROM G_UI_ELEMENTS A");
+        sb.append(" LEFT JOIN G_UI_RECORDS_TO_ELEMENTS B");
+        sb.append(" on A.ELEMENT_ID = B.G_UI_ELEMENTS_PK");
+        sb.append(" and A.REVISION = B.G_UI_ELEMENTS_REVISION");
+        sb.append(" where B.G_UI_CUSTOM_RECORDS_PK = :gUiCustomRecordsPk");
+        sb.append(" and A.ELEMENT_TYPE = 'timeLapseEvent'");
+        
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.addEntity(GUiElements.class);
+        query.setParameter("gUiCustomRecordsPk", gUiCustomRecordsPk);
+        List<GUiElements> result = query.list();
+        return result;
+    }
 }

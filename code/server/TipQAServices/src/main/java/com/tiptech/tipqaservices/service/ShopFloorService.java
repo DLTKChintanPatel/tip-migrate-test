@@ -44,11 +44,15 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
@@ -165,6 +169,9 @@ import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
@@ -174,6 +181,7 @@ import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.security.InvalidParameterException;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -3095,5 +3103,53 @@ public class ShopFloorService {
         return response;
     }
     
+    public TimeLapseOperationDataResponseDTO getTimeLapseOperationData(TimeLapseOperationDataRequestDTO request) throws SQLException{
+        TimeLapseOperationDataResponseDTO response = new TimeLapseOperationDataResponseDTO();
+        List<OperationTimeLapseData> timeLapseEventRows = customElementDao.getOperationTimeLapseList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision());
+        List<TimeLapseOperationDataRowDTO> timeLapseDataRows = new ArrayList<>();
+        for(OperationTimeLapseData row : timeLapseEventRows){
+            GUiElements element = customElementDao.getUiElementByPk(row.getDataSegmentPk());
+            GOperation operation = operationDAO.getOperation(row.getOperationCodeCollectionPk());
+            if (element != null && operation != null) {
+                if (Objects.equals(element.getElementType(), "datetime")) {
+                    response.setCompletionDate(getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), row.getStepOrder(), row.getSubStepOrder(), element.getGUiElementsPk()));
+                }
+
+                TimeLapseOperationDataRowDTO timeLapseDataRow = new TimeLapseOperationDataRowDTO();
+                timeLapseDataRow.setgUiElementsPk(element.getGUiElementsPk());
+                timeLapseDataRow.setSegmentName(element.getLabel());
+                timeLapseDataRow.setSegmentType(element.getElementType());
+                if (element.getAttributes() != null) {
+                    Clob clobObject = element.getAttributes();
+                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    timeLapseDataRow.setAttributes(clobString);
+                }
+                timeLapseDataRow.setgOperationPk(operation.getGOperationPk());
+                timeLapseDataRow.setOperationCode(operation.getOperationCode());
+                timeLapseDataRow.setStepOrder(row.getStepOrder());
+                timeLapseDataRow.setSubStepOrder(row.getSubStepOrder());
+                if (Objects.equals(element.getElementType(), "datetime")) {
+                    response.setDateTimeRow(timeLapseDataRow);
+                } else {
+                    timeLapseDataRows.add(timeLapseDataRow);
+                }
+            }
+        }
+        
+        response.setGridRows(timeLapseDataRows);
+        GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
+        Clob clob = eventElement.getAttributes();
+        String clobString = clob.getSubString(1, (int) clob.length());
+        response.setAttribute(clobString);
+        response.setgOperationPk(request.getgOperationPk());
+        response.setgUiElementsPk(request.getgUiElementPk());
+        return response;
+    }
+
+    private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk) {
+        long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
+        SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit);
+        return customData != null ? customData.getDateValue() : null;
+    }
     
 }
