@@ -1,4 +1,4 @@
-// LINT_TAG D8B98B2A4C430A4F23A2A4C6E5F8D70EA5BD88BF8DC680F398D5854A0B9E98B0
+// LINT_TAG 4775DD1DFD5364F1608051BD55B52D645AF3B060C7D19B5B93EE1DAAFCC64DF2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -166,6 +166,7 @@ import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFStatisticalDataDTO;
+import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
@@ -4787,7 +4788,7 @@ public class InspectionService {
             unitOfMeasure = gItemMaster.getUnitOfMeasure();            
         }
         
-        QIFStatisticalDataDTO statisticalData = qifService.getQIFStatisticalData(doc);
+        QIFTraceabilityDataDTO traceabilityData = qifService.getQIFTraceabilityInfo(doc);
         
         List<QIFCriteriaDataDTO> criteriaDataList = qifService.getQIFCriteriaData(doc);
         GetIpCriteriaHistAuditTrailResponseDTO critList;
@@ -4808,8 +4809,8 @@ public class InspectionService {
             if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
                 critRequest.setPartRevision(qifPartInfo.getPartRevision());
             }
-            if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
-                critRequest.setCustomer(statisticalData.getCustomerNumber());
+            if ( !isNullorEmpty(traceabilityData.getCustomerNumber())) {
+                critRequest.setCustomer(traceabilityData.getCustomerNumber());
             } else {
                 critRequest.setCustomer(ipSetup.getDfltKeyValue());
             }
@@ -4891,8 +4892,8 @@ public class InspectionService {
                 ipCriteria.setUnits2(unitOfMeasure);
             }        
                 
-            if ( !isNullorEmpty(statisticalData.getCustomerNumber())) {
-                ipCriteria.setCustomerNumber(statisticalData.getCustomerNumber());
+            if ( !isNullorEmpty(traceabilityData.getCustomerNumber())) {
+                ipCriteria.setCustomerNumber(traceabilityData.getCustomerNumber());
             } else {
                 ipCriteria.setCustomerNumber(ipSetup.getDfltKeyValue());
             }

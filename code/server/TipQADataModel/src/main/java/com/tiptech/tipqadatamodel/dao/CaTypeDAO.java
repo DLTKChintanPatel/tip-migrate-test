@@ -1,4 +1,4 @@
-// LINT_TAG ABD653E794D08F4E42E292DA92F7BD26FC7A3552E0EB5E14B2C0868928BC185D
+// LINT_TAG DAC9EAB871AB92AA3A331634BF1655E670F844743E33130B3E47084FF4B4B763
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.CaTypeDefectLocationRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeFactoryCodeRel;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
@@ -244,7 +245,11 @@ public class CaTypeDAO {
         String[] excluded = {"caTypePk"};
         BeanUtils.copyProperties(caType, caTypeNew, excluded);
         CaTypeHist caTypeHist = new CaTypeHist();
+        CaTypeExtHist caTypeExtHist = new CaTypeExtHist();
         BeanUtils.copyProperties(caTypeNew, caTypeHist);
+        BeanUtils.copyProperties(caTypeNew.getCaTypeExt(), caTypeExtHist);
+        caTypeHist.setCaTypeExt(caTypeExtHist);
+        caTypeExtHist.setCaTypeHist(caTypeHist);
         session.save(caTypeHist);
     }
     

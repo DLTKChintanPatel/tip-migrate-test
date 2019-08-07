@@ -1,4 +1,4 @@
-// LINT_TAG 1A69D327714BE16A9D124B488009F91F0208787D563BC08964F30F5E7EC0EB20
+// LINT_TAG 95F8FC3C3AB6D737A86CAA0A8EACBBE90B63A8579DB4EC10B0A9C67D926EE14E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -188,7 +188,6 @@ import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
 import static java.util.stream.Collectors.toMap;
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -203,6 +202,9 @@ import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.InspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
+import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.RiMasterRequestDTO;
@@ -226,6 +228,10 @@ import java.util.Iterator;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import org.apache.logging.log4j.Level;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
 
 @Service(value = "ReceivingInspectionService")
 @Scope("singleton")
@@ -355,6 +361,9 @@ public class ReceivingInspectionService {
     
     @Autowired
     private UserDAO userDAO;
+    
+    @Autowired
+    private QIFService qifService;
     
     @Autowired
     private InspectionDAO inspectionDAO;
@@ -2634,7 +2643,7 @@ public class ReceivingInspectionService {
         for(RiRecord rirecord : receivingInspection) {
             if(!exportLicenseSvc.exportRestricted(rirecord.getPartNumber(), "", true)) {
                 ReceivingInspectionDTO receivingInspectionDTO = new ReceivingInspectionDTO();
-                BeanUtils.copyProperties(receivingInspectionDTO, rirecord);
+                copyProperties(rirecord, receivingInspectionDTO);
                 receivingInspectionDTOList.add(receivingInspectionDTO);
             }
         }
@@ -3904,8 +3913,14 @@ public class ReceivingInspectionService {
 
         InspectionPlanDTO dto = new InspectionPlanDTO();
         RiCommCrit newCrit = req.getCommonCriteria();
+        RiCriteria newSpecCrit = req.getSpecificCriteria();
+        if(!isNull(newSpecCrit)) {
+            copyProperties(newSpecCrit, dto, PropertyHelper.getNullPropertyNames(newSpecCrit));
+            dto.setCritType("S");
+        } else {
         copyProperties(newCrit, dto, PropertyHelper.getNullPropertyNames(newCrit));
         dto.setCritType("I");
+        }
 
         // get riSetup
         RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
@@ -3928,8 +3943,14 @@ public class ReceivingInspectionService {
         riResult.setIntCritType("N");
         riResult.setResultAttachmentGrp(0L);
         riResult.setRevision(1L);
+        if(!isNull(newSpecCrit)) {
+            riResult.setCritType("S");
+            riResult.setCritSn(req.getSpecificCriteria().getCritSn());
+        } else {
         riResult.setCritType("I");
         riResult.setCritSn(req.getCommonCriteria().getCritSn());
+        }
+    
         List<RiNumResult> numList = new ArrayList<>();
 
         boolean doSave = true;
@@ -5190,7 +5211,7 @@ public class ReceivingInspectionService {
         buList.add(riRecord.getBusinessUnit());
         long gHostTransPk = 0;
         if(isNullorEmpty(bu.getInterfaceType()) || !"F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
-                !"W".equals(riRecord.getInspStatus())) {
+                "W".equals(riRecord.getInspStatus())) {
             return;
         }
         if(riRecord.getQtyAccepted().equals(oldRecord.getQtyAccepted()) &&
@@ -5202,7 +5223,7 @@ public class ReceivingInspectionService {
         }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
-        BeanUtils.copyProperties( gHostTrans, riRecord );
+        copyProperties( riRecord, gHostTrans );
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
@@ -5338,24 +5359,20 @@ public class ReceivingInspectionService {
                     }
                 }
                 if(!"DELTEK".equals(bu.getInterfaceType()) || "Receipt".equals(bu.getSerialLotAssignmentAt()) || ("Accept".equals(bu.getSerialLotAssignmentAt()) && !"F".equals(riRecord.getTraceFromHost()))) {
-                    switch (riRecord.getTraceFromHost()) {
-                        case "SERIAL":
-                            gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
-                            break;
-                        case "LOT":
-                            gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
-                            break;
-                        case "DATE":
-                            gHostTransDisp.setDateCode(riTransactDTO.getDateCode());
-                            break;
-                        case "HEAT":
-                            gHostTransDisp.setHeatCode(riTransactDTO.getHeatCode());
-                            break;
-                        case "TRACE":
-                            gHostTransDisp.setTraceCode(riTransactDTO.getTraceCode());
-                            break;
-                        default:
-                            break;
+                    if(riRecord.getTraceFromHost().contains("SERIAL")) {
+                        gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
+                    }
+                    if(riRecord.getTraceFromHost().contains("LOT")) {
+                        gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
+                    }
+                    if(riRecord.getTraceFromHost().contains("DATE")) {
+                        gHostTransDisp.setDateCode(riTransactDTO.getDateCode());
+                    }
+                    if(riRecord.getTraceFromHost().contains("HEAT")) {
+                        gHostTransDisp.setHeatCode(riTransactDTO.getHeatCode());
+                    }
+                    if(riRecord.getTraceFromHost().contains("TRACE")) {
+                        gHostTransDisp.setTraceCode(riTransactDTO.getTraceCode());
                     }
                 } else {
                     if("T".equals(gItemMaster.getTraceBySerialNumber())) {
@@ -5420,7 +5437,7 @@ public class ReceivingInspectionService {
                         }
                         gHostTrans.setOrigLotQty(partQty);
                         GHostTrans gHostTransCopy = new GHostTrans();
-                        BeanUtils.copyProperties(gHostTransCopy, gHostTrans);
+                        copyProperties(gHostTrans, gHostTransCopy);
                         inspectionDAO.saveGHostTrans(gHostTransCopy);
                     }
                 }
@@ -5467,4 +5484,206 @@ public class ReceivingInspectionService {
         }
         return businessUnitDao.getGBusinessUnit(businessUnit).getCostpointDisposition();
     }
+    
+    @Transactional
+    public RICriteriaListResponseDTO uploadRiCriteriaResults(QIFUploadDTO request) throws Exception, Throwable {
+        RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+        
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
+        //Source schemaFile = new StreamSource(new File(schemaPath));
+        //Schema schema = sf.newSchema(schemaFile);
+        //dbf.setSchema(schema);
+        dbf.setNamespaceAware(true);
+        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+        doc.getDocumentElement().normalize();
+        
+        RIInspectSaveRequestDTO criteriaSaveRequest = new RIInspectSaveRequestDTO();
+        
+        List<RICriteriaRecordDTO> inspectionCriteriaList = new ArrayList();
+        
+        RiRecord riRecord = receivingDAO.getRiRecord(request.getBusinessUnit(), request.getRisn(), null);
+        
+        RiSetup riSetup = riSetupDAO.getSiConfig(request.getBusinessUnit());
+        
+        QIFMeasurementResponseDTO measurementResponse = qifService.getQIFMeasurementData(doc);
+        
+        List<QIFMeasurementDataDTO> measurementDataList = measurementResponse.getMeasurementDataList();
+        Map<String, Long> passQuantities = measurementResponse.getPassQuantities();
+        Map<String, Long> failQuantities = measurementResponse.getFailQuantities();
+        
+        StringBuilder missingCriteria = new StringBuilder();
+        
+        Map<String, RiCriteria> specificCriteriaDataMap = new HashMap();
+        RiCriteria specificCriteriaData;
+        Long critSn;
+                
+        for ( int i = 0; i < measurementDataList.size(); i++ ) {
+            //first check to make sure all the measurement have matching Specific Criteria
+            QIFMeasurementDataDTO measurementData = measurementDataList.get(i);
+            
+            String critCode = measurementData.getCritCode();
+            String partNumber = null;
+            String supplier = null;
+            String partRevision = null;
+            String customerNumber = null;
+            String siteCode = null;
+            String manufacturer = null;
+            String poNumber = null;
+            Long poLine = null;
+            if ( !isNullorEmpty(riRecord.getPartNumber())) {
+                partNumber = riRecord.getPartNumber();
+            }
+            if ( !isNullorEmpty(riRecord.getSupplier())) {
+                supplier = riRecord.getSupplier();
+            }
+            if ( !isNullorEmpty(riRecord.getPartRevision())) {
+                partRevision = riRecord.getPartRevision();
+            }
+            if ( !isNullorEmpty(riRecord.getCustomerNumber())) {
+                customerNumber = riRecord.getCustomerNumber();
+            }
+            if ( !isNullorEmpty(riRecord.getSiteCode())) {
+                siteCode = riRecord.getSiteCode();
+            }
+            if ( !isNullorEmpty(riRecord.getManufacturer())) {
+                manufacturer = riRecord.getManufacturer();
+            }
+            if ( !isNullorEmpty(riRecord.getPoNumber())) {
+                poNumber = riRecord.getPoNumber();
+            }
+            if ( riRecord.getLineNumber() != null) {
+                poLine = riRecord.getLineNumber();
+            }
+            
+            specificCriteriaData = riCriteriaDAO.getRiSpecificCritForImport(critCode, partNumber, supplier, partRevision, customerNumber, siteCode, manufacturer,
+                    poNumber, poLine, request.getBusinessUnit());
+            
+            if(!isNull(specificCriteriaData)){
+                specificCriteriaDataMap.put(measurementData.getCritCode(), specificCriteriaData);
+            } else {
+                if (missingCriteria.length() == 0) {
+                    missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
+                }
+                missingCriteria.append("/n");
+                missingCriteria.append(measurementData.getCritCode());
+            }
+        }
+        
+        if (missingCriteria.length() > 0) {
+            response.setMessage(missingCriteria.toString());
+            return response;
+        }
+        
+        
+        for ( int i = 0; i < measurementDataList.size(); i++ ) {
+            //now populate all the data
+            QIFMeasurementDataDTO measurementData = measurementDataList.get(i);
+                    
+            RICriteriaRecordDTO riCriteriaData = new RICriteriaRecordDTO();
+            
+            critSn = specificCriteriaDataMap.get(measurementData.getCritCode()).getCritSn();
+            RiResult riResult = riResultDAO.getRiResult(request.getBusinessUnit(), riRecord.getRisn(), measurementData.getCritCode(), critSn, "S");
+            
+            if (riResult != null) {
+                copyProperties(riResult, riCriteriaData);
+            } else {
+                //we need to add the criteria to the inspection
+                specificCriteriaData = specificCriteriaDataMap.get(measurementData.getCritCode());
+                
+                RICriteriaInsertRequestDTO criteriaInsertRequest = new RICriteriaInsertRequestDTO();
+                criteriaInsertRequest.setSpecificCriteria(specificCriteriaData);
+                criteriaInsertRequest.setBusinessUnit(request.getBusinessUnit());
+                criteriaInsertRequest.setRisn(request.getRisn());
+                                                
+                copyProperties(specificCriteriaData, riCriteriaData);
+                
+                RICriteriaListResponseDTO insertedCriteria = this.addCritToInspection(criteriaInsertRequest);
+                riResult = riResultDAO.getRiResult(insertedCriteria.getRiCriteriaRecords().get(0).getRiResultPk());
+                copyProperties(riResult, riCriteriaData);                                
+            } 
+            
+            if (specificCriteriaDataMap.containsKey(measurementData.getCritCode())){
+                riCriteriaData.setMeasurementType(specificCriteriaDataMap.get(measurementData.getCritCode()).getMeasurementType());
+            }
+            
+            RiNumResult riNumResultRequest = new RiNumResult();
+                        
+            riNumResultRequest.setRisn(riRecord.getRisn());
+            riNumResultRequest.setCritCode(measurementData.getCritCode());
+            riNumResultRequest.setCritSn(critSn);
+            if ( !isNullorEmpty(measurementData.getSerialNumber())) {
+                riNumResultRequest.setSerialNum(measurementData.getSerialNumber());
+            }
+            if ( !isNullorEmpty(riCriteriaData.getMeasurementType())) {
+                riNumResultRequest.setMeasurementType(riCriteriaData.getMeasurementType());
+            }
+            riNumResultRequest.setBusinessUnit(request.getBusinessUnit());
+            
+            RiNumResult riNumResultData = riResultDAO.getRiNumResultForImport(riNumResultRequest);
+            
+            copyProperties(riNumResultData, riCriteriaData);            
+            
+            riCriteriaData.setLoginId(request.getLoginId());
+            riCriteriaData.setWhoModified(request.getLoginId());
+            
+            if ( !isNullorEmpty(measurementData.getSerialNumber())) {
+                riCriteriaData.setSerialNum(measurementData.getSerialNumber());
+                riCriteriaData.setPassQty(new BigDecimal(measurementData.getPassQty()));
+                riCriteriaData.setFailQty(new BigDecimal(measurementData.getFailQty()));
+            } else {
+                if (passQuantities != null && passQuantities.containsKey(measurementData.getCritCode())) {
+                    riCriteriaData.setPassQty(new BigDecimal(passQuantities.get(measurementData.getCritCode())));
+                }
+                if (failQuantities != null && failQuantities.containsKey(measurementData.getCritCode())) {
+                    riCriteriaData.setFailQty(new BigDecimal(failQuantities.get(measurementData.getCritCode())));
+                }
+            }
+            
+            riCriteriaData.setOperationStatus(riSetup.getDfltCritStatus());
+                        
+            if ("A".equals(riCriteriaData.getMeasurementType()) &&
+                    ("PASS".equals(measurementData.getAttribute()) ||
+                    "FAIL".equals(measurementData.getAttribute()))) {
+                riCriteriaData.setAttribute(measurementData.getAttribute());
+            } 
+            
+            if ("V".equals(riCriteriaData.getMeasurementType())){
+                riCriteriaData.setMeasure(new BigDecimal(measurementData.getMeasure()));
+            }
+            
+            inspectionCriteriaList.add(riCriteriaData);
+        }
+        
+        criteriaSaveRequest.setBusinessUnit(request.getBusinessUnit());
+        criteriaSaveRequest.setRisn(request.getRisn());
+        criteriaSaveRequest.setRiCriteriaRecords(inspectionCriteriaList);
+        
+        this.saveUploadedCriteriaList(criteriaSaveRequest);
+
+        return response;
+        
+    }
+    
+     public RICriteriaListResponseDTO saveUploadedCriteriaList(RIInspectSaveRequestDTO req) throws Exception {
+         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
+         
+         for ( RICriteriaRecordDTO riCriteriaRecord : req.getRiCriteriaRecords()) {
+             RiResult riResult = riResult = riResultDAO.getRiResult(riCriteriaRecord.getRiResultPk());
+             copyProperties(riCriteriaRecord, riResult);
+             Date currentDBDate = dateUtils.getCurrentDBDate();
+             riResult.setRevisionDate( currentDBDate );
+             riResult.setRevision(riResult.getRevision() + 1L);
+             riResultDAO.saveRiResult(riResult);
+             
+             RiNumResult riNumResult = riResultDAO.getRiNumResult(riCriteriaRecord.getRiNumResultPk());
+             copyProperties(riCriteriaRecord, riNumResult);
+             riNumResult.setDateModified(currentDBDate);
+             riResultDAO.saveRiNumResult(riNumResult);             
+         }
+                  
+         return response;         
+     }
 }

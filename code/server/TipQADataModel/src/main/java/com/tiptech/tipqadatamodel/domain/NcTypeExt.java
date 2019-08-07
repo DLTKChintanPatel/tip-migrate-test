@@ -1,4 +1,4 @@
-// LINT_TAG 1884DCE572ACEA28FBABB8DB10661E2EA19EF018418758432B24D248CFC71157
+// LINT_TAG 85ACD255A73A1BA49DAF76C28F271A6DF738FFEA076ACC543A915EE6132E2F35
 package com.tiptech.tipqadatamodel.domain;
 
 /**
@@ -24,6 +24,15 @@ public class NcTypeExt {
     private String lockSubstepOrder;
     private String lockNcEndItemSn;
     private String forceDefectLoc;
+    private String notiTempltWarnUser;
+    private String notiTempltEscalation;
+    private String notiTempltAssigned;
+    private String notiTempltApproved;
+    private String notiTempltTaskCompleted;
+    private String useEmailForNc;
+    private String useEmailForApproved;
+    private String useEmailForTaskCompleted;
+    private String notiTempltReassigned;
 
     private NcType ncType;
 
@@ -42,6 +51,12 @@ public class NcTypeExt {
         this.lockSubstepOrder = "F";
         this.lockNcEndItemSn = "F";
         this.forceDefectLoc = "F";
+        this.notiTempltApproved = "Default NC Escalation Template";
+        this.notiTempltTaskCompleted = "Default NC Escalation Template";
+        this.notiTempltAssigned = "Default NC Escalation Template";
+        this.notiTempltWarnUser = "Default NC Escalation Template";
+        this.notiTempltEscalation = "Default NC Escalation Template";
+        this.notiTempltReassigned = "Default NC Notification Template";
     }
 
     public long getNcTypePk() {
@@ -186,6 +201,78 @@ public class NcTypeExt {
 
     public void setNcType(NcType ncType) {
         this.ncType = ncType;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public String getNotiTempltApproved() {
+        return notiTempltApproved;
+    }
+
+    public void setNotiTempltApproved(String notiTempltApproved) {
+        this.notiTempltApproved = notiTempltApproved;
+    }
+
+    public String getNotiTempltTaskCompleted() {
+        return notiTempltTaskCompleted;
+    }
+
+    public void setNotiTempltTaskCompleted(String notiTempltTaskCompleted) {
+        this.notiTempltTaskCompleted = notiTempltTaskCompleted;
+    }
+
+    public String getUseEmailForNc() {
+        return useEmailForNc;
+    }
+
+    public void setUseEmailForNc(String useEmailForNc) {
+        this.useEmailForNc = useEmailForNc;
+    }
+
+    public String getUseEmailForApproved() {
+        return useEmailForApproved;
+    }
+
+    public void setUseEmailForApproved(String useEmailForApproved) {
+        this.useEmailForApproved = useEmailForApproved;
+    }
+
+    public String getUseEmailForTaskCompleted() {
+        return useEmailForTaskCompleted;
+    }
+
+    public void setUseEmailForTaskCompleted(String useEmailForTaskCompleted) {
+        this.useEmailForTaskCompleted = useEmailForTaskCompleted;
+    }
+
+    public String getNotiTempltReassigned() {
+        return notiTempltReassigned;
+    }
+
+    public void setNotiTempltReassigned(String notiTempltReassigned) {
+        this.notiTempltReassigned = notiTempltReassigned;
     }
 
 }

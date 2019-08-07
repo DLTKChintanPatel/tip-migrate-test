@@ -1,4 +1,4 @@
-// LINT_TAG BC9E618F2845ADA70C9A8020B1D38DF638CBF1F5FC81E63F1633126C973AA30F
+// LINT_TAG 7D241F973EC74933577BF29BAB5EAF69840BE1B5AE77C1A9613E52853318EC35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,7 @@ import java.util.List;
  * @author mwi
  */
 public class UploadIpCriteriaResponseDTO extends BaseDTO{
-    List<SaveIpCriteriaRequestDTO> ipCriteriaList;
+    private List<SaveIpCriteriaRequestDTO> ipCriteriaList;
 
     public List<SaveIpCriteriaRequestDTO> getIpCriteriaList() {
         return ipCriteriaList;
