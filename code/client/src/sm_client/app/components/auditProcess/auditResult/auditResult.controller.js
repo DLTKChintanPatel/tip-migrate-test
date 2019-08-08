@@ -1,4 +1,4 @@
-// LINT_TAG 482BAF124808E5E0167FE0211452C1D35DFFC78587E780F3A6079BB8CBEFC295
+// LINT_TAG 8B5980176E7BE5E57CBB5673DE951DADC74958B02A042A5A614A2D6D41A27A98
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -28,7 +28,13 @@ class AuditResultController extends AuditProcessController {
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
+
+        if (!this.domain.isAuditReadOnly) {
         this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
+        } else if (this.params) {
+            this.params.isAuditViewOnly = true;
+        }
+
         this.state = $state;
         this.stateParams = $stateParams;
         this.defaultContacts = [];
@@ -304,13 +310,15 @@ class AuditResultController extends AuditProcessController {
             let cont = true;
             let dataGrid = e.component;
             if (this.selRowData && this.selRowKey) {
-                let deferred = gridSaveEditData(this.gridContainer);
-                deferred.done(function (result) {
-                    cont = self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey);
-                    if (cont) {
-                        self1.changeRow(e.selectedRowKeys[0], dataGrid);
-                    }
-                });
+                if (e.selectedRowsData[0].amResult.amResultPk != this.selRowData.amResult.amResultPk) {
+                    let deferred = gridSaveEditData(this.gridContainer);
+                    deferred.done(function (result) {
+                        cont = self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey);
+                        if (cont) {
+                            self1.changeRow(e.selectedRowKeys[0], dataGrid);
+                        }
+                    });
+                }
             } else {
                 if (cont) {
                     this.changeRow(e.selectedRowKeys[0], dataGrid);
@@ -378,6 +386,39 @@ class AuditResultController extends AuditProcessController {
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
                 }
             }
+        };
+
+        this.gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            e.editorOptions.onValueChanged = function (args) {
+                self1.recChanged();
+                if ( e.dataField == "amResult.score" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.amResult.score = args.value;
+                }
+                if ( e.dataField == "weightedScore" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.weightedScore = args.value;
+                }
+                if ( e.dataField == "amResult.pfCode" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.amResult.pfCode = args.value;
+                }
+                if ( e.dataField == "amResult.caRequired" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.amResult.caRequired = args.value;
+                }
+                if ( e.dataField == "amResult.operationStatus" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.amResult.operationStatus = args.value;
+                }
+                if ( e.dataField == "amResult.operationStatus" ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.amResult.operationStatus = args.value;
+                }
+                //this.selectedRows = e.key;
+                e.component.selectRows(e.row.data, false);
+            };
         };
         this.gridConfig.paging = { "pageSize": 8 };
         this.gridConfig.stateStoring = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);
@@ -584,7 +625,9 @@ class AuditResultController extends AuditProcessController {
     }
 
     validateRowSave(modifiedData, rowData, key, rowDataToSave) {
-        this.doSave(rowDataToSave, key, true);
+        if (this.domain.recordChanged) {
+            this.doSave(rowDataToSave, key, true);
+        }
         let contin = true;
         // let contin = false;
         // if (this.getAuditCriteriaPassFailData(rowData.critCode) == 'T' && this.auditCriteriaAndDetails.auditSettings.requestPassFail == 'P') {
@@ -630,6 +673,7 @@ class AuditResultController extends AuditProcessController {
     }
 
     doSave(rowDataToSave, key, hideLoadPanel) {
+        this.clearRecordChanged();
         let params1 = {
             "amRecord":        angular.copy(this.domain.amRecord),
             "isAuditCreating": false,
@@ -766,6 +810,8 @@ class AuditResultController extends AuditProcessController {
             let cont = false;
             if (selRowData && selRowData[0] && selRowKey) {
                 cont = self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey);
+                //defaulted back to false because saveCriteriaRow also has save method and was causing duplicate history record error
+                cont = false;
             } else {
                 cont = true;
             }
@@ -952,15 +998,17 @@ class AuditResultController extends AuditProcessController {
     }
 
     updateCriteriaSection(rowData) {
-        this.uiDataSource.revision = rowData.amResult.revision;
-        this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
-        this.uiDataSource.instMtsn = rowData.instMtsn;
-        //If criteria is from MBU then load attachment from MBU
-        this.instructionAttachSettings.businessUnit = rowData.amResult.origBusinessUnit;
-        this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;
-        this.resultAttachSettings.attachmentGrp = rowData.amResult.resultAttachmentGrp;
-        this.getCriteriaSectionMemoText(rowData);
-        this.uiDataSource.resultMtsn = rowData.amResult.resultMtsn;
+        if (rowData) {
+            this.uiDataSource.revision = rowData.amResult.revision;
+            this.uiDataSource.revisionDate = rowData.amResult.revisionDate;
+            this.uiDataSource.instMtsn = rowData.instMtsn;
+            //If criteria is from MBU then load attachment from MBU
+            this.instructionAttachSettings.businessUnit = rowData.amResult.origBusinessUnit;
+            this.instructionAttachSettings.attachmentGrp = rowData.attachmentGrp;
+            this.resultAttachSettings.attachmentGrp = rowData.amResult.resultAttachmentGrp;
+            this.getCriteriaSectionMemoText(rowData);
+            this.uiDataSource.resultMtsn = rowData.amResult.resultMtsn;
+        }
     }
 
     updateResultSection(auditRecord) {
