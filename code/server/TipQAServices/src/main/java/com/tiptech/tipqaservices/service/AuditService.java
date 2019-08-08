@@ -1,4 +1,4 @@
-// LINT_TAG C88BEC5DBB9261E7E24EEE4F13B35DFEDF862CD5A8C63F262570B5F5957C7089
+// LINT_TAG 90379D5E2FB39C583A15BEA3929D3228F078F2CA37568C2CA782AC2EEB4C2B56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -452,11 +452,11 @@ public class AuditService {
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{
-                    String[] excludedProperties = {"amRecordPk","whoModified","dateModified","revision"};
-                    boolean canSave = (PropertyHelper.isModified(amRecord, req.getAmRecord(), false, excludedProperties));
-                    if(!canSave){
-                        return req;
-                    }
+//                    String[] excludedProperties = {"amRecordPk","whoModified","dateModified","revision"};
+//                    boolean canSave = (PropertyHelper.isModified(amRecord, req.getAmRecord(), false, excludedProperties));
+//                    if(!canSave){
+//                        return req;
+//                    }
                     amRecordPk = amRecord.getAmRecordPk();
                     request.getAmRecord().setRevision((amRecord.getRevision()+1));
                 }

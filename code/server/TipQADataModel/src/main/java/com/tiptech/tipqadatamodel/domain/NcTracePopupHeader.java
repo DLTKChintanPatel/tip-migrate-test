@@ -1,8 +1,10 @@
-// LINT_TAG 5C6CE9FC842AD58FBFAAC71394AEC5890544DD293002EE211D533ABC123CDB58
+// LINT_TAG 375C4024C2519F00C06EE4ECB9EDD63D48A3A6386A7139C25C4B8DFD4C455BB4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -10,11 +12,11 @@ import java.util.Date;
  */
 public class NcTracePopupHeader  extends DomainBase {
 
-
      private long ncTracePopupHeaderPk;
      private long ncsn;
      private String businessUnit;
      private String whoModified;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
      private Date dateModified;
 
     public NcTracePopupHeader() {
