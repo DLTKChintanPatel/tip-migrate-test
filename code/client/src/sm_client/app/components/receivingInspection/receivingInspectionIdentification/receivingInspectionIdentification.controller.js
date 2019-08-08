@@ -1,4 +1,4 @@
-// LINT_TAG 437AC6A0E9D075C267674C482B85464631F503072EAECF2E59F0D308243A2333
+// LINT_TAG 96D6CB421920B4F302928F72014F8CE370F2240F1AE95EECBBD35E64B7100872
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -106,8 +106,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMessRiIdent').modal('show');
             } else {
-                data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
-                data.riRecord.dateCreated = data.riRecord.dateCreated ? new Date(data.riRecord.dateCreated) : null;
+                this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).refresh();
@@ -118,8 +117,16 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W';
     }
 
+    formatDate(riRecord) {
+        riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
+        riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+    }
+
     initializeUILayout() {
         this.loadUILayout().then(()=>{
+            if (this.domain && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                this.formatDate(this.domain.modifiedRiIdentRec.riRecord);
+            }
             this.initUISortingOptions();
             this.assignUILayoutDataSources(this.RIDrawerView);
             this.assignUILayoutDataSources(this.criticalView);

@@ -1,4 +1,4 @@
-// LINT_TAG 2F467966631F3A03B98E905D31AF05D1B106280C81B13777FD9AFB74B3A326B0
+// LINT_TAG 25B48B5A07E391ABBE9CB8DC25C716E4075CA9EF4C330480C218930920E58B93
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -832,11 +832,10 @@ class TraceableResultController extends RIResultController {
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
-        let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
-        Promise.all( [ promise1 ] ).then( data => {
+        this.getUserPreference().then( () => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -869,6 +868,9 @@ class TraceableResultController extends RIResultController {
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                 } else {
                     this.warningMessage = data.message;
@@ -1080,7 +1082,7 @@ class TraceableResultController extends RIResultController {
                     }
                 }
             }
-            this.skipSerialNUmberValidation = false;
+            this.tccData.skipSerialPartValidation = false;
             this.serialNumberValidationFailed = false;
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
@@ -1102,13 +1104,15 @@ class TraceableResultController extends RIResultController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

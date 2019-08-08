@@ -1,4 +1,4 @@
-// LINT_TAG 664A53D7DEC23D3D4E026486967937000D42D18BB4CB7FE079D42C649FF5912E
+// LINT_TAG E73AE665CAF2B577222E09FD5876ED77E84B833461F4CCD83DAAA901FEC7E959
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -85,8 +85,10 @@ class NcApprovalsController extends NonconformanceController {
         if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
             self.activate();
         } else {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
-            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+                angular.element( '#warningMessNcAppr' ).modal( 'show' );
+            }
         }
     }
 
@@ -299,7 +301,7 @@ class NcApprovalsController extends NonconformanceController {
         this.addApprovalGrp = true;
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+            openPersonApprovalGroupModal( this, "NC_APPROVALS" );
         }, 0);
     }
 
@@ -1044,7 +1046,7 @@ class NcApprovalsController extends NonconformanceController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }

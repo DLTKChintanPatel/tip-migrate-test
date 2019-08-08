@@ -1,4 +1,4 @@
-// LINT_TAG 2927C5B0FE615C47BD91C0B897F61F9B7A5703952A2E3FD130037483B1FBF070
+// LINT_TAG F15800E6B392559695E12FDC5D6251EB4B0D0A3CC1C8AE53D0B44253BD0442F9
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -8,6 +8,8 @@ import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLev
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import ComponentController from '../../components.controller';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+
+var inputElem = null;
 
 class RiSpecificCriteriaController extends ComponentController {
     constructor(name, dataService, rispecificcriteriadomain, $state, $stateParams, $q, $scope, $timeout) {
@@ -40,7 +42,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "processCode":   "PROCESS_CODE"
         };
 
-        this.getIpSetup();
+        this.getRiPwAdmin();
+        this.getRiSetup();
         this.gridCanEdit = false;
         this.specCritWizList = [];
         this.specCritWizListGridContainer = this.enums.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
@@ -61,7 +64,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.showError = false;
     }
 
-    getIpSetup() {
+    getRiSetup() {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
@@ -70,10 +73,28 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.warningMessage = data.data.message;
                 angular.element("#specCriteriaParentWarningModal").modal("show");
             } else {
-                this.domain.ipSetup = data.data.riSetup;
+                this.domain.riSetup = data.data.riSetup;
             }
         });
         this.updateHeaderInfo();
+    }
+
+    getRiPwAdmin () {
+        if ( !this.domain.riPwadmin) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getSiPwAdmin(params).then( data => {
+                $log.info( "getRiPwAdmin: ", data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#specCriteriaParentWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.riPwadmin = data.data.siPwadmin;
+                }
+            } );
+        }
     }
 
     setRecord(record, scope) {
@@ -257,7 +278,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.copyWizQuery.partRevision = rowData[0].partRevision;
             } else if (this.findFormTarget == 'newHeaderCriteria') {
                 this.newHeaderObj.partNumber = rowData[0].partNumber;
-                if (this.domain.ipSetup.ignorePartRev != 'T') {
+                if (this.domain.riSetup.ignorePartRev != 'T') {
                     this.newHeaderObj.partRevision = rowData[0].partRevision;
                 }
             }
@@ -1264,6 +1285,55 @@ class RiSpecificCriteriaController extends ComponentController {
         if (rowData) {
             this.domain.queryObject.skillLevel = rowData.skillLevel;
         }
+    }
+
+    importRiCriteria() {
+        if ( inputElem == null ) {
+            inputElem = document.createElement( "INPUT" );
+            inputElem.setAttribute( "type", "file" );
+            inputElem.setAttribute( "ng-model", "file" );
+            inputElem.setAttribute( "ng-change", "uploadCriteriaFile()" );
+            inputElem.setAttribute( "accept", ".qif, .xml" );
+
+            var self = this;
+            inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                var fileRef = selectedFiles[0];
+                self.uploadCriteriaFile(fileRef);
+                evt.target.value = null;
+            }, false );
+        }
+        inputElem.click();
+    }
+
+    uploadCriteriaFile(file) {
+        if ( !file ) {
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = (e) => {
+            var xmlData = e.target.result;
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "xmlString":    xmlData         
+            };
+            this.dataService.uploadRiCriteria(params).then( data => {
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                } else {
+                    data.data.savedCriteriaRecords = data.data.riCriteriaList ? data.data.riCriteriaList : [];
+                    data.data.savedCriteriaRecords.forEach(criteria => {
+                        this.domain.currentGridResults.push( criteria.critRecord );
+                        this.uploadedCritRecord = criteria.critRecord;
+                    });
+                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.setRecord(this.uploadedCritRecord, this.Scope);
+                }
+            });
+        };
+        reader.readAsText(file);
     }
 }
 

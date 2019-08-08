@@ -1,4 +1,4 @@
-// LINT_TAG 60F316FA84E8C4079BAB25050B81B30612681317684FE43F7F6FF4A7BA173FF0
+// LINT_TAG E1AB922B2EF9954A31F83D07E7B650216BCDC1FD7721F3EEF387BFB19D72BC26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -301,11 +301,42 @@ class DataService {
             }
         });
     }
+
+    updateLoggedInUsers(api) {
+        // this.updateRequests(hideLoadPanel);
+        if (this.getUser() == undefined) {
+            return;
+        }
+        if (this.getUser().getUserData() == undefined) {
+            return;
+        }
+        if (this.getUser().getUserData().loginId == undefined) {
+            return;
+        }
+        if ((this.getUser().getUserData().businessUnit == undefined)) {
+            return;
+        } else {
+            let loginId = this.getUser().getUserData().loginId;
+            let businessUnit = this.getUser().getUserData().businessUnit;
+            let params = {
+                "loginId":      loginId,
+                "businessUnit": businessUnit,
+                "api":          api
+            };
+            let queryUrl = this.API_BASE_URL + "/saveOrUpdateLoggedInUsers";
+            let queryParams = angular.toJson(params);
+
+            //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+            return HTTP.get(this).put(queryUrl, queryParams);
+        }
+    }
+
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
+        this.updateLoggedInUsers(api);
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
@@ -706,6 +737,13 @@ class DataService {
         } else {
             return this.doPut('j_spring_security_logout', {});
         }
+    }
+    deleteLoggedInUsers(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('/deleteLoggedInUsers', params);
     }
     // Start NonconformanceClosureController
 
@@ -1503,6 +1541,10 @@ class DataService {
 
     getAuditCriteria(params) {
         return this.doPut('audit/getAuditResult', params);
+    }
+
+    addAuditResult(params) {
+        return this.doPut('audit/addAuditResult', params);
     }
 
     getAmMemoText(params) {
@@ -6330,6 +6372,14 @@ class DataService {
         return this.doPut("ri/splitRiTransact", params);
     }
 
+    uploadRiCriteria(params) {
+        return this.doPut("ri/uploadRiCriteria", params);
+    }
+
+    uploadRiCriteriaResults(params) {
+        return this.doPut("ri/uploadRiCriteriaResults", params);
+    }
+
     listSpcCriteria(params) {
         return this.doPut('spc/listCriteria', params);
     }
@@ -7654,6 +7704,26 @@ class DataService {
 
     validateInspectionCompleteForInventoryList(params) {
         return this.doPut("ri/validateInspectionCompleteForInventoryList", params);
+    }
+
+    getLoggedInUsersList(params) {
+        return this.doPut('/getLoggedInUsersList', params);
+    }
+
+    getNotificationTemplates(params) {
+        return this.doPut("notificationTemplate/getNotificationTemplates", params);
+    }
+
+    saveNotificationTemplate(params) {
+        return this.doPut("notificationTemplate/saveNotificationTemplate", params);
+    }
+
+    deleteNotificationTemplate(params) {
+        return this.doPut("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
+    getEmailMsg(params) {
+        return this.doPut("interface/getEmailMsg", params);
     }
 
     static factory($q, $http, restService) {

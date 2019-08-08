@@ -1,4 +1,4 @@
-// LINT_TAG 3285F8E1F3A2A17926C9494EE916B0BD8E469D3EF63EB2345188AD9002201D07
+// LINT_TAG FBCD0C6FBE519B25DD2439483862B897E2A6D64234CA25C70B4BC8162D061074
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -148,6 +148,10 @@ class TcDetailController extends TraceableConfigurationController {
         }
 
         $log.info( "gridCanEdit: ", this.gridCanEdit );
+
+        this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
+        // this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
 
         this.tcLowerAuditList = [];
         this.defaultUiFields();
@@ -2072,10 +2076,12 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
-        this.isApplyClicked = true;
-        if (this.validateStepOrderSub()) {
-            this.validateRowChanges();
-        }
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData(() => {
+            this.isApplyClicked = true;
+            if (this.validateStepOrderSub()) {
+                this.validateRowChanges();
+            }
+        });
         // else{
         //      this.warningMessage = "An error occured while saving changes.";
         //      angular.element('#warningMess').modal('show');
@@ -2083,11 +2089,13 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     saveGridChanges() {
-        this.isApplyClicked = true;
-        this.skipDupRowValidation = true;
-        if (this.validateStepOrderSub()) {
-            this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
-        }
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData(() => {
+            this.isApplyClicked = true;
+            this.skipDupRowValidation = true;
+            if (this.validateStepOrderSub()) {
+                this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
+            }
+        });
     }
 
     validateStepOrderSub () {
@@ -2367,10 +2375,11 @@ class TcDetailController extends TraceableConfigurationController {
             this.softWarningClickYes2 = this.useTcBom;
             this.softWarningClickNo2 = this.doNotUseTcBom;
             return false;
-        } else if (this.domain.snPwadmin.promptUserForBom === 'F') {
-            this.newTcRecord.useTraceBom = "T";
-            this.isTraceBomConfirmed = true;
         }
+        // else if (this.domain.snPwadmin.promptUserForBom === 'F') {
+        //     this.newTcRecord.useTraceBom = "T";
+        //     this.isTraceBomConfirmed = true;
+        // }
         return true;
     }
 
@@ -2431,6 +2440,9 @@ class TcDetailController extends TraceableConfigurationController {
                     } else {
                         this.ulPartRevFromServer = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
                         this.openBomPartRevModal(data.snBomUpperList);
+                        if (this.snBOMUpperList.length > 0) {
+                            getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        }
                     }
                 }
             } else {
@@ -2609,10 +2621,6 @@ class TcDetailController extends TraceableConfigurationController {
 
     openBomPartRevModal(gridData) {
         angular.element("#bomPartRevModal").modal("show");
-        this.newTcRecord.traceBomPartRev = null;
-        this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
-        // this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
-        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
         this.snBOMUpperList = gridData ? gridData : [];
     }
 
@@ -2742,7 +2750,10 @@ class TcDetailController extends TraceableConfigurationController {
             return dataGrid.getRowIndexByKey(key);
         });
 
-        getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData()[0].isDeleted = true;
+        dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        if (dataGrid && dataGrid.getSelectedRowsData() && dataGrid.getSelectedRowsData()[0]) {
+            dataGrid.getSelectedRowsData()[0].isDeleted = true;
+        }
         //angular.merge(this.rowDelta, theKey);
         dataGrid.deleteRow(indices[0]);
         // dataGrid.refresh();

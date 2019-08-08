@@ -50,7 +50,7 @@
         <div class="col-md-6">
             <!-- <button type="button" class="btn btn-primary" style="margin: 1px;" ng-click=""> {{vm.vari[0].PRINT_LABELS}} </button> -->
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="!vm.allowGenerateNc()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
-            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="vm.getInspStatus() != 'C' || !vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
+            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="(vm.getInspStatus() != 'S' && !(vm.getInspStatus() == 'C' && vm.domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
             <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" ng-disabled="vm.getInspStatus() != 'S' " ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
         </div>

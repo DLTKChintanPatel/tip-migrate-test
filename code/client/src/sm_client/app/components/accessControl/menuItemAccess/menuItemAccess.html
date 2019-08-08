@@ -84,13 +84,13 @@
     <ul class="nav nav-tabs" role="tablist">
         <li id="query" role="presentation" ui-sref-active="active">
             <a id="tab_0" ng-attr-title="{{vm.vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" ng-click="vm.switchTabs('SECURITY_GROUP_LIST')"
-                aria-controls="" role="tab">
+                aria-controls="" role="tab" ui-sref="app.accesscontrol.menuitemaccess.securitygrouplist">
                 {{vm.vari[0].SECURITY_GROUP_LIST}}
             </a>
         </li>
         <li id="list" role="presentation" ui-sref-active="active">
             <a id="tab_1" ng-attr-title="{{vm.vari[0].MENU_ITEM_ACCESS}}" class="inner_tab wrap-lablel" ng-click="vm.switchTabs('MENU_ITEM_ACCESS')"
-                aria-controls="" role="tab">
+                aria-controls="" role="tab" ui-sref="app.accesscontrol.menuitemaccess.menuitemaccessdetails">
                 {{vm.vari[0].MENU_ITEM_ACCESS}}
             </a>
         </li>

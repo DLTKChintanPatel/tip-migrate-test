@@ -1,4 +1,4 @@
-// LINT_TAG 76718915CC14998A9B8D1CBBDE0297CE4C7E23B3219DB23AF624B166A6586C0C
+// LINT_TAG C1AD0DC737F17FDCBB39B7099F104CEF81C64D404FF3469D11C7AFBD7E30B231
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,17 @@ class CaTypeDomain {
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
-        this.currentSelectedRecord = {};
+        this.currentSelectedRecord = {
+            "caTypeExt": {
+                "notiTempltWarnUser":      'Default CA Escalation Template',
+                "notiTempltEscalation":    'Default CA Escalation Template',
+                "notiTempltAssigned":      'Default CA Escalation Template',
+                "notiTempltApproved":      'Default CA Escalation Template',
+                "notiTempltTaskCompleted": 'Default CA Escalation Template',
+                "notiTempltReassigned":    'Default CA Notification Template',
+                "useEmailForCa":           'T'
+            }
+        };
         this.caTypeGridOriginalData = [];
         this.caTypeGridData = [];
         this.caTypeGridResults = [];
@@ -180,7 +190,7 @@ class CaTypeDomain {
         item.editCatOnDiscrepTabValue =  item.editCatOnDiscrepTab == 'T' ? true : false;
         item.editProcessOnDiscrepTabValue =  item.editProcessOnDiscrepTab == 'T' ? true : false;
         item.editDefLocOnDiscrepTabValue =  item.editDefLocOnDiscrepTab == 'T' ? true : false;
-        item.editDiscDescOnDiscrepTabValue =  item.restrictCls == 'T' ? true : false;
+        item.editDiscDescOnDiscrepTabValue =  item.editDiscDescOnDiscrepTab == 'T' ? true : false;
         item.editPopupWoReverseDiscValue =  item.editPopupWoReverseDisc == 'T' ? true : false;
         item.editCauseOnCauseTabValue =  item.editCauseOnCauseTab == 'T' ? true : false;
         item.editCauseDescOnCauseTabValue =  item.editCauseDescOnCauseTab == 'T' ? true : false;
@@ -283,7 +293,7 @@ class CaTypeDomain {
         item.editCatOnDiscrepTab =  item.editCatOnDiscrepTabValue == true ? 'T' : 'F';
         item.editProcessOnDiscrepTab =  item.editProcessOnDiscrepTabValue == true ? 'T' : 'F';
         item.editDefLocOnDiscrepTab =  item.editDefLocOnDiscrepTabValue == true ? 'T' : 'F';
-        item.editDiscDescOnDiscrepTab =  item.restrictClsValue == true ? 'T' : 'F';
+        item.editDiscDescOnDiscrepTab =  item.editDiscDescOnDiscrepTabValue == true ? 'T' : 'F';
         item.editPopupWoReverseDisc =  item.editPopupWoReverseDiscValue == true ? 'T' : 'F';
         item.editCauseOnCauseTab =  item.editCauseOnCauseTabValue == true ? 'T' : 'F';
         item.editCauseDescOnCauseTab =  item.editCauseDescOnCauseTabValue == true ? 'T' : 'F';

@@ -1,4 +1,4 @@
-// LINT_TAG 11AA69CCBCC293368006BDE54A4FEACD453151BE8E851D3E10F72AE2F2F9D407
+// LINT_TAG 5AA63995A284FE73DFF2CA551B3D4DB333CF5EB630B78C93B64BA85C6C408433
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -22,6 +22,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
+import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
@@ -2002,8 +2003,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     enableDisableFields() {
         if (this.caType) {
+            let caRevsStat = this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/);
             this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
-            this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F");
+            this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", this.caType.editProjContWoReverse);
             this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");
             this.setElementState("caDrawNum", "F", this.caType.drawingNumValidate, "F");
             this.setElementState("caDrawRev", "F", this.caType.drawingRevValidate, "F");
@@ -2059,6 +2061,15 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caSupplier", this.caType.lockSupplierFld, this.caType.snValidate, "F", this.caType.editSupplierWoReverse);
             let siteValidate = (this.caType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.caType.siteCodeValidate : this.caType.snValidate;
             this.setElementState("siteCode", this.caType.lockSiteCode, siteValidate, "F", this.caType.editSupplierWoReverse);
+
+            if (!caRevsStat) {
+                this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", "F");
+                this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", "F");
+                this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", "F");
+                this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", "F");
+                this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, "F");
+                this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
+            }
         }
     }
 
@@ -2835,7 +2846,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+            return !this.caLinkedDocumentModified && this.caRecord && (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) && !this.isStatusViewOnly;
         }
     }
 
@@ -2928,6 +2939,9 @@ class CaIdentificationController extends CorrectiveActionController {
     saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             let modLinkSn = this.parseSerialNumber(this.caLinkedDocumentModifiedRow.modLinkNum);
+            if (this.caLinkedDocumentModifiedRow.modLinkFrom === "AM") {
+                modLinkSn = this.caLinkedDocumentModifiedRow.modLinkNum;
+            }
             if (modLinkSn !== null) {
                 let params = {
                     "linkedDocument": {
@@ -2962,7 +2976,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     cancelCaLinkedDocumentChanges () {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0) {
+            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
                 this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
             } else if (this.caLinkedDocumentSavedRow) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
@@ -3048,6 +3062,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openComplaintFindForm(this, false);
                 }, 0);
+            } else if (row.modLinkFrom == 'AM') {
+                this.findFormLoaded.audit = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    openAuditFindForm(this, false);
+                }, 0);
             }
         }
     }
@@ -3088,6 +3107,12 @@ class CaIdentificationController extends CorrectiveActionController {
     complaintFindFormGridClickOK(row) {
         if (row) {
             this.updateModLinkNumForFindForm(row.chnumber);
+        }
+    }
+
+    auditFindFormGridClickOK(rows) {
+        if (rows && rows.length > 0) {
+            this.updateModLinkNumForFindForm(rows[0].amsn);
         }
     }
 

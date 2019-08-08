@@ -1,4 +1,4 @@
-// LINT_TAG 1C8C01861E9B5214A54BDE834E177379E54D9047DDEA5DF73F1404E9B864A49C
+// LINT_TAG 7B9CFFCEC4C195EE122B5A9D4551AAB0B1EB42D9F3D424B0518DFBF0E28867B3
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -15,7 +15,7 @@ class TraceableBOMLowerRelService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'llPartRev',
+                "dataField": 'llPnRev',
                 "caption":   lang.DESIGN_REVISION
             },
             {

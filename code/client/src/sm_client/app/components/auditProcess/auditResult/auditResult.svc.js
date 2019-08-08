@@ -1,4 +1,4 @@
-// LINT_TAG EB616CAC1A4E9AD66EC71812235878CFF7448AC6E3824605C6624F8633771DFD
+// LINT_TAG 473E6C4C937F80E887EE80F3ABE3F2C8A0075C64BE8177D764D1C135503BC1F2
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,10 @@ class AuditResultService {
         return this.dataService.getAuditCriteria(request).then(result => result.data);
     }
 
+    addAuditResult(request) {
+        return this.dataService.addAuditResult(request).then(result => result.data);
+    }
+
     getMemoText(request) {
         return this.dataService.getAmMemoText(request).then(result => result.data);
     }
@@ -25,6 +29,10 @@ class AuditResultService {
 
     saveCriteriaRow(request, hideLoadPanel) {
         return this.dataService.saveAuditCriteriaRow(request, hideLoadPanel).then(result => result.data);
+    }
+
+    findCommonCriteriaAmList(request) {
+        return this.dataService.findCommonCriteriaAmList(request).then(result => result.data);
     }
 
     saveAuditRecord(request) {
