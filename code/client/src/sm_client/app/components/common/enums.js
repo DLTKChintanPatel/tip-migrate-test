@@ -1118,6 +1118,12 @@ class Enums {
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
+
+        // Popup 75 
+        this.POP_UP_75_SERIAL_NUM_CONTAINER = "popUp75SerialNumContainer";
+        this.POP_UP_75_PN_CONTAINER = "popUp75PnContainer";
+
+        this.POP_UP_75_PN_GENERIC_NAME = "popUp75PnGenericName";
     }
 }
 
