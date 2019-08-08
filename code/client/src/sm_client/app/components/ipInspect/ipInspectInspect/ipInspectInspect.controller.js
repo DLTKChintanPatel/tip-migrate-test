@@ -1,4 +1,4 @@
-// LINT_TAG 87C136EB554AFE2A6684D0B8181243680E9DEBD286428951C6C7A46F762A1EEE
+// LINT_TAG E907499E68D1B89B06391499850088FFC0ADC653120668532C3071A93395E12A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2457,9 +2457,14 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     disableCustomButton() {
-        let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
-        if (row && row.length > 0) {
-            return !(row[0].measurementType == 'V' && row[0].toleranceType == 'C');
+        let dataGrid = getGridInstance( this.ipInspectInspectionGridContainer );
+        if (dataGrid) {
+            let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+            if (row && row.length > 0) {
+                return !(row[0].measurementType == 'V' && row[0].toleranceType == 'C');
+            } else {
+                return true;
+            }
         } else {
             return true;
         }
@@ -2536,64 +2541,80 @@ class IpInspectInspectController extends IpInspectController {
 
     goBackCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            if (rowIndex != 0) {
-                rowIndex = rowIndex - 1;
-                dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != 0) {
+                    rowIndex = rowIndex - 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
             }
         }
     }
 
     goForwardCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            if (rowIndex != (rows.length - 1)) {
-                rowIndex = rowIndex + 1;
-                dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != (rows.length - 1)) {
+                    rowIndex = rowIndex + 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
             }
         }
     }
 
     goFirstCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let rowIndex = 0;
-        dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let rowIndex = 0;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
     }
 
     goLastCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let rowIndex = rows.length - 1;
-        dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let rowIndex = rows.length - 1;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
     }
 
     disableForwardCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            return (rowIndex == rows.length - 1);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == rows.length - 1);
+            }
+            return true;
+        } else {
+            return true;
         }
-        return true;
     }
 
     disableBackCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            return (rowIndex == 0);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == 0);
+            }
+            return true;
+        } else {
+            return true;
         }
-        return true;
     }
 
     evaluateFormula() {
