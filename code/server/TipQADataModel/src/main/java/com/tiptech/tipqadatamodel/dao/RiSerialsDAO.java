@@ -8,6 +8,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -23,16 +24,15 @@ public class RiSerialsDAO extends BaseDAO {
     private SessionFactory sessionFactory;
     
     public void saveSISerials(RiSerial riSerial) throws Exception {
-      //  Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-        //    tx = session.beginTransaction();
-          //  tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(riSerial);
-           // tx.commit();
-            session.close();
+            tx.commit();
         } catch (IllegalArgumentException e) {
-            //tx.rollback();
+            tx.rollback();
             Exception exception = new Exception(e);
             throw exception;
         } finally {

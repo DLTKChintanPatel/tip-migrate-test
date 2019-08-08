@@ -1,4 +1,4 @@
-// LINT_TAG B4C14CAA47A83E088614D270749BABBF2B8F8B6CD2DE461DE860CEFC1E43843D
+// LINT_TAG 4480844ACE6786DA5826889771C36EAA4C3C408411BF48767B0FA309D0E2704B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -81,6 +82,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
@@ -344,6 +346,12 @@ public class InterfaceToTipQaDAO {
     @Autowired
     private DepartmentDAO departmentDAO;
 
+    @Autowired
+    private StgWorkCenterDAO stgWorkCenterDAO;
+
+    @Autowired
+    private WorkCenterDAO gWorkCenterDAO;
+
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
             return false;
@@ -400,6 +408,8 @@ public class InterfaceToTipQaDAO {
                     routingExists = ((Object) query.getSingleResult()) != null;
                 } catch (Exception e) {
                     routingExists = false;
+                } finally {
+                    session.close();
                 }
             }
             return routingExists;
@@ -436,6 +446,8 @@ public class InterfaceToTipQaDAO {
                     routingExists = ((Object) query.getSingleResult()) != null;
                 } catch (Exception e) {
                     routingExists = false;
+                } finally {
+                    session.close();
                 }
             }
             return routingExists;
@@ -493,7 +505,7 @@ public class InterfaceToTipQaDAO {
         srStatChange.setCDatetime(dateUtils.getDateTime());
         srStatChange.setBusinessUnit(sites.getBusinessUnit());;
         srStatChange.setCReason( newRecord ? "New Vendor / Site" : "'Vendor Address Change" );
-        supplierStatusCodesDAO.createOrUpdateSupplierStatus(srStatChange);
+        supplierStatusCodesDAO.saveOrUpdateWithoutTransaction(srStatChange);
     }
 
     //private String getHostStatusDesc()
@@ -523,7 +535,7 @@ public class InterfaceToTipQaDAO {
         if(statusDesc.size() >  0) {
             gHostVendorStatus.setStatusDesc( statusDesc.get(0).getStatusDesc() );
         }
-        supplierStatusCodesDAO.updateGHostVendorStatus(gHostVendorStatus);
+        supplierStatusCodesDAO.saveOrUpdateWithoutTransaction(gHostVendorStatus);
     }
 
     private void updateChildVendorsSites(String businessUnit, String vNumber, String siteCode, String srCategory) throws Exception {
@@ -1225,7 +1237,7 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), null);
                     Boolean saveResult = false;
                     try {
-                        saveResult = gCommCodeDAO.updateSaveCommodityCode(commodity, newRecord);
+                        saveResult = gCommCodeDAO.saveOrUpdateWithoutTransaction(commodity);
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
@@ -1299,7 +1311,7 @@ public class InterfaceToTipQaDAO {
                     try {
                         if(!projectList.contains(stgProject.getProject())) {
                             projectList.add(stgProject.getProject());
-                            saveResult= projectDAO.updateSaveProject(project, newRecord);
+                            saveResult= projectDAO.saveOrUpdateWithoutTransaction(project);
                         }
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
@@ -1332,8 +1344,8 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = false;
                         try {
-                            saveResult = projectDAO.updateSaveProjectTask(projectTask, newRecord);
-                        } catch (Exception ex) {
+                            saveResult = projectDAO.saveOrUpdateWithoutTransaction(projectTask);
+                       } catch (Exception ex) {
                             errorMessage = ex.getMessage();
                         }
 
@@ -1600,7 +1612,7 @@ public class InterfaceToTipQaDAO {
                         warehouse.setAutoCompleteReceiver("F");
                         warehouse.setCostpointLeftpadRisn("F");
                         
-                        warehouseDAO.saveOrUpdateWarehouseRecord(warehouse, true);
+                        warehouseDAO.saveOrUpdateWithoutTransaction(warehouse);
                     }
                     
                     try {
@@ -1814,7 +1826,7 @@ public class InterfaceToTipQaDAO {
                         copyProperties(stgWorkOrderRouteHeader, gWorkOrder, nullPropertyNames);
                         
                         try {
-                            workOrderDAO.saveGWorkOrders(gWorkOrder);
+                            workOrderDAO.saveOrUpdateWithoutTransaction(gWorkOrder);
                             saveResult = true;
                         } catch (Exception e) {
                             saveResult = false;
@@ -2286,7 +2298,7 @@ public class InterfaceToTipQaDAO {
                         Boolean saveResult = false;
                         String errorMessage = null;
                         try {
-                            saveResult = gVendorDAO.updateSmRecord(gVendor);
+                            saveResult = gVendorDAO.saveOrUpdateWithoutTransaction(gVendor);
                         } catch (Exception ex) {
                             errorMessage = ex.getMessage();
                         }
@@ -2298,7 +2310,7 @@ public class InterfaceToTipQaDAO {
                                 gVendorSites = getDefaultVendorSite(EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue());
                                 gVendorSites.setBusinessUnit(businessUnit);
                                 gVendorSites.setVNumber(stgVendor.getvNumber());
-                                gVendorSitesDAO.updateSmRecord(gVendorSites);
+                                gVendorSitesDAO.saveOrUpdateWithoutTransaction(gVendorSites);
                             }
                             updateChildVendorsSites(businessUnit, gVendor.getVNumber(), EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue(), gVendor.getSrCategory());
                         }
@@ -2338,7 +2350,7 @@ public class InterfaceToTipQaDAO {
                     if (!Objects.equals(supStatus, origStatus)) {
                         if ("F".equals(ASBSC)) {
                             gVendor.setVStatus("U");
-                            gVendorDAO.updateSmRecord(gVendor);
+                            gVendorDAO.saveOrUpdateWithoutTransaction(gVendor);
                         }
                         String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
                         updateSrStateChange(stgSites, newRecord, siteCode);
@@ -2383,7 +2395,7 @@ public class InterfaceToTipQaDAO {
                         copyProperties(stgSites, vendorSites, propertiesToSkip);
                         Boolean saveResult = false;
                         try {
-                            saveResult = gVendorSitesDAO.updateSmRecord(vendorSites);
+                            saveResult = gVendorSitesDAO.saveOrUpdateWithoutTransaction(vendorSites);
                         } catch (Exception ex) {
                             errorMessage = ex.getMessage();
                         }
@@ -2658,7 +2670,7 @@ public class InterfaceToTipQaDAO {
 
                     Boolean saveResult = true;
                     try {
-                        gCustomerDAO.saveUpdateCustomerData(gCustomer);
+                        gCustomerDAO.saveOrUpdateWithoutTransaction(gCustomer);
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
@@ -2699,7 +2711,7 @@ public class InterfaceToTipQaDAO {
 
                     Boolean saveResult = true;
                     try {
-                        gCustomerDAO.saveAddressCustomerData(gCustomerSites);
+                        gCustomerDAO.saveOrUpdateWithoutTransaction(gCustomerSites);
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
@@ -2893,7 +2905,7 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = true;
                         try {
-                            riPoLineItemDAO.updateSavePoLine(riPoLineItem, newRecord);
+                            riPoLineItemDAO.saveOrUpdateWithoutTransaction(riPoLineItem);
                             riPoLineShipmentDAO.updateSavePoLineShipment(riPoLineShipment, newShipment);
                         } catch (Exception ex) {
                             saveResult = false;
@@ -3026,7 +3038,7 @@ public class InterfaceToTipQaDAO {
                             }
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord,
                                         new HashMap<>(), propertiesToSkip);
-                            Boolean saveResult = gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, newRecord);
+                            Boolean saveResult = gRouteCodeDAO.saveOrUpdateWithoutTransaction(gRouting);
 
                             stgRouting.setrStatus(saveResult ? "C" : "E");
                             stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
@@ -3062,7 +3074,7 @@ public class InterfaceToTipQaDAO {
                                 op.setOpControlManufacturing("F");
                                 op.setOpControlOsp("F");
                             }
-                            gOperationDAO.saveOrUpdateOperationCode(gOperation, true, null, null);
+                            gOperationDAO.saveOrUpdateWithoutTransaction(gOperation);
                         }
                     }
                     if (deleteRO) {
@@ -3385,7 +3397,7 @@ public class InterfaceToTipQaDAO {
             }
             Boolean saveResult = true;
             try {
-                srReceiverDAO.updateSaveSrReceiver(srReceiver, false);
+                srReceiverDAO.saveOrUpdateWithoutTransaction(srReceiver);
             } catch (Exception e) {
                 saveResult = false;
             }
@@ -3761,7 +3773,7 @@ public class InterfaceToTipQaDAO {
                 Boolean saveResult = true;
                 String errorMessage = null;
                 try {
-                    riSerialsDAO.saveSISerials(riSerial);
+                    riSerialsDAO.saveOrUpdateWithoutTransaction(riSerial);
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
@@ -3961,4 +3973,52 @@ public class InterfaceToTipQaDAO {
         return  response;
     }
 
+    public Boolean processAgentWorkCenter(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Center");
+            List<StgWorkCenter> stgWorkCenterList = stgWorkCenterDAO.getStgWorkCenterList(businessUnit);
+            for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
+                String errorMessage = null;
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Work Center record: " + stgWorkCenter.getWorkCenter(), logs);
+
+                GWorkCenter gWorkCenter = stgWorkCenterDAO.getGWorkCenter(stgWorkCenter.getWorkCenter(), businessUnit);
+                Boolean newRecord = !(gWorkCenter.getGWorkCenterPk() > 0L);
+
+                if ("A".equals(gWorkCenter.getRStatus())) {
+                    if ("D".equals(stgWorkCenter.getTransType()) && !newRecord) {
+                        gWorkCenter.setRStatus("I");
+                    }
+
+                    applyOverwriteSettings(logId, agentInfo, stgWorkCenter, gWorkCenter, newRecord,
+                            new HashMap<>(), getNullPropertyNames(stgWorkCenter));
+
+
+                    Boolean saveResult = true;
+                    try {
+                        gWorkCenterDAO.updateSaveWorkCenter(gWorkCenter, newRecord);
+                    } catch (Exception e) {
+                        saveResult = false;
+                        errorMessage = e.getMessage();
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                    }
+                    stgWorkCenter.setrStatus(saveResult ? "C" : "E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWorkCenter);
+                    stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, false, logId, agentInfo, logs);
+                }
+            }
+            response = true;
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Center");
+        }
+        return  response;
+    }
 }

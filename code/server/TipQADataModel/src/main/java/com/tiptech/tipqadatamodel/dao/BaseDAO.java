@@ -226,4 +226,20 @@ public class BaseDAO {
         //session.saveOrUpdate(zNextId);
     }
 */
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+
 }

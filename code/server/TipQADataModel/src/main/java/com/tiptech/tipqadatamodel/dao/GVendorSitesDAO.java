@@ -12,6 +12,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -73,24 +74,24 @@ public class GVendorSitesDAO {
      * @throws Exception
      */
     public Boolean updateSmRecord(GVendorSites smRecord) throws Exception {
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if(smRecord.getGVendorSitesPk() != 0){
                 session.update(smRecord);  
             } else {
                 session.save(smRecord);
             } 
-//            tx.commit();
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e; 
         } 
@@ -105,5 +106,20 @@ public class GVendorSitesDAO {
         cr.add(Restrictions.eq("useForReports", useForReports));
         List<GVendorSites> vendorRecord = (List<GVendorSites>) cr.list();
         return vendorRecord;
+    }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 }
