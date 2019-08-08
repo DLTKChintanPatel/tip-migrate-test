@@ -1,4 +1,4 @@
-// LINT_TAG 679D39F5CB2AD55E18875E2024EF56F8FA3D0E5BAE50D21C13644D2F4E170A9D
+// LINT_TAG 654617D057FE61726AB2498A1046467F84B71F63A818EAE7A34B898F00C61CF5
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -276,15 +276,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         angular.element('#partNumberQuery').modal('hide');
         if (selectedRows != null && selectedRows.length > 0) {
             this.domain.currentSelectedRecord.partNumber = selectedRows[0].partNumber;
-            this.domain.currentSelectedRecord.partDesc = selectedRows[0].partDesc;
-            this.domain.currentSelectedRecord.partRevision = selectedRows[0].partRevision;
-            this.domain.currentSelectedRecord.partPlanner = selectedRows[0].partPlanner;
-            this.domain.currentSelectedRecord.partGroup = selectedRows[0].partGroup;
-            this.domain.currentSelectedRecord.prodGroup = selectedRows[0].prodGroup;
-            this.domain.currentSelectedRecord.modelNumber = selectedRows[0].modelNumber;
-            this.domain.currentSelectedRecord.commRefNum = selectedRows[0].commRefNum;
-            this.domain.currentSelectedRecord.msdsNumber = selectedRows[0].msdsNumber;
-            this.domain.currentSelectedRecord.planningApprovalType = selectedRows[0].planningApprovalType;
+            this.loadPartNumberDetails();
         }
     }
 
@@ -381,6 +373,32 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
             };
             showInfoDrilldown(this, caption, params);
         }
+    }
+
+    loadPartNumberDetails() {
+        if (this.domain.currentSelectedRecord.partNumber) {
+            let params = {
+                "partNumber":   this.domain.currentSelectedRecord.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
+                }
+            });
+        }
+    }
+
+    partInfoFromItemMaster(rec) {
+        this.domain.currentSelectedRecord.partDesc = rec.partDesc;
+        this.domain.currentSelectedRecord.partRevision = rec.partRevision;
+        this.domain.currentSelectedRecord.partPlanner = rec.partPlanner;
+        this.domain.currentSelectedRecord.partGroup = rec.partGroup;
+        this.domain.currentSelectedRecord.prodGroup = rec.prodGroup;
+        this.domain.currentSelectedRecord.modelNumber = rec.modelNumber;
+        this.domain.currentSelectedRecord.commRefNum = rec.commRefNum;
+        this.domain.currentSelectedRecord.msdsNumber = rec.msdsNumber;
+        this.domain.currentSelectedRecord.planningApprovalType = rec.planningApprovalType;
     }
 }
 
