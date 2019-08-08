@@ -1,4 +1,4 @@
-// LINT_TAG B7D8421446C3E0FCA591EBFD75980B320DD6FBE06BBC43A201630D097568B943
+// LINT_TAG E1A46D823DF49B4455040BE0A66AF426E7D699E3C9506F46E4C47BEF5E19E897
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3483,11 +3483,7 @@ public class CommonCodeMaintService {
                 memoRequestDTO.setrStatus( "A" );
                 
                 memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
-                if(("X").equals(crit.getCritType())){
-                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
-                } else {
-                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), true ).getText() );
-                }
+                crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
             } else {
                 crit.setInstructionText( "" );
             }
