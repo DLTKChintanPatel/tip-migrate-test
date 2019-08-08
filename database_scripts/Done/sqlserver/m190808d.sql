@@ -9,10 +9,8 @@
  New Fields: N/A
 */
 
-
-
 alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA nvarchar(1);
 update G_UI_ELEMENTS set CARRY_FORWARD_DATA = 'F';
 alter table G_UI_ELEMENTS alter column CARRY_FORWARD_DATA nvarchar(1) not null;
 
-
+Insert Into SQL_UPDATE values ('m190808d', '7.10.10', GETDATE(), GETDATE());
