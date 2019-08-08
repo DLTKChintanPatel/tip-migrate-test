@@ -5,14 +5,15 @@
        date: 08/08/2019
    versions: 10.0.0-TIPWEB.04
       issue: 37188
-       desc: Identify element if data can be carry forward to next screen or not
+       desc: Keep track of migration of TIPQA popups to WEB
  New Fields: N/A
 */
 
+CREATE TABLE POPUP_MIGRATION_STATUS (
+	FORM_ID numeric(10,0) NOT NULL,
+	MODULE nvarchar(3) NOT NULL,
+	BUSINESS_UNIT nvarchar(3) NOT NULL,
+	DATE_COMPLETED datetime
+);
 
-
-alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA nvarchar(1);
-update G_UI_ELEMENTS set CARRY_FORWARD_DATA = 'F';
-alter table G_UI_ELEMENTS alter column CARRY_FORWARD_DATA nvarchar(1) not null;
-
-
+CREATE UNIQUE INDEX POPUP_MIGRATION_STATUS001 ON POPUP_MIGRATION_STATUS (FORM_ID, MODULE, BUSINESS_UNIT);
