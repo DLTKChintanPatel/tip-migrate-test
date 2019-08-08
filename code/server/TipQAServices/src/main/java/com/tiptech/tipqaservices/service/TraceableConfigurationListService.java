@@ -1,4 +1,4 @@
-// LINT_TAG 26FAE1D5ECA1BC37D8CC995047B09C5D6565830A717B9A5E0E7A4936DD1514D0
+// LINT_TAG F38769BEA3ACDCDC01997AC5AF8115310A4A65F164C0A214CFD2251C80F69B42
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -223,7 +223,7 @@ public class TraceableConfigurationListService {
         itemDAO.insertSnUpperLevel(upperLevel);
 
         // get snupperlevel
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), upperLevel.getUlRev());
         // response  
         UpdateSnUpperLevelResponseDTO response = new UpdateSnUpperLevelResponseDTO();
         response.setSnUpperLevel(snUpperLevel);
