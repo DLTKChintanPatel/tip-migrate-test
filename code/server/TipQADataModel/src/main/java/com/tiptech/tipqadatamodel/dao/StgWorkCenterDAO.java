@@ -1,4 +1,4 @@
-// LINT_TAG F3E88350DBF9E87996C286AEF7D012E6210DCE4C0B73B58B793BAB5A0AA148C9
+// LINT_TAG 6262926B35F6A1B19042BD11E25471FF4EFD07D6F10ECF3CFADBAE14C44130A1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -98,6 +98,7 @@ public class StgWorkCenterDAO {
         stgWorkCenter.setWorkCenter(stgWorkCenter.validate("WORK_CENTER", stgWorkCenter.getWorkCenter(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkCenter.setWcDesc(stgWorkCenter.validate("WC_DESC", stgWorkCenter.getWcDesc(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkCenter.setrStatus(stgWorkCenter.validate("R_STATUS", stgWorkCenter.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkCenter.setTransType(stgWorkCenter.validate("TRANS_TYPE", stgWorkCenter.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkCenter.setBusinessUnit(stgWorkCenter.validate("BUSINESS_UNIT", stgWorkCenter.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkCenter.setHostMrpType(stgWorkCenter.validate("HOST_MRP_TYPE", stgWorkCenter.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkCenter.setHostOrganization(stgWorkCenter.validate("HOST_ORGANIZATION", stgWorkCenter.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
