@@ -1,4 +1,4 @@
-// LINT_TAG 1155BD60F24AF7EBD14ACDC2349E8A9578BF3BBD2F8BD1EE80B078D3F6D05BB4
+// LINT_TAG 165B4358D079508875BCB126E6CA9DA675AE8D808A2BF4B89A5FEA1BF28570F3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -12,11 +12,12 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
-    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile ) {
         super( 'tcDetail', dataService, traceableconfigurationdomain, tcDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.$timeout = $timeout;
+        this.$compile = $compile;
         this.stateParams = $stateParams;
         this.tcDetailService = tcDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -792,6 +793,25 @@ class TcDetailController extends TraceableConfigurationController {
         };
         gridConfig.onEditorPrepared = ( e ) => {
             this.tcDetailService.onEditorPrepared( e );
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns( columns );
+            if ( refreshColumnOnly ) {
+                return;
+            }
+            $.each( columns, ( index, col ) => {
+                if (col.dataField === 'llPartNumber') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.llPartNumber) {
+                            container.append(`${options.data.llPartNumber} `);
+                        } else {
+                            container.append(` `);
+                        }
+                        container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
+                    };
+                }
+            } );
         };
         gridConfig.onRowUpdating = ( e ) => {
             $log.info( 'onRowUpdating', e );
@@ -2237,8 +2257,25 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     // Create Tc Find Form Start
-    openPartNumberFindFormModal() {
+    openPartNumberFindFormModalForLower(index) {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        dataGrid.byKey(dataGrid.getKeyByRowIndex(index)).then(data => {
+            if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
+                this.setLowerLevel = true;
+                this.lowerLevelToSet = data;
+                this.lowerLevelToSetRowIndex = index;
+                openPartNumberFindForm(this, true);
+            } else {
+                this.warningMessage = this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED;
+                angular.element("#warningMessageTcDetail").modal("show");
+            }
+        });
+    }
+
+    // Create Tc Find Form Start
+    openPartNumberFindFormModal () {
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
+            this.setLowerLevel = false;
             openPartNumberFindForm(this, true);
         } else {
             this.warningMessage = this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED;
@@ -2248,7 +2285,18 @@ class TcDetailController extends TraceableConfigurationController {
 
     partNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0]) {
-            this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
+            if (!this.setLowerLevel) {
+                this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
+            } else {
+                if (this.lowerLevelToSet.llPartNumber != selectedRows[0].partNumber) {
+                    let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                    dataGrid.saveEditData().then(() => {
+                        this.lowerLevelToSet.llPartNumber = selectedRows[0].partNumber;
+                        this.lowerLevelToSet.isModified = true;
+                        dataGrid.editRow(this.lowerLevelToSetRowIndex);
+                    });
+                }
+            }
         }
         angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
