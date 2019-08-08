@@ -1,4 +1,4 @@
-// LINT_TAG 13243D7FBD5688D08287ADCA622F3EA165C32A05D4974CC61B6B01676F2FCA2A
+// LINT_TAG EFBC14E8BD62BDF6905362F4BEA91C7E7B3A9B3ACAB69D93301EA3888C1CA1FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,6 +94,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
                 break;
             case DEPARTMENT:
                 response = processAgentDepartment(agentProcessRequest.getBusinessUnit(), agentInfo);
+                break;
+            case WORK_CENTER:
+                response = processAgentWorkCenter(agentProcessRequest.getBusinessUnit(), agentInfo);
                 break;
             //and so on...add the rest....
 
@@ -341,6 +344,22 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
         }
         return response;
 
+    }
+
+    private Boolean processAgentWorkCenter(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started WorkCenter staging to TipQa");
+            response = interfaceToTipQaDAO.processAgentWorkCenter(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed WorkCenter staging to TipQa");
+        }
+        catch (Exception e) {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentWorkCenter Exception: " + e.getMessage());
+            logger.error(e.getMessage());
+        }
+        return response;
     }
 
 }

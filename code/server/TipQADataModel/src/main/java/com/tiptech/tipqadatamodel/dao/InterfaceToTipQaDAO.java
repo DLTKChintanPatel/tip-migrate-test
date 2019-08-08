@@ -1,4 +1,4 @@
-// LINT_TAG B4C14CAA47A83E088614D270749BABBF2B8F8B6CD2DE461DE860CEFC1E43843D
+// LINT_TAG 4480844ACE6786DA5826889771C36EAA4C3C408411BF48767B0FA309D0E2704B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
@@ -81,6 +82,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoCustomer;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
@@ -343,6 +345,12 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private DepartmentDAO departmentDAO;
+
+    @Autowired
+    private StgWorkCenterDAO stgWorkCenterDAO;
+
+    @Autowired
+    private WorkCenterDAO gWorkCenterDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -3961,4 +3969,52 @@ public class InterfaceToTipQaDAO {
         return  response;
     }
 
+    public Boolean processAgentWorkCenter(String businessUnit,  AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Center");
+            List<StgWorkCenter> stgWorkCenterList = stgWorkCenterDAO.getStgWorkCenterList(businessUnit);
+            for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
+                String errorMessage = null;
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Work Center record: " + stgWorkCenter.getWorkCenter(), logs);
+
+                GWorkCenter gWorkCenter = stgWorkCenterDAO.getGWorkCenter(stgWorkCenter.getWorkCenter(), businessUnit);
+                Boolean newRecord = !(gWorkCenter.getGWorkCenterPk() > 0L);
+
+                if ("A".equals(gWorkCenter.getRStatus())) {
+                    if ("D".equals(stgWorkCenter.getTransType()) && !newRecord) {
+                        gWorkCenter.setRStatus("I");
+                    }
+
+                    applyOverwriteSettings(logId, agentInfo, stgWorkCenter, gWorkCenter, newRecord,
+                            new HashMap<>(), getNullPropertyNames(stgWorkCenter));
+
+
+                    Boolean saveResult = true;
+                    try {
+                        gWorkCenterDAO.updateSaveWorkCenter(gWorkCenter, newRecord);
+                    } catch (Exception e) {
+                        saveResult = false;
+                        errorMessage = e.getMessage();
+                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                    }
+                    stgWorkCenter.setrStatus(saveResult ? "C" : "E");
+                    ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWorkCenter);
+                    stgWorkCenterDAO.saveStgWorkCenter(stgWorkCenter, false, logId, agentInfo, logs);
+                }
+            }
+            response = true;
+
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Center");
+        }
+        return  response;
+    }
 }
