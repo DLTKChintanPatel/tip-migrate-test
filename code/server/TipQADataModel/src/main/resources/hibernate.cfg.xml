@@ -692,10 +692,18 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialNum.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgPoDistributions.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoDistributions.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeExtHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportClassification.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GLoggedInUsers.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcTracePopupHeader.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcTracePopupDetail.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDllForms.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgDepartment.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GNotificationTemplate.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ChTypeExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/DmTypeExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/DmTypeExtHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkCenter.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

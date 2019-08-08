@@ -969,5 +969,6 @@
     <property name="resetEscIfReassign" type="string">
       <column length="1" name="RESET_ESC_IF_REASSIGN" not-null="true"/>
     </property>
+    <one-to-one name="chTypeExt" cascade="all" />
   </class>
 </hibernate-mapping>

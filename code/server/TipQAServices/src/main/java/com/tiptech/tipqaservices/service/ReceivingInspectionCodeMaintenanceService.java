@@ -1,4 +1,4 @@
-// LINT_TAG 9963643BC3EDE5E1244C79F3923C228D8A2AC0B405B48C180A94516B523FA51B
+// LINT_TAG 73BA7E206F8B74796A9F008F87C8B257317CC64D960080B80B137E173570095C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
@@ -88,6 +89,9 @@ import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
+import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
@@ -105,10 +109,12 @@ import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.File;
 import java.io.IOException;
+import java.io.StringReader;
 import java.math.BigDecimal;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
@@ -120,6 +126,8 @@ import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.servlet.ServletContext;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -131,6 +139,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
 
 /**
  *
@@ -226,6 +236,8 @@ public class ReceivingInspectionCodeMaintenanceService {
     @Autowired
     private SrReceiverDAO  srReceiverDAO;
     
+    @Autowired
+    private QIFService qifService;    
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -579,17 +591,17 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
     }
     
-    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup ipSetup) throws SQLException {
-        if (request.isIsCreating() && !isNullorEmpty(ipSetup.getSubstPartRev())) {
-            String dfltKeyValue = ipSetup.getSubstPartRev();
+    private void initializeOrUpdateRiCrit(SaveDeleteRiSpecCritRequestDTO request, RiCriteria riCriteria, RiSetup riSetup) throws SQLException {
+        if (request.isIsCreating() && !isNullorEmpty(riSetup.getSubstPartRev())) {
+            String dfltKeyValue = riSetup.getSubstPartRev();
             if (isNullorEmpty(riCriteria.getPartRevision())) {
                 riCriteria.setPartRevision(dfltKeyValue);
             }
         }
-        else if (request.isIsCreating() && isNullorEmpty(ipSetup.getSubstPartRev()) && isNullorEmpty(riCriteria.getPartRevision())) {
+        else if (request.isIsCreating() && isNullorEmpty(riSetup.getSubstPartRev()) && isNullorEmpty(riCriteria.getPartRevision())) {
             riCriteria.setPartRevision("N/A");
         }
-        if(request.isIsCreating() && !"T".equals(ipSetup.getReqCritApproval())) {
+        if(request.isIsCreating() && !"T".equals(riSetup.getReqCritApproval())) {
             riCriteria.setCritStatus("A");
             riCriteria.setApprovedBy(request.getCritRecord().getWhoModified());
             riCriteria.setDateApproved(dateUtils.getCurrentDBDate());
@@ -1597,6 +1609,182 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<ReceivingInspectionNonconformanceInformationReportDTO> response =  new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response = riRecordDAO.getRiNonconformanceInformationList(req, risn);
+        return response;
+    }
+    
+    public UploadRiCriteriaResponseDTO uploadRiCriteria(QIFUploadDTO request) throws Exception, Throwable {
+        UploadRiCriteriaResponseDTO response = new UploadRiCriteriaResponseDTO();
+        List<SaveDeleteRiSpecCritRequestDTO> savedCriteriaList = new ArrayList();
+        SaveDeleteRiSpecCritRequestDTO saveCriteriaResult = new SaveDeleteRiSpecCritRequestDTO();
+        
+        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
+        //Source schemaFile = new StreamSource(new File(schemaPath));
+        //Schema schema = sf.newSchema(schemaFile);
+        //dbf.setSchema(schema);
+        dbf.setNamespaceAware(true);
+        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+        doc.getDocumentElement().normalize();
+        
+        Date now = dateUtils.getCurrentDBDate();
+        
+        String unitOfMeasure = null;
+        
+        RiSetup riSetup = riCriteriaDAO.getRiSetup( request.getBusinessUnit() );
+        
+        GItemMaster qifPartInfo = qifService.getQIFPartInfo(doc);
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+        GItemMaster gItemMaster = itemDAO.getItemMaster( qifPartInfo.getPartNumber(), businessUnits );
+        
+        if ( gItemMaster != null && !isNullorEmpty(gItemMaster.getUnitOfMeasure()) ) {
+            unitOfMeasure = gItemMaster.getUnitOfMeasure();            
+        }
+        
+        QIFTraceabilityDataDTO traceabilityData = qifService.getQIFTraceabilityInfo(doc);
+        
+        List<QIFCriteriaDataDTO> criteriaDataList = qifService.getQIFCriteriaData(doc);
+                
+        for ( int i = 0; i < criteriaDataList.size(); i++ ) {
+            QIFCriteriaDataDTO criteriaData = criteriaDataList.get( i );
+            
+            String partNumber = null;
+            String partRevision = null;
+            String customerNumber = null;
+            String supplierNumber = null;
+            String poNumber = null;
+            if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
+                partNumber = qifPartInfo.getPartNumber();
+            }
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+                partRevision = qifPartInfo.getPartRevision();
+            } else {
+                if ( !isNullorEmpty(riSetup.getSubstPartRev())) {
+                    partRevision = riSetup.getSubstPartRev();
+                } else {
+                    partRevision = "N/A";
+                }
+            }
+            if ( !isNullorEmpty(traceabilityData.getCustomerNumber())) {
+                customerNumber = traceabilityData.getCustomerNumber();
+            }
+            if ( !isNullorEmpty(traceabilityData.getSupplierNumber())) {
+                supplierNumber = traceabilityData.getSupplierNumber();
+            }
+            if ( !isNullorEmpty(traceabilityData.getPoNumber())) {
+                poNumber = traceabilityData.getPoNumber();
+            }
+            
+            RiCriteria findRiCriteria = riCriteriaDAO.getRiSpecificCrit(criteriaData.getCritCode(), partNumber, supplierNumber, partRevision, customerNumber, 
+                    null, null, poNumber, null, request.getBusinessUnit());
+            if(!isNull(findRiCriteria)){
+                continue;
+            }
+            
+            SaveDeleteRiSpecCritRequestDTO saveRiCriteriaRequest = new SaveDeleteRiSpecCritRequestDTO();
+            RiCriteria riCriteria = new RiCriteria();
+            
+            riCriteria.setLotByLot("T");
+            riCriteria.setFirstarticle("F");
+            riCriteria.setEngineering("F");
+            riCriteria.setPeriodicInsp("T");                   
+            
+            if ( !isNullorEmpty(riSetup.getSampMthdDflt()) ) {
+                riCriteria.setPlanCode(riSetup.getSampMthdDflt());
+            }
+        
+            if ( riSetup.getAqlDflt() != null) {
+                riCriteria.setAql(riSetup.getAqlDflt());
+            } else {
+                riCriteria.setPercentQty(100L);
+            }
+        
+            if ( !isNullorEmpty(riSetup.getInspLevelDflt()) ) {
+                riCriteria.setInspectionLevel(riSetup.getInspLevelDflt());
+            }
+        
+            if ( "F".equals(riSetup.getReqCritApproval()) ) {
+                riCriteria.setApprovedBy("system");
+                riCriteria.setDateApproved(now);
+                riCriteria.setCritStatus("A");
+            } else {
+                riCriteria.setCritStatus("W");
+            }
+        
+            if ( !isNullorEmpty(qifPartInfo.getPartNumber())) {
+                riCriteria.setPartNumber(qifPartInfo.getPartNumber());
+            }
+            if ( !isNullorEmpty(qifPartInfo.getPartRevision())) {
+                riCriteria.setPartRevision(qifPartInfo.getPartRevision());
+            }
+        
+            riCriteria.setBusinessUnit(request.getBusinessUnit());
+        
+            riCriteria.setPeriodType("N");
+            riCriteria.setPreloadQtyType("1");
+            riCriteria.setAttachmentGrpViewable(0L);
+            riCriteria.setToolNumbersRequired("F");
+            riCriteria.setAllowAttributeSpecs("F");
+            riCriteria.setHostMrpType("IMPORT");
+            riCriteria.setHostLastImportDate(now);
+            riCriteria.setWhoModified("system");
+            riCriteria.setAccountability("C");
+            riCriteria.setCritRev(1L);
+            riCriteria.setCritDate(now);
+            riCriteria.setRStatus("A");
+            riCriteria.setSourceInsp("F");
+            riCriteria.setAppliesToCertify("F");
+            riCriteria.setInstMtsn(0L);
+            
+            if ( !isNullorEmpty(unitOfMeasure)) {
+                riCriteria.setUnits2(unitOfMeasure);
+            }        
+                
+            if ( !isNullorEmpty(traceabilityData.getCustomerNumber())) {
+                riCriteria.setCustomerNumber(traceabilityData.getCustomerNumber());
+            }
+            
+            if ( !isNullorEmpty(traceabilityData.getSupplierNumber())) {
+                riCriteria.setSupplier(traceabilityData.getSupplierNumber());
+            }
+            
+            if ( !isNullorEmpty(traceabilityData.getPoNumber())) {
+                riCriteria.setPoNumber(traceabilityData.getPoNumber());
+            }
+            
+            riCriteria.setCritCode(criteriaData.getCritCode());
+            riCriteria.setMeasurementReq(criteriaData.getMeasurementReq());
+            riCriteria.setMeasurementType(criteriaData.getMeasurementType());
+            riCriteria.setToleranceType(criteriaData.getToleranceType());
+                        
+            if ( !isNullorEmpty(criteriaData.getCritDesc()) ) {
+                riCriteria.setCritDesc(criteriaData.getCritDesc());
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getSpecMin()) ) {
+                riCriteria.setSpecMin(new BigDecimal(criteriaData.getSpecMin()));
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getSpecMax()) ) {
+                riCriteria.setSpecMax(new BigDecimal(criteriaData.getSpecMax()));
+            }
+            
+            if ( !isNullorEmpty(criteriaData.getTarget()) ) {
+                riCriteria.setTarget(new BigDecimal(criteriaData.getTarget()));
+            }
+        
+            saveRiCriteriaRequest.setCritRecord(riCriteria);
+            saveRiCriteriaRequest.setBusinessUnit(request.getBusinessUnit());
+            saveRiCriteriaRequest.setIsCreating(true);
+            saveRiCriteriaRequest.setIsUpdating(false);
+        
+            saveCriteriaResult = saveUpdateDeleteRiSpecCriteria(saveRiCriteriaRequest);
+            savedCriteriaList.add(saveCriteriaResult);
+        }
+        
+        response.setRiCriteriaList(savedCriteriaList);
         return response;
     }
         

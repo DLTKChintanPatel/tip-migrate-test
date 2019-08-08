@@ -1,4 +1,4 @@
-// LINT_TAG F52B0F887D7905F7C817453D5314592D299A25D6B626F7D2EDD8D9E56ADE8424
+// LINT_TAG AE21989AC7098F530926B6DF609852DE950E7E86403B68EE657C81153B17AC1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.auditScheduleCalendarDataDTO;
 import com.tiptech.tipqadatamodel.dto.auditScheduleDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -1109,6 +1110,18 @@ public class AuditDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public void updateAmResult(Session session, AmResult amResult, boolean isNew) throws Exception {
+        if (isNew) {
+            session.save(amResult);
+        } else {
+            session.update(amResult);
+        }
+        AmResultHist amResultHist = new AmResultHist();
+        PropertyHelper.copyProperties(amResultHist, amResult);
+        
+        session.save(amResultHist);
     }
     
     public Boolean updateAmRecord(AmRecord amRecord, boolean isRecordNew) throws Exception{

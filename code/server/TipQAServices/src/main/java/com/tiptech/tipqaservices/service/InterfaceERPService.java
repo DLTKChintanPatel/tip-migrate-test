@@ -1,4 +1,4 @@
-// LINT_TAG D3E96D80977A8B102B26680DAE7DE980E3225ED90E9FCE96E70DCD8807EC31B7
+// LINT_TAG 743D1FA5B839CDFB71928C56E7A970B021100D1B168220A75A0EB4A7F28AA672
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
             agentStatusDAO.update(status);
+        } else {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    agentInfo.getAgentType() + " has status: " + agentInfo.getAgentStatus() + ". RunOnce aborted.");
         }
 
         return response;
@@ -200,6 +203,12 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case WORK_ORDER:
                     response = processAgentWorkOrder(agentInfo, logId);
                     break;
+                case DEPARTMENT:
+                    response = processAgentDepartment(agentInfo, logId);
+                    break;
+                case WORK_CENTER:
+                    response = processAgentWorkCenter(agentInfo, logId);
+                    break;
                 default:
                     logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                     break;
@@ -259,6 +268,14 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentWorkOrder(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentDepartment(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 }

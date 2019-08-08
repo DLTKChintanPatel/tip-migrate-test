@@ -1,4 +1,4 @@
-// LINT_TAG 1498D728D461F2F0C18797D51BA84EC406C955DC1757AACC3014B0D1F56AC8FF
+// LINT_TAG 8B7A08EB9AE84829D5BB57CF2F472D908787DD2A198C31145AA507DA58CF7B67
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -231,6 +231,11 @@ public class CaType  extends DomainBase {
      private String limitReassignToAuthor;
      private String calcWflDueWithDefFlwDays;
      private String subtierSupplierValidate;
+
+    // one-to-one
+    private CaTypeExt caTypeExt;
+
+
 
     public CaType() {
     }
@@ -2191,6 +2196,14 @@ public class CaType  extends DomainBase {
 
     public void setSubtierSupplierValidate(String subtierSupplierValidate) {
         this.subtierSupplierValidate = subtierSupplierValidate;
+    }
+
+    public CaTypeExt getCaTypeExt() {
+        return caTypeExt;
+    }
+
+    public void setCaTypeExt(CaTypeExt caTypeExt) {
+        this.caTypeExt = caTypeExt;
     }
 
     @Override

@@ -2001,6 +2001,15 @@ public class NonconformanceService {
         NcTypeListResponseDTO response = new NcTypeListResponseDTO();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
+        List<NcTypeExtDTO> ncTypeList = ncTypeDAO.getNcTypeList(buList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(ncTypeList != null) {
+            for(NcTypeExtDTO ncType: ncTypeList) {
+                if(ncType.getUseEmailForNc() == null) {
+                    ncType.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+                }
+            }
+        }
         response.setNcTypeList(ncTypeDAO.getNcTypeList(buList));
         return response;
     }
@@ -2042,6 +2051,11 @@ public class NonconformanceService {
                 //request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
             }
             request.getNcType().setWhoModified(userInfo.getLoginId());
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getNcType().getBusinessUnit());
+            
+            if(request.getNcType().getUseEmailForNc() == null) {
+                request.getNcType().setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+            }
             NcTypeExtDTO savedNcType = ncTypeDAO.saveOrUpdateNcType(session, request.getNcType(), request.isNewNcType());
             response.setNcType(savedNcType);
         }

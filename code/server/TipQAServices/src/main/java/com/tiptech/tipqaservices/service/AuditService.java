@@ -1,4 +1,4 @@
-// LINT_TAG 61FE48C1E5F341A8B31A90730EA8FC71C6E5444285101056B2B0390CB096516F
+// LINT_TAG 90379D5E2FB39C583A15BEA3929D3228F078F2CA37568C2CA782AC2EEB4C2B56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,6 +187,7 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -451,11 +452,11 @@ public class AuditService {
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{
-                    String[] excludedProperties = {"amRecordPk","whoModified","dateModified","revision"};
-                    boolean canSave = (PropertyHelper.isModified(amRecord, req.getAmRecord(), false, excludedProperties));
-                    if(!canSave){
-                        return req;
-                    }
+//                    String[] excludedProperties = {"amRecordPk","whoModified","dateModified","revision"};
+//                    boolean canSave = (PropertyHelper.isModified(amRecord, req.getAmRecord(), false, excludedProperties));
+//                    if(!canSave){
+//                        return req;
+//                    }
                     amRecordPk = amRecord.getAmRecordPk();
                     request.getAmRecord().setRevision((amRecord.getRevision()+1));
                 }
@@ -1079,6 +1080,43 @@ public class AuditService {
             }
         }
 
+        return response;
+    }
+    
+    @Transactional
+    public CriteriaDetailsResponseDTO addAuditResult(AuditResultAddRequestDTO req) throws Exception {
+        CriteriaDetailsResponseDTO response = new CriteriaDetailsResponseDTO();
+        
+        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        AmCommCrit amCommCrit = null;
+        if ("Common".equals(req.getCritType())) {
+            // get criteria
+            amCommCrit = auditDAO.getAmCommonCriteria(req.getCritCode(), buList);
+        }
+        
+        AmResult amres = new AmResult();
+        PropertyHelper.copyProperties(req, amres);
+        amres.setRevision(1);
+        amres.setWhoModified(userInfo.getLoginId());
+        Date now = utilDAO.getDBCurrentDate(session);
+        amres.setRevisionDate(now);
+        
+        if(StringUtils.isNotEmpty(req.getBlankInstructions())) {
+            //TODO
+            long mtsn = memosDAO.updateMemo(session, "AM", req.getBlankInstructions(), req.getBusinessUnit(), 0);
+            amres.setBlankInstMtsn(mtsn);
+        }
+        
+        auditDAO.updateAmResult(session, amres, true);
+        
+        response.setAmResult(amres);
+        if (amCommCrit != null) {
+            response.setCritDesc(amCommCrit.getCritDesc());
+        }
+        
         return response;
     }
     
