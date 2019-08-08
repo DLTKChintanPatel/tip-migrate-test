@@ -1,4 +1,4 @@
-// LINT_TAG 63FFEBB98F27CF37D32C2F1A9172499FE5BF1A8E1F0B7937ED2E1E8F931597D0
+// LINT_TAG D6E7F3C263931A8BA3D0720A9E13A7D937A61B64872487B366ACA7DC75FA6B26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,16 +111,17 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.overrideBy = (String) element[74];
         this.overrideMtsn = element[75] != null? ((Number)element[75]).longValue() : null;
         this.overrideAttachmentGrp = element[76] != null? ((Number)element[76]).longValue() : null;
-        this.project = (String) element[77];
-        this.tempCodeUsed = (String) element[78];
-        this.tempCodeRev = element[79] != null? ((Number)element[79]).longValue() : null;
-        this.planner = (String) element[80];
-        this.jobDate = (Date) element[81];
-        this.schCompleteDate = (Date) element[82];
-        this.workOrderStatus = (String) element[83];
-        this.itemType = (String) element[84];
-        this.ncnumber = (String) element[85];
-        this.priority = (String) element[86];
+        this.workShift = (String) element[77];
+        this.project = (String) element[78];
+        this.tempCodeUsed = (String) element[79];
+        this.tempCodeRev = element[80] != null? ((Number)element[80]).longValue() : null;
+        this.planner = (String) element[81];
+        this.jobDate = (Date) element[82];
+        this.schCompleteDate = (Date) element[83];
+        this.workOrderStatus = (String) element[84];
+        this.itemType = (String) element[85];
+        this.ncnumber = (String) element[86];
+        this.priority = (String) element[87];
         this.isCommentRevised = "F";
     }
 

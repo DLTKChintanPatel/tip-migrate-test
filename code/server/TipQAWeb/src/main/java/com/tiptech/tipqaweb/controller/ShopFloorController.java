@@ -74,6 +74,10 @@ import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDT
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -903,6 +907,36 @@ public class ShopFloorController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getTimeLapseOperationData", method = RequestMethod.PUT)
+    public @ResponseBody TimeLapseOperationDataResponseDTO getTimeLapseOperationData(@RequestBody TimeLapseOperationDataRequestDTO request) {
+        TimeLapseOperationDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = shopFloorService.getTimeLapseOperationData(request);
+            }
+        } catch (Throwable e) {
+            response = new TimeLapseOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getTimeLapseWarningData", method = RequestMethod.PUT)
+    public @ResponseBody TimeLapseWarningDataResponseDTO getTimeLapseWarningData(@RequestBody TimeLapseWarningDataRequestDTO request) {
+        TimeLapseWarningDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = shopFloorService.getTimeLapseWarningData(request);
+            }
+        } catch (Throwable e) {
+            response = new TimeLapseWarningDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
         return response;
     }
 }

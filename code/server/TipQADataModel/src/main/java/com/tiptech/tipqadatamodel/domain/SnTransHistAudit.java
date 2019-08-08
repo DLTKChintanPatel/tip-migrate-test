@@ -1,4 +1,4 @@
-// LINT_TAG EC150FDA476FA806D23F600B35E95C9310C618BE6CA87A197A1574F0F06EFC09
+// LINT_TAG 3B625A6CD6F940FE71079E29D90DE8BB409E7C3188E0B577F1BBCDD164088177
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -99,6 +99,7 @@ public class SnTransHistAudit  extends DomainBase {
      private String opControlManufacturing;
      private String opControlOsp;
      private long opcodeRevision;
+    private String workShift;
 
     public SnTransHistAudit() {
     }
@@ -717,6 +718,12 @@ public class SnTransHistAudit  extends DomainBase {
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
     }
+
+    public String getWorkShift() {
+        return this.workShift;
+    }
+
+    public void setWorkShift(String workShift) {
+        this.workShift = workShift;
+    }
 }
-
-

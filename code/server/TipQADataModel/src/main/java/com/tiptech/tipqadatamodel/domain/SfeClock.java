@@ -1,4 +1,4 @@
-// LINT_TAG EF2D3F9B938D7016170B333731902204BE434E12F90E602FDD466AD480868CD1
+// LINT_TAG 16E3F36560B76F6A21FA800E3F9C982C31A83F38FC84A12798624AEB1313B826
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -31,6 +31,7 @@ public class SfeClock  extends DomainBase {
      private String laborType;
      private String rejectDocument;
      private String deptNum;
+     private String workShift;
 
     public SfeClock() {
     }
@@ -48,7 +49,7 @@ public class SfeClock  extends DomainBase {
         this.businessUnit = businessUnit;
         this.laborType = laborType;
     }
-    public SfeClock(long sfeClockPk, long clockSn, String loginid, String transactType, String workOrder, String operationCode, long stepOrder, String workCenter, Date clockInOutTime, String businessUnit, Long stepOrderSub, String laborType, String rejectDocument, String deptNum) {
+    public SfeClock(long sfeClockPk, long clockSn, String loginid, String transactType, String workOrder, String operationCode, long stepOrder, String workCenter, Date clockInOutTime, String businessUnit, Long stepOrderSub, String laborType, String rejectDocument, String deptNum, String workShift) {
        this.sfeClockPk = sfeClockPk;
        this.clockSn = clockSn;
        this.loginid = loginid;
@@ -63,6 +64,7 @@ public class SfeClock  extends DomainBase {
        this.laborType = laborType;
        this.rejectDocument = rejectDocument;
        this.deptNum = deptNum;
+       this.workShift = workShift;
     }
    
     public long getSfeClockPk() {
@@ -164,9 +166,13 @@ public class SfeClock  extends DomainBase {
         this.deptNum = deptNum;
     }
 
+    public void setWorkShift(String workShift) {
+        this.workShift = workShift;
+    }
 
-
-
+    public String getWorkShift() {
+        return workShift;
+    }
 }
 
 

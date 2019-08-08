@@ -1,4 +1,4 @@
-// LINT_TAG 8CBA838880465F64DEFB28A42F527BDD978A47182FBC897CB57105C825E3A496
+// LINT_TAG BE65DE8255A55893818B6280DBB7471E2438B244611CEFBD74C8ECD441E08836
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -748,7 +748,7 @@ public class GSerialAssignDAO {
     public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
                                     String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
                                     String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
-                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess){
+                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess, String workShift){
         
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
@@ -1044,6 +1044,15 @@ public class GSerialAssignDAO {
            sql.append(" AND (SN_TRANS_HIST.QUE_TIME_HRS = :queueHours) \n");
         }
 
+        if(!isNullorEmpty(workShift)){
+            if(workShift.contains("%") || workShift.contains("_")){
+                sql.append(" AND (SN_TRANS_HIST.WORK_SHIFT like :workShift) \n");
+            }
+            else{
+                sql.append(" AND (SN_TRANS_HIST.WORK_SHIFT = :workShift) \n");
+            }
+        }
+
         if("T".equals(checkProjectAccess)){
             sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, false));
         }
@@ -1053,6 +1062,7 @@ public class GSerialAssignDAO {
                     "         SN_TRANS_HIST.OPDATETIME \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("loginId", loginId);
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(serialnum)){
             query.setParameter("serialnum", serialnum);
@@ -1188,6 +1198,9 @@ public class GSerialAssignDAO {
         }
         if(!isNull(queueHours) && queueHours > 0){
             query.setParameter("queueHours", queueHours);
+        }
+        if(!isNullorEmpty(workShift)){
+            query.setParameter("workShift", workShift);
         }
         query.setParameter("rStatus", rStatus);
         

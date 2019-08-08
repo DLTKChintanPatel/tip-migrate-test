@@ -1,4 +1,4 @@
-// LINT_TAG 517DD9A3B162C4CC897E323E9555198280F4BB6E52484E184F048F41A18D8904
+// LINT_TAG 35D0D7D176417C6B6AFAE56A928D8E8D9586E0677417DAAA91E8BE49A61D0311
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
@@ -90,6 +91,8 @@ import com.tiptech.tipqaservices.dto.DmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetOperationTimeLapseRequestDTO;
@@ -100,8 +103,11 @@ import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.RiCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SnCustDataCalcHistDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
@@ -109,6 +115,7 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -175,6 +182,9 @@ public class CustomDataCaptureService {
     
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public class AttributeClass {
         
@@ -628,7 +638,32 @@ public class CustomDataCaptureService {
                 recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk(), request.getScreenName());
             }
         }
-        Set<Long> allElementIds = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toSet()); 
+        List<GUiRecordsToElements> recordsToElements = new ArrayList();
+        recordsToElements.addAll(recordsToElementsRel);
+        //If revision exists in relation record, fetch that particular revision
+        List<GUiRecordsToElements> emptyRevisionedRel = new ArrayList();
+        List<GUiElements> uiElementsWithRevisions = new ArrayList();
+        if(recordsToElementsRel != null && recordsToElementsRel.size() > 0) {
+            for(GUiRecordsToElements relationRecord : recordsToElementsRel) {
+                if(relationRecord.getgUiElementsRevision() != null){
+                    GUiElements uiElement = customElementDao.getGUiElementOfSpecificRevision(relationRecord.getGUiElementsPk(), 
+                            relationRecord.getgUiElementsRevision());
+                    uiElementsWithRevisions.add(uiElement);
+                } else {
+                    emptyRevisionedRel.add(relationRecord);
+                }
+            }
+            if(uiElementsWithRevisions != null && uiElementsWithRevisions.size() > 0){
+                recordsToElementsRel.clear();
+                if(emptyRevisionedRel != null && emptyRevisionedRel.size() > 0) {
+                    recordsToElementsRel.addAll(emptyRevisionedRel);
+                }
+            }
+        }
+        
+        Set<Long> allElementIds = (recordsToElementsRel != null && recordsToElementsRel.size() > 0) ?
+                recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toSet())
+                : Collections.<Long>emptySet();
         List<GUiElements> uiElements = new ArrayList<>();
         if(!allElementIds.isEmpty()) {
             //Get element revision associated to document. e.g. Locked elements revison when NC was created
@@ -657,12 +692,13 @@ public class CustomDataCaptureService {
                 }
             }
         }
+        uiElements.addAll(uiElementsWithRevisions);
         Map<Long, GUiElements> elementsMap = new HashMap<>();
         for(GUiElements gUiElement : uiElements) {
             elementsMap.put(gUiElement.getElementId(), gUiElement);
         }
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
-        for(GUiRecordsToElements recordToElementRel : recordsToElementsRel){
+        for(GUiRecordsToElements recordToElementRel : recordsToElements){
             GUiElements element = elementsMap.get(recordToElementRel.getGUiElementsPk());
             if (element != null) { //36939 - This can happen if someone delete the data segment which is being used in operation
                 CustomElementDTO customElement = new CustomElementDTO();
@@ -1999,4 +2035,45 @@ public class CustomDataCaptureService {
         return response;
     }
     
+    public GetCustomDataCalcRunTimeDataForSnResponseDTO getCustomDataCalcRunTimeDataForSn(GetCustomDataCalcRunTimeDataForSnRequestDTO req) throws SQLException {
+        GetCustomDataCalcRunTimeDataForSnResponseDTO response = new GetCustomDataCalcRunTimeDataForSnResponseDTO();
+        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(req.getSnsn(), req.getOpCodePk(), req.getgUiElementFk());
+        if(customData != null) {
+            SnCustDataCalcHistDTO responseDto = new SnCustDataCalcHistDTO();
+            String[] propertiesToIgnore = {"customDataCalc"};
+            PropertyHelper.copyProperties(customData, responseDto, propertiesToIgnore);
+            Clob clobObject = customData.getCustomDataCalc();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            responseDto.setCustomDataCalc(clobString);
+            response.setCustomData(responseDto);
+        } else {
+            response.setCustomData(null);
+        }
+        return response;
+    }
+    
+    public SaveCustomDataCalcRunTimeForSnResponseDTO saveCustomDataCalcRunTimeDataForSn(SaveCustomDataCalcRunTimeForSnRequestDTO req) throws SQLException {
+        SaveCustomDataCalcRunTimeForSnResponseDTO response = new SaveCustomDataCalcRunTimeForSnResponseDTO();
+        SnCustDataCalcHistDTO dto = req.getSnCustDataCalc();
+        SnCustDataCalcHist newSnCustDataCalcRecord = new SnCustDataCalcHist();
+        String[] propertiesToIgnore = {"snCustDataCalcHistPk", "whoModified", "dateModified", "revision", "customDataCalc"};
+        PropertyHelper.copyProperties(dto, newSnCustDataCalcRecord, propertiesToIgnore);
+        newSnCustDataCalcRecord.setWhoModified(userInfo.getLoginId());
+        newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentDBDate());
+        newSnCustDataCalcRecord.setRevision(dto.getRevision()+1);
+        newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
+        SnCustDataCalcHist savedSnCustData = customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, dto.getCustomDataCalc());
+        if(savedSnCustData != null) {
+            SnCustDataCalcHistDTO responseDto = new SnCustDataCalcHistDTO();
+            String[] ignoredProperties = {"customDataCalc"};
+            PropertyHelper.copyProperties(savedSnCustData, responseDto, ignoredProperties);
+            Clob clobObject = savedSnCustData.getCustomDataCalc();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            responseDto.setCustomDataCalc(clobString);
+            response.setSnCustDataCalc(responseDto);
+        } else {
+            response.setSnCustDataCalc(null);
+        }
+        return response;
+    }
 }

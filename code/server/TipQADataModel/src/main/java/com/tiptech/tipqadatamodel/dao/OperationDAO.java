@@ -1243,4 +1243,12 @@ public class OperationDAO extends BaseDAO {
         return response;
     }
     
+    public GOperation getOperation(long gOperationPk){
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.eq("GOperationPk", gOperationPk));
+        GOperation gOp = (GOperation) cr.uniqueResult();
+        return gOp;
+    }
 }
