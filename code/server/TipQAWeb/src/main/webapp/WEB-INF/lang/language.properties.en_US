@@ -8163,4 +8163,13 @@ LOGGED_IN_USERS = Logged In Users
 LOGIN_ID = Login Id
 CONNECT_TIME = Connect Time
 LAST_ACTIVE = Last Active
-
+MSG_STATUS = Message Status
+MSG_TEXT = Message Text
+RESEND = Resend
+RECIPIENT_EMAIL_ADDR = Recipient Email
+CC_EMAIL_ADDR = CC Email
+MSG_TYPE = Message Type
+SMTP_PRT = SMTP Port
+CA_6M_POPUP=CA 6M Popup
+MUST_COMPLETE=Must Complete
+APPLIES_TO_SELECTION_IS_REQUIRED = Atleast one "Applies to" selection is required.

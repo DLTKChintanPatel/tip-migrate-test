@@ -1,5 +1,7 @@
-// LINT_TAG 1C238B310EFD08ACE2F25C30EE6B8C55CF4527D6F3DEC87FAEED25E5CBA3B724
+// LINT_TAG 1EE72128ED22172F83753B234D9D7C2EB6583EF8A50D59EBFC0A1AED70A48B14
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  *
@@ -16,6 +18,7 @@ public class SnSetupExt {
     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
     // one-to-one
+    @JsonIgnore
     private SnSetup snSetup;
 
     public SnSetupExt() {

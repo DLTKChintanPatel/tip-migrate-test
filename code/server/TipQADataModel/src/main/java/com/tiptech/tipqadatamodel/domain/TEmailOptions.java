@@ -1,4 +1,4 @@
-// LINT_TAG C066C338510EB243A4EBEF5D72B57BA24940F626E7551D3DFA76CB9C99D4FD7C
+// LINT_TAG E0B43B3928639F30D59E5506D282FBA63BE4BFF02119407405FC94EAA0FE390
 package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -29,7 +29,7 @@ public class TEmailOptions {
     public Long smtpEmailPurgeDays;
     
     @JsonProperty("SMTPEmailAttachUnZip")
-    public Long smtpEmailAttachUnZip;
+    public String smtpEmailAttachUnZip;
     
     @JsonProperty("SMTPIncludeHttpEmailLink")
     public String smtpIncludeHttpEmailLink;
@@ -83,10 +83,10 @@ public class TEmailOptions {
     public SMTPConf tm;
     
     @JsonProperty("ScheduleInterval")
-    public Long scheduleInterval;
+    public String scheduleInterval;
     
     @JsonProperty("ScheduleType")
-    public Long scheduleType;
+    public String scheduleType;
     
     @JsonProperty("LogFileSize")
     public Long logFileSize;
