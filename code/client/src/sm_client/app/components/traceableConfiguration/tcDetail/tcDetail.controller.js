@@ -1,4 +1,4 @@
-// LINT_TAG FBCD0C6FBE519B25DD2439483862B897E2A6D64234CA25C70B4BC8162D061074
+// LINT_TAG 1155BD60F24AF7EBD14ACDC2349E8A9578BF3BBD2F8BD1EE80B078D3F6D05BB4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1178,17 +1178,18 @@ class TcDetailController extends TraceableConfigurationController {
         snUpperLevel.businessUnit = this.userData.businessUnit;
         //console.log( 'clickSave' );
         this.dataService.updateSnUpperLevel( snUpperLevel ).then( data =>{
-            let message = data.message;
+            let message = data.data.message;
             if ( message ) {
                 console.log( 'message', message );
             } else {
                 this.isUpperLevelCommentsChange = true;
                 this.continueWithoutSaving = true;
                 // sfeTcDetailFrom.$pristine = true;
-                self.snUpperLevel = data.snUpperLevel;
-                self.upperLevelComments = data.upperLevelComments;
+                this.snUpperLevel = data.data.snUpperLevel;
+                this.upperLevelComments = data.data.upperLevelComments;
                 //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                 this.isTcDetailFromChange = false;
+                this.updateRows();
             }
         } );
     }

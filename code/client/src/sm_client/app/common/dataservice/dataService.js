@@ -2947,6 +2947,19 @@ class DataService {
         return this.doPut('nc/voidNonconformance', params);
     }
 
+    // NC Popup 75
+    getNcPopup75Data(params) {
+        return this.doPut('nc/getNcPopup75Data', params);
+    }
+
+    saveUpdateNcPopup75DetailData(params) {
+        return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    getPopupListData(params) {
+        return this.doPut('nc/getPopupListData', params);
+    }
+
     // DEMO FOR CREE
     createNcFromCreateNcForm(params) {
         return this.doPut('nc/createNcForViaCreateForm', params);

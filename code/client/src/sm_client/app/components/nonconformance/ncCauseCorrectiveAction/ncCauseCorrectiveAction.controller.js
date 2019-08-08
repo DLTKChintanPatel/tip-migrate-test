@@ -876,7 +876,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     changeState () {
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
-            super.navigateToPage( 'ncdiscrepancy' );
+            let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 75) : false;
+            super.navigateToPage( 'ncdiscrepancy', {autoDisplayPopup75 : isAutoDisplayPopup75} );
+            // super.navigateToPage( 'ncdiscrepancy' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
                 // this.$state.go('app.nonconformance.ncidentification');
