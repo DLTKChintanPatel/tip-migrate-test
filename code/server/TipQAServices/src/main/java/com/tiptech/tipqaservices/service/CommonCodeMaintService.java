@@ -1,4 +1,4 @@
-// LINT_TAG B7D8421446C3E0FCA591EBFD75980B320DD6FBE06BBC43A201630D097568B943
+// LINT_TAG 6EF8F287CFAAB9AE724323134CE6751D68D09B79723409522E034E0F3A5556C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3381,7 +3381,10 @@ public class CommonCodeMaintService {
            
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>(1);
+        businessUnits.add(req.getBusinessUnit());
+        
         if(req.getGtsn() != null){
             GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtsn());
             response.setGtCalRecord(gtCalRecord);
