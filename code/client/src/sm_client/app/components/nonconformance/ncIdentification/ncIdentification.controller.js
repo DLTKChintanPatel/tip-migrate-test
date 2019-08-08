@@ -1,4 +1,4 @@
-// LINT_TAG FB83FFEA113C850CFB4712D1F72E48AC868D03C553549760F722DC3224F8402E
+// LINT_TAG E3D5BCB4B40151B5D126186CB63C9512A2DCA011079324A5FB475A38C4769693
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -3930,7 +3930,7 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && (this.ncRecord.ncsn == null || this.domain.isNcUpdating) && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && ((this.ncRecord.ncsn != null || this.ncRecord.ncsn != undefined) || this.domain.isNcUpdating || this.domain.isNcCreating) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
