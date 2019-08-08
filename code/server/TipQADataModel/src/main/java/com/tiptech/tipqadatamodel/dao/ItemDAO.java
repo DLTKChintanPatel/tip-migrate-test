@@ -1,4 +1,4 @@
-// LINT_TAG 9507D1021A5B969BAC60010F4E2B112FBB64E4616C03F207764B47B835FB52B6
+// LINT_TAG C92069D5AE3A4280176287B7A45F797A3DC7DE49578717BA248DBF35E84B937D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -3058,5 +3059,39 @@ public class ItemDAO extends BaseDAO {
         }
 
         return snBomLower;
+    }
+    
+    @Transactional
+    public Popup75InfoObjDTO getPartNumberInfo(String partNum, List<String> businessUnits, Popup75InfoObjDTO response) {
+        StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT IM.PART_NUMBER,\n" +
+                        "  IM.PART_DESC,\n" +
+                        "  IM.PART_CRITICALITY_CODE,\n" +
+                        "  PC.PART_CRITICALITY_DESC\n" +
+                        " FROM G_ITEM_MASTER IM\n" +
+                        " LEFT JOIN G_PART_CRITICALITY PC\n" +
+                        " ON IM.PART_CRITICALITY_CODE = PC.PART_CRITICALITY_CODE\n" +
+                        " AND IM.BUSINESS_UNIT        = PC.BUSINESS_UNIT\n" +
+                        " WHERE IM.PART_NUMBER        = :partNum \n" +
+                        " AND IM.R_STATUS        = 'A' \n" +
+                        " AND IM.BUSINESS_UNIT          IN ( :businessUnits ) ");
+            
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        //Add parameters in:
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("partNum", partNum);
+        
+        //Execute query and get response:
+        Object[] queryResponseList = (Object[])query.uniqueResult();
+        if(!isNull(queryResponseList)){
+            response.setAssemblyPartNum((String)queryResponseList[0]);
+            response.setAssemblyPartDesc((String)queryResponseList[1]);
+            response.setPartCriticalityCode((String)queryResponseList[2]);
+            response.setPartCriticalityDesc((String)queryResponseList[3]);
+        }
+        return response;
     }
 }

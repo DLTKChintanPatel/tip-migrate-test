@@ -1,4 +1,4 @@
-// LINT_TAG B8C1DB5F1A25909C2009BDA9F3FF1544031970C517FE713F366E3BCB4DFA51EC
+// LINT_TAG 2B04D6B29D189707936FB105CA3DCFA74B35E49F049BBF5CC40110D6A1B91A59
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -106,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
@@ -390,6 +392,9 @@ public class NonconformanceService {
         
     @Autowired
     private WorkCenterDAO workCenterDAO;
+    
+    @Autowired
+    private NcTracePopupDAO ncTracePopupDAO;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -3407,6 +3412,10 @@ public class NonconformanceService {
         AcIdsBum acIdsBumObj = businessUnitDAO.getAcIdsBum(req.getLoginId(), req.getBusinessUnit());
 
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
+        if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
+            return response;
+        }
+        
         NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
@@ -3479,6 +3488,18 @@ public class NonconformanceService {
             response.setNcRecord(nonconformRes);
         }
         return response;
+    }
+    
+    private boolean isPopup75valid(Nonconform ncRecord, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj){
+        boolean isValid = true;
+        if(ncTypeHistObj.getTypePrePopup() == 75 && "T".equals(ncTypeHistObj.getFrcCmpltPrePop())){
+            List<NcTracePopupDetailInfoDTO> popUp75PnList = ncTracePopupDAO.getNcTracePopupDetailInfo(ncRecord.getBusinessUnit(), ncRecord.getNcsn());
+            if(isNull(popUp75PnList) || popUp75PnList.isEmpty()){
+                isValid = false;
+                response.setMessage("THE_PRE_DISPOSITION_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_PAST_WPD");
+            }
+        }
+        return isValid;
     }
 
     public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType) throws Exception {
