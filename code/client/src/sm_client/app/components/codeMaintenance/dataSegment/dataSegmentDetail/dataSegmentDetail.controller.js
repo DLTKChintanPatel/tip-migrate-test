@@ -275,7 +275,7 @@ class DataSegmentDetailController extends DataSegmentController {
 
     dataModified() {
         this.domain.saveDataDisable = false;
-        this.segmentRecord.dataCaptureLevel = this.selectedElementType.id == 'customDataCalculatoin' ? 'O' : this.segmentRecord.dataCaptureLevel;
+        this.segmentRecord.dataCaptureLevel = (this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
     }
 
     cancelChanges() {
@@ -696,8 +696,14 @@ class DataSegmentDetailController extends DataSegmentController {
 
         function validateGridData(self) {
             var firstRow = self.timeLapseEventListData.find(r => r.id == 0);
+            if(!firstRow){
+                self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
+                angular.element('#warningModal').modal('show');
+                return false;
+            }
+
             var element = self.timeLapseRowLookUp.find(r => r.guiElementsPk == firstRow.elementsPk);
-            if (!firstRow || element.elementType != 'datetime') {
+            if (element.elementType != 'datetime') {
                 self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
                 angular.element('#warningModal').modal('show');
                 return false;
@@ -905,11 +911,13 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.OnRowRemoved = (e) => {
             this.domain.saveDataDisable = false;
         };
+        var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             // hiding the command column in row mode
             e.component.columnOption("command:edit", "visible", false);
             this.selectTimeLapseGridDefaultIndex(e.component);
+            onContentReadySuper(e);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -993,11 +1001,20 @@ class DataSegmentDetailController extends DataSegmentController {
                 "elementId":          null
             };
 
-            newRow.id = self.isFirstTimeLapseRow ? 0 : self.nextTimeLapseId++;
-            self.timeLapseEventListData.push(newRow);
+            
+            if(self.isFirstTimeLapseRow){
+                newRow.id = 0;
+                self.timeLapseEventListData.unshift(newRow);
+                self.selectedTimeLapseIndex = 0;
+            }
+            else{
+                newRow.id = self.nextTimeLapseId++;
+                self.timeLapseEventListData.push(newRow);
+                self.selectedTimeLapseIndex = self.timeLapseEventListData.length - 1;
+            }
+
             self.domain.saveDataDisable = false;
             self.isTimeLapseRowInsertEditing  = true;
-            self.selectedTimeLapseIndex = self.timeLapseEventListData.length - 1;
             self.isTimeLapseNewRow = true;
             self.isFirstTimeLapseRow = false;
         }
