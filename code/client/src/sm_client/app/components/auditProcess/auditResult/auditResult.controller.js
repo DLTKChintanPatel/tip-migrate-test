@@ -1,4 +1,4 @@
-// LINT_TAG 482BAF124808E5E0167FE0211452C1D35DFFC78587E780F3A6079BB8CBEFC295
+// LINT_TAG 8B5980176E7BE5E57CBB5673DE951DADC74958B02A042A5A614A2D6D41A27A98
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -28,7 +28,13 @@ class AuditResultController extends AuditProcessController {
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
         this.params = this.domain.getAuditIdentificationParams();
-        this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
+
+        if (!this.domain.isAuditReadOnly) {
+            this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
+        } else if (this.params) {
+            this.params.isAuditViewOnly = true;
+        }
+
         this.state = $state;
         this.stateParams = $stateParams;
         this.defaultContacts = [];
