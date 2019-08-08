@@ -1,4 +1,4 @@
-// LINT_TAG 177B168E15A4CF37890B7FE75D02749193EE40B5E71344D2940CE6105EF3632C
+// LINT_TAG 8F727C0DC4E88993BEAB585D5A8FF94DD007586A6B5C106F3B60B1D670EFC66B
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -82,7 +82,7 @@ public class OperationCodeService {
     @Autowired
     private GRouteCodeDAO gRouteCodeDAO;
     
-    public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit){
+    public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         
         GOperation operation = operationDAO.getOperation(operationCode, businessUnits);

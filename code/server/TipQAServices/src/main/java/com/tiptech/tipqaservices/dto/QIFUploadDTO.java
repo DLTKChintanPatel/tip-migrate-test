@@ -1,4 +1,4 @@
-// LINT_TAG 823553CC244515A2B0A7E26A64D8D98DEE31D3611ACA8561FAA41E05917A43B4
+// LINT_TAG 9D778526CCD5D8E82F2641E9D3CAD69464BBFE8F448866702775A390733A747A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class QIFUploadDTO extends BaseDTO {
     private String loginId;
     private String xmlString;
     private SaveInspectionRowRequestDTO  inspectionData;
+    private Long risn;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -50,6 +51,12 @@ public class QIFUploadDTO extends BaseDTO {
     public void setInspectionData(SaveInspectionRowRequestDTO inspectionData) {
         this.inspectionData = inspectionData;
     }
-    
-    
+
+    public Long getRisn() {
+        return risn;
+    }
+
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
 }

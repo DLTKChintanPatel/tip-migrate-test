@@ -1,4 +1,4 @@
-// LINT_TAG 3980ACFD2C8BFA7E8A3B58B77486AD9FDD308A69A47FA18AE704460633C737B0
+// LINT_TAG 629162D4A81F3041B976A343C14E9F3A6E4827552606B65737EB52670A69D100
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,10 +7,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentStatusDAO;
+import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 //import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
 //import com.tiptech.tipqadatamodel.domain.AgentConfig;
@@ -19,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -79,6 +82,9 @@ public class InterfaceService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private EmailDAO emailDAO;
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
         return interfaceDAO.getInterfaceProfile(profileName, businessUnit);
@@ -188,6 +194,20 @@ public class InterfaceService {
         List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentsInfo(businessUnit, serviceType);
         response.setAgentInfoList(agentsInfo);
         
+        return response;
+    }
+            
+    public AgentInfoListResponseDTO getAgentDetail(String businessUnit, String agentType, String interfaceType) throws SQLException, IOException {
+        AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
+        List<AgentInfoDTO> agentsInfo = interfaceDAO.getAgentDetail(businessUnit, agentType, interfaceType);
+        response.setAgentInfoList(agentsInfo);
+        return response;
+    }
+    
+    public EmailMsgResponseDTO getEmailMsg(String businessUnit) throws SQLException, IOException {
+        EmailMsgResponseDTO response = new EmailMsgResponseDTO();
+        List<GEmailMsg> gEmailMsgs = emailDAO.getEmailMsg(businessUnit);
+        response.setgEmailMsg(gEmailMsgs);
         return response;
     }
     

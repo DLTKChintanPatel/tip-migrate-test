@@ -1,4 +1,4 @@
-// LINT_TAG F5DADC4B1167641596E913B9FB3ED35F2368326CA7D491B70B79C0DBF5AA1F68
+// LINT_TAG 4DE9A200EA9F72C8895108707B8CCA1DFD61E15127A7E6314BBCFBCEDB0B728A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,7 +211,7 @@ public class NonconformanceController {
         NonconformanceDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = nonconformanceService.updateNonconformance(aRequest);
+                response = nonconformanceService.updateNonconformance(aRequest, null);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -275,7 +275,7 @@ public class NonconformanceController {
         }
         try {
             if (aRequest != null && aRequest.validate()) {
-                response = nonconformanceService.updateNonconformance(aRequest);
+                response = nonconformanceService.updateNonconformance(aRequest, null);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

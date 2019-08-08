@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated July 25, 2019 3:00:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GNotificationTemplate" optimistic-lock="version" table="G_NOTIFICATION_TEMPLATE">
+        <id name="gNotificationTemplatePk" type="long">
+            <column name="G_NOTIFICATION_TEMPLATE_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_NOTIFICATION_TEMPLATE_SEQ</param>
+            </generator>
+        </id>
+        <property name="description" type="string">
+            <column name="DESCRIPTION" length="100" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="moduleType" type="string">
+            <column name="MODULE_TYPE" length="20" not-null="true"/>
+        </property>
+        <property name="subject" type="string">
+            <column name="SUBJECT" length="255"/>
+        </property>
+        <property name="fromEmail" type="string">
+            <column name="FROM_EMAIL" length="100" not-null="true"/>
+        </property>
+        <property name="revisedBy" type="string">
+            <column name="REVISED_BY" length="20"/>
+        </property>
+        <property name="content" type="clob">
+            <column name="CONTENT"/>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column name="DATE_REVISED"/>
+        </property>
+
+    </class>
+</hibernate-mapping>
+

@@ -1,4 +1,4 @@
-// LINT_TAG B95F2C40220797704D31213CE3A97635AC5E1D5AD883F5B94BF0312285884AB2
+// LINT_TAG 4EA83E3365861E533D872CE513B94795B0C33250B62ADC21750F755FDA42C852
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1883,6 +1883,9 @@ public class ShopFloorService {
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         Integer dcnt = 0;
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        int maxCnt = (int) gSetup.getMaxRecordCount();
 
         String customer = userInfo.getRestrictCustomer();
         String bu = userInfo.getBusinessUnit();
@@ -2045,8 +2048,12 @@ public class ShopFloorService {
             criteria.add(" GWOOS.WORK_ORDER IS NULL ");
         }
 
-        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates );
-
+        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
+        if(temp != null && maxCnt > 0 && temp.size() > maxCnt) {
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            temp.remove(maxCnt);
+        }
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
 
         for ( SFEWorkOrderDTO rec : temp ) {

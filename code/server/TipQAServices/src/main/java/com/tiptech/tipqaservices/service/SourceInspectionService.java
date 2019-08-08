@@ -1,4 +1,4 @@
-// LINT_TAG BAC9770759D4A7812C46083D3A1CCCCB5DFA082333C0DA6A2A70174B3FEE8B32
+// LINT_TAG 673C0B2017FC50CC74714390B65E9D8606AA2C19A575616B43901BC512284693
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -391,7 +391,7 @@ public class SourceInspectionService {
             emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW",
                     siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
                     null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-                    null, null, false, false, "", "", "");
+                    null, null, false, false, "", "", "", null, null, null);
         }else{
             String errorMessage = "";
             if(!siConfig.getDfltContact1().equals("")){
@@ -1927,7 +1927,7 @@ public class SourceInspectionService {
         emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
             siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
             null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-            null, null, false, false, "", "", "");
+            null, null, false, false, "", "", "", null, null, null);
         
         riRecordDAO.UpdateSIRecord(siRecord);
         response.setSiRecords(siRecord);

@@ -1,4 +1,4 @@
-// LINT_TAG 24841D94C3D7EB7C1BE7CAFD2445CBBB8AC5A7B1A5D3827D2AD1AB48DDF37129
+// LINT_TAG 2C5B26589D19910945DF40F21FA71D0F09F68410090823625AFB9EF7A3A631E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class AgentsInfoRequestDTO extends BaseDTO {
     private String serviceType;    //e.g. "ORACLE" for interface or "CRONS" for crons
     private String processType;  //e.g. ORACLETOQA or CRONS
     private String agentType;      //e.g. ItemMaster or SRMNTHRSLT
+    private String interfaceType;
     private Boolean agentActive;
     private String adminLoginId;
     private String scheduleType;
@@ -74,6 +75,14 @@ public class AgentsInfoRequestDTO extends BaseDTO {
 
     public void setAgentType(String agentType) {
         this.agentType = agentType;
+    }
+
+    public String getInterfaceType() {
+        return interfaceType;
+    }
+
+    public void setInterfaceType(String interfaceType) {
+        this.interfaceType = interfaceType;
     }
 
     public Boolean getAgentActive() {

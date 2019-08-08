@@ -1,4 +1,4 @@
-// LINT_TAG CF431B27B10D87C3981272B78E59C8E5869A4EA3D36B62697E1633E81A8217D4
+// LINT_TAG 6C33D3E5D6AB3DE3A908163B4179D0EE0A48F357D4C56AD9F78E6B4372C73348
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -172,22 +172,22 @@ public class WorkOrderDAO extends BaseDAO {
 
         return response;
     }
-
+    
     public void saveGWorkOrders(GWorkOrders gWorkOrders) throws Exception {
-        Transaction tx = null;
+//        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
 
             session.saveOrUpdate(gWorkOrders);
-            tx.commit();
+//            tx.commit();
             session.close();
 
         } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
+//            if (tx != null) {
+//                tx.rollback();
+//            }
             session.close();
             throw e;
         }

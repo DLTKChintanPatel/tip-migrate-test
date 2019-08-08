@@ -1,4 +1,4 @@
-// LINT_TAG 599D983D6DCD5EB0194176C731B19822605AC801208937FEEB34A3BF1B7D27B
+// LINT_TAG 7DC6DEA01498FB1D950D9EA6211947E0B1C5A57574FADE34B9AC8697A4D87A86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -217,7 +217,7 @@ public class NcTypeService {
                     return response;
                 }
 
-                boolean realtionExist = isApprovalGroupExist(request.getTypeCode(),element.getBusinessUnit(), element.getDisposition(), element.getApprovalGroup(), element.getLocateCode(), response);
+                boolean realtionExist = element.getIsNew().equals("T") && isApprovalGroupExist(request.getTypeCode(),element.getBusinessUnit(), element.getDisposition(), element.getApprovalGroup(), element.getLocateCode(), response);
                 if(realtionExist){
                     return response;
                 }
@@ -249,7 +249,7 @@ public class NcTypeService {
     
     private boolean isApprovalGroupExist(String ncType, String businessUnit, String disposition, String approvalGroup, String locateCode, BaseDTO response){
         boolean isRelationExist = false;
-        NcApprovals result = ncTypeDAO.getNcApprovalsByTypeDispositionAndApprovalGrp(ncType, businessUnit,  disposition,  approvalGroup, locateCode);
+        NcApprovals result = ncTypeDAO.getNcApprovalsByTypeDispositionAndApprovalGrp(ncType, businessUnit,  disposition, locateCode, approvalGroup);
         if(result != null){
             isRelationExist = true;
             response.setMessage("RELATION_EXIST");

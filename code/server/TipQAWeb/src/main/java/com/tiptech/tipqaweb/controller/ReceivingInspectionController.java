@@ -1,4 +1,4 @@
-// LINT_TAG C15EB6A3F222E70DDC7B700BF9BF44F445BFA44D190485A9E9465D4BFF73D5AC
+// LINT_TAG 4D25D28D22CADC77CB0174A9EA772B9923578F7BFD0BE74F1E13115A7D299040
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -87,6 +87,7 @@ import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -985,6 +986,19 @@ public class ReceivingInspectionController {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ri/uploadRiCriteriaResults", method = RequestMethod.PUT)
+    public RICriteriaListResponseDTO uploadRiCriteriaResults (@RequestBody QIFUploadDTO request){
+        RICriteriaListResponseDTO response = null;
+        try {
+            response = receivingInspectionService.uploadRiCriteriaResults(request);            
+        } catch (Throwable th) {
+            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+            response = new RICriteriaListResponseDTO();
+            response.setMessage(th.getMessage());
         }
         return response;
     }

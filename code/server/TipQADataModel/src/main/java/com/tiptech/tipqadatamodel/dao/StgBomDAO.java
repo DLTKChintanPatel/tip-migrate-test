@@ -1,4 +1,4 @@
-// LINT_TAG 6C8CCF3A7236E236594E5CC083D7ED34BF31C6E508818EBB28D6820D7C6EEBAD
+// LINT_TAG 8CD50130B4A573DA0101D6D3CCF4FCFF00399D38048DC153D0AFF8F61669DA60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,24 +54,28 @@ public class StgBomDAO {
     
     public List<StgBomUpper> getBomUppers(String businessUnit){
 
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgBomUpper.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgBomUpper> response = (List<StgBomUpper>) cr.list();
-        session.close();
+//        session.close();
         return response;
     }
 
     public Boolean saveBomUpper(StgBomUpper bomUpper, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
+//        Transaction tx = null;
 
-        Session session = sessionFactory.openSession();
+        Session session = null;
         try {
+            session = sessionFactory.getCurrentSession();
             validateBomUpper(bomUpper, logId, agentInfo, logs);
             if (bomUpper.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+//                tx = session.beginTransaction();
+//                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(bomUpper);
@@ -81,15 +85,20 @@ public class StgBomDAO {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomUpper: " + bomUpper.getUlPartNumber(), logs);
 
+//                tx.commit();
             }
             response = true;
         } catch (Exception e) {
             bomUpper.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved bomUpper: " + bomUpper.getUlPartNumber() + "; Exception: " + e.getMessage(), logs);
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
             throw e;
         } finally {
-            session.close();
+//            session.close();
         }
 
         return response;

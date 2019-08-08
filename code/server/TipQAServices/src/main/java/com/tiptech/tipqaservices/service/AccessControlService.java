@@ -1,4 +1,4 @@
-// LINT_TAG 2AFEB6D867222E8373EAAC8AFF2A891F1DD288D1A997183900D00A9EBDF14C03
+// LINT_TAG 34094B84BE5216624C7895E35CE1329780180D6CE8DC0FB9D50BA8FE2CF9D859
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -871,7 +871,7 @@ public class AccessControlService {
                              userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                              null, amRecord.getAmsn(), 0, null,  null,
                              null, null,  false,
-                             false,"", "", "");
+                             false,"", "", "", null, null, "REASSIGN");
         }
     }
     
@@ -920,7 +920,7 @@ public class AccessControlService {
                   userInfo.getLoginId(), dmRecord.getBusinessUnit(), null, null,
                   null, dmRecord.getNcsn(), 0, null,  null,
                   null, null,  false,
-                  false,"", "", "");
+                  false,"", "", "", null, null, "REASSIGN");
         }
  
     }
@@ -991,7 +991,7 @@ public class AccessControlService {
                         whoModified, businessUnit, null, null,
                         null, correctObj.getCasn(), 0, null, correctObj.getCaDateReq(),
                         correctObj.getCaExtension(), correctObj.getCaActionBy(), false,
-                        false, "", "", "");
+                        false, "", "", "", correctObj.getCaSummary(), null, "REASSIGN");
             }
         }
     }
@@ -1022,7 +1022,7 @@ public class AccessControlService {
             }
             emailService.createEmailRecord(session, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
                                 userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
-                                0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "");
+                                0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), null, "REASSIGN");
         }
  
     }

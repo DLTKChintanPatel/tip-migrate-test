@@ -1,4 +1,4 @@
-// LINT_TAG 90372F76E3546BB810AF29A8420F05CAB336DDF17347E432EC5D2AFACB377B30
+// LINT_TAG 3FA0F97B5382F4B2DCF043239D7CCA3353BCEE3E1CD6A5A524B9A279101363A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -373,6 +373,7 @@ public class ShopFloorController {
             logger.error(e.getMessage(), e);
             response = new SFEInstructionDataResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
         return response;
@@ -389,6 +390,7 @@ public class ShopFloorController {
             logger.error(e.getMessage(), e);
             response = new SFEWorkOrderListResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
         return response;

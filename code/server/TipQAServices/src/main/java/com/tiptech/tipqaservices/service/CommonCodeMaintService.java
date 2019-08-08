@@ -1,4 +1,4 @@
-// LINT_TAG CD8231D122508AA34C15722F4AFE773E8D0FDB9C98457EFE2C0E56E9B806AA47
+// LINT_TAG B7D8421446C3E0FCA591EBFD75980B320DD6FBE06BBC43A201630D097568B943
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3441,12 +3441,32 @@ public class CommonCodeMaintService {
         return response;
     }
     
-    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws SQLException, Exception{
+    public List<gtToolCriteriaDTO> transformToolCriteriaResults(List<String> businessUnits, Long gtsn, boolean isGetToolData) throws Exception{
+        if ( isNull(gtsn) ) {
+            return new ArrayList<gtToolCriteriaDTO>();
+        }
         List<gtToolCriteriaDTO> critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         if(isGetToolData && !isNull(gtsn) && (isNull(critList) || critList.isEmpty())){
             gageAndToolService.addMeasurmentRowsCauseItDoesnotExist(gtsn, businessUnits);
             critList = gtToolCriteriaDAO.getGtToolCriteriaList(businessUnits, gtsn);
         }
+        // check each to make sure it has num result
+        for(int i = critList.size() - 1; i >= 0; i--) {
+            gtToolCriteriaDTO cur = critList.get(i);
+            if ( cur.getNumResultSn() == 0 ) {
+                // build num result for this one
+                List<gtToolCriteriaDTO> tres = gageAndToolService.addMeasurementRows(cur, businessUnits);
+                if (tres.size() == 1) {
+                    critList.set(i, tres.get(0));
+                } else if (tres.size() > 1) {
+                    critList.set(i, tres.get(0));
+                    for(int j = 1; j < tres.size(); j++) {
+                        critList.add(i+j, tres.get(j));
+                    }
+                }
+            }
+        }
+        
         for(gtToolCriteriaDTO crit : critList){
             
             //get Common or Specific Criteria
@@ -4493,7 +4513,7 @@ public class CommonCodeMaintService {
             } else {
                 request.getCriteriaStatus().setRevision(operationStatus.getRevision() + 1L);
                 GOperationStatusHist statusHist = new GOperationStatusHist();
-                PropertyHelper.copyProperties(operationStatus, statusHist);
+                PropertyHelper.copyProperties(request.getCriteriaStatus(), statusHist);
                 gOperationStatusDAO.saveOrUpdate(statusHist);
             }
             gOperationStatusDAO.saveOrUpdate(request.getCriteriaStatus());
@@ -4820,9 +4840,7 @@ public class CommonCodeMaintService {
 
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
-//        List<String> businessUnitList = new ArrayList<>();
-//        businessUnitList.add(request.getBusinessUnit());
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<GAqlSampleDTO> aqlSampleList = new ArrayList<>();
         List<GAqlSample> aqlList = gAqlSampleDAO.getAQLListByPlanCodeWithAQL(businessUnitList, request.getPlanCode());
         for(GAqlSample temp : aqlList) {

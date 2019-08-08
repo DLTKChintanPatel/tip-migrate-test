@@ -1,4 +1,4 @@
-// LINT_TAG 3488DD4BCDF1149C4F5FB536F9CD297F43E8F54D23406CA594442CDA3D29BD68
+// LINT_TAG 6130B7A114C218A156D9F3DBAC518FEA41B3DC4B5D34B87EAE7A896F68FC9B55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,9 +43,11 @@ import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.DmSubscriptionRelation;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.domain.DmTypeExt;
 import com.tiptech.tipqadatamodel.domain.DmTypePageHeaderRequestDTO;
 import com.tiptech.tipqadatamodel.domain.DmTypeToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmTypeToCatRel;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
@@ -575,17 +577,39 @@ public class DMDocumentService {
                 return dmType1;
             }
             else{
+                Set<String> excludeSet = PropertyHelper.getNullPropertyNamesSet(req);
+                String[] propertiesToIgnore = new String[excludeSet.size()];
+                propertiesToIgnore = excludeSet.toArray(propertiesToIgnore);
             if (req.getDmTypePk() == 0) {
                 DmType dmType4= new DmType();
-                PropertyHelper.copyProperties(req, dmType4);
+                DmTypeExt dmTypeExt4 = new DmTypeExt();
+                PropertyHelper.copyProperties(req, dmType4, propertiesToIgnore);
+                PropertyHelper.copyProperties(req, dmTypeExt4, propertiesToIgnore);
+                PropertyHelper.copyProperties(req.getDmTypeExt(), dmTypeExt4, PropertyHelper.getNullPropertyNames(req.getDmTypeExt()));
                 dmType4.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), new Long(0)));
                 dmType4.setRevisedBy(userInfo.getLoginId());
                 dmType4.setRevisionDate(dateUtils.getCurrentDBDate());
+                dmType4.setDmTypeExt(dmTypeExt4);
+                dmTypeExt4.setDmType(dmType4);
                DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType4);
                dmType1.setDmType(dmType3);
+               dmType1.getDmType().setDmTypeExt(dmTypeExt4);
             } else {
-                 DmType dmType2 = new DmType();
-                 PropertyHelper.copyProperties(req, dmType2);
+                DmType dmType2 = new DmType();
+                DmTypeExt dmTypeExt2 = new DmTypeExt();
+
+                if(req.getDmTypeExt().getUseEmailForDm() == null) {
+                    GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+                    req.getDmTypeExt().setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
+                }
+
+                PropertyHelper.copyProperties(req, dmType2, propertiesToIgnore);
+                PropertyHelper.copyProperties(req, dmTypeExt2, propertiesToIgnore);
+                PropertyHelper.copyProperties(req.getDmTypeExt(), dmTypeExt2, PropertyHelper.getNullPropertyNames(req.getDmTypeExt()));
+
+                dmType2.setDmTypeExt(dmTypeExt2);
+                dmTypeExt2.setDmType(dmType2);
+
                  if(isNullorEmpty(req.getUseHistory())){
                     dmType2.setRevision(dmType.getRevision()+1); 
                  }
@@ -597,12 +621,14 @@ public class DMDocumentService {
                 dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType != null ? dmType.getCommentsMtsn() : 0));
                 DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
                dmType1.setDmType(dmType3);
+               dmType1.getDmType().setDmTypeExt(dmTypeExt2);
             }
              success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             response.setMessage(success);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
         }
+        dmType1.getDmType().getDmTypeExt().setDmType(null);
         return dmType1;
     }
 
@@ -660,10 +686,23 @@ public class DMDocumentService {
         List<DmType> finalResult = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
+
         List<DmType> result = dmTypeDAO.getDmTypeDocumentList(buList, req.getDmTypeCode(), req.getTypeDesc());
         if (result.size() > 0) {
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
             for (DmType dmType : result) {
                 dmType.setCommentsStringMtsn(gTaskPlanTemplateService.getConvertedTextOfMemo("DM", dmType.getBusinessUnit(), dmType.getCommentsMtsn(), null));
+
+                if (dmType.getDmTypeExt() == null ) {
+                    DmTypeExt dmTypeExt = new DmTypeExt();
+                    dmType.setDmTypeExt(dmTypeExt);
+                }
+
+                if (dmType.getDmTypeExt().getUseEmailForDm() == null) {
+                    dmType.getDmTypeExt().setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
+                }
+
+                dmType.getDmTypeExt().setDmType(null);
                 finalResult.add(dmType);
             }
             response.setDmTypeList(finalResult);
@@ -1317,7 +1356,7 @@ public class DMDocumentService {
                     emailService.createEmailRecord(null,dmsn, "DM", dmDocument.getWhoResp(), dmDocument.getDmStatus(),
                               userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
                               null, dmDocument.getDmsn(), 0, null,  null,
-                              null, null,  false, false, "", "", "");
+                              null, null,  false, false, "", "", "", null, null, null);
 
                     response.setDmApprGroup(approvalResponse);
                 }
@@ -1684,7 +1723,7 @@ public class DMDocumentService {
                                   userInfo.getLoginId(), dmDocument.getBusinessUnit(), req.getComments(), ccUser,
                                   null, returnDmObject.getDmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", ""); 
+                                  false,"", "", "", null, null, null); 
 
         //modify aging service
         agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),

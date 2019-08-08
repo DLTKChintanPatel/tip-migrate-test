@@ -710,6 +710,8 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialNum.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgPoDistributions.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiPoDistributions.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeExtHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AcExportClassification.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GLoggedInUsers.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/MaterialExpirSupOverride.hbm.xml"/>
@@ -717,5 +719,10 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiNumCustDataCalcHist.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/OperationTimeLapseData.hbm.xml"/>
 	<mapping resource="com/tiptech/tipqadatamodel/domain/SnCustDataCalcHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgDepartment.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GNotificationTemplate.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ChTypeExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/DmTypeExt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/DmTypeExtHist.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

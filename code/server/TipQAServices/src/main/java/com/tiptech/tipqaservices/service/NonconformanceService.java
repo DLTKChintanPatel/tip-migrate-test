@@ -1,4 +1,4 @@
-// LINT_TAG B37D3586BDF24539CC9C814C3CD75017429F0859ACD5C536B308C4FE28F2A085
+// LINT_TAG A098B83047C97338AD7C3C8C7FDF1D873CC09CE37B9F50BB5FB9AD5B01CA6867
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -881,7 +881,7 @@ public class NonconformanceService {
                             nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
                             null, userInfo.getLoginId(), nonconformance.getBusinessUnit());
 
-        createNcEmail(nonconformance, null);
+        createNcEmail(nonconformance, null, null, null);
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
 //        aRequest.setNcnumber(nonconformance.getNcnumber());
@@ -927,7 +927,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public NonconformanceDTO updateNonconformance(NonconformanceDTO aRequest) throws Exception {
+    public NonconformanceDTO updateNonconformance(NonconformanceDTO aRequest, String subscriptionNotificationType) throws Exception {
         if (aRequest.getNcsn() == 0) {
             return createNonconformance(aRequest);
         }
@@ -942,7 +942,7 @@ public class NonconformanceService {
         Nonconform updates = constructNonconformRecordFromDTO(aRequest);
         updates.setWhoModified(aRequest.getLoginId());  //mob 4/2/16 #32258
 
-        long revision = updateNonconformance(updates, PropertyHelper.getAllPropertyNames(aRequest));
+        long revision = updateNonconformance(updates, subscriptionNotificationType, PropertyHelper.getAllPropertyNames(aRequest));
 
         if (revision > -1) {
             aRequest.setRevision(revision);
@@ -977,7 +977,7 @@ public class NonconformanceService {
         return nonconformanceDAO.updateNcKeyData(req.getUpdates(), businessUnitList, userInfo.getLoginId());
     }
 
-    private long updateNonconformance(Nonconform updates, String... updateProperties) throws Exception {
+    private long updateNonconformance(Nonconform updates, String subscriptionNotificationType, String... updateProperties) throws Exception {
         long revision = -1;
 
         Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
@@ -1008,7 +1008,7 @@ public class NonconformanceService {
             }
 
             if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-                createNcEmail(fetched, null);
+                createNcEmail(fetched, null, previousStatus, subscriptionNotificationType);
             }
         }
 
@@ -1030,13 +1030,21 @@ public class NonconformanceService {
                         result = result.getNext();
                     }
                 } else if(currentStatus == result.SPR) {
-                    result = currentStatus.WCA;
                     result = result.getNext();
-
+                    if(result == result.WCA){
+                        result = result.getNext();
+                    }
                 }else if(currentStatus == result.WCA){
-                       result = currentStatus.WA;
                        result = result.getNext();
-
+                    if(result == result.WPD) {
+                        result = result.getNext();
+                    }
+                    if(result == result.WD) {
+                        result = result.getNext();
+                    }
+                    if(result == result.WA) {
+                        result = result.getNext();
+                    }
                 }else if(currentStatus == result.WA){
                     result = currentStatus.SPR;
                     result = result.getNext();
@@ -1154,7 +1162,7 @@ public class NonconformanceService {
             }
         } while (!tempStatus.equals(finalStatus));
 
-        if (updateNonconformance(nonconformance, PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
+        if (updateNonconformance(nonconformance, "PROCESS", PropertyHelper.getAllPropertyNames(aRequest)) > -1) {
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformance);   //JPC 12/27/15
             }
@@ -1252,7 +1260,7 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
-    private void createNcEmail(Nonconform aNonconformance, String agingMemo) throws Exception{
+    private void createNcEmail(Nonconform aNonconformance, String agingMemo, String previousStatus, String subscriptionNotificationType) throws Exception{
         String customEmailValue = "";
 
         if (!isNullorEmpty(aNonconformance.getNcPn())) {
@@ -1281,7 +1289,7 @@ public class NonconformanceService {
 
         emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(),
                                         userInfo.getLoginId(), aNonconformance.getBusinessUnit(), agingMemo, null, customEmailValue, aNonconformance.getNcsn(),
-                                        0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "", "", "");
+                                        0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "", "", "", aNonconformance.getNcSummary(), previousStatus, subscriptionNotificationType);
 
     }
     
@@ -1988,6 +1996,15 @@ public class NonconformanceService {
         NcTypeListResponseDTO response = new NcTypeListResponseDTO();
         List<String> buList = new ArrayList<>();
         buList.add(request.getBusinessUnit());
+        List<NcTypeExtDTO> ncTypeList = ncTypeDAO.getNcTypeList(buList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(ncTypeList != null) {
+            for(NcTypeExtDTO ncType: ncTypeList) {
+                if(ncType.getUseEmailForNc() == null) {
+                    ncType.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+                }
+            }
+        }
         response.setNcTypeList(ncTypeDAO.getNcTypeList(buList));
         return response;
     }
@@ -2029,6 +2046,11 @@ public class NonconformanceService {
                 //request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
             }
             request.getNcType().setWhoModified(userInfo.getLoginId());
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getNcType().getBusinessUnit());
+            
+            if(request.getNcType().getUseEmailForNc() == null) {
+                request.getNcType().setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+            }
             NcTypeExtDTO savedNcType = ncTypeDAO.saveOrUpdateNcType(session, request.getNcType(), request.isNewNcType());
             response.setNcType(savedNcType);
         }
@@ -2561,7 +2583,7 @@ public class NonconformanceService {
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
-        createNcEmail(fetched, req.getComments());
+        createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE");
         NcTypeHist ncType = ncTypeDAO.getNcTypeHist(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
@@ -3449,7 +3471,7 @@ public class NonconformanceService {
         }
 
         if(isNullorEmpty(response.getMessage()) && doSave){
-            Nonconform nonconformRes = updateNc(nonconformObj , null, true);
+            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS");
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -3473,7 +3495,7 @@ public class NonconformanceService {
         return response;
     }
 
-    public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation) throws Exception {
+    public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType) throws Exception {
 
         Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
         updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
@@ -3512,7 +3534,7 @@ public class NonconformanceService {
         }
 
 //        if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-            createNcEmail(fetched, agingMemo);
+            createNcEmail(fetched, agingMemo, previousStatus, subscriptionNotificationType);
 //        }
         return fetched;
     }
@@ -4481,7 +4503,7 @@ public class NonconformanceService {
             reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, req.getNewNcWhoResp(), req.getReassignComntText());
         }
 
-        updateNc(ncRecord, req.getReassignComntText(), true);
+        updateNc(ncRecord, req.getReassignComntText(), true, "REASSIGN");
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         response.setNcRecord(nonconform);
         return response;
@@ -4569,12 +4591,11 @@ public class NonconformanceService {
 //                }
 //            }
         }
-
         emailService.createEmailRecord(session, nonconformance.getNcnumber(), "NC", nonconformance.getNcWhoResp(), nonconformance.getNcStatus(),
                                   userInfo.getLoginId(), businessUnit, reassignComment, null,
                                   null, nonconformance.getNcsn(), 0, nonconformance.getNcQtyNc(),  null,
                                   null, null,  false,
-                                  false,"", "", "");
+                                  false,"", "", "", nonconformance.getNcSummary(), null, "REASSIGN");
     }
 
     public boolean hastaskPlan(Nonconform nonconformance, NcTypeHist ncTypeHistObj){
@@ -4952,11 +4973,11 @@ public class NonconformanceService {
                 }  
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 //nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true);
+                this.updateNc(nonconform, "", true, "REASSIGN");
             }else if(!isNullorEmpty(req.getApprGroup())) {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true);
+                this.updateNc(nonconform, "", true, "REASSIGN");
             }
         }
         
@@ -5493,8 +5514,10 @@ public class NonconformanceService {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().subtract(deleteWoQty);
                 nonconform.setNcLotQty(newCount);
+                if(!isNull(nonconform.getNcQtyInsp())){
                 newCount = nonconform.getNcQtyInsp().subtract(deleteWoQty);
                 nonconform.setNcQtyInsp(newCount);
+                }
                 newCount = nonconform.getNcQtyNc().subtract(deleteWoQty);
                 nonconform.setNcQtyNc(newCount);
                 nonconformanceDAO.updateNonconformance(nonconform);
@@ -5519,8 +5542,10 @@ public class NonconformanceService {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
                 BigDecimal newCount = nonconform.getNcLotQty().add(addedWoQty);
                 nonconform.setNcLotQty(newCount);
+                if(!isNull(nonconform.getNcQtyInsp())){
                 newCount = nonconform.getNcQtyInsp().add(addedWoQty);
                 nonconform.setNcQtyInsp(newCount);
+                }
                 newCount = nonconform.getNcQtyNc().add(addedWoQty);
                 nonconform.setNcQtyNc(newCount);
                 nonconformanceDAO.updateNonconformance(nonconform);

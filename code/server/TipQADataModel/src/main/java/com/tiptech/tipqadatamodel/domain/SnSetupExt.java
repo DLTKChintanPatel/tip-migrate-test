@@ -1,5 +1,7 @@
-// LINT_TAG 5B4A0BD564641FA70C7DBA702D066E69BC5AE5AA45272E08A8E5FB2D701AE440
+// LINT_TAG 1EE72128ED22172F83753B234D9D7C2EB6583EF8A50D59EBFC0A1AED70A48B14
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  *
@@ -20,6 +22,7 @@ public class SnSetupExt {
     private String shelfLifeWipExpireValidate;
     private String enableLowerTraceConfEmail;
     // one-to-one
+    @JsonIgnore
     private SnSetup snSetup;
 
     public SnSetupExt() {

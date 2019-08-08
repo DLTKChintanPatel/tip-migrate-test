@@ -1,4 +1,4 @@
-// LINT_TAG 92381D02A3F18A35FE6B065036697A4749F91FECB0E4223DCFAFD7ABED440846
+// LINT_TAG 45CC2BEF298748D55D118E3226D2B93850651CC355882CEB31FA8EEC8C7724FB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -42,6 +42,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.logging.log4j.LogManager;
@@ -138,7 +139,11 @@ public class SerialService {
 
         // get Item Master for part to know how to proceed
         GItemMaster master = itemDAO.getItemMaster( partNumber, buList );
-
+        
+        if(isNull(master)) {
+            return response;
+        }
+        
         List<GItemMaster> temp;
         FindPartNumberRequestDTO dto;
         List<String> partList = new ArrayList<>();

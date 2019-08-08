@@ -1,4 +1,4 @@
-// LINT_TAG AFF9BB6F9EBBCBFC9A28732C1AF0A23786AC0D46E66C899FC8F42E98D8CB0191
+// LINT_TAG 4D22771BC9D40A4BA77CB7706CDED50BCA138CE008B022A9B1B25F147CFE9CCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,8 +144,10 @@ public class GetItemMasterQueryResponseObject {
     public void setModelLoginId(String modelLoginId) {
         this.modelLoginId = modelLoginId;
     }
-     
 
+    public GetItemMasterQueryResponseObject() {
+    }
+     
     public GetItemMasterQueryResponseObject(Object[] queryResult) {
 //        this.partDesc2 = (queryResult[3] != null) ? ((BigDecimal)queryResult[3]).longValue() : 0;
         this.partNumber = (String)queryResult[0];

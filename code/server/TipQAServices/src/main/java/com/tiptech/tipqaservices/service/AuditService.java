@@ -1,4 +1,4 @@
-// LINT_TAG F3B4230C2552FED11E963A6C81EA8C68BA8642FA3B6E3B8121B7E7F775346AE3
+// LINT_TAG C88BEC5DBB9261E7E24EEE4F13B35DFEDF862CD5A8C63F262570B5F5957C7089
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,6 +187,7 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -374,7 +375,7 @@ public class AuditService {
         }else{
             amTypeRecord  = auditDAO.getAmType(mainRecord.getAuditType(), mainRecord.getAuditTypeRev(), businessUnits);
         }
-        
+        response.setAmType(amTypeRecord);
         if (amTypeRecord != null) {
             response.setPartGroupTabVisible("T".equals(amTypeRecord.getShowTabPartGroup()));
             response.setCommCodeTabVisible("T".equals(amTypeRecord.getShowTabCommCode()));
@@ -451,6 +452,11 @@ public class AuditService {
                     req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return req;
                 }else{
+                    String[] excludedProperties = {"amRecordPk","whoModified","dateModified","revision"};
+                    boolean canSave = (PropertyHelper.isModified(amRecord, req.getAmRecord(), false, excludedProperties));
+                    if(!canSave){
+                        return req;
+                    }
                     amRecordPk = amRecord.getAmRecordPk();
                     request.getAmRecord().setRevision((amRecord.getRevision()+1));
                 }
@@ -1077,6 +1083,43 @@ public class AuditService {
         return response;
     }
     
+    @Transactional
+    public CriteriaDetailsResponseDTO addAuditResult(AuditResultAddRequestDTO req) throws Exception {
+        CriteriaDetailsResponseDTO response = new CriteriaDetailsResponseDTO();
+        
+        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        AmCommCrit amCommCrit = null;
+        if ("Common".equals(req.getCritType())) {
+            // get criteria
+            amCommCrit = auditDAO.getAmCommonCriteria(req.getCritCode(), buList);
+        }
+        
+        AmResult amres = new AmResult();
+        PropertyHelper.copyProperties(req, amres);
+        amres.setRevision(1);
+        amres.setWhoModified(userInfo.getLoginId());
+        Date now = utilDAO.getDBCurrentDate(session);
+        amres.setRevisionDate(now);
+        
+        if(StringUtils.isNotEmpty(req.getBlankInstructions())) {
+            //TODO
+            long mtsn = memosDAO.updateMemo(session, "AM", req.getBlankInstructions(), req.getBusinessUnit(), 0);
+            amres.setBlankInstMtsn(mtsn);
+        }
+        
+        auditDAO.updateAmResult(session, amres, true);
+        
+        response.setAmResult(amres);
+        if (amCommCrit != null) {
+            response.setCritDesc(amCommCrit.getCritDesc());
+        }
+        
+        return response;
+    }
+    
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
@@ -1255,7 +1298,7 @@ public class AuditService {
                                   userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                                   null, amRecord.getAmsn(), 0, null,  null,
                                   null, null,  false,
-                                  false,"", "", "");
+                                  false,"", "", "", null, null, null);
             
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);

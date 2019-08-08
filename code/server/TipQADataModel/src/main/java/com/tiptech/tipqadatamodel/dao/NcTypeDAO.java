@@ -1,4 +1,4 @@
-// LINT_TAG 23A6EEBE7F57043CEDB09C25CDBD6A8613C1B22E8161D921900349B3126F9FE1
+// LINT_TAG 2A59475B85BC557ECD5A7527B5B1CEB52352C4C60FFE75EF8C029A0A2001E1DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,24 @@ public class NcTypeDAO extends BaseDAO {
             record.setIsCommentRevised("F");
             record.setIsAttachmentModified("F");
             record.setCommentText("");
+            if(record.getNotiTempltApproved() == null) {
+                record.setNotiTempltApproved("Default NC Escalation Template");
+            }
+            if(record.getNotiTempltAssigned() == null) {
+                record.setNotiTempltAssigned("Default NC Escalation Template");
+            }
+            if(record.getNotiTempltEscalation() == null) {
+                record.setNotiTempltEscalation("Default NC Escalation Template");
+            }
+            if(record.getNotiTempltReassigned() == null) {
+                record.setNotiTempltReassigned("Default NC Notification Template");
+            }
+            if(record.getNotiTempltTaskCompleted() == null) {
+                record.setNotiTempltTaskCompleted("Default NC Escalation Template");
+            }
+            if(record.getNotiTempltWarnUser() == null) {
+                record.setNotiTempltWarnUser("Default NC Escalation Template");
+            }
             resList.add(record);
         }
         

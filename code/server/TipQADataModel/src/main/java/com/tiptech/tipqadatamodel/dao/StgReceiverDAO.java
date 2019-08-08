@@ -1,4 +1,4 @@
-// LINT_TAG 5F169D0596B74EB48970DF519C4BCFF3D31590B07423F823A24536361F381BBF
+// LINT_TAG 7C760972AEE95B5E893058D81BF4E677109FB4A0DEF2D1CCC3A3DCF4A5E56FB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -18,14 +19,13 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 
 @Repository(value = "StgReceiverDAO")
-@Transactional
 public class StgReceiverDAO {
     final static Logger logger = LogManager.getLogger(StgReceiver.class);
     @Autowired
@@ -34,14 +34,16 @@ public class StgReceiverDAO {
     @Autowired
     private AgentLog agentLog;
 
+    @Autowired
+    private DateUtils dateUtils;
 
-    @Transactional
+
     public Boolean saveReceiver(StgReceiver stgReceiver, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException{
         Boolean response = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            validateReceiver(stgReceiver, logId, agentInfo);
+            validateReceiver(stgReceiver, logId, agentInfo, logs);
             if(stgReceiver.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -54,18 +56,17 @@ public class StgReceiverDAO {
                 }
 
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved Receiver: " + stgReceiver.getReceiverNum()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Receiver: " + stgReceiver.getReceiverNum(),logs);
             }
             response = true;
         } catch (Exception e) {
             stgReceiver.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();
@@ -110,39 +111,40 @@ public class StgReceiverDAO {
         return (List<GHostTransDeliver>) cr.uniqueResult();
     }
 
-    private void validateReceiver(StgReceiver receiver, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {
-        receiver.setReceiverNum(receiver.validate("RECEIVER_NUM", receiver.getReceiverNum(), 50, true, logId, agentInfo, agentLog));
-        receiver.setBusinessUnit(receiver.validate("BUSINESS_UNIT", receiver.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-        receiver.setPartNumber(receiver.validate("PART_NUMBER", receiver.getPartNumber(), 50, false, logId, agentInfo, agentLog));
-        receiver.setPartRevision(receiver.validate("PART_REVISION", receiver.getPartRevision(), 10, false, logId, agentInfo, agentLog));
-        receiver.setSupplier(receiver.validate("SUPPLIER", receiver.getSupplier(), 30, false, logId, agentInfo, agentLog));
-        receiver.setManufacturer(receiver.validate("MANUFACTURER", receiver.getManufacturer(), 25, false, logId, agentInfo, agentLog));
-        receiver.setProject(receiver.validate("PROJECT", receiver.getProject(), 50, false, logId, agentInfo, agentLog));
-        receiver.setPoNumber(receiver.validate("PO_NUMBER", receiver.getPoNumber(), 20, false, logId, agentInfo, agentLog));
-        receiver.setCommRefNum(receiver.validate("COMM_REF_NUM", receiver.getCommRefNum(), 81, false, logId, agentInfo, agentLog));
-        receiver.setHostOrderNumber(receiver.validate("HOST_ORDER_NUMBER", receiver.getHostOrderNumber(), 50, false, logId, agentInfo, agentLog));
-        receiver.setInspRequired(receiver.validate("INSP_REQUIRED", receiver.getInspRequired(), 1, false, logId, agentInfo, agentLog));
-        receiver.setFactoryCode(receiver.validate("FACTORY_CODE", receiver.getFactoryCode(), 10, false, logId, agentInfo, agentLog));
-        receiver.setLocation(receiver.validate("LOCATION", receiver.getLocation(), 20, false, logId, agentInfo, agentLog));
-        receiver.setrStatus(receiver.validate("R_STATUS", receiver.getrStatus(), 1, true, logId, agentInfo, agentLog));
-        receiver.setWarehouse(receiver.validate("WAREHOUSE", receiver.getWarehouse(), 8, false, logId, agentInfo, agentLog));
-        receiver.setPartBuyer(receiver.validate("PART_BUYER", receiver.getPartBuyer(), 12, false, logId, agentInfo, agentLog));
-        receiver.setSiteCode(receiver.validate("SITE_CODE", receiver.getSiteCode(), 15, false, logId, agentInfo, agentLog));
-        receiver.setUnitOfMeasure(receiver.validate("UNIT_OF_MEASURE", receiver.getUnitOfMeasure(), 4, false, logId, agentInfo, agentLog));
-        receiver.setInspPriority(receiver.validate("INSP_PRIORITY", receiver.getInspPriority(), 1, false, logId, agentInfo, agentLog));
-        receiver.setMfgPartNumber(receiver.validate("MFG_PART_NUMBER", receiver.getMfgPartNumber(), 50, false, logId, agentInfo, agentLog));
-        receiver.setSupplierPartNumber(receiver.validate("SUPPLIER_PART_NUMBER", receiver.getSupplierPartNumber(), 50, false, logId, agentInfo, agentLog));
-        receiver.setCustomerNumber(receiver.validate("CUSTOMER_NUMBER", receiver.getCustomerNumber(), 30, false, logId, agentInfo, agentLog));
-        receiver.setAttachmentOnlyUpdate(receiver.validate("ATTACHMENT_ONLY_UPDATE", receiver.getAttachmentOnlyUpdate(), 1, true, logId, agentInfo, agentLog));
-        receiver.setReceiptNum(receiver.validate("RECEIPT_NUM", receiver.getReceiptNum(), 20, false, logId, agentInfo, agentLog));
-        receiver.setInspOrigin(receiver.validate("INSP_ORIGIN", receiver.getInspOrigin(), 1, false, logId, agentInfo, agentLog));
-        receiver.setTransactionType(receiver.validate("TRANSACTION_TYPE", receiver.getTransactionType(), 12, false, logId, agentInfo, agentLog));
-        receiver.setParentTransactionId(receiver.validate("PARENT_TRANSACTION_ID", receiver.getParentTransactionId(), 50, false, logId, agentInfo, agentLog));
-        receiver.setLotNumber(receiver.validate("LOT_NUMBER", receiver.getLotNumber(), 50, false, logId, agentInfo, agentLog));
-        receiver.setTransType(receiver.validate("TRANS_TYPE", receiver.getTransType(), 1, true, logId, agentInfo, agentLog));
-        receiver.setHostMrpType(receiver.validate("HOST_MRP_TYPE", receiver.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
-        receiver.setHostOrganization(receiver.validate("HOST_ORGANIZATION", receiver.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
-        receiver.setWorkOrder(receiver.validate("WORK_ORDER", receiver.getWorkOrder(), 50, false, logId, agentInfo, agentLog));
-        receiver.setStepOrderDesc(receiver.validate("STEP_ORDER_DESC", receiver.getStepOrderDesc(), 60, false, logId, agentInfo, agentLog));
+    private void validateReceiver(StgReceiver receiver, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO>logs) throws IOException, SQLException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        receiver.setReceiverNum(receiver.validate("RECEIVER_NUM", receiver.getReceiverNum(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setBusinessUnit(receiver.validate("BUSINESS_UNIT", receiver.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setPartNumber(receiver.validate("PART_NUMBER", receiver.getPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setPartRevision(receiver.validate("PART_REVISION", receiver.getPartRevision(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setSupplier(receiver.validate("SUPPLIER", receiver.getSupplier(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setManufacturer(receiver.validate("MANUFACTURER", receiver.getManufacturer(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setProject(receiver.validate("PROJECT", receiver.getProject(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setPoNumber(receiver.validate("PO_NUMBER", receiver.getPoNumber(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setCommRefNum(receiver.validate("COMM_REF_NUM", receiver.getCommRefNum(), 81, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setHostOrderNumber(receiver.validate("HOST_ORDER_NUMBER", receiver.getHostOrderNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setInspRequired(receiver.validate("INSP_REQUIRED", receiver.getInspRequired(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setFactoryCode(receiver.validate("FACTORY_CODE", receiver.getFactoryCode(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setLocation(receiver.validate("LOCATION", receiver.getLocation(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setrStatus(receiver.validate("R_STATUS", receiver.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setWarehouse(receiver.validate("WAREHOUSE", receiver.getWarehouse(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setPartBuyer(receiver.validate("PART_BUYER", receiver.getPartBuyer(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setSiteCode(receiver.validate("SITE_CODE", receiver.getSiteCode(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setUnitOfMeasure(receiver.validate("UNIT_OF_MEASURE", receiver.getUnitOfMeasure(), 4, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setInspPriority(receiver.validate("INSP_PRIORITY", receiver.getInspPriority(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setMfgPartNumber(receiver.validate("MFG_PART_NUMBER", receiver.getMfgPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setSupplierPartNumber(receiver.validate("SUPPLIER_PART_NUMBER", receiver.getSupplierPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setCustomerNumber(receiver.validate("CUSTOMER_NUMBER", receiver.getCustomerNumber(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setAttachmentOnlyUpdate(receiver.validate("ATTACHMENT_ONLY_UPDATE", receiver.getAttachmentOnlyUpdate(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setReceiptNum(receiver.validate("RECEIPT_NUM", receiver.getReceiptNum(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setInspOrigin(receiver.validate("INSP_ORIGIN", receiver.getInspOrigin(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setTransactionType(receiver.validate("TRANSACTION_TYPE", receiver.getTransactionType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setParentTransactionId(receiver.validate("PARENT_TRANSACTION_ID", receiver.getParentTransactionId(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setLotNumber(receiver.validate("LOT_NUMBER", receiver.getLotNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setTransType(receiver.validate("TRANS_TYPE", receiver.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setHostMrpType(receiver.validate("HOST_MRP_TYPE", receiver.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setHostOrganization(receiver.validate("HOST_ORGANIZATION", receiver.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setWorkOrder(receiver.validate("WORK_ORDER", receiver.getWorkOrder(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setStepOrderDesc(receiver.validate("STEP_ORDER_DESC", receiver.getStepOrderDesc(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 }
