@@ -1,4 +1,4 @@
-// LINT_TAG 3D814E47DDAE8B3CFBF2C702A2B2B541765258621716BB474609A9CCD05C9AF4
+// LINT_TAG 5943B5C168E7473D6A5F6E3373D3F94D01FC4EBCDEC3D4737B7AE84E8AF95DB1
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -271,16 +271,18 @@ class DataSegmentDetailController extends DataSegmentController {
         this.timeLapseEventListData = [];
         this.domain.customDataCalcGridData = [];
         this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
+        this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
     }
 
     dataModified() {
         this.domain.saveDataDisable = false;
-        this.segmentRecord.dataCaptureLevel = (this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
+        this.segmentRecord.dataCaptureLevel = (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLeve;
     }
 
     cancelChanges() {
         this.domain.saveDataDisable = true;
         this.selectedTimeLapseIndex = 0;
+        this.editCustomDataRow = false;
         this.loadData();
     }
 
@@ -1323,7 +1325,7 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     disableCustomDataOp() {
-        return !this.domain.currentSelectedDataSegment;
+        return this.selectedElementType ? this.selectedElementType.id != 'customDataCalculation' : true;
     }
 }
 
