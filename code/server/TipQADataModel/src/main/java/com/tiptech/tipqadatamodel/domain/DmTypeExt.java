@@ -1,6 +1,8 @@
-// LINT_TAG 86A78D9BFDDA15B06C6C609C358D7992363E0637E88BEDCA674993062FFBFFC5
+// LINT_TAG FF7BF31E908753AD2F5B08B94E3C946FD7A45AFA3F4D87AA84ECF27F5E1CFB1C
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  *
@@ -16,6 +18,7 @@ public class DmTypeExt extends DomainBase {
     private String notiTempltReassigned;
     private String notiTempltEscalation;
 
+    @JsonIgnore
     private DmType dmType;
 
     public DmTypeExt() {

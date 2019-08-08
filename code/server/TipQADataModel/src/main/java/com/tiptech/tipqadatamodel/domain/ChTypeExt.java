@@ -1,6 +1,8 @@
-// LINT_TAG 4E5DC5546C4B52ED12E2BF1B3725C90ABB0FDC758F78EE361DD1E9FA24F5FBD9
+// LINT_TAG BF19202C075BB7D318DEEF4CE8A2A1ABD534580A6D76885E8E45394DD340154E
 
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 
 public class ChTypeExt{
@@ -12,6 +14,11 @@ public class ChTypeExt{
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private long typeRev;
+    
+    @JsonIgnore
+    private ChType chType;
+
+
 
     public long getTypeRev() {
         return typeRev;
@@ -20,8 +27,6 @@ public class ChTypeExt{
     public void setTypeRev(long typeRev) {
         this.typeRev = typeRev;
     }
-
-    private ChType chType;
 
     public ChType getChType() {
         return chType;
