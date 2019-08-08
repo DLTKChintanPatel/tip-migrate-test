@@ -515,20 +515,20 @@ public class CustomerDAO {
 
     public void saveAddressCustomerData(GCustomerSites gCustomerSites) {
 
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
 
             session.saveOrUpdate(gCustomerSites);
-//            tx.commit();
+            tx.commit();
             session.close();
 
         } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e;
         }
@@ -635,23 +635,38 @@ public class CustomerDAO {
     
     public void saveUpdateCustomerData(GCustomer gCustomer) {
 
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
 
             session.saveOrUpdate(gCustomer);
-//            tx.commit();
+            tx.commit();
             session.close();
 
         } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e;
         }
+    }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
 }

@@ -128,7 +128,7 @@ public class StgBomDAO {
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgBomLower> response = (List<StgBomLower>) cr.list();
-         session.close();
+        session.close();
         return response;
     }
 
@@ -368,15 +368,18 @@ public class StgBomDAO {
 
         return snBomLower;
     }
-    
+
     public Boolean saveOrUpdateWithoutTransaction(Object object){
         Boolean isSuccess = false;
-        try (Session session = sessionFactory.openSession()) {
-            session.saveOrUpdate(object); 
+        Session session = sessionFactory.openSession();
+        try {
+            session.saveOrUpdate(object);
             isSuccess = true;
-        } catch (Exception e) { 
+        } catch (Exception e) {
 
-            throw e; 
+            throw e;
+        } finally {
+            session.close();
         }
         return isSuccess;
     }
