@@ -1,4 +1,4 @@
-// LINT_TAG FB49509339DD1EE7197E27E89F75AF609987D5FBF17CFF0B868163A708780968
+// LINT_TAG AA55F7EB41EE6820FE45A6C0273419C1C5C3C3B12309A8C32155BF73DBA56E46
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -29,12 +29,12 @@ let riskAssessmentLevel = angular.module('app.cariskassessmentlevel', [
         $urlRouterProvider.otherwise('/');
         $stateProvider
             .state('app.cariskassessmentlevel', {
-                abstract: true,
-                url: '/cariskassessmentlevel',
-                template: '<cariskassessmentlevel></cariskassessmentlevel>'
+                "abstract": true,
+                "url":      '/cariskassessmentlevel',
+                "template": '<cariskassessmentlevel></cariskassessmentlevel>'
             });
     })
-.directive('cariskassessmentlevel', riskAssessmentLevelComponent)
-.factory('cariskassessmentleveldomain', riskAssessmentLevelDomain.factory)
-.factory('cariskassessmentlevelservice', riskAssessmentLevelService.factory);
+    .directive('cariskassessmentlevel', riskAssessmentLevelComponent)
+    .factory('cariskassessmentleveldomain', riskAssessmentLevelDomain.factory)
+    .factory('cariskassessmentlevelservice', riskAssessmentLevelService.factory);
 export default riskAssessmentLevel;
