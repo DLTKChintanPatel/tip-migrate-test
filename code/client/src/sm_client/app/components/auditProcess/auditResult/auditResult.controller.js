@@ -1,4 +1,4 @@
-// LINT_TAG 8B5980176E7BE5E57CBB5673DE951DADC74958B02A042A5A614A2D6D41A27A98
+// LINT_TAG 28BEA88AA439C30126DFAE7A105ACD1C10DE00A29058391D3AE6B7C558F61FCC
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -30,7 +30,7 @@ class AuditResultController extends AuditProcessController {
         this.params = this.domain.getAuditIdentificationParams();
 
         if (!this.domain.isAuditReadOnly) {
-        this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
+            this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
         } else if (this.params) {
             this.params.isAuditViewOnly = true;
         }
@@ -309,7 +309,7 @@ class AuditResultController extends AuditProcessController {
             $log.info('onSelectionChanged', e);
             let cont = true;
             let dataGrid = e.component;
-            if (this.selRowData && this.selRowKey) {
+            if (this.selRowData && this.selRowData.amResult && this.selRowKey) {
                 if (e.selectedRowsData[0].amResult.amResultPk != this.selRowData.amResult.amResultPk) {
                     let deferred = gridSaveEditData(this.gridContainer);
                     deferred.done(function (result) {
@@ -953,6 +953,10 @@ class AuditResultController extends AuditProcessController {
     }
 
     loadCriteria(params) {
+        this.selRowData = {};
+        this.selRowKey = {};
+        this.uiDataSource = {};
+
         let request = {
             "amSn":          params.amsn,
             "loginId":       this.userData.loginId,
