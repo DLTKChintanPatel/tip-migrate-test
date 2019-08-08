@@ -21,7 +21,8 @@ let ncDiscrepancy = angular.module('ncDiscrepancy', [
                 "url":      '/ncdiscrepancy',
                 "template": '<ncdiscrepancy></ncdiscrepancy>',
                 "params":   {
-                    "ncData": null
+                    "ncData": null,
+                    "autoDisplayPopup75" : false
                 },
             });
     })

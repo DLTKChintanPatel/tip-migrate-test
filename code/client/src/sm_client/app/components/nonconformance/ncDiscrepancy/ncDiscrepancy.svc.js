@@ -325,6 +325,14 @@ class ncDiscrepancyService {
         return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 
+    getNcPopup75Data(params) {
+        return this.dataService.getNcPopup75Data( params ).then( result => result.data );
+    }
+
+    saveUpdateNcPopup75DetailData(params) {
+        return this.dataService.saveUpdateNcPopup75DetailData( params ).then( result => result.data );
+    }
+
     static factory(dataService) {
         return new ncDiscrepancyService(dataService);
     }
