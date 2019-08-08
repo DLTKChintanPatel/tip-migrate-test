@@ -1,4 +1,4 @@
-// LINT_TAG 97941F355535EEA86884E12C8ED3009B050D24A1D4342464087E7148B61A4CCF
+// LINT_TAG D4E05192AAF796D3014F4CED94B0E43526625B4994FCAD2AC9CB1DA51D29E38F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     @Override
     Boolean processAgentDepartment(AgentInfoDTO agentInfo, long logId) throws Exception {
         return interfaceDeltekToTipQaDAO.processAgentDepartment(agentInfo, logId);
+    }
+
+    @Override
+    Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceDeltekToTipQaDAO.processAgentOperation(agentInfo, logId);
     }
 
 }

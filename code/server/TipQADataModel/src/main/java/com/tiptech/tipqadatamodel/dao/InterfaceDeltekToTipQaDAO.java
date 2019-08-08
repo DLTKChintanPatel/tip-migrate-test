@@ -1,4 +1,4 @@
-// LINT_TAG F9A5887BF3EE2B381DCABEE2C1755F1F7A87698F5B3FCD17175E6E263CE7C6BA
+// LINT_TAG 550E49429F3C50EC75A6B824B5D475D27ED7CC191EA82953E6330761BB05894F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
+
 import java.sql.Clob;
 
 import static java.util.Objects.isNull;
@@ -2582,6 +2583,80 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }
 
+        return response;
+    }
+
+    public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent Operation", logs);
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            Date lastRan = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "OPERATION");
+            lastRan = hostDateObj.getDateModified();
+
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("SELECT * FROM TIPQA_OPERATION_V ");
+            sql.append(" WHERE 1 = 1 ");
+            if (!agentOptions.companyID.isEmpty()) {
+                sql.append(" AND HOST_ORGANIZATION IN (:orgIds) ");
+            }
+            if (!isNull(lastRan)) {
+                sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
+            }
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            String[] orgIds;
+            SessionFactory sessionFactoryDEL= HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            if (!isNull(sessionFactoryDEL)) {
+                Session session = sessionFactoryDEL.openSession();
+                String viewName = "TIPQA_OPERATION_V";
+                Boolean isViewPresent = isViewPresent(sessionFactoryDEL, viewName, agentInfo);
+                if (!isViewPresent) {
+                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation View: " + viewName + " is missing", logs);
+                    session.close();
+                    return false;
+                }
+                try {
+                    SQLQuery query = session.createSQLQuery(sql.toString());
+                    orgIds = getOrganizationIDFilters(agentOptions);
+                    query.setParameterList("orgIds", orgIds);
+
+                    lastRan = AgentUtil.setLastRanQueryParam(query, lastRan);
+
+                    currentDate = lastRan;
+                    List<Object[]> hostOperations = query.list();
+                    for (Object[] queryResult: hostOperations) {
+                        hostRecordDate = (Date) queryResult[0];
+
+                        StgOperation stgOperation = new StgOperation();
+                        stgOperation.setrStatus("A");
+                        stgOperation.setTransType("A");
+                        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgOperation.setOrganizationId((queryResult[1] != null) ? queryResult[1].toString() : "");
+                        stgOperation.setOperationCode((queryResult[2] != null) ? queryResult[2].toString() : "");
+                        stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
+                        stgOperation.setLastUpdateDate(new Date());
+                        response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
+                        if (hostRecordDate.after(currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
+                    session.close();
+                }
+            }
+        } catch (Exception e) {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs);
+        } finally {
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
+        }
         return response;
     }
 
