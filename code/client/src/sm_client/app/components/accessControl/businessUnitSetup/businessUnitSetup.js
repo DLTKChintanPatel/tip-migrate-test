@@ -1,4 +1,4 @@
-// LINT_TAG 6CF8A836692547014AF958E95241B51032203A576DA6EFD8E4D695D7BEAA91E2
+// LINT_TAG A670AC4CA4E806856F6130BCDC2965D0296CD34FEBD689F1163D48319632FFC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -15,6 +15,7 @@ import businessUnitAutomationInterface from './businessUnitInterface/businessUni
 import businessUnitGeneralInterface from './businessUnitInterface/businessUnitGeneralInterface/businessUnitGeneralInterface';
 import businessUnitOutboundInterface from './businessUnitInterface/businessUnitOutboundInterface/businessUnitOutboundInterface';
 import businessUnitOracleInterface from './businessUnitInterface/businessUnitOracleInterface/businessUnitOracleInterface';
+import businessUnitDeltekInterface from './businessUnitInterface/businessUnitDeltekInterface/businessUnitDeltekInterface';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -33,6 +34,7 @@ let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
     businessUnitGeneralInterface.name,
     businessUnitAutomationInterface.name,
     businessUnitOracleInterface.name,
+    businessUnitDeltekInterface.name,
     businessUnitOutboundInterface.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {

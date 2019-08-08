@@ -1,4 +1,4 @@
-// LINT_TAG 4011D0904EB48BFBEB9ADC92591EA9EBF77A6D651DF75E4C5132E7A90AA88307
+// LINT_TAG 942C7C1843EFD11213BF732A381BBF567DBAFE5C66320BF6173A84804BB10B4D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1898,7 +1898,9 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
             };
             this.dataService.getSupplierName(params).then(data => {
                 this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
-                if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
+                if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList.length == 2) {
+                    this.domain.modifiedRiIdentRec.riRecord.siteCode = this.domain.modifiedRiIdentRec.riRecord.siteCodeList[0];
+                } else if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
                 this.domain.modifiedRiIdentRec.riRecord.vname = data.data.supplierName;

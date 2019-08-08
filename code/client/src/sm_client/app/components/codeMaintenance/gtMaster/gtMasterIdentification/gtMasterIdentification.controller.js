@@ -394,6 +394,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.setIsStatusViewOnly(true);
         let combinedArrayOfAllSection = [ this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
+        this.commentAttachSettings.isViewOnly = true;
         if (this.domain.gtMaster.message) {
             this.warningMessage = this.domain.gtMaster.message;
             angular.element('#warningMessGTMasterIdentification').modal('show');

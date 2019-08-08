@@ -1,4 +1,4 @@
-// LINT_TAG DD8608B6698F979698CF001C2E4545535D6564B8416A8BCB27782A9D1DD936FF
+// LINT_TAG 297F922737EE0FA13562245CFCDA1343C2CDDBB762A6D996FD0460CF5D7B4AE9
 'use strict';
 
 class Enums {
@@ -1166,6 +1166,14 @@ class Enums {
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
+
+        // Logged In Users
+        this.LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer';
+        this.LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName';
+
+        // Select BOM part revision container
+        this.SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer';
+
         //Data Segment Time Lapse Event
         this.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer";
         this.TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName";

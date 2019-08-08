@@ -1,4 +1,4 @@
-// LINT_TAG B02E29C0A2B083718E071D9B49B305FAE713F744A88BC434AB16540B3F107598
+// LINT_TAG 51B5C4AC6C020EA69F05D7F639E1D135B5A0D130ADE25E1E905E3C0B5235DF69
 'use strict';
 import $log from 'hlog';
 
@@ -40,23 +40,23 @@ class ChTypeDomain {
     }
 
     updateChTypeGridData() {
-        if(this.currentSelectedRecordOriginalData.typeRev > 1) {
-            if(this.chTypeGridOriginalData && this.chTypeGridOriginalData.length > 0) {
+        if (this.currentSelectedRecordOriginalData.typeRev > 1) {
+            if (this.chTypeGridOriginalData && this.chTypeGridOriginalData.length > 0) {
                 let rowIndex = this.chTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.chTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
                 }
             }
-            if(this.chTypeGridData && this.chTypeGridData.length > 0) {
+            if (this.chTypeGridData && this.chTypeGridData.length > 0) {
                 let rowIndex = this.chTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.chTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
                     this.createMapSource();
                 }
             }
-            if(this.chTypeGridResults && this.chTypeGridResults.length > 0) {
+            if (this.chTypeGridResults && this.chTypeGridResults.length > 0) {
                 let rowIndex = this.chTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.chTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
                 }
             }
@@ -70,8 +70,8 @@ class ChTypeDomain {
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.chTypeGridData.slice(),
-            paginate: false
+            "store":    this.chTypeGridData.slice(),
+            "paginate": false
         });
     }
 
@@ -82,7 +82,7 @@ class ChTypeDomain {
     }
 
     setCustomerTypeDetails() {
-        if(this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType]) {
+        if (this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType]) {
             this.currentSelectedRecord.dfltCustomerTypeDesc = this.customerTypesMapByType[this.currentSelectedRecord.dfltCustomerType].customerTypeDesc;
         }
     }

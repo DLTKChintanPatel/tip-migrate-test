@@ -1,4 +1,4 @@
-// LINT_TAG D431937A622AB71C0925B26634F31EF90B84D9673AFBEA847078087CDF6247A4
+// LINT_TAG 4CC7EF328014262CC95BB41E49DCB042216A40EA50BC2274747FB23F8DF29B21
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -766,7 +766,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+            this.lookUpUIElementById[element].isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(WCA)$/) ) || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -827,15 +827,15 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.caType.typeStyle === 'T' ? this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.preventiveActionDescription.displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
 
             this.setElementState( "detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F" );
-            this.setElementState( "causeCode", "F", "O", "T" );
-            this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F" );
+            this.setElementState( "causeCode", "F", "O", "T", this.caType.editCauseOnCauseTab );
+            this.setElementState( "correctCode", this.caLineItem.detailTaskPlanReq, "O", "F", this.caType.editCaOnCauseTab );
             this.setElementState( "subtierSupplier", "F", this.caType.subtierSupplierValidate, "F" );
             this.setElementState( "costOfQuality", "F", "O", this.caType.forceCostOfQuality );
             let lockThis = ( this.lockHumanFactorCategory == "T" || this.caLineItem.humanFactorContribution == "F" ) ? "T" : "F";
             this.setElementState( "humanFactorCategory", lockThis, this.caType.validateHumanFactorCategory, "F" );
-            this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F" );
-            this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F" );
-            this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F" );
+            this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F", this.caType.editCauseDescOnCauseTab );
+            this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
+            this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
         }
         this.setElementState( "actionDueDate", "F", "O", "F" );
     }
@@ -868,7 +868,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
 
-    saveData ( cleanup ) {
+    saveData ( cleanup, stopViewUpdate ) {
         return new Promise((resolve, reject) => {
             // if (this.validateRequiredFields()) {
             this.saveCustomElementsData(this.caLineItem.caLetter);
@@ -905,7 +905,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                             this.domain.setIsCaUpdating(false);
                             this.caData.calineCaCo = data.calineCaCoList;
                             this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
-                            this.updateViews();
+                            if (!stopViewUpdate) {
+                                this.updateViews();
+                            }
                             // this.formatDate();
                             // this.domain.setCAList(this.caListGridData);
                             resolve([]);
@@ -923,7 +925,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber <= 0 ) {
             return;
         }
-        this.saveData().then( () => {
+        this.saveData(null, true).then( () => {
             this.scope.currentNumber--;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             this.updateViews();
@@ -935,7 +937,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber < 0 || this.scope.currentNumber >= 701 || this.scope.currentNumber >= this.getNumberFromLetter( this.scope.letterHighest ) ) {
             return;
         }
-        this.saveData().then( () => {
+        this.saveData(null, true).then( () => {
             this.scope.currentNumber++;
             this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             this.updateViews();
@@ -947,9 +949,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber <= 0 ) {
             return;
         }
-        this.scope.currentNumber = 0;
-        this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
-        this.updateViews();
+        this.saveData(null, true).then( () => {
+            this.scope.currentNumber = 0;
+            this.caLineItem = this.getCALine( this.caData.calineCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.updateViews();
+        } );
     }
 
     clickLast () {
@@ -957,9 +961,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         if ( this.scope.currentNumber < 0 || this.scope.currentNumber == 701 || this.scope.currentNumber == this.getNumberFromLetter( this.scope.letterHighest ) ) {
             return;
         }
-        this.scope.currentNumber = this.getNumberFromLetter( this.scope.letterHighest );
-        this.caLineItem = this.getCALine( this.caData.calineCaCo, this.scope.letterHighest );
-        this.updateViews();
+        this.saveData(null, true).then( () => {
+            this.scope.currentNumber = this.getNumberFromLetter( this.scope.letterHighest );
+            this.caLineItem = this.getCALine( this.caData.calineCaCo, this.scope.letterHighest );
+            this.updateViews();
+        } );
     }
 
     clickCancel () {
@@ -1516,11 +1522,16 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
+                    if (!this.caRecord.caStatus.match(/^(WCA)$/)) {
+                        this.setScreenViewOnly();
+                    }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev  == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls  == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
+                    this.canEditWithoutReverse = canEditWithoutReverse;
+                    this.setIsStatusViewOnly(!this.canEditThisStatus);
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }

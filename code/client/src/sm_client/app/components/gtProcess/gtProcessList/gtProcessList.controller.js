@@ -1,4 +1,4 @@
-// LINT_TAG 89EE5C9E2FB8BE1303EE745514884DFF08D7ABEB27483002C25A75A8453E1A53
+// LINT_TAG 9FF1BD42923FA54F5CF22C7288F851F0F05923621A061BBCB6C5FAD952E90F1F
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class GtProcessListController extends GtProcessController {
-    constructor ( gtProcessListService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super("gtProcessList", dataService, gtprocessdomain, gtProcessListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor ( gtProcessListService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("gtProcessList", dataService, gtprocessdomain, gtProcessListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.gtProcessListService = gtProcessListService;
 
@@ -364,6 +364,7 @@ class GtProcessListController extends GtProcessController {
             };
             this.dataService.getgtProcessData(request)
                 .then(data => {
+                    $log.info("getgtProcessData: ", data);
                     if ( data.data.message ) {
                         self.warningMessage = self.getVariMessage(data.data.message);
                         angular.element( '#warningMessGtList' ).modal( 'show' );

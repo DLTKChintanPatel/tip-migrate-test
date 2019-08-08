@@ -369,6 +369,7 @@ class CaClosureController extends CorrectiveActionController {
                         angular.element( '#warningMessCaClo' ).modal( 'show' );
                     } else {
                         this.caData.caClosure = data.calineClsList;
+                        this.resetMemoTextFlags();
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
                     }

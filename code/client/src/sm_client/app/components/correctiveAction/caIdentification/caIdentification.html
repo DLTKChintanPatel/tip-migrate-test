@@ -59,7 +59,7 @@
                                 gridcontainer="vm.caLinkedDocumentGridContainer"
                                 gridconfig="vm.caLinkedDocumentGridConfig"
                                 results="vm.caLinkedDocumentGridData"
-                                gridcanedit="!vm.isStatusViewOnly && vm.caRecord && vm.caRecord.caStatus == 'NEW'">
+                                gridcanedit="!vm.isStatusViewOnly && vm.caRecord && (vm.caRecord.caStatus == 'NEW' || (vm.canEditWithoutReverse && vm.caType.editAssocDocsWoReverse))">
                             </tipgrid>
                         </div>
                     </div>
@@ -238,3 +238,5 @@
 <tipcomplaintfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.complaint"></tipcomplaintfindform>
 
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+
+<tipauditfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.audit"></tipauditfindform>

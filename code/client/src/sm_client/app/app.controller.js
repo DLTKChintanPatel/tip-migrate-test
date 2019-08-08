@@ -1,4 +1,4 @@
-// LINT_TAG 16A68CEC31E881C6F653994AC25D42E61BBFAB82A917A2DC1C646B997A21C40A
+// LINT_TAG EADAABCDE1F1847F5CB992D4608BA86763447A89D7ED22FD02C3F3C4994F5EE6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2485,6 +2485,12 @@ class AppController extends ComponentController {
                                         "name":       lang.HEADER_PAGE_SETUP,
                                         "url":        "app.dmheaderpage.dmheaderpagelist",
                                         "accessType": this.userData.menuAccessMap.DMfrmDMRptSetup651 ? this.userData.menuAccessMap.DMfrmDMRptSetup651.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('DMfrmNotificationTemplate651') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.dmnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.DMfrmNotificationTemplate651 ? this.userData.menuAccessMap.DMfrmNotificationTemplate651.accessType : "N"
                                     }
                                 ]
                             }
@@ -2952,6 +2958,12 @@ class AppController extends ComponentController {
                                         "name":       lang.NC_TYPE_SETUP,
                                         "url":        "app.nctypesetup.nctypesetupnctypelist",
                                         "accessType": this.userData.menuAccessMap.NCfrmNcType372 ? this.userData.menuAccessMap.NCfrmNcType372.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNotificationTemplate372') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.ncnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNotificationTemplate372 ? this.userData.menuAccessMap.NCfrmNotificationTemplate372.accessType : "N"
                                     }
                                 ]
                             }
@@ -3079,6 +3091,12 @@ class AppController extends ComponentController {
                                         "name":       lang.CA_TYPE,
                                         "url":        "app.catype.catypelist",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaType416 ? this.userData.menuAccessMap.CAfrmCaType416.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmNotificationTemplate416'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.canotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.CAfrmNotificationTemplate416 ? this.userData.menuAccessMap.CAfrmNotificationTemplate416.accessType : "N"
                                     }
                                 ]
                             }
@@ -3436,6 +3454,13 @@ class AppController extends ComponentController {
                                     "accessType": this.userData.menuAccessMap.ACfrmSecGroupMaint326 ? this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType : "N"
                                 },
                                 {
+                                    "name":       lang.LOGGED_IN_USERS,
+                                    "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
+                                    /*TODO: Add menuAccessMap*/
+                                    "isVisible":  true,
+                                    "accessType": "V"
+                                },
+                                {
                                     "name":       lang.TRANSACTION_LOG,
                                     "url":        "app.accesscontrol.transactionlog.transactionlogquery",
                                     "isVisible":  this.userData.consolidatedSecurityGroup.allowAccessSupplierAudit == "T",
@@ -3682,7 +3707,20 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmNotificationTemplate506') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.chnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.CHfrmNotificationTemplate506 ? this.userData.menuAccessMap.CHfrmNotificationTemplate506.accessType : "N"
+                                    }
+                                ]
+                            }
+                        ]
+
                     }
                 ]
             }
@@ -4185,6 +4223,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.RIfrmGSampleLevels99 ? this.userData.menuAccessMap.RIfrmGSampleLevels99.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('RIfrmGInspLevelToLot99'),
+                                        "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
+                                        "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
+                                        "accessType": this.userData.menuAccessMap.RIfrmGInspLevelToLot99 ? this.userData.menuAccessMap.RIfrmGInspLevelToLot99.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('RIfrmGSamplePlans99'),
                                         "name":       lang.SAMPLE_METHOD,
                                         "url":        "app.codemaintenance.samplemethod.samplemethodlist",
@@ -4218,7 +4262,7 @@ class AppController extends ComponentController {
                 if (data.data.message) {
                     this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.gtStockRoomListWithDups = data.data.gtAccess;
+                    this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
                     this.stockRoomMap = {};
                     for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
                         let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;

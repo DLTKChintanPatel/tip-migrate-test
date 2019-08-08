@@ -1,4 +1,4 @@
-// LINT_TAG 59208044784E86E80B0E88A0F19BD614A7A5B218B7DB73931F1730BE89231267
+// LINT_TAG A469C9EB76B65DFB4117F605E2B41AD439845598A3B32E41EE95CC0D0710D32E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1252,7 +1252,8 @@ class IpInspectResultController extends IpInspectController {
                                 resolve([]);
                             }
                         } else {
-                            reject('SPC_NO_CRITERIA');
+                            // reject('SPC_NO_CRITERIA');
+                            resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                         }
                     }
                 }).catch(err => reject(err));
@@ -2653,11 +2654,10 @@ class IpInspectResultController extends IpInspectController {
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
-        let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
-        Promise.all( [ promise1 ] ).then( data => {
+        this.getUserPreference().then( () => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -2678,7 +2678,7 @@ class IpInspectResultController extends IpInspectController {
             "partRevision": this.domain.inspectDetails.ipRec.partRevision
         };
         return this.ipInspectResultService.getConfigurationPartRev( params ).then( data =>{
-            this.configurationPartRev = data.partRev;
+            this.configurationPartRev = data.partRev ? data.partRev : this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup.substPartRev;
             if ( data.message ) {
                 if ( data.message == "NO_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -2691,6 +2691,9 @@ class IpInspectResultController extends IpInspectController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                 } else {
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
@@ -2792,9 +2795,10 @@ class IpInspectResultController extends IpInspectController {
                 angular.element( '#warningMessYesNoUseTraceableBom' ).modal( 'show' );
                 this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
                 return;
-            } else if (this.snPwadmin.promptUserForBom === 'F') {
-                this.tccData.useTraceBom = 'T';
             }
+            //  else if (this.snPwadmin.promptUserForBom === 'F') {
+            //     this.tccData.useTraceBom = 'T';
+            // }
         }
         let self = this;
         let params = angular.copy( this.tccData );
@@ -2906,7 +2910,7 @@ class IpInspectResultController extends IpInspectController {
                     }
                 }
             }
-            this.skipSerialNUmberValidation = false;
+            this.tccData.skipSerialPartValidation = false;
             this.serialNumberValidationFailed = false;
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
@@ -2928,13 +2932,15 @@ class IpInspectResultController extends IpInspectController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

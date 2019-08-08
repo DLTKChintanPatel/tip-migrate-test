@@ -1,4 +1,4 @@
-// LINT_TAG E444146747FE43C677E711912BEB739882776A9E29A4DA11800AFCCBB868B033
+// LINT_TAG F662F61DED7B507159FCF3F641B38B84429AFFE9DBF231653967C98E79F19BE9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -181,7 +181,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if ((!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if ((!this.domain.isAuditReadOnly) && (!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
@@ -434,7 +434,6 @@ class AuditProcessController extends ComponentController {
     setRecord(record, scope) {
         this.setHeaderInfo(record, scope);
         this.domain.setSelectedListRow(record);
-        this.domain.setAmType([]);
         this.domain.setAuditIdentificationParams(record);
         this.domain.setAuditResultsParams("");
     }
@@ -579,7 +578,9 @@ class AuditProcessController extends ComponentController {
         // if (this.domain.amRecord) {
         //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
         // }
-        return this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' && this.domain.amRecord && this.domain.amRecord.auditStatus == 'S';
+        return  (!this.domain.isAuditReadOnly &&
+                this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
+                this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
     }
 
     clickComplete () {
@@ -593,18 +594,12 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
-            if (this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() != null) {
-                if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
-                    if (this.domain.getSelectedListRow().auditStatus == "C" ) { //|| this.domain.getSelectedListRow().auditStatus == "S"
-                        canView = true;
-                    }
-                }
-                if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().isAuditViewOnly == false) {
-                    if (this.domain.getSelectedListRow().auditStatus == "S") {
-                        canView = true;
-                    }
-                }
+        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
+            if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
+                canView = true;
+            }
+            if (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S") {
+                canView = true;
             }
         }
         return canView;

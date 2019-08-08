@@ -1,4 +1,4 @@
-// LINT_TAG FCB3BA32EFEB2E5B0A290C3BBD57359262E98A21246E6E7CCF4A5D743BE64B51
+// LINT_TAG 3BED901F6D2C3D4D9E8A1B2A15293CD09969836006DCCD2F0A358D5982524430
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -12,8 +12,8 @@ import {
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class TraceableBOMLowerRelController extends TraceableBOMController {
-    constructor ( traceableBOMLowerRelService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile ) {
-        super( 'traceableBOMLowerRel', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
+    constructor(traceableBOMLowerRelService, traceableBOMService, dataService, $state, traceablebomdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
+        super('traceableBOMLowerRel', traceableBOMService, dataService, traceablebomdomain, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService);
         let self = this;
         this.scope = $scope;
         this.$compile = $compile;
@@ -33,19 +33,19 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
         // $('#ulCommentsMemo').attr('contenteditable', false);
 
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "traceableBOMLowerRel tip:logout" );
-            this.removeOrAddListeners( false );
-            var doLogout = this.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
+        $scope.$on('tip:logout', () => {
+            $log.info("traceableBOMLowerRel tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if ( doLogout ) {
-                this.logout( true );
+            if (doLogout) {
+                this.logout(true);
             } else {
                 this.springlogout();
             }
-        } );
+        });
         this.loadMapSource();
 
         this.loadData();
@@ -169,7 +169,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if ( this.saveDeleteEnabled ) {
+            if (this.saveDeleteEnabled) {
                 this.domain.currentSelectedLowerRecord = e.selectedRowsData[0];
                 this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord);
                 this.orgSelectRowStatus = angular.copy(e.selectedRowsData[0]);
@@ -217,10 +217,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             }
         };
 
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
 
-            e.editorOptions.onValueChanged = function ( args ) {
+            e.editorOptions.onValueChanged = function (args) {
                 if (e.dataField == 'stepOrder') {
                     if (args.value != null) {
                         if (e.row.data.stepOrder === null || e.row.data.stepOrderSub === undefined) {
@@ -252,7 +252,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     partNumberFindFormGridClickOK([ row ]) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        angular.element('#partNumberQuery').modal('hide');
         if (row) {
             if (this.partFindDataField === 'llPartNumber') {
                 const partFieldMap = {
@@ -289,7 +289,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         dataGrid.selectRows(this.domain.currentSelectedLowerRecord, false);
     }
 
-    initAttachmentBars () {
+    initAttachmentBars() {
         this.commentsAttachSettings = {
             "isViewOnly":          this.domain.isScreenReadOnly,
             "moduleType":          "SN",
@@ -302,7 +302,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             "viewingDoc":          false
         };
 
-        this.setupAttachBars( this.commentsAttachSettings );
+        this.setupAttachBars(this.commentsAttachSettings);
     }
 
     /**
@@ -353,7 +353,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             });
     }
 
-    validateStepOrderSub () {
+    validateStepOrderSub() {
         for (let lower of this.domain.traceableBOMLowerRelGridData || []) {
             if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
                 let message = this.vari[0].SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED;
@@ -365,6 +365,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                         if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
                             let rowIndex = grid.getRowIndexByKey(lower);
                             if (rowIndex != -1) {
+                                grid.focus(grid.getCellElement(rowIndex, 'stepOrderSub'));
                                 grid.editCell(rowIndex, "stepOrderSub");
                                 break;
                             }
@@ -378,11 +379,13 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     completeModification() {
-        if (this.validateStepOrderSub()) {
-            this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
-            this.domain.lowerRelDataEdited = false;
-            this.saveCurrentChange();
-        }
+        getGridInstance(this.traceableBOMLowerRelGridContainer).saveEditData().then(() => {
+            if (this.validateStepOrderSub()) {
+                this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
+                this.domain.lowerRelDataEdited = false;
+                this.saveCurrentChange();
+            }
+        });
     }
 
     cancelModification() {
@@ -439,7 +442,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.loadMapSource();
     }
 
-    commentAttachmentSaveEvent ( attachmentGrp ) {
+    commentAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedLowerRecord.attachmentGrp = attachmentGrp;
         this.dataChanged();
     }
@@ -449,7 +452,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         this.dataChanged();
     }
 
-    loadUlMemoText () {
+    loadUlMemoText() {
         $('#llCommentsMemo').attr('contenteditable', !this.isScreenReadOnly && this.domain.newRecord);
         var deferred = this.$q.defer();
         // crit instruction
@@ -460,17 +463,17 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             "businessUnit": this.userData.businessUnit
         };
 
-        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.traceableBOMService.getMemoText( memoTextReqDto )
-                .then( data => {
-                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            return this.traceableBOMService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.domain.memoText = data.memoHtml;
                     } else {
                         this.domain.memoText = '';
                     }
                     this.dataLoading = false;
                     deferred.resolve();
-                } );
+                });
         } else {
             this.domain.currentSelectedLowerRecord.memoText = '';
             this.domain.currentSelectedLowerRecord.memoTextEdited = false;

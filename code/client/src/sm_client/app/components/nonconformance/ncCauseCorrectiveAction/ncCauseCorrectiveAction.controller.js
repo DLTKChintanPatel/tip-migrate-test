@@ -352,7 +352,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     populateCodes () {
         this.ncLineItem.causeCodeList = [];
         if ( this.ncDomainData.ncCauseCodes ) {
-            this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes;
+            this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes.filter(row => row.ncTraceCauseScr === "T") ;
         }
         this.ncLineItem.correctCodeList = [];
         if ( this.ncDomainData.ncCaCodes ) {

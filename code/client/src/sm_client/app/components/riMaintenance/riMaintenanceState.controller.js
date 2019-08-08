@@ -1,4 +1,4 @@
-// LINT_TAG D85A13FD4DDAE102C356B16D959B806F4DD2593303752B8C4B30A051C8857AA0
+// LINT_TAG 2FFE10543505D3D5CD21F73E1668E53AC8F4FB0CB4914B5CB8596FF6C4BACEC3
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -179,7 +179,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                 params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',TRACE' : 'TRACE';
             }
             if (params.trace.systemLotFromHost) {
-                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',SYSTEM_LOT' : 'SYSTEM_LOT';
+                params.riRecord.traceFromHost = params.riRecord.traceFromHost ? params.riRecord.traceFromHost + ',SYSTEM' : 'SYSTEM';
             }
             delete params.riRecord.riComment;
             delete params.trace;

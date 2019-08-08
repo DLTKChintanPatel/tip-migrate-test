@@ -1,4 +1,4 @@
-// LINT_TAG E269B8BA30AEE0370364F0D6435326A615BAE5145B7E092D2F4C81A3C3BC8362
+// LINT_TAG 6E608AE0246976E628EE60BF6DB502940C48133871E1D4445817AC3FC0AD852C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,7 +9,7 @@ import * as dx from 'DevExpress';
 import chEscalationComponent from './chEscalation.component';
 import chEscalationService from './chEscalation.svc';
 
-let chEscalation = angular.module('chEscalation', [
+let chTypeEscalation = angular.module('chTypeEscalation', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider) => {
@@ -18,10 +18,10 @@ let chEscalation = angular.module('chEscalation', [
         $stateProvider
             .state('app.chtype.chescalation', {
                 "url":      '/chescalation',
-                "template": '<chescalation></chescalation>'
+                "template": '<chtypeescalation></chtypeescalation>'
             });
     })
-    .directive('chescalation', chEscalationComponent)
-    .factory('chEscalationService', chEscalationService.factory);
+    .directive('chtypeescalation', chEscalationComponent)
+    .factory('chTypeEscalationService', chEscalationService.factory);
 
-export default chEscalation;
+export default chTypeEscalation;

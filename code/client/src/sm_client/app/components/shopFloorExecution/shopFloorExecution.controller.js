@@ -1,4 +1,4 @@
-// LINT_TAG 454653D625B90AC1FB395647F59541C006EB904D64831E4AC6E8E8D002BFCB34
+// LINT_TAG B8B0DD9C19BFCF447BDDF5805A215803CBBC1F9C7677C139279B968D9D5E14CE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5823,7 +5823,8 @@ class ShopFloorExecutionController extends ComponentController {
                     // [ "stepOrder", "=", null ],
                     // "or",
                     // [
-                    [ "stepOrder", "=", currentOp.stepOrder ]
+                    [ "stepOrder", "=", currentOp.stepOrder ],
+                    [ "stepOrderSub", "=", currentOp.stepOrderSub ]
                     // ]
                 ];
             }
@@ -6286,11 +6287,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
-        let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
-        Promise.all( [ promise1 ] ).then( data => {
+        this.getUserPreference().then( () => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -6324,6 +6324,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                 } else {
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
@@ -6556,13 +6559,15 @@ class ShopFloorExecutionController extends ComponentController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

@@ -1,7 +1,7 @@
-// LINT_TAG 5A97FA0784781A1E0DECEE9B09A986F2BD31FCFF19F65E46CB221AB5DD0D52FC
+// LINT_TAG C142F078E931E9A5BD8E5504B50BC182972E8DFF08362281F0C50CF9CC24D581
 'use strict';
 import template from './businessUnitEmailIntegration.html!text';
-import controller from './businessUnitEmailIntegration.controller';
+import controller from './businessUnitEmailIntegrationState.controller';
 
 let businessUnitEmailIntegrationComponent = function () {
     return {

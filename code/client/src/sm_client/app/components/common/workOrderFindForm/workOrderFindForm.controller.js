@@ -1,4 +1,4 @@
-// LINT_TAG B925D0F5856CDE37902A73E46977EBB83A8A531D5FFAFCB9011477AF903BCD49
+// LINT_TAG D766DA6D3D116A463EB39D82DC1230B49D2123A56507B74F38C9E71FD37C1514
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,10 +10,11 @@ var woff;
 var  multiSelect;
 
 class WorkOrderFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, $compile, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService ) {
         super( 'WorkOrderFindFormController', dataService, $state, $q, $scope );
         this.name = 'workOrderFindForm';
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.workOrderListGridContainer = 'workOrderListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -114,15 +115,21 @@ class WorkOrderFindFormController extends ComponentController {
         };
         this.dataService.findWorkOrderList( params ).then( data => {
             if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element( '#workOrderQuery' ).modal( 'hide' );
-                angular.element( '#warningMess' ).modal( 'show' );
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.data.messageType == "INFO") {
+                    this.workOrderListGridData = data.data.list;
+                    if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
+                        this.isOKDisabled = true;
+                    }
+                    let dataGrid = getGridInstance( this.workOrderListGridContainer );
+                    dataGrid.repaint();
+                }
             } else {
                 this.workOrderListGridData = data.data.list;
                 if ( !this.workOrderListGridData || !( this.workOrderListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
                 }
-                var dataGrid = getGridInstance( this.workOrderListGridContainer );
+                let dataGrid = getGridInstance( this.workOrderListGridContainer );
                 dataGrid.repaint();
             }
         } );

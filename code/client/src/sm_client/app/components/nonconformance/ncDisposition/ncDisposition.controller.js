@@ -80,6 +80,8 @@ class ncDispositionController extends NonconformanceController {
         this.defectCode = {};
         this.defectCodes = [ { "defectCodes": '', "defLongDesc": '' } ];
         this.dispositionCodes = [];
+        this.isMultipleWorkOrderAttachedWithNC = false;
+        this.isMultiWorkWithZeroSplit = false;
 
         this.getDefectCodes().then(data => {
             if (data && data.length) {
@@ -219,13 +221,33 @@ class ncDispositionController extends NonconformanceController {
                     //Show Error or No?
 
                 } else {
-                    if ( data.ncMutipleReceiversList && data.ncMutipleReceiversList > 0 ) {
+                    if ( data.ncMutipleReceiversList && data.ncMutipleReceiversList.length > 0 ) {
                         self.isMutipleReceiverAttachedWithNC = true;
                     } else {
                         self.isMutipleReceiverAttachedWithNC = false;
                     }
                 }
             } );
+        }
+
+        if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
+            let params = {
+                "ncsn":         this.ncRecord.ncsn,
+                "businessUnit": this.ncRecord.businessUnit
+            };
+
+            this.dataService.getAssociatedWorkOrders(params).then(data => {
+                if (data.data.message) {
+                    //Show Error or No?
+
+                } else {
+                    if ( data.data.workOrderList && data.data.workOrderList.length > 0 ) {
+                        self.isMultipleWorkOrderAttachedWithNC = true;
+                    } else {
+                        self.isMultipleWorkOrderAttachedWithNC = false;
+                    }
+                }
+            });
         }
 
         this.ncStdDisElement = {
@@ -832,7 +854,7 @@ class ncDispositionController extends NonconformanceController {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
-                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes;
+                this.ncLineItem.ncCauseCodes  = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
             }
 
             this.ncLineItem.dispositions = [];
@@ -909,7 +931,9 @@ class ncDispositionController extends NonconformanceController {
 
             if ( this.ncRecord ) {
                 this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
+                if (!this.isMultiWorkWithZeroSplit) {
                 this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
+            }
             }
 
             let validate = "O";
@@ -1991,6 +2015,19 @@ class ncDispositionController extends NonconformanceController {
     addLetter() {
         // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
         let lineNum = this.getNextLineNumber(this.selectedLetter);
+        if (this.isMultipleWorkOrderAttachedWithNC && lineNum > 1) {
+            if (this.domain.ncType.allowZeroSplit != 'T') {
+                this.warningMessage = this.vari[0].NC_LETTER_CANNOT_BE_SPLIT_WHEN_MULTIPLE_WORK_ORDER;
+                this.displayErrorMessage(this.warningMessage);
+                return;
+            } else {
+                this.isMultiWorkWithZeroSplit = true;
+                this.setElementState( "lineQty", 'T', "O", "F" );
+            }
+        } else {
+            this.isMultiWorkWithZeroSplit = false;
+            this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
+        }
         let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);
         let causeCode = this.getCauseCodeForInsertingLine(this.selectedLetter);
         this.ncLineItem =
@@ -3502,7 +3539,7 @@ class ncDispositionController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && self.ncSerialMasterListBasedOnLetterForAssign == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;

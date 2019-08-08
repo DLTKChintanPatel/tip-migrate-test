@@ -1,10 +1,10 @@
-// LINT_TAG 4324F4627DB83669F022F0E213D0B55C0F92E25EA6C8C773AAB88074D17F27BF
+// LINT_TAG CD9A084FCDDF95D51C3EB14ABCA1A9DAC1FF7414088B5BBD56B2751C1ECC6CE1
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
-
+import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 class ncTypeSetupEscalationController extends ncTypeSetupController {
-    constructor(ncTypeSetupEscalationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupEscalationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupEscalation', dataService, nctypesetupdomain, ncTypeSetupEscalationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -14,9 +14,9 @@ class ncTypeSetupEscalationController extends ncTypeSetupController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();
-        
+
         let self = this;
-                
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -34,10 +34,21 @@ class ncTypeSetupEscalationController extends ncTypeSetupController {
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
+        }
+    }
+
+    openNotificationTemplateFindForm(dataField) {
+        this.templateFindFormDataField = dataField;
+        openNotificationTemplateFindForm(this, 'NC');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.ncType[this.templateFindFormDataField] = template.description;
         }
     }
 

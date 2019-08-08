@@ -1,4 +1,4 @@
-// LINT_TAG CBCA0AD826F104601CF28CB0333E1A7A04E3A52C1AE19300C196AB89009775C5
+// LINT_TAG A2404412E48E72DDA8AA210A95B43ECA2595BDF8B7DD5CE5065E3F0F2DA0F523
 
 'use strict';
 import $log from 'hlog';
@@ -232,12 +232,24 @@ class caDiscrepancyController extends CorrectiveActionController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.closureAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "CA",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
 
         this.setupAttachBars( this.discrepancyAttachSettings );
         this.setupAttachBars( this.eraAttachSettings );
         this.setupAttachBars( this.containmentAttachSettings );
         this.setupAttachBars( this.riskAssessmentAttachSettings );
         this.setupAttachBars( this.standardTextAttachSettings );
+        this.setupAttachBars( this.closureAttachmentSettings );
     }
 
     assingViewDataSources ( generalView, responseActionView, containmentActionView, riskAssessmentView, adminDrawerView ) {
@@ -708,7 +720,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+            this.lookUpUIElementById[element].isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
@@ -755,12 +767,12 @@ class caDiscrepancyController extends CorrectiveActionController {
         if (caType) {
             caType.typeStyle === 'T' ? this.lookUpUIElementById.descriptionText.displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.descriptionText.displayLabelID = "DISCREPANCY_DESCRIPTION";
 
-            this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F" );
+            this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab );
             this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
             this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
-            this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew );
-            this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew );
-            this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F" );
+            this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab );
+            this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab );
+            this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F", this.caType.editDefLocOnDiscrepTab );
             if ( caType.containment === 'T' ) {
                 this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
             }
@@ -806,6 +818,9 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     saveData ( cleanup, riskAssesment ) {
+        if (!this.caRecord) {
+            return this.$q.resolve(false);
+        }
         let promise;
         if (this.caLineItem.riskInitiated) {
             if (!riskAssesment) {
@@ -1652,11 +1667,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
+                    if (!this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
+                        this.setScreenViewOnly();
+                    }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
+                    this.setIsStatusViewOnly(!this.canEditThisStatus);
+                    this.canEditWithoutReverse = canEditWithoutReverse;
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
@@ -2011,6 +2031,59 @@ class caDiscrepancyController extends CorrectiveActionController {
             super.setHeaderInfo(this.caRecord, this.parentScope);
             this.saveData(false, true);
         }
+    }
+
+    openClosureComments() {
+        this.closureCommentsModel = "";
+        this.closureAttachmentSettings.attachmentGrp = 0;
+        angular.element('#closureCommentModel').modal('show');
+
+        let params = {
+            "businessUnit": this.caLineItem.businessUnit,
+            "casn":         this.caLineItem.casn,
+            "caLetter":     this.caLineItem.caLetter
+        };
+        this.caDiscrepancyService.getCaClsLetter( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
+                    this.closureAttachmentSettings.businessUnit = data.calineCls.businessUnit;
+                    let params1 = {
+                        "moduleType":   "CA",
+                        "rStatus":      "A",
+                        "mtsn":         data.calineCls.closureMtsn,
+                        "businessUnit": data.calineCls.businessUnit
+                    };
+                    if ( params1.mtsn != null && params1.mtsn != 0 ) {
+                        this.caDiscrepancyService.getMemoText(params1).then(data1 => {
+                            if ( data1.message ) {
+                                this.$state.go( 'error', { "data": data1.message } );
+                            } else {
+                                this.closureCommentsModel = data1.text;
+                            }
+                        });
+                    }
+                }
+            } );
+    }
+
+    saveClosureComments() {
+        angular.element('#closureCommentModel').modal('hide');
+        this.caLineItem.closureComments = this.closureCommentsModel;
+        this.caLineItem.closureCommentsEdited = true;
+        this.caLineItem.clsAttachmentGrp = this.closureAttachmentSettings.attachmentGrp;
+        this.saveData();
+    }
+
+    cancelClosureComments() {
+        this.caLineItem.closureCommentsEdited = false;
+    }
+
+    saveClosureAttachment(attach) {
+        this.closureAttachmentSettings.attachmentGrp = attach;
     }
 }
 

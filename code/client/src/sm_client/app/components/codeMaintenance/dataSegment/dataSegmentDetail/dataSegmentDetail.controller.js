@@ -1,4 +1,4 @@
-// LINT_TAG B8C51E767338F6F9E0C191B8F04101C6D5A0DDBFADA82B82BD1143F4BAB6B66C
+// LINT_TAG 3D814E47DDAE8B3CFBF2C702A2B2B541765258621716BB474609A9CCD05C9AF4
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -50,7 +50,9 @@ class DataSegmentDetailController extends DataSegmentController {
             self.loadData();
         });
         $scope.$on('SAVE_DATA', function (event, arg) {
-            self.addCustomElement();
+            if (self.isValidCustomElement()) {
+                self.addCustomElement();
+            }
         });
         $scope.$on('CANCEL_DATA', function (event, arg) {
             self.cancelChanges();
@@ -776,6 +778,24 @@ class DataSegmentDetailController extends DataSegmentController {
 
     selectInventoryItemNumberFind(data) {
         this.submitData.invItemNumber = data.inventoryItemNumber;
+    }
+
+    isValidCustomElement() {
+        let isValid = ((this.segmentRecord.appliesToOperation == true)
+        || (this.segmentRecord.appliesToAM == true)
+        || (this.segmentRecord.appliesToDM == true)
+        || (this.segmentRecord.appliesToGT == true)
+        || (this.segmentRecord.appliesToSN == true)
+        || (this.segmentRecord.appliesToCA == true)
+        || (this.segmentRecord.appliesToNC == true)
+        || (this.segmentRecord.appliesToRI == true)
+        || (this.segmentRecord.appliesToIP == true)
+        || (this.segmentRecord.appliesToCH == true));
+        if (!isValid) {
+            this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
+            angular.element('#warningModal').modal('show');
+        }
+        return isValid;
     }
 
     cleanup(eventType, event) {

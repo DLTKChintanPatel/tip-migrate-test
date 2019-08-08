@@ -1,8 +1,9 @@
-// LINT_TAG 1CA92AFA82BB91E382D8607DDBF5E624E023C07CB34D207398AD85AE3D34307B
+// LINT_TAG 28388B48A364E4BEFAD857363EA9E1B42C0378961FDD976FCA0E61920BE03583
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openNotificationTemplateFindForm } from "../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
 
 class DmTypeActivationController extends DmTypeController {
     constructor(dmTypeActivationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -87,6 +88,18 @@ class DmTypeActivationController extends DmTypeController {
 
     frequencyNumberDisable() {
 
+    }
+
+    openNotificationTemplateFindForm(dataField) {
+        this.templateFindFormDataField = dataField;
+        openNotificationTemplateFindForm(this, 'DM');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.dmType.dmTypeExt.notiTempltReassigned = template.description;
+            this.dataModified();
+        }
     }
 
     manageScreenAccess() {

@@ -1,4 +1,4 @@
-// LINT_TAG E9C0B8FE52C289D25A7CCF6E833E547B4EBBD924C64AE57D5FB6796C7CF61A88
+// LINT_TAG 9A582DCD60C38FAFDC21A64DC3022AB991EB0A67A6733CE856E4236FEBC4DFAD
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -20,7 +20,7 @@ import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationProm
 
 class GtProcessCaliResultsController extends GtResultController {
     constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
-        super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice);
+        super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -1275,7 +1275,8 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     remarkChanged() {
-        this.currentCalibRec.remarkText = $("inspRemarks").html();
+        //this.currentCalibRec.remarkText = $("inspRemarks").html();
+        this.currentCalibRec.remarkText = this.remarkText;
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
