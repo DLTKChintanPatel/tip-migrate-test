@@ -1,4 +1,4 @@
-// LINT_TAG 8EA8596D21CA86554F227F071E7F342B202CB4109E6EC50EB110077C89F20A90
+// LINT_TAG 785CF39B2286988377281554BEF41C662C26B5451EDDF73124932D4567E412A2
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.Collections;
@@ -351,7 +351,8 @@ public final class EnumTypes {
         VENDOR ("Vendor"),
         WORK_ORDER ("WorkOrder"),
         ASL_OUT ("ASLOut"),
-        RCEIVER_OUT ("ReceiverOut");
+        RCEIVER_OUT ("ReceiverOut"),
+        DEPARTMENT ("Department");
 
         private final String value;
 

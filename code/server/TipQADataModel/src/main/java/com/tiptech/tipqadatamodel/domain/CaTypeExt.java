@@ -1,5 +1,7 @@
-// LINT_TAG 9ADFD2A9BE1A77A5680D60E86E01E9452F546649B59BA93536EE8040A6A0AF72
+// LINT_TAG B0B131FCA1F2D5ABBA0ABC5B435B08BB910D3EB7D98B459E770368BEF8E53679
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  *
@@ -15,7 +17,7 @@ public class CaTypeExt {
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private String notiTempltEscalation;
-
+    @JsonIgnore
     private CaType caType;
 
     public CaTypeExt() {

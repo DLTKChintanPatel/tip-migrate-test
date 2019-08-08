@@ -1,5 +1,7 @@
-// LINT_TAG F13D3F56DCCDECBB471B4FF972D03F65822475D0291A872C0C2760C0F11BB5B4
+// LINT_TAG C188907201CCDA2B029D053B472E2AB0A7887672F82F83ED47D09E4D2C8DE819
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  *
@@ -10,6 +12,7 @@ public class AcSecurityGroupExt {
     private long acSecurityGroupPk;
     private String performSkillOverride;
     // one-to-one
+    @JsonIgnore
     private AcSecurityGroup acSecurityGroup;
     private String allowAccessSupplierAudit;
 
