@@ -1,4 +1,4 @@
-// LINT_TAG 4B51F8AB18C43850A3B063A69CAA2B93C105EE712DB9EA9EBF8CA93D1ED035C9
+// LINT_TAG 3A765230A9C7A7EB674E1515628A136B9D7E39EC5F5164ADE746F72FE29A92D0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -113,7 +113,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             "templateUrl": 'modalMessage.html',
             "controller":  modalController,
             "size":        modalSettings.size || 'sm',
-            "backdrop":    'static'
+            "backdrop":    'static',
+            "windowClass": 'zindex-for-attachment-warning-modal'
         });
     };
 

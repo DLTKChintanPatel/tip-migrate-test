@@ -130,6 +130,10 @@ class Enums {
         this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
         this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
         this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
+        this.SFE_TIME_LAPSE_INFO_GRID_CONTAINER = 'sfetimelapseinfogridcontainer';
+        this.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME = 'sfetimelapseinfogridgenericname'
+        this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
+        this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';

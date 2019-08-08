@@ -1,4 +1,4 @@
-// LINT_TAG F4F14A82486B57A49942FCB40338A60DAACD249267327ED04CA10AA393D47764
+// LINT_TAG 656B917EDBDC9CC1F59F58F049FCAA34E2961E8FFD896F4372D1F4636963A59E
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -14,6 +14,7 @@ import { openSupplierFindForm } from '../../../../common/supplierFindForm/suppli
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openNonconformanceFindForm } from '../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
+import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
 
 class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -136,6 +137,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.dateCompletionScheduledTo = null;
         this.domain.queryObject.workOrderStatus = "";
         this.domain.queryObject.priority = "";
+        this.domain.queryObject.workShift = "";
     }
 
     performQuery() {
@@ -187,7 +189,8 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             "dateCompletionScheduledFrom": this.domain.queryObject.dateCompletionScheduledFrom ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledFrom) : this.domain.queryObject.dateCompletionScheduledFrom,
             "dateCompletionScheduledTo":   this.domain.queryObject.dateCompletionScheduledTo ? this.dateToFrmtDate(this.domain.queryObject.dateCompletionScheduledTo) : this.domain.queryObject.dateCompletionScheduledTo,
             "workOrderStatus":             this.domain.queryObject.workOrderStatus,
-            "priority":                    this.domain.queryObject.priority
+            "priority":                    this.domain.queryObject.priority,
+            "workShift":                   this.domain.queryObject.workShift,
         };
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).then(data =>{
             if (data.message) {
@@ -278,6 +281,18 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         angular.element('#locationQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.locationCode = selectedRows[0].locateCode;
+        }
+    }
+
+    openWorkShiftForm() {
+        angular.element("#workShiftFind").modal("show");
+        openWorkShiftFindForm(this);
+    }
+
+    workShiftFindFormGridClickOK(selectedRows) {
+        angular.element('#workShiftFind').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            this.domain.queryObject.workShift = selectedRows[0].workShift;
         }
     }
 

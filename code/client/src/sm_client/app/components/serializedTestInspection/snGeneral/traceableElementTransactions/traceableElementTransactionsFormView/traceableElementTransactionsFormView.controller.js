@@ -1,4 +1,4 @@
-// LINT_TAG 8792ABDA2D7DF75FE9D6FC2E1DB6CD3CB5EEAAB070A480B599FB6544EDBAC8E5
+// LINT_TAG 3E5E8AB82DF52FA3A78015E0F5BE1C25B0D47D963C1D5BD1D988235F73401476
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -12,7 +12,7 @@ import { openLocationFindForm } from '../../../../common/locationFindForm/locati
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
-
+import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
 
 class traceableElementTransactionsFormViewController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsFormViewService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -43,53 +43,53 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         } );
 
         this.commentsAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "SN",
+            "isViewOnly":          true,
+            "moduleType":          "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.commentsHistAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "SN",
+            "isViewOnly":          true,
+            "moduleType":          "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.snSpecInstAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "SN",
+            "isViewOnly":          true,
+            "moduleType":          "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "attachmentGrpList": null,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "attachmentGrpList":   null,
+            "viewingDoc":          false
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             true,
-            "moduleType":             "SN",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "",
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
-            "attachmentGrpList" : null
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "attachmentGrpList":   null
         };
 
         this.setupAttachBars(self.commentsAttachSettings);
@@ -126,7 +126,6 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             }
         };
 
-
         $scope.$on('tip:logout', () => {
             $log.info("traceableElementTransactionsFormView tip:logout");
             self.removeOrAddListeners(false);
@@ -142,40 +141,39 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         });
 
         this.loadData();
-
     }
 
-    loadData(){
+    loadData() {
         this.isSfeReadOnly = false;
-        if(this.domain.selectedGridRow){
+        if (this.domain.selectedGridRow) {
             this.record = this.domain.selectedGridRow;
-            this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp
+            this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
             this.convertDate(this.record);
-        }else{
+        } else {
             this.record = {};
-            this.commentsAttachSettings.attachmentGrp = 0
+            this.commentsAttachSettings.attachmentGrp = 0;
         }
-        if(this.domain.isShopFloorTransaction){
+        if (this.domain.isShopFloorTransaction) {
             this.isSfeReadOnly = true;
         }
         this.commentsAttachSettings.isViewOnly = this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
-        this.loadCommentsData()
-        this.loadSpecInsData()
+        this.loadCommentsData();
+        this.loadSpecInsData();
     }
 
-    convertDate(record){
+    convertDate(record) {
         this.dateUidConfirmed = this.dateToFrmtDateDetailed( record.dateUidConfirmed );
         this.dateModifiedString = this.dateToFrmtDateDetailed(record.dateModified) ;
         this.record.opdatetime = this.frmtDateToDate( record.opdatetime );
     }
 
-    loadCommentsData(){
-        if(this.record){
-            $('#snComments').attr('contenteditable',!this.isSfeReadOnly && !this.isTraceElemTransactionsViewOnly());
+    loadCommentsData() {
+        if (this.record) {
+            $('#snComments').attr('contenteditable', !this.isSfeReadOnly && !this.isTraceElemTransactionsViewOnly());
             let memoTextReqDto = {
-                "moduleType": "SN",
-                "rStatus": "A",
-                "mtsn": this.record.transHistMtsn,
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.record.transHistMtsn,
                 "businessUnit": this.record.businessUnit
             };
 
@@ -185,79 +183,73 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
                             $("#snComments").html(this.snComments);
-                            this.record.commentText = this.snComments
-                        }
-                        else{
+                            this.record.commentText = this.snComments;
+                        } else {
                             $("#snComments").html("");
                         }
                     });
-            }
-            else{
+            } else {
                 $("#snComments").html("");
             }
-        }
-        else{
+        } else {
             $("#snComments").html("");
-            $('#snComments').attr('contenteditable',false);
+            $('#snComments').attr('contenteditable', false);
         }
     }
 
-    snCommentAttachmentSaveEvent(attachmentGrp){
+    snCommentAttachmentSaveEvent(attachmentGrp) {
         this.record.attachmentGrp = attachmentGrp;
-        this.dataModified()
+        this.dataModified();
     }
 
-    commentChanged(){
+    commentChanged() {
         this.record.commentText = $("#snComments").html();
         this.record.isCommentRevised = "T";
-        this.dataModified()
+        this.dataModified();
     }
 
-    loadSpecInsData(){
+    loadSpecInsData() {
         this.snSpecInstAttachSettings.attachmentGrpList = 0;
         this.visibleAttachmentSettings.attachmentGrpList = 0;
-        if(this.record && this.record.snsn && this.record.businessUnit){
-            let params ={
-                revision: this.record.revision,
-                businessUnit: this.record.businessUnit,
-                snsn: this.record.snsn
-            }
+        if (this.record && this.record.snsn && this.record.businessUnit) {
+            let params = {
+                "revision":     this.record.revision,
+                "businessUnit": this.record.businessUnit,
+                "snsn":         this.record.snsn
+            };
             this.traceableElementTransactionsFormViewService.getSnSpecInstructionsForSnTransHist(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element( "#traceElementTransFormViewWarningModal" ).modal( "show" );
-                }
-                else{
-                    let specInsData = data ? data: null
+                } else {
+                    let specInsData = data ? data : null;
                     this.loadSnSpecInstructionsData(specInsData);
                 }
-            })
+            });
         }
     }
 
-    loadSnSpecInstructionsData(specInsData){
-        if(specInsData){
+    loadSnSpecInstructionsData(specInsData) {
+        if (specInsData) {
             this.snSpecInstAttachSettings.attachmentGrpList = specInsData.attachmentGrpList;
             this.visibleAttachmentSettings.attachmentGrpList = specInsData.attachmentGrpViewableList;
-            $('#snSpecInst').attr('contenteditable',false);
+            $('#snSpecInst').attr('contenteditable', false);
             this.snSpecInstText = specInsData.snSpecTextHtml;
             $("#snSpecInst").html(this.snSpecInstText);
         }
-                       
     }
 
-    openAuditTrail(){
-        if(this.domain.selectedGridRow){
-            let params ={
-                snsn: this.domain.selectedGridRow.snsn,
-                businessUnit: this.domain.selectedGridRow.businessUnit
-            }
+    openAuditTrail() {
+        if (this.domain.selectedGridRow) {
+            let params = {
+                "snsn":         this.domain.selectedGridRow.snsn,
+                "businessUnit": this.domain.selectedGridRow.businessUnit
+            };
             this.traceableElementTransactionsFormViewService.getTraceElementTransactionsAuditTrail(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#traceElementTransFormViewWarningModal").modal("show");
-                }
-                else{
+                } else {
                     angular.element("#traceElementTransAuditModal").modal("show");
                     this.commentsHistAttachSettings.attachmentGrp = 0;
                     $("#snCommentsHist").html("");
@@ -294,12 +286,12 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.onRowClick = ( e ) => {
             this.selectedHistRec = e.data ? e.data : null;
             this.loadHistCommentsData();
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.historyListGridContainer, this.historyListGenericName, this.gridConfigList, this.vari[0], false );
@@ -309,15 +301,15 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         return gridConfig;
     }
 
-    loadHistCommentsData(){
+    loadHistCommentsData() {
         this.commentsHistAttachSettings.attachmentGrp = 0;
-        if(this.selectedHistRec){
-            this.commentsHistAttachSettings.attachmentGrp = this.selectedHistRec.attachmentGrp
-            $('#snCommentsHist').attr('contenteditable',false);
+        if (this.selectedHistRec) {
+            this.commentsHistAttachSettings.attachmentGrp = this.selectedHistRec.attachmentGrp;
+            $('#snCommentsHist').attr('contenteditable', false);
             let memoTextReqDto = {
-                "moduleType": "SN",
-                "rStatus": "A",
-                "mtsn": this.selectedHistRec.transHistMtsn,
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.selectedHistRec.transHistMtsn,
                 "businessUnit": this.selectedHistRec.businessUnit
             };
 
@@ -327,37 +319,32 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snCommentsHist = data.memoHtml;
                             $("#snCommentsHist").html(this.snCommentsHist);
-                        }
-                        else{
+                        } else {
                             $("#snCommentsHist").html("");
                         }
                     });
-            }
-            else{
+            } else {
                 $("#snCommentsHist").html("");
             }
-        }
-        else{
+        } else {
             $("#snCommentsHist").html("");
-            $('#snCommentsHist').attr('contenteditable',false);
+            $('#snCommentsHist').attr('contenteditable', false);
         }
     }
 
-
-    openPartNumberFindFormModal(fldName){
+    openPartNumberFindFormModal(fldName) {
         this.fldName = fldName;
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK(selectedRows){
+    partNumberFindFormGridClickOK(selectedRows) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(selectedRows && selectedRows.length > 0){
-            if(this.fldName == "PN"){
+        if (selectedRows && selectedRows.length > 0) {
+            if (this.fldName == "PN") {
                 this.record.partNumber = selectedRows[0].partNumber;
                 this.fldName = "";
                 this.dataModified();
-            }
-            else if( this.fldName == "COMP"){
+            } else if ( this.fldName == "COMP") {
                 this.record.component = selectedRows[0].partNumber;
                 this.fldName = "";
                 this.dataModified();
@@ -365,21 +352,20 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         }
     }
 
-    openWorkOrderFindFormModal(fldName){
+    openWorkOrderFindFormModal(fldName) {
         this.fldName = fldName;
-        angular.element("#WorkOrderFind").modal("show")
+        angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this, null, null);
     }
 
-    selectWorkOrderFind(selectedListRow){
-        angular.element("#WorkOrderFind").modal("hide")
-        if(selectedListRow){
-            if(this.fldName == "WO"){
+    selectWorkOrderFind(selectedListRow) {
+        angular.element("#WorkOrderFind").modal("hide");
+        if (selectedListRow) {
+            if (this.fldName == "WO") {
                 this.record.workOrder = selectedListRow.workOrder;
                 this.fldName = "";
                 this.dataModified();
-            }
-            else if( this.fldName == "PWO"){
+            } else if ( this.fldName == "PWO") {
                 this.record.prevWorkOrder = selectedListRow.workOrder;
                 this.fldName = "";
                 this.dataModified();
@@ -387,23 +373,22 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         }
     }
 
-    openOperationFindFormModal(fldName){
+    openOperationFindFormModal(fldName) {
         this.fldName = fldName;
-        angular.element("#OperationFind").modal("show")
-        let params ={
-            appliesTo:[]
-        }
+        angular.element("#OperationFind").modal("show");
+        let params = {
+            "appliesTo": []
+        };
         openOperationFindForm(this, params, false);
     }
 
-    selectOperationFind(selectedListRows){
-        if(selectedListRows && selectedListRows.length > 0){
-            if(this.fldName == "OC"){
+    selectOperationFind(selectedListRows) {
+        if (selectedListRows && selectedListRows.length > 0) {
+            if (this.fldName == "OC") {
                 this.record.operationCode = selectedListRows[0].operationCode;
                 this.fldName = "";
                 this.dataModified();
-            }
-            else if( this.fldName == "NOC"){
+            } else if ( this.fldName == "NOC") {
                 this.record.nextOperationCode = selectedListRows[0].operationCode;
                 this.fldName = "";
                 this.dataModified();
@@ -411,85 +396,97 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         }
     }
 
-    openLocationFindFormModal(){
+    openLocationFindFormModal() {
         angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+        openLocationFindForm(this, { "moduleType": "SN" }, false);
     }
 
-    locationFindFormGridClickOK(selectedRows){
-        angular.element('#locationQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.record.locateCode = selectedRows[0].locateCode;
             this.dataModified();
         }
     }
 
-    openProjectFindFormModal(){
-        angular.element("#projectQuery").modal("show")
+    openProjectFindFormModal() {
+        angular.element("#projectQuery").modal("show");
         openProjectFindForm(this, {}, false, false);
     }
 
-    projectFindFormGridClickOK(selectedRows){
-        angular.element('#projectQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    projectFindFormGridClickOK(selectedRows) {
+        angular.element('#projectQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.record.project = selectedRows[0].project;
             this.dataModified();
         }
     }
 
-    openWorkCenterFindFormModal(){
+    openWorkCenterFindFormModal() {
         openWorkCenterFindForm(this);
     }
 
-    workCenterFindFormGridClickOK(selectedListRow){
+    openWorkShiftForm() {
+        angular.element("#workShiftFind").modal("show");
+        openWorkShiftFindForm(this);
+    }
+
+    workShiftFindFormGridClickOK(selectedRows) {
+        angular.element('#workShiftFind').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
+            this.record.workShift = selectedRows[0].workShift;
+            this.dataModified();
+        }
+    }
+
+    workCenterFindFormGridClickOK(selectedListRow) {
         angular.element('#workCenterQuery').modal('hide');
-        if(selectedListRow){
+        if (selectedListRow) {
             this.record.workCenter = selectedListRow.workCenter;
             this.dataModified();
         }
     }
 
-    openFactoryFindFormModal(){
+    openFactoryFindFormModal() {
         openFactoryFindForm(this, "SN", false);
     }
 
-    factoryFindFormGridClickOK(selectedRows){
-        angular.element('#factoryQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    factoryFindFormGridClickOK(selectedRows) {
+        angular.element('#factoryQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.record.factoryCode = selectedRows[0].factoryCode;
             this.dataModified();
         }
     }
 
-    openDefectCodeFindFormModal(){
+    openDefectCodeFindFormModal() {
         openDefectCodeFindForm(this, null, false);
     }
 
-    defectCodeFindFormGridClickOK(selectedRows){
-        if(selectedRows && selectedRows.length > 0){
+    defectCodeFindFormGridClickOK(selectedRows) {
+        if (selectedRows && selectedRows.length > 0) {
             this.record.defectnum = selectedRows[0].defectCode;
             this.dataModified();
         }
     }
 
-    openSupplierFindFormModal(){
+    openSupplierFindFormModal() {
         angular.element("#supplierQuery").modal("show");
         openSupplierFindForm(this);
     }
 
-    supplierFindFormGridClickOK(supplierRowData){
-        if(supplierRowData){
+    supplierFindFormGridClickOK(supplierRowData) {
+        if (supplierRowData) {
             this.record.compvend = supplierRowData.supplierNumber;
             this.dataModified();
         }
     }
 
-
     validateSupplierAndGetSiteCodes() {
         if (this.record && this.record.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier": this.record.supplier
+                "supplier":     this.record.supplier
             };
             this.traceableElementTransactionsFormViewService.validateSupplier(params).then(data => {
                 this.domain.siteCodeList = data.siteCodeList || [];
@@ -508,7 +505,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedGridRow){
+                if (this.domain.selectedGridRow) {
                     if (this.domain.dataChanged ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -528,8 +525,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 break;
         }
         return doLogout;
-     }
-
+    }
 }
 
 export default traceableElementTransactionsFormViewController;

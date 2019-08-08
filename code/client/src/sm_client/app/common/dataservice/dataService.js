@@ -1,4 +1,4 @@
-// LINT_TAG 95F83DDAB0FDF7F8CB1FA9E3C71F645311673744F0A476A38085E3CE65D1713E
+// LINT_TAG 70BBAE53A09985F05B0DFB431E8FCD84A7C9E1119107857CEAD087487FB71147
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7862,6 +7862,22 @@ class DataService {
 
     saveRiNumCustomDataCalcHist(params) {
         return this.doPut('ri/saveRiNumCustomDataCalcHist', params);
+    }
+
+    getTimeLapseOperationData(params){
+        return this.doPut('sf/getTimeLapseOperationData', params)
+    }
+
+    getTimeLapseWarningData(params) {
+        return this.doPut('sf/getTimeLapseWarningData', params);
+    }
+
+    getCustomDataCalcRunTimeDataForSn(params) {
+        return this.doPut('sn/dataCapture/getCustDataCalcRunTimeForSn', params);
+    }
+
+    saveCustomDataCalcRunTimeDataForSn(params) {
+        return this.doPut('sn/dataCapture/saveCustDataCalcRunTimeForSn', params);
     }
 
     static factory($q, $http, restService) {

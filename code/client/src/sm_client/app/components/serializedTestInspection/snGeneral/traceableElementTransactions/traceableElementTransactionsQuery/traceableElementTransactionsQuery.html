@@ -113,6 +113,15 @@
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.toolNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6 has-feedback">
+                    <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.queryObject.workShift" >
+                    <span ng-click="vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
         </div>
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
@@ -416,6 +425,7 @@
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 <tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
 <tipnonconformancefindform lang='vm.vari[0]' pagescope='vm'></tipnonconformancefindform>
+<tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="warningMessTraceEleTransactQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

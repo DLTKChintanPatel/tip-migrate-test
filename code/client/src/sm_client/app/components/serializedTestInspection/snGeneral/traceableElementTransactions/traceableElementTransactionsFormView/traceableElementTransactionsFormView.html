@@ -134,6 +134,10 @@
                         }}</label>
                     <input type="number"  class="form-control" ng-model="vm.record.stepOrderSub" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
                 </div>
+                <div class="col-md-4 col-sm-12 has-feedback">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}">{{vm.vari[0].WORK_SHIFT}}</label>
+                    <input type="text"  class="form-control" ng-model="vm.record.workShift" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12 has-feedback">
@@ -470,3 +474,4 @@
 <tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 <tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
+<tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>

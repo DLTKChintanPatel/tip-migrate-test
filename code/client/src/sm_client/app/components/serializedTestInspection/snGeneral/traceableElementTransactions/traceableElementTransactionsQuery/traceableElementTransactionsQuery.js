@@ -1,4 +1,4 @@
-// LINT_TAG 87D5FB9D8266F94854D75ED0DB5F591F78BC457AA6BC5AEC53613569C22F996F
+// LINT_TAG DF54F8EF44E6535FF6C3F05233FE7228CBCC48BEFD4E9B53937E4BB578BBAAE1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,13 +18,15 @@ import supplierFindForm from '../../../../common/supplierFindForm/supplierFindFo
 import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';
 import nonconformanceFindForm from '../../../../common/nonconformanceFindForm/nonconformanceFindForm';
 import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
+import workShiftFindFormModule from '../../../../common/workShiftFindForm/workShiftFindForm';
 
 let traceableelementtransactionsquery = angular.module( 'traceableelementtransactionsquery', [
     'ui.router',
     'ui.bootstrap',
     'partnumberfindform', 'operationfindform', 'workorderfindform',
     'factoryfindform', 'workcenterfind', 'locationfindform', 'reassigneefindform',
-    'routecodefindform', 'supplierfindform', 'defectcodefindform', 'nonconformancefindform', 'projectfindform'
+    'routecodefindform', 'supplierfindform', 'defectcodefindform', 'nonconformancefindform', 'projectfindform',
+    workShiftFindFormModule.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -573,9 +573,48 @@
                     <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
                     <hr style="margin-top: 0px;"/>
                     <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
+                        <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
                             <div>
-                                <div class="col-sm-12 tipqaui-dotted-border">
+                                <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
+                                        <div class='col-sm-3 text-left'>
+                                                <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goFirstCustom(element)">
+                                                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                                            </button>
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goBackCustom(element)">
+                                                <i class="glyphicon glyphicon-backward noMargin"></i>
+                                            </button>
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goForwardCustom(element)">
+                                                <i class="glyphicon glyphicon-forward noMargin"></i>
+                                            </button>
+                                            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
+                                                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                                            </button>
+                                            <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                            <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id]" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                            <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
+                                        </div>
+                                </div>
+                                <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
+                                        <div class='col-xs-12 margin-btn-rows' style="height: 400px">
+                                                <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
+                                                gridconfig="vm.customDataCalcGridConfig"
+                                                results="vm.customDataCalcGridData[element.id]"
+                                                lang= "vm.vari[0]"
+                                                pagescope= "vm"></tipgrid>
+                                        </div>
+                                </div>
+                                <div class="col-sm-12 tipqaui-dotted-border" ng-show = "element.elementType != 'customDataCalculation'">
                                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                     <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'timeControlled'">
                                         <div class="col-sm-6" style="padding-left: 0px">
@@ -609,6 +648,85 @@
                                                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.invItemNumberGridContainer + element.id]"
                                                 lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
                                             </tipgrid>
+                                        </div>
+                                    </div>
+                                    <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <h3><strong>{{vm.vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label>{{vm.vari[0].OPERATION_CODE}}</label>
+                                            </div>
+                                            <div class="col-sm-3" style="padding: 0px">
+                                                <div class="col-sm-6">
+                                                    <label>{{vm.vari[0].STEP_ORDER}}</label>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label>{{vm.vari[0].SEGMENT_NAME}}</label>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label>{{vm.vari[0].COMPLETION_DATE_TIME}}</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" />
+                                            </div>
+                                            <div class="col-sm-3" style="padding: 0px">
+                                                <div class="col-sm-6">
+                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" />
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" />
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" />
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" />
+                                            </div>
+                                        </div>
+                                        <hr class="sqm-hr">
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <label>{{vm.vari[0].END_TIME}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementData[element.id]" />
+                                                    </div>
+                                                    <div class="col-sm-1">
+                                                        <button class="btn btn-default btn-sm" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                                                            {{vm.vari[0].STAMP}}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="padding-top: 5px;">
+                                            <div class='col-xs-12 col-sm-12 margin-btn-rows'>
+                                                <!--+ element.id-->
+                                                <tipgrid 
+                                                    gridcontainer="vm.sfeTimeLapseInfoGridContainer + element.id"
+                                                    gridconfig="vm.timeLapseInfoGridConfig"
+                                                    results="vm.timeLapseInfoGridDataCollection[element.id]" 
+                                                    gridcanedit="false"
+                                                    stategenericname="vm.sfeTimeLapseInfoGridGenericName" 
+                                                    lang="vm.vari[0]" 
+                                                    pagescope="vm">
+                                                </tipgrid>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1521,6 +1639,107 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.singleTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.singleTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Time Lapse Warning Prompt -->
+<div class="modal" id="timeLapseWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">{{vm.vari[0].WORK_ORDER_IN_TIME_MANAGED_PROCESS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <h5 class="col-sm-12"><strong>{{vm.vari[0].COMMENCEMENT_OPERATION}}</strong></h5>
+                </div>
+                <div class="row">
+                    <div class='col-xs-12 col-sm-9 margin-btn-rows'>
+                        <tipgrid 
+                            gridcontainer="vm.sfeTimeLapseCommencementGridContainer"
+                            gridconfig="vm.timeLapseCommencementGridConfig" 
+                            results="vm.timeLapseCommencementGridData"
+                            gridcanedit="false" 
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9" style="padding: 0px">
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].CURRENT_OPERATION}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <label>{{vm.vari[0].CURRENT_DATE_TIME}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-9" style="padding: 0px">
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="text" ng-readonly="true" ng-model="vm.domain.currentOperationInfo.operation.operationCode" />
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="text" ng-readonly="true"
+                                ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrder" />
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="text" ng-readonly="true"
+                                ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" />
+                        </div>
+                        <div class="col-sm-3">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM"
+                                ng-readonly="true" ng-model="vm.timeLapseWarningData.currentTime" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-7 pull-right" style="padding:0px;">
+                        <div class="col-sm-6">
+                            <h5><strong>{{vm.vari[0].WARNING_DATE}}</strong></h5>
+                        </div>
+                        <div class="col-sm-6">
+                            <h5><strong>{{vm.vari[0].MUST_COMPLETE_EXPIRATION_DATE}}</strong></h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-7 pull-right" style="padding:0px;">
+                        <div class="col-sm-6">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="vm.timeLapseWarningData.warningDate" />
+                        </div>
+                        <div class="col-sm-6">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="vm.timeLapseWarningData.mustCompletionDate" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <h5 class="col-sm-12"><strong>{{vm.vari[0].COMPLETION_OPERATION}}</strong></h5>
+                </div>
+                <div class="row">
+                    <div class='col-xs-12 col-sm-12 margin-btn-rows'>
+                        <tipgrid 
+                            gridcontainer="vm.sfeTimeLapseCompletionGridContainer"
+                            gridconfig="vm.timeLapseCompletionGridConfig" 
+                            results="vm.timeLapseCompletionGridData"
+                            gridcanedit="false" 
+                            lang="vm.vari[0]" 
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.closeTimeLapseWarning()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
