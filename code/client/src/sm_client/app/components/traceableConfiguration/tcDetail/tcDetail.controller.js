@@ -1,4 +1,4 @@
-// LINT_TAG BAAF1272EC3CF52587AC463F3BB5D3CC0CF9E3DB4F8D12E78DBEF457E498B6B4
+// LINT_TAG FBCD0C6FBE519B25DD2439483862B897E2A6D64234CA25C70B4BC8162D061074
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -148,6 +148,10 @@ class TcDetailController extends TraceableConfigurationController {
         }
 
         $log.info( "gridCanEdit: ", this.gridCanEdit );
+
+        this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
+        // this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
 
         this.tcLowerAuditList = [];
         this.defaultUiFields();
@@ -2617,10 +2621,6 @@ class TcDetailController extends TraceableConfigurationController {
 
     openBomPartRevModal(gridData) {
         angular.element("#bomPartRevModal").modal("show");
-        this.newTcRecord.traceBomPartRev = null;
-        this.selectBOMPartRevContainer = "selectBOMPartRevContainerForTc";
-        // this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
-        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
         this.snBOMUpperList = gridData ? gridData : [];
     }
 
