@@ -1,4 +1,4 @@
-// LINT_TAG 2766F8540969958F24F4AD7EF8D8413B970FEC0F66BD84245FF86B028C6C0B23
+// LINT_TAG 84460BCCF6455E3D2CC5DB192E679DA08E4D7076330FA2C9619786F4A1B1C56C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -97,8 +97,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.isFromNcUIConfig ) {
             self.activate();
         } else {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
-            angular.element( '#warningMessNcCause' ).modal( 'show' );
+            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
+            }
         }
         setTimeout( function () {
             self.dataLoading = false;
@@ -198,7 +200,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -1000,7 +1002,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcWca != 'T' && this.ncRecord.ncStatus == 'WCA' ) {
                 this.domain.setProcessEnabled( false );
-    }
+            }
         }
     }
 
