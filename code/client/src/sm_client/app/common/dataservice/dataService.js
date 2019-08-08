@@ -1,4 +1,4 @@
-// LINT_TAG E91208697086561A9A8D7DF3051E82018F1896CEE95654B524BA8F4802ED75FD
+// LINT_TAG E1AB922B2EF9954A31F83D07E7B650216BCDC1FD7721F3EEF387BFB19D72BC26
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1543,6 +1543,10 @@ class DataService {
         return this.doPut('audit/getAuditResult', params);
     }
 
+    addAuditResult(params) {
+        return this.doPut('audit/addAuditResult', params);
+    }
+
     getAmMemoText(params) {
         return this.doPut('audit/memotext', params);
     }
@@ -2941,6 +2945,19 @@ class DataService {
 
     voidNonconformance(params) {
         return this.doPut('nc/voidNonconformance', params);
+    }
+
+    // NC Popup 75
+    getNcPopup75Data(params) {
+        return this.doPut('nc/getNcPopup75Data', params);
+    }
+
+    saveUpdateNcPopup75DetailData(params) {
+        return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    getPopupListData(params) {
+        return this.doPut('nc/getPopupListData', params);
     }
 
     // DEMO FOR CREE
@@ -7703,6 +7720,10 @@ class DataService {
 
     deleteNotificationTemplate(params) {
         return this.doPut("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
+    getEmailMsg(params) {
+        return this.doPut("interface/getEmailMsg", params);
     }
 
     static factory($q, $http, restService) {

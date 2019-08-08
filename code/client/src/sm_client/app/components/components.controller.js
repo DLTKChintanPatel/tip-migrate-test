@@ -1,4 +1,4 @@
-// LINT_TAG 8839E305A1FEE77AB10B29859903275412F615101320D4A74C5E78D439BD02CA
+// LINT_TAG 2B7FE5ADCD856095CD7385E4BBF6441204F2A5F3D9959B294CFD30F7C21E006C
 /**
  * Base controller class
  */
@@ -41,7 +41,7 @@ class ComponentController {
             if (this.userData) {
                 if (!domain.businessUnit || (domain.businessUnit && domain.businessUnit != this.userData.businessUnit)) {
                     domain.businessUnit = this.userData.businessUnit;
-                    domain.constructor();
+                    domain.constructor(null, $q, dataService);
                 }
             }
         }

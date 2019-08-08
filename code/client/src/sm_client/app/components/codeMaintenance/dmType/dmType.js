@@ -1,4 +1,4 @@
-// LINT_TAG B760C106704662E72305F78D81AA98D639BB6CEA2C7F2D6894646C0961518CA8
+// LINT_TAG 75696E31C41803B858AB9A8EFA6E99D4FC65760A4C68E893D5DFF8505401BE7D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -39,7 +39,7 @@ let dmtype = angular.module( 'app.dmtype', [
     //dmTypeUiConfig.name,
     dmTypeIntegration.name,
     //dmTypeCodeUsage.name,
-	//dmTypePopup.name,
+    //dmTypePopup.name,
     dmTypeValidation.name,
     dmTypeVoidRevReassign.name,
     dmTypeApprovalGroup.name,

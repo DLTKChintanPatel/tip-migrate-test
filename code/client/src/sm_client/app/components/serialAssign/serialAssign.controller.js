@@ -1,4 +1,4 @@
-// LINT_TAG F6F6F61D88A82A8B2D32E4CE7B77257C0C5ED845E252E2F9CFD97953B45B2202
+// LINT_TAG EE35A767EA9807BAFE387F42E73F5BC729A255AD1E60246561C75AFB6F8C27C2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1890,7 +1890,7 @@ class SerialAssignController extends ComponentController {
             "partRevision": this.workOrderData.partRevision
         };
         return this.serialAssignService.getConfigurationPartRev( params ).then( data =>{
-            this.configurationPartRev = data.partRev;
+            this.configurationPartRev = data.partRev ? data.partRev : this.snSetup.substPartRev;
             if ( data.message ) {
                 if ( data.message == "NO_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -1903,6 +1903,9 @@ class SerialAssignController extends ComponentController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                 } else {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element( '#warningMess' ).modal( 'show' );
@@ -2096,6 +2099,7 @@ class SerialAssignController extends ComponentController {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

@@ -1,8 +1,8 @@
-// LINT_TAG 2F92165CB7DA7D3BD887CE181442979BC495C91C30DBE9C9BF92257F5CBE0B86
+// LINT_TAG 46C682B078211465F82073DDC045D66271A24D4E807D8F4F783CC9A3F1EEDD7A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
-import {openNotificationTemplateFindForm} from '../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class ncTypeSetupNotificationController extends ncTypeSetupController {
     constructor(ncTypeSetupNotificationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {

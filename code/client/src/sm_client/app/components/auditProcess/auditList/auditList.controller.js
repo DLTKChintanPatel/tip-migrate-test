@@ -1,4 +1,4 @@
-// LINT_TAG 167CA69314E003B440B5FB0CCDBD57AEC27520756D1DE2E26FA81ECA347CC5EC
+// LINT_TAG CBE81DDA361C1D6327D348BAE96E5C8A6BEF6214B05B5369E9E7A261704E909A
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -92,6 +92,13 @@ class AuditListController extends AuditProcessController {
         $scope.$on('AM_RELOAD', function(event, arg) {
             self.reloadGridData();
         });
+
+        this.domain.isAuditReadOnly = true;
+        if (this.userData.menuAccessMap.AMfrmAMAudit384) {
+            if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
+                this.domain.isAuditReadOnly = false;
+            }
+        }
     }
 
     initDragging($gridElement, self) {

@@ -1,4 +1,4 @@
-// LINT_TAG 217937BBA752A5ABCBD8AB5978A2F17D59F8D2058524A970A46C0BE3F1A364B8
+// LINT_TAG 5AA63995A284FE73DFF2CA551B3D4DB333CF5EB630B78C93B64BA85C6C408433
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -22,6 +22,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
+import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
@@ -2845,7 +2846,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord && (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse)) && !this.isStatusViewOnly;
+            return !this.caLinkedDocumentModified && this.caRecord && (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) && !this.isStatusViewOnly;
         }
     }
 
@@ -2938,6 +2939,9 @@ class CaIdentificationController extends CorrectiveActionController {
     saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             let modLinkSn = this.parseSerialNumber(this.caLinkedDocumentModifiedRow.modLinkNum);
+            if (this.caLinkedDocumentModifiedRow.modLinkFrom === "AM") {
+                modLinkSn = this.caLinkedDocumentModifiedRow.modLinkNum;
+            }
             if (modLinkSn !== null) {
                 let params = {
                     "linkedDocument": {
@@ -2972,7 +2976,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     cancelCaLinkedDocumentChanges () {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0) {
+            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
                 this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
             } else if (this.caLinkedDocumentSavedRow) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
@@ -3058,6 +3062,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openComplaintFindForm(this, false);
                 }, 0);
+            } else if (row.modLinkFrom == 'AM') {
+                this.findFormLoaded.audit = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    openAuditFindForm(this, false);
+                }, 0);
             }
         }
     }
@@ -3098,6 +3107,12 @@ class CaIdentificationController extends CorrectiveActionController {
     complaintFindFormGridClickOK(row) {
         if (row) {
             this.updateModLinkNumForFindForm(row.chnumber);
+        }
+    }
+
+    auditFindFormGridClickOK(rows) {
+        if (rows && rows.length > 0) {
+            this.updateModLinkNumForFindForm(rows[0].amsn);
         }
     }
 

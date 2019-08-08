@@ -1,4 +1,4 @@
-// LINT_TAG 9BD8010E3558CB9FAA2F0CC50A3D94AEA7DF57163F6EEA6EBF60A280EB05F345
+// LINT_TAG A45FCA91ACAE47FE4B5E8FF6ECBA526B0BC8FF92B5967F0ED616C0F5649E4959
 'use strict';
 import $log from 'hlog';
 
@@ -10,28 +10,18 @@ class BusinessUnitEmailIntegrationController extends BusinessUnitIntegrationCont
         super.activate();
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
         this.domain = businessUnitEmailIntegrationDomain;
         this.businessUnitEmailIntegrationService = businessUnitEmailIntegrationService;
-
-        this.getAgentDetail();
     }
 
-    getAgentDetail() {
-        let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "agentType":     "EMAIL",
-            "interfaceType": "CRONS"
-        };
+    booleanToTF(val) {
+        return val == "true" ? "T" : "F";
+    }
 
-        this.dataService.getAgentDetail(params).then(data => {
-            let p = 1;
-            // if (data.data.agentDetail) {
-            //     this.domain.agentDetail = data.data.agentDetail;
-            // } else {
-            //     this.domain.agentDetail = [];
-            // }
-        });
+    TFtoBoolean(val) {
+        return val == "T" ? "true" : "false";
     }
 }
 

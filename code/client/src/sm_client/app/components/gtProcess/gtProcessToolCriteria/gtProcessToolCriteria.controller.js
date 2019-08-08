@@ -1,4 +1,4 @@
-// LINT_TAG 69A354CD72148DCB2EB0E38D723AC83DBE382BD4F1EF066BBFE7DAB3574BD66B
+// LINT_TAG 6F4AA535B3F06EE0967430549C56F4126876253F1C8D5AFBE86817E1B0B2E4FB
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -14,10 +14,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
-        this.domain = gtprocessdomain;
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-        this.userData = this.dataService.getUser().getUserData();
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.futureRowIndex = null;
@@ -52,47 +50,37 @@ class GtProcessToolCriteriaController extends GtProcessController {
         } );
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.domain.resetToolCriteria();
+            self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
+            self.loadInspectionData();
+            self.activateCal(self);
+            //self.$state.go(self.$state.current, {}, { "reload": true });
         } );
 
-        $scope.$on('tip:logout', () => {
-            $log.info("gtToolCriteria tip:logout");
-            self.removeOrAddListeners(false);
-            var doLogout = self.cleanup("tip:logout");
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                self.logout(true);
-            } else {
-                self.springlogout();
-            }
-        });
-
-        this.activateCal();
+        this.activateCal(this);
     }
 
-    activateCal() {
+    activateCal(self) {
         $( "#gtInspectionImageDiv" ).draggable( {
             "handle": 'img',
         } );
-        this.attachmentBarSetup();
-        this.setScreenAccess();
+        self.attachmentBarSetup();
+        self.setScreenAccess(self);
     }
 
-    setScreenAccess() {
-        this.screenViewOnly = false;
-        if (this.domain.gtSelectRow.inspStatus != "S") {
-            if (this.domain.gtSelectRow.inspStatus == "C") {
-                if (this.userData.gtData.gtPwadmin.editClosedCal === "T" && this.domain.gtSelectRow.inspStatus == "C") {
-                    this.screenViewOnly = false;
-                } else if (this.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && this.domain.gtSelectRow.inspStatus == "P") {
-                    this.screenViewOnly = false;
+    setScreenAccess(self) {
+        self.screenViewOnly = false;
+        if (self.domain.gtSelectRow.inspStatus != "S") {
+            if (self.domain.gtSelectRow.inspStatus == "C") {
+                if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.gtSelectRow.inspStatus == "C") {
+                    self.screenViewOnly = false;
+                } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.gtSelectRow.inspStatus == "P") {
+                    self.screenViewOnly = false;
                 } else {
-                    this.screenViewOnly = true;
+                    self.screenViewOnly = true;
                 }
             } else {
-                this.screenViewOnly = true;
+                self.screenViewOnly = true;
             }
         }
 
@@ -1106,20 +1094,21 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 break;
             case "stateChange": {
                 $log.info( "cleanup event: ", event );
+                let goingTo = super.getGoingToState();
+                $log.info( "goingtostate=", goingTo );
                 if ( event ) {
-                    //Need to show warning when user wants to navigate to different screen without saving
-                    if ( this.domain.recordEdited ) {
-                        this.goingToStateWithoutSaving = super.getGoingToState();
+                    if (this.domain.recordEdited) {
                         event.preventDefault();
                         doLogout = false;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element( '#gToolCriteriatWarn' ).modal( 'show' );
-                        break;
+                        this.messageDialogBoxService.show("WARN_ON_NAVIGATION", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.domain.recordEdited = false;
+                                this.$state.go(goingTo, {});
+                            }
+                        });
                     }
                 }
                 super.cleanup();
-                let goingTo = super.getGoingToState();
-                $log.info( "goingtostate=", goingTo );
                 doLogout = false;
                 break;
             }

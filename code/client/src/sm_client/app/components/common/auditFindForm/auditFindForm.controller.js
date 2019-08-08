@@ -1,17 +1,17 @@
-// LINT_TAG B647513B9AB31195C1ADCAB3FE85FE547A120DC52F2644BD00C2C4BDC26BB766
+// LINT_TAG 517708DED16951B2F764E8CE3509AF5B8D400C7598882839827681AA5CC77512
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import {getGridInstance} from '../../grid/grid.controller';
-import {openLocationFindForm} from '../locationFindForm/locationFindForm.controller'
-import {openFactoryFindForm} from '../factoryFindForm/factoryFindForm.controller'
-import {openCustomerFindForm} from '../customerFindForm/customerFindForm.controller'
-import {openProgramFindForm} from '../programFindForm/programFindForm.controller';
-import {openProjectFindForm} from '../projectFindForm/projectFindForm.controller'
-import {openPartGroupFindForm} from '../partGroupFindForm/partGroupFindForm.controller';
-import {openSupplierFindForm} from '../supplierFindForm/supplierFindForm.controller';
-import {openPartNumberFindForm} from '../partNumberFindForm/partNumberFindForm.controller';
-import {openCommodityFindForm} from '../commodityFindForm/commodityFindForm.controller';
+import { getGridInstance } from '../../grid/grid.controller';
+import { openLocationFindForm } from '../locationFindForm/locationFindForm.controller';
+import { openFactoryFindForm } from '../factoryFindForm/factoryFindForm.controller';
+import { openCustomerFindForm } from '../customerFindForm/customerFindForm.controller';
+import { openProgramFindForm } from '../programFindForm/programFindForm.controller';
+import { openProjectFindForm } from '../projectFindForm/projectFindForm.controller';
+import { openPartGroupFindForm } from '../partGroupFindForm/partGroupFindForm.controller';
+import { openSupplierFindForm } from '../supplierFindForm/supplierFindForm.controller';
+import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller';
+import { openCommodityFindForm } from '../commodityFindForm/commodityFindForm.controller';
 import moment from 'moment';
 
 let parentScope = {};
@@ -69,23 +69,23 @@ class AuditFindFormController {
         }
 
         let params = {
-            amsn: this.findForm.sequenceNumber,
-            supplier: this.findForm.supplier,
-            factoryCode: this.findForm.factoryCode,
-            location: this.findForm.locationCode,
-            dateStartedFrom: dateStartedFrom ? dateStartedFrom.toLocaleDateString() : null,
-            dateStartedTo: dateStartedTo ? dateStartedTo.toLocaleDateString() : null,
-            dateCompletedFrom: dateCompletedFrom ? dateCompletedFrom.toLocaleDateString() : null,
-            dateCompletedTo: dateCompletedTo ? dateCompletedTo.toLocaleDateString() : null,
-            dateModifiedFrom: dateModifiedFrom ? dateModifiedFrom.toLocaleDateString() : null,
-            dateModifiedTo: dateModifiedTo ? dateModifiedTo.toLocaleDateString() : null,
-            customerNumber: this.findForm.customer,
-            programCode: this.findForm.programCode,
-            project: this.findForm.project,
-            partNumber: this.findForm.partNumber,
-            commRefNumb: this.findForm.commodityCode,
-            partGroup: this.findForm.partGrp,
-            businessUnit: this.userData.businessUnit
+            "amsn":              this.findForm.sequenceNumber,
+            "supplier":          this.findForm.supplier,
+            "factoryCode":       this.findForm.factoryCode,
+            "location":          this.findForm.locationCode,
+            "dateStartedFrom":   dateStartedFrom ? dateStartedFrom.toLocaleDateString() : null,
+            "dateStartedTo":     dateStartedTo ? dateStartedTo.toLocaleDateString() : null,
+            "dateCompletedFrom": dateCompletedFrom ? dateCompletedFrom.toLocaleDateString() : null,
+            "dateCompletedTo":   dateCompletedTo ? dateCompletedTo.toLocaleDateString() : null,
+            "dateModifiedFrom":  dateModifiedFrom ? dateModifiedFrom.toLocaleDateString() : null,
+            "dateModifiedTo":    dateModifiedTo ? dateModifiedTo.toLocaleDateString() : null,
+            "customerNumber":    this.findForm.customer,
+            "programCode":       this.findForm.programCode,
+            "project":           this.findForm.project,
+            "partNumber":        this.findForm.partNumber,
+            "commRefNumb":       this.findForm.commodityCode,
+            "partGroup":         this.findForm.partGrp,
+            "businessUnit":      this.userData.businessUnit
         };
 
         this.dataService
@@ -103,7 +103,7 @@ class AuditFindFormController {
                         this.isOKDisabled = false;
                     }
                 }
-            })
+            });
     }
 
     getAuditListGridConfig() {
@@ -112,9 +112,9 @@ class AuditFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
-        gridConfig['height'] = 320
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -141,63 +141,64 @@ class AuditFindFormController {
     getAuditListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'amsn',
-                caption: lang.SEQUENCE_NUMBER
+                "alignment": 'center',
+                "dataField": 'amsn',
+                "caption":   lang.SEQUENCE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'location',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateStarted',
-                dataType: 'date',
-                caption: lang.DATE_STARTED
+                "alignment": 'center',
+                "dataField": 'dateStarted',
+                "dataType":  'date',
+                "caption":   lang.DATE_STARTED
             },
             {
-                alignment: 'center',
-                dataField: 'dateCompleted',
-                dataType: 'date',
-                caption: lang.DATE_COMPLETED
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "dataType":  'date',
+                "caption":   lang.DATE_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
-                caption: lang.CUSTOMER
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER
             },
             {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
             }
         ];
         return columns;
     }
 
     clickAuditOkFunction() {
+        angular.element('#auditQuery').modal('hide');
         let dataGrid = getGridInstance(this.auditListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.auditFindFormGridClickOK(selectedRows);
@@ -207,12 +208,13 @@ class AuditFindFormController {
         this.clearFields();
         if (parentScope.auditFindFormClickCancel) {
             parentScope.auditFindFormClickCancel();
+            angular.element('#auditQuery').modal('hide');
         }
     }
 
     clearFields() {
         this.findForm = {};
-        this.auditRowData = {}
+        this.auditRowData = {};
     }
 
     openLocationCodeFindForm() {
@@ -354,6 +356,7 @@ class AuditFindFormController {
 }
 
 export function openAuditFindForm(pageScope, multiSelectionMode) {
+    angular.element('#auditQuery').modal('show');
     angular.element('#findAudQuery').trigger('click');
     parentScope = pageScope;
     if (multiSelectionMode) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8BC50171BCA4CAA59C9F874E2A9BB7C2E04E2FD89DA072C924BC06E6BB918145
+// LINT_TAG A12E775BAEC63F6F1DCA71123D7A3E16C71564F6702153D1A4D5342EA1094B13
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -257,7 +257,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             if (this.partFindDataField === 'llPartNumber') {
                 const partFieldMap = {
                     "llPartNumber":          row.partNumber,
-                    "llPartRev":             row.partRevision,
+                    "llPnRev":               row.partRevision,
                     "partDesc":              row.partDesc,
                     "externallyManged":      row.externallyManged,
                     "partCriticalityCode":   row.partCriticalityCode,
@@ -378,7 +378,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     completeModification() {
-        gridInstance(this.traceableBOMLowerRelGridContainer).saveEditData().then(() => {
+        getGridInstance(this.traceableBOMLowerRelGridContainer).saveEditData().then(() => {
             if (this.validateStepOrderSub()) {
                 this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
                 this.domain.lowerRelDataEdited = false;
