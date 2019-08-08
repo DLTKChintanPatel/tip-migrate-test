@@ -8159,6 +8159,23 @@ USE_PAYMENT_DISPOSITION_FROM_RECEIPT_NC_CAUSE_CODE_IF_EXISTS = Use Payment Dispo
 DEFAULT_PAYMENT_DISPOSITION = Default Payment Disposition
 PAYMENT_DISPOSITION_FOR_DESTROYED_IN_TEST = Payment Disposition for Destroyed in Test
 COSTPOINT_ORDER_PAYMENT_DISPOSITION = Costpoint Order / Payment Disposition
+
+ASSEMBLY_PART_INFORMATION = Assembly Part Information
+NONCONFORMANCE_NUMBER = Nonconformance Number
+ASSEMBLY_PART_NUMBER = Assembly Part Number
+ASSEMBLY_PART_NUMBER_DESCRIPTION = Assembly Part Description
+PART_CRITICALITY_CODE = Part Criticality Code
+PART_CRITICALITY_DESCRIPTION = Part Criticality Description
+ASSEMBLY_WORK_ORDER = Assembly Work Order
+POP_UP_75 = Popup ID 75
+POP_UP_DETAILS = Pop Up Details
+THE_PRE_DISPOSITION_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_PAST_WPD = The Predisposition Pop Up must be completed before processing past WPD.
+PLEASE_ENTER_VALID_PART_NUMBER = Please enter valid Part Number
+PLEASE_ENTER_SERIAL_NUMBER = Please enter Serial Number 
+MUST_COMPLETE = Must Complete
+AUTO_DISPLAY = Auto Display
+TRACEABLE_SERIAL_NUMBER = Traceable Serial Number
+
 LOGGED_IN_USERS = Logged In Users
 LOGIN_ID = Login Id
 CONNECT_TIME = Connect Time

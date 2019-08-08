@@ -1,4 +1,4 @@
-// LINT_TAG 4DE9A200EA9F72C8895108707B8CCA1DFD61E15127A7E6314BBCFBCEDB0B728A
+// LINT_TAG 7748CE5419067FB2FBA1CBDC2033663564CDAF74EF457C5213CBB81F04AB27D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,10 +99,16 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
+import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
+import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
 import java.util.ArrayList;
@@ -155,6 +161,9 @@ public class NonconformanceController {
 
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private NcPopupService ncPopupService;
 
     @RequestMapping(value = "/Nonconformances/CreateFromLinked", method = RequestMethod.PUT)
     public @ResponseBody
@@ -1813,6 +1822,54 @@ public class NonconformanceController {
             
         } catch (Throwable e) {
             response = new NonconformanceDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "nc/getNcPopup75Data", method = RequestMethod.PUT)
+    public @ResponseBody NcPopup75ResponseDTO getNcPopup75Data(@RequestBody NcBaseDTO req) {
+        NcPopup75ResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = ncPopupService.getNcPopup75Data(req);
+            }
+        } catch (Throwable e) {
+            response = new NcPopup75ResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "nc/saveUpdateNcPopup75DetailData", method = RequestMethod.PUT)
+    public @ResponseBody NcPopup75DetailDataSaveResponseDTO saveUpdateNcPopup75DetailData(@RequestBody NcPopup75DetailDataSaveRequestDTO req) {
+        NcPopup75DetailDataSaveResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = ncPopupService.saveUpdateNcPopup75DetailData(req);
+            }
+        } catch (Exception e) {
+            response = new NcPopup75DetailDataSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "nc/getPopupListData", method = RequestMethod.PUT)
+    public @ResponseBody GDllFormsResponseDTO getPopupListData(@RequestBody GDllFormsRequestDTO req) {
+        GDllFormsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = ncPopupService.getGDllFormsRecords(req);
+            }
+        } catch (Exception e) {
+            response = new GDllFormsResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
