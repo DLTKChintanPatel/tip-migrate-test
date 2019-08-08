@@ -1,4 +1,4 @@
-// LINT_TAG 38859819BAC57027E845E05131FDFDAF0703D86A8D44186CBBC82A08CC01C6DA
+// LINT_TAG F662F61DED7B507159FCF3F641B38B84429AFFE9DBF231653967C98E79F19BE9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -181,7 +181,7 @@ class AuditProcessController extends ComponentController {
 
     canEditAudits() {
         let allowScheduling = false;
-        if ((!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
+        if ((!this.domain.isAuditReadOnly) && (!this.userData.restrictSupplier) && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             allowScheduling = true;
         }
         return allowScheduling;
