@@ -6,8 +6,10 @@
    versions: WEB
       issue: TQ-167
        desc: INSERTED NEW ROW
- New Fields: WORK_SHIFT
+ New Fields: 
 */
 
 INSERT INTO CONDITIONAL_FIELD VALUES ('timeLapseExpirationDate', 'SN', 'TIME_LAPSE_EXPIRATION_DATE', 14, 'tcmDate');
 INSERT INTO CONDITIONAL_FIELD VALUES ('timeLapseWarning', 'SN', 'TIME_LAPSE_WARNING', 15, 'tcmDate');
+
+Insert Into SQL_UPDATE values ('m190807d', '7.10.10', GETDATE(), GETDATE());
