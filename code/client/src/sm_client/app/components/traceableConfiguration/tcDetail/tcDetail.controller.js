@@ -1,4 +1,4 @@
-// LINT_TAG 165B4358D079508875BCB126E6CA9DA675AE8D808A2BF4B89A5FEA1BF28570F3
+// LINT_TAG 7454CF917AD46CCFDB0133742A8C6522E026FB9E0183DF63E71A217B43EFA521
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2230,6 +2230,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.isTraceBomConfirmed = false;
         this.specifyUseTraceBom = true;
         this.newTcRecord.popLowerLvlUsingWoPickList = this.userData.businessUnitObj.usePickListCreateConfig == "T" ? true : false;
+        if (this.userData.businessUnitObj.workOrderAsLotCode == "T") {
+            this.newTcRecord.ulLotCode = angular.copy(this.newTcRecord.workOrder);
+        }
         this.itemMasterRec = {};
         angular.element("#tcCreateModal").modal("show");
         this.checkForSessionVariable();
@@ -2453,9 +2456,6 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     createTcConfigValidate() {
-        if (this.userData.businessUnitObj.workOrderAsLotCode == "T") {
-            this.newTcRecord.ulLotCode = angular.copy(this.newTcRecord.workOrder);
-        }
         if (this.specifyUseTraceBom) {
             this.newTcRecord.useTraceBom = 'T';
             this.isTraceBomConfirmed = true;
