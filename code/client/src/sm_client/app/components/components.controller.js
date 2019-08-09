@@ -1,4 +1,4 @@
-// LINT_TAG 2B7FE5ADCD856095CD7385E4BBF6441204F2A5F3D9959B294CFD30F7C21E006C
+// LINT_TAG 4013424BF8F32C9C5E4FE114D3954B78EA8CC6E790D568445F66787F34B821B5
 /**
  * Base controller class
  */
@@ -40,8 +40,15 @@ class ComponentController {
             this.userData = dataService.getUser().getUserData();
             if (this.userData) {
                 if (!domain.businessUnit || (domain.businessUnit && domain.businessUnit != this.userData.businessUnit)) {
+                    let callConstructor = true;
+                    if (!domain.businessUnit) {
+                        //Most likely a class like MessageBoxDialogService
+                        callConstructor = false;
+                    }
                     domain.businessUnit = this.userData.businessUnit;
-                    domain.constructor(null, $q, dataService);
+                    if (callConstructor) {
+                        domain.constructor($uibModal ? $uibModal : null, $q, dataService);
+                    }
                 }
             }
         }

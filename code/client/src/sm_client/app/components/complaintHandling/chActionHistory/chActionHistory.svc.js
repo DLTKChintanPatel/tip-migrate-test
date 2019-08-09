@@ -1,4 +1,4 @@
-// LINT_TAG DDD25A13F9AA5299551F281A29F08F1A4554BD6DD00E945FCA973D94FD048C07
+// LINT_TAG 9D8FED650076CF16925441A2D4E82E186DDAC68B77A99A3EDE88103C276F56C6
 'use strinct';
 import $log from 'hlog';
 
@@ -6,86 +6,95 @@ class ChActionHistoryService {
     constructor(dataService) {
         this.dataService = dataService;
     }
-    getActionHistoryList(request){
+    getActionHistoryList(request) {
         return this.dataService.getChActionHistoryList(request).then(result => result.data);
     }
 
-    getActionHistoryGridColumns(lang, vm, $scope, $compile){
+    getActionHistoryGridColumns(lang, vm, $scope, $compile) {
         let columns = [
             {
-                alignment:'center',
-                dataField:'beforeStat',
-                caption: lang.STATUS_BEFORE
+                "alignment": 'center',
+                "dataField": 'beforeStat',
+                "caption":   lang.STATUS_BEFORE
             },
             {
-                alignment:'center',
-                dataField:'afterStat',
-                caption: lang.STATUS_AFTER
+                "alignment": 'center',
+                "dataField": 'afterStat',
+                "caption":   lang.STATUS_AFTER
             },
             {
-                alignment:'center',
-                dataField:'afterResp',
-                caption: lang.AFTER_RESP
+                "alignment": 'center',
+                "dataField": 'afterResp',
+                "caption":   lang.AFTER_RESP
             },
             {
-                alignment:'center',
-                dataField:'afterDept',
-                caption: lang.AFTER_DEPT
+                "alignment": 'center',
+                "dataField": 'afterDept',
+                "caption":   lang.AFTER_DEPT
             },
             {
-                alignment:'center',
-                dataField:'actionDate',
-                caption: lang.DATE_OF_ACTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
-                    return cellvalue;
-                    },
+                "alignment":          'center',
+                "dataField":          'actionDate',
+                "caption":            lang.DATE_OF_ACTION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
+                    return cellvalue;
+                },
             },
             {
-                alignment:'center',
-                dataField:'prevActionDate',
-                caption: lang.DATE_OF_PREVIOUS_ACTION,
-                calculateCellValue: function (data) {
-                    let cellvalue = data.prevActionDate ? vm.dateToFrmtDateDetailed(data.prevActionDate) : "";
-                    return cellvalue;
-                    },
+                "alignment":          'center',
+                "dataField":          'prevActionDate',
+                "caption":            lang.DATE_OF_PREVIOUS_ACTION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.prevActionDate ? vm.dateToFrmtDateDetailed(data.prevActionDate) : "";
+                    return cellvalue;
+                },
             },
             {
-                alignment:'center',
-                dataField:'delayMin',
-                caption: lang.ACTION_DELAY_TIME
+                "alignment":          'center',
+                "dataField":          'delayMin',
+                "caption":            lang.ACTION_DELAY_TIME,
+                "calculateCellValue": function (data) {
+                    let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
+                    let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
+                    let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
+                    let dayCount = days ? (days + ' days, ') : null;
+                    let hrsMins = hrs + ' hrs, ' + mins + ' min';
+                    let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
+                    return cellVal;
+                },
             },
             {
-                alignment:'center',
-                dataField:'actionBy',
-                caption: lang.ACTION_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.actionBy) {
+                "alignment":    'center',
+                "dataField":    'actionBy',
+                "caption":      lang.ACTION_BY,
+                "cellTemplate": (container, options) => {
+                    if (options.data.actionBy) {
                         container.append(`${options.data.actionBy} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownActionBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
             },
             {
-                alignment:'center',
-                dataField:'revision',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
             {
-                alignment:'center',
-                dataField:'agingMtsn',
-                caption: lang.HAS_COMMENTS,
-                calculateCellValue: function (data) {
-                    let cellvalue = data.agingMtsn ? 'X': '';
-                    return cellvalue;
-                    },
+                "alignment":          'center',
+                "dataField":          'agingMtsn',
+                "caption":            lang.HAS_COMMENTS,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.agingMtsn ? 'X' : '';
+                    return cellvalue;
+                },
             }
         ];
         return columns;
     }
 
-    getComments(params){
-        //Needs 
+    getComments(params) {
+        //Needs
         //businessUnit
         //moduleType
         //rStatus
@@ -100,5 +109,5 @@ class ChActionHistoryService {
     }
 }
 
-ChActionHistoryService.factory.$inject = ['dataService'];
+ChActionHistoryService.factory.$inject = [ 'dataService' ];
 export default ChActionHistoryService;
