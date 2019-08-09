@@ -103,7 +103,7 @@ class TcListController extends TraceableConfigurationController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            superOnContentReady( e );
+            superOnContentReady( e, true );
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
