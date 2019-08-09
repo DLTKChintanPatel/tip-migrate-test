@@ -353,7 +353,7 @@ class GridController {
             "height":          500,
             "wordWrapEnabled": true,
             "cacheEnabled":    false,
-            "onContentReady":  ( e ) => {
+            "onContentReady":  ( e, showRecordNum ) => {
                 console.info( 'onContentReady super' );
                 let gridInstance = e.component;
                 let columnChooserView = e.component.getView( "columnChooserView" );
@@ -369,9 +369,15 @@ class GridController {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );
                 }
-                // const gridContainer = e.element[0].id;
-                // $(".recordNumInfoSelector").show();
-                // $("#" + gridContainer + "recordNum").val(e.component.totalCount());
+                const gridContainer = e.element[0].id;
+                // $(".recordNumInfoSelector").hide();
+                $("#" + gridContainer + "recordNumInfo").hide();
+                if (showRecordNum) {
+                    if (e.component.totalCount() != null || e.component.totalCount() != undefined) {
+                        $("#" + gridContainer + "recordNumInfo").show();
+                        $("#" + gridContainer + "recordNum").val(e.component.totalCount());
+                    }
+                }
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {

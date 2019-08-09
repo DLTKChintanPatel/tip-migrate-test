@@ -2410,20 +2410,21 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.canEditWithoutReverse = false;
                     this.canEditThisStatus = false;
                     if ( userCanEdit ) {
-                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
-                        if ( !this.canEditThisStatus ) {
-                            switch ( this.ncRecord.ncStatus ) {
-                                case "VD":
-                                    this.canEditWithoutReverse = false;
-                                    break;
-                                case "CLS":
-                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
-                                    break;
-                                default:
-                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
-                            }
+                        // this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
+                        // if ( !this.canEditThisStatus ) {
+                        switch ( this.ncRecord.ncStatus ) {
+                            case "VD":
+                                this.canEditWithoutReverse = false;
+                                break;
+                            case "CLS":
+                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
+                                break;
+                            default:
+                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
                         }
+                        // }
                     }
+                    this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse);
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
                         this.setScreenViewOnly();
                     }

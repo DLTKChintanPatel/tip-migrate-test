@@ -1,4 +1,4 @@
-// LINT_TAG BF938A60616205BE8CE416BB1B5581EB6DD5A0608DC2B4800A122E6B588FCBB
+// LINT_TAG D00BBCBA09F984486E7D0C57AE3433FD26E4AAA48745464B427B26F6E3C807D1
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -1624,20 +1624,21 @@ class NcIdentificationController extends NonconformanceController {
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
-                this.canEditThisStatus = (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
-                if (!this.canEditThisStatus) {
-                    switch (this.ncRecord.ncStatus) {
-                        case "VD":
-                            this.canEditWithoutReverse = false;
-                            break;
-                        case "CLS":
-                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
-                            break;
-                        default:
-                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
-                    }
+                // this.canEditThisStatus = (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD");
+                // if (!this.canEditThisStatus) {
+                switch (this.ncRecord.ncStatus) {
+                    case "VD":
+                        this.canEditWithoutReverse = false;
+                        break;
+                    case "CLS":
+                        this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                        break;
+                    default:
+                        this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
                 }
+                // }
             }
+            this.canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse);
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly();
             }
@@ -4977,7 +4978,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             } else {
                 if (this.ncType.autoAllocateWoSn == "F") {
-                    this.openAllocateDeallocateWorkOrderModal(self.assocWo, true);
+                    this.openAllocateDeallocateWorkOrderModal(self.assocWo.workOrder, true);
                 } else {
                     this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
                 }
@@ -5074,7 +5075,7 @@ class NcIdentificationController extends NonconformanceController {
 
         let params = {
             "partNumber":   this.ncRecord.ncPn,
-            "workOrder":    workOrder.workOrder,
+            "workOrder":    workOrder,
             "businessUnit": this.userData.businessUnit
         };
 

@@ -111,7 +111,7 @@ class NcListController extends NonconformanceController {
             this.ncListGridData = this.domain.getNcList();
             this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
-                "store":    this.ncListGridData,
+                "store": this.ncListGridData,
 
                 "paginate": false,
                 "pageSize": 8
@@ -182,7 +182,7 @@ class NcListController extends NonconformanceController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
@@ -195,7 +195,7 @@ class NcListController extends NonconformanceController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
@@ -208,7 +208,7 @@ class NcListController extends NonconformanceController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
@@ -221,7 +221,7 @@ class NcListController extends NonconformanceController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
@@ -234,7 +234,7 @@ class NcListController extends NonconformanceController {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
@@ -333,9 +333,9 @@ class NcListController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('ncList onContentReady', e);
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
-                var dataGrid = getGridInstance(self.ncListGridContainer);
+            var dataGrid = getGridInstance(self.ncListGridContainer);
             if (self.domain.getNcList().length > 0 && self.firstLoad) {
                 self.firstLoad = false;
                 self.filter = dataGrid.getCombinedFilter();
@@ -371,7 +371,7 @@ class NcListController extends NonconformanceController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
                             }
-                                self_.changeSelectedRow();
+                            self_.changeSelectedRow();
                         });
                 }
 
@@ -636,7 +636,7 @@ class NcListController extends NonconformanceController {
     createNcRecCopy() {
         this.findFormLoaded.copyMultiNc = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openCopyMultiNcForm(this);
+            openCopyMultiNcForm(this);
         }, 0);
     }
 
@@ -824,7 +824,7 @@ class NcListController extends NonconformanceController {
             var column = datagrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column.dataField);
-}
+            }
         }
 
         for (var j = 0; j < self.ncListGridData.length; j++) {

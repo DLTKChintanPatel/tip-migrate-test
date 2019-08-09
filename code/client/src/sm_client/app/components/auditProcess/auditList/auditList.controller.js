@@ -210,7 +210,7 @@ class AuditListController extends AuditProcessController {
         }*/
         let superOnContentReady = this.gridConfig.onContentReady;
         this.gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);

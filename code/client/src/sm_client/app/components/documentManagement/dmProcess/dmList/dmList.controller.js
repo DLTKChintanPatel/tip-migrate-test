@@ -94,7 +94,7 @@ class dmListController extends dmProcessController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
             if (this.domain.dmResults.length > 0  && this.firstLoad) {
                 this.firstLoad = false;
