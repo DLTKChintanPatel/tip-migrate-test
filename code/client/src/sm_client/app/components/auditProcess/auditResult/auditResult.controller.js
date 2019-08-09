@@ -1,4 +1,4 @@
-// LINT_TAG 28BEA88AA439C30126DFAE7A105ACD1C10DE00A29058391D3AE6B7C558F61FCC
+// LINT_TAG 7A9369AAB1B7EB73DF5C4C3A0B6DBE9C870A6FC3E9AADA5746149BCA4321125F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -234,7 +234,7 @@ class AuditResultController extends AuditProcessController {
 
     activate(self) {
         super.activate();
-        this.isFirstLoad = true;
+        self.isFirstLoad = true;
     }
 
     setGridConfigForCriteriaGrid() {
@@ -1059,6 +1059,9 @@ class AuditResultController extends AuditProcessController {
             "mtsn":         rowData.instMtsn,
             "businessUnit": rowData.amResult.businessUnit
         };
+        if ( rowData.amResult.critType == 'X') {
+            instMemoReqDto.mtsn = rowData.amResult.blankInstMtsn;
+        }
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
@@ -1201,7 +1204,7 @@ class AuditResultController extends AuditProcessController {
                 let data = response.data;
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
+                    self.warningMessage = self.getVariMessage(data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     let params1 = {
@@ -1213,21 +1216,21 @@ class AuditResultController extends AuditProcessController {
                         "amAuditToPartGrp":     data.amAuditToPgrpTabDTO,
                         "amAuditToProcessCode": data.amAuditToProcTabDTO
                     };
-                    this.updateAmRecordOnSave(params1.amRecord);
-                    this.updateAmRecordOnComplete(params1.amRecord);
-                    this.dataService.createOrUpdateAudit(params1).then(response1 => {
+                    self.updateAmRecordOnSave(params1.amRecord);
+                    self.updateAmRecordOnComplete(params1.amRecord);
+                    self.dataService.createOrUpdateAudit(params1).then(response1 => {
                         let data1 = response1.data;
                         if (data1.message) {
-                            this.warningMessage = this.getVariMessage(data1.message);
+                            self.warningMessage = self.getVariMessage(data1.message);
                             angular.element('#warningMess').modal('show');
                         }
-                        this.domain.amRecord = data1.auditIdentificationData.amRecord;
-                        this.auditCriteriaAndDetails.auditRecord = this.domain.amRecord;
-                        this.setHeaderInfo(this.domain.amRecord, this.parentScope);
-                        this.updateResultSection(this.domain.amRecord);
-                        this.applyMenuItemAccess();
-                        if (this.auditCriteriaAndDetails.amType.freqNumber > 0) {
-                            this.createFutureAmRecord(angular.copy(this.domain.amRecord),
+                        self.domain.amRecord = data1.auditIdentificationData.amRecord;
+                        self.auditCriteriaAndDetails.auditRecord = self.domain.amRecord;
+                        self.setHeaderInfo(self.domain.amRecord, self.parentScope);
+                        self.updateResultSection(self.domain.amRecord);
+                        self.applyMenuItemAccess();
+                        if (self.auditCriteriaAndDetails.amType.freqNumber > 0) {
+                            self.createFutureAmRecord(angular.copy(self.domain.amRecord),
                                 angular.copy(data.amAuditToCommCodeTabDTO),
                                 angular.copy(data.amAuditToPartNumTabDTO),
                                 angular.copy(data.amAuditToPgrpTabDTO),
@@ -2291,6 +2294,7 @@ class AuditResultController extends AuditProcessController {
     }
 
     openInsertCriteria() {
+        this.insertCriteriaObj = {};
         $log.info("openInsertCriteria");
         angular.element( '#amInsertCriteria' ).modal( 'show' );
     }
@@ -2304,10 +2308,45 @@ class AuditResultController extends AuditProcessController {
 
     deleteCriteria() {
         $log.info("deleteCriteria");
+        if (this.selRowData && this.selRowData.amResult && this.selRowData.amResult.amResultPk && this.selRowData.amResult.critType == 'X') {
+            this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "amResultPk": this.selRowData.amResult.amResultPk
+                    };
+                    this.auditResultService.deleteBlankResult(params).then( data => {
+                        $log.info("deleteBlankResult: ", data);
+                        if (data.message) {
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.success) {
+                            let dataGrid = getGridInstance(this.gridContainer);
+                            
+                            if (this.selRowData) {
+                                let index = dataGrid.getRowIndexByKey(this.selRowData);
+                                if (index > -1) {
+                                    this.auditCriteriaGridData.splice(index, 1);
+                                }
+                            }
+                        } else {
+                            this.messageDialogBoxService.show("FAILED_TO_DELETE", this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    });
+                }
+            });
+        } else {
+            // shouldn't get here, ever
+            this.messageDialogBoxService.show("CANNOT_DELETE", this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
     editCriteria(val) {
         $log.info("editCriteria val: ", val);
+        this.insertCriteriaObj = [];
+        if ( val == true ) {
+            this.insertCriteriaObj.editBlank = true;
+        } else {
+            this.insertCriteriaObj.editInstructions = true;
+        }
     }
 
     changedMemotext() {
@@ -2318,18 +2357,23 @@ class AuditResultController extends AuditProcessController {
         $log.info("insertCriteriaDone: ", this.insertCriteriaObj);
         if ( this.insertCriteriaObj.commonCriteria) {
             //
-            if (this.insertCriteriaObj.crit.critCode != this.insertCriteriaObj.commonCriteria) {
+            if (!this.insertCriteriaObj.crit || this.insertCriteriaObj.crit.critCode != this.insertCriteriaObj.commonCriteria) {
                 // get the common criteria
                 let params = {
                     "businessUnit": this.userData.businessUnit,
                     "critCode":     this.insertCriteriaObj.commonCriteria
                 };
+                let self = this;
                 this.auditResultService.findCommonCriteriaAmList(params).then( data => {
                     $log.info("findCommonCriteriaAmList: ", data);
-                    if (data.commonCriteriaList && data.commonCriteriaList.length == 1) {
+                    if (data.message) {
+                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.commonCriteriaList && data.commonCriteriaList.length > 0) {
                         //
                         this.insertCriteriaObj.crit = data.commonCriteriaList[0];
                         this.createCommonRow();
+                    } else {
+                        self.messageDialogBoxService.show("COMM_CRIT_NOT_FOUND", self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
             } else {
@@ -2343,8 +2387,9 @@ class AuditResultController extends AuditProcessController {
                 "blankInstMtsn":       0,
                 "blankInstructions":   "",
                 "critSn":              0,
-                "critCode":            "",
-                "critCodeOrder":       this.selRowData.critCodeOrder,
+                "critCode":            this.selRowData.amResult.critCode,
+                "critCodeOrder":       this.selRowData.amResult.critCodeOrder,
+                "critGroupOrder":      this.selRowData.amResult.critGroupOrder,
                 "critRev":             null,
                 "critType":            "X",
                 "passFailCode":        null,
@@ -2360,6 +2405,44 @@ class AuditResultController extends AuditProcessController {
             };
             this.newRow( params );
             // this.inspectionData.specificCriteriaDTOList.push( blankCriteria );
+        } else if ( this.insertCriteriaObj.blankDescription ) {
+            let params = {
+                "amResultPk":        this.selRowData.amResult.amResultPk,
+                "blankCritDesc":     this.insertCriteriaObj.blankDescription,
+                "blankInstructions": ""
+            };
+            this.auditResultService.updateBlankResult(params).then( data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if ( !data.isSuccess) {
+                    this.messageDialogBoxService.show("UPDATE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.selRowData.amResult = data.amResult;
+                    this.selRowData.critDesc = data.amResult.blankCritDesc;
+                    this.uiDataSource.revision = data.amResult.revision;
+                    this.uiDataSource.revisionDate = data.amResult.revisionDate;
+                }
+            });
+            //
+        } else if ( this.insertCriteriaObj.blankInstructions ) {
+            //
+            let params = {
+                "amResultPk":        this.selRowData.amResult.amResultPk,
+                "blankCritDesc":     "",
+                "blankInstructions": this.insertCriteriaObj.blankInstructions
+            };
+            this.auditResultService.updateBlankResult(params).then( data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if ( !data.isSuccess) {
+                    this.messageDialogBoxService.show("UPDATE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.selRowData.amResult = data.amResult;
+                    this.uiDataSource.instructionText = this.insertCriteriaObj.blankInstructions;
+                    this.uiDataSource.revision = data.amResult.revision;
+                    this.uiDataSource.revisionDate = data.amResult.revisionDate;
+                }
+            });
         }
     }
 
@@ -2372,6 +2455,7 @@ class AuditResultController extends AuditProcessController {
             "critSn":              this.insertCriteriaObj.crit.critSn,
             "critCode":            this.insertCriteriaObj.crit.critCode,
             "critCodeOrder":       this.insertCriteriaObj.crit.critCodeOrder,
+            "critGroupOrder":      this.insertCriteriaObj.crit.critGroupOrder,
             "critRev":             this.insertCriteriaObj.crit.critRev,
             "critType":            "Common",
             "passFailCode":        null,
@@ -2392,6 +2476,20 @@ class AuditResultController extends AuditProcessController {
         this.auditResultService.addAuditResult( params ).then( data => {
             $log.info("addAuditResult: ", data);
             //TODO
+            let dto = data;
+            let dataGrid = getGridInstance(this.gridContainer);
+            let selRowData = dataGrid.getSelectedRowsData();
+            if (selRowData && selRowData[0]) {
+                let index = dataGrid.getRowIndexByKey(selRowData[0]);
+                if (index > -1 && index < (this.auditCriteriaGridData.length - 1) ) {
+                    index++;
+                    this.auditCriteriaGridData.splice(index, 0, dto);
+                } else {
+                    this.auditCriteriaGridData.push(dto);
+                }
+            } else {
+                this.auditCriteriaGridData.push(dto);
+            }
         });
     }
 
