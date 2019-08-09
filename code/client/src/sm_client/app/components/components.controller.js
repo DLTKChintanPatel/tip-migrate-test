@@ -1,4 +1,4 @@
-// LINT_TAG 66C1BE1AA2F561C064DDC38554A7868801D34A0F71D856104E7FC78EBC850584
+// LINT_TAG 4149D675F2AA23C922485E04CDBE1965524050189B330FA8259CC932FC3B54CD
 /**
  * Base controller class
  */
@@ -1389,7 +1389,7 @@ class ComponentController {
     }
     handleBarcode(barcode, partNumberFunc, serialNumberFunc) {
         let matches = barcode.match(/^(.*)\|(.*)$/);
-        if (matches.length === 3) {
+        if (matches && matches.length === 3) {
             if (partNumberFunc) {
                 partNumberFunc(matches[1]);
             }
