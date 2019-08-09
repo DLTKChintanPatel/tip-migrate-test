@@ -3930,7 +3930,8 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && ((this.ncRecord.ncsn != null || this.ncRecord.ncsn != undefined) || this.domain.isNcUpdating || this.domain.isNcCreating) && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && (this.ncRecord.ncsn == null || this.domain.isNcUpdating) && !this.continueWithoutSaving) {
+                        // if (!this.isFromNcUIConfig && ((this.ncRecord.ncsn != null || this.ncRecord.ncsn != undefined) || this.domain.isNcUpdating || this.domain.isNcCreating) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;

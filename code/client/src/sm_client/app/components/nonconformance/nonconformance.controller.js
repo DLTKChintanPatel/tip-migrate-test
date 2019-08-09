@@ -995,8 +995,8 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.ncType, this, "NC");
                 }, 0);
             }
         }
@@ -2205,14 +2205,14 @@ class NonconformanceController extends ComponentController {
     drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -2220,9 +2220,9 @@ class NonconformanceController extends ComponentController {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
             this.findFormLoaded.loginId = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.loginIdRowIndex = rowIndex;
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+                this.loginIdRowIndex = rowIndex;
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this);
             }, 0);
         }
     }
@@ -2231,10 +2231,10 @@ class NonconformanceController extends ComponentController {
     addDataSegment() {
         this.findFormLoaded.dataSegment = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let findFormParams = {
-            "appliesTo": "NC"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+            let findFormParams = {
+                "appliesTo": "NC"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
         }, 0);
     }
 
@@ -2835,7 +2835,7 @@ class NonconformanceController extends ComponentController {
         }
         this.findFormLoaded.linkedCaCreation = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openLinkedCaCreationPrompt( this, params);
+            openLinkedCaCreationPrompt( this, params);
         }, 0);
     }
 
@@ -3285,6 +3285,19 @@ class NonconformanceController extends ComponentController {
             }
             this.workFlowStepFind = "";
         }
+    }
+
+    checkIfSupplierNeeded(currentLineItem, causeCodeList, causeCodePopName, modalId) {
+        if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'T') {
+            let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
+            if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {
+                this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
+                angular.element( '#' + modalId ).modal( 'show' );
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }
 

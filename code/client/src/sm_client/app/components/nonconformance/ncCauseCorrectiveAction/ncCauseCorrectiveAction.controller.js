@@ -718,6 +718,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.checkModifyNclineC();
                 return false;
             }
+            if (this.ncLineItem.caCode && this.ncType.srCauseCodeUsedFromTab == 'C' && this.checkIfSupplierNeeded(this.ncLineItem, this.ncDomainData.ncCauseCodes, "caCode", "warningMessNcCause")) {
+                this.checkModifyNclineC();
+                return false;
+            }
             if ( this.isRequired( "corrCode", this.ncLineItem.corrCode, this.vari[0].CORRECTIVE_ACTION_REQUIRED ) ) {
                 this.checkModifyNclineC();
                 return false;
@@ -877,7 +881,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
             let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 75) : false;
-            super.navigateToPage( 'ncdiscrepancy', {autoDisplayPopup75 : isAutoDisplayPopup75} );
+            super.navigateToPage( 'ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75 } );
             // super.navigateToPage( 'ncdiscrepancy' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
