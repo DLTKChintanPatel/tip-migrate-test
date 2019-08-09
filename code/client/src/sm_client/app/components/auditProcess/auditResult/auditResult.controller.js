@@ -1269,6 +1269,13 @@ class AuditResultController extends AuditProcessController {
                 totalPassed++;
             } else if (row.amResult.pfCode == 'FAIL') {
                 totalFailed++;
+            } else {
+                if (row.amResult.pfCode) {
+                    let statusNPfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element => element.pfCode == row.amResult.pfCode && element.pfCodeStaus == 'N');
+                    if (statusNPfCode.length > 0) {
+                        totalPassed++;
+                    }
+                }
             }
         }
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
