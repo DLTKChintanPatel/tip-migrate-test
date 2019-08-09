@@ -1,4 +1,4 @@
-// LINT_TAG 8D6D123B596214E0805C69599AE8EC5722B2B9AAC1E08A6E3DECA1EBA19D2A61
+// LINT_TAG 1D6531E09A97CC71BDFF51773405CE732CC97609861F32A2BDB2C81D5C12F61A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2227,6 +2227,12 @@ class IpInspectController extends ComponentController {
     }
 
     openInpspectionProcessCodeModal () {
+        if ('T' != this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm) {
+            this.setIpInspectMessage ( this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED );
+            angular.element( "#ipInspectWarn" ).modal( "show" );
+            return;
+        }
+
         angular.element( '#inspectionProcessCodeModal' ).modal( 'show' );
         this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig();
         if ( this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0 ) {
