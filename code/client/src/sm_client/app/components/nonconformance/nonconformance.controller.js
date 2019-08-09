@@ -3290,7 +3290,7 @@ class NonconformanceController extends ComponentController {
     }
 
     checkIfSupplierNeeded(currentLineItem, causeCodeList, causeCodePopName, modalId) {
-        if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'T') {
+        if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
             let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
             if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {
                 this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;

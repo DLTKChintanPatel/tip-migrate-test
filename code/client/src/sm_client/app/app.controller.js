@@ -4170,10 +4170,10 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEtsWOPriority834'), //TODO: need to update
+                                        "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'), //TODO: need to update
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
-                                        "accessType": this.userData.menuAccessMap.SFEtsWOPriority834 ? this.userData.menuAccessMap.SFEtsWOPriority834.accessType : "N"
+                                        "accessType": this.userData.menuAccessMap.MDfrmWorkOrder953 ? this.userData.menuAccessMap.MDfrmWorkOrder953.accessType : "N"
                                     },
                                 ]
                             }

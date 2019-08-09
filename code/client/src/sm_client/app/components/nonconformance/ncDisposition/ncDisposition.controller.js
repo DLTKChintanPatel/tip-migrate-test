@@ -557,7 +557,7 @@ class ncDispositionController extends NonconformanceController {
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -932,8 +932,8 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncRecord ) {
                 this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
                 if (!this.isMultiWorkWithZeroSplit) {
-                this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
-            }
+                    this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
+                }
             }
 
             let validate = "O";
@@ -958,7 +958,7 @@ class ncDispositionController extends NonconformanceController {
                 this.domain.setProcessEnabled( true );
             } else if ( this.ncPwAdmin.allowProcDis != 'T' && this.ncRecord.ncStatus == 'WD' ) {
                 this.domain.setProcessEnabled( false );
-    }
+            }
         }
     }
 
@@ -1747,7 +1747,7 @@ class ncDispositionController extends NonconformanceController {
                     if ( data.isCreateApprovalGroup ) {
                         self.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            self.isCreateApprovalGroup = data.isCreateApprovalGroup;
                             openPersonApprovalGroupModal( self, "NC_APPROVALS" );
                         }, 0);
                     } else {
@@ -2516,20 +2516,21 @@ class ncDispositionController extends NonconformanceController {
             this.canEditWithoutReverse = false;
             this.canEditThisStatus = false;
             if (userCanEdit) {
-                this.canEditThisStatus = (this.ncRecord.ncStatus == "WD");
-                if (!this.canEditThisStatus) {
-                    switch (this.ncRecord.ncStatus) {
-                        case "VD":
-                            this.canEditWithoutReverse = false;
-                            break;
-                        case "CLS":
-                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
-                            break;
-                        default:
-                            this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
-                    }
+                // this.canEditThisStatus = (this.ncRecord.ncStatus == "WD");
+                // if (!this.canEditThisStatus) {
+                switch (this.ncRecord.ncStatus) {
+                    case "VD":
+                        this.canEditWithoutReverse = false;
+                        break;
+                    case "CLS":
+                        this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
+                        break;
+                    default:
+                        this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
                 }
+                // }
             }
+            this.canEditThisStatus = userCanEdit &&  ( this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse );
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
                 this.setScreenViewOnly();
             } else {
@@ -3870,7 +3871,7 @@ class ncDispositionController extends NonconformanceController {
     insertPartNumber () {
         this.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openPartNumberFindForm( this, true );
+            openPartNumberFindForm( this, true );
         }, 0);
     }
 
