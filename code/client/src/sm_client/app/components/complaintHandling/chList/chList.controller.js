@@ -304,7 +304,7 @@ class ChListController extends ComplaintHandlingController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
             if (this.domain.getChList().length > 0 && this.firstLoad) {
                 this.firstLoad = false;

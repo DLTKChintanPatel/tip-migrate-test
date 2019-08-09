@@ -33,9 +33,9 @@ class MDWorkOrderController extends MasterDataController {
         });
 
         this.domain.screenIsViewOnly = false;
-        if ( this.userData.menuAccessMap.SFEtsWOPriority834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWOPriority834.accessType ) {
+        if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {
             this.domain.screenIsViewOnly = true;
-            if ( !this.userData.menuAccessMap.SFEtsWOPriority834 ) {
+            if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             }

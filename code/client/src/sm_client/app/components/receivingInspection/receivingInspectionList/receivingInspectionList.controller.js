@@ -1,7 +1,7 @@
 // LINT_TAG F3BE8EA4AFC7320E8B21185C25E991551A82B30ECF9F5B0EAD408AE9C998512C
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../receivingInspection.controller'
+import ReceivingInspectionController from '../receivingInspection.controller';
 import GridController from '../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class ReceivingInspectionListController extends ReceivingInspectionController {
     constructor(receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("receivingInspectionList", receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("receivingInspectionList", receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -32,18 +32,18 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
-            paginate: false
+            "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
+            "paginate": false
         });
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
         this.queryArg = {
-            queryType: 'RI',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.loadRIListGrid,
-            autoLoad: true,
-            ctx: this
+            "queryType":    'RI',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadRIListGrid,
+            "autoLoad":     true,
+            "ctx":          this
         };
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -53,7 +53,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     loadRIListGrid(params) {
-        if(!params) {
+        if (!params) {
             params = {};
         }
         params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
@@ -77,8 +77,8 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 self.domain.clear();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DevExpress.data.DataSource({
-                    store: self.domain.receivingInspectionListData,
-                    paginate: false
+                    "store":    self.domain.receivingInspectionListData,
+                    "paginate": false
                 });
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
                     self.domain.currentSelectedRI = null;
@@ -103,19 +103,19 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);
+            superOnContentReady(e, true);
             let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
 
             if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0) {

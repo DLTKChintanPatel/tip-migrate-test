@@ -1,7 +1,7 @@
-// LINT_TAG 3B292D57746A2AE49201CF407676159222A7AC0FAC49E2403217C30CE17FA3C6
+// LINT_TAG AD1FC174CD2CA7BFE22A9FC3573B5FFA6EB2589C1BD5FCA8E4B288A90D300132
 'use strict';
 import $log from 'hlog';
-import RiMaintenanceController from '../riMaintenance.controller'
+import RiMaintenanceController from '../riMaintenance.controller';
 import GridController from '../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class ReceivingInspectionListController extends RiMaintenanceController {
     constructor(riMaintenanceListService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService) {
-        super("riMaintenanceList", riMaintenanceListService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riMaintenanceList", riMaintenanceListService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -32,18 +32,18 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.riMaintenanceListData.slice(),
-            paginate: false
+            "store":    this.domain.riMaintenanceListData.slice(),
+            "paginate": false
         });
         this.riMaintenanceGridConfig = this.getListGridConfig(this);
 
         this.queryArg = {
-            queryType: 'RI',
-            accessName: '',
-            useDefault: true,
-            loadFunction: this.loadRIListGrid,
-            autoLoad: false,
-            ctx: this
+            "queryType":    'RI',
+            "accessName":   '',
+            "useDefault":   true,
+            "loadFunction": this.loadRIListGrid,
+            "autoLoad":     false,
+            "ctx":          this
         };
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -74,8 +74,8 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                 self.domain.clear();
                 self.domain.riMaintenanceListData = data.riRecords;
                 self.mapSource = new DevExpress.data.DataSource({
-                    store: self.domain.riMaintenanceListData,
-                    paginate: false
+                    "store":    self.domain.riMaintenanceListData,
+                    "paginate": false
                 });
             }
         });
@@ -96,14 +96,14 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -122,7 +122,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                     e.component.selectRowsByIndexes(0);
                     let riMaintenanceRowData = e.component.getSelectedRowsData(0)[0];
                     if (riMaintenanceRowData) {
-                        this.domain.currentSelectedRI = riMaintenanceRowData
+                        this.domain.currentSelectedRI = riMaintenanceRowData;
                         super.initializeRiRecord();
                     }
                 } else if (lastSelectedRow) {
@@ -139,14 +139,14 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.currentRiMaintenanceGridResults = items;
-                            if (!self.domain.firstRILoad) {
-                                self.domain.currentRIIndex = 0;
-                                self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[self.domain.currentRIIndex];
-                                super.initializeRiRecord();
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.firstRILoad = false;
-                            }
+                            // if (!self.domain.firstRILoad) {
+                            self.domain.currentRIIndex = 0;
+                            self.domain.currentSelectedRI = self.domain.currentRiMaintenanceGridResults[self.domain.currentRIIndex];
+                            super.initializeRiRecord();
+                            self.changeSelectedRow();
+                            // } else {
+                            self.domain.firstRILoad = false;
+                            // }
                         });
                 }
             }
@@ -159,7 +159,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.rimaintenance.rimaintenanceidentification');
             } else {
-                this.domain.currentSelectedRI = e.data
+                this.domain.currentSelectedRI = e.data;
                 this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
                 this.domain.modifiedRiIdentRec = {};
                 super.initializeRiRecord();
