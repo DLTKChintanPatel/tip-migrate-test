@@ -1,4 +1,4 @@
-// LINT_TAG E1AB922B2EF9954A31F83D07E7B650216BCDC1FD7721F3EEF387BFB19D72BC26
+// LINT_TAG D71B64AE7EE878EAFC618A4F1853D3B182773328F27918721268CA2498EF758D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -336,7 +336,7 @@ class DataService {
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
-        this.updateLoggedInUsers(api);
+        //this.updateLoggedInUsers(api);
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
