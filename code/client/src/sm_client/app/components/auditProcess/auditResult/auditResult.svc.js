@@ -1,4 +1,4 @@
-// LINT_TAG 473E6C4C937F80E887EE80F3ABE3F2C8A0075C64BE8177D764D1C135503BC1F2
+// LINT_TAG 2745EC41D3A237B50F24F36AE876201E89F1148CDCADDCC9B71F6A05680ECD5A
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,14 @@ class AuditResultService {
 
     addAuditResult(request) {
         return this.dataService.addAuditResult(request).then(result => result.data);
+    }
+
+    updateBlankResult(request) {
+        return this.dataService.updateBlankResult(request).then(result => result.data);
+    }
+
+    deleteBlankResult(request) {
+        return this.dataService.deleteBlankResult(request).then(result => result.data);
     }
 
     getMemoText(request) {
