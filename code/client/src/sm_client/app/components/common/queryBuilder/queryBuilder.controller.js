@@ -1,4 +1,4 @@
-// LINT_TAG 1420BB516AE265E3EA4731304CEF46E633D7433A7C4C97CCC7464A434F885DAE
+// LINT_TAG F023FF3FBF3C470AB02F5723CC472730B7D19630CBEE0C6707C42D08895BBD6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1316,79 +1316,81 @@ class QueryBuilderController extends ComponentController {
             isValid = false;
             //break;
         }
-        switch ( valType ) {
-            case "doublenumber":
-                if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                    isValid = false;
+        if (isValid) {
+            switch ( valType ) {
+                case "doublenumber":
+                    if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                    isValid = false;
+                    }
+                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
-                    isValid = false;
+                    }
+                    if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
+                        isValid = false;
                     //break validate;
-                }
-                break;
-            case "doubledate":
-                if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                    isValid = false;
+                    }
+                    break;
+                case "doubledate":
+                    if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
+                    }
+                    if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
                         (typeof criteriaValue[1] === 'string' || criteriaValue[1] instanceof String) ) {
-                    if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
-                        isValid = false;
+                        if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
+                            isValid = false;
                         //break validate;
-                    }
-                } else {
-                    isValid = false;
-                    //break validate;
-                }
-                break;
-            case "number":
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    //break validate;
-                }
-                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                    isValid = false;
-                    // break validate;
-                }
-                break;
-            case "date":
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    // break validate;
-                }
-                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
-                    if ( !dateRegExp.test(criteriaValue[0]) ) {
+                        }
+                    } else {
                         isValid = false;
-                        //break validate;
-                    }
-                } else {
-                    isValid = false;
                     //break validate;
-                }
-                break;
-            default:
+                    }
+                    break;
+                case "number":
+                    if ( !criteriaValue[0] ) {
+                        isValid = false;
+                    //break validate;
+                    }
+                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                        isValid = false;
+                    // break validate;
+                    }
+                    break;
+                case "date":
+                    if ( !criteriaValue[0] ) {
+                        isValid = false;
+                    // break validate;
+                    }
+                    if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
+                        if ( !dateRegExp.test(criteriaValue[0]) ) {
+                            isValid = false;
+                        //break validate;
+                        }
+                    } else {
+                        isValid = false;
+                    //break validate;
+                    }
+                    break;
+                default:
                 // covers "text", "listtext", "choice", and "choicemulti"
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    // break validate;
-                }
-                if ( criteriaValue[0] == null ) {
-                    isValid = false;
-                    //break validate;
-                }
-                for ( let j = 0; j < criteriaValue.length; j++ ) {
-                    if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
+                    if ( !criteriaValue[0] ) {
                         isValid = false;
-                        //break validate;
+                    // break validate;
                     }
-                }
-                break;
+                    if ( criteriaValue[0] == null ) {
+                        isValid = false;
+                    //break validate;
+                    }
+                    for ( let j = 0; j < criteriaValue.length; j++ ) {
+                        if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
+                            isValid = false;
+                        //break validate;
+                        }
+                    }
+                    break;
+            }
         }
         return isValid;
     }

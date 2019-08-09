@@ -1,4 +1,4 @@
-// LINT_TAG A63B9FD7B7696BD4EF0177A8DB1C8A53CA0DEC36F151FFAE8EF5E324C305A0EB
+// LINT_TAG D7A409176DE1D954DF1545A59DE34F70923A4664AA992ABBE48C8AAFD8D8FBDB
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -615,7 +615,19 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     });
                 }
             };
-            if (aFile.dmStatus == 'OBS') {
+            if (aFile.dmStatus == 'VD') {
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
+                modalSettings.modalMessage = thisScope.vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID;
+                modalSettings.canShowCancel = true;
+                modalSettings.modalOkText = thisScope.vari[0].YES;
+                modalSettings.modalCancelText = thisScope.vari[0].NO;
+                showModal(modalSettings).result.then(function () {
+                    doDownloadFile();
+                }, () => {
+                    return;
+                });
+            } else if (aFile.dmStatus == 'OBS') {
                 let modalSettings = getDefaultModalSettings();
                 modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
                 modalSettings.modalMessage = thisScope.vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE;
