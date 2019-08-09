@@ -637,6 +637,9 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TCMWORelation.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TcmInventoryRequalification.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ConditionalFormatEmailRecipient.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDllForms.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcDisPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/PopupMigrationStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecordExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiTransactExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResult.hbm.xml"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 26FAE1D5ECA1BC37D8CC995047B09C5D6565830A717B9A5E0E7A4936DD1514D0
+// LINT_TAG F1E32917D4BD032C79FFA8AFF8E83F55DF98B18925CB1D6DDC070443C7D713DF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -223,7 +223,7 @@ public class TraceableConfigurationListService {
         itemDAO.insertSnUpperLevel(upperLevel);
 
         // get snupperlevel
-        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), upperLevel.getUlRev());
         // response  
         UpdateSnUpperLevelResponseDTO response = new UpdateSnUpperLevelResponseDTO();
         response.setSnUpperLevel(snUpperLevel);
@@ -2144,7 +2144,7 @@ public class TraceableConfigurationListService {
         List<String> buList = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         List<String> singleBuList = new ArrayList<String>();
         singleBuList.add(requestDTO.getBusinessUnit());
-        SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), requestDTO.getBusinessUnit(), SnPwadmin.class);
+//        SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), requestDTO.getBusinessUnit(), SnPwadmin.class);
         List<SnBomLower> bomLowerList = new ArrayList<>();
         List<SnBomUpper> bomUpperLevel = null;
         responseDTO.setAskToContinue(false);
@@ -2171,7 +2171,7 @@ public class TraceableConfigurationListService {
             if (bomUpperLevel != null && !bomUpperLevel.isEmpty()) {
                 bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.get(0).getUlsn(), bomUpperLevel.get(0).getUlRev());
             }
-        } else if("T".equals(requestDTO.getUseTraceBom()) || "F".equals(snPwadmin.getPromptUserForBom())) {
+        } else if("T".equals(requestDTO.getUseTraceBom())) {
             if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) /* && !"N".equals(snSetup.getRevFromBomRecv() */) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, null, requestDTO.getBusinessUnit());
                 if (bomUpperLevel.size() > 0) {
