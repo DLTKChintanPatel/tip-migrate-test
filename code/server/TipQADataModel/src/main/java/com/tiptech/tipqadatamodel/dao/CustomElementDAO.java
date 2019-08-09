@@ -327,7 +327,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.NCSN = :ncSn \n" +
                         "AND A.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND A.SCREEN_NAME = :screenName \n");
+                        "AND (A.SCREEN_NAME = :screenName or A.SCREEN_NAME = 'popup')\n");
         if(!StringHelper.isNullorEmpty(ncLetter)) {
             sql.append(" AND A.NC_LETTER = :ncLetter \n ");
         }
