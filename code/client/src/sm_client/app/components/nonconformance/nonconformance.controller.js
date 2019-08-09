@@ -1,4 +1,4 @@
-// LINT_TAG 56099C256F21218336224E108EBA945E78D0FC73881676E99058321FD4E5309D
+// LINT_TAG 1565A8C466B4E708F9A3E9428F0AE5E7D9D2A7A91A3B5727BDFA9CCB02E1B46E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2664,6 +2664,13 @@ class NonconformanceController extends ComponentController {
                     let data = {};
                     data.elementId = key;
                     data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
+
+                    if (!data.carryForwardData || data.carryForwardData == "F") {
+                        data.carryForwardData = false;
+                    } else if (data.carryForwardData == "T") {
+                        data.carryForwardData = true;
+                    }
+                    //(elementToView.carryForwardData == "T") ? true : false;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch (this.lookUpUIElementById[key].elementType) {
                         case 'input':
