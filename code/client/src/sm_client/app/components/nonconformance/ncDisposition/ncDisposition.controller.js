@@ -1147,6 +1147,11 @@ class ncDispositionController extends NonconformanceController {
                 deferred.reject('nclines not valid');
                 return;
             }
+            if (this.ncLineItem.causeCode && this.ncType.srCauseCodeUsedFromTab == 'D' && this.checkIfSupplierNeeded(this.ncLineItem, this.ncData.ncCauseCodes, "causeCode", "warningMessNcDisp")) {
+                this.checkModifyNclineD();
+                deferred.reject('nclines not valid');
+                return;
+            }
             if (this.isRequired("disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED)) {
                 this.checkModifyNclineD();
                 deferred.reject('nclines not valid');

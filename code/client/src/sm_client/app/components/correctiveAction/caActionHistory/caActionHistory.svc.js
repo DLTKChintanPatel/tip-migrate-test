@@ -1,4 +1,4 @@
-// LINT_TAG B61C751A5C852C67A7833B8B2A5140AA9D1415C8DE72BB005897DF4474EFA3A8
+// LINT_TAG E54142D6411E27C3C31521E983707A18FD19DADC263E33347B2AE01EA3BEF45A
 'use strict';
 import $log from 'hlog';
 
@@ -69,9 +69,18 @@ class CaActionHistoryService {
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'delayMin',
-                "caption":   lang.ACTION_DELAY_TIME
+                "alignment":          'center',
+                "dataField":          'delayMin',
+                "caption":            lang.ACTION_DELAY_TIME,
+                "calculateCellValue": function (data) {
+                    let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
+                    let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
+                    let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
+                    let dayCount = days ? (days + ' days, ') : null;
+                    let hrsMins = hrs + ' hrs, ' + mins + ' min';
+                    let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
+                    return cellVal;
+                },
             },
             {
                 "alignment":    'center',
