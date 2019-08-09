@@ -10,6 +10,7 @@
 */
 
 alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA nvarchar(1);
+GO
 update G_UI_ELEMENTS set CARRY_FORWARD_DATA = 'F';
 alter table G_UI_ELEMENTS alter column CARRY_FORWARD_DATA nvarchar(1) not null;
 
