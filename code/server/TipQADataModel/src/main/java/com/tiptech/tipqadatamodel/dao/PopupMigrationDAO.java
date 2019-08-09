@@ -25,6 +25,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.Predicate;
+import org.hibernate.Criteria;
+import org.hibernate.criterion.Restrictions;
 
 @Repository(value = "PopupMigrationDAO")
 @Transactional
@@ -82,16 +84,22 @@ public class PopupMigrationDAO {
     }
     
     public List<PopupMigrationStatus> getStatusByPopupId(long formId, String module, Set<String> businessUnits, Session session) {
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<PopupMigrationStatus> criteria = builder.createQuery(PopupMigrationStatus.class);
-        Root<PopupMigrationStatus> root = criteria.from(PopupMigrationStatus.class);
-        List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("formId"), formId));
-        predicates.add(builder.equal(root.get("module"), module));
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+//        CriteriaBuilder builder = session.getCriteriaBuilder();
+//        CriteriaQuery<PopupMigrationStatus> criteria = builder.createQuery(PopupMigrationStatus.class);
+//        Root<PopupMigrationStatus> root = criteria.from(PopupMigrationStatus.class);
+//        List<Predicate> predicates = new ArrayList<>();
+//        predicates.add(builder.equal(root.get("formId"), formId));
+//        predicates.add(builder.equal(root.get("module"), module));
+//        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+//        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 //        criteria.orderBy(builder.desc(root.get("typeRev")));
-        List<PopupMigrationStatus> migrationStatus = session.createQuery(criteria).getResultList();
+//        List<PopupMigrationStatus> migrationStatus = session.createQuery(criteria).getResultList();
+        
+        Criteria cr = session.createCriteria(PopupMigrationStatus.class);
+        cr.add(Restrictions.eq("formId", formId));
+        cr.add(Restrictions.eq("module", module));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<PopupMigrationStatus> migrationStatus = cr.list();
         return migrationStatus;
     }
 }
