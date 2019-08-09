@@ -1,4 +1,4 @@
-// LINT_TAG 3B3C3AE0EACECC14B3A0365850E90720DBB2A1975C628AE23DB89F64616A5E0F
+// LINT_TAG A349EC349AA5FE52C88C50436668B88DB6C9BDC81758CB61B86F7D87AFB555FD
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -373,11 +373,28 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     getInspectionLevelListByPlanCode() {
         let filteredLevelList = [];
         for (let level of this.levelList) {
-            if (this.critRecord && level.planCode == this.critRecord.planCode) {
+            if (this.critRecord && (level.planCode == this.critRecord.planCode || (!this.isPlanCodeSpecial() && !level.planCode))) {
                 filteredLevelList.push(level);
             }
         }
         this.generateElementArrayFromObjects(filteredLevelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
+    }
+
+    isPlanCodeSpecial () {
+        switch (this.critRecord.planCode) {
+            case "F":
+                return true;
+            case "%":
+                return true;
+            case "AUTO":
+                return true;
+            case "Z14":
+                return true;
+            case "1916":
+                return true;
+            default:
+                return false;
+        }
     }
 
     classCodeChanged () {
