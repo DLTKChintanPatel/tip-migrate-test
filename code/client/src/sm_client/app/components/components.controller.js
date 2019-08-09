@@ -1,4 +1,4 @@
-// LINT_TAG 4013424BF8F32C9C5E4FE114D3954B78EA8CC6E790D568445F66787F34B821B5
+// LINT_TAG 66C1BE1AA2F561C064DDC38554A7868801D34A0F71D856104E7FC78EBC850584
 /**
  * Base controller class
  */
@@ -46,8 +46,8 @@ class ComponentController {
                         callConstructor = false;
                     }
                     domain.businessUnit = this.userData.businessUnit;
-                    if (callConstructor) {
-                        domain.constructor($uibModal ? $uibModal : null, $q, dataService);
+                    if (callConstructor && domain.constructor.length == 0) {
+                        domain.constructor();
                     }
                 }
             }

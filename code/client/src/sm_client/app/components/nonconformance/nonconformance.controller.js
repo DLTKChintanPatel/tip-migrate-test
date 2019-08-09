@@ -1,4 +1,4 @@
-// LINT_TAG A22787AFB6E42C2DE38122C8D1408EB00343240E62D1E10C4EB86A78D728399B
+// LINT_TAG 56099C256F21218336224E108EBA945E78D0FC73881676E99058321FD4E5309D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2282,7 +2282,7 @@ class NonconformanceController extends ComponentController {
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
-        elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
+        elementToView.carryForwardData = (elementToView.carryForwardData == "T") ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
@@ -2663,7 +2663,7 @@ class NonconformanceController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
-                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData? "T" : "F";
+                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch (this.lookUpUIElementById[key].elementType) {
                         case 'input':
