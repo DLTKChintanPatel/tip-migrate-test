@@ -1,4 +1,4 @@
-// LINT_TAG F0904D01C668289577D635F8315A3F05AFB541278A0EB3A7AE87DD96511F1C26
+// LINT_TAG A22787AFB6E42C2DE38122C8D1408EB00343240E62D1E10C4EB86A78D728399B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -995,8 +995,8 @@ class NonconformanceController extends ComponentController {
             } else {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                angular.element('#reassignModel').modal('show');
-                openReassignModal(this.ncType, this, "NC");
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.ncType, this, "NC");
                 }, 0);
             }
         }
@@ -2205,14 +2205,14 @@ class NonconformanceController extends ComponentController {
     drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -2220,9 +2220,9 @@ class NonconformanceController extends ComponentController {
         if (!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
             this.findFormLoaded.loginId = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.loginIdRowIndex = rowIndex;
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+                this.loginIdRowIndex = rowIndex;
+                angular.element('#loginIdQuery').modal('show');
+                openLoginIdFindForm(this);
             }, 0);
         }
     }
@@ -2231,10 +2231,10 @@ class NonconformanceController extends ComponentController {
     addDataSegment() {
         this.findFormLoaded.dataSegment = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        let findFormParams = {
-            "appliesTo": "NC"
-        };
-        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+            let findFormParams = {
+                "appliesTo": "NC"
+            };
+            openDataSegmentFindForm(this, false, findFormParams, this.timeout);
         }, 0);
     }
 
@@ -2282,6 +2282,7 @@ class NonconformanceController extends ComponentController {
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
+        elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
@@ -2662,6 +2663,7 @@ class NonconformanceController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
+                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData? "T" : "F";
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch (this.lookUpUIElementById[key].elementType) {
                         case 'input':
@@ -2835,7 +2837,7 @@ class NonconformanceController extends ComponentController {
         }
         this.findFormLoaded.linkedCaCreation = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        openLinkedCaCreationPrompt( this, params);
+            openLinkedCaCreationPrompt( this, params);
         }, 0);
     }
 
