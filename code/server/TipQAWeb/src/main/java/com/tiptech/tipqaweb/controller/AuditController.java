@@ -1,4 +1,4 @@
-// LINT_TAG 2C78DF13604F4B642ECCF9B0F1399C94B3A3C57F17A487FDAFAF77AE99D9BCEE
+// LINT_TAG FB210E02D915CD12D25280E108B49B895FDC915EE073E9B13EA2EF86A7D1305C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,7 +114,9 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -247,6 +249,38 @@ public class AuditController {
             }
         } catch (Exception e) {
             response = new CriteriaDetailsResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/updateBlankResult", method = RequestMethod.PUT)
+    public @ResponseBody AuditSaveResponseDTO updateBlankResult(@RequestBody UpdateBlankResultRequestDTO req){
+        AuditSaveResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.updateBlankResult(req);
+            }
+        } catch (Exception e) {
+            response = new AuditSaveResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/deleteBlankResult", method = RequestMethod.PUT)
+    public @ResponseBody SuccessDTO deleteBlankResult(@RequestBody DeleteBlankResultRequestDTO req){
+        SuccessDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.deleteBlankResult(req);
+            }
+        } catch (Exception e) {
+            response = new SuccessDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

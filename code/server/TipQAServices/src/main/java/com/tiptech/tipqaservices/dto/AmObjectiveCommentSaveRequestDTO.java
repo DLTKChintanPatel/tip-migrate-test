@@ -1,4 +1,4 @@
-// LINT_TAG 712AE7CAFC39D7EB9AAD7B54DAA81E68014B0A799CE5D5FF657C6639BB9801D9
+// LINT_TAG 737E7F9D29CC2A9EE632A36C6597C323C8EA1864AB3C3198C0D0F9460985596D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,9 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import java.util.Date;
 import org.apache.commons.lang3.StringUtils;
 
@@ -21,6 +23,7 @@ public class AmObjectiveCommentSaveRequestDTO extends RequestDTO {
     private String shortDesc;
     private Long objCommentMtsn;
     private String whoModified;
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String businessUnit;
     private String rStatus;
