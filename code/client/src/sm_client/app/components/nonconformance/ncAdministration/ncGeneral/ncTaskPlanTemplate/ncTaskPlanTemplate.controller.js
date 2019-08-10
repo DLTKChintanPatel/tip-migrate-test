@@ -1,4 +1,4 @@
-// LINT_TAG 3AF01964CD19680430487E471627C4ACCF0B56A89C8D3A1B7D40D6B5B465E539
+// LINT_TAG A4D9195254E8CBE7C72B9927E1C1B338E1609660BD5F1408AF3951F747CE9831
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,24 +22,22 @@ class NcTaskPlanTemplateController extends ComponentController {
 
     getTemplateNameData(templateNameData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            templateUlsn: templateNameData.templateUlsn
-        }
+            "businessUnit": this.userData.businessUnit,
+            "templateUlsn": templateNameData.templateUlsn
+        };
         this.dataService.getNcTaskPlanTemplateNameData(params)
             .then(data => {
                 $log.info('getNcTaskPlanTemplateNameData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalTaskPlanWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
                     if (onClick) {
                         this.navigateToResultTab();
                     } else {
                         this.Scope.$broadcast('TEMPLATE_NAME_CHANGED');
                     }
-
                 }
             });
     }
@@ -51,39 +49,37 @@ class NcTaskPlanTemplateController extends ComponentController {
     navigateToResultTab() {
         this.$state.go('app.nctaskplantemplate.nctaskplantemplateresult');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1 && this.domain.selectedTemplateNameIndex > 0) {
             this.domain.selectedTemplateNameIndex--;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
     }
 
     nextRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1 && this.domain.selectedTemplateNameIndex < this.domain.templateNameList.length - 1) {
             this.domain.selectedTemplateNameIndex++;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
-
     }
 
     firstRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1) {
             this.domain.selectedTemplateNameIndex = 0;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
-
     }
 
     lastRecord() {
         if (this.domain.templateNameList && this.domain.templateNameList.length > 1) {
             this.domain.selectedTemplateNameIndex = this.domain.templateNameList.length - 1;
-            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex]
-            this.getTemplateNameData(this.domain.selectedTemplateName)
+            this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
+            this.getTemplateNameData(this.domain.selectedTemplateName);
         }
     }
 
@@ -125,24 +121,23 @@ class NcTaskPlanTemplateController extends ComponentController {
         return result;
     }
 
-    addTemplateNameData(){
+    addTemplateNameData() {
         this.Scope.$broadcast('ADD_NEW_TEMPLATE');
         this.domain.disabledNavigationBar = true;
         this.domain.addNewTemplate = true;
         this.navigateToResultTab();
     }
 
-    saveTemplateNameData(){
+    saveTemplateNameData() {
         this.Scope.$broadcast('SAVE_NEW_TEMPLATE');
     }
 
-    templateCancelChanges(){
+    templateCancelChanges() {
         this.Scope.$broadcast('CANCEL_NEW_TEMPLATE');
     }
 
-    deleteTemplateNameData(){
+    deleteTemplateNameData() {
         this.Scope.$broadcast('DELETE_NEW_TEMPLATE');
     }
-
 }
 export default NcTaskPlanTemplateController;

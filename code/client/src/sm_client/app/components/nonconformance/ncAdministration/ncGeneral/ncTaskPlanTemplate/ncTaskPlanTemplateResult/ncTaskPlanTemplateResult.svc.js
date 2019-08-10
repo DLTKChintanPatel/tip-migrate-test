@@ -1,4 +1,4 @@
-// LINT_TAG 58A0CD65F238CFF0B58B3CE236DC93C3A5E4A031E43DADF43116639F61D39B9D
+// LINT_TAG 4C3F9A91FC2384117C991CB941B31DEE5DAEBF5A0C4570E0FA155A93FA1524FC
 'use strict';
 import $log from 'hlog';
 
@@ -10,65 +10,65 @@ class ncTaskPlanTemplateResultService {
     getListGridColumns ( lang, taskPlanTypeList) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'taskCode',
-                "caption":      lang.TASK_CODE,
+                "alignment":     'center',
+                "dataField":     'taskCode',
+                "caption":       lang.TASK_CODE,
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'taskDesc' ? 'taskDesc' : null,
+                "dataField":    'taskDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'taskSequence' ? 'taskSequence' : null,
+                "dataField":    'taskSequence',
+                "dataType":     'number',
                 "caption":      lang.TASK_SEQUENCE,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "allowEditing": true
             },
             {
                 "alignment":    'center',
-                "dataField":    'skillLevel' ? 'skillLevel' : null,
+                "dataField":    'skillLevel',
                 "caption":      lang.SKILL_LEVEL,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'preventPriorTaskEditSeq' ? 'preventPriorTaskEditSeq' : null,
+                "dataField":    'preventPriorTaskEditSeq',
                 "caption":      lang.PREVENT_PRIOR_TASK_EDIT_INCOM_AT_NC,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                cellTemplate: function (container, options) {
+                "cellTemplate": function (container, options) {
                     let taskType = taskPlanTypeList.find( x => x.id === options.data.preventPriorTaskEditSeq );
                     container[0].innerText = taskType ? taskType.name : options.data.preventPriorTaskEditSeq;
                 },
-                "width" : 230
+                "width": 230
             },
             {
                 "alignment":    'center',
-                "dataField":    'taskPlanType' ? 'taskPlanType' : null,
+                "dataField":    'taskPlanType',
                 "caption":      lang.TASK_PLAN_TYPE,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                cellTemplate: function (container, options) {
+                "cellTemplate": function (container, options) {
                     let taskType = taskPlanTypeList.find( x => x.id === options.data.taskPlanType );
                     container[0].innerText = taskType ? taskType.name : options.data.taskPlanType;
                 }
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -82,7 +82,7 @@ class ncTaskPlanTemplateResultService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'assignTo' ? 'assignTo' : null,
+                "dataField":    'assignTo',
                 "caption":      lang.ASSIGNED_TO,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -99,7 +99,7 @@ class ncTaskPlanTemplateResultService {
             { "id": 'W', "name": lang.WAITING_CLOSURE },
             { "id": 'I', "name": lang.INSPECTION_ONLY },
             { "id": 'T', "name": lang.TASK_ONLY },
-        ]
+        ];
         return elementTypes;
     }
 
@@ -108,6 +108,5 @@ class ncTaskPlanTemplateResultService {
     }
 }
 
-
-ncTaskPlanTemplateResultService.factory.$inject = ['dataService'];
+ncTaskPlanTemplateResultService.factory.$inject = [ 'dataService' ];
 export default ncTaskPlanTemplateResultService;

@@ -262,7 +262,7 @@
                                                 </div>
                                                 <div class="row margin-btn-rows">
                                                     <div class="col-md-6 col-sm-6">
-                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0) || vm.domain.ncType.statusForTaskEmail == 'W'"  ng-model="vm.domain.ncType.sendTaskEmailApproved" ng-change="vm.dataModified()"/>
+                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"  ng-model="vm.domain.ncType.sendTaskEmailApproved" ng-change="vm.dataModified()"/>
                                                         <label>{{vm.vari[0].SEND_EMAIL_WHEN_NC_APPROVED}}</label>
                                                     </div>
                                                     <div class="col-md-6 col-sm-6"
@@ -288,7 +288,7 @@
                                                 </div>
                                                 <div class="row margin-btn-rows">
                                                     <div class="col-md-6 col-sm-6">
-                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0) || vm.domain.ncType.statusForTaskEmail == 'W'"  ng-model="vm.domain.ncType.sendTaskEmailPrior" ng-change="vm.dataModified()"/>
+                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"  ng-model="vm.domain.ncType.sendTaskEmailPrior" ng-change="vm.dataModified()"/>
                                                         <label>{{vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
                                                     </div>
                                                     <div class="col-md-6 col-sm-6"

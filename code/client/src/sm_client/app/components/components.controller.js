@@ -1,4 +1,4 @@
-// LINT_TAG 4013424BF8F32C9C5E4FE114D3954B78EA8CC6E790D568445F66787F34B821B5
+// LINT_TAG 4149D675F2AA23C922485E04CDBE1965524050189B330FA8259CC932FC3B54CD
 /**
  * Base controller class
  */
@@ -46,8 +46,8 @@ class ComponentController {
                         callConstructor = false;
                     }
                     domain.businessUnit = this.userData.businessUnit;
-                    if (callConstructor) {
-                        domain.constructor($uibModal ? $uibModal : null, $q, dataService);
+                    if (callConstructor && domain.constructor.length == 0) {
+                        domain.constructor();
                     }
                 }
             }
@@ -1389,7 +1389,7 @@ class ComponentController {
     }
     handleBarcode(barcode, partNumberFunc, serialNumberFunc) {
         let matches = barcode.match(/^(.*)\|(.*)$/);
-        if (matches.length === 3) {
+        if (matches && matches.length === 3) {
             if (partNumberFunc) {
                 partNumberFunc(matches[1]);
             }

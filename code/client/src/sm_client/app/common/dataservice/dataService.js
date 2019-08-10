@@ -1,4 +1,4 @@
-// LINT_TAG D71B64AE7EE878EAFC618A4F1853D3B182773328F27918721268CA2498EF758D
+// LINT_TAG CDAFEEF46EE2C37B74CC8F873A9379CEAA91EE2345D0C46F0D4ECF3537EA0F0A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1541,6 +1541,14 @@ class DataService {
 
     getAuditCriteria(params) {
         return this.doPut('audit/getAuditResult', params);
+    }
+
+    updateBlankResult(params) {
+        return this.doPut('audit/updateBlankResult', params);
+    }
+
+    deleteBlankResult(params) {
+        return this.doPut('audit/deleteBlankResult', params);
     }
 
     addAuditResult(params) {

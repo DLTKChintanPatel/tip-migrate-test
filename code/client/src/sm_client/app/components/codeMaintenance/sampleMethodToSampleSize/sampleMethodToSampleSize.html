@@ -1,9 +1,9 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION}}</h4>
+        <div class="col-md-7 col-sm-6">
+            <h4>{{ vm.vari[0].SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION}}<span ng-if="vm.domain.currentSelectedRecord">&nbsp;&mdash; {{vm.domain.currentSelectedRecord.planCode}}</span></h4>
         </div>
-        <div class="col-md-8 col-sm-8">
+        <div class="col-md-5 col-sm-6">
             <div class="pull-right">
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -30,10 +30,10 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="nav_tab_samplemethod_form" ng-attr-title="{{vm.vari[0].SAMPLE_SIZE_RELATION}}" class="inner_tab wrap-lablel"
+                <a id="nav_tab_samplemethod_form" ng-attr-title="{{vm.vari[0].AQL_RELATION}}" class="inner_tab wrap-lablel"
                     ui-sref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].SAMPLE_METHOD}}
+                    {{vm.vari[0].AQL_RELATION}}
                 </a>
             </li>
         </ul>

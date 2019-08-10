@@ -1,4 +1,4 @@
-// LINT_TAG 4BD1F9DA52737517A6F023FBBBE5ED82418C3291AD712356F7925B7ACA699519
+// LINT_TAG A55A6516E6C14DEE933DDEFA387BDFB6398D6A2A4A1814B8BEC40B923FEA0C65
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -29,7 +29,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         }
         if (this.domain.taskPlanTemplateNameData && this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
-        } else if(this.domain.selectedTemplateName) {
+        } else if (this.domain.selectedTemplateName) {
             this.loadTaskCodeTemplateData();
         }
         this.gridListContainer = 'gridListContainer';
@@ -98,15 +98,15 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
         let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField;
         this.taskCodeAttachSettings = {
-            "isViewOnly": isAttachmentViewOnly,
-            "moduleType": "G",
+            "isViewOnly":          isAttachmentViewOnly,
+            "moduleType":          "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.taskCodeAttachSettings);
@@ -125,7 +125,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             }
         });
 
-        if(this.domain.addNewTemplate) {
+        if (this.domain.addNewTemplate) {
             this.domain.addNewTemplate = false;
             this.addNewTemplate();
         }
@@ -156,16 +156,16 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
     saveTaskPlanUpperData() {
         let params = {
-            ncTaskPlanTemplateUppPk: this.dataObject.ncTaskPlanTemplateUppPk,
-            templateUlsn: this.dataObject.templateUlsn,
-            templateName: this.dataObject.templateName,
-            templateDesc: this.dataObject.templateDesc,
-            businessUnit: this.userData.businessUnit,
-            whoModified: this.userData.loginId,
-            dateModified: this.getCurrentDate(),
-            LastQueriedTemplateName: this.domain.lastQueried.templateName,
-            LastQueriedTemplateDesc: this.domain.lastQueried.templateDesc
-        }
+            "ncTaskPlanTemplateUppPk": this.dataObject.ncTaskPlanTemplateUppPk,
+            "templateUlsn":            this.dataObject.templateUlsn,
+            "templateName":            this.dataObject.templateName,
+            "templateDesc":            this.dataObject.templateDesc,
+            "businessUnit":            this.userData.businessUnit,
+            "whoModified":             this.userData.loginId,
+            "dateModified":            this.getCurrentDate(),
+            "LastQueriedTemplateName": this.domain.lastQueried.templateName,
+            "LastQueriedTemplateDesc": this.domain.lastQueried.templateDesc
+        };
         this.dataService.saveTaskPlanUpperData(params)
             .then(data => {
                 $log.info('saveTaskPlanUpperData: ', data);
@@ -178,12 +178,12 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.domain.disabledNavigationBar = false;
                     this.domain.templateNameDataEdited = false;
                     let found = false;
-                    for(let i = 0; i < this.domain.templateNameList.length; i++) {
+                    for (let i = 0; i < this.domain.templateNameList.length; i++) {
                         let row = this.domain.templateNameList[i];
-                        if(row.templateName === this.dataObject.templateName && row.businessUnit === this.userData.businessUnit) {
-                            for(let j = 0; j < data.data.templateNameList.length; j++) {
+                        if (row.templateName === this.dataObject.templateName && row.businessUnit === this.userData.businessUnit) {
+                            for (let j = 0; j < data.data.templateNameList.length; j++) {
                                 let savedRow = data.data.templateNameList[j];
-                                if(savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
+                                if (savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
                                     this.domain.templateNameList[i] = savedRow;
                                     this.dataObject = savedRow;
                                     this.domain.selectedTemplateName = savedRow;
@@ -196,7 +196,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                             break;
                         }
                     }
-                    if(!found) {
+                    if (!found) {
                         for (let j = 0; j < data.data.templateNameList.length; j++) {
                             let savedRow = data.data.templateNameList[j];
                             if (savedRow.templateName === this.dataObject.templateName && savedRow.businessUnit === this.userData.businessUnit) {
@@ -222,7 +222,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     deleteTaskPlanUpperData() {
         let params = {
             "ncTaskPlanTemplateUppPk": this.domain.selectedTemplateName.ncTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {
@@ -254,19 +254,18 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     }
 
     loadTaskCodeTemplateData() {
-        if(this.domain.selectedTemplateName) {
+        if (this.domain.selectedTemplateName) {
             let params = {
-                businessUnit: this.userData.businessUnit,
-                templateUlsn: this.domain.selectedTemplateName.templateUlsn
-            }
+                "businessUnit": this.userData.businessUnit,
+                "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            };
             this.dataService.getNcTaskPlanTemplateNameData(params)
                 .then(data => {
                     $log.info('getNcTaskPlanTemplateNameData: ', data);
                     if (data.data.message) {
                         this.warningMessage = data.data.message;
                         angular.element('#taskCodeDataWarningModal').modal('show');
-                    }
-                    else {
+                    } else {
                         this.domain.taskPlanTemplateNameData = data.data.taskPlanTemplateNameData;
                         this.templateTaskCodeGridData = data.data.taskPlanTemplateNameData;
                         getGridInstance(this.gridListContainer).refresh();
@@ -282,12 +281,12 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.taskCodeDataEdited = true;
         this.templateNameNewRecord = true;
         let params = {
-            businessUnit: this.userData.businessUnit,
-            ncTaskPlanTemplateLowPk: 0,
-            taskSequence: 1,
-            preventPriorTaskEditSeq: "N",
-            taskPlanType: "B"
-        }
+            "businessUnit":            this.userData.businessUnit,
+            "ncTaskPlanTemplateLowPk": 0,
+            "taskSequence":            1,
+            "preventPriorTaskEditSeq": "N",
+            "taskPlanType":            "B"
+        };
         this.templateTaskCodeGridData.push(params);
         this.selectedTaskCodeIndex = this.templateTaskCodeGridData.length - 1;
         this.selectedTaskCode = this.templateTaskCodeGridData[this.selectedTaskCodeIndex];
@@ -312,7 +311,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     deleteTaskCode() {
         let params = {
             "ncTaskPlanTemplateLowPk": this.selectedTaskCode.ncTaskPlanTemplateLowPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteTaskCodeTemplateData(params).then(data => {
             if (data.data.message) {
@@ -340,16 +339,16 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     saveTaskCodeData() {
         let data = [];
         let param = {
-            "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
-            "taskCode": this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
-            "businessUnit": this.selectedTaskCode.businessUnit,
-            "taskSequence": this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
-            "taskDesc": this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
-            "assignTo": this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
+            "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
+            "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
+            "businessUnit":            this.selectedTaskCode.businessUnit,
+            "taskSequence":            this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
+            "taskDesc":                this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
+            "assignTo":                this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
             "preventPriorTaskEditSeq": this.selectedTaskCode.preventPriorTaskEditSeq,
-            "taskPlanType": this.selectedTaskCode.taskPlanType,
-            "attachGrpTaskPlan": this.selectedTaskCode.attachGrpTaskPlan,
-            "memoText": this.selectedTaskCode.memoText
+            "taskPlanType":            this.selectedTaskCode.taskPlanType,
+            "attachGrpTaskPlan":       this.selectedTaskCode.attachGrpTaskPlan,
+            "memoText":                this.selectedTaskCode.memoText
         };
         data.push(param);
         if (!this.multiSelectTaskCodeFindForm) {
@@ -388,7 +387,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -418,7 +417,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -439,8 +437,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 e.cancel = true;
             }
             self.selectedTaskCodeCopy = angular.copy(self.selectedTaskCode);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -474,8 +471,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_TASK_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_TASK_CODE
                         },
                     ];
                 }
@@ -483,10 +480,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         };
 
         gridConfig.onRowUpdating = (e) => {
-            if(e.oldData.taskCode !== e.newData.taskCode) {
+            if (e.newData.taskCode && e.oldData.taskCode !== e.newData.taskCode) {
                 e.newData.taskCode = e.newData.taskCode.toUpperCase();
             }
-        }
+        };
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
@@ -494,13 +491,17 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             if (e.dataField == "taskCode") {
                 e.editorElement.addClass( "uppercase" );
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
                     e.row.data.taskCode = args.value ? args.value.toUpperCase() : null;
                     self.taskCodeDataEdited = true;
                 };
             }
+            if (e.dataField == "taskSequence") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.taskSequence = args.value ? args.value : 0;
+                    self.taskCodeDataEdited = true;
+                };
+            }
         };
-
 
         return gridConfig;
     }
@@ -540,7 +541,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.taskCodeDataEdited = true;
             this.templateNameNewRecord = true;
         }
-
     }
     //Find Form End
 
@@ -551,7 +551,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
         let params = {
             "taskPlanTemplateLowerData": [],
-            "templateName": null
+            "templateName":              null
         };
         for (var i = 0; i < data.length; i++) {
             // var exists = false;
@@ -569,20 +569,20 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             // }
             // if (!exists) {
             var taskPlanTaskCodeTemplateLower = {
-                "ncTaskPlanTemplateLowPk": data[i].ncTaskPlanTemplateLowPk? data[i].ncTaskPlanTemplateLowPk : 0,
-                "templateName": this.domain.selectedTemplateName.templateName,
-                "templateUlsn": this.domain.selectedTemplateName.templateUlsn,
-                "taskCode": data[i].taskCode,
-                "taskDesc": data[i].taskDesc,
-                "taskSequence": data[i].taskSequence ? data[i].taskSequence : 1,
+                "ncTaskPlanTemplateLowPk": data[i].ncTaskPlanTemplateLowPk ? data[i].ncTaskPlanTemplateLowPk : 0,
+                "templateName":            this.domain.selectedTemplateName.templateName,
+                "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
+                "taskCode":                data[i].taskCode,
+                "taskDesc":                data[i].taskDesc,
+                "taskSequence":            data[i].taskSequence ? data[i].taskSequence : 1,
                 "preventPriorTaskEditSeq": data[i].preventPriorTaskEditSeq,
-                "taskPlanType": data[i].taskPlanType,
-                "whoModified": this.userData.loginId,
-                "dateModified": this.getCurrentDate(),
-                "businessUnit": data[i].businessUnit,
-                "assignTo": data[i].assignTo,
-                "attachGrpTaskPlan": data[i].attachGrpTaskPlan,
-                "memoText": data[i].memoText
+                "taskPlanType":            data[i].taskPlanType,
+                "whoModified":             this.userData.loginId,
+                "dateModified":            this.getCurrentDate(),
+                "businessUnit":            data[i].businessUnit,
+                "assignTo":                data[i].assignTo,
+                "attachGrpTaskPlan":       data[i].attachGrpTaskPlan,
+                "memoText":                data[i].memoText
             };
             params.taskPlanTemplateLowerData.push(taskPlanTaskCodeTemplateLower);
             if (this.oldRecord) {
@@ -616,7 +616,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.warningMessage = result.data.message;
                     angular.element('#taskCodeDataWarningModal').modal('show');
                 }
-
             } else {
                 if (this.multiSelectTaskCodeFindForm) {
                     this.taskCodeDataEdited = false;
@@ -656,7 +655,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.selectedTaskCode.attachGrpTaskPlan = grp;
         this.taskCodeDataEdited = true;
     }
-
 }
 
 export default ncTaskPlanTemplateResultController;

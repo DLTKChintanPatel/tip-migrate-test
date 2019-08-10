@@ -1,4 +1,4 @@
-// LINT_TAG A756A7446794AC830F5D9FC61ED85C69CA2CFDC2BA1BCDFBF48D13D122C7095F
+// LINT_TAG D879EB9F8F6AE3B61D40D85DC677141CEEEF3EAF0C4C3DBFE8AB2B981B762B14
 'use strict';
 import $log from 'hlog';
 import SampleMethodToSampleSizeController from '../sampleMethodToSampleSize.controller';
@@ -173,6 +173,10 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             // }
         };
         gridConfig.onEditingStart = (e) => {
+            $log.info("onEditingStart: ", e);
+            this.domain.currentSizeRecordIndex = e.component.getRowIndexByKey(e.key);
+            this.domain.currentSelectedSizeRecord = e.data;
+            e.component.selectRows(e.key, false);
             if (e.data.tipDefault == 'T' || e.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.data != this.domain.currentSelectedSizeRecord)) {
                 e.cancel = true;
             }
