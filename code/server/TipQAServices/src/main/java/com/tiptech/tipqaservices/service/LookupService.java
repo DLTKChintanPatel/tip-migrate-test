@@ -37,6 +37,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolUseDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
@@ -409,6 +410,9 @@ public class LookupService {
     
     @Autowired
     private SerialService serialService;
+    
+    @Autowired
+    private GtToolUseDAO gtToolUseDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1198,7 +1202,13 @@ public class LookupService {
     
     public FindFormAssetNumberResponseDTO findAssetNumberList(FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = new FindFormAssetNumberResponseDTO();
-        response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
+        if(isNull(request.getIsForTransfer()) || !request.getIsForTransfer()){
+            response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A"));
+        }
+        else{
+            List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            response.setTransactionList(gtToolUseDAO.getGtToolUseForTranferIn(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom(), buList, request.getRequestingEmployee()));
+        }
         return response;
     }
     
