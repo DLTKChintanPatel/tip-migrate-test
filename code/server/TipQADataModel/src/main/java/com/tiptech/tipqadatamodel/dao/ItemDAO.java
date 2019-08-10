@@ -1,4 +1,4 @@
-// LINT_TAG C92069D5AE3A4280176287B7A45F797A3DC7DE49578717BA248DBF35E84B937D
+// LINT_TAG F8C183813B9C693E580E51A38E55D4DCA7D769D2F43000185C68D61F4BF1ECDD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -994,7 +994,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request) {
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -1076,7 +1076,9 @@ public class ItemDAO extends BaseDAO {
             cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.setMaxResults(1000);
+        if(maxRecordCount > 0) {
+             cr.setMaxResults(((int)maxRecordCount + 1));
+        }
 
         List<GItemMaster> gItemMasters = cr.list();
         return gItemMasters;

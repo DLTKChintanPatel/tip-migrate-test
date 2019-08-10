@@ -1,4 +1,4 @@
-// LINT_TAG AF405395EF51CEAB4279CB40C0DD47F3465D3459029ED2C0CF9497BD0FAF04ED
+// LINT_TAG D1667DDE627A3E04E1BD4F32335B95561E314D0881714FF6E6F194BB18529FC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
@@ -82,6 +83,7 @@ import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -410,6 +412,9 @@ public class LookupService {
     @Autowired
     private SerialService serialService;
     
+    @Autowired
+    private GSetupDAO gSetupDAO;
+    
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
     public FindFormBinLocationResponseDTO getBinLocationList(BinLocationDTO req) throws Exception {
@@ -447,7 +452,8 @@ public class LookupService {
     public FindPartNumberResponseDTO findPartNumberList(FindPartNumberRequestDTO request) {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request);
+        GSetup gSetup = gSetupDAO.getGSetup();
+        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount());
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         for (GItemMaster item : gItemMasterList) {
             if (!exportLicenseSvc.exportRestricted(item, "", true)) {
