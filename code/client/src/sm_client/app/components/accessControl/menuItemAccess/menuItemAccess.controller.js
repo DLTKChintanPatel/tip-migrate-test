@@ -218,7 +218,7 @@ class MenuItemAccessController extends ComponentController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.unlockDocument(true);
+                // this.unlockDocument(true);
                 doLogout = false;
                 break;
         }
