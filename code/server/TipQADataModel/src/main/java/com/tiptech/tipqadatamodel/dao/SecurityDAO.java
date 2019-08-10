@@ -1,4 +1,4 @@
-// LINT_TAG 342B6AAD36AA6082962869CF3F91428D35FDD174C547EF78706A3D360CD03134
+// LINT_TAG DE9F6369A41B1887797E3247B91C666BEE15612AD1C383280E5E14944043C009
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -798,6 +798,7 @@ public class SecurityDAO extends BaseDAO {
         //Add the block to end of sqlString.
         sqlStr.append(securityBlock);
         //Now we build the query from the query string.
+        logger.debug(sqlStr.toString());
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sqlStr.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -845,6 +846,7 @@ public class SecurityDAO extends BaseDAO {
         }
         securityBlock.append(") \n");//Close block with ).
         sqlStr.append(securityBlock);
+        logger.debug(sqlStr.toString());
         //Now we build the query from the query string.
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sqlStr.toString());
