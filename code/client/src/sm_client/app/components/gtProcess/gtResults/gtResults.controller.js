@@ -37,27 +37,27 @@ class GtResultsController extends GtProcessController {
 
                 if (recordType == "C") {
                     lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (gtTypeObj.editCalEmployee == 'T' && gtMasterRec.calIntOrExt == 'E');
-                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T');
-                    lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
-                    lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
+                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T');
+                    lookUpUIElementById["calDueDate"].isReadOnly = gtTypeObj.lockCalDueRslt == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal == 'F');
+                    lookUpUIElementById["nextCalDate"].isReadOnly = gtTypeObj.lockNextCalDate == 'T' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal == 'F');
                 } else {
-                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T');
+                    lookUpUIElementById["completeDate"].isReadOnly = gtTypeObj.editCompleteDate == 'F' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.allowEditClosedPm != 'T');
                     lookUpUIElementById["endLogin"].isReadOnly = gtTypeObj.editCalEmployee == 'F' || (gtTypeObj.editCalEmployee == 'T' && this.isAllEType(pmSchedList));
                 }
             }
-            lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+            lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T';
             if (recordType == "C") {
-                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T';
                 lookUpUIElementById["supplier"].isReadOnly = gtMasterRec.calIntOrExt == "I";
                 lookUpUIElementById["siteCode"].isReadOnly = gtMasterRec.calIntOrExt == "I";
-                lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'W' || (this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal == 'F');
-                lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T';
+                lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'W' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal == 'F');
+                lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T';
                 lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.editClosedCal != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true : false);
             } else {
-                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T';
+                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.allowEditClosedPm != 'T';
                 lookUpUIElementById["supplier"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
                 lookUpUIElementById["siteCode"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
-                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.userData.gtData.gtPwadmin.allowEditClosedPm != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true : false);
+                lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.allowEditClosedPm != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true : false);
             }
         } else {
             lookUpUIElementById["startDate"].isReadOnly = true;

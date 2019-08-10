@@ -72,9 +72,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
         self.screenViewOnly = false;
         if (self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
-                if (self.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.gtSelectRow.inspStatus == "C") {
+                if (self.domain.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.gtSelectRow.inspStatus == "C") {
                     self.screenViewOnly = false;
-                } else if (self.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.gtSelectRow.inspStatus == "P") {
+                } else if (self.domain.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.gtSelectRow.inspStatus == "P") {
                     self.screenViewOnly = false;
                 } else {
                     self.screenViewOnly = true;
