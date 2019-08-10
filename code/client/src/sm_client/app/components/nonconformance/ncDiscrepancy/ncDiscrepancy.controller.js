@@ -3094,7 +3094,7 @@ class ncDiscrepancyController extends NonconformanceController {
     getPopup75SerialNumGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getPopup75SerialNumGridColumns(this.vari[0]);
-        gridConfig.height = 300;
+        gridConfig.height = 250;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -3109,7 +3109,7 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = self.getPopup75GridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 300;
+        gridConfig.height = 250;
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,
