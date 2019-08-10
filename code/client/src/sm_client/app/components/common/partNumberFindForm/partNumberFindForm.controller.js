@@ -1,4 +1,4 @@
-// LINT_TAG FD3660315CDC956CE2BC3BC7001C7E83A9826CE02E8E46722DA59A11950AA870
+// LINT_TAG 79255CA96F9D88FA9CBBC2B44FF36F8E919888DF018357E01146F6382491EA8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -232,6 +232,7 @@ class PartNumberFindFormController {
     }
 
     clickPartNumberOkFunction () {
+        this.clearFields();
         let dataGrid = getGridInstance( this.partNumberListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.partNumberFindFormGridClickOK( selectedRows );
