@@ -732,7 +732,7 @@ public class LoggingAspect {
             logData.setEventType("Execute");
         }
         
-        String yearMonth = processMonthlyResultsRequest.getRatingYear() + processMonthlyResultsRequest.getRatingMonth();
+        String yearMonth = processMonthlyResultsRequest.getRatingYear() + "/" + processMonthlyResultsRequest.getRatingMonth();
         
         logData.setvNumber(processMonthlyResultsRequest.getSupplier());
         logData.setSiteCode(processMonthlyResultsRequest.getSiteCode());
