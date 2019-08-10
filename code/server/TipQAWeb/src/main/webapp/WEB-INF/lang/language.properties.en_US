@@ -4378,7 +4378,6 @@ MINIMUM_PARETO_QUANTITY_TO_PRINT=Minimum Pareto Quantity to Print
 TURN_OFF_USE_OF_PART_REVISION=Turn Off Use of Part Revision (Inspections, First Receipt, Skip Lot and Specific Criteria)
 SOFTWARE_PROBLEM_REPORTING=Software Problem Reporting
 ASSET_LIMITATION=Asset Limitation
-UPDATE_FAILED=Update failed\!
 EMAIL_RECIPIENT_LOGINID=Email Recipient Login ID
 DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA=Display Order of Process Code Criteria
 FINAL_NC_RATING=Final NC Rating
@@ -8171,7 +8170,7 @@ POP_UP_75 = Popup ID 75
 POP_UP_DETAILS = Pop Up Details
 THE_PRE_DISPOSITION_POP_UP_MUST_BE_COMPLETED_BEFORE_PROCESSING_PAST_WPD = The Predisposition Pop Up must be completed before processing past WPD.
 PLEASE_ENTER_VALID_PART_NUMBER = Please enter valid Part Number
-PLEASE_ENTER_SERIAL_NUMBER = Please enter Serial Number 
+PLEASE_ENTER_SERIAL_NUMBER = Please enter Serial Number
 MUST_COMPLETE = Must Complete
 AUTO_DISPLAY = Auto Display
 TRACEABLE_SERIAL_NUMBER = Traceable Serial Number
@@ -8194,4 +8193,7 @@ IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_
 THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID=The Document you are about to view has been marked as Void, would you like to still view this document?
 VOID_COMMENTS_TITLE = Comments on Why this Document is being Voided
 
-
+UPDATE_FAILED=Update failed!
+COMM_CRIT_NOT_FOUND=Common criteria not found.
+FAILED_TO_DELETE=Failed to delete the record.
+CANNOT_DELETE=Cannot delete this record.

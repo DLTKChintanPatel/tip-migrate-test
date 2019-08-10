@@ -1,4 +1,4 @@
-// LINT_TAG 90379D5E2FB39C583A15BEA3929D3228F078F2CA37568C2CA782AC2EEB4C2B56
+// LINT_TAG F2BB302D07C1ACB9B2C5BBB2B981F96A05A4547226FB925BA789A59D289741D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmPwadmin;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
+import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
@@ -188,7 +189,9 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
+import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.InvocationTargetException;
@@ -1039,6 +1042,69 @@ public class AuditService {
         return amResult;
     }
     
+    @Transactional
+    public AuditSaveResponseDTO updateBlankResult(UpdateBlankResultRequestDTO req) throws Exception {
+        AuditSaveResponseDTO response = new AuditSaveResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        AmResult amres = auditDAO.getAmResult(session, req.getAmResultPk());
+        if(amres == null) {
+            response.setMessage("RECORD_NOT_FOUND");
+            response.setIsSuccess(Boolean.FALSE);
+            return response;
+        }
+
+        boolean updated = false;
+        if(StringUtils.isNotEmpty(req.getBlankCritDesc())) {
+            amres.setBlankCritDesc(req.getBlankCritDesc());
+            updated = true;
+        }
+
+        if(StringUtils.isNotEmpty(req.getBlankInstructions())) {
+            long mtsn = memosDAO.updateMemo(session, "AM", req.getBlankInstructions(), amres.getBusinessUnit(), amres.getBlankInstMtsn());
+            amres.setBlankInstMtsn(mtsn);
+            updated = true;
+        }
+
+        if(updated) {
+            amres.setWhoModified(userInfo.getLoginId());
+            amres.setRevision(amres.getRevision() + 1);
+            Date now = utilDAO.getDBCurrentDate(session);
+            amres.setRevisionDate(now);
+            auditDAO.updateAmResult(session, amres, false);
+        }
+
+        response.setAmResult(amres);
+        response.setIsSuccess(Boolean.TRUE);
+
+        return response;
+    }
+
+    @Transactional
+    public SuccessDTO deleteBlankResult(DeleteBlankResultRequestDTO req) {
+        SuccessDTO response = new SuccessDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        AmResult amres = auditDAO.getAmResult(session, req.getAmResultPk());
+        if(amres != null) {
+            AmResultHist hist = new AmResultHist();
+            PropertyHelper.copyProperties(amres, hist);
+            hist.setWhoModified(userInfo.getLoginId());
+            hist.setRevision(amres.getRevision() + 1);
+            Date now = utilDAO.getDBCurrentDate(session);
+            hist.setRevisionDate(now);
+            session.save(hist);
+            session.delete(amres);
+            response.setSuccess(true);
+        } else {
+            response.setSuccess(false);
+        }
+        
+        return response;
+    }
+    
     public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, Exception  {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         long resultMtsn = 0;
@@ -1087,14 +1153,12 @@ public class AuditService {
     public CriteriaDetailsResponseDTO addAuditResult(AuditResultAddRequestDTO req) throws Exception {
         CriteriaDetailsResponseDTO response = new CriteriaDetailsResponseDTO();
         
-        List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
-        
         Session session = sessionFactory.getCurrentSession();
         
-        AmCommCrit amCommCrit = null;
+        CommonCriteriaQueryResponseDTO commCrit = null;
         if ("Common".equals(req.getCritType())) {
             // get criteria
-            amCommCrit = auditDAO.getAmCommonCriteria(req.getCritCode(), buList);
+            commCrit = auditDAO.getAmCriteriaDetails(session, req.getCritSn(), req.getOrigBusinessUnit(), req.getCritRev(), "Common");
         }
         
         AmResult amres = new AmResult();
@@ -1113,8 +1177,11 @@ public class AuditService {
         auditDAO.updateAmResult(session, amres, true);
         
         response.setAmResult(amres);
-        if (amCommCrit != null) {
-            response.setCritDesc(amCommCrit.getCritDesc());
+        if (commCrit != null) {
+            PropertyHelper.copyProperties(commCrit, response);
+        }
+        if ("X".equals(amres.getCritType()) ) {
+            response.setCritDesc(amres.getBlankCritDesc());
         }
         
         return response;
@@ -1136,6 +1203,9 @@ public class AuditService {
             if(!amResult.getCritType().equals("Specific")){
                 CriteriaRowOrderResponseDTO criteriaRowOrder =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
                 PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetail);
+            }
+            if("X".equals(amResult.getCritType())) {
+                criteriaDetail.setCritDesc(amResult.getBlankCritDesc());
             }
             
             criteriaList.add(criteriaDetail);
@@ -1326,13 +1396,39 @@ public class AuditService {
                 public int compare(Object o1, Object o2) {
                     CriteriaDetailsResponseDTO c1 = (CriteriaDetailsResponseDTO)o1;
                     CriteriaDetailsResponseDTO c2 = (CriteriaDetailsResponseDTO)o2;
-                    int value1 = c1.getAmResult().getCritGroupOrder().compareTo(c2.getAmResult().getCritGroupOrder());
+                    Long order1 = c1.getAmResult().getCritGroupOrder();
+                    if(order1 == null) {
+                        order1 = Long.MAX_VALUE;
+                    }
+                    Long order2 = c2.getAmResult().getCritGroupOrder();
+                    if(order2 == null) {
+                        order2 = Long.MAX_VALUE;
+                    }
+                    int value1 = order1.compareTo(order2);
                     if (value1 == 0) {
-                        int value2 = c1.getAmResult().getCritCodeOrder().compareTo(c2.getAmResult().getCritCodeOrder());
+                        order1 = c1.getAmResult().getCritCodeOrder();
+                        if(order1 == null) {
+                            order1 = Long.MAX_VALUE;
+                        }
+                        order2 = c2.getAmResult().getCritCodeOrder();
+                        if(order2 == null) {
+                            order2 = Long.MAX_VALUE;
+                        }
+                        int value2 = order1.compareTo(order2);
                         if (value2 == 0) {
-                            int value3 = c1.getAmResult().getCritCode().compareTo(c2.getAmResult().getCritCode());
+                            String one = c1.getAmResult().getCritCode();
+                            if(one == null) {
+                                one = "";
+                            }
+                            String two = c2.getAmResult().getCritCode();
+                            if(two == null) {
+                                two = "";
+                            }
+                            int value3 = one.compareTo(two);
                             if (value3 == 0) {
-                                return (new Long(c1.getAmResult().getCritSn()).compareTo(new Long(c2.getAmResult().getCritSn())));
+                                order1 = c1.getAmResult().getCritSn();
+                                order2 = c2.getAmResult().getCritSn();
+                                return order1.compareTo(order2);
                             } else {
                                 return value3;
                             }

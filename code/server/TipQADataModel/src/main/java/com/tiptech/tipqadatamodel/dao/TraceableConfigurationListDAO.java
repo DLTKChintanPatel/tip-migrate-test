@@ -1,4 +1,4 @@
-// LINT_TAG 60D784A606C6DDB3A6CF50CEEAFE285794FD6F63479B758D18B25E4B2938202C
+// LINT_TAG 3B9F68091540693DBEEE413B35A4BC6989EC58E351B6DFDB2F695EE67DCEC402
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -543,10 +543,20 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             if(!bomUpperLevels.isEmpty()) {
                 bomUpperLevel = bomUpperLevels.get(0);
             } else {
-                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), workOrder, snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
+                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
                 if(!bomUpperLevels.isEmpty()) {
                     bomUpperLevel = bomUpperLevels.get(0);
-                    bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
+                } else {
+                    bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), workOrder, snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
+                    if(!bomUpperLevels.isEmpty()) {
+                        bomUpperLevel = bomUpperLevels.get(0);
+                    } else {
+                        bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
+                        if (!bomUpperLevels.isEmpty()) {
+                            bomUpperLevel = bomUpperLevels.get(0);
+//                            bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
+                        }
+                    }
                 }
             }
             

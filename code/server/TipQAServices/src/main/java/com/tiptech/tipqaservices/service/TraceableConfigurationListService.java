@@ -1,4 +1,4 @@
-// LINT_TAG F1E32917D4BD032C79FFA8AFF8E83F55DF98B18925CB1D6DDC070443C7D713DF
+// LINT_TAG D8F572ECBB862D951F97BF2174D96FEAEBF37E917AB606EAFE63414483771AC7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -415,6 +415,9 @@ public class TraceableConfigurationListService {
             List<SnBomUpper> bomUpperLevelList;
             if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) /* && !"N".equals(snSetup.getRevFromBomRecv() */) {
                 bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, null, request.getBusinessUnit());
+                if(bomUpperLevelList.isEmpty()) {
+                    bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), "N/A", null, request.getBusinessUnit());
+                }
                 if (bomUpperLevelList.size() > 0) {
                     response.setSnBOMUpperList(bomUpperLevelList);
                     response.setMessage("MULTIPLE_TC_BOM_FOUND");
@@ -425,7 +428,13 @@ public class TraceableConfigurationListService {
             } else if("R".equals(snSetup.getRevFromBomRecv())) {
                 bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, request.getPartRevision(), request.getBusinessUnit());
                 if(bomUpperLevelList.isEmpty()) {
+                   bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), "N/A", request.getPartRevision(), request.getBusinessUnit());
+                }
+                if(bomUpperLevelList.isEmpty()) {
                    bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, substPartRev, request.getBusinessUnit());
+                }
+                if(bomUpperLevelList.isEmpty()) {
+                   bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), "N/A", substPartRev, request.getBusinessUnit());
                 }
 //                if(bomUpperLevelList.isEmpty()) {
 //                   bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, null, request.getBusinessUnit());
@@ -453,6 +462,9 @@ public class TraceableConfigurationListService {
                 }
             } else {
                 bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), workOrder, null, request.getBusinessUnit());
+                if(bomUpperLevelList.isEmpty()) {
+                    bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), "N/A", null, request.getBusinessUnit());
+                }
                 // When snSetup.getRevFromBomRecv() = "N" or "T"
 //                if(!SnBomUpperHasNA) {
 //                   if("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && !"N".equals(snSetup.getRevFromBomRecv()) ) {
@@ -2166,7 +2178,13 @@ public class TraceableConfigurationListService {
         if(requestDTO.isIsPnSnCombAccepted() || requestDTO.isSkipBomUpperLevelValidation()) {
             bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, requestDTO.getTraceBomPartRev(), requestDTO.getBusinessUnit());
             if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
+                bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", requestDTO.getTraceBomPartRev(), requestDTO.getBusinessUnit());
+            }
+            if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, substPartRev, requestDTO.getBusinessUnit());
+            }
+            if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
+                bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", substPartRev, requestDTO.getBusinessUnit());
             }
             if (bomUpperLevel != null && !bomUpperLevel.isEmpty()) {
                 bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.get(0).getUlsn(), bomUpperLevel.get(0).getUlRev());
@@ -2185,6 +2203,9 @@ public class TraceableConfigurationListService {
                 }
             } else if(isNullorEmpty(requestDTO.getTraceBomPartRev())) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, requestDTO.getBusinessUnit());
+                if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
+                    bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", requestDTO.getBusinessUnit());
+                }
                 if((bomUpperLevel == null || bomUpperLevel.isEmpty()) && (!requestDTO.isSkipBomUpperLevelValidation())) {//&& ("T".equals(snSetup.getUseAllRevsWhenUsingBom())
                     // return the responseDTO and ask for continue.
                     responseDTO.setAskToContinue(true);
@@ -2202,8 +2223,14 @@ public class TraceableConfigurationListService {
                 }
             } else {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, requestDTO.getTraceBomPartRev(), requestDTO.getBusinessUnit());
-                if(bomUpperLevel == null || bomUpperLevel.isEmpty()) {
+                if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
+                    bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", requestDTO.getTraceBomPartRev(), requestDTO.getBusinessUnit());
+                }
+                if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                     bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, substPartRev, requestDTO.getBusinessUnit());
+                }
+                if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
+                    bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", substPartRev, requestDTO.getBusinessUnit());
                 }
                 if(bomUpperLevel != null && bomUpperLevel.size() > 1) {
                     responseDTO.setMessage("MULTIPLE_TRACEABLE_BOM_EXIST");

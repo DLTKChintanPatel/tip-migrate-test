@@ -1,4 +1,4 @@
-// LINT_TAG AE21989AC7098F530926B6DF609852DE950E7E86403B68EE657C81153B17AC1F
+// LINT_TAG 3A8EA52BFB6EFA51ACC995EA9F557C8FE0BCAA679595F886FB554328EF053CD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -895,6 +895,25 @@ public class AuditDAO extends BaseDAO{
         
     }
     
+    public AmResult getAmResult(Session session, long amResultPk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AmResult> criteria = builder.createQuery(AmResult.class);
+        Root<AmResult> root = criteria.from(AmResult.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("amResultPk"), amResultPk));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<AmResult> resList = session.createQuery(criteria).getResultList();
+        
+        if(resList.isEmpty()) {
+            return null;
+        }
+        return resList.get(0);
+    }
+    
     public List<AmResult> getAmResultForCa(long amSn, String businessUnits, String caNumber){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmResult.class);
@@ -1029,8 +1048,12 @@ public class AuditDAO extends BaseDAO{
 //        
 //        return response;
 //    }
-    
     public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(long critSn, String businessUnit, Long critRev, String critType) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAmCriteriaDetails(session, critSn, businessUnit, critRev, critType);
+    }
+    
+    public CommonCriteriaQueryResponseDTO getAmCriteriaDetails(Session session, long critSn, String businessUnit, Long critRev, String critType) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CRIT_DESC, \n");
         sql.append(" R_STATUS, \n");
@@ -1050,8 +1073,7 @@ public class AuditDAO extends BaseDAO{
         sql.append(" AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND (CRIT_REV = :critRev) ");
         
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("critSn", critSn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("critRev", critRev);
@@ -1119,7 +1141,7 @@ public class AuditDAO extends BaseDAO{
             session.update(amResult);
         }
         AmResultHist amResultHist = new AmResultHist();
-        PropertyHelper.copyProperties(amResultHist, amResult);
+        PropertyHelper.copyProperties(amResult, amResultHist);
         
         session.save(amResultHist);
     }
