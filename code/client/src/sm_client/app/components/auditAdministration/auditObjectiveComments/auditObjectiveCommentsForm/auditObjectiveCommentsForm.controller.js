@@ -1,4 +1,4 @@
-// LINT_TAG 62C202A585ECD767D9836725F36CAF4ECDDF5C1E05B50543C5AB101FA1D09FDA
+// LINT_TAG BD9F85F55FC03FC4810EA03DEE4F852C00BCFACA8CC4585AC71F949E93A5B447
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -111,6 +111,10 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
     saveRecord() {
         if (this.validateRecord()) {
             let params = angular.copy(this.domain.currentAOCRecord);
+
+            if (params.dateModified) {
+                params.dateModified = this.frmtDateDetailedToDate(params.dateModified, true);
+            }
             let memoTxt = this.domain.currentAOCRecord.memoText;
             let isNew = (params.amObjCommentsPk ? false : true);
             let self = this;
