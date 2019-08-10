@@ -1,4 +1,20 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 10px">
+    <div id="" class="white-bk">
+        <div class="pull-right" ng-if="!vm.massDataEntry">
+            <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()">
+                <span class="glyphicon glyphicon-step-backward "></span>
+            </button>
+            <button class="btn btn-default btn-sm" ng-click="vm.prevRecord()">
+                <span class="glyphicon glyphicon-backward "></span>
+            </button>
+            <button class="btn btn-default btn-sm" ng-click="vm.nextRecord()">
+                <span class="glyphicon glyphicon-forward "></span>
+            </button>
+            <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()">
+                <span class="glyphicon glyphicon-step-forward "></span>
+            </button>
+        </div>
+    </div>
     <div id="" class="white-bk" ng-if="!vm.domain.externalDomain">
         <div id="QueryParentId" class="white-bk">
             <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
