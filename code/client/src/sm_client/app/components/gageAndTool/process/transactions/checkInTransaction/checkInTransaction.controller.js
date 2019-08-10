@@ -318,7 +318,7 @@ class CheckInTransactionController extends ComponentController {
         });
 
         this.domain.originalTreeListData.forEach(row => {
-            if (!!row.parentIdExpr) {
+            if (row.parentIdExpr) {
                 this.childList[row.parentIdExpr].push(row);
             }
         });
@@ -546,6 +546,9 @@ class CheckInTransactionController extends ComponentController {
         this.domain.selectedRows = [];
         this.currentSelectedKey = null;
         this.generateTree();
+        if (this.domain.originalTreeListData.length == 0) {
+            this.resetScreenData();
+        }
     }
 
     showLoginIdFindForm() {
@@ -694,9 +697,16 @@ class CheckInTransactionController extends ComponentController {
                     this.validateCheckInServerSide(data.failsList);
                 } else {
                     this.removeTransactionFromCheckIn();
+                    this.resetScreenData();
                 }
             });
         }
+    }
+
+    resetScreenData() {
+        this.commentsInMemoText = "";
+        this.commentsOutMemoText = "";
+        this.domain.header = {};
     }
 
     validateCheckInServerSide(failsList) {
@@ -854,6 +864,7 @@ class CheckInTransactionController extends ComponentController {
 
     cancelCheckInTransaction() {
         this.$scope.$broadcast('GT_CANCEL_TRANSACTION_CHECK_IN');
+        this.resetScreenData();
     }
 
     allowMaintenanceDetails() {
