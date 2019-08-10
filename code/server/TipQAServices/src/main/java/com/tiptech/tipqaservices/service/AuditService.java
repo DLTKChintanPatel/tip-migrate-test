@@ -1,4 +1,4 @@
-// LINT_TAG F2BB302D07C1ACB9B2C5BBB2B981F96A05A4547226FB925BA789A59D289741D4
+// LINT_TAG 11E71A07A1944557718C5963010DD34218BEF11A7AC38C7EA03C57618E77BBD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2358,7 +2358,7 @@ public class AuditService {
             if(rec.getObjCommentMtsn() != null) {
                 curMtsn = rec.getObjCommentMtsn();
             }
-            long newMtsn = memosDAO.updateMemo(session, "AM", req.getMemoText(), rec.getBusinessUnit(), curMtsn);
+            long newMtsn = memoService.saveMemoHtml("AM", rec.getBusinessUnit(), req.getMemoText(), curMtsn);
             rec.setObjCommentMtsn(newMtsn);
         }
 

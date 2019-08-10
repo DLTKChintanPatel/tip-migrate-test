@@ -1669,11 +1669,12 @@ public class WorkOrderDAO extends BaseDAO {
                 + "WHERE  GWOPS.OPERATION_CODE=GP.OPERATION_CODE AND  GWOPS.BUSINESS_UNIT= GP.BUSINESS_UNIT AND GWOPS. WORK_ORDER = :workOrder"
                 + "                AND GWOPS.BUSINESS_UNIT = :businessUnit");
          if (!StringHelper.isNullorEmpty(workCenter)) {
-             sb.append("AND GWOPS.WORK_CENTER ");
+             sb.append(" AND GWOPS.WORK_CENTER ");
              sb.append((workCenter.contains("%") || workCenter.contains("_")) ? "LIKE" : "=");
              sb.append(" :workCenter \n ");
 
          }
+         sb.append(" OERDER BY GWOPS.STEP_ORDER \n ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
