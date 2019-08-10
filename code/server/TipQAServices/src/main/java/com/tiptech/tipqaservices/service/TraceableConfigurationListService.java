@@ -1,4 +1,4 @@
-// LINT_TAG D8F572ECBB862D951F97BF2174D96FEAEBF37E917AB606EAFE63414483771AC7
+// LINT_TAG EDF68DD7559897C464306D32D39EEAF30D292E2BB88B93B5DC2FB055DE4E7FA9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2192,6 +2192,9 @@ public class TraceableConfigurationListService {
         } else if("T".equals(requestDTO.getUseTraceBom())) {
             if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) /* && !"N".equals(snSetup.getRevFromBomRecv() */) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), workOrder, null, requestDTO.getBusinessUnit());
+                if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
+                    bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", requestDTO.getBusinessUnit());
+                }
                 if (bomUpperLevel.size() > 0) {
                     responseDTO.setSnBomUpperList(bomUpperLevel);
                     responseDTO.setMessage("MULTIPLE_TRACEABLE_BOM_EXIST");
