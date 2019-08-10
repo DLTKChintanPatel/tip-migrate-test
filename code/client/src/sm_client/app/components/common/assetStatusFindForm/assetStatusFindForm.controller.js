@@ -13,7 +13,7 @@ class AssetStatusFindFormController {
         this.$state = $state;
         this.name = 'assetStatusFindForm';
         this.dataService = dataService;
-        this.assetStatusListGridContainer = 'AssetStatusListGridContainer';
+        this.assetStatusListGridContainer = 'assetStatusListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -91,20 +91,18 @@ class AssetStatusFindFormController {
             $log.info('onContentReady');
             superOnContentReady(e);
             if (multiSelect) {
-                getGridInstance(this.AssetStatusListGridContainer).option('selection.mode', 'multiple');
+                getGridInstance(this.assetStatusListGridContainer).option('selection.mode', 'multiple');
             } else {
-                getGridInstance(this.AssetStatusListGridContainer).option('selection.mode', 'single');
+                getGridInstance(this.assetStatusListGridContainer).option('selection.mode', 'single');
             }
-            var dataGrid = getGridInstance(this.AssetStatusListGridContainer);
+            var dataGrid = getGridInstance(this.assetStatusListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.AssetStatusListGridData = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.AssetStatusListGridData = e.data;
         };
         return gridConfig;
     }
