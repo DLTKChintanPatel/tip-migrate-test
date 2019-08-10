@@ -1,4 +1,4 @@
-// LINT_TAG B120F7FCDCBA2DF423F2C1712C8F61EC38AA72920611E002F7B568E5648BE1AC
+// LINT_TAG A5F8876104E663B7A1B1E00F1D584ECD32A482556327C8AAF59045D38671FBDE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -118,6 +118,9 @@ class ReassigneeFindFormController {
                     });
                 }
             }
+            setTimeout(() => {
+                $('#assgineeGridClickOK').focus();
+            }, 500);
         });
     }
 
@@ -150,6 +153,9 @@ class ReassigneeFindFormController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
+            setTimeout(() => {
+                $('#assgineeGridClickOK').focus();
+            }, 500);
         };
         gridConfig.stateStoring = {
             "enabled":       true,

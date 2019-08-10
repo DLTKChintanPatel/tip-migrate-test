@@ -1,4 +1,4 @@
-// LINT_TAG EF713666DA6098A89F0DA49FAFA6833A7CF1C588717EF1DCBAAD96A38FA31705
+// LINT_TAG 277069B9A6F502D997428007A483FAFE358719ECF6F5AA258D5AAAD43559FDE0
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -68,3 +68,4 @@ class ncTypeSetupIntegrationTypeController extends ncTypeSetupController {
         return doLogout;
     }
 }
+export default ncTypeSetupIntegrationTypeController;
