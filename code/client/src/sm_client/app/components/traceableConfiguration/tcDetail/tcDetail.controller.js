@@ -1,4 +1,4 @@
-// LINT_TAG 96850A33CAA2C161C14C69A8BF2D7849AFE3B20C9CEBFD2A811C3779FE4929AA
+// LINT_TAG 405C24A5041463C9AA9FB1D66CA46DC181954AD6C169DA1C7C6C86E60ADB8352
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2203,6 +2203,8 @@ class TcDetailController extends TraceableConfigurationController {
 
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
+        this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
+        this.userCanEditLower = !this.configurationComplete;
         this.getTcLowerLevelList();
     }
 

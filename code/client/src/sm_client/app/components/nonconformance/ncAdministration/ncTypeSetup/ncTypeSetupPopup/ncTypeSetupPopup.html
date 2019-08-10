@@ -1,9 +1,9 @@
 <div class="container-fluid white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-offset-5 col-md-1">
+        <div class="col-md-offset-5 col-md-2">
             <label>{{ vm.vari[0].MUST_COMPLETE }}</label>
         </div>
-        <div class="col-md-1">
+        <div class="col-md-2">
             <label>{{ vm.vari[0].AUTO_DISPLAY }}</label>
         </div>
     </div>
@@ -14,10 +14,10 @@
         <div class="col-md-3">
             <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typePrePopup" ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWPD" ng-change="vm.popupModified()"/>
         </div>
-        <div class="col-md-1">
+        <div class="col-md-2">
             <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"><label>{{vm.vari[0].PREDISPOSITION}}</label>
         </div>
-        <div class="col-md-1">
+        <div class="col-md-2">
             <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
         </div>
     </div>
