@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import ComponentController from '../../../../components.controller';
 import TreeListController, { getTreeListInstance } from "../../../../treeList/treeList.controller";
-import {openAssetNumberFindForm} from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 import GridController from './../../../../grid/grid.controller';
 import { openMaintenanceDetails } from './../../../common/maintenanceDetails/maintenanceDetails.controller';
@@ -30,14 +30,14 @@ class CheckInTransactionController extends ComponentController {
         if (this.name != 'checkInTransaction') {
             this.focusId('CheckInTransactionRequestEmployee');
         } else {
-            if(!this.transactionDate) {
+            if (!this.transactionDate) {
                 this.checkInTransactionService.getCurrentDBTime().then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         this.transactionDate = new Date();
                     } else {
                         this.transactionDate = new Date(data.currentDate);
                     }
-                })
+                });
             }
         }
         if (this.userData.gtData) {
@@ -46,30 +46,30 @@ class CheckInTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if(this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
+        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
             this.getGtType();
         }
 
         let self = this;
 
-        if(this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E'){
+        if (this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E') {
             this.customerTabIsDisabled = false;
-        } else{
+        } else {
             this.customerTabIsDisabled = true;
         }
-        if(this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233 && this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233.accessType == 'E'){
+        if (this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233 && this.userData.gtData.gtAccessMap.GTfrmCheckInEmp233.accessType == 'E') {
             this.employeeTabIsDisabled = false;
-        } else{
+        } else {
             this.employeeTabIsDisabled = true;
         }
-        if(this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233 && this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233.accessType == 'E'){
+        if (this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233 && this.userData.gtData.gtAccessMap.GTfrmCheckInSupplier233.accessType == 'E') {
             this.supplierTabIsDisabled = false;
-        } else{
+        } else {
             this.supplierTabIsDisabled = true;
         }
-        if(this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233 && this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233.accessType == 'E'){
+        if (this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233 && this.userData.gtData.gtAccessMap.GTfrmTransferInEmp233.accessType == 'E') {
             this.transferTabIsDisabled = false;
-        } else{
+        } else {
             this.transferTabIsDisabled = true;
         }
 
@@ -128,12 +128,12 @@ class CheckInTransactionController extends ComponentController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig['height'] = 200;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.domain.preventDefaultGridData.length > 0) {
+            if (self.domain.preventDefaultGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
                     $log.info("Selecting First Row");
@@ -147,8 +147,8 @@ class CheckInTransactionController extends ComponentController {
 
     getGtType() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            gtType: this.userData.gtData.gtype
+            "businessUnit": this.userData.businessUnit,
+            "gtType":       this.userData.gtData.gtype
         };
         this.checkInTransactionService.getGtType(params).then(data => {
             this.domain.gtSetup = data.gtType;
@@ -157,8 +157,8 @@ class CheckInTransactionController extends ComponentController {
 
     getCurrentLoggedInUserData() {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         this.checkInTransactionService.getLoginIdList(params).then(data => {
             if (data.message) {
@@ -185,13 +185,13 @@ class CheckInTransactionController extends ComponentController {
             this.domain.header = {
                 ...this.domain.requestingEmployee
             };
-            if(this.domain.invalidPassword) {
+            if (this.domain.invalidPassword) {
                 this.promptForPassword();
             }
         } else {
             let params = {
-                loginId: this.domain.header.loginId,
-                businessUnit: this.userData.businessUnit
+                "loginId":      this.domain.header.loginId,
+                "businessUnit": this.userData.businessUnit
             };
             this.checkInTransactionService.getLoginIdList(params).then(data => {
                 if (data.message) {
@@ -206,8 +206,8 @@ class CheckInTransactionController extends ComponentController {
                     };
                     this.validateEmployee();
 
-                    if(this.domain.requestingEmployee.loginId) {
-                        this.promptForPassword()
+                    if (this.domain.requestingEmployee.loginId) {
+                        this.promptForPassword();
                     }
                 }
             });
@@ -219,10 +219,10 @@ class CheckInTransactionController extends ComponentController {
         this.domain.invalidPassword = true;
         this.domain.header = {
             ...this.domain.header,
-            firstName: '',
-            lastName: '',
-            deptNum: '',
-            workShift: ''
+            "firstName": '',
+            "lastName":  '',
+            "deptNum":   '',
+            "workShift": ''
         };
     }
 
@@ -255,14 +255,14 @@ class CheckInTransactionController extends ComponentController {
                 } else {
                     this.messageDialogBoxService.show('THE_REQUESTING_EMPLOYEE_IS_NOT_A_VALID_LOGIN_ID_DO_YOU_WISH_TO_CONTINUE',
                         this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.domain.invalidHeader = false;
-                            } else {
-                                this.invalidHeader();
-                            }
-                        }).catch(err => {
+                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.domain.invalidHeader = false;
+                        } else {
                             this.invalidHeader();
-                        });
+                        }
+                    }).catch(err => {
+                        this.invalidHeader();
+                    });
                 }
             }
         }
@@ -276,28 +276,28 @@ class CheckInTransactionController extends ComponentController {
 
     validatePassword() {
         let params = {
-            loginId: this.domain.requestingEmployee.loginId,
-            password: this.domain.requestingEmployee.password
-        }
+            "loginId":  this.domain.requestingEmployee.loginId,
+            "password": this.domain.requestingEmployee.password
+        };
 
         this.checkInTransactionService.validatePassword(params).then(data => {
             angular.element("#authenticationModal").modal("hide");
             let warningMessage = null;
-            if(data.message) {
+            if (data.message) {
                 warningMessage = this.getVariMessage(data.message);
-            } else if(!data.isValid) {
+            } else if (!data.isValid) {
                 warningMessage = this.getVariMessage("PLEASE_ENTER_A_VALID_LOGIN_PASSWORD_COMBINATION");
             } else {
                 this.domain.invalidPassword = false;
             }
 
-            if(warningMessage) {
+            if (warningMessage) {
                 this.domain.requestingEmployee.password = null;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     angular.element('#CheckInTransactionRequestEmployee').focus();
-                })
+                });
             }
-        })
+        });
     }
 
     closePasswordValidationModal() {
@@ -324,7 +324,7 @@ class CheckInTransactionController extends ComponentController {
         });
     }
 
-    valueChanged(){
+    valueChanged() {
         this.domain.recordEdited = true;
     }
 
@@ -340,20 +340,20 @@ class CheckInTransactionController extends ComponentController {
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
         treeListConfig.selection = {
-            mode: 'multiple',
-            allowSelectAll: false,
-            selectAllMode: 'allPages',
-            showCheckBoxesMode: 'none'
+            "mode":               'multiple',
+            "allowSelectAll":     false,
+            "selectAllMode":      'allPages',
+            "showCheckBoxesMode": 'none'
         };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
             superContentReady(e);
-            if(this.selectAll) {
+            if (this.selectAll) {
                 this.selectAll = false;
                 let treeList = getTreeListInstance(this.domain.treeListContainer);
                 treeList.selectAll();
             }
-        }
+        };
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys = event.selectedRowKeys;
             let selectedRows = [];
@@ -383,22 +383,22 @@ class CheckInTransactionController extends ComponentController {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
 
-                if(this.currentSelectedRecord && this.currentSelectedRecord.outMtsn) {
+                if (this.currentSelectedRecord && this.currentSelectedRecord.outMtsn) {
                     let getOutMtsnParams = {
                         "moduleType":   "GT",
                         "rStatus":      "A",
                         "mtsn":         this.currentSelectedRecord.outMtsn,
                         "businessUnit": this.currentSelectedRecord.businessUnit
                     };
-        
+
                     this.checkInTransactionService.getMemoText(getOutMtsnParams).then( data => {
-                         if(data.message) {
+                        if (data.message) {
                             let warningMessage = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                         } else {
+                        } else {
                             $('#checkInTransactionMemo1').html(data.memoHtml);
-                         }
-                        });
+                        }
+                    });
                 }
             }
         };
@@ -474,7 +474,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     allowNext() {
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             return false;
         } else if (this.currentSelectedKey) {
             let treeList = getTreeListInstance(this.domain.treeListContainer);
@@ -492,7 +492,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     allowPrev() {
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             return false;
         } else if (this.currentSelectedKey) {
             let treeList = getTreeListInstance(this.domain.treeListContainer);
@@ -520,7 +520,7 @@ class CheckInTransactionController extends ComponentController {
             let toolList = this.domain.selectedRows.map(row => row.toolNum);
             let flag = true;
             this.domain.selectedRows.forEach(row => {
-                if (!!row.parentIdExpr) {
+                if (row.parentIdExpr) {
                     flag = flag & toolList.includes(row.parentIdExpr);
                 }
             });
@@ -534,7 +534,7 @@ class CheckInTransactionController extends ComponentController {
 
     removeTransaction() {
         this.messageDialogBoxService.show(this.getVariMessage('DELETE_SELECTED_ASSET_NUMBERS_FROM_LIST'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.removeTransactionFromCheckIn();
             }
         });
@@ -548,15 +548,15 @@ class CheckInTransactionController extends ComponentController {
         this.generateTree();
     }
 
-    showLoginIdFindForm(){
+    showLoginIdFindForm() {
         angular.element("#loginIdQuery").modal('show');
         openLoginIdFindForm(this, false);
     }
 
-    loginIdFindFormGridClickOK(selectedRows){
+    loginIdFindFormGridClickOK(selectedRows) {
         this.domain.header = {
             ...selectedRows[0]
-        }
+        };
         angular.element("#loginIdQuery").modal('hide');
         this.getRequestEmployee();
     }
@@ -630,28 +630,28 @@ class CheckInTransactionController extends ComponentController {
 
     createRecord() {
         if (this.domain.header.toolNum != null && this.domain.header.toolNum != '') {
-           let params = {
-               toolNumList: [this.domain.header.toolNum],
-               gtype: this.userData.gtData.gtype,
-               stockRoom: this.userData.gtData.stockRoom,
-               businessUnit: this.userData.businessUnit
-           };
-           let transactionPromise = this.fetchTransactionData(params);
-           
-           if (transactionPromise) {
-               transactionPromise.then(data => {
-                   if (data.message) {
-                       this.showWarningMessage(data.message);
-                   } else if (!data.transactionList || data.transactionList.length == 0) {
+            let params = {
+                "toolNumList":  [ this.domain.header.toolNum ],
+                "gtype":        this.userData.gtData.gtype,
+                "stockRoom":    this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit
+            };
+            let transactionPromise = this.fetchTransactionData(params);
+
+            if (transactionPromise) {
+                transactionPromise.then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (!data.transactionList || data.transactionList.length == 0) {
                         let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
                         message = message.replace('%1%', this.domain.header.toolNum);
                         this.showWarningMessage(message);
-                   } else {
+                    } else {
                         this.domain.transactionTreeData = data.transactionList ? data.transactionList : [];
                         this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
-                   }
-               });
-           }
+                    }
+                });
+            }
         }
     }
 
@@ -669,34 +669,33 @@ class CheckInTransactionController extends ComponentController {
     }
 
     checkInTransactionData(warningAccepted = []) {
-
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
         let commentsText = $('#checkInTransactionMemo2').html();
         this.domain.selectedRows = this.domain.selectedRows.map(item => {
             item.commentInText = commentsText;
             item.inDate = this.transactionDate;
             return item;
-        })
+        });
         let params = {
-            transactionList: [...this.domain.selectedRows],
-            gtType: this.userData.gtData.gtype,
-            stockRoom: this.userData.gtData.stockRoom,
-            employee: this.domain.header.loginId,
-            warningAccepted: warningAccepted,
-            businessUnit: this.userData.businessUnit
+            "transactionList": [ ...this.domain.selectedRows ],
+            "gtType":          this.userData.gtData.gtype,
+            "stockRoom":       this.userData.gtData.stockRoom,
+            "employee":        this.domain.header.loginId,
+            "warningAccepted": warningAccepted,
+            "businessUnit":    this.userData.businessUnit
         };
 
         let response = this.checkInTransactionDataResponse(params);
-        if(!!response) {
+        if (response) {
             response.then(data => {
-                if(data.message) {
+                if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (!this.objectIsEmpty(data.failsList)) {
                     this.validateCheckInServerSide(data.failsList);
                 } else {
                     this.removeTransactionFromCheckIn();
                 }
-            })
+            });
         }
     }
 
@@ -705,16 +704,16 @@ class CheckInTransactionController extends ComponentController {
         let preventList = [];
         let preventToolList = [];
         this.fieldLabels = {
-            location: this.vari[0].STOCK_ROOM_LOCATION,
-            calDueDate: this.vari[0].DATE_NEXT_CALIBRATION_DUE,
-            certificateNum: this.vari[0].CERTIFICATE_NUMBER,
-            customerNumber: this.vari[0].CUSTOMER,
-            owningContract: this.vari[0].CONTRACT,
-        }
-        for(let tool in failsList) {
+            "location":       this.vari[0].STOCK_ROOM_LOCATION,
+            "calDueDate":     this.vari[0].DATE_NEXT_CALIBRATION_DUE,
+            "certificateNum": this.vari[0].CERTIFICATE_NUMBER,
+            "customerNumber": this.vari[0].CUSTOMER,
+            "owningContract": this.vari[0].CONTRACT,
+        };
+        for (let tool in failsList) {
             let fails = failsList[tool];
-            for(let field in fails) {
-                if(fails[field] == this.enums.VALIDATION_TYPE.VALIDATION) {
+            for (let field in fails) {
+                if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION) {
                     if (!preventList.includes(field)) {
                         preventList.push(field);
                     }
@@ -741,7 +740,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     showNextWarningMessage(index, failList, mapFieldToTools, acceptedWarnings = []) {
-        if(index == failList.length) {
+        if (index == failList.length) {
             this.checkInTransactionData(acceptedWarnings);
             return;
         }
@@ -749,7 +748,7 @@ class CheckInTransactionController extends ComponentController {
         let message = this.getVariMessage('YES_NO_VARIABLE');
         message = message.replace('%1%', this.fieldLabels[field]);
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 acceptedWarnings.push(field);
                 this.showNextWarningMessage(index + 1, failList, mapFieldToTools, acceptedWarnings);
             }
@@ -787,12 +786,15 @@ class CheckInTransactionController extends ComponentController {
         angular.element('#assetNumberQuery').modal('show');
         let statusList = this.domain.statusList;
         let gtData = {
-            gtype: this.userData.gtData.gtype,
-            stockRoom: this.userData.gtData.stockRoom,
-            readOnly: true
+            "gtype":     this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "readOnly":  true
         };
+        if (this.domain.screenName == "TransferIn") {
+            gtData.isForTransfer = true;
+        }
         openAssetNumberFindForm(this, true, gtData, {
-            statusList: [...statusList]
+            "statusList": [ ...statusList ]
         });
     }
 
@@ -800,22 +802,25 @@ class CheckInTransactionController extends ComponentController {
         angular.element('#assetNumberQuery').modal('show');
         let statusList = this.domain.statusList;
         let gtData = {
-            gtype: this.userData.gtData.gtype,
-            stockRoom: this.userData.gtData.stockRoom,
-            readOnly: true
+            "gtype":     this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "readOnly":  true,
         };
+        if (this.domain.screenName == "TransferIn") {
+            gtData.isForTransfer = true;
+        }
         openAssetNumberFindForm(this, false, gtData, {
-            statusList: [...statusList]
+            "statusList": [ ...statusList ]
         });
     }
 
     assetNumberFindFormGridClickOK(dataList, multiple) {
-        if(multiple) {
+        if (multiple) {
             let params = {
-                toolNumList: dataList.map(row => row.toolNum),
-                gtype: this.userData.gtData.gtype,
-                stockRoom: this.userData.gtData.stockRoom,
-                businessUnit: this.userData.businessUnit
+                "toolNumList":  dataList.map(row => row.toolNum),
+                "gtype":        this.userData.gtData.gtype,
+                "stockRoom":    this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit
             };
             let transactionPromise = this.fetchTransactionData(params);
 
@@ -858,25 +863,25 @@ class CheckInTransactionController extends ComponentController {
     maintenanceDetails() {
         angular.element("#preventDefaultModal").modal("show");
         let params = {
-            businessUnit: this.userData.businessUnit,
-            toolNum: this.currentSelectedRecord.toolNum
-        }
+            "businessUnit": this.userData.businessUnit,
+            "toolNum":      this.currentSelectedRecord.toolNum
+        };
         this.checkInTransactionService.getgtMasterPreventiveMaintenance(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 angular.element("#preventDefaultModal").modal("hide");
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.preventDefaultGridData = data.gtPreventMaintenanceList;
             }
-        })
+        });
     }
 
     openMaintenanceDetails() {
         let dataGrid = getGridInstance(this.preventDefaultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        if(selectedRows && selectedRows[0]) {
-            openMaintenanceDetails(this, selectedRows[0])
+        if (selectedRows && selectedRows[0]) {
+            openMaintenanceDetails(this, selectedRows[0]);
         }
     }
 }
