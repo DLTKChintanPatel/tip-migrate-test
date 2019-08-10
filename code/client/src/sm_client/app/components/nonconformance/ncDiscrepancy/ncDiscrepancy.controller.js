@@ -1,4 +1,4 @@
-// LINT_TAG E846BA2ECB9130382081DF6875C61BCAE46835959B170E67786A29AC55A24C5B
+// LINT_TAG CBF31E02D3A9C1D543781F34D1AA065FBC63E3AD8E1AF5935AE2E00B7D8F46A7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -905,9 +905,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
                     this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
                 }
-                if (this.ncType.activateTaskPlanningDis == 'F') {
-                    this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
-                }
+                // if (this.ncType.activateTaskPlanningDis == 'F') {
+                //     this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+                // }
 
                 switch (this.ncRecord.ncStatus) {
                     case "NEW":
@@ -3094,7 +3094,7 @@ class ncDiscrepancyController extends NonconformanceController {
     getPopup75SerialNumGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getPopup75SerialNumGridColumns(this.vari[0]);
-        gridConfig.height = 300;
+        gridConfig.height = 250;
         gridConfig.scrolling = {
             "mode": 'infinte'
         };
@@ -3109,7 +3109,7 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.columns = self.getPopup75GridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 300;
+        gridConfig.height = 250;
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,

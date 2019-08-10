@@ -7,30 +7,30 @@ import 'angular-sanitize';
 import gtCalibrationScheduleComponent from './gtCalibrationSchedule.component';
 import gtCalibrationScheduleService from './gtCalibrationSchedule.svc';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
-import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
-import ProgramFindForm from '../../common/programFindForm/programFindForm';
-import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
-import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
-import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
-import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
-import toolTypeFindForm  from '../../common/toolTypeFindForm/toolTypeFindForm';
-import stockRoomFindForm  from '../../common/stockRoomFindForm/stockRoomFindForm';
-import workCenterFindForm  from '../../common/workCenterFindForm/workCenterFindForm';
-import procedureCodeFindForm  from '../../common/procedureCodeFindForm/procedureCodeFindForm';
+// import partNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+// import ProgramFindForm from '../../common/programFindForm/programFindForm';
+// import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
+// import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
+// import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+// import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
+// import toolTypeFindForm  from '../../common/toolTypeFindForm/toolTypeFindForm';
+// import stockRoomFindForm  from '../../common/stockRoomFindForm/stockRoomFindForm';
+// import workCenterFindForm  from '../../common/workCenterFindForm/workCenterFindForm';
+// import procedureCodeFindForm  from '../../common/procedureCodeFindForm/procedureCodeFindForm';
 import assetStatusFindForm  from '../../common/assetStatusFindForm/assetStatusFindForm';
-import stockRoomLocFindForm from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
-import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
+import stockRoomLocFindForm from '../../common/stockRoomLocFindForm/stockRoomLocFindForm';
+// import assetNumberFindForm from '../../common/assetNumberFindForm/assetNumberFindForm';
 
 let gtCalibrationSchedule = angular.module( 'app.gtcalibrationschedule', [
     'ui.router',
     'ui.bootstrap',
-    toolTypeFindForm.name,
-    stockRoomFindForm.name,
-    workCenterFindForm.name,
-    procedureCodeFindForm.name,
+    // toolTypeFindForm.name,
+    // stockRoomFindForm.name,
+    // workCenterFindForm.name,
+    // procedureCodeFindForm.name,
     assetStatusFindForm.name,
     'stockroomlocfindform',
-    assetNumberFindForm.name
+    // assetNumberFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

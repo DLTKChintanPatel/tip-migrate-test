@@ -133,6 +133,7 @@ class AssetNumberFindFormController {
 
     findAssetNumberCodes() {
         this.assetNumberListGridData = [];
+        this.findForm.isForTransfer = this.isForTransfer;
         let params = {
             ...this.findForm
         };
@@ -150,7 +151,11 @@ class AssetNumberFindFormController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
             } else {
-                this.assetNumberListGridData = data.data.gtMasterList;
+                if (!this.isForTransfer) {
+                    this.assetNumberListGridData = data.data.gtMasterList || [];
+                } else {
+                    this.assetNumberListGridData = data.data.transactionList || [];
+                }
                 this.generateTree();
                 angular.element('#findAssetResult').trigger('click');
             }
@@ -531,6 +536,7 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
         clearObject.stockRoom = gtData.stockRoom;
         clearObject.calStandard = gtData.calStandard ? true : false;
         childScope.gtDataReadOnly = gtData.readOnly;
+        childScope.isForTransfer = gtData.isForTransfer ? true : false;
     }
     let fixedStatusList = [];
     if (statusObj) {

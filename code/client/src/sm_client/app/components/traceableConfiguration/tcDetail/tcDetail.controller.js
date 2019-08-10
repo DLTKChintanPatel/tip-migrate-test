@@ -1,4 +1,4 @@
-// LINT_TAG 7454CF917AD46CCFDB0133742A8C6522E026FB9E0183DF63E71A217B43EFA521
+// LINT_TAG 405C24A5041463C9AA9FB1D66CA46DC181954AD6C169DA1C7C6C86E60ADB8352
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2203,6 +2203,8 @@ class TcDetailController extends TraceableConfigurationController {
 
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
+        this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
+        this.userCanEditLower = !this.configurationComplete;
         this.getTcLowerLevelList();
     }
 
@@ -2481,6 +2483,11 @@ class TcDetailController extends TraceableConfigurationController {
                     this.warningMessageYesNo3 = errorMessageTcCreate;
                     this.fillDataInErrorMessage();
                     angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
+                } else if (data.message == 'NO_TC_BOM_FOUND') {
+                    this.warningMessageYesNo3 = this.vari[0].YES_NO_NO_TRACEABLE_BOM_FOR_PN;
+                    this.errorMessageKeyValue = 'YES_NO_NO_TRACEABLE_BOM_FOR_PN';
+                    this.fillDataInErrorMessage();
+                    angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
                 } else {
                     if (errorMessageTcCreate != "MULTIPLE_TRACEABLE_BOM_EXIST") {
                         this.warningMessage2 = errorMessageTcCreate;
@@ -2656,7 +2663,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.warningMessageYesNo3 = this.vari[0].YES_NO_LOSE_SESSION_CHANGES_FOR_TC;
                 break;
             case 'SINGLE_TC_BOM_FOUND':
-                this.newTcRecord.skipBomUpperLevelValidation = true;
+                this.newTcRecord.skipBomUpperLevelValidation = false;
                 angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
                 // this.createIndependentTc();
                 break;
