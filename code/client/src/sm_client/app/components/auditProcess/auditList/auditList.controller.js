@@ -1,4 +1,4 @@
-// LINT_TAG CBE81DDA361C1D6327D348BAE96E5C8A6BEF6214B05B5369E9E7A261704E909A
+// LINT_TAG 4186B992144D3F5595E4BF4C19753947246DEA996DE445A2EA7937219DB60A16
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -198,7 +198,7 @@ class AuditListController extends AuditProcessController {
             $log.info('onRowClick');
 
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-            self.domain.setSelectedListRow(self.domain.currentAuditRecordIndex);
+            self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             if (gridDoubleClick(e)) {
                 this.navigateBasedOnStatus(e.data, this.fromState);
             }
