@@ -1,10 +1,11 @@
-// LINT_TAG 45CC2BEF298748D55D118E3226D2B93850651CC355882CEB31FA8EEC8C7724FB
+// LINT_TAG 6484C9980D52CE801B4E522305FF3BEEAF88A26A4ED69A11198943981CD1AE8F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
@@ -116,6 +118,9 @@ public class SerialService {
     @Autowired
     private MemoService memoService;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+    
     public SerialListResponseDTO serialDispositionValidation ( SerialDispositionRequestDTO req ) throws Exception {
         String busUnit = req.getBusinessUnit();
         if ( StringUtils.isEmpty( busUnit ) ) {
@@ -151,7 +156,8 @@ public class SerialService {
             // get list from itemDAO
             dto = new FindPartNumberRequestDTO();
             dto.setSerialNumberUniqueness( "S" );
-            temp = itemDAO.findPartNumberList( buList, dto );
+            GSetup gSetup = gSetupDAO.getGSetup();
+            temp = itemDAO.findPartNumberList( buList, dto, gSetup.getMaxRecordCount() );
             for ( int i = 0; i < temp.size(); i++ ) {
                 partList.add( temp.get( i ).getPartNumber() );
             }
