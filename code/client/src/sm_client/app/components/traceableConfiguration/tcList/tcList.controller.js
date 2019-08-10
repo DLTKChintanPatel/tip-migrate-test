@@ -1,9 +1,9 @@
-// LINT_TAG 6352CD9C168C819B4AEA7D3FD8E62010F149CCE91A24C9AD61228EF4F11F74F9
+// LINT_TAG DD75E6AFE8B31B029CE1D2E44B9F89C593EFADE01B6DF14A41A4E37DEFEC5DA1
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class TcListController extends TraceableConfigurationController {
     constructor ( tcListService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
@@ -93,6 +93,48 @@ class TcListController extends TraceableConfigurationController {
         this.getSnPwadmin();
     }
 
+    // Navigation
+    prevRecord () {
+        $log.info( 'prevRecord' );
+        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex > 0 ) {
+            this.domain.currentRecordIndex--;
+            this.loadChangedTcRecord();
+        }
+    }
+
+    nextRecord () {
+        $log.info( 'nextRecord' );
+        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex < this.domain.tcList.length - 1 ) {
+            this.domain.currentRecordIndex++;
+            this.loadChangedTcRecord();
+        }
+    }
+
+    firstRecord () {
+        $log.info( 'firstRecord' );
+        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
+            this.domain.currentRecordIndex = 0;
+            this.loadChangedTcRecord();
+        }
+    }
+
+    lastRecord () {
+        $log.info( 'lastRecord' );
+        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
+            this.domain.currentRecordIndex = this.domain.tcList.length - 1;
+            this.loadChangedTcRecord();
+        }
+    }
+
+    loadChangedTcRecord() {
+        this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
+        this.domain.partNumberList = [];
+        this.domain.partList = [];
+        this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
+        this.domain.partList.push({ "partNo": this.domain.tcSelectedRow.ulPartNumber, "ulsn": this.domain.tcSelectedRow.ulsn });
+        getGridInstance(this.tcListGridContainer).selectRows(this.domain.tcSelectedRow, false);
+    }
+
     getListGridConfig ( vari ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -101,20 +143,39 @@ class TcListController extends TraceableConfigurationController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.selection = {
+            "mode": 'single'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e, true );
+            let selectedRows = e.component.getSelectedRowKeys();
+            if (selectedRows.length == 0) {
+                this.domain.partNumberList = [];
+                this.domain.partList = [];
+                this.domain.tcSelectedRow = this.traceableConfigList[0];
+                this.domain.currentRecordIndex = 0;
+                if (this.domain.tcSelectedRow) {
+                    this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
+                    this.domain.partList.push({ "partNo": this.domain.tcSelectedRow.ulPartNumber, "ulsn": this.domain.tcSelectedRow.ulsn });
+                    e.component.selectRows(this.domain.tcSelectedRow, false);
+                }
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
-                this.domain.partNumberList = [];
-                this.domain.partList = [];
-                self.domain.tcSelectedRow = e.key;
-                this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
-                this.domain.partNumberList.push( e.key.ulPartNumber );
-                this.domain.partList.push({ "partNo": e.key.ulPartNumber, "ulsn": e.key.ulsn });
-                this.navigateDetailsPage();
+                if (gridDoubleClick(e)) {
+                    this.navigateDetailsPage();
+                } else {
+                    this.domain.partNumberList = [];
+                    this.domain.partList = [];
+                    self.domain.tcSelectedRow = e.key;
+                    this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
+                    this.domain.partNumberList.push(e.key.ulPartNumber);
+                    this.domain.partList.push({ "partNo": e.key.ulPartNumber, "ulsn": e.key.ulsn });
+                    e.component.selectRows(e.key, false);
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );

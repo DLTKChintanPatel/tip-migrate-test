@@ -1,4 +1,4 @@
-// LINT_TAG 7454CF917AD46CCFDB0133742A8C6522E026FB9E0183DF63E71A217B43EFA521
+// LINT_TAG 96850A33CAA2C161C14C69A8BF2D7849AFE3B20C9CEBFD2A811C3779FE4929AA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2481,6 +2481,11 @@ class TcDetailController extends TraceableConfigurationController {
                     this.warningMessageYesNo3 = errorMessageTcCreate;
                     this.fillDataInErrorMessage();
                     angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
+                } else if (data.message == 'NO_TC_BOM_FOUND') {
+                    this.warningMessageYesNo3 = this.vari[0].YES_NO_NO_TRACEABLE_BOM_FOR_PN;
+                    this.errorMessageKeyValue = 'YES_NO_NO_TRACEABLE_BOM_FOR_PN';
+                    this.fillDataInErrorMessage();
+                    angular.element( '#warningMessageYesNoModal3' ).modal( 'show' );
                 } else {
                     if (errorMessageTcCreate != "MULTIPLE_TRACEABLE_BOM_EXIST") {
                         this.warningMessage2 = errorMessageTcCreate;
@@ -2656,7 +2661,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.warningMessageYesNo3 = this.vari[0].YES_NO_LOSE_SESSION_CHANGES_FOR_TC;
                 break;
             case 'SINGLE_TC_BOM_FOUND':
-                this.newTcRecord.skipBomUpperLevelValidation = true;
+                this.newTcRecord.skipBomUpperLevelValidation = false;
                 angular.element( '#warningMessageYesNoModal3' ).modal( 'hide' );
                 // this.createIndependentTc();
                 break;
