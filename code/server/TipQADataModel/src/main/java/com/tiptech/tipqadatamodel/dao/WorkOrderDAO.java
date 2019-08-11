@@ -1687,6 +1687,7 @@ public class WorkOrderDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
         if (!StringHelper.isNullorEmpty(workCenter)) {
            query.setParameter("workCenter", workCenter);
         }
