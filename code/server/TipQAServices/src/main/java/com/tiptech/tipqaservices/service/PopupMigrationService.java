@@ -1,3 +1,4 @@
+// LINT_TAG EAC1C7A23E82E1FB905185E70F40B76C85CFF20547596DF4DF4B5701F63A7957
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +23,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.PopupMigrationRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -89,7 +89,7 @@ public class PopupMigrationService {
             if(migrationStatus != null) {
                  alreadyMigratedBusinessUnits = migrationStatus.stream().map(PopupMigrationStatus::getBusinessUnit).collect(Collectors.toList());
             }
-            if(alreadyMigratedBusinessUnits == null) {
+            if(alreadyMigratedBusinessUnits == null || alreadyMigratedBusinessUnits.isEmpty()) {
                 //Process the migration for each business unit
                 for(String businessUnit: businessUnits) {
                     Map<String, Long> elementIdByPopupField = new HashMap<>();
@@ -100,7 +100,7 @@ public class PopupMigrationService {
                         for(NcTypeHist ncType : ncTypeListByRevision) {
                             if(migratableNcType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null && unmigratableNcType.get(ncType.getTypeCode()+ncType.getBusinessUnit()) == null) {
                                 //Get all G_UI_CUSTOM_RECORDS for all revision of Nc Type.
-                                List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(ncType.getNcTypePk(), businessUnit, session);
+                                List<GUiCustomRecords> customRecords = popupMigrationDao.getGUiCustomRecordsByModulePk(ncType.getNcTypePk(), session);
                                 if(customRecords.isEmpty()) {
                                     migratableNcType.put(ncType.getTypeCode()+ncType.getBusinessUnit(), ncType.getTypeCode());
                                 } else {
@@ -122,10 +122,14 @@ public class PopupMigrationService {
                                 customElementDao.createOrUpdateCustomRecord(session, record);
                                 //Insert G_UI_RECORDS_TO_ELEMENTS
                                 for(GUiElements uiElement : uiElements) {
-                                    GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), "F", "ncDisposition");
-                                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
-                                    GUiRecordsToElements operationToCustomRecordRelation2 = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), "F", "ncClosure");
-                                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation2);
+                                    if(ncTypeHist.getTypeDisPopup() != null && ncTypeHist.getTypeDisPopup() == 21) {
+                                        GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltDisPop(), "ncDisposition");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                    }
+                                    if(ncTypeHist.getTypeClsPopup() != null && ncTypeHist.getTypeClsPopup() == 21){
+                                        GUiRecordsToElements operationToCustomRecordRelation2 = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), ncTypeHist.getFrcCmpltClsPop(), "ncClosure");
+                                        customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation2);
+                                    }
                                 }
                             }
                             //Get existing data for the Popup
@@ -164,14 +168,14 @@ public class PopupMigrationService {
                         } else {
                             //Popup in this Nc Type can not be migrated
                             //In order to migrate we will need to delete all G_UI_CUSTOM_RECORDS which will result in loosing all Custom Elements which are added using NC Type Ui Configuration
-                            unmigratableNcType.put(businessUnit, businessUnit);
+                            sb.append(" NC Type: ");
                             for(Map.Entry<String, String> entry : unmigratableNcType.entrySet()) {
-                                sb.append("NC Type: ").append(entry.getValue()).append(" Business Unit: ").append(businessUnit);
+                                sb.append(entry.getValue()).append("(").append(businessUnit).append(") ");
                             }
                         }
                     }
                 }
-                if(!unmigratableNcType.isEmpty()) {
+                if(unmigratableNcType.isEmpty()) {
                     if(migratableNcType.isEmpty()) {
                         response.setMessage("No NC Type avilable which has Popup 21.");
                     } else {
@@ -180,6 +184,7 @@ public class PopupMigrationService {
                             PopupMigrationStatus statusRecord = new PopupMigrationStatus(popupId, module, businessUnit, dateNow);
                             session.save(statusRecord);
                         }
+                        response.setSuccess(true);
                     }
                     tx.commit();
                 } else {
@@ -204,20 +209,27 @@ public class PopupMigrationService {
 
     private List<GUiElements> generateUiElementRecordsForNcPopUp21(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {
         List<GUiElements> uiElements = new ArrayList<>();
-        GUiElements element1 = new GUiElements("Spec Number", "input", 0, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element2 = new GUiElements("Para Number", "input", 0, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element3 = new GUiElements("W/O Required", "checkbox", 0, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element4 = new GUiElements("W/O Number", "input", 0, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element5 = new GUiElements("Code", "input", 0, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element6 = new GUiElements("Hours", "number", 0, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
-        GUiElements element7 = new GUiElements("Cost", "number", 0, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element1 = new GUiElements("Spec Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element2 = new GUiElements("Para Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element3 = new GUiElements("W/O Required", "checkbox", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element4 = new GUiElements("W/O Number", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element5 = new GUiElements("Code", "input", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element6 = new GUiElements("Hours", "number", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
+        GUiElements element7 = new GUiElements("Cost", "number", 1, "A", "F", "", "system", dateNow, businessUnit, "F", "T", "F", "F", "F", "F", "F", "F", "F", "O", "T");
         customElementDao.createCustomElement(session, element1, "{}");
+        session.flush();
         customElementDao.createCustomElement(session, element2, "{}");
+        session.flush();
         customElementDao.createCustomElement(session, element3, "{}");
+        session.flush();
         customElementDao.createCustomElement(session, element4, "{}");
+        session.flush();
         customElementDao.createCustomElement(session, element5, "{}");
+        session.flush();
         customElementDao.createCustomElement(session, element6, "{}");
+        session.flush();
         customElementDao.createCustomElement(session, element7, "{}");
+        session.flush();
         uiElements.add(element1);
         uiElements.add(element2);
         uiElements.add(element3);
@@ -226,12 +238,12 @@ public class PopupMigrationService {
         uiElements.add(element6);
         uiElements.add(element7);
         elementByPopupField.put("specNumber", element1.getElementId());
-        elementByPopupField.put("paraNumber", element1.getElementId());
-        elementByPopupField.put("WOReq", element1.getElementId());
-        elementByPopupField.put("WONumber", element1.getElementId());
-        elementByPopupField.put("code", element1.getElementId());
-        elementByPopupField.put("hours", element1.getElementId());
-        elementByPopupField.put("cost", element1.getElementId());
+        elementByPopupField.put("paraNumber", element2.getElementId());
+        elementByPopupField.put("WOReq", element3.getElementId());
+        elementByPopupField.put("WONumber", element4.getElementId());
+        elementByPopupField.put("code", element5.getElementId());
+        elementByPopupField.put("hours", element6.getElementId());
+        elementByPopupField.put("cost", element7.getElementId());
 
         return uiElements;
     }
