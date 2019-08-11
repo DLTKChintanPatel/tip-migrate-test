@@ -1,4 +1,4 @@
-// LINT_TAG 95F8FC3C3AB6D737A86CAA0A8EACBBE90B63A8579DB4EC10B0A9C67D926EE14E
+// LINT_TAG 2C558A1CE92518C2FDCBDA0900E1A849660C44B7E6C784D3E0F108F3294757CE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5214,7 +5214,8 @@ public class ReceivingInspectionService {
                 "W".equals(riRecord.getInspStatus())) {
             return;
         }
-        if(riRecord.getQtyAccepted().equals(oldRecord.getQtyAccepted()) &&
+        if(riRecord.getInspStatus().equals(oldRecord.getInspStatus()) &&
+                riRecord.getQtyAccepted().equals(oldRecord.getQtyAccepted()) &&
                 riRecord.getQtyRejected().equals(oldRecord.getQtyRejected()) &&
                 riRecord.getQtyMrb().equals(oldRecord.getQtyMrb()) &&
                 riRecord.getQtyScrap().equals(oldRecord.getQtyScrap()) &&
