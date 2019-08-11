@@ -1674,7 +1674,7 @@ public class WorkOrderDAO extends BaseDAO {
              sb.append(" :workCenter \n ");
 
          }
-         sb.append(" OERDER BY GWOPS.STEP_ORDER \n ");
+         sb.append(" ORDER BY GWOPS.STEP_ORDER \n ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
