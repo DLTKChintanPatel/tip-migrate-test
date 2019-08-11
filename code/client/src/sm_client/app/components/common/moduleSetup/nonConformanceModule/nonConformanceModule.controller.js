@@ -1,15 +1,17 @@
-// LINT_TAG 78A6A7A30F3D0520942D694622F9B1ED6FCA67422B5734261CFD0DDD06D675BA
+// LINT_TAG 5EF9E93198320209D25F78C03BA08D273E33DFF3ADB146AA067D22BF01C8A22E
 'use strict';
 var parentScope = {};
 var currentScope = {};
 
+import $log from 'hlog';
 import lodash from "lodash";
 import nonconformance from "../../../nonconformance/nonconformance";
 class NonConformanceModuleController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
         this.name = 'nonConformanceModule';
         this.dataService = dataService;
         this.scope = $scope;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         currentScope = this;
@@ -130,7 +132,7 @@ class NonConformanceModuleController {
         nonConformance.allowEditKeyTaskData = nonConformance.allowEditKeyTaskData == true ? 'T' : 'F';
         nonConformance.allowTaskPlanWoSkill = nonConformance.allowTaskPlanWoSkill;
         nonConformance.allowEditInvestigation = nonConformance.allowEditInvestigation;
-        if (!nonConformance.securityGroup) nonConformance.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!nonConformance.securityGroup) nonConformance.securityGroup = parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!nonConformance.businessUnit) nonConformance.businessUnit = this.userData.businessUnit;
         return nonConformance;
     }
@@ -138,16 +140,22 @@ class NonConformanceModuleController {
     initializeData() {
         this.nonConformance = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
+            $log.info("getModuleSetupData: ", result);
             let data = result.data;
-            if (data) {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
                 data.ncPwadmin = data.ncPwAdmin;
+                if (data.ncPwadmin == null) {
+                    data.ncPwadmin = {};
+                }
                 data = this.processDataFromResponse(data);
                 self.nonConformance = data.ncPwadmin;
             }
@@ -155,13 +163,13 @@ class NonConformanceModuleController {
     }
 
     allowSubscribeAllLoginUpdated() {
-        if(this.vm && this.vm.nonConformance) {
+        if (this.vm && this.vm.nonConformance) {
             this.vm.nonConformance.allowSubscribeOwnLogin = this.vm.nonConformance.allowSubscribeAllLogin ? false : this.vm.nonConformance.allowSubscribeOwnLogin;
         }
     }
 
     allowSubscribeOwnLoginUpdated() {
-        if(this.vm && this.vm.nonConformance) {
+        if (this.vm && this.vm.nonConformance) {
             this.vm.nonConformance.allowSubscribeAllLogin = this.vm.nonConformance.allowSubscribeOwnLogin ? false : this.vm.nonConformance.allowSubscribeAllLogin;
         }
     }
@@ -169,8 +177,8 @@ class NonConformanceModuleController {
     performUpdate() {
         let requestNonConformance = this.processRequestForSave(lodash.cloneDeep(this.nonConformance));
         let params = {
-            ncPwadmin: requestNonConformance
-        }
+            "ncPwadmin": requestNonConformance
+        };
 
         this.dataService.saveOrUpdateNonConformanceModule(params).then(result => {
             let data = result.data;

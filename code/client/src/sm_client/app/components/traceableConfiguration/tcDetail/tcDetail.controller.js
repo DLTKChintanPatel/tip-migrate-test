@@ -1,4 +1,4 @@
-// LINT_TAG 405C24A5041463C9AA9FB1D66CA46DC181954AD6C169DA1C7C6C86E60ADB8352
+// LINT_TAG DEE9B73B5A1D23783EE2DC78BBE35E7E2EF4C1B635686FC8C2BB790B09A6B3CC
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2097,7 +2097,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
-        getGridInstance(this.tcLowerLevelGridContainer).saveEditData(() => {
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
             this.isApplyClicked = true;
             if (this.validateStepOrderSub()) {
                 this.validateRowChanges();
@@ -2110,7 +2110,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     saveGridChanges() {
-        getGridInstance(this.tcLowerLevelGridContainer).saveEditData(() => {
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
             this.isApplyClicked = true;
             this.skipDupRowValidation = true;
             if (this.validateStepOrderSub()) {
