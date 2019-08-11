@@ -1,4 +1,4 @@
-// LINT_TAG ECE52970C067A7D39C6E587D4D8970A6DA376BD8568D8A807652B042D80C6661
+// LINT_TAG 627D9BF5A611FC14662E2749C56E1C17377F79CBBE83C5CB1F9AB8D5BDE7A902
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5249,7 +5249,7 @@ public class ReceivingInspectionService {
         gHostTrans.setOpControlInspection( "F" );
         gHostTrans.setOpControlManufacturing( "F" );
         gHostTrans.setOpControlOsp( "F" );
-        gHostTrans.setOrigLotQty(riRecord.getLotQty());
+//        gHostTrans.setOrigLotQty(riRecord.getLotQty());
         if(!isNull(oldRecord.getQtyAccepted())) {
             gHostTrans.setQtyAccepted(riRecord.getQtyAccepted().subtract(oldRecord.getQtyAccepted()));
         } else {
@@ -5471,7 +5471,7 @@ public class ReceivingInspectionService {
                         } else {
                             gHostTrans.setPaymentDisp(bu.getCostpointDisposition());
                         }
-                        gHostTrans.setOrigLotQty(partQty);
+//                        gHostTrans.setOrigLotQty(partQty);
                         GHostTrans gHostTransCopy = new GHostTrans();
                         copyProperties(gHostTrans, gHostTransCopy);
                         inspectionDAO.saveGHostTrans(gHostTransCopy);
