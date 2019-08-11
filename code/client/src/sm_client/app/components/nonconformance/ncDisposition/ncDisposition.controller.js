@@ -1,4 +1,4 @@
-// LINT_TAG 36A758CFA62087A1CE7F747C57EDB1FB239765627725FE79357C9AB5B231FC34
+// LINT_TAG BC03B88EF63E240CC0001780435687A3F3570D588B361A8EE318802544BAE93C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -366,6 +366,26 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
         };
+        this.sortableOptionsPopupView = {
+            "connectWith": '#NCDispositionId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if ( this.receiving ) {
+                    this.popupView.map( function ( i ) {
+                        if ( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } );
+                    this.receiving = false;
+                }
+            }
+        };
 
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsNCDrawer = {
@@ -378,6 +398,9 @@ class ncDispositionController extends NonconformanceController {
                 "disabled": true
             };
             this.sortableOptionsStandardView = {
+                "disabled": true
+            };
+            this.sortableOptionsPopupView = {
                 "disabled": true
             };
         }
@@ -524,12 +547,13 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
-    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView, childView ) {
+    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView, childView, popupView ) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( subAssyView );
         this.assignUILayoutDataSources( standardView );
         this.assignUILayoutDataSources( NCDrawerView );
         this.assignUILayoutDataSources( childView );
+        this.assignUILayoutDataSources( popupView );
     }
 
     enableDisableTaskPlanButton () {
@@ -563,6 +587,9 @@ class ncDispositionController extends NonconformanceController {
 
     defaultUiFields () {
         this.NCDrawerView = [
+
+        ];
+        this.popupView = [
 
         ];
         this.generalView = [
@@ -912,6 +939,9 @@ class ncDispositionController extends NonconformanceController {
                 this.childView = this.childView.filter(function(el) {
                     return el.id != element;
                 });
+                this.popupView = this.popupView.filter(function(el) {
+                    return el.id != element;
+                });
                 this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -986,13 +1016,13 @@ class ncDispositionController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
@@ -1219,6 +1249,9 @@ class ncDispositionController extends NonconformanceController {
                 self.isCustomElementValid(element);
             });
             this.childView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.popupView.forEach(function (element) {
                 self.isCustomElementValid(element);
             });
             /* Custom Element validation ends */
@@ -2274,7 +2307,7 @@ class ncDispositionController extends NonconformanceController {
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
         promise1.then(() => {
-            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView );
+            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView );
         } );
     }
 
@@ -2420,7 +2453,7 @@ class ncDispositionController extends NonconformanceController {
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -2459,8 +2492,8 @@ class ncDispositionController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.childView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.childView, uiLayoutObj.popupView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView, self.popupView ] );
                         if ( uiLayoutObj.generalView ) {
                             self.generalView = self.mergeUiLayout( uiLayoutObj.generalView, self.generalView, allSavedElements, allDefaultElements );
                         }
@@ -2476,6 +2509,9 @@ class ncDispositionController extends NonconformanceController {
                         if ( uiLayoutObj.childView ) {
                             self.childView = self.mergeUiLayout( uiLayoutObj.childView, self.childView, allSavedElements, allDefaultElements );
                         }
+                        if ( uiLayoutObj.popupView ) {
+                            self.popupView = self.mergeUiLayout( uiLayoutObj.popupView, self.popupView, allSavedElements, allDefaultElements );
+                        }
                     }
                 } else {
                     $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
@@ -2483,8 +2519,8 @@ class ncDispositionController extends NonconformanceController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                self.assignViewDataSources( self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView );
-                let combinedArrayOfAllSection = [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView ];
+                self.assignViewDataSources( self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView, self.popupView );
+                let combinedArrayOfAllSection = [ self.generalView, self.subAssyView, self.standardView, self.NCDrawerView, self.childView, self.popupView ];
                 self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 self.determineCanEditThisStatus();
@@ -2570,8 +2606,9 @@ class ncDispositionController extends NonconformanceController {
                 let standardView = this.getViewWithoutDataSources( this.standardView );
                 let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
                 let childView = this.getViewWithoutDataSources( this.childView );
+                let popupView = this.getViewWithoutDataSources( this.popupView );
 
-                let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "childView": childView };
+                let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "childView": childView, "popupView": popupView };
                 let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
                 let params = {
