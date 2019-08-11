@@ -3,7 +3,7 @@
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
         <div class="row">
             <div class="col-md-12">
-                <div id="setupMemo" ng-model="vm.tmComments" ng-change="vm.commentChanged()" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:500px"></div>
+                <div id="setupMemo" ng-model="vm.tmComments" ng-change="vm.commentChanged()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:500px"></div>
                 <attachmentbar id="attachmentGrpForTmParams" class="dropdown" settings="vm.setupAttachSettings" save-parent="vm.saveSetupAttachments(attachmentGrp)"></attachmentbar>
             </div>
         </div>

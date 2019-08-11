@@ -1,4 +1,4 @@
-// LINT_TAG 1565A8C466B4E708F9A3E9428F0AE5E7D9D2A7A91A3B5727BDFA9CCB02E1B46E
+// LINT_TAG 86C15EF28AC8D39A6115BD51FF2FF0F1AE4366C88AE2A371FBAB68C4AD832869
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2369,7 +2369,12 @@ class NonconformanceController extends ComponentController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            this.NCDrawerView.push(data.elements[i]);
+                            if (data.elements[i].carryForwardData) {
+                                this.popupView = this.popupView ? this.popupView : [];
+                                this.popupView.push(data.elements[i]);
+                            } else {
+                                this.NCDrawerView.push(data.elements[i]);
+                            }
                         }
                     }
                 }
