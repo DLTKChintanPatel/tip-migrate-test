@@ -1,3 +1,4 @@
+// LINT_TAG DB063A1BE89CEEE7C4B35A42A2A8562FEE028187836E9F3E673CB590894FB68E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,8 +21,6 @@ import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.Predicate;
@@ -60,13 +59,12 @@ public class PopupMigrationDAO {
         return popuosByBusinessUnit;
     }
     
-    public List<GUiCustomRecords> getGUiCustomRecordsByModulePk(long modulePk, String businessUnit, Session session) {
+    public List<GUiCustomRecords> getGUiCustomRecordsByModulePk(long modulePk, Session session) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GUiCustomRecords> criteria = builder.createQuery(GUiCustomRecords.class);
         Root<GUiCustomRecords> root = criteria.from(GUiCustomRecords.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("moduleFk"), modulePk));
-        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GUiCustomRecords> popupsByBusinessUnit = session.createQuery(criteria).getResultList();
         return popupsByBusinessUnit;
