@@ -725,7 +725,7 @@ public class WorkOrderService {
         List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList);
 
         for(WorkOrderQueryResult workORder : workOrderTravelerReportList) {
-            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter());
+            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workORder.getRouteRev());
             JRBeanCollectionDataSource workOrderTravelerReportDataSource = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
 
             Map parameters = new HashMap();
