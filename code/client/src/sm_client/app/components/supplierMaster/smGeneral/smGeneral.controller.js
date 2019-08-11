@@ -1,4 +1,4 @@
-// LINT_TAG 770B6E48EC0437690D53558F24F637F264DA18EB93F01FD93307ABE4B8FD4DEA
+// LINT_TAG 60CA96218B3AAFF6BF735BD280095F413A8A40AB7CA718CE78B5FFC9BF036FF0
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -1079,15 +1079,11 @@ class SmGeneralController extends SupplierMasterController {
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (!super.getGoingToState().includes("dmprocess")) {
-                    this.unlockDocument();
-                }
                 doLogout = false;
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.unlockDocument(true);
                 doLogout = false;
                 break;
         }
