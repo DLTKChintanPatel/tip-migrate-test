@@ -1,4 +1,4 @@
-// LINT_TAG 60CA96218B3AAFF6BF735BD280095F413A8A40AB7CA718CE78B5FFC9BF036FF0
+// LINT_TAG D85657A324C87EDB1FFB91E00E416176CF076260F21C81C9634567A4F810C02
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -397,28 +397,28 @@ class SmGeneralController extends SupplierMasterController {
                 bindValue: "supplierStatus",
             },*/
             {
-                "id":                "lastReceipt",
-                "elementType":       "date",
-                "displayLabelID":    "SM_LAST_RECEIPT",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "smRecord",
-                "bindValue":         "lastReceipt",
-                "ngChangeEventName": "dataModified",
+                "id":             "lastReceipt",
+                "elementType":    "date",
+                "displayLabelID": "SM_LAST_RECEIPT",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "smRecord",
+                "bindValue":      "lastReceipt",
+                //"ngChangeEventName": "dataModified",
             },
             {
-                "id":                "dateLastLogin",
-                "elementType":       "date",
-                "displayLabelID":    "SM_DATE_SUPPLIER_LAST_LOGGED_IN",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "smRecord",
-                "bindValue":         "dateLastLogin",
-                "ngChangeEventName": "dataModified",
+                "id":             "dateLastLogin",
+                "elementType":    "date",
+                "displayLabelID": "SM_DATE_SUPPLIER_LAST_LOGGED_IN",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "smRecord",
+                "bindValue":      "dateLastLogin",
+                //"ngChangeEventName": "dataModified",
             },
             {
                 "id":                      "comments",
