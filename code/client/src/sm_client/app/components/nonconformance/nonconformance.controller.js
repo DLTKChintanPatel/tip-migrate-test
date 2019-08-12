@@ -1,4 +1,4 @@
-// LINT_TAG 86C15EF28AC8D39A6115BD51FF2FF0F1AE4366C88AE2A371FBAB68C4AD832869
+// LINT_TAG 6A8FA1751B75DB0CF8C6152DF15697FC59EA4F6238D9E59176BFDC16AEF380D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -598,12 +598,17 @@ class NonconformanceController extends ComponentController {
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { "data": data.message });
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.ncTypeListGridData = data.ncTypeList;
-                        this.domain.isNcCreating = true;
-                        this.domain.isNcCreateInit = true;
-                        angular.element('#NcTypeSelect').modal('show');
+                        if (data.ncTypeList) {
+                            this.ncTypeListGridData = data.ncTypeList;
+                            this.ncTypeListGridData = data.ncTypeList;
+                            this.domain.isNcCreating = true;
+                            this.domain.isNcCreateInit = true;
+                            angular.element('#NcTypeSelect').modal('show');
+                        } else {
+                            this.messageDialogBoxService.show("ERROR_ENCOUNTERED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     }
                 });
         }
