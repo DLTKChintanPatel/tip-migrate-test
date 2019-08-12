@@ -20,7 +20,6 @@ class acSecurityGroupChTypeRelController extends acSecurityGroupController {
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
 
-
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToChTypeRelationGridData();
         }

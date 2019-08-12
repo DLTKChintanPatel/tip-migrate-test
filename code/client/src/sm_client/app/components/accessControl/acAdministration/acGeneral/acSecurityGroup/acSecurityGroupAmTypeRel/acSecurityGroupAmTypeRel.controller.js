@@ -19,13 +19,14 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs();
 
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToAmTypeRelationGridData();
         }
         this.auditTypeCodeList = [];
-        this.getAmTypeList();
+        this.getAmTypeList().then(data =>{
+            this.gridListConfig = this.getListGridConfigs();
+        });
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
@@ -412,7 +413,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             "typeIdentifier": "AmType",   //Must be same as class name in java domain
             "businessUnit":   this.userData.businessUnit
         };
-        this.dataService.getActiveTypeList(params)
+        return this.dataService.getActiveTypeList(params)
             .then( result => {
                 $log.info( 'Received: ', result );
                 if ( result.data.message ) {
