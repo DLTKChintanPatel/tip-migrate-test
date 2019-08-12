@@ -1,4 +1,4 @@
-// LINT_TAG 144072F251DC0338CA9D8F340C3EC5D78FDE231EF25DE608F760333E66EC6C0
+// LINT_TAG F2D5B01B624814D30696C82DB1856C5409648C73A60C1454E3C1D81738BC5F21
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -346,8 +346,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.domain.initiationCriteria = true;
-                this.domain.actualCriteriaGridData = data.riCriteriaRecords;
-                this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
+                // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
+                // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
                 if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
                     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                 } else {
