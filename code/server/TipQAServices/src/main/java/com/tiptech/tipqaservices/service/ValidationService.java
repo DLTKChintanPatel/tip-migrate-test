@@ -1,4 +1,4 @@
-// LINT_TAG 5767A1194634B020DD95F412735C2296841341B375A6126EF67A9AB6F3CBB351
+// LINT_TAG AD9A64D103CAC1F20016B9298B526EC53DD14BAA27A4A2BEBB45B4D40CA7A959
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1219,10 +1219,11 @@ public class ValidationService {
                 resultPair.isSuccessful = false;
             } else {
                 RiPoLineItem aRecord;
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
                 if(session == null) {
-                    aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnit, poNumber, poLine, "T", releaseNum);
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnits, poNumber, poLine, "T", releaseNum);
                 } else {
-                    aRecord = riPoLineItemDAO.getSiRecordsForPO(session, businessUnit, poNumber, poLine, "T", releaseNum);
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(session, businessUnits, poNumber, poLine, "T", releaseNum);
                 }
                 resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
 
