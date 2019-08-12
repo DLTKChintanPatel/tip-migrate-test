@@ -1,4 +1,4 @@
-// LINT_TAG DE3552878EA784A842A575D7496907EA3E9FC60D53C88295D88BAE937D6A8260
+// LINT_TAG DEDC34F669AA9CC64A2D5493215E7E686F5E532D25674C4A6CDAEED9556F0FB5
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -15,23 +15,25 @@ class AuditManagementModuleController {
     }
 
     processDataFromResponse(data) {
-        data.amPwadmin.modSpecificHlp = data.amPwadmin.modSpecificHlp == 'T' ? true : false;
-        data.amPwadmin.modSpecificMotd = data.amPwadmin.modSpecificMotd == 'T' ? true : false;
-        data.amPwadmin.editCompletedAudit = data.amPwadmin.editCompletedAudit == 'T' ? true : false;
-        data.amPwadmin.alwRvrsRvsCls = data.amPwadmin.alwRvrsRvsCls == 'T' ? true : false;
-        data.amPwadmin.alwRvrsRvsOther = data.amPwadmin.alwRvrsRvsOther == 'T' ? true : false;
-        data.amPwadmin.alwDelStatWa = data.amPwadmin.alwDelStatWa == 'T' ? true : false;
-        data.amPwadmin.alwDelStatAll = data.amPwadmin.alwDelStatAll == 'T' ? true : false;
-        data.amPwadmin.alwCompleteAudit = data.amPwadmin.alwCompleteAudit == 'T' ? true : false;
-        data.amPwadmin.alwAssignedToEditOnly = data.amPwadmin.alwAssignedToEditOnly == 'T' ? true : false;
-        data.amPwadmin.insertCriteria = data.amPwadmin.insertCriteria == 'T' ? true : false;
-        data.amPwadmin.alwProcessRptPrint = data.amPwadmin.alwProcessRptPrint == 'T' ? true : false;
-        data.amPwadmin.alwProcessGridExport = data.amPwadmin.alwProcessGridExport == 'T' ? true : false;
-        data.amPwadmin.allowViewSupplierStatus = data.amPwadmin.allowViewSupplierStatus == 'T' ? true : false;
-        data.amPwadmin.allowEditSupplierStatus = data.amPwadmin.allowEditSupplierStatus == 'T' ? true : false;
-        data.amPwadmin.allowAuditApprove = data.amPwadmin.allowAuditApprove == 'T' ? true : false;
-        data.amPwadmin.allowAuditUnapprove = data.amPwadmin.allowAuditUnapprove == 'T' ? true : false;
-        data.amPwadmin.alwCreateSchedAudit = data.amPwadmin.alwCreateSchedAudit == 'T' ? true : false;
+        if (data.amPwadmin) {
+            data.amPwadmin.modSpecificHlp = data.amPwadmin.modSpecificHlp == 'T' ? true : false;
+            data.amPwadmin.modSpecificMotd = data.amPwadmin.modSpecificMotd == 'T' ? true : false;
+            data.amPwadmin.editCompletedAudit = data.amPwadmin.editCompletedAudit == 'T' ? true : false;
+            data.amPwadmin.alwRvrsRvsCls = data.amPwadmin.alwRvrsRvsCls == 'T' ? true : false;
+            data.amPwadmin.alwRvrsRvsOther = data.amPwadmin.alwRvrsRvsOther == 'T' ? true : false;
+            data.amPwadmin.alwDelStatWa = data.amPwadmin.alwDelStatWa == 'T' ? true : false;
+            data.amPwadmin.alwDelStatAll = data.amPwadmin.alwDelStatAll == 'T' ? true : false;
+            data.amPwadmin.alwCompleteAudit = data.amPwadmin.alwCompleteAudit == 'T' ? true : false;
+            data.amPwadmin.alwAssignedToEditOnly = data.amPwadmin.alwAssignedToEditOnly == 'T' ? true : false;
+            data.amPwadmin.insertCriteria = data.amPwadmin.insertCriteria == 'T' ? true : false;
+            data.amPwadmin.alwProcessRptPrint = data.amPwadmin.alwProcessRptPrint == 'T' ? true : false;
+            data.amPwadmin.alwProcessGridExport = data.amPwadmin.alwProcessGridExport == 'T' ? true : false;
+            data.amPwadmin.allowViewSupplierStatus = data.amPwadmin.allowViewSupplierStatus == 'T' ? true : false;
+            data.amPwadmin.allowEditSupplierStatus = data.amPwadmin.allowEditSupplierStatus == 'T' ? true : false;
+            data.amPwadmin.allowAuditApprove = data.amPwadmin.allowAuditApprove == 'T' ? true : false;
+            data.amPwadmin.allowAuditUnapprove = data.amPwadmin.allowAuditUnapprove == 'T' ? true : false;
+            data.amPwadmin.alwCreateSchedAudit = data.amPwadmin.alwCreateSchedAudit == 'T' ? true : false;
+        }
         return data;
     }
 
