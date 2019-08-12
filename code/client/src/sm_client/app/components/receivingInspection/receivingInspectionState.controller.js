@@ -1,4 +1,4 @@
-// LINT_TAG F2D5B01B624814D30696C82DB1856C5409648C73A60C1454E3C1D81738BC5F21
+// LINT_TAG 4D0EA293BAFF563F732AE8FE15F1077D69AB9C43487CD797369C3D57F8A27EE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -519,7 +519,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
                     if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
-                        this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                        this.segmentScope.$broadcast('RELOAD_PREVIEW_CRITERIA_TAB');
                     } else {
                         this.$state.go('app.receivinginspection.receivinginspectioncriteria');
                     }
