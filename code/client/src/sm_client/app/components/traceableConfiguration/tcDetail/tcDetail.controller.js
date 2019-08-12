@@ -1,4 +1,4 @@
-// LINT_TAG DEE9B73B5A1D23783EE2DC78BBE35E7E2EF4C1B635686FC8C2BB790B09A6B3CC
+// LINT_TAG 42C9A0AB35F1E7E29133DD42618169AE9EAA054FC1F405D0ED6E777D9F938193
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1114,7 +1114,13 @@ class TcDetailController extends TraceableConfigurationController {
                 self.gridCanEdit = self.userCanEditLower;
             }
             self.domain.snUpperLevel = self.snUpperLevel;
-            self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+            if (!self.tcLowerLevelGridConfig) {
+                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+            } else {
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
+            }
 
             // wait to apply filter so all is prepped before we do
             self.$timeout( self.filterChange, 1000, true, self );
