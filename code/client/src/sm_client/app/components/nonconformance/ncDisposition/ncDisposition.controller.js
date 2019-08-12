@@ -1,4 +1,4 @@
-// LINT_TAG BC03B88EF63E240CC0001780435687A3F3570D588B361A8EE318802544BAE93C
+// LINT_TAG 7402344C613AB98A3B7499371EFA2F1F01109D6A6135BD3A519045B2ECE930DF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -161,7 +161,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     updateProcessEnabled () {
-        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess);
+        this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess && this.ncRecord.ncStatus == 'WD');
     }
 
     loadData ( self ) {
