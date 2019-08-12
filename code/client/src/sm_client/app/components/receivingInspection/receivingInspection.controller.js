@@ -1,4 +1,4 @@
-// LINT_TAG A5F92DB8B81408AC0B762CE688F515C3A3EAE48918633F5B38F34E922D6BE800
+// LINT_TAG 436294439B7F0B393B7B47CE7B29C89FE4A5C67DCBEB66181F7D4A418F20569A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -673,8 +673,8 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     isTraceControlled() {
-        if (!this.domain.currentSelectedRI) return false;
-        return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T';
+        if (!this.domain.currentSelectedRI && !this.domain.modifiedRiIdentRec) return false;
+        return this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T' || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0);
     }
 
     processReport() {
