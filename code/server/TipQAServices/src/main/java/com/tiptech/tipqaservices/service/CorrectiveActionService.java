@@ -1,4 +1,4 @@
-// LINT_TAG DEEDD925DCDFE742E12D66A83AA831CFAD94F2749660D84C1891B01A6CC58345
+// LINT_TAG BD8650B92DAB7390ED509F8B1D264B00D5DABFC65A51AF14FF864AA619ECED9F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -157,6 +157,7 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
@@ -1047,7 +1048,7 @@ public class CorrectiveActionService extends BaseDAO {
                 caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), requestCaRecord.getCasn());
                 BeanUtils.copyProperties(caRecord, originalCaRecord);
                 this.updateCaMemoText(request);
-                updateAging = (!isNull(caRecord.getCaExtension()) && !isNull(requestCaRecord.getCaExtension()) && !caRecord.getCaExtension().equals(requestCaRecord.getCaExtension()) && !isNullorEmpty(request.getDateExtendedComments()));
+                updateAging = (!TipUtils.dateEqual(caRecord.getCaExtension(), requestCaRecord.getCaExtension()) && !isNullorEmpty(request.getDateExtendedComments()));
 
                 if (caRecord == null) {
                     response.setMessage("CORRECTIVE_ACTION_NOT_FOUND");
@@ -1115,6 +1116,8 @@ public class CorrectiveActionService extends BaseDAO {
                         response.setCaRecord(caRecord);
                         if (request.isIsCaUpdating() && updateAging) {
                             this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), caRecord.getCaStatus(), originalCaRecord.getCaStatus(), request.getDateExtendedComments());
+                        } else if(request.isIsCaCreating()) {
+                            this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), caRecord.getCaStatus(), "-", "");
                         }
                         if (request.isIsCaCreating() && caRecord.getCaNcnumber() != null ) {
                             String substr = StringHelper.extractEndingNumber(caRecord.getCaNcnumber());
@@ -1143,7 +1146,6 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setCaRecord(originalCaRecord);
                 }
                 if (isSuccess) {
-//                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
                     CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(
                             caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
@@ -1251,27 +1253,8 @@ public class CorrectiveActionService extends BaseDAO {
     // This function will record each Corrective Action as the progression of actions through the status steps within the CA processing flow.
     // It stores what the status was, who processed it to the next status and when it was processed.
     private void updateActionHistory(Correct caRecords, String businessUnit, String loginId, String afterStatus, String beforeStatus, String agingMemo) throws SQLException, Exception {
-        String module = "CA";
-
-        String deptResp = caRecords.getCaDeptResp();
-        String revision = caRecords.getCaRev();
-
-        Date actionDate = dateUtils.getCurrentDBDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
-        Date prevActionDate = agingDAO.getPreviousActionDate(module, caRecords.getCasn(), businessUnit);
-
-        if (isNull(prevActionDate)) {
-            prevActionDate = actionDate;
-        }
-
-        long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
-        long mtsn = 0;
-
-        if (!isNullorEmpty(agingMemo)) {
-            mtsn = memoService.saveMemo(module, businessUnit, agingMemo, Long.valueOf(0));
-        }
-
-        agingDAO.saveAgingInfo(module, caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp,
-                revision, loginId, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
+        agingService.saveAgingInfo("CA", caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), caRecords.getCaDeptResp(), 
+                caRecords.getCaRev(), agingMemo, loginId, businessUnit);
     }
 
     public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
@@ -2204,6 +2187,8 @@ public class CorrectiveActionService extends BaseDAO {
         calineCaCoObj.setAttachGrpCa(0);
         calineCaCoObj.setAttachGrpPa(0);
         calineCaCoObj.setBusinessUnit(calineDObj.getBusinessUnit());
+        calineCaCoObj.setCorrectiveAction(("CA".equals(caTypeObj.getCaTypeClass()) || "CP".equals(caTypeObj.getCaTypeClass())) ? "T" : "F");
+        calineCaCoObj.setPreventiveAction(("PA".equals(caTypeObj.getCaTypeClass()) || "CP".equals(caTypeObj.getCaTypeClass())) ? "T" : "F");
         calineCaCoObj.setRevision(1);
         if (caTypeObj.getActivateTaskPlanningDis().equals("T")) {
             calineCaCoObj.setDetailTaskPlanReq("T");
