@@ -850,8 +850,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly() {
-        this.setIsStatusViewOnly(true);
+    setScreenViewOnly(canEditThisStatus) {
+        this.setIsStatusViewOnly(true, canEditThisStatus);
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
@@ -860,8 +860,10 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    setIsStatusViewOnly(disabled) {
-        this.isStatusViewOnly = disabled;
+    setIsStatusViewOnly(disabled, canEditThisStatus) {
+        if (!canEditThisStatus) {
+            this.isStatusViewOnly = disabled;
+        }
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
@@ -1639,8 +1641,8 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
             let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
-            if (!userCanEdit || !canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
-                this.setScreenViewOnly();
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+                this.setScreenViewOnly(canEditThisStatus);
             }
         }
     }
