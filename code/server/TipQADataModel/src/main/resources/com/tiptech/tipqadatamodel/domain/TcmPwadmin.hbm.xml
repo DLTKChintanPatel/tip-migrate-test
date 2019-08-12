@@ -33,6 +33,9 @@
         <property name="allowInventoryItemSplit" type="string">
             <column name="ALLOW_INVENTORY_ITEM_SPLIT" length="1" not-null="true"/>
         </property>
+<!--        <property name="allowTransAllocLabWork" type="string">
+            <column name="ALLOW_TRANS_ALLOC_LAB_WORK" length="1" not-null="true" default="F"/>
+        </property>-->
 
     </class>
 </hibernate-mapping>
