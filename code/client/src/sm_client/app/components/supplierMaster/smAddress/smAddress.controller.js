@@ -30,7 +30,7 @@ class SmAddressController extends SupplierMasterController {
         this.initUISortingOptions();
         this.uilayoutPromise.then( res => {
             this.loadSMAddressData();
-            if (this.domain.currentSupplier && this.domain.currentSupplier.siteCode) {
+            if (this.domain.currentSupplierNumber && this.domain.currentSiteCode) {
                 this.getSiteDetails();
             } else {
                 this.clearFields();

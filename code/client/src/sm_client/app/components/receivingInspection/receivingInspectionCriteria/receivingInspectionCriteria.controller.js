@@ -1,4 +1,4 @@
-// LINT_TAG 6E9B8BD26B752A230613C985E7FB1355CFAE8D5FA19BA56D4C4B9C5D47B7C072
+// LINT_TAG 752767EE44CDB27E1C57CF49F15F236C0F3C3EC11B75E37CFB21F0AA4E45531B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -92,6 +92,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         } ];
 
         $scope.$on('RELOAD_CRITERIA_TAB', function () {
+            this.setEditingStatus();
+            this.loadData();
+        });
+
+        $scope.$on('RELOAD_PREVIEW_CRITERIA_TAB', function () {
             self.loadCriteriaFromDomain();
         });
 
