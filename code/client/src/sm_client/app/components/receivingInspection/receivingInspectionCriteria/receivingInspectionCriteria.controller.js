@@ -1,4 +1,4 @@
-// LINT_TAG EBC32D0496CCB7B37E97A7E2097B53B5A1438A105CD92D5730483DA1165D40A5
+// LINT_TAG 6E9B8BD26B752A230613C985E7FB1355CFAE8D5FA19BA56D4C4B9C5D47B7C072
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -62,12 +62,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.fieldReadOnly = true;
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.getAttachmentSettings();
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria && !this.domain.initiationCriteria) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
             this.setEditingStatus();
             this.loadData();
         }
 
-        if (this.domain.previewCriteria || this.domain.initiationCriteria) {
+        if (this.domain.previewCriteria) {
             this.loadCriteriaFromDomain();
         }
 
