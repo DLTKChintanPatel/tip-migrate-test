@@ -1,4 +1,4 @@
-// LINT_TAG DE9E0A939097B9A55E49630FEA91870E78DF7E344E68090204F2C7FB39BDDF30
+// LINT_TAG 4019774E82B60FCF423246EA8B0B20CAFB2267E18B0101D1859AB4B1597BC587
 
 'use strict';
 import $log from 'hlog';
@@ -1556,6 +1556,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             return false;
         } else if (self.warningYesNoMessage && self.warningYesNoMessage.length > 0) {
             angular.element( '#warningMessCaDisYesNo' ).modal( 'show' );
+            self.cascope.$apply(function () {
+                self.warningYesNoMessage = self.warningYesNoMessage + "";
+            });
             return false;
         }
         return true;
