@@ -1,18 +1,35 @@
-// LINT_TAG 72B90FF891ED3350D5E31E6AD9431607CA0BF2AD18B3ACD180D7A8510C773DAE
+// LINT_TAG 538B90630AE5F36EBB9551670A06BA2D499BA06806318AD35E84B13B2ED1FC2
 'use strict';
 import $log from 'hlog';
 
-const MO = new WeakMap();
-class motdDomain {
+const MOTD = new WeakMap();
+class MotdDomain {
     constructor () {
-        MO.set( this, {} );
-
+        MOTD.set( this, {} );
+        this.mapSource = [];
         this.active = true;
+        this.includeChild = false;
+        this.queryData = [];
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.currentMotdGridResults = [];
+        this.accessType = "";
+        this.readOnly = false;
+    }
+
+    clear () {
+        MOTD.set( this, {} );
+    }
+
+    dumpToLog () {
+        $log.info( 'motdDomain ', MOTD.get( this ) );
     }
 
     static factory () {
-        return new motdDomain();
+        return new MotdDomain();
     }
 }
 
-export default motdDomain;
+export default MotdDomain;

@@ -1,42 +1,22 @@
-// LINT_TAG A3BEF21E161E09EF94B6FFE9346846763E526CA396D70340E3E89969032FE972
+// LINT_TAG DD4C2CD35A90F1E1ACC28D548DC44D57B9FEFAB5E273BA8AE9982D0EAED93006
 'use strict';
 import $log from 'hlog';
 
-class fracasListService {
+class MotdQueryService {
     constructor(dataService) {
-        $log.info("motdListService");
+        $log.info("MotdQueryService");
         this.dataService = dataService;
     }
 
-    getFracasIdentifierList(params) {
-        return this.dataService.getgFracasIdentifierList(params).then(result => result.data);
-    }
-
-    getFracasListColumns(lang) {
-        return [
-            {
-                "alignment": "center",
-                "dataField": 'fracasIdentifier',
-                "caption":   lang.MOTD_IDENTIFIER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'description',
-                "caption":   lang.DESCRIPTION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
-            }
-        ];
+    getMotdQueryResult(params) {
+        return this.dataService.getMotdQueryResult(params).then(result => result.data);
     }
 
     static factory(dataService) {
-        return new fracasListService(dataService);
+        return new MotdQueryService(dataService);
     }
 }
 
-fracasListService.factory.$inject = [ 'dataService' ];
+MotdQueryService.factory.$inject = [ 'dataService' ];
 
-export default fracasListService;
+export default MotdQueryService;
