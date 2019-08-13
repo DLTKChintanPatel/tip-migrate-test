@@ -1,4 +1,4 @@
-// LINT_TAG B53328EA76FE1AD6BE0EDB2F3617BE1BC72D1C3A345CFD75525ACA63463F9759
+// LINT_TAG A979CBD0501E5D14F7D7C12F3B28F13848E7664D367B5844A515AF246BECD90D
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -809,6 +809,15 @@ class TcDetailController extends TraceableConfigurationController {
                             container.append(` `);
                         }
                         container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
+                    };
+                    col.editCellTemplate = (container, options) => {
+                        $('<div style="position: absolute; left: 0; top: 0; z-index: 1000;"/>').dxTextBox({
+                            "value":          options.value,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value);
+                            }
+                        }).appendTo(container);
+                        container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" style="position: absolute; right: 5; top: 5; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
                     };
                 }
             } );
