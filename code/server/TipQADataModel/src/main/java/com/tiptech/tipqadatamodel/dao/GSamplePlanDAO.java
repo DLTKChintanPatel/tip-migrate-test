@@ -1,4 +1,4 @@
-// LINT_TAG E37CBB75574E88FCB6BFBF8283249A5E0CFA1F74A8DA0EA27F29399A4BC14346
+// LINT_TAG B9C760E1382373A62A85AE0A67D5008EBEAC61469D93E67FFDB0FDA978C5E4B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,10 +170,10 @@ public class GSamplePlanDAO extends BaseDAO{
             query.setParameter("planName", planName);
         }
         if(!isNullorEmpty(appliesToRi)){
-            query.setParameter("samplForRiTrace", appliesToRi);
+            query.setParameter("appliesToRi", appliesToRi);
         }
         if(!isNullorEmpty(appliesToIp)){
-            query.setParameter("samplForIpTrace", appliesToIp);
+            query.setParameter("appliesToIp", appliesToIp);
         }
         List<Object[]> entries = query.list();
         List<GSamplePlans> response = new ArrayList<>();

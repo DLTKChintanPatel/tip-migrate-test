@@ -1,4 +1,4 @@
-// LINT_TAG 2AFEB6D867222E8373EAAC8AFF2A891F1DD288D1A997183900D00A9EBDF14C03
+// LINT_TAG 676DF8A88353BD867075B14FAFA495851A6AD95C0B32D73C1C4A0A64AD54246E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -95,6 +95,8 @@ import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
@@ -515,7 +517,7 @@ public class AccessControlService {
                     }
                 } else {
                     existingAcIds = accessControlDAO.getLoginId(acIdsToSave.getLoginid());
-                    acIdsToSave.setRevision(acIdsToSave.getRevision() + 1);
+                    acIdsToSave.setRevision(existingAcIds.getRevision() + 1);
                     acIdsToSave.setPasswd(existingAcIds.getPasswd());
                     acIdsToSave.setPasswordSalt(existingAcIds.getPasswordSalt());
                     acIdsToSave.setPasswdExpireDate(existingAcIds.getPasswdExpireDate());
@@ -871,7 +873,7 @@ public class AccessControlService {
                              userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
                              null, amRecord.getAmsn(), 0, null,  null,
                              null, null,  false,
-                             false,"", "", "");
+                             false,"", "", "", null, null, "REASSIGN");
         }
     }
     
@@ -920,7 +922,7 @@ public class AccessControlService {
                   userInfo.getLoginId(), dmRecord.getBusinessUnit(), null, null,
                   null, dmRecord.getNcsn(), 0, null,  null,
                   null, null,  false,
-                  false,"", "", "");
+                  false,"", "", "", null, null, "REASSIGN");
         }
  
     }
@@ -991,7 +993,7 @@ public class AccessControlService {
                         whoModified, businessUnit, null, null,
                         null, correctObj.getCasn(), 0, null, correctObj.getCaDateReq(),
                         correctObj.getCaExtension(), correctObj.getCaActionBy(), false,
-                        false, "", "", "");
+                        false, "", "", "", correctObj.getCaSummary(), null, "REASSIGN");
             }
         }
     }
@@ -1022,7 +1024,7 @@ public class AccessControlService {
             }
             emailService.createEmailRecord(session, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
                                 userInfo.getLoginId(), chRecord.getBusinessUnit(), null, null, customEmailValue, chRecord.getChsn(),
-                                0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "");
+                                0, chRecord.getChQtyCh(), null, null, null, false, false, "", "", "", chRecord.getChSummary(), null, "REASSIGN");
         }
  
     }
@@ -1068,4 +1070,35 @@ public class AccessControlService {
             }
         }
     }
+
+    public MotdQueryResponseDTO getMotdQueryResult(MotdQueryRequestDTO request) {
+        MotdQueryResponseDTO response = new MotdQueryResponseDTO();
+        String businessUnit = userInfo.getBusinessUnit();
+        response.setMotdList(accessControlDAO.getMotdQueryResult(
+                businessUnit,
+                request.getMotdTitle(),
+                request.getExpireDateFrom(),
+                request.getExpireDateTo(),
+                request.getReadEveryLogin(),
+                request.getAppliesToAc(),
+                request.getAppliesToCa(),
+                request.getAppliesToGt(),
+                request.getAppliesToIp(),
+                request.getAppliesToNc(),
+                request.getAppliesToRi(),
+                request.getAppliesToSn(),
+                request.getAppliesToSpc(),
+                request.getAppliesToSr(),
+                request.getAppliesToAm(),
+                request.getAppliesToCh(),
+                request.getAppliesToTm(),
+                request.getAppliesToDm(),
+                request.getAppliesToDmv(),
+                request.getAppliesToSpr(),
+                request.getAppliesToSfe(),
+                request.getDmvUnrestricted()
+                ));
+        return response;
+    }
+    
 }

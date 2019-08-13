@@ -1,4 +1,4 @@
-// LINT_TAG 5536454A9E2C650655A74E36F201D2664A6DBEDCE2412BCF3D1FEB5227E683B
+// LINT_TAG 88EC2B41873398942E0AB9E3A4DAAD487B58E29D2E32FEA3633F2CEA88681D54
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -55,6 +55,24 @@ public class QAToDeltekOptions {
     
     @JsonProperty("NumberOfLeftMostCharacters")
     public Integer numberOfLeftMostCharacters;
+    
+    @JsonProperty("Organizations")
+    public List<OrganizationFilterItem> organizations;
+
+    @JsonProperty("Warehouses")
+    public List<WarehouseFilterItem> warehouses;
+    
+    @JsonProperty("NLCharsForOrgFilter")
+    public Integer NLCharsForOrgFilter;
+    
+    @JsonProperty("MfgOperationCompletion")
+    public Boolean mfgOperationCompletion;
+    
+    @JsonProperty("QCOperationCompletion")
+    public Boolean qcOperationCompletion;
+    
+    @JsonProperty("WorkOrderSNAssign")
+    public Boolean workOrderSNAssign;
 
     @Override
     public String toString() {

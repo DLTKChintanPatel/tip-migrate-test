@@ -1,4 +1,4 @@
-// LINT_TAG FEA218DD100362D3996D465B2D973293EED9914BBEB7826BE66FF55FDDF67DD4
+// LINT_TAG 75C34273E3E7F33FFA10FAE1CC967FBBC6260C3630B720135CD8CC40F79F1D2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import java.util.Date;
  */
 public class gtToolCriteriaDTO extends BaseDTO{
     
+    // cal result
     private long gtCalResultPk;
     private long gtsn;
     private long critSn;
@@ -43,6 +44,7 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private long insertedCriteriaSn;
     private long resultAttachmentGrp;
     private long instAttachmentGrp;
+    // num result
     private long gtNumResultPk;
     private long numResultSn;
     private BigDecimal measure;
@@ -56,6 +58,7 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private Date dateModified;
     private String actionCode;
     private String findingCode;
+    
     private String critDesc;
     private BigDecimal specMin;
     private BigDecimal specMax;
@@ -67,18 +70,18 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private String units2;
     private long rowOrder;
     private String passFailRequired;
-    private Long blankInstMtsn;
-    //added for create num results
-    private String preloadQtyType;
-    private long sampleSize;
-    private Long numberRowsPerPiece;
     
+    private Long blankInstMtsn;
     private Long instructionMtsn;
     private String instructionText;
     private String resultText;
     
     private byte[] attachment;
     private long attachmentGrpViewable;
+    
+    private String preloadQtyType;
+    private long sampleSize;
+    private Long numberRowsPerPiece;
         
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
@@ -90,11 +93,17 @@ public class gtToolCriteriaDTO extends BaseDTO{
         this.loginId = (String) element[6];
         this.skillLevel = (String) element[7];
         this.operationStatus = (String) element[8];
-        this.calResultMtsn = ((BigDecimal) element[9]).longValue();
+        if (element[9] != null) {
+            this.calResultMtsn = ((BigDecimal) element[9]).longValue();
+        }
         this.revisionDate = (Date) element[10];
         this.critType = (String) element[11];
-        this.critCodeOrder = ((BigDecimal) element[12]).longValue();
-        this.critGroupOrder = ((BigDecimal) element[13]).longValue();
+        if (element[12] != null) {
+            this.critCodeOrder = ((BigDecimal) element[12]).longValue();
+        }
+        if (element[13] != null) {
+            this.critGroupOrder = ((BigDecimal) element[13]).longValue();
+        }
         this.businessUnit = (String) element[14];
         this.revision = ((BigDecimal) element[15]).longValue();
         this.isTextRevised = (String) element[16];
@@ -105,17 +114,26 @@ public class gtToolCriteriaDTO extends BaseDTO{
         this.instAttachmentGrp = ((BigDecimal) element[21]).longValue();
         this.critDesc = (String) element[22];
         this.blankInstMtsn = ((BigDecimal) element[23]) != null ? ((BigDecimal) element[23]).longValue() : 0;
-        this.numResultSn = ((BigDecimal) element[24]).longValue();
-        this.measure = (BigDecimal) element[25];
+        // from gt_num_result, may be null
+        if (element[24] != null) {
+            this.numResultSn = ((BigDecimal) element[24]).longValue();
+        }
+        if (element[25] != null) {
+            this.measure = (BigDecimal) element[25];
+        }
         this.RStatus = (String) element[26];
         this.piece = (String) element[27];
         this.attribute = (String) element[28];
         this.measurementType = (String) element[29];
         this.whoModified = (String) element[30];
-        this.dateModified = (Date) element[31];
+        if (element[31] != null) {
+            this.dateModified = (Date) element[31];
+        }
         this.actionCode = (String) element[32];
         this.findingCode = (String) element[33];
-        this.gtNumResultPk = ((BigDecimal) element[34]).longValue();
+        if (element[34] != null) {
+            this.gtNumResultPk = ((BigDecimal) element[34]).longValue();
+        }
         this.rowOrder = ((BigDecimal) element[35]) != null ? ((BigDecimal) element[35]).longValue() : 0;
     }
 

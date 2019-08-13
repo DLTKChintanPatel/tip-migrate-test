@@ -1,4 +1,4 @@
-// LINT_TAG 300320416E792AF720B8829BBF1C606F9EB4F372E2EFAFDF206AD623ED1F0011
+// LINT_TAG BD8650B92DAB7390ED509F8B1D264B00D5DABFC65A51AF14FF864AA619ECED9F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -82,6 +82,8 @@ import com.tiptech.tipqadatamodel.dto.CAHumanFactoryCategorySaveUpdateRequestDTO
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
@@ -155,6 +157,7 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
@@ -1045,7 +1048,7 @@ public class CorrectiveActionService extends BaseDAO {
                 caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), requestCaRecord.getCasn());
                 BeanUtils.copyProperties(caRecord, originalCaRecord);
                 this.updateCaMemoText(request);
-                updateAging = (!isNull(caRecord.getCaExtension()) && !isNull(requestCaRecord.getCaExtension()) && !caRecord.getCaExtension().equals(requestCaRecord.getCaExtension()) && !isNullorEmpty(request.getDateExtendedComments()));
+                updateAging = (!TipUtils.dateEqual(caRecord.getCaExtension(), requestCaRecord.getCaExtension()) && !isNullorEmpty(request.getDateExtendedComments()));
 
                 if (caRecord == null) {
                     response.setMessage("CORRECTIVE_ACTION_NOT_FOUND");
@@ -1073,11 +1076,15 @@ public class CorrectiveActionService extends BaseDAO {
                 } else {
                     caType = caTypeDAO.getCaType(requestCaRecord.getCaType(), requestCaRecord.getTypeRev(), businessUnitList);
                 }
-                String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
-                if (!isNullorEmpty(resp)) {
-                    response.setMessage(resp);
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+                
+                
+                if(request.isIsCaCreating() && (isNullorEmpty(caRecord.getModLinkFrom()) || !("AM").equals(caRecord.getModLinkFrom()))){ // #37304 : Ignore validation when creating CA from AM, perform validation in all other cases
+                    String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
+                    if (!isNullorEmpty(resp)) {
+                        response.setMessage(resp);
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
                 }
 
                 //changed caType
@@ -1109,6 +1116,8 @@ public class CorrectiveActionService extends BaseDAO {
                         response.setCaRecord(caRecord);
                         if (request.isIsCaUpdating() && updateAging) {
                             this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), caRecord.getCaStatus(), originalCaRecord.getCaStatus(), request.getDateExtendedComments());
+                        } else if(request.isIsCaCreating()) {
+                            this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), caRecord.getCaStatus(), "-", "");
                         }
                         if (request.isIsCaCreating() && caRecord.getCaNcnumber() != null ) {
                             String substr = StringHelper.extractEndingNumber(caRecord.getCaNcnumber());
@@ -1137,7 +1146,6 @@ public class CorrectiveActionService extends BaseDAO {
                     response.setCaRecord(originalCaRecord);
                 }
                 if (isSuccess) {
-//                    this.updateActionHistory(caRecord, request.getBusinessUnit(), request.getLoginId(), "NEW", "-", "");
                     CorrectiveActionRequestDTO params = new CorrectiveActionRequestDTO(
                             caRecord.getBusinessUnit(), caRecord.getCasn(), caRecord.getTypeRev(), caRecord.getCaType(), caRecord.getCaSupplier(), caRecord.getSiteCode(), false, request.getLoginId());
                     CorrectiveActionResponseDTO caData = getCorrectiveAction(params);
@@ -1245,27 +1253,8 @@ public class CorrectiveActionService extends BaseDAO {
     // This function will record each Corrective Action as the progression of actions through the status steps within the CA processing flow.
     // It stores what the status was, who processed it to the next status and when it was processed.
     private void updateActionHistory(Correct caRecords, String businessUnit, String loginId, String afterStatus, String beforeStatus, String agingMemo) throws SQLException, Exception {
-        String module = "CA";
-
-        String deptResp = caRecords.getCaDeptResp();
-        String revision = caRecords.getCaRev();
-
-        Date actionDate = dateUtils.getCurrentDBDate(); //lgh - 2/15/2016: Is this ever not NOW? If not, we can change the calcAgingDelay SQL to just use the database NOW there.
-        Date prevActionDate = agingDAO.getPreviousActionDate(module, caRecords.getCasn(), businessUnit);
-
-        if (isNull(prevActionDate)) {
-            prevActionDate = actionDate;
-        }
-
-        long delayMinutes = calcAgingDelay(prevActionDate, actionDate, businessUnit);
-        long mtsn = 0;
-
-        if (!isNullorEmpty(agingMemo)) {
-            mtsn = memoService.saveMemo(module, businessUnit, agingMemo, Long.valueOf(0));
-        }
-
-        agingDAO.saveAgingInfo(module, caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), deptResp,
-                revision, loginId, businessUnit, actionDate, prevActionDate, mtsn, delayMinutes);
+        agingService.saveAgingInfo("CA", caRecords.getCasn(), beforeStatus, afterStatus, caRecords.getCaWhoResp(), caRecords.getCaDeptResp(), 
+                caRecords.getCaRev(), agingMemo, loginId, businessUnit);
     }
 
     public long calcAgingDelay(Date aPrevActionDate, Date anActionDate, String businessUnit) {
@@ -1289,6 +1278,11 @@ public class CorrectiveActionService extends BaseDAO {
                 if (!found) {
                     try {
                         correctiveActionDAO.deleteCaLetter(calineDFromDb);
+                        CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(calineDFromDb.getCasn(),calineDFromDb.getBusinessUnit(),calineDFromDb.getCaLetter());
+                        if(!isNull(calineCls)){
+                            correctiveActionDAO.deleteClsLetter(calineCls);
+                        }
+                        
                     } catch (Exception ex) {
                         Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -1338,7 +1332,8 @@ public class CorrectiveActionService extends BaseDAO {
                         || ("T".equalsIgnoreCase(calineD.getIsContainAttachmentRevised()))
                         || ("T".equalsIgnoreCase(calineD.getIsRiskAttachmentRevised()))
                         //added if risk is flipped on and off wont reconize a change but user might have changed the type.
-                        || req.isRiskInitiated());
+                        || req.isRiskInitiated()
+                        || (calineD.getClosureCommentsEdited() != null && calineD.getClosureCommentsEdited()));
                 calineDUpdate = fetchedCalineD;
             }
             if (!canSave) {
@@ -1374,6 +1369,37 @@ public class CorrectiveActionService extends BaseDAO {
             CalineDDTO rdto = new CalineDDTO();
             BeanUtils.copyProperties(calineDUpdate, rdto);
             calineDListResponse.add(rdto);
+            
+            if(calineD.getClosureCommentsEdited() != null && calineD.getClosureCommentsEdited()){
+                //check if calineCls exists 
+                CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(calineD.getCasn(),calineD.getBusinessUnit(),calineD.getCaLetter());
+                if(isNull(calineCls)){
+                    calineCls = new CalineCls();
+                    calineCls.setCasn(calineD.getCasn());
+                    calineCls.setCaLetter(calineD.getCaLetter());
+                    calineCls.setBusinessUnit(calineD.getBusinessUnit());
+                    calineCls.setRevision(1);
+                    setDefaultValuesCalineCls(calineCls);
+                    calineCls.setClosureComment(calineD.getClosureComments());
+                    calineCls.setRevisedDate(dateUtils.getCurrentDBDate());
+                    calineCls.setRevisedBy(req.getLoginId());
+                    calineCls.setIsTextRevised("T");
+                    this.updateCaClosureMemoText(calineCls);
+                    calineCls.setIsTextRevised("F");
+                    calineCls.setAttachmentGrp(calineD.getClsAttachmentGrp());
+                    correctiveActionDAO.saveCalineCls(calineCls);
+                } else {
+                    calineCls.setRevision(calineCls.getRevision() + 1);
+                    calineCls.setClosureComment(calineD.getClosureComments());
+                    calineCls.setRevisedDate(dateUtils.getCurrentDBDate());
+                    calineCls.setRevisedBy(req.getLoginId());
+                    calineCls.setIsTextRevised("T");
+                    this.updateCaClosureMemoText(calineCls);
+                    calineCls.setIsTextRevised("F");
+                    calineCls.setAttachmentGrp(calineD.getClsAttachmentGrp());
+                    correctiveActionDAO.saveOrUpdate(calineCls);
+                }
+            }
         }
         response.setCaLineDList(calineDListResponse);
         return response;
@@ -1626,6 +1652,8 @@ public class CorrectiveActionService extends BaseDAO {
                 this.updateCaClosureMemoText(calineClsUpdate);
                 correctiveActionDAO.updateCalineCls(calineClsUpdate);
             }
+            calineClsUpdate.setIsTextRevised("F");
+            calineClsUpdate.setIsAttachmentRevised("F");
             calineClsListResponse.add(calineClsUpdate);
         }
         CalineClsListDTO response = new CalineClsListDTO();
@@ -1667,6 +1695,7 @@ public class CorrectiveActionService extends BaseDAO {
         } else if (correctObj.getCaDateReq() != null) {
             date = correctObj.getCaDateReq();
         }
+        String previousStatus = correctObj.getCaStatus();
         switch (req.getNextState()) {
             case "WCA":
                 //server check to make sure processing from right state
@@ -1718,7 +1747,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 } else {
                     //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                    createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit());
+                    createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                 }
                 break;
             case "WA":
@@ -1775,11 +1804,11 @@ public class CorrectiveActionService extends BaseDAO {
                             if(loginIdsToNotify != null && loginIdsToNotify.size() > 0) {
                                 Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
                                 while (loginIdsToNotifyIter.hasNext()) {
-                                    createEmail(loginIdsToNotifyIter.next(), isNullorEmpty(req.getLoginId()) ? userInfo.getLoginId() : req.getLoginId(), correctObj, req.getBusinessUnit());
+                                    createEmail(loginIdsToNotifyIter.next(), isNullorEmpty(req.getLoginId()) ? userInfo.getLoginId() : req.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                                 }
                             } else {
                                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit());
+                                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                             }
                         }
                         CaAppr caAppr = new CaAppr();
@@ -1922,7 +1951,7 @@ public class CorrectiveActionService extends BaseDAO {
                 correctObj.setProcessDateCls(dateUtils.getCurrentDBDate());
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit());
+                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, req.getBusinessUnit(), previousStatus, "PROCESS");
                 break;
             default:
                 response.setMessage("INVALID_STATE");
@@ -2125,22 +2154,22 @@ public class CorrectiveActionService extends BaseDAO {
             if(loginIdsToNotify.size() > 0) {
             Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
             while (loginIdsToNotifyIter.hasNext()) {
-                createEmail(loginIdsToNotifyIter.next(), userInfo.getLoginId(), correctObj, businessUnit);
+                    createEmail(loginIdsToNotifyIter.next(), userInfo.getLoginId(), correctObj, businessUnit, null, "REASSIGN");
             }
             } else {
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
-                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, businessUnit);
+                createEmail(userInfo.getLoginId(), userInfo.getLoginId(), correctObj, businessUnit, null, "REASSIGN");
         }
     }
     }
 
-    private void createEmail(String loginIdToNotify, String currentLoginId, Correct correctObj, String businessUnit) throws Exception {
+    private void createEmail(String loginIdToNotify, String currentLoginId, Correct correctObj, String businessUnit, String previousStatus, String subscriptionNotificationType) throws Exception {
 
         emailService.createEmailRecord(null, correctObj.getCanumber(), "CA", loginIdToNotify, correctObj.getCaStatus(),
                 currentLoginId, businessUnit, null, null,
                 null, correctObj.getCasn(), 0, null, correctObj.getCaDateReq(),
                 correctObj.getCaExtension(), correctObj.getCaActionBy(), false,
-                false, "", "", "");
+                false, "", "", "", correctObj.getCaSummary(), previousStatus, subscriptionNotificationType);
 
     }
 
@@ -2158,6 +2187,8 @@ public class CorrectiveActionService extends BaseDAO {
         calineCaCoObj.setAttachGrpCa(0);
         calineCaCoObj.setAttachGrpPa(0);
         calineCaCoObj.setBusinessUnit(calineDObj.getBusinessUnit());
+        calineCaCoObj.setCorrectiveAction(("CA".equals(caTypeObj.getCaTypeClass()) || "CP".equals(caTypeObj.getCaTypeClass())) ? "T" : "F");
+        calineCaCoObj.setPreventiveAction(("PA".equals(caTypeObj.getCaTypeClass()) || "CP".equals(caTypeObj.getCaTypeClass())) ? "T" : "F");
         calineCaCoObj.setRevision(1);
         if (caTypeObj.getActivateTaskPlanningDis().equals("T")) {
             calineCaCoObj.setDetailTaskPlanReq("T");
@@ -3073,7 +3104,7 @@ public class CorrectiveActionService extends BaseDAO {
                 fetched.getCaWhoResp(), fetched.getCaDeptResp(), fetched.getCaRev(),
                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
         //Update the subscriber of CAs
-        createEmail(userInfo.getLoginId(), userInfo.getLoginId(), fetched, businessUnit);
+        createEmail(userInfo.getLoginId(), userInfo.getLoginId(), fetched, businessUnit, previousStatus, "REVERSE");
         CaTypeHist caType = caTypeDAO.getCaTypeHist(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setCaEscalationInfo(caType, fetched);
@@ -3206,5 +3237,12 @@ public class CorrectiveActionService extends BaseDAO {
     public Correct getCaRecord(CorrectiveActionRequestDTO request) throws Exception {
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         return caRecord;
+    }
+    
+    public CaClsLetterResponseDTO getCaClsLetter(CaClsLetterRequestDTO req) {
+        CaClsLetterResponseDTO response = new CaClsLetterResponseDTO();
+        CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(req.getCasn(),req.getBusinessUnit(),req.getCaLetter());
+        response.setCalineCls(calineCls);
+        return response;
     }
 }

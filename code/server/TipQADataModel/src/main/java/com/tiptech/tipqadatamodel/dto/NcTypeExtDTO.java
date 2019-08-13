@@ -1,4 +1,4 @@
-// LINT_TAG 3E437220495EC20712BD83DDACFEA5AE1F7178BCF394443ED37533CBC256156C
+// LINT_TAG BDFD9E483AE34F6353CD8C3D682B4F3CCEF0F68BF73D047A79B15291C5AA45BD
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -397,6 +397,13 @@ public class NcTypeExtDTO {
     private String isCommentRevised;
     private String isAttachmentModified;
     private String commentText;
+    private String notiTempltWarnUser;
+    private String notiTempltEscalation;
+    private String notiTempltAssigned;
+    private String notiTempltReassigned;
+    private String notiTempltApproved;
+    private String notiTempltTaskCompleted;
+    private String useEmailForNc;
 
     public NcTypeExtDTO() {
     }
@@ -3431,6 +3438,62 @@ public class NcTypeExtDTO {
 
     public void setCommentText(String commentText) {
         this.commentText = commentText;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public String getNotiTempltReassigned() {
+        return notiTempltReassigned;
+    }
+
+    public void setNotiTempltReassigned(String notiTempltReassigned) {
+        this.notiTempltReassigned = notiTempltReassigned;
+    }
+
+    public String getNotiTempltApproved() {
+        return notiTempltApproved;
+    }
+
+    public void setNotiTempltApproved(String notiTempltApproved) {
+        this.notiTempltApproved = notiTempltApproved;
+    }
+
+    public String getNotiTempltTaskCompleted() {
+        return notiTempltTaskCompleted;
+    }
+
+    public void setNotiTempltTaskCompleted(String notiTempltTaskCompleted) {
+        this.notiTempltTaskCompleted = notiTempltTaskCompleted;
+    }
+
+    public String getUseEmailForNc() {
+        return useEmailForNc;
+    }
+
+    public void setUseEmailForNc(String useEmailForNc) {
+        this.useEmailForNc = useEmailForNc;
     }
 
 }

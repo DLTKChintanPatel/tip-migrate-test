@@ -1,4 +1,4 @@
-// LINT_TAG 56696FD5170A58BEA1033183769366AD1706E484FA6FEFE0C46640A188B3BA84
+// LINT_TAG 3019EA41763749FC561AA5642CAD0806B3E7CDCA2C57F336D47FD5E451BB45C0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -807,9 +807,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE, ");
         sql.append("        RI_PO_LINE_ITEM.PART_NUMBER, ");
         sql.append("        G_VENDOR.V_NAME, ");
-        sql.append("        ELEMENTS.OPERATION_CODE, ");
-        sql.append("        ELEMENTS.STEP_ORDER, ");
-        sql.append("        ELEMENTS.STEP_ORDER_SUB, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
+        sql.append("        G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
         sql.append("        G_ITEM_MASTER.PART_DESC, ");
         sql.append("        G_ITEM_MASTER.PART_PLANNER, ");
         sql.append("        G_ITEM_MASTER.PART_BUYER, ");
@@ -846,51 +846,10 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
         sql.append("        ON G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("        AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("        LEFT JOIN (SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n"
-                + "                         G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, \n"
-                + "                         G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n"
-                + "                         G_UI_ELEMENTS.ELEMENT_ID,\n"
-                + "                         G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n"
-                + "                  FROM   G_WORK_ORDER_OPERATION_STEPS \n"
-                + "                         JOIN G_WORK_ORDERS \n"
-                + "                           ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n"
-                + "                              AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n"
-                + "                              AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n"
-                + "                              AND G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n"
-                + "                              AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n"
-                + "                                  (SELECT Max(STEP_SN) \n"
-                + "                                   FROM \n"
-                + "                                      G_WORK_ORDER_OPERATION_STEPS gwos \n"
-                + "                                   WHERE WORK_ORDER =  G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n"
-                + "                                      AND ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n"
-                + "                                      AND BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n"
-                + "                                  GROUP  BY GROUP_ID) \n"
-                + "                         JOIN G_OPERATION \n"
-                + "                           ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = \n"
-                + "                              G_OPERATION.OPERATION_CODE \n"
-                + "                              AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = \n"
-                + "                                  G_OPERATION.BUSINESS_UNIT \n"
-                + "                         JOIN G_UI_CUSTOM_RECORDS \n"
-                + "                           ON G_UI_CUSTOM_RECORDS.MODULE_FK = \n"
-                + "                              G_OPERATION.G_OPERATION_PK \n"
-                + "                              AND G_UI_CUSTOM_RECORDS.MODULE_NAME = 'SN' \n"
-                + "                              AND G_UI_CUSTOM_RECORDS.MODULE_REV IN \n"
-                + "                                  (SELECT Max(MODULE_REV) \n"
-                + "                                   FROM   G_UI_CUSTOM_RECORDS A \n"
-                + "                                   WHERE  A.MODULE_FK = \n"
-                + "                 G_OPERATION.G_OPERATION_PK) \n"
-                + "                 JOIN G_UI_RECORDS_TO_ELEMENTS \n"
-                + "                 ON G_UI_CUSTOM_RECORDS.G_UI_CUSTOM_RECORDS_PK = \n"
-                + "                 G_UI_RECORDS_TO_ELEMENTS.G_UI_CUSTOM_RECORDS_PK \n"
-                + "                 JOIN G_UI_ELEMENTS \n"
-                + "                 ON G_UI_ELEMENTS.ELEMENT_ID = \n"
-                + "                    G_UI_RECORDS_TO_ELEMENTS.G_UI_ELEMENTS_PK \n"
-                + "                 AND G_UI_ELEMENTS.REVISION = (SELECT Max(REVISION) \n"
-                + "                 FROM   G_UI_ELEMENTS A \n"
-                + "                 WHERE  A.ELEMENT_ID = \n"
-                + "                 G_UI_ELEMENTS.ELEMENT_ID) ) ELEMENTS \n"
-                + "              ON ELEMENTS.ELEMENT_ID = IM_MATERIAL_ALLOCATION.ELEMENT_ID \n"
-                + "              AND ELEMENTS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
+        sql.append("        LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  ");
+        sql.append("        ON IM_MATERIAL_ALLOCATION.ELEMENT_ID = G_WORK_ORDER_OPERATION_STEPS.STEP_SN ");
+        sql.append("        AND IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER ");
+        sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append("        LEFT JOIN G_WORK_ORDERS ");
         sql.append("        ON G_WORK_ORDERS.WORK_ORDER = IM_MATERIAL_ALLOCATION.WORK_ORDER ");
         sql.append("        AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ");

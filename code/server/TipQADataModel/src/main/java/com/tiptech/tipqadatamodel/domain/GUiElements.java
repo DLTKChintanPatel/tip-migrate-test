@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
@@ -48,8 +49,34 @@ public class GUiElements  extends DomainBase {
      private String appliesToDM;
      private String appliesToGT;
      private String dataCaptureLevel;
+     private String carryForwardData;
      
     public GUiElements() {
+        super();
+        this.carryForwardData = "F";
+    }
+
+    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String dataCaptureLevel, String carryForwardData) {
+        this.label = label;
+        this.elementType = elementType;
+        this.revision = revision;
+        this.RStatus = RStatus;
+        this.mruCapable = mruCapable;
+        this.groupName = groupName;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.businessUnit = businessUnit;
+        this.appliesToOperation = appliesToOperation;
+        this.appliesToNC = appliesToNC;
+        this.appliesToCH = appliesToCH;
+        this.appliesToRI = appliesToRI;
+        this.appliesToIP = appliesToIP;
+        this.appliesToCA = appliesToCA;
+        this.appliesToAM = appliesToAM;
+        this.appliesToDM = appliesToDM;
+        this.appliesToGT = appliesToGT;
+        this.dataCaptureLevel = dataCaptureLevel;
+        this.carryForwardData = carryForwardData;
     }
 
     public long getGUiElementsPk() {
@@ -220,6 +247,14 @@ public class GUiElements  extends DomainBase {
 
     public void setDataCaptureLevel(String dataCaptureLevel) {
         this.dataCaptureLevel = dataCaptureLevel;
+    }
+
+    public String getCarryForwardData() {
+        return StringHelper.isNullorEmpty(carryForwardData)? "F" : carryForwardData;
+    }
+
+    public void setCarryForwardData(String carryForwardData) {
+        this.carryForwardData = carryForwardData;
     }
 
     @Override

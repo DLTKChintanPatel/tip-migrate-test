@@ -1,4 +1,4 @@
-// LINT_TAG 7656D2E39AAD1888E4A8E1520A6D7CE202B3BBB95512B58E1D0D6DB44B7AAA95
+// LINT_TAG 1063A8E5446CF5C9F4E5C8C41073553F6E25052967A3AE892B4A723E9E6DFC69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,10 +11,12 @@ import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
@@ -23,7 +25,6 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,12 +41,15 @@ public class StgWoPickListDAO {
     
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     public List<StgWoPickList> getWoPickList(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgWoPickList.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        String statusValues[] = {"P", "I"};
+        String statusValues[] = {"A", "P", "I"};
         cr.add(Restrictions.in("rStatus", statusValues));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
@@ -55,14 +59,14 @@ public class StgWoPickListDAO {
     
     public Boolean saveWoPickList(StgWoPickList stgWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
-        
-        Session session = sessionFactory.openSession();
+//        Transaction tx = null;
+        Session session = null;
         try {
-            validateWoPickList(stgWoPickList, logId, agentInfo);
+            session = sessionFactory.getCurrentSession();
+            validateWoPickList(stgWoPickList, logId, agentInfo, logs);
             if (stgWoPickList.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-                tx = session.beginTransaction();
-                tx.setTimeout(1000);
+//                tx = session.beginTransaction();
+//                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgWoPickList);
@@ -71,23 +75,22 @@ public class StgWoPickListDAO {
                     session.update(stgWoPickList);
                 }
 
-                tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved work order: " + stgWoPickList.getWorkOrder()));
+//                tx.commit();
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved work order: " + stgWoPickList.getWorkOrder(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                    "Saved work order: " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage()));
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Saved work order: " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
         } finally {
-            session.close();
+//            session.close();
         }
         
         return response;
@@ -163,6 +166,28 @@ public class StgWoPickListDAO {
         }
         return gWoPickList;
     }
+
+    public GWorkOrdersPickList getGWoPickListWithMaxSeqNo(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        cr.addOrder(Order.desc("picklistSeqNo"));
+        cr.setMaxResults(1);
+
+        GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
+        if (Objects.isNull(gWoPickList)) {
+            gWoPickList = new GWorkOrdersPickList();
+            gWoPickList.setWorkOrder(workOrder);
+            gWoPickList.setBusinessUnit(businessUnit);
+            //defaults for new record
+            gWoPickList.setRStatus("A");
+        }
+        return gWoPickList;
+    }
     
     public Object[] getSerializedHeatCode(String partNumber, String serialNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -210,13 +235,14 @@ public class StgWoPickListDAO {
     
     public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        Transaction tx = null;
+//        Transaction tx = null;
         
-        Session session = sessionFactory.openSession();
+        Session session = null;
         try {
+            session = sessionFactory.getCurrentSession();
 //            validateWoPickList(stgWoPickList, logId, agentInfo);
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+//            tx = session.beginTransaction();
+//            tx.setTimeout(1000);
 
             if (isNewRecord) {
                 session.save(gWoPickList);
@@ -225,7 +251,7 @@ public class StgWoPickListDAO {
                 session.update(gWoPickList);
             }
 
-            tx.commit();
+//            tx.commit();
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
                     "Saved work order: " + gWoPickList.getWorkOrder()));
             
@@ -235,13 +261,12 @@ public class StgWoPickListDAO {
 //            stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
                     "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage()));
-            if (tx != null) {
-                tx.rollback();
-            }
-            session.close();
-            throw e;
+//            if (tx != null) {
+//                tx.rollback();
+//            }
+//            session.close();
         } finally {
-            session.close();
+//            session.close();
         }
         
         return response;
@@ -249,26 +274,27 @@ public class StgWoPickListDAO {
     
     
     
-    private void validateWoPickList(StgWoPickList stgWoPickList, long logId, AgentInfoDTO agentInfo) throws SQLException, IOException {
-        stgWoPickList.setWorkOrder(stgWoPickList.validate("WORK_ORDER", stgWoPickList.getWorkOrder(), 50, true, logId, agentInfo, agentLog));
-        stgWoPickList.setBusinessUnit(stgWoPickList.validate("BUSINESS_UNIT", stgWoPickList.getBusinessUnit(), 3, true, logId, agentInfo, agentLog));
-        stgWoPickList.setrStatus(stgWoPickList.validate("R_STATUS", stgWoPickList.getrStatus(), 1, true, logId, agentInfo, agentLog));
-        stgWoPickList.setTransType(stgWoPickList.validate("TRANS_TYPE", stgWoPickList.getTransType(), 1, true, logId, agentInfo, agentLog));
-        stgWoPickList.setComponent(stgWoPickList.validate("COMPONENT", stgWoPickList.getComponent(), 50, true, logId, agentInfo, agentLog));
-        stgWoPickList.setComponentDesc(stgWoPickList.validate("COMPONENT_DESC", stgWoPickList.getComponentDesc(), 75, false, logId, agentInfo, agentLog));
-        stgWoPickList.setComponentRev(stgWoPickList.validate("COMPONENT_REV", stgWoPickList.getComponentRev(), 10, false, logId, agentInfo, agentLog));
-        stgWoPickList.setWarehouse(stgWoPickList.validate("WAREHOUSE", stgWoPickList.getWarehouse(), 8, false, logId, agentInfo, agentLog));
-        stgWoPickList.setOperation(stgWoPickList.validate("OPERATION", stgWoPickList.getOperation(), 15, false, logId, agentInfo, agentLog));
-        stgWoPickList.setFloorStockCode(stgWoPickList.validate("FLOOR_STOCK_CODE", stgWoPickList.getFloorStockCode(), 1, false, logId, agentInfo, agentLog));
-        stgWoPickList.setStockLocation(stgWoPickList.validate("STOCK_LOCATION", stgWoPickList.getStockLocation(), 7, false, logId, agentInfo, agentLog));
-        stgWoPickList.setBatchLotCode(stgWoPickList.validate("BATCH_LOT_CODE", stgWoPickList.getBatchLotCode(), 50, false, logId, agentInfo, agentLog));
-        stgWoPickList.setDateCode(stgWoPickList.validate("DATE_CODE", stgWoPickList.getDateCode(), 20, false, logId, agentInfo, agentLog));
-        stgWoPickList.setReceiverNumber(stgWoPickList.validate("RECEIVER_NUMBER", stgWoPickList.getReceiverNumber(), 50, false, logId, agentInfo, agentLog));
-        stgWoPickList.setSerialNumber(stgWoPickList.validate("SERIAL_NUMBER", stgWoPickList.getSerialNumber(), 40, false, logId, agentInfo, agentLog));
-        stgWoPickList.setHeatCode(stgWoPickList.validate("HEAT_CODE", stgWoPickList.getHeatCode(), 20, false, logId, agentInfo, agentLog));
-        stgWoPickList.setLowerWorkOrder(stgWoPickList.validate("LOWER_WORK_ORDER", stgWoPickList.getLowerWorkOrder(), 50, false, logId, agentInfo, agentLog));
-        stgWoPickList.setLlComponentBomConfigId(stgWoPickList.validate("LL_COMPONENT_BOM_CONFIG_ID", stgWoPickList.getLlComponentBomConfigId(), 20, false, logId, agentInfo, agentLog));
-        stgWoPickList.setHostMrpType(stgWoPickList.validate("HOST_MRP_TYPE", stgWoPickList.getHostMrpType(), 20, false, logId, agentInfo, agentLog));
-        stgWoPickList.setHostOrganization(stgWoPickList.validate("HOST_ORGANIZATION", stgWoPickList.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
+    private void validateWoPickList(StgWoPickList stgWoPickList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        stgWoPickList.setWorkOrder(stgWoPickList.validate("WORK_ORDER", stgWoPickList.getWorkOrder(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setBusinessUnit(stgWoPickList.validate("BUSINESS_UNIT", stgWoPickList.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setrStatus(stgWoPickList.validate("R_STATUS", stgWoPickList.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setTransType(stgWoPickList.validate("TRANS_TYPE", stgWoPickList.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setComponent(stgWoPickList.validate("COMPONENT", stgWoPickList.getComponent(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setComponentDesc(stgWoPickList.validate("COMPONENT_DESC", stgWoPickList.getComponentDesc(), 75, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setComponentRev(stgWoPickList.validate("COMPONENT_REV", stgWoPickList.getComponentRev(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setWarehouse(stgWoPickList.validate("WAREHOUSE", stgWoPickList.getWarehouse(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setOperation(stgWoPickList.validate("OPERATION", stgWoPickList.getOperation(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setFloorStockCode(stgWoPickList.validate("FLOOR_STOCK_CODE", stgWoPickList.getFloorStockCode(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setStockLocation(stgWoPickList.validate("STOCK_LOCATION", stgWoPickList.getStockLocation(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setBatchLotCode(stgWoPickList.validate("BATCH_LOT_CODE", stgWoPickList.getBatchLotCode(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setDateCode(stgWoPickList.validate("DATE_CODE", stgWoPickList.getDateCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setReceiverNumber(stgWoPickList.validate("RECEIVER_NUMBER", stgWoPickList.getReceiverNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setSerialNumber(stgWoPickList.validate("SERIAL_NUMBER", stgWoPickList.getSerialNumber(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setHeatCode(stgWoPickList.validate("HEAT_CODE", stgWoPickList.getHeatCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setLowerWorkOrder(stgWoPickList.validate("LOWER_WORK_ORDER", stgWoPickList.getLowerWorkOrder(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setLlComponentBomConfigId(stgWoPickList.validate("LL_COMPONENT_BOM_CONFIG_ID", stgWoPickList.getLlComponentBomConfigId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setHostMrpType(stgWoPickList.validate("HOST_MRP_TYPE", stgWoPickList.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setHostOrganization(stgWoPickList.validate("HOST_ORGANIZATION", stgWoPickList.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 }

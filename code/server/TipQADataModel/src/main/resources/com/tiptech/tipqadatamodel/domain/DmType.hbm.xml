@@ -401,5 +401,6 @@
     <property name="editDocRevisionWoReverse" type="string">
       <column length="1" name="EDIT_DOC_REVISION_WO_REVERSE" not-null="true"/>
     </property>
+    <one-to-one name="dmTypeExt" cascade="all" />
   </class>
 </hibernate-mapping>

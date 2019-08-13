@@ -1,4 +1,4 @@
-// LINT_TAG 19307E45A436164ED5C218A1E09F7C2EEC504CD7640C3CE8FE904C59792D7DAC
+// LINT_TAG C0900A159D3C3CBD13365C9C9812A123E697B1BF4F61EAA2EFB952A2647CE28C
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -6,6 +6,7 @@ import java.util.Date;
 
 
 public class MaterialExpirSupOverride extends DomainBase{
+    private long materialExpirSupOverridePk;
     private String modLinkFrom;
     private Long modLinkPk;
     private Long modLinkRev;
@@ -21,6 +22,14 @@ public class MaterialExpirSupOverride extends DomainBase{
     private String workOrder;
     private String comments;
 
+    public long getMaterialExpirSupOverridePk() {
+        return materialExpirSupOverridePk;
+    }
+
+    public void setMaterialExpirSupOverridePk(long materialExpirSupOverridePk) {
+        this.materialExpirSupOverridePk = materialExpirSupOverridePk;
+    }
+    
     public void setModLinkFrom(String modLinkFrom) {
         this.modLinkFrom = modLinkFrom;
     }

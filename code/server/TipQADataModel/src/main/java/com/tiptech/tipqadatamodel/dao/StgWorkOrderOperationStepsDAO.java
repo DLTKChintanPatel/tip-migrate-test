@@ -1,4 +1,4 @@
-// LINT_TAG 500EA5A5820BFA54C0F49A28B8C42E137CF14D94DBCC4C4130DFA3648A6F8A4F
+// LINT_TAG 1F191BD4C80610C1C27106545B832040BB58634C961FAAEFBF9733D7DD797E37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.List;
 import java.util.Objects;
@@ -32,6 +33,9 @@ public class StgWorkOrderOperationStepsDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private AgentLog agentLog;
     
     public Boolean saveWorkOrderOperationSteps(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
@@ -39,7 +43,6 @@ public class StgWorkOrderOperationStepsDAO {
         
         Session session = sessionFactory.openSession();
         try {
-            //validateWoPickList(stgWorkOrderRouteHeader, logId, agentInfo);
             if (stgWorkOrderOperationSteps.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -52,15 +55,15 @@ public class StgWorkOrderOperationStepsDAO {
                 }
 
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved work order: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved work order: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWorkOrderOperationSteps.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved work order: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved work order: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }

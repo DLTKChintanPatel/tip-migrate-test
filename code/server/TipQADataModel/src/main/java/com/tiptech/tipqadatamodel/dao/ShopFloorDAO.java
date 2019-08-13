@@ -1,4 +1,4 @@
-// LINT_TAG EF2DDAB58EF8D72529776C4CF93119ECFFBEABE873D6C46C57BDAA628A7705EB
+// LINT_TAG B8071860A0669E967A5C81D2E1482BA86E2A69956BBB4E50E515EF253C562791
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -880,7 +880,7 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, String customer, List<String> criteria, List<String> joins, Map<String, Date> dates ) {
+    public List<SFEWorkOrderDTO> findWorkOrderList ( String bu, String customer, List<String> criteria, List<String> joins, Map<String, Date> dates, int maxRecCnt ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -951,9 +951,7 @@ public class ShopFloorDAO extends BaseDAO {
         
         sb.append( "WHERE G_WORK_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sb.append( " AND ROWNUM <= 1 " );
-        }
+
         if ( StringUtils.isNotEmpty( customer ) ) {
             sb.append( "AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n" );
         }
@@ -969,7 +967,11 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         NativeQuery query = session.createNativeQuery( sb.toString() );
-
+        
+        if(maxRecCnt > 0) {
+            query.setMaxResults(maxRecCnt + 1);
+        }
+        
         query.setParameter( "businessUnit", bu );
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );

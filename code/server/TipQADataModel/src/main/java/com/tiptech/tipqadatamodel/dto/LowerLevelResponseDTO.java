@@ -1,4 +1,4 @@
-// LINT_TAG E025113F0071780DCE85823956967C19DDAEFAD837F044E580E7875D694414F8
+// LINT_TAG D0DEA79248C5D6EF095ADB9D158E45D2990C7473FD9288ABBC7E683DD61B44B9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -94,6 +94,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String phantomNextAssembly;
     private String ecpNumber;
     private Long stepOrder;
+    private Long stepOrderSub;
 
     // from sn_trans_curr
 //    private String operationCode;
@@ -209,7 +210,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.externallyManaged = (String) queryResult[81];
 //        this.operationCode = (String) queryResult[77];
         this.stepOrder = queryResult[82] != null ? ( (BigDecimal) queryResult[82] ).longValue() : null;
-//        this.stepOrderSub = queryResult[79] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
+	    this.stepOrderSub = queryResult[83] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -861,6 +862,14 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setStepOrder ( Long stepOrder ) {
         this.stepOrder = stepOrder;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
 
     public List<String> getSerialNumList () {

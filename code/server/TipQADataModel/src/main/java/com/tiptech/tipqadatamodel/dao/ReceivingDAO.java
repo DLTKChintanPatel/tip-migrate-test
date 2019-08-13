@@ -1,4 +1,4 @@
-// LINT_TAG D45D60063F98366CD4AA4657AEB6AFC5C804F538D3A9D445FD6D1E6DA099BAA2
+// LINT_TAG DD60618F91A9FD7BFD64826CBDAC10F453344ACE9FB636E1A7AC1121A197FB27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -430,7 +430,6 @@ public class ReceivingDAO extends BaseDAO {
     }
 
 
-    @Transactional
     public void saveRiRecord(RiRecord riRecord) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         saveRiRecord(session, riRecord);
@@ -1338,7 +1337,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("      OR ( (RI_RECORD.SUPPLIER IS NULL) AND (RI_MASTER.SUPPLIER = '").append(defVal).append("'))) \n");
         sql.append("    AND (   (RI_MASTER.SITE_CODE = RI_RECORD.SITE_CODE) \n");
         sql.append("      OR ( (RI_RECORD.SITE_CODE IS NULL) AND (RI_MASTER.SITE_CODE = '").append(defVal).append("'))) \n");
-        sql.append("    AND ( RI_MASTER.R_STATUS = 'A' ) \n");
+//        sql.append("    AND ( RI_MASTER.R_STATUS = 'A' ) \n");
         sql.append("    AND ( RI_MASTER.USE_AS_SKIP_LOT = 'T' ) \n");
         sql.append("LEFT JOIN RI_SKIP_LOT_TMPL ON (RI_SKIP_LOT_TMPL.PART_GROUP = RI_RECORD.PART_GROUP) \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");

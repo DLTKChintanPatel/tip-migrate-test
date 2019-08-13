@@ -1,10 +1,11 @@
-// LINT_TAG 92381D02A3F18A35FE6B065036697A4749F91FECB0E4223DCFAFD7ABED440846
+// LINT_TAG 6484C9980D52CE801B4E522305FF3BEEAF88A26A4ED69A11198943981CD1AE8F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GCustomerParts;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
@@ -42,6 +44,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.logging.log4j.LogManager;
@@ -115,6 +118,9 @@ public class SerialService {
     @Autowired
     private MemoService memoService;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+    
     public SerialListResponseDTO serialDispositionValidation ( SerialDispositionRequestDTO req ) throws Exception {
         String busUnit = req.getBusinessUnit();
         if ( StringUtils.isEmpty( busUnit ) ) {
@@ -138,7 +144,11 @@ public class SerialService {
 
         // get Item Master for part to know how to proceed
         GItemMaster master = itemDAO.getItemMaster( partNumber, buList );
-
+        
+        if(isNull(master)) {
+            return response;
+        }
+        
         List<GItemMaster> temp;
         FindPartNumberRequestDTO dto;
         List<String> partList = new ArrayList<>();
@@ -146,7 +156,8 @@ public class SerialService {
             // get list from itemDAO
             dto = new FindPartNumberRequestDTO();
             dto.setSerialNumberUniqueness( "S" );
-            temp = itemDAO.findPartNumberList( buList, dto );
+            GSetup gSetup = gSetupDAO.getGSetup();
+            temp = itemDAO.findPartNumberList( buList, dto, gSetup.getMaxRecordCount() );
             for ( int i = 0; i < temp.size(); i++ ) {
                 partList.add( temp.get( i ).getPartNumber() );
             }

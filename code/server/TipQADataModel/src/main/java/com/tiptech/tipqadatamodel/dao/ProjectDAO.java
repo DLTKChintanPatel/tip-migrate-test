@@ -1,4 +1,4 @@
-// LINT_TAG AEED17483D5BEC5A8D61D34137D529D41B75D98A70A3755644BDD8A6296F360A
+// LINT_TAG 3EC22CBD2D0101C370C4AEFBD3B85D96EA81FA3566D266E530A4F025CB696292
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 
 
@@ -21,35 +22,62 @@ import org.springframework.stereotype.Repository;
 @Repository(value = "ProjectDAO")
 public class ProjectDAO extends BaseDAO {
 
-   public Boolean updateSaveProject(GProject project, Boolean isNewRecord) throws Exception{
-       if(isNewRecord){
-           project.setrStatus("A");     
-        }
-       Boolean response = true;
-       
-        try(Session session = sessionFactory.openSession()) {
-            if (isNewRecord) {
+    public Boolean updateSaveProject(GProject project, Boolean isNewRecord) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                project.setrStatus("A");
                 session.save(project);
-            } else {
+            }
+            else{
                 session.update(project);
             }
+            tx.commit();
+            response = true;
         } catch (Exception e) {
-            response = false;
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
+        }
+        finally{
+            session.close();
         }
         return response;
     }
-   
-    public Boolean updateSaveProjectTask(GProjectTask project, Boolean isNewRecord) throws Exception {
-        if (isNewRecord) {
-            project.setrStatus("A");
-        }
-        Boolean response = true;
-        try (Session session = sessionFactory.openSession()) {
-            session.save(project);
+
+
+    public Boolean updateSaveProjectTask(GProjectTask project, Boolean isNewRecord) throws Exception{
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                project.setrStatus("A");
+                session.save(project);
+            }
+            else{
+                session.update(project);
+            }
+
+            tx.commit();
+            response = true;
         } catch (Exception e) {
-            response = false;
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
+        }
+        finally{
+            session.close();
         }
         return response;
     }

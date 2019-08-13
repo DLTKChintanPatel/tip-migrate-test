@@ -1,4 +1,4 @@
-// LINT_TAG 92495E5D0F0FAC996ABC2EA483F775EDB85055EF126D4D31E802D13D20A3CE9
+// LINT_TAG F8C183813B9C693E580E51A38E55D4DCA7D769D2F43000185C68D61F4BF1ECDD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -281,7 +282,7 @@ public class ItemDAO extends BaseDAO {
         sb.append(" SN_LOWER_LEVEL_EXT.SHELF_LIFE_EXPIRATION, ");
         sb.append(" SN_LOWER_LEVEL_EXT.SHELF_LIFE_WIP_EXPIRATION, ");
         sb.append(" G_ITEM_MASTER.PART_CRITICALITY_CODE, G_ITEM_MASTER.EXTERNALLY_MANAGED, ");
-        sb.append(" SN_LOWER_LEVEL.STEP_ORDER ");
+        sb.append(" SN_LOWER_LEVEL.STEP_ORDER, SN_LOWER_LEVEL.STEP_ORDER_SUB ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK)  ");
@@ -1000,7 +1001,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request) {
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -1082,7 +1083,9 @@ public class ItemDAO extends BaseDAO {
             cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.setMaxResults(1000);
+        if(maxRecordCount > 0) {
+             cr.setMaxResults(((int)maxRecordCount + 1));
+        }
 
         List<GItemMaster> gItemMasters = cr.list();
         return gItemMasters;
@@ -1533,7 +1536,10 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         
         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.MSSQL ) ) {
-            sql.append("SELECT TOP(:maxRecordCount) \n");
+            sql.append("SELECT \n");
+            if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+                sql.append(" TOP(:maxRecordCount) \n");
+            }
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -1552,7 +1558,10 @@ public class ItemDAO extends BaseDAO {
                                 " FROM G_ITEM_MASTER LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT AND G_ITEM_MASTER_EXT.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n"
                     + " WHERE \n");
         } else {
-            sql.append(" SELECT * FROM (SELECT \n"); 
+             if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+                sql.append(" SELECT * FROM ( \n");
+            }
+            sql.append("SELECT \n"); 
             sql.append(" G_ITEM_MASTER.*,"
                     + "G_ITEM_MASTER_EXT.CURE_TYPE,"
                     + "G_ITEM_MASTER_EXT.MINIMUM_WARMUP_DAYS,"
@@ -2119,16 +2128,17 @@ public class ItemDAO extends BaseDAO {
         
         sql.append(" ORDER BY G_ITEM_MASTER.PART_NUMBER \n ");
         
-        if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
-            sql.append( " ) WHERE ROWNUM <= :maxRecordCount ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)
+                && request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+            sql.append(" ) WHERE ROWNUM <= :maxRecordCount ");
         }
-        
-        
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        query.setParameter("maxRecordCount", -1L == request.getMaxRecordCount() ? Long.valueOf(1000) : request.getMaxRecordCount());
+        if (request.getMaxRecordCount() != null && request.getMaxRecordCount() > 0L) {
+            query.setParameter("maxRecordCount", request.getMaxRecordCount());
+        }
 
         if(!isNullorEmpty(request.getRStatus())){
             query.setParameter("RStatus", request.getRStatus());
@@ -2404,8 +2414,7 @@ public class ItemDAO extends BaseDAO {
         response.setItemMasterList(itemMasterList);
         return response;
     }
-    
-    @Transactional
+
     public List<GItemMaster> getItemMasterListFromAllCBUByPn(List<String> businessUnitList, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -2522,9 +2531,9 @@ public class ItemDAO extends BaseDAO {
         }
     }
     
-    @Transactional
+
     public GItemMaster getGItemMaster(String partNumber, String businessUnit) {
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("partNumber", partNumber));
@@ -3086,5 +3095,39 @@ public class ItemDAO extends BaseDAO {
         }
 
         return snBomLower;
+    }
+    
+    @Transactional
+    public Popup75InfoObjDTO getPartNumberInfo(String partNum, List<String> businessUnits, Popup75InfoObjDTO response) {
+        StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT IM.PART_NUMBER,\n" +
+                        "  IM.PART_DESC,\n" +
+                        "  IM.PART_CRITICALITY_CODE,\n" +
+                        "  PC.PART_CRITICALITY_DESC\n" +
+                        " FROM G_ITEM_MASTER IM\n" +
+                        " LEFT JOIN G_PART_CRITICALITY PC\n" +
+                        " ON IM.PART_CRITICALITY_CODE = PC.PART_CRITICALITY_CODE\n" +
+                        " AND IM.BUSINESS_UNIT        = PC.BUSINESS_UNIT\n" +
+                        " WHERE IM.PART_NUMBER        = :partNum \n" +
+                        " AND IM.R_STATUS        = 'A' \n" +
+                        " AND IM.BUSINESS_UNIT          IN ( :businessUnits ) ");
+            
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        //Add parameters in:
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("partNum", partNum);
+        
+        //Execute query and get response:
+        Object[] queryResponseList = (Object[])query.uniqueResult();
+        if(!isNull(queryResponseList)){
+            response.setAssemblyPartNum((String)queryResponseList[0]);
+            response.setAssemblyPartDesc((String)queryResponseList[1]);
+            response.setPartCriticalityCode((String)queryResponseList[2]);
+            response.setPartCriticalityDesc((String)queryResponseList[3]);
+        }
+        return response;
     }
 }
