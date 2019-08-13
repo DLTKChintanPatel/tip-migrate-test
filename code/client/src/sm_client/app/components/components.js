@@ -1,4 +1,4 @@
-// LINT_TAG 10BB8BAB51FA8AD3C9922C9E43F33CF577DCCC7807E2A4ACACBB6FE7D020EB61
+// LINT_TAG 7DDF9E5C089440AD31EC5E81C29AFE3F0F6C58148FB72DDC8061610AF27064D
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -167,6 +167,7 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 import './fracas/fracas';
+import './accessControl/acAdministration/acGeneral/motd/motd';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
@@ -337,6 +338,7 @@ export default angular.module('app.components', [
     ncNotificationTemplate.name,
     chNotificationTemplate.name,
     dmNotificationTemplate.name,
-    caNotificationTemplate.name
+    caNotificationTemplate.name,
+    "app.motd"
 ])
     .controller('ComponentController', ComponentController);

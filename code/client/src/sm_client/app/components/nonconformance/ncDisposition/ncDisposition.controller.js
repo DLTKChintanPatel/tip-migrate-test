@@ -976,7 +976,7 @@ class ncDispositionController extends NonconformanceController {
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
-            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
+            this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
             // if (this.ncType.activateTaskPlanningDis == 'F') {
             //     this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
             // }
@@ -2448,8 +2448,8 @@ class ncDispositionController extends NonconformanceController {
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly () {
-        this.setIsStatusViewOnly( true );
+    setScreenViewOnly (canEditThisStatus) {
+        this.setIsStatusViewOnly( true, canEditThisStatus );
         this.dispositionAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
@@ -2457,8 +2457,10 @@ class ncDispositionController extends NonconformanceController {
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
-    setIsStatusViewOnly ( disabled ) {
-        this.isStatusViewOnly = disabled;
+    setIsStatusViewOnly ( disabled, canEditThisStatus ) {
+        if (!canEditThisStatus) {
+            this.isStatusViewOnly = disabled;
+        }
         this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -2528,6 +2530,7 @@ class ncDispositionController extends NonconformanceController {
                     self.isFirstLoad = true;
                 }
                 self.enableDisableFields();
+
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
                         super.lockNc(this.ncRecord.ncsn);
@@ -2567,8 +2570,8 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
             let canEditThisStatus = this.ncRecord.ncStatus == "WD" || this.canEditWithoutReverse ;
-            if (!userCanEdit || !canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
-                this.setScreenViewOnly();
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold()) ) {
+                this.setScreenViewOnly(canEditThisStatus);
             } else {
                 this.setIsStatusViewOnly(false);
             }

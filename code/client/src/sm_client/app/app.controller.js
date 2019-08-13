@@ -1,4 +1,4 @@
-// LINT_TAG EADAABCDE1F1847F5CB992D4608BA86763447A89D7ED22FD02C3F3C4994F5EE6
+// LINT_TAG A9962198AD4767087903CE952E127120C1AB3237A3F734E98ED607E4E3CE8B6F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3474,9 +3474,9 @@ class AppController extends ComponentController {
                                 },
                                 {
                                     "name":       lang.MOTD,
-                                    "url":        "app.motd.motdlist",
-                                    "isVisible":  this.userCanViewPage('ACfrmMassDocReassign326'),
-                                    "accessType": this.userData.menuAccessMap.ACfrmMassDocReassign326 ? this.userData.menuAccessMap.ACfrmMassDocReassign326.accessType : "N"
+                                    "url":        "app.motd.motdquery",
+                                    "isVisible":  this.userCanViewPage('ACfrmGMotd326'),
+                                    "accessType": this.userData.menuAccessMap.ACfrmGMotd326 ? this.userData.menuAccessMap.ACfrmGMotd326.accessType : "N"
                                 }
                                 ]
                             },

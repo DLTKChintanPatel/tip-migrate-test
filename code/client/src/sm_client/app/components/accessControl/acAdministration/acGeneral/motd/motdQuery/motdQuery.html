@@ -1,34 +1,131 @@
-<div role="tabpanel" class="tab-pane active" id="tab_detail" style="margin-bottom: 100px">
-    <div class=" white-bk" style="padding:20px">
-        <div class="row">
-                <div class="col-md-3 col-sm-4">
-                    <label style="text-align: right">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
-                </div>
-                <div class="col-md-3 col-sm-4">
-                    <input type='text' ng-model="vm.domain.queryFracas" class="form-control"  name="none" autocomplete="off"></input>
-                </div>
-                <div class="pull-right flex-box">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label> {{vm.vari[0].ACTIVE}}</label>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.runQuery()">{{vm.vari[0].QUERY}}</button>
-                </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-4">
-                <label style="text-align: right">{{vm.vari[0].DESCRIPTION}}</label>
-            </div>
-            <div class="col-md-3 col-sm-4">
-                <input type='text' ng-model="vm.domain.queryDesc" class="form-control" autocomplete="off"  name="none"></input>
-            </div>
-        </div>
-        <div class="row">
-            <div class='col-xs-12'>
-                <tipgrid gridcontainer="vm.fracasGridContainer" gridconfig="vm.fracasGridConfig"
-                    results="vm.domain.fracasListGridData" stategenericname="vm.fracasGenericName"
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.fracasGridContainer]" lang="vm.vari[0]"
-                    savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                </tipgrid>
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
+
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].MOTD_TITLE}}</label>
+                <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.domain.queryData.motdTitle"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div style="border: 1px solid #e2e0e1; padding: 10px; margin: 10px 0px !important">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MOTD_EXPIRE_DATE}}">{{vm.vari[0].MOTD_EXPIRE_DATE}}</label>
+                <div class="row" style="margin-top: 10px !important; margin-bottom: 10px !important;">
+                    <div class="col-sm-1">
+                        <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-change="vm.dateChanged('expireDateFrom')">
+                    </div>
+                    <div class="col-sm-1">
+                        <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
+                    </div>
+                    <div class="col-sm-5" style="padding-left: 0 !important;">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-change="vm.dateChanged('expireDateTo')">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].MOTD_READ_EVERY_LOGIN}}</label>
+                <div id="readEveryLogin" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.readEveryLogin"></div>
+            </div>
+        </div>
+    </div>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{ vm.vari[0].MOTD_APPLIES_TO}}</legend>
+
+        <div class="row margin-btn-rows">
+            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-click="vm.checkBoxToggled()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label for="ac">{{vm.vari[0].AC_MODULE}}</label>
+                    <div id="appliesToAc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAc"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="am">{{vm.vari[0].AM_MODULE}}</label>
+                    <div id="appliesToAm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAm"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="ca">{{vm.vari[0].CA_MODULE}}</label>
+                    <div id="appliesToCa" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCa"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="ch">{{vm.vari[0].CH_MODULE}}</label>
+                    <div id="appliesToCh" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCh"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="dm">{{vm.vari[0].DM_MODULE}}</label>
+                    <div id="appliesToDm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDm"></div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label for="gt">{{vm.vari[0].GT_MODULE}}</label>
+                    <div id="appliesToGt" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToGt"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="ip">{{vm.vari[0].IP_MODULE}}</label>
+                    <div id="appliesToIp" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIp"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="nc">{{vm.vari[0].NC_MODULE}}</label>
+                    <div id="appliesToNc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToNc"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="ri">{{vm.vari[0].RI_MODULE}}</label>
+                    <div id="appliesToRi" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRi"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="sn">{{vm.vari[0].SN_MODULE}}</label>
+                    <div id="appliesToSn" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSn"></div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label for="spc">{{vm.vari[0].SPC_MODULE}}</label>
+                    <div id="appliesToSpc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpc"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="sr">{{vm.vari[0].SR_MODULE}}</label>
+                    <div id="appliesToSr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSr"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="tm">{{vm.vari[0].TM_MODULE}}</label>
+                    <div id="appliesToTm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToTm"></div>
+                </div>
+            </div>
+        </div>
+    </fieldset>    
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{ vm.vari[0].MOTD_SETTINGS_FOR_DM_VIEWER}}</legend>
+
+        <div class="row margin-btn-rows">
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label for="ac">{{vm.vari[0].MOTD_DM_VIEWER}}</label>
+                    <div id="appliesToDmv" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDmv"></div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label for="am">{{vm.vari[0].UNRESTRICTED}}</label>
+                    <div id="dmvUnrestricted" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.dmvUnrestricted"></div>
+                </div>
+            </div>
+        </div>
+    </fieldset>    
 </div>

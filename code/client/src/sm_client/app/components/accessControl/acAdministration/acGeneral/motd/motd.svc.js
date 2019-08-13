@@ -1,20 +1,17 @@
-// LINT_TAG D5CCDA0D116C6B32BF13FB5793744AA9E900741B33A9C4A6A34F5DA968AA2C9F
+// LINT_TAG 67313BC8781D7A83C15DB5DE255832D847796BAF1678BA2268B7AF334E74E50D
 'use strict';
-// import $log from 'hlog';
-// import lodash from 'lodash';
 
-
-class motdService {
+class MotdService {
     constructor(dataService) {
         this.dataService = dataService;
     }
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new motdService(dataService);
+        return new MotdService(dataService);
     }
 }
 
-motdService.factory.$inject = ['dataService'];
+MotdService.factory.$inject = [ 'dataService' ];
 
-export default motdService;
+export default MotdService;

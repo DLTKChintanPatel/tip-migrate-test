@@ -634,16 +634,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
     }
 
-    setScreenViewOnly () {
-        this.setIsStatusViewOnly( true );
+    setScreenViewOnly (canEditThisStatus) {
+        this.setIsStatusViewOnly( true, canEditThisStatus );
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
-    setIsStatusViewOnly ( disabled ) {
-        this.isStatusViewOnly = disabled;
+    setIsStatusViewOnly ( disabled, canEditThisStatus ) {
+        if (!canEditThisStatus) {
+            this.isStatusViewOnly = disabled;
+        }
         this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -960,8 +962,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         }
                     }
                     let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
-                    if ( !userCanEdit || !canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
-                        this.setScreenViewOnly();
+                    if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
+                        this.setScreenViewOnly(canEditThisStatus);
                     }
                 }
 

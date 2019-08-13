@@ -848,7 +848,8 @@ class SmAddressController extends SupplierMasterController {
                 this.smRecord.isSmCreating = "F";
                 // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
                 // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
-                this.loadUILayout();
+                // this.loadUILayout();
+                this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             });
     }
 

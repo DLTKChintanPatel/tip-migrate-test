@@ -1,4 +1,4 @@
-// LINT_TAG CDAFEEF46EE2C37B74CC8F873A9379CEAA91EE2345D0C46F0D4ECF3537EA0F0A
+// LINT_TAG 15F687996FC994290EADFFBE4666EFF71F8B71022E5CB541FFC5496EF375D81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7734,6 +7734,10 @@ class DataService {
         return this.doPut("interface/getEmailMsg", params);
     }
 
+    getMotdQueryResult(params) {
+        return this.doPut('/getMotdQueryResult', params);
+    }
+    
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

@@ -1,11 +1,11 @@
-// LINT_TAG 4CC7EF328014262CC95BB41E49DCB042216A40EA50BC2274747FB23F8DF29B21
+// LINT_TAG AF90CC1477EED8A2284B20CC37D6F3448CA31F4A4CC91B106DF0441C0C44732D
 'use strict';
 import $log from 'hlog';
-import CorrectiveActionController from '../correctiveAction.controller';
-import GridController from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import GridController from '../../grid/grid.controller';
+import CorrectiveActionController from '../correctiveAction.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
@@ -307,6 +307,38 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.domain.setIsCaUpdating( true );
     }
 
+    causeCodeModified() {
+        this.dataModified();
+        if ( this.caType.caShowCcDesc == 'T' && this.caLineItem.causeCode != '' ) {
+            this.apeendToCauseCodeDesc();
+        }
+    }
+
+    correctCodeModified() {
+        this.dataModified();
+        if ( this.caType.caShowCaDesc == 'T' && this.caLineItem.caShowCaDesc != '' ) {
+            this.apeendToCorrectiveActionDesc();
+        }
+    }
+
+    apeendToCauseCodeDesc() {
+        for (var i = 0; i < this.caLineItem.causeCodeList.length; i++) {
+            if (this.caLineItem.causeCodeList[i].causeCode == this.caLineItem.causeCode) {
+                this.caLineItem.causeDescription = ( this.caLineItem.causeDescription || '' ) + '\n' + ( this.caLineItem.causeCodeList[i].causeLongDesc || '' );
+            }
+        }
+        this.caLineItem.isCauseTextRevised = 'T';
+    }
+
+    apeendToCorrectiveActionDesc() {
+        for (var i = 0; i < this.caLineItem.correctCodeList.length; i++) {
+            if (this.caLineItem.correctCodeList[i].correctCode == this.caLineItem.correctCode) {
+                this.caLineItem.correctiveActionDescription = ( this.caLineItem.correctiveActionDescription || '' ) + '\n' + ( this.caLineItem.correctCodeList[i].correctLongDesc || '' );
+            }
+        }
+        this.caLineItem.isCaTextRevised = 'T';
+    }
+
     humanFactorChanged () {
         if ( this.caLineItem.humanFactorContribution == "F" ) {
             this.caLineItem.humanFactorCategory = "";
@@ -409,7 +441,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "codePropertyName":        "causeCode",
                 "descriptionPropertyName": "causeLongDesc",
 
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "causeCodeModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -431,7 +463,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "codePropertyName":        "correctCode",
                 "descriptionPropertyName": "correctLongDesc",
 
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEventName":       "correctCodeModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

@@ -1,15 +1,13 @@
-// LINT_TAG BEEEBED844FAA7F31F558CAA327B00A3B46CF995562DAC9A4D91CBF64DC088F7
+// LINT_TAG 9548D206864AA67FB813F0E87C4DC078F73CAAE7968DA5AA152E605A9A0F1AC6
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
-import GridController from '../../grid/grid.controller';
-import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import GridController from '../../../../../grid/grid.controller';
+import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
-//This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
-//Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
 class MotdListController extends MotdController {
-    constructor ( dataService, motdDomain, motdListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( 'motdList', dataService, motdDomain, motdListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
+    constructor (dataService, motdDomain, motdListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super("motdList", motdListService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
 
         this.motdListService = motdListService;
 
@@ -24,27 +22,26 @@ class MotdListController extends MotdController {
     }
 
     clearQuery() {
-        this.domain.queryMotd = "";
-        this.domain.queryDesc = "";
+        this.domain.queryMotdTitle = "";
+        this.domain.queryMotdDateExpire = "";
     }
 
-    runQuery() {
-        let params = {};
-        params.businessUnit = this.userData.businessUnit;
-        params.rStatus = this.domain.active ? 'A' : 'I';
-        params.motdIdentifier = this.domain.queryMotd;
-        params.description = this.domain.queryDesc;
-        let self = this;
-        this.motdListService.getMotdIdentifierList(params).then( data => {
-            $log.info("runQuery results: ", data);
-            if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.domain.motdListGridData = data.gMotdIdentifierList;
-            }
-        });
-    }
+    // runQuery() {
+    //     let params = {};
+    //     params.businessUnit = this.userData.businessUnit;
+    //     params.motdTitle = this.domain.queryMotdTitle;
+    //     params.motdDateExpire = this.domain.queryMotdDateExpire;
+    //     let self = this;
+    //     this.motdListService.getMotdList(params).then( data => {
+    //         $log.info("runQuery results: ", data);
+    //         if (data.message) {
+    //             let warningMessage = self.getVariMessage(data.message);
+    //             self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+    //         } else {
+    //             self.domain.motdListGridData = data.gMotdList;
+    //         }
+    //     });
+    // }
 
     getGridConfig(self) {
         $log.info("getGridConfig");
