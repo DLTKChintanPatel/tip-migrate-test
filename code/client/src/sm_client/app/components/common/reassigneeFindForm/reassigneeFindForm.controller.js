@@ -1,10 +1,12 @@
-// LINT_TAG A5F8876104E663B7A1B1E00F1D584ECD32A482556327C8AAF59045D38671FBDE
+// LINT_TAG 84A753DF728841C86DB336985C42ECC13BF2102ED04B2CDD417D58C66D1FED2D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, initGridStateStoring } from '../../grid/grid.controller';
-import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import Enums from '../../common/enums';
+import { showInfoDrilldown } from '../infoDrilldownForm/infoDrilldownForm.controller';
+import { openCommodityFindForm } from '../commodityFindForm/commodityFindForm.controller';
+import { openModelNumberFindForm } from '../modelNumberFindForm/modelNumberFindForm.controller';
+import Enums from '../enums';
 
 var parentScope = {};
 var fromModuleScreen = "";
@@ -17,9 +19,10 @@ var timeout;
 var thisScope;
 
 class ReassigneeFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService, $timeout) {
+    constructor($stateParams, $state, $q, $scope, $compile, dataService, $timeout, messageDialogBoxService) {
         this.name = 'assigneeFindForm';
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.assigneeListGridContainer = 'assigneeListGridContainer';
         this.assigneeListGridGenericName = 'reassignFindFormGrid';
         this.userData = this.dataService.getUser().getUserData();
@@ -104,8 +107,7 @@ class ReassigneeFindFormController {
         };
         this.dataService.findAssigneeList(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.message;
-                angular.element('#warningMess').modal('show');
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.assigneeListGridData = data.data.assigneeRecordList;
                 if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'loginId' ) {
@@ -355,8 +357,7 @@ class ReassigneeFindFormController {
         };
         this.dataService.getApprGroupsIds(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#reassignWarnMess').modal('show');
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.data.approvalGroupRelOverview && data.data.approvalGroupRelOverview.length > 0) {
                     this.approvalIdsListGridContainer = 'approvalIdsListGridContainer';
@@ -364,8 +365,7 @@ class ReassigneeFindFormController {
                     this.approvalIdsListGridData = data.data.approvalGroupRelOverview;
                     angular.element('#approvalIds').modal('show');
                 } else {
-                    this.warningMessage = this.vari[0].INVALID_APPROVAL_SETUP;
-                    angular.element('#reassignWarnMess').modal('show');
+                    this.messageDialogBoxService.show("INVALID_APPROVAL_SETUP", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
@@ -662,17 +662,19 @@ class ReassigneeFindFormController {
         //check for mixed case, which is instant fail without the need for a server call.
         let msg = this.isSingleCase(this.newWhoResp);
         if (msg) {
-            parentScope.warningMessage = msg;
-            $("#newAssigneeId").css("border-color", "red");
-            this.isNewAssigneeValid = false;
-            this.errorShow = true;
+            // parentScope.warningMessage = msg;
+            // $("#newAssigneeId").css("border-color", "red");
+            // this.isNewAssigneeValid = false;
+            // this.errorShow = true;
+            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
                 if (data.data.message) {
-                    parentScope.warningMessage = data.data.message;
-                    $("#newAssigneeId").css("border-color", "red");
-                    this.isNewAssigneeValid = false;
-                    this.errorShow = true;
+                    // parentScope.warningMessage = data.data.message;
+                    // $("#newAssigneeId").css("border-color", "red");
+                    // this.isNewAssigneeValid = false;
+                    // this.errorShow = true;
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     $("#newAssigneeId").css("border-color", "");
                     this.appGroup = data.data.appGroup;
@@ -701,6 +703,36 @@ class ReassigneeFindFormController {
             };
             showInfoDrilldown(this, caption, params);
         }
+    }
+
+    clickFindCommodity() {
+        angular.element("#commodityQuery").modal("show");
+        openCommodityFindForm(this, false);
+    }
+    
+    commodityFindFormGridClickOK(rows) {
+        angular.element("#commodityQuery").modal("hide");
+        this.assigneeFindForm.commodityCode = rows[0].commRefNum;
+        angular.element('#approvalGroupQueryTab').trigger('click');
+    }
+
+    commodityFindFormClickCancel() {
+        angular.element('#approvalGroupQueryTab').trigger('click');
+    }
+
+    clickFindModel() {
+        angular.element("#modelNumberQuery").modal("show");
+        openModelNumberFindForm(this, false);
+    }
+
+    modelNumberFindFormGridClickOK(row) {
+        angular.element("#modelNumberQuery").modal("hide");
+        this.assigneeFindForm.endUsePartNum = row.modelNumber;
+        angular.element('#approvalGroupQueryTab').trigger('click');
+    }
+
+    modelNumberFindFormGrindClickCancel() {
+        angular.element('#approvalGroupQueryTab').trigger('click');
     }
 }
 

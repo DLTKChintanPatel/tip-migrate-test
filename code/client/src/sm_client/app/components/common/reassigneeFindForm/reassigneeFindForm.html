@@ -187,22 +187,22 @@
                                     <label ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}" class="fixed-length">{{vm.vari[0].COMMODITY_CODE }}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.commodityCode"  name="none" autocomplete="off">                                    
+                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.commodityCode"  name="none" autocomplete="off"><span ng-click="vm.clickFindCommodity()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                                  
                                 </div>
                             </div>
                         </div>
                         <div class="col-sm-12 " ng-if="vm.searchBy == 'endUsePartOrModelNum'"> 
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM }}" class="fixed-length">{{vm.vari[0].END_USE_PART_MODEL_NUM }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUMBER }}" class="fixed-length">{{vm.vari[0].END_USE_PART_MODEL_NUMBER }}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.endUsePartNum"  name="none" autocomplete="off">                                    
+                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.endUsePartNum"  name="none" autocomplete="off"><span ng-click="vm.clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                                    
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.vari[0].TITLE }}" class="fixed-length">{{vm.vari[0].TITLE }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION }}" class="fixed-length">{{vm.vari[0].TITLE_OCCUPATION }}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.title"  name="none" autocomplete="off">                                    
@@ -229,33 +229,6 @@
     </div>
 </div>
 
-<div class="modal" id="reassignWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].VIEW_PERSON_APPR_GRP}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- warning -->
-<div class="modal" id="reassignWarnMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- approval ids model -->
 <div class="modal" id="approvalIds" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -277,3 +250,7 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+
+<tipcommodityfindform lang='vm.vari[0]' pagescope='vm'></tipcommodityfindform>
+
+<tipmodelnumberfindform lang="vm.vari[0]" pagescope="vm"></tipmodelnumberfindform>
