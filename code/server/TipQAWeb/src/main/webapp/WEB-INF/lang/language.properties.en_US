@@ -8208,5 +8208,5 @@ MOTD_CHECK_ALL=Check All
 MOTD_SETTINGS_FOR_DM_VIEWER=MOTD settings for DM viewer
 MOTD_DM_VIEWER=DM viewer
 APPLIES_TO_AC=Applies To AC
-
+MANUGISTICS = JDA
 THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT = The Inventory Status is set for lab work only and you do not have permission to transact 
