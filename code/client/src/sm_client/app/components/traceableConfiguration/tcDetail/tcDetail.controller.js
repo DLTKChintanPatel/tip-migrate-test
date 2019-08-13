@@ -1,4 +1,4 @@
-// LINT_TAG A979CBD0501E5D14F7D7C12F3B28F13848E7664D367B5844A515AF246BECD90D
+// LINT_TAG 77A7FAB4864E59EBD7178C60C8A65497FB44B2EF067C82F7B45DEDAB205D7697
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -817,7 +817,7 @@ class TcDetailController extends TraceableConfigurationController {
                                 options.setValue(e.value);
                             }
                         }).appendTo(container);
-                        container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" style="position: absolute; right: 5; top: 5; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
+                        container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
                     };
                 }
             } );
@@ -2313,7 +2313,8 @@ class TcDetailController extends TraceableConfigurationController {
                     dataGrid.saveEditData().then(() => {
                         this.lowerLevelToSet.llPartNumber = selectedRows[0].partNumber;
                         this.lowerLevelToSet.isModified = true;
-                        dataGrid.editRow(this.lowerLevelToSetRowIndex);
+                        // dataGrid.editRow(this.lowerLevelToSetRowIndex);
+                        dataGrid.repaint();
                     });
                 }
             }
