@@ -1,4 +1,4 @@
-// LINT_TAG DEE9B73B5A1D23783EE2DC78BBE35E7E2EF4C1B635686FC8C2BB790B09A6B3CC
+// LINT_TAG 77A7FAB4864E59EBD7178C60C8A65497FB44B2EF067C82F7B45DEDAB205D7697
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -810,6 +810,15 @@ class TcDetailController extends TraceableConfigurationController {
                         }
                         container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
                     };
+                    col.editCellTemplate = (container, options) => {
+                        $('<div style="position: absolute; left: 0; top: 0; z-index: 1000;"/>').dxTextBox({
+                            "value":          options.value,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value);
+                            }
+                        }).appendTo(container);
+                        container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
+                    };
                 }
             } );
         };
@@ -1114,7 +1123,13 @@ class TcDetailController extends TraceableConfigurationController {
                 self.gridCanEdit = self.userCanEditLower;
             }
             self.domain.snUpperLevel = self.snUpperLevel;
-            self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+            if (!self.tcLowerLevelGridConfig) {
+                self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+            } else {
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
+            }
 
             // wait to apply filter so all is prepped before we do
             self.$timeout( self.filterChange, 1000, true, self );
@@ -2298,7 +2313,8 @@ class TcDetailController extends TraceableConfigurationController {
                     dataGrid.saveEditData().then(() => {
                         this.lowerLevelToSet.llPartNumber = selectedRows[0].partNumber;
                         this.lowerLevelToSet.isModified = true;
-                        dataGrid.editRow(this.lowerLevelToSetRowIndex);
+                        // dataGrid.editRow(this.lowerLevelToSetRowIndex);
+                        dataGrid.repaint();
                     });
                 }
             }
@@ -2789,10 +2805,12 @@ class TcDetailController extends TraceableConfigurationController {
 
     clickAddLower() {
         $log.info("clickAddLower");
-        getGridInstance(this.tcLowerLevelGridContainer).addRow();
-        // this.lowerLevelMemo = "";
-        // this.jumpToPage = true;
-        getGridInstance(this.tcLowerLevelGridContainer).saveEditData();  //23430
+        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
+            getGridInstance(this.tcLowerLevelGridContainer).addRow();
+            // this.lowerLevelMemo = "";
+            // this.jumpToPage = true;
+            getGridInstance(this.tcLowerLevelGridContainer).saveEditData();  //23430
+        });
     }
 
     clickDeleteLower() {

@@ -1,4 +1,4 @@
-// LINT_TAG 5AA63995A284FE73DFF2CA551B3D4DB333CF5EB630B78C93B64BA85C6C408433
+// LINT_TAG 200EFE5E9105258A3C54C2785F483B3C63548A9CD9542A679ACB4EFF090AF723
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2623,7 +2623,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     extendedCommentsOkClick() {
         angular.element('#addCommentsCaIdent').modal('hide');
-        this.dateExtendedComments = this.vari[0].DATE_EXTENDED_CHANGED + this.caRecord.caExtension.toString() + '\r\n' + this.dateExtendedComments;
+        this.dateExtendedComments = this.vari[0].DATE_EXTENDED_CHANGED + this.dateToFrmtDate( this.caRecord.caExtension ) + '\r\n' + this.dateExtendedComments;
     }
 
     drilldownSupervisor() {

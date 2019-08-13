@@ -1,14 +1,14 @@
-// LINT_TAG C38279A79D42B5604B277D98102E74845225D18C1FEF06443B5DF89F9597EF94
+// LINT_TAG 4BB59A00E2506B1DB21CC249E817AEFDA5C391B94772D49BA8983D24BDE2AE09
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
 import LoginIdController from '../loginId.controller';
 import { openSecurityGroupFindForm } from './../../../common/securityGroupFindForm/securityGroupFindForm.controller';
 import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
-import {openCountryCodeFindForm} from './../../../common/countryCodeFindForm/countryCodeFindForm.controller';
-import {openSupplierFindForm} from './../../../common/supplierFindForm/supplierFindForm.controller';
-import {openProjectFindForm} from './../../../common/projectFindForm/projectFindForm.controller';
-import {openCustomerFindForm} from './../../../common/customerFindForm/customerFindForm.controller';
+import { openCountryCodeFindForm } from './../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
+import { openProjectFindForm } from './../../../common/projectFindForm/projectFindForm.controller';
+import { openCustomerFindForm } from './../../../common/customerFindForm/customerFindForm.controller';
 
 class LoginIdQueryController extends LoginIdController {
     constructor(loginIdQueryService, dataService, $state, loginIdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -16,10 +16,10 @@ class LoginIdQueryController extends LoginIdController {
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
-        if(!this.$state.previousState.name.includes("app.accesscontrol.loginid")) {
+        if (!this.$state.previousState.name.includes("app.accesscontrol.loginid")) {
             this.initializeVariables();
         }
-        if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ){
+        if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ) {
             this.domain.isScreenReadOnly = true;
         }
         this.loginIdQueryService = loginIdQueryService;
@@ -44,8 +44,8 @@ class LoginIdQueryController extends LoginIdController {
     initializeVariables() {
         this.domain.clear();
         this.domain.loginIdQuery = {
-            activeRecords: true,
-            accesToBusinessUnit: this.userData.businessUnit
+            "activeRecords":       true,
+            "accesToBusinessUnit": this.userData.businessUnit
         };
     }
 
@@ -57,45 +57,45 @@ class LoginIdQueryController extends LoginIdController {
         let lastLoggedInDateTo = angular.copy(this.domain.loginIdQuery.lastLoggedInDateTo);
         let lastLoggedInDateFrom = angular.copy(this.domain.loginIdQuery.lastLoggedInDateFrom);
 
-        if(lastLoggedInDateFrom && !lastLoggedInDateTo) {
+        if (lastLoggedInDateFrom && !lastLoggedInDateTo) {
             lastLoggedInDateTo = lastLoggedInDateFrom;
-        } else if(!lastLoggedInDateFrom && lastLoggedInDateTo) {
-            lastLoggedInDateFrom = lastLoggedInDateTo
+        } else if (!lastLoggedInDateFrom && lastLoggedInDateTo) {
+            lastLoggedInDateFrom = lastLoggedInDateTo;
         }
 
         lastLoggedInDateTo = lastLoggedInDateTo ? moment(new Date(lastLoggedInDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         let params = {
-            loginid: this.domain.loginIdQuery.loginid,
-            personnelId: this.domain.loginIdQuery.personnelId,
-            loginidAlias: this.domain.loginIdQuery.loginidAlias,
-            firstname: this.domain.loginIdQuery.firstname,
-            lastname: this.domain.loginIdQuery.lastname,
-            inspStampId: this.domain.loginIdQuery.inspStampId,
-            email: this.domain.loginIdQuery.email,
-            dfltBusinessUnit: this.domain.loginIdQuery.dfltBusinessUnit,
-            lastLoggedInDateFrom: lastLoggedInDateFrom,
-            lastLoggedInDateTo: lastLoggedInDateTo,
-            failedLogins: this.domain.loginIdQuery.failedLogins,
-            departmentNumber: this.domain.loginIdQuery.departmentNumber,
-            supervisorId: this.domain.loginIdQuery.supervisorId,
-            securityGroupId: this.domain.loginIdQuery.securityGroupId,
-            countryCodeId: this.domain.loginIdQuery.countryCodeId,
-            accesToBusinessUnit: this.domain.loginIdQuery.accesToBusinessUnit,
-            supplier: this.domain.loginIdQuery.supplier,
-            site: this.domain.loginIdQuery.site,
-            restrictAccessToCustomer: this.domain.loginIdQuery.restrictAccessToCustomer,
-            project: this.domain.loginIdQuery.project,
-            rStatus: this.domain.loginIdQuery.activeRecords == true ? "A" : (this.domain.loginIdQuery.activeRecords == false ? "I" : this.domain.loginIdQuery.activeRecords)
+            "loginid":                  this.domain.loginIdQuery.loginid,
+            "personnelId":              this.domain.loginIdQuery.personnelId,
+            "loginidAlias":             this.domain.loginIdQuery.loginidAlias,
+            "firstname":                this.domain.loginIdQuery.firstname,
+            "lastname":                 this.domain.loginIdQuery.lastname,
+            "inspStampId":              this.domain.loginIdQuery.inspStampId,
+            "email":                    this.domain.loginIdQuery.email,
+            "dfltBusinessUnit":         this.domain.loginIdQuery.dfltBusinessUnit,
+            "lastLoggedInDateFrom":     lastLoggedInDateFrom,
+            "lastLoggedInDateTo":       lastLoggedInDateTo,
+            "failedLogins":             this.domain.loginIdQuery.failedLogins,
+            "departmentNumber":         this.domain.loginIdQuery.departmentNumber,
+            "supervisorId":             this.domain.loginIdQuery.supervisorId,
+            "securityGroupId":          this.domain.loginIdQuery.securityGroupId,
+            "countryCodeId":            this.domain.loginIdQuery.countryCodeId,
+            "accesToBusinessUnit":      this.domain.loginIdQuery.accesToBusinessUnit,
+            "supplier":                 this.domain.loginIdQuery.supplier,
+            "site":                     this.domain.loginIdQuery.site,
+            "restrictAccessToCustomer": this.domain.loginIdQuery.restrictAccessToCustomer,
+            "project":                  this.domain.loginIdQuery.project,
+            "rStatus":                  this.domain.loginIdQuery.activeRecords == true ? "A" : (this.domain.loginIdQuery.activeRecords == false ? "I" : this.domain.loginIdQuery.activeRecords)
         };
 
         let self = this;
         this.loginIdQueryService.getLoginIdQueryResult(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = data.message;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.loginIdList) {
+                if (data.loginIdList) {
                     self.domain.loginIdGridData = data.loginIdList;
                 } else {
                     self.domain.loginIdGridData = [];
@@ -108,12 +108,11 @@ class LoginIdQueryController extends LoginIdController {
                 self.domain.currentRecordIndex = 0;
                 self.$state.go("app.accesscontrol.loginid.loginidlist");
             }
-
-        })
+        });
     }
 
     dateChanged(dateField) {
-        if(this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
+        if (this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
             this.domain.loginIdQuery[dateField] = null;
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -126,7 +125,7 @@ class LoginIdQueryController extends LoginIdController {
     }
 
     securityGroupFindFormGridClickOK(selectedRows) {
-        if(selectedRows != null && selectedRows[0] != null) {
+        if (selectedRows != null && selectedRows[0] != null) {
             this.domain.loginIdQuery.securityGroupId = selectedRows[0].securityGroup;
         }
         angular.element('#securityGroupQuery').modal('hide');
@@ -195,7 +194,6 @@ class LoginIdQueryController extends LoginIdController {
         }
         angular.element('#projectQuery').modal('hide');
     }
-
 }
 
 export default LoginIdQueryController;
