@@ -1,4 +1,4 @@
-// LINT_TAG D2A6C5A231E2710B6DC1FF1B1A7735A87ABC46002D52EA9971BCF62A90619FFD
+// LINT_TAG B3576AFAFFF62C1D94D7C5FE6D26302A76875CD67DA902EDB311FA2FD5997485
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -225,7 +225,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         try {
             Session session = sessionFactory.getCurrentSession();
             StringBuilder sb = new StringBuilder(200);
-            sb.append("INSERT INTO v710_dev.dbo.G_NOTIFICATION_TEMPLATE\n" +
+            sb.append("INSERT INTO G_NOTIFICATION_TEMPLATE\n" +
                 " (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, REVISED_BY, DATE_REVISED, CONTENT)\n" +
                 " VALUES(:description, :businessUnit, :moduleType, :subject, :fromEmail, :revisedBy, :dateRevised, :content)");
 
@@ -251,7 +251,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         try {
             Session session = sessionFactory.getCurrentSession();
             StringBuilder sb = new StringBuilder(200);
-            sb.append("UPDATE v710_dev.dbo.G_NOTIFICATION_TEMPLATE\n" +
+            sb.append("UPDATE G_NOTIFICATION_TEMPLATE\n" +
                     " SET DESCRIPTION= :description, BUSINESS_UNIT= :businessUnit, MODULE_TYPE= :moduleType,"
                     + " SUBJECT= :subject, FROM_EMAIL= :fromEmail, "
                     + " REVISED_BY= :revisedBy, DATE_REVISED= :dateRevised, CONTENT= :content \n" +
@@ -309,7 +309,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         boolean isSuccess = false;
         try {
             StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
+            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
                     + " VALUES ('Default NC Notification Template',"
                     + " :businessUnit ,"
                     + " 'NC',"
@@ -318,6 +318,7 @@ public class NotificationTemplateDAO extends BaseDAO {
                     + " 'NC document &lt;NC Number&gt; Quantity Nonconforming &lt;NC_QTY_NC&gt; at Status &lt;NC Status&gt; in Business Unit &lt;NONCONFORM.BUSINESS_UNIT&gt; was assigned to &lt;NONCONFORM.NC_WHO_RESP&gt; (&lt;NC_WHO_RESP.FIRSTNAME_LASTNAME_EMAIL&gt;) by &lt;NONCONFORM.WHO_MODIFIED&gt; ( &lt;WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL&gt; ) on &lt;NONCONFORM.DATE_MODIFIED&gt; &lt;WITH_COMMENTS&gt;' "
                     + " )");
             Session session = sessionFactory.getCurrentSession();
+            System.out.println("sql.toString()" + sql.toString());
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("businessUnit", businessUnit);
             query.executeUpdate();
@@ -332,7 +333,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         boolean isSuccess = false;
         try {
             StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
+            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n" 
                     + " VALUES ('Default NC Escalation Template',"
                     + " :businessUnit ,"
                     + " 'NC',"
@@ -355,7 +356,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         boolean isSuccess = false;
         try {
             StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
+            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
                     + " VALUES ('Default CH Notification Template',"
                     + " :businessUnit ,"
                     + " 'CH',"
@@ -378,7 +379,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         boolean isSuccess = false;
         try {
             StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
+            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
                     + " VALUES ('Default CH Escalation Template',"
                     + " :businessUnit ,"
                     + " 'CH',"
@@ -401,7 +402,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         boolean isSuccess = false;
         try {
             StringBuilder sql = new StringBuilder();
-            sql.append("INSERT INTO dbo.G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
+            sql.append("INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT)\n"
                     + " VALUES ('Default " + moduleType + " " + notificationType + " Template',"
                     + " :businessUnit ,"
                     + " '" + moduleType + "',"

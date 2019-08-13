@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.Date;
 
 public class CustomElementDTO extends BaseDTO{
@@ -42,7 +43,8 @@ public class CustomElementDTO extends BaseDTO{
     private String appliesToRI;
     private String appliesToSN;
     private String dataCaptureLevel;
-
+    private String carryForwardData;
+    
     public long getElementId() {
         return elementId;
     }
@@ -233,6 +235,14 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setDataCaptureLevel(String dataCaptureLevel) {
         this.dataCaptureLevel = dataCaptureLevel;
+    }
+
+    public String getCarryForwardData() {
+        return StringHelper.isNullorEmpty(carryForwardData)? "F" : carryForwardData;
+    }
+
+    public void setCarryForwardData(String carryForwardData) {
+        this.carryForwardData = carryForwardData;
     }
 
     @Override

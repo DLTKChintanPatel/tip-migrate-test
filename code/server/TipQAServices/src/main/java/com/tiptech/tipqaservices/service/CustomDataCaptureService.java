@@ -1511,7 +1511,11 @@ public class CustomDataCaptureService {
                 ncCustomData.setRevision(1);     
                 ncCustomData.setElementId(elementData.getElementId());
                 ncCustomData.setGUiElementsFk(elementData.getGUiElementsFk());
-                ncCustomData.setScreenName(screenName);
+                if(elementData.isCarryForwardData()) {
+                    ncCustomData.setScreenName("popup");
+                } else {
+                    ncCustomData.setScreenName(screenName);
+                }
                 ncCustomData.setBusinessUnit(businessUnit);
                 ncCustomData.setNcsn(ncSn);
                 ncCustomData.setNcLetter(ncLetter);

@@ -1,4 +1,4 @@
-// LINT_TAG B7D8421446C3E0FCA591EBFD75980B320DD6FBE06BBC43A201630D097568B943
+// LINT_TAG 8B0F5F0C716F4D021D1B9090F9C02E69C016D54C173CF1FBA1D7FDE0F0001CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3404,7 +3404,10 @@ public class CommonCodeMaintService {
            
     public GtProcessResponseDTO gtProcessData(GtProcessRequestDTO req) throws Throwable {
         GtProcessResponseDTO response = new GtProcessResponseDTO();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>(1);
+        businessUnits.add(req.getBusinessUnit());
+        
         if(req.getGtsn() != null){
             GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(req.getBusinessUnit(), req.getGtsn());
             response.setGtCalRecord(gtCalRecord);
@@ -3530,12 +3533,8 @@ public class CommonCodeMaintService {
                 memoRequestDTO.setrStatus( "A" );
                 
                 memoRequestDTO.setMtsn( crit.getInstructionMtsn() );
-                if(("X").equals(crit.getCritType())){
                     crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), false ).getText() );
                 } else {
-                    crit.setInstructionText(memoService.getMemoText( memoRequestDTO, crit.getBusinessUnit(), true ).getText() );
-                }
-            } else {
                 crit.setInstructionText( "" );
             }
             

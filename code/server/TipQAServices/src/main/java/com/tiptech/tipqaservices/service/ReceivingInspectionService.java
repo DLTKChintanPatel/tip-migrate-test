@@ -1,4 +1,4 @@
-// LINT_TAG 95F8FC3C3AB6D737A86CAA0A8EACBBE90B63A8579DB4EC10B0A9C67D926EE14E
+// LINT_TAG 627D9BF5A611FC14662E2749C56E1C17377F79CBBE83C5CB1F9AB8D5BDE7A902
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2842,7 +2842,6 @@ public class ReceivingInspectionService {
         String[] ignoreArray = new String[ignore.size()];
         ignoreArray = ignore.toArray(ignoreArray);
 
-        saveGHostTrans(dto, riRecord);
         copyProperties(dtoRec, riRecord, ignoreArray);
         
         if("T".equals(dtoRec.getIsTextRevised())) {
@@ -4304,7 +4303,12 @@ public class ReceivingInspectionService {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
 
-//        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        RiRecord existRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        
+        if(isNull(existRecord)) {
+            existRecord = new RiRecord();
+        }
+        
         RiRecord riRecord = req.getRiRecord();
 //        if(riRecord.getAttachmentGrp() == 0) {
 //            riRecord.setAttachmentGrp(existRecord.getAttachmentGrp());
@@ -4470,6 +4474,8 @@ public class ReceivingInspectionService {
 
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }
+
+        saveGHostTrans(req.getRiRecord(), req.getTransactList(), existRecord);
 
         return response;
     }
@@ -4726,7 +4732,19 @@ public class ReceivingInspectionService {
         Session session = sessionFactory.getCurrentSession();
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        RiRecord origRiRecord = new RiRecord();
+        copyProperties(riRecord, origRiRecord);
 
+        List<String> buList = new ArrayList<>();
+        buList.add(req.getBusinessUnit());
+        List<RiTransactDTO> riTransactDTOList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
+        List<RiTransact> riTransactList = new ArrayList<>();
+        for(RiTransactDTO riTransactDTO : riTransactDTOList) {
+            RiTransact riTransact = new RiTransact();
+            copyProperties(riTransactDTO, riTransact);
+            riTransactList.add(riTransact);
+        }
+        
         if("S".equals(riRecord.getInspStatus())
                 && !TipUtils.bigDecimalEqual(riRecord.getQtyOpen(), riRecord.getLotQty())) {
             response.setMessage("REVERSE_WAITING_ERR");
@@ -4738,6 +4756,7 @@ public class ReceivingInspectionService {
             riRecord.setInspStatus("S");
             riRecord.setWhoModified(userInfo.getLoginId());
             receivingDAO.saveRiRecord(session, riRecord);
+            saveGHostTrans(riRecord, riTransactList, origRiRecord);
         } else if("S".equals(riRecord.getInspStatus())) {
             logger.debug("Moving from started to waiting.");
             int cnt = 0;
@@ -5223,20 +5242,17 @@ public class ReceivingInspectionService {
         return new BaseDTO();
     }
     
-    private void saveGHostTrans ( RIIdentificationRecordDTO inspectionResponseDTO, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
-        if ( isNull( inspectionResponseDTO ) ) {
-            throw new IllegalArgumentException( objToString( inspectionResponseDTO, InspectionResponseDTO.class ) );
-        }
-        RiRecord riRecord = inspectionResponseDTO.getRiRecord();
+    private void saveGHostTrans ( RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
         List<String> buList = new ArrayList<String>();
         buList.add(riRecord.getBusinessUnit());
         long gHostTransPk = 0;
-        if(isNullorEmpty(bu.getInterfaceType()) || !"F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
+        if(isNullorEmpty(bu.getInterfaceType()) || "F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
                 "W".equals(riRecord.getInspStatus())) {
             return;
         }
-        if(riRecord.getQtyAccepted().equals(oldRecord.getQtyAccepted()) &&
+        if(riRecord.getInspStatus().equals(oldRecord.getInspStatus()) &&
+                riRecord.getQtyAccepted().equals(oldRecord.getQtyAccepted()) &&
                 riRecord.getQtyRejected().equals(oldRecord.getQtyRejected()) &&
                 riRecord.getQtyMrb().equals(oldRecord.getQtyMrb()) &&
                 riRecord.getQtyScrap().equals(oldRecord.getQtyScrap()) &&
@@ -5256,11 +5272,32 @@ public class ReceivingInspectionService {
         gHostTrans.setOpControlInspection( "F" );
         gHostTrans.setOpControlManufacturing( "F" );
         gHostTrans.setOpControlOsp( "F" );
+//        gHostTrans.setOrigLotQty(riRecord.getLotQty());
+        if(!isNull(oldRecord.getQtyAccepted())) {
         gHostTrans.setQtyAccepted(riRecord.getQtyAccepted().subtract(oldRecord.getQtyAccepted()));
+        } else {
+            gHostTrans.setQtyAccepted(riRecord.getQtyAccepted());
+        }
+        if(!isNull(oldRecord.getQtyRejected())) {
         gHostTrans.setQtyRejected(riRecord.getQtyRejected().subtract(oldRecord.getQtyRejected()));
+        } else {
+            gHostTrans.setQtyRejected(riRecord.getQtyRejected());
+        }
+        if(!isNull(oldRecord.getQtyMrb())) {
         gHostTrans.setQtyMrb(riRecord.getQtyMrb().subtract(oldRecord.getQtyMrb()));
+        } else {
+            gHostTrans.setQtyMrb(riRecord.getQtyMrb());
+        }
+        if(!isNull(oldRecord.getQtyScrap())) {
         gHostTrans.setQtyScrap(riRecord.getQtyScrap().subtract(oldRecord.getQtyScrap()));
+        } else {
+            gHostTrans.setQtyScrap(riRecord.getQtyScrap());
+        }
+        if(!isNull(oldRecord.getQtyDestroyed())) {
         gHostTrans.setQtyDestroyed(riRecord.getQtyDestroyed().subtract(oldRecord.getQtyDestroyed()));
+        } else {
+            gHostTrans.setQtyDestroyed(riRecord.getQtyDestroyed());
+        }
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
         gHostTrans.setInspId( riRecord.getRisn() );
         gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
@@ -5307,7 +5344,7 @@ public class ReceivingInspectionService {
                 gHostTrans.setReasonCdScrap(warehouse.getReasonCdScrap());
 //                gHostTrans.setReasonCdDit(warehouse.getReasonCdDit());
                 gHostTrans.setReceiptLine(riRecord.getReceiptLine());
-                if(!"T".equals(bu.getUseCauseCodePaymentDisp()) || inspectionResponseDTO.getTransactList().isEmpty()) {
+                if(!"T".equals(bu.getUseCauseCodePaymentDisp()) || transactList.isEmpty()) {
                     logger.log( Level.DEBUG, "save gHostTrans data" );
                     gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
                 } else {
@@ -5363,7 +5400,7 @@ public class ReceivingInspectionService {
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         
         if(!isNullorEmpty(riRecord.getTraceFromHost()) && !("DELTEK".equals(bu.getInterfaceType()) && "Receipt".equals(bu.getSerialLotAssignmentAt()) && "F".equals(riRecord.getTraceFromHost()))) {
-            for (RiTransactDTO riTransactDTO : inspectionResponseDTO.getTransactList()) {
+            for (RiTransact riTransact : transactList) {
                 GHostTransDisp gHostTransDisp = null;
                 //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
                 //if (gHostTransDisp == null) {
@@ -5372,8 +5409,8 @@ public class ReceivingInspectionService {
                 logger.log(Level.DEBUG, "set gHostTransDisp data");
                 if("ORACLE".equals(bu.getInterfaceType())) {
                     if("T".equals(bu.getOraMaterialLotTransaction())) {
-                        if(!(!isNullorEmpty(riTransactDTO.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
-                                !(!isNullorEmpty(riTransactDTO.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
+                        if(!(!isNullorEmpty(riTransact.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
+                                !(!isNullorEmpty(riTransact.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
                             continue;
                         }
                     } else {
@@ -5382,47 +5419,47 @@ public class ReceivingInspectionService {
                 }
                 if(!"DELTEK".equals(bu.getInterfaceType()) || "Receipt".equals(bu.getSerialLotAssignmentAt()) || ("Accept".equals(bu.getSerialLotAssignmentAt()) && !"F".equals(riRecord.getTraceFromHost()))) {
                     if(riRecord.getTraceFromHost().contains("SERIAL")) {
-                        gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
+                        gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                     }
                     if(riRecord.getTraceFromHost().contains("LOT")) {
-                        gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
+                        gHostTransDisp.setLotCode(riTransact.getLotCode());
                     }
                     if(riRecord.getTraceFromHost().contains("DATE")) {
-                        gHostTransDisp.setDateCode(riTransactDTO.getDateCode());
+                        gHostTransDisp.setDateCode(riTransact.getDateCode());
                     }
                     if(riRecord.getTraceFromHost().contains("HEAT")) {
-                        gHostTransDisp.setHeatCode(riTransactDTO.getHeatCode());
+                        gHostTransDisp.setHeatCode(riTransact.getHeatCode());
                     }
                     if(riRecord.getTraceFromHost().contains("TRACE")) {
-                        gHostTransDisp.setTraceCode(riTransactDTO.getTraceCode());
+                        gHostTransDisp.setTraceCode(riTransact.getTraceCode());
                     }
                 } else {
                     if("T".equals(gItemMaster.getTraceBySerialNumber())) {
-                        gHostTransDisp.setSerialNum(riTransactDTO.getBeginningSn());
+                        gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                     }
                     if("T".equals(gItemMaster.getTraceByLotCode())) {
-                        gHostTransDisp.setLotCode(riTransactDTO.getLotCode());
+                        gHostTransDisp.setLotCode(riTransact.getLotCode());
                     }
                 }
                 gHostTransDisp.setTranstat("R");
                 gHostTransDisp.setModuleCode("RI");
                 gHostTransDisp.setinspId(riRecord.getRisn());
-                gHostTransDisp.setDisposition(riTransactDTO.getAction());
-                gHostTransDisp.setQuantity(riTransactDTO.getQtySn());
+                gHostTransDisp.setDisposition(riTransact.getAction());
+                gHostTransDisp.setQuantity(riTransact.getQtySn());
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
                 gHostTransDisp.setQaOrderNumber(riRecord.getReceiverNum());
                 gHostTransDisp.setHostInspId(riRecord.getHostInspId());
-                gHostTransDisp.setHostSerialLotSubKey(riTransactDTO.getHostSerialLotSubKey());
-                gHostTransDisp.setHostTransQty(riTransactDTO.getHostTransQty());
-                gHostTransDisp.setSystemLot(riTransactDTO.getSystemLot());
-                gHostTransDisp.setArdNumber(riTransactDTO.getArdNumber());
-                gHostTransDisp.setHostOrderNumber(riTransactDTO.getHostOrderNumber());
+                gHostTransDisp.setHostSerialLotSubKey(riTransact.getHostSerialLotSubKey());
+                gHostTransDisp.setHostTransQty(riTransact.getHostTransQty());
+                gHostTransDisp.setSystemLot(riTransact.getSystemLot());
+                gHostTransDisp.setArdNumber(riTransact.getArdNumber());
+                gHostTransDisp.setHostOrderNumber(riTransact.getHostOrderNumber());
                 gHostTransDisp.setInspId(riRecord.getRisn());
-                gHostTransDisp.setShelfLifeExpire(riTransactDTO.getShelfLifeExpire());
+                gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
                     gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
                 } else {
-                    gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransactDTO, riRecord.getBusinessUnit()));
+                    gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
                 }
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
                 gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
@@ -5606,7 +5643,7 @@ public class ReceivingInspectionService {
                         } else {
                             gHostTrans.setPaymentDisp(bu.getCostpointDisposition());
                         }
-                        gHostTrans.setOrigLotQty(partQty);
+//                        gHostTrans.setOrigLotQty(partQty);
                         GHostTrans gHostTransCopy = new GHostTrans();
                         copyProperties(gHostTrans, gHostTransCopy);
                         inspectionDAO.saveGHostTrans(gHostTransCopy);
@@ -5616,27 +5653,27 @@ public class ReceivingInspectionService {
         }
     }
     
-    public String getRiTransactPaymentDisp(RiTransactDTO riTransactDTO, String businessUnit) {
+    public String getRiTransactPaymentDisp(RiTransact riTransact, String businessUnit) {
         List<String> buList = new ArrayList<String>();
         buList.add(businessUnit);
-        List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(riTransactDTO.getRiNcsn(), businessUnit);
+        List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(riTransact.getRiNcsn(), businessUnit);
         List<NclineD> nclinesD = new ArrayList<>();
         for(NclineCls nclineCls : nclinesCls) {
             if(nclineCls.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
-                NcSerialCls ncSerialCls = nonconformanceDAO.getNcSerialCls(riTransactDTO.getRiNcsn(), nclineCls.getNcLetter(), businessUnit, nclineCls.getLineNumber());
+                NcSerialCls ncSerialCls = nonconformanceDAO.getNcSerialCls(riTransact.getRiNcsn(), nclineCls.getNcLetter(), businessUnit, nclineCls.getLineNumber());
                 NcSerialMaster ncSerialMaster = nonconformanceDAO.getNcSerialMaster(ncSerialCls.getNcTransactSn(), businessUnit);
-                if(((isNull(riTransactDTO.getLotCode()) && isNull(ncSerialMaster.getLotCode())) ||
-                        (!isNull(riTransactDTO.getLotCode()) && riTransactDTO.getLotCode().equals(ncSerialMaster.getLotCode()))) &&
-                        ((isNull(riTransactDTO.getDateCode()) && isNull(ncSerialMaster.getDateCode()))) ||
-                        (!isNull(riTransactDTO.getDateCode()) && riTransactDTO.getDateCode().equals(ncSerialMaster.getDateCode())) &&
-                        ((isNull(riTransactDTO.getHeatCode()) && isNull(ncSerialMaster.getHeatCode()))) ||
-                        (!isNull(riTransactDTO.getHeatCode()) && riTransactDTO.getHeatCode().equals(ncSerialMaster.getHeatCode())) &&
-//                        ((isNull(riTransactDTO.getTraceCode()) && isNull(ncSerialMaster.getTraceCode()))) ||
-//                        (!isNull(riTransactDTO.getTraceCode()) && riTransactDTO.getTraceCode().equals(ncSerialMaster.getTraceCode())) &&
-                        ((isNull(riTransactDTO.getBeginningSn()) && isNull(ncSerialMaster.getSn()))) ||
-                        (!isNull(riTransactDTO.getBeginningSn()) && riTransactDTO.getTraceCode().equals(ncSerialMaster.getSn()))) {
-//                if(!isNull(riTransactDTO.getBeginningSn()) && riTransactDTO.getTraceCode().equals(ncSerialMaster.getSn())) {
-                   nclinesD.add(nonconformanceDAO.getNclineD(riTransactDTO.getRiNcsn(), businessUnit, nclineCls.getNcLetter(), nclineCls.getLineNumber()));
+                if(((isNull(riTransact.getLotCode()) && isNull(ncSerialMaster.getLotCode())) ||
+                        (!isNull(riTransact.getLotCode()) && riTransact.getLotCode().equals(ncSerialMaster.getLotCode()))) &&
+                        ((isNull(riTransact.getDateCode()) && isNull(ncSerialMaster.getDateCode()))) ||
+                        (!isNull(riTransact.getDateCode()) && riTransact.getDateCode().equals(ncSerialMaster.getDateCode())) &&
+                        ((isNull(riTransact.getHeatCode()) && isNull(ncSerialMaster.getHeatCode()))) ||
+                        (!isNull(riTransact.getHeatCode()) && riTransact.getHeatCode().equals(ncSerialMaster.getHeatCode())) &&
+//                        ((isNull(riTransact.getTraceCode()) && isNull(ncSerialMaster.getTraceCode()))) ||
+//                        (!isNull(riTransact.getTraceCode()) && riTransact.getTraceCode().equals(ncSerialMaster.getTraceCode())) &&
+                        ((isNull(riTransact.getBeginningSn()) && isNull(ncSerialMaster.getSn()))) ||
+                        (!isNull(riTransact.getBeginningSn()) && riTransact.getTraceCode().equals(ncSerialMaster.getSn()))) {
+//                if(!isNull(riTransact.getBeginningSn()) && riTransact.getTraceCode().equals(ncSerialMaster.getSn())) {
+                   nclinesD.add(nonconformanceDAO.getNclineD(riTransact.getRiNcsn(), businessUnit, nclineCls.getNcLetter(), nclineCls.getLineNumber()));
                 }
             }
         }

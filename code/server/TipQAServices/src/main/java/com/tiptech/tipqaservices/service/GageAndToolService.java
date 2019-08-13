@@ -1677,8 +1677,10 @@ public class GageAndToolService {
         gtTransUse.setToolNum(gtMaster.getToolNum());
         gtTransUse.setGtype(gtMaster.getGtype());
         gtTransUse.setToolNumStatus("O");
-        gtTransUse.setOutToolType(request.getTransferScreenInfo().getNewToolType());
-        gtTransUse.setOutStockRoom(request.getTransferScreenInfo().getNewStockRoom());
+        gtTransUse.setOutToolType(gtMaster.getGtype());
+        gtTransUse.setOutStockRoom(gtMaster.getStockRoom());
+        gtTransUse.setInToolType(request.getTransferScreenInfo().getNewToolType());
+        gtTransUse.setInStockRoom(request.getTransferScreenInfo().getNewStockRoom());
         gtTransUse.setOutEmployee(request.getEmployee());
         gtTransUse.setOutDate(currentDbDate);
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask

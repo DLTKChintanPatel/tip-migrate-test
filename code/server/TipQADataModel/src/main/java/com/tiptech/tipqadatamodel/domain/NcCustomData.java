@@ -47,6 +47,24 @@ public class NcCustomData extends DomainBase {
     private long elementId;
     private String businessUnit;
 
+    public NcCustomData() {
+    }
+
+    public NcCustomData(String textValue, BigDecimal numberValue, String whoModified, Date dateModified, long revision, long ncsn, String ncLetter, Long ncLine, String screenName, long GUiElementsFk, long elementId, String businessUnit) {
+        this.textValue = textValue;
+        this.numberValue = numberValue;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.revision = revision;
+        this.ncsn = ncsn;
+        this.ncLetter = ncLetter;
+        this.ncLine = ncLine;
+        this.screenName = screenName;
+        this.GUiElementsFk = GUiElementsFk;
+        this.elementId = elementId;
+        this.businessUnit = businessUnit;
+    }
+
     public long getNcCustomDataPk() {
         return NcCustomDataPk;
     }

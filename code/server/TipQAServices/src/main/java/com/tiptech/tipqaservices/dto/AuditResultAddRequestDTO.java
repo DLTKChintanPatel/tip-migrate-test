@@ -1,4 +1,4 @@
-// LINT_TAG 5F7B0276C6F065D7B778F99331D0D718E95CDF1072005E7D2576BB7E0E690A06
+// LINT_TAG DC388FA789A4EA2B64DAF6FDE790C962D5B072184B14817D06C84A1245FEA757
 /*
  */
 package com.tiptech.tipqaservices.dto;
@@ -19,7 +19,8 @@ public class AuditResultAddRequestDTO extends RequestDTO {
     private String blankInstructions;
     private long critSn;
     private String critCode;
-    private String critCodeOrder;
+    private Long critCodeOrder;
+    private Long critGroupOrder;
     private long critRev;
     private String critType;
     private String passFailCode;
@@ -84,12 +85,20 @@ public class AuditResultAddRequestDTO extends RequestDTO {
         this.critCode = critCode;
     }
 
-    public String getCritCodeOrder() {
+    public Long getCritCodeOrder() {
         return critCodeOrder;
     }
 
-    public void setCritCodeOrder(String critCodeOrder) {
+    public void setCritCodeOrder(Long critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
+    }
+
+    public Long getCritGroupOrder() {
+        return critGroupOrder;
+    }
+
+    public void setCritGroupOrder(Long critGroupOrder) {
+        this.critGroupOrder = critGroupOrder;
     }
 
     public long getCritRev() {

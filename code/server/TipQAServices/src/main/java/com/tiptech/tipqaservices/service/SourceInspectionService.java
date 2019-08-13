@@ -1,4 +1,4 @@
-// LINT_TAG 673C0B2017FC50CC74714390B65E9D8606AA2C19A575616B43901BC512284693
+// LINT_TAG 9ED267A2F28A21D0AF3F499B43A17753755E321ED7276FC34A5D86886966D244
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -409,7 +409,10 @@ public class SourceInspectionService {
 
     public SiRecordsResponseDTO getSIRecord(SiRecordsRequestDTO request) throws Exception {
         SiRecordsResponseDTO response = new SiRecordsResponseDTO();
-        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(), request.getPoNumber(),
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnits, request.getPoNumber(),
                 request.getPoLine(), request.getReqPoLineNumSi(), request.getReleaseNum());
         
         if(siRecord == null){
@@ -417,8 +420,7 @@ public class SourceInspectionService {
             return response;
         }
         
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-
+        
         if (siRecord != null && siRecord.getPartNumber() != null) {
             GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             response.setSiPartRecord(siItem);

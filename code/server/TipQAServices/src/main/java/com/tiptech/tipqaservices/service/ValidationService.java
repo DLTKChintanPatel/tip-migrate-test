@@ -1242,10 +1242,11 @@ public class ValidationService {
                 resultPair.isSuccessful = false;
             } else {
                 RiPoLineItem aRecord;
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
                 if(session == null) {
-                    aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnit, poNumber, poLine, "T", releaseNum);
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnits, poNumber, poLine, "T", releaseNum);
                 } else {
-                    aRecord = riPoLineItemDAO.getSiRecordsForPO(session, businessUnit, poNumber, poLine, "T", releaseNum);
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(session, businessUnits, poNumber, poLine, "T", releaseNum);
                 }
                 resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
 

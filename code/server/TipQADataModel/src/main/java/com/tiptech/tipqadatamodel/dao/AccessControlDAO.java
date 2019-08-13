@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
+import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
@@ -46,6 +47,7 @@ import java.math.BigDecimal;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
@@ -1774,4 +1776,116 @@ public class AccessControlDAO extends BaseDAO {
         criteriaList.add(new QueryCondition(ConditionType.EQ, "partPlanner", partPlanner));
         return queryList(AcIds.class, criteriaList);
     }
+    public List<GMotd> getMotdQueryResult(
+            String businessUnit,
+            String motdTitle,
+            Date expireDateFrom,
+            Date expireDateTo,
+            String readEveryLogin,
+            String appliesToAc,
+            String appliesToCa,
+            String appliesToGt,
+            String appliesToIp,
+            String appliesToNc,
+            String appliesToRi,
+            String appliesToSn,
+            String appliesToSpc,
+            String appliesToSr,
+            String appliesToAm,
+            String appliesToCh,
+            String appliesToTm,
+            String appliesToDm,
+            String appliesToDmv,
+            String appliesToSpr,
+            String appliesToSfe,
+            String dmvUnrestricted
+            ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        if(!isNullorEmpty(motdTitle)) {
+            cr.add(Restrictions.eq("motdTitle", motdTitle));
+        }
+
+        if(expireDateFrom != null) {
+            cr.add(Restrictions.ge("expireDate", expireDateFrom));
+        }
+        
+        if(expireDateTo != null) {
+            cr.add(Restrictions.le("expireDate", expireDateTo));
+        }
+        
+        if(!isNullorEmpty(appliesToAc)) {
+            cr.add(Restrictions.eq("appliesToAc", appliesToAc));
+        }
+
+        if(!isNullorEmpty(appliesToCa)) {
+            cr.add(Restrictions.eq("appliesToCa", appliesToCa));
+        }
+
+        if(!isNullorEmpty(appliesToGt)) {
+            cr.add(Restrictions.eq("appliesToGt,", appliesToGt));
+        }
+
+        if(!isNullorEmpty(appliesToIp)) {
+            cr.add(Restrictions.eq("appliesToIp", appliesToIp));
+        }
+
+        if(!isNullorEmpty(appliesToNc)) {
+            cr.add(Restrictions.eq("appliesToNc", appliesToNc));
+        }
+
+        if(!isNullorEmpty(appliesToRi)) {
+            cr.add(Restrictions.eq("appliesToRi", appliesToRi));
+        }
+
+        if(!isNullorEmpty(appliesToSn)) {
+            cr.add(Restrictions.eq("appliesToSn", appliesToSn));
+        }
+
+        if(!isNullorEmpty(appliesToSpc)) {
+            cr.add(Restrictions.eq("appliesToSpc", appliesToSpc));
+        }
+
+        if(!isNullorEmpty(appliesToSr)) {
+            cr.add(Restrictions.eq("appliesToSr", appliesToSr));
+        }
+
+        if(!isNullorEmpty(appliesToAm)) {
+            cr.add(Restrictions.eq("appliesToAm", appliesToAm));
+        }
+
+        if(!isNullorEmpty(appliesToCh)) {
+            cr.add(Restrictions.eq("appliesToCh", appliesToCh));
+        }
+
+        if(!isNullorEmpty(appliesToTm)) {
+            cr.add(Restrictions.eq("appliesToTm", appliesToTm));
+        }
+
+        if(!isNullorEmpty(appliesToDm)) {
+            cr.add(Restrictions.eq("appliesToDm", appliesToDm));
+        }
+
+        if(!isNullorEmpty(appliesToDmv)) {
+            cr.add(Restrictions.eq("appliesToDmv", appliesToDmv));
+        }
+
+        if(!isNullorEmpty(appliesToSpr)) {
+            cr.add(Restrictions.eq("appliesToSpr", appliesToSpr));
+        }
+
+        if(!isNullorEmpty(appliesToSfe)) {
+            cr.add(Restrictions.eq("appliesToSfe", appliesToSfe));
+        }
+
+        if(!isNullorEmpty(dmvUnrestricted)) {
+            cr.add(Restrictions.eq("dmvUnrestricted", dmvUnrestricted));
+        }
+
+        List<GMotd> response = cr.list();
+        return response;
+   }
+    
 }

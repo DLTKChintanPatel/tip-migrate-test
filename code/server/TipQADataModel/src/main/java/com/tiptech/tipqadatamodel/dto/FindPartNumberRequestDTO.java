@@ -1,4 +1,4 @@
-// LINT_TAG 86ABB5A6DE058F069EDF867F4A7BC3C423F8ED0FB946917470AF59817C003082
+// LINT_TAG 9A4810FE4F01B08B222F3D13436D421095199AE540E564230799EB1116EC93AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,6 @@ public class FindPartNumberRequestDTO {
     private String itemType;
     private String partFamily;
     private String serialNumberUniqueness;
-    
     public FindPartNumberRequestDTO() {}
 
     public String getBusinessUnit() {

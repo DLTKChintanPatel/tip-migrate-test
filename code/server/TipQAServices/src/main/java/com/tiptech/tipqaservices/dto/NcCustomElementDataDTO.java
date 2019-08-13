@@ -34,6 +34,7 @@ public class NcCustomElementDataDTO {
     private Date endTime;
     private Long elapsedTime;
     private long elementId;
+    private boolean carryForwardData;
     private long GUiElementsFk;
 
     public String getTextValue() {
@@ -130,6 +131,14 @@ public class NcCustomElementDataDTO {
 
     public void setIsMemoTextChanged(boolean isMemoTextChanged) {
         this.isMemoTextChanged = isMemoTextChanged;
+    }
+
+    public boolean isCarryForwardData() {
+        return carryForwardData;
+    }
+
+    public void setCarryForwardData(boolean carryForwardData) {
+        this.carryForwardData = carryForwardData;
     }
 
 }

@@ -33,9 +33,9 @@ public class RiPoLineItemDAO {
     private SessionFactory sessionFactory;
 
     @Transactional
-    public RiPoLineItem getSiRecordsForPO(String businessUnit, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
+    public RiPoLineItem getSiRecordsForPO(List<String> businessUnitList, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
         Session session = sessionFactory.getCurrentSession();
-        return getSiRecordsForPO(session, businessUnit, poNumber, poLine, PoLineNumSi, releaseNum);
+        return getSiRecordsForPO(session, businessUnitList, poNumber, poLine, PoLineNumSi, releaseNum);
     }
     
     @Transactional
@@ -63,9 +63,11 @@ public class RiPoLineItemDAO {
         return siRecords;
     }
 
-    public RiPoLineItem getSiRecordsForPO(Session session, String businessUnit, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
+    public RiPoLineItem getSiRecordsForPO(Session session, List<String> businessUnits, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
         Criteria cr = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        //cr.add(Restrictions.eq("businessUnit", businessUnit));
+        
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("releaseNum", releaseNum));
         if("T".equals(PoLineNumSi)) {
