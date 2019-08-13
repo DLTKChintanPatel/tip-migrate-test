@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -444,6 +445,7 @@ public class BusinessUnitService {
         TmPwadmin tmPwadmin =  new TmPwadmin();
         AmPwadmin amPwadmin =  new AmPwadmin();
         DmPwadmin dmPwadmin =  new DmPwadmin();
+        TcmPwadmin tcmPwadmin = new TcmPwadmin();
         securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, "SUPERUSER", businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
         GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");

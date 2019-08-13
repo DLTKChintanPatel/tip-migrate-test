@@ -1,4 +1,4 @@
-// LINT_TAG 1A08B8280E15A98D7E2820F387A0474C5ECC967EA582DB4F70218E3F9B2DEE1D
+// LINT_TAG 73B2C25EF150C53430D4CE2B7FC0845BC4E431FDDE996EF5C88BB6621D1F6397
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -95,6 +95,8 @@ import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
@@ -1068,4 +1070,35 @@ public class AccessControlService {
             }
         }
     }
+
+    public MotdQueryResponseDTO getMotdQueryResult(MotdQueryRequestDTO request) {
+        MotdQueryResponseDTO response = new MotdQueryResponseDTO();
+        String businessUnit = userInfo.getBusinessUnit();
+        response.setMotdList(accessControlDAO.getMotdQueryResult(
+                businessUnit,
+                request.getMotdTitle(),
+                request.getExpireDateFrom(),
+                request.getExpireDateTo(),
+                request.getReadEveryLogin(),
+                request.getAppliesToAc(),
+                request.getAppliesToCa(),
+                request.getAppliesToGt(),
+                request.getAppliesToIp(),
+                request.getAppliesToNc(),
+                request.getAppliesToRi(),
+                request.getAppliesToSn(),
+                request.getAppliesToSpc(),
+                request.getAppliesToSr(),
+                request.getAppliesToAm(),
+                request.getAppliesToCh(),
+                request.getAppliesToTm(),
+                request.getAppliesToDm(),
+                request.getAppliesToDmv(),
+                request.getAppliesToSpr(),
+                request.getAppliesToSfe(),
+                request.getDmvUnrestricted()
+                ));
+        return response;
+    }
+    
 }

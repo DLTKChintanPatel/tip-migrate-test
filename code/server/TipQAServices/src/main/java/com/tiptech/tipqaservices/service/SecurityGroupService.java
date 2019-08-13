@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SpcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SprType;
 import com.tiptech.tipqadatamodel.domain.SrPwadmin;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.SecGrpToAmTypeRelDTO;
@@ -200,7 +201,7 @@ public class SecurityGroupService {
     
     public void setDeafultPwadmins(CaPwadmin caPwadmin, AcPwadmin acPwadmin, ChPwadmin chPwadmin, IpPwadmin ipPwadmin, 
             NcPwadmin ncPwadmin, RiPwadmin riPwadmin, SnPwadmin snPwadmin, SpcPwadmin spcPwadmin, SfePwadmin sfePwadmin, 
-            SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin, String securityGroup, String businessUnit) {
+            SrPwadmin srPwadmin, TmPwadmin tmPwadmin, AmPwadmin amPwadmin, DmPwadmin dmPwadmin ,String securityGroup, String businessUnit) {
         acPwadmin.update(0, securityGroup, businessUnit, 1, "F", "F", "F", "F", "F", "F");
         chPwadmin.update(0, securityGroup, businessUnit, "T", "T", "T", "T", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "F", "F", "F", "F");
         ipPwadmin.update(0, securityGroup, "F", "T", "T", "T", "T", businessUnit, "F", "F", "F", "F", "F", "F", "T", "F", "T", "F", "F", "T", "F", "F", "F", "F");
@@ -214,7 +215,7 @@ public class SecurityGroupService {
         amPwadmin.update(0, securityGroup, "F", "T", businessUnit, "F", "F", "F", "F", "F", "T", "F", "F", "T", "T", "F", "F", "F", "F", "F");
         dmPwadmin.update(0, securityGroup, "T", businessUnit, "T", "T", "T", "T", "T", "T", "T", "T", "T", "F", "F", "F", "F", "F", "T", "T", "T");
         caPwadmin.update(0, securityGroup, "T", "T", "T", "T", "T", "T", "T", businessUnit, "T", "F", "T", "T", "F", "F", "T", "F", "T", "T", "F", "F", "T", "T", "T", "T", "F", "F", "F", "T", "F", "F", "F", "T", "F", "T", "T", "T");
-
+//        tcmPwadmin.update(securityGroup, businessUnit, 3, 0, "F", "T", "T", "T");
     }
     
     private void createPwadminRecords(String securityGroup, String businessUnit) throws Exception {
