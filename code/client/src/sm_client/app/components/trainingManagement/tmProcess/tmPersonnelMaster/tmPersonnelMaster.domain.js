@@ -1,4 +1,4 @@
-// LINT_TAG 23653CC039EFC27B3A9D81C728017138D9606E7DDB7BF363E761DE62A66E3B8E
+// LINT_TAG 37F04F1ADECBFE353B17BC22925196B8F79182B916218E30D3BD2349C66F8DD9
 'use strict';
 import $log from 'hlog';
 
@@ -15,23 +15,23 @@ class tmPersonnelMasterDomain {
         this.originalGridData = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
     }
-    
+
     setCurrentModified () {
         $log.info( "setCurrentModified" );
         this.currentModified = true;
