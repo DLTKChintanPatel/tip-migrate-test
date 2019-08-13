@@ -1,4 +1,4 @@
-// LINT_TAG DD2CBAE7FDCC642D744A9DCFCD641BC011119F65CF10669913DD9E21822C1B3B
+// LINT_TAG 3436EB062A7D8EB6CE6C34082E098DC000BC6A1F0AA5E6BB6EC08907161C7E65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1370,7 +1370,7 @@ public class CorrectiveActionController {
     
     @RequestMapping(value = "/linkedDocument/getCaLinkedDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
-    CaLinkedDocumentListResponseDTO reverseCa(@RequestBody CaLinkedDocumentListRequestDTO req) {
+    CaLinkedDocumentListResponseDTO getCaLinkedDocumentList(@RequestBody CaLinkedDocumentListRequestDTO req) {
         CaLinkedDocumentListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {

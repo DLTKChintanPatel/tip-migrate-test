@@ -1,4 +1,4 @@
-// LINT_TAG BD8650B92DAB7390ED509F8B1D264B00D5DABFC65A51AF14FF864AA619ECED9F
+// LINT_TAG 2DED5B24A7FC31795908FE6D4E2903E92B33D4D0E352F5525C65B23B0181FF5D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3095,7 +3095,9 @@ public class CorrectiveActionService extends BaseDAO {
             fetched.setProcessDateDis(null);
             fetched.setProcessDateCca(null);
         }
-
+        CaTypeHist caType = caTypeDAO.getCaTypeHist(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
+        //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
+        setCaEscalationInfo(caType, fetched);
         correctiveActionDAO.updateCaRecord(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         //doMrbUploadHold(fetched);
@@ -3105,10 +3107,6 @@ public class CorrectiveActionService extends BaseDAO {
                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
         //Update the subscriber of CAs
         createEmail(userInfo.getLoginId(), userInfo.getLoginId(), fetched, businessUnit, previousStatus, "REVERSE");
-        CaTypeHist caType = caTypeDAO.getCaTypeHist(fetched.getCaType(), fetched.getTypeRev(), businessUnitList);
-        //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
-        setCaEscalationInfo(caType, fetched);
-
         return response;
     }
 
