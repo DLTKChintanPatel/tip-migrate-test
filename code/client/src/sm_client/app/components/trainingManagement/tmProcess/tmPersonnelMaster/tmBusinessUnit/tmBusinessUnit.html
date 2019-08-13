@@ -51,7 +51,7 @@
                 <div class="row">
                     <div class="col-md-5 col-sm-10">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR_PERSONNEL_ID }}">{{vm.vari[0].SUPERVISOR_PERSONNEL_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.personnelId" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supervisor" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited)" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row">
