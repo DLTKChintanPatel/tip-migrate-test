@@ -1,4 +1,4 @@
-// LINT_TAG 6A57D79BFCBEF99A91ED51560D6446F33D5C572338BBC5E6874BB1EFFCDE6FD
+// LINT_TAG 9611CD8FF0C9683440B388F4F0BD1D00B9DF8FF43479B927C952D82221159442
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -103,7 +103,7 @@ class BusinessUnitSetupDomain {
             "oraVendorSupplierOnly":       'F',
             "oraPurchaseSupplierOnly":     'F',
             "oraDeleteSupplier":           'F',
-            "attachmentScan":              'T',
+            "attachmentScan":              'F',
             "proprietaryAttachments":      'F',
             "autoProcessRiCertClose":      'F',
             "autoProcessRiSkipClose":      'F',
