@@ -226,7 +226,7 @@
                     </div>
                     <div class="col-md-5">
                         <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.geMrpVersions()" ng-model="vm.queryData.mrpType">
-                            <option ng-repeat="select in vm.mrpTypes" value="{{select}}">{{select}}</option>
+                            <option ng-repeat="select in vm.mrpTypes" value="{{select}}">{{vm.getVariMessage(select) ? vm.getVariMessage(select) : select}}</option>
                         </select>
                     </div>
                     <div class="col-md-3">

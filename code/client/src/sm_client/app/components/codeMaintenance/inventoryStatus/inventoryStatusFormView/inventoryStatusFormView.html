@@ -57,9 +57,14 @@
                         </label>
                     </div>
                     <div class="col-md-10">
-                            <label class="checkbox-inline">
-                                <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].IN_ACTIVE }}
-                            </label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.inActive" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].IN_ACTIVE }}
+                        </label>
+                    </div>
+                    <div class="col-md-10">
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.alwTransAllocLabWorkOnly" ng-disabled="vm.disabledState.inventoryStatusDesc"/> {{ vm.vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY }}
+                        </label>
                     </div>
                 </div>
             </div>
