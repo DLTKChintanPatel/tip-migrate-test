@@ -1,4 +1,4 @@
-// LINT_TAG 7A9369AAB1B7EB73DF5C4C3A0B6DBE9C870A6FC3E9AADA5746149BCA4321125F
+// LINT_TAG 6E5DA160C4192A4AFE4BCB777A1E54F3FE89B5305C776138EF8E023E801DD7AA
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -189,6 +189,8 @@ class AuditResultController extends AuditProcessController {
 
         $scope.$on('AM_RECORD_CHANGED', function(event, arg) {
             self.params = self.domain.getAuditIdentificationParams();
+            delete self.selRowKey;
+            delete self.selRowData;
             self.loadCriteria(self.params);
         });
 
@@ -292,8 +294,16 @@ class AuditResultController extends AuditProcessController {
         let superOnContentReady = this.gridConfig.onContentReady;
         this.gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);
+            //superOnContentReady(e);
+            superOnContentReady(e, true);
             this.gridInstance = e.component;
+            if ((!this.selRowKey || (this.selRowKey && !this.selRowData.amResult))  && this.auditCriteriaGridData && this.auditCriteriaGridData.length > 0) {
+                //e.component.selectRowsByIndexes( 0 );
+                this.gridInstance.selectRowsByIndexes(0);
+                // self1.changeRow(e.component.getSelectedRowsData( 0 )[0], e.component);
+            } else {
+                e.component.selectRowsByIndexes(e.component.getRowIndexByKey(this.selRowKey));
+            }
             /* var selectedRowKeys = e.component.getSelectedRowKeys();
              if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
                      e.component.selectRowsByIndexes(0);
@@ -310,7 +320,7 @@ class AuditResultController extends AuditProcessController {
             let cont = true;
             let dataGrid = e.component;
             if (this.selRowData && this.selRowData.amResult && this.selRowKey) {
-                if (e.selectedRowsData[0].amResult.amResultPk != this.selRowData.amResult.amResultPk) {
+                if (e.selectedRowsData.length > 0 && e.selectedRowsData[0] && e.selectedRowsData[0].amResult.amResultPk != this.selRowData.amResult.amResultPk) {
                     let deferred = gridSaveEditData(this.gridContainer);
                     deferred.done(function (result) {
                         cont = self1.saveCriteriaRow(self1.selRowData.amResult, self1.selRowData.amResult, self1.selRowKey);
@@ -365,7 +375,7 @@ class AuditResultController extends AuditProcessController {
             } else {
                 //If we don't cancel this editing and if we click on any boolean cell, then onCellClick won't called.
                 //Hence selected row data would be different then actual selected data in grid
-                if (e.column.dataField == 'amResult.caRequired') {
+                if (e.column && e.column.dataField == 'amResult.caRequired') {
                     e.cancel = true;
                 }
             }
@@ -997,6 +1007,10 @@ class AuditResultController extends AuditProcessController {
                         this.getDefaultContacts();
                     }
                     this.checkForCaRequired();
+                    if (this.auditCriteriaGridData && this.auditCriteriaGridData.length > 0 && this.gridInstance) {
+                        this.changeRow( this.auditCriteriaGridData[0], this.gridInstance);
+                        this.gridInstance.selectRowsByIndexes(0);
+                    }
                 });
         }
     }
@@ -2327,7 +2341,7 @@ class AuditResultController extends AuditProcessController {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (data.success) {
                             let dataGrid = getGridInstance(this.gridContainer);
-                            
+
                             if (this.selRowData) {
                                 let index = dataGrid.getRowIndexByKey(this.selRowData);
                                 if (index > -1) {
