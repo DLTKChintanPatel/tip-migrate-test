@@ -4200,6 +4200,7 @@ class AppController extends ComponentController {
                                         "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
                                         "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
                                     },
+                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmWorkOrder953'), //TODO: need to update
                                         "name":       lang.WORK_ORDER,
                                         "url":        "app.masterdata.mdworkorder.woquery",
