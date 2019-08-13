@@ -48,5 +48,8 @@
         <property name="active" type="string">
             <column name="R_STATUS" length="1" not-null="true"/>
         </property>
+        <property name="alwTransAllocLabWorkOnly" type="string">
+            <column name="ALW_TRANS_ALLOC_LAB_WORK_ONLY" length="1" not-null="true"/>
+        </property>
     </class>
 </hibernate-mapping>

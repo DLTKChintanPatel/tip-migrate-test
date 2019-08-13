@@ -50,6 +50,8 @@ public class TCMInventoryStatusDTO {
     @JsonProperty(value = "rStatus")
     @NotBlank(message = "rStatus is required")
     private String active;
+    
+    private String alwTransAllocLabWorkOnly;
 
     public TCMInventoryStatusDTO(TCMInventoryStatus e) {
         setId(e.getPk());
@@ -65,5 +67,6 @@ public class TCMInventoryStatusDTO {
         setDefaultForNew(e.getDefaultForNew());
         setInActive(e.getInActive());
         setActive(e.getActive());
+        setAlwTransAllocLabWorkOnly(e.getAlwTransAllocLabWorkOnly());
     }
 }

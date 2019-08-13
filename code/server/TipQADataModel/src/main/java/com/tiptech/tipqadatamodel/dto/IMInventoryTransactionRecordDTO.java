@@ -156,5 +156,5 @@ public class IMInventoryTransactionRecordDTO {
     public void setShelfLifeWarningDays(Long shelfLifeWarningDays) {
         this.shelfLifeWarningDays = shelfLifeWarningDays;
     }
-
+    
 }

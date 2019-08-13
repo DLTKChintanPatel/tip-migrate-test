@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 //import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TcmLabel;
@@ -48,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
+import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
@@ -76,6 +78,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
@@ -123,6 +126,9 @@ public class TCMInventoryMasterService {
 
     @Autowired
     private ReportService reportService;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
 
     public TCMInventoryListResponseDTO queryTcmInventoryList(QueryRequestDTO req) throws Throwable {
         TCMInventoryListResponseDTO response = new TCMInventoryListResponseDTO();
@@ -220,10 +226,11 @@ public class TCMInventoryMasterService {
         businessUnitList.add(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
+        TcmPwadmin tcmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TcmPwadmin.class);
         
         if(workOrder != null && inventory != null) {
             TCMInventoryStatus tCMInventoryStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), businessUnitList);
-            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT")) {
+            if(tCMInventoryStatus != null && tCMInventoryStatus.getStatus().equals("OUT") && hasPermissionForLabWorkOnly(tCMInventoryStatus.getAlwTransAllocLabWorkOnly(), tcmPwadmin.getAllowTransAllocLabWork())) {
                 MaterialAllocationDTO materialAllocation = new MaterialAllocationDTO();
                 materialAllocation.setWorkOrder(workOrder.getWorkOrder());
                 materialAllocation.setPartNumber(workOrder.getPartNumber());
@@ -236,13 +243,28 @@ public class TCMInventoryMasterService {
                 materialAllocation.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
                 response.setMaterialAllocation(materialAllocation);
             } else {
-                throw new Exception("PLEASE_ENTER_OUT_STATUS_INVENTORY");
+                if(!isNull(tCMInventoryStatus)){
+                    if(!tCMInventoryStatus.getStatus().equals("OUT")){
+                        throw new Exception("PLEASE_ENTER_OUT_STATUS_INVENTORY");
+                    }
+                    else if("T".equals(tCMInventoryStatus.getAlwTransAllocLabWorkOnly()) && "F".equals(tcmPwadmin.getAllowTransAllocLabWork())){
+                        throw new Exception("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
+                    }
+                }
             }
         } else {
             throw new Exception("PLEASE_ENTER_VALID_WORK_ORDER_AND_INVENTORY");
         }
         
         return response;
+    }
+    
+    public boolean hasPermissionForLabWorkOnly(String forLabWorkOnlyFromStatus, String forLabWorkFromPwadmin){
+        boolean hasAccess = true;
+        if("T".equals(forLabWorkOnlyFromStatus) && "F".equals(forLabWorkFromPwadmin)){
+            hasAccess = false;
+        }
+        return hasAccess;
     }
     
     public GetMaterialAllocationListResponseDTO getMaterialAllocationList(GetMaterialAllocationListRequestDTO request) throws SQLException {

@@ -11,7 +11,7 @@ public class TcmPwadmin extends DomainBase {
     private String allowInventoryRequalification;
     private String allowPreReleaseCheckOut;
     private String allowInventoryItemSplit;
-//    private String allowTransAllocLabWork;
+    private String allowTransAllocLabWork;
 
     public TcmPwadmin() {
     }
@@ -95,13 +95,13 @@ public class TcmPwadmin extends DomainBase {
         this.allowInventoryItemSplit = allowInventoryItemSplit;
     }
 
-//    public String getAllowTransAllocLabWork() {
-//        return allowTransAllocLabWork;
-//    }
-//
-//    public void setAllowTransAllocLabWork(String allowTransAllocLabWork) {
-//        this.allowTransAllocLabWork = allowTransAllocLabWork;
-//    }
+    public String getAllowTransAllocLabWork() {
+        return allowTransAllocLabWork;
+    }
+
+    public void setAllowTransAllocLabWork(String allowTransAllocLabWork) {
+        this.allowTransAllocLabWork = allowTransAllocLabWork;
+    }
     
     
 
