@@ -8198,3 +8198,5 @@ COMM_CRIT_NOT_FOUND=Common criteria not found.
 FAILED_TO_DELETE=Failed to delete the record.
 CANNOT_DELETE=Cannot delete this record.
 AQL_RELATION=AQL Relation
+ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK = Allow Transaction / Allocation for Lab Work 
+ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY = Allow Transaction / Allocation for Lab Work Only
