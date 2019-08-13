@@ -8803,6 +8803,7 @@ ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE = One or more Cust
 OPERATION_CODE_COLLECTION = Operation Code Collection
 OPERATION_CODE_EVALUATED = Operation Code Evaluated
 PLEASE_ENTER_AN_OPERATION_CODE_COLLECTION_VALUE_BEFORE_CONTINUING = Please enter an Operation Code Collection value before continuing
-PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING = Please enter an Step Order value before continuing
-PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING = Please enter an Sub-Step Order value before continuing
+PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING = Please enter a Step Order value before continuing
+PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING = Please enter a Sub-Step Order value before continuing
 MANUFACTURING_PLAN_REQUIRED_FIELD = Manufacturing Plan Required
+ 
