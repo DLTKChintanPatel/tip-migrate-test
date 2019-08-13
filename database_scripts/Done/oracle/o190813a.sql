@@ -9,8 +9,8 @@
  New Fields: N/A
 */
 
---Add CA Status at position 2 in the list
 insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) values ('CA', 81, 2, null, null, null);
 
---Reorder the remaining item in the list after the position 2
 UPDATE Q_TYPE_QUICKFIELD SET Q_ORDER = Q_ORDER + 1 where Q_TYPE = 'CA' and Q_FIELD_ID not in (53, 81);
+
+Insert Into SQL_UPDATE values ('o190813a', '7.10.10', SYSDATE, SYSDATE);

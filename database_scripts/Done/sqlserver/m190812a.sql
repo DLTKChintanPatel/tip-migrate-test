@@ -6,13 +6,8 @@
    versions: 7.10
       issue: 37166
        desc: Add new column in TCM_PWADMIN table.
-
-
-       
 */
 
---ORACLE
-ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK VARCHAR2(1 CHAR) DEFAULT 'F' NOT NULL;
+ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK nvarchar(1) NOT NULL DEFAULT 'F';
 
-
-
+Insert Into SQL_UPDATE values ('m190812a', '7.10.10', GETDATE(), GETDATE());

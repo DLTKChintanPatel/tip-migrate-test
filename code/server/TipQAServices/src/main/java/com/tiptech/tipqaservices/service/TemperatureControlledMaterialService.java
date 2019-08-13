@@ -59,6 +59,9 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private TCMInventoryMasterService tcmInventoryMasterService;
 
     @Autowired
     private UserInfo userInfo;
@@ -135,6 +138,12 @@ public class TemperatureControlledMaterialService {
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    response.setTakeConfirmation(false);
+                    break;
+                }
+                if(!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())){
+                    success = false;
+                    response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
                     response.setTakeConfirmation(false);
                     break;
                 }
@@ -275,6 +284,12 @@ public class TemperatureControlledMaterialService {
                 if (invStatus == null) {
                     success = false;
                     response.setMessage("THE_INVENTORY_ITEMS_INVENTORY_STATUS_IS_INVALID");
+                    response.setTakeConfirmation(false);
+                    break;
+                }
+                if(!tcmInventoryMasterService.hasPermissionForLabWorkOnly(invStatus.getAlwTransAllocLabWorkOnly(), pwadmin.getAllowTransAllocLabWork())){
+                    success = false;
+                    response.setMessage("THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT");
                     response.setTakeConfirmation(false);
                     break;
                 }

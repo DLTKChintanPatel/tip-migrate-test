@@ -1,4 +1,4 @@
-// LINT_TAG 958F85EEB9FC858A952EE4981D7D1B9345B662028C82CDDB332077AAC5F79B31
+// LINT_TAG 8DA4AEE7248DFDD090C3223D7E4F8EBF80E538632AC2EE2ABCF648446372CF01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -263,7 +263,8 @@ public class InterfaceDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session
                 .createCriteria(GHostInfo.class)
-                .setProjection(Projections.distinct(Projections.property("mrpType")));
+                .setProjection(Projections.distinct(Projections.property("mrpType")))
+                .add(Restrictions.ne("mrpType", "MSDAX"));
         
         List<String> qryResults = cr.list();
         return qryResults;
