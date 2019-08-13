@@ -173,6 +173,10 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
             // }
         };
         gridConfig.onEditingStart = (e) => {
+            $log.info("onEditingStart: ", e);
+            this.domain.currentSizeRecordIndex = e.component.getRowIndexByKey(e.key);
+            this.domain.currentSelectedSizeRecord = e.data;
+            e.component.selectRows(e.key, false);
             if (e.data.tipDefault == 'T' || e.data.businessUnit != this.userData.businessUnit || (this.domain.recordEdited && e.data != this.domain.currentSelectedSizeRecord)) {
                 e.cancel = true;
             }

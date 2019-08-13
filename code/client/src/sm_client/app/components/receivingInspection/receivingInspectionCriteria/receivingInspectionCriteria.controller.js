@@ -67,12 +67,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.fieldReadOnly = true;
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
         this.getAttachmentSettings();
-        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria && !this.domain.initiationCriteria) {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
             this.setEditingStatus();
             this.loadData();
         }
 
-        if (this.domain.previewCriteria || this.domain.initiationCriteria) {
+        if (this.domain.previewCriteria) {
             this.loadCriteriaFromDomain();
         }
 
@@ -97,6 +97,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         } ];
 
         $scope.$on('RELOAD_CRITERIA_TAB', function () {
+            this.setEditingStatus();
+            this.loadData();
+        });
+
+        $scope.$on('RELOAD_PREVIEW_CRITERIA_TAB', function () {
             self.loadCriteriaFromDomain();
         });
 

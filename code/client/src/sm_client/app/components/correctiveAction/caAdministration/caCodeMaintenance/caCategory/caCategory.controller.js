@@ -1,4 +1,4 @@
-// LINT_TAG 6BB40076D73AAD8FCC91CD8B2E09AF22EBA86EEF90D2D3143BB2246017B5EB3A
+// LINT_TAG EC3048386BFF7C9E67B258B8B2BD9FE1DB9EE2C7D3D430EFCD137C8B67BCF00B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -33,7 +33,7 @@ class CACategoryController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -51,19 +51,16 @@ class CACategoryController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     getLoginIdRelationByModule( allRelations, module ) {
         let relationForModule = allRelations.filter( relation => {
             return relation.appliesToModule == module;
-        })
+        });
         return relationForModule;
     }
 
-
     updateRecord(record, newStatus) {
-
         let idx = this.domain.caCategoryGridData.findIndex( function(elem) {
             return (elem.caCategory == record.caCategory && elem.businessUnit == record.businessUnit);
         });
@@ -95,28 +92,27 @@ class CACategoryController extends ComponentController {
                 }
             }
         });
-        
     }
 
     // save data
-    saveData(){
+    saveData() {
         this.scope.$broadcast('SAVE_DATA');
     }
 
-    cancelData(){
+    cancelData() {
         this.scope.$broadcast('CANCEL_DATA');
     }
 
-    createRecord(){
+    createRecord() {
         $log.info("createRecord");
         if (this.$state.current.name != 'app.cacategory.cacategoryformview') {
-            this.$state.go('app.cacategory.cacategoryformview', {redirectToState: 'new'});
+            this.$state.go('app.cacategory.cacategoryformview', { "redirectToState": 'new' });
         } else {
             this.scope.$broadcast('CREATE_RECORD');
         }
     }
 
-    deleteRecord(){
+    deleteRecord() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
@@ -127,7 +123,7 @@ class CACategoryController extends ComponentController {
         this.scope.$broadcast('DELETE_RECORD');
     }
 
-    reactivate(){
+    reactivate() {
         this.updateRecord(this.domain.currentSelectedRecord, "A");
         // this.scope.$broadcast('REACTIVATE_RECORD');
     }
@@ -172,8 +168,6 @@ class CACategoryController extends ComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
-
-
 }
 
 export default CACategoryController;

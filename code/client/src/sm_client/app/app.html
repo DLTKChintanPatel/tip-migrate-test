@@ -355,7 +355,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu"
-                        ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.sfe && vm.isTCMEnabled">
+                        ng-if="vm.userData.licenseInfo.sfe && vm.isTCMEnabled">
                         <a ng-click="vm.megaMenu('TCM', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Temperature Controlled Material">
@@ -585,6 +585,7 @@
                         <span>
                             <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_INFO}}">{{vm.vari[0].BUSINESS_UNIT_INFO}}</label>
                         </span>
+                        <img ng-hide="vm.userData.businessUnitObj.reportHeaderImage == null || vm.domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" ng-src="data:image/*;base64,{{vm.userData.businessUnitObj.reportHeaderImage}}" id="bu-header-image" style="max-height:100px;"/>
                         <textarea class="form-control form-control-static" rows="8" ng-model="vm.buHomeScreenComment" ng-disabled="true"></textarea>
                         <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
                     </div>

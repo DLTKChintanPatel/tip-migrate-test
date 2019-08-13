@@ -23,6 +23,10 @@ class GtProcessController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
         this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
+        if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+            this.domain.userData = angular.copy(this.userData);
+        }
+
         this.activate();
     }
 

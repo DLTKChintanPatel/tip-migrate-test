@@ -235,7 +235,7 @@ class GtProcessListController extends GtProcessController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady( e );
+            superOnContentReady( e, true );
             var dataGrid = getGridInstance( this.gtProcessGridContainer );
 
             let filter = dataGrid.getCombinedFilter();

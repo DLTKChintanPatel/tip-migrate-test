@@ -333,7 +333,7 @@ class NcListController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('ncList onContentReady', e);
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
             var dataGrid = getGridInstance(self.ncListGridContainer);
             if (self.domain.getNcList().length > 0 && self.firstLoad) {
@@ -824,7 +824,7 @@ class NcListController extends NonconformanceController {
             var column = datagrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column.dataField);
-}
+            }
         }
 
         for (var j = 0; j < self.ncListGridData.length; j++) {

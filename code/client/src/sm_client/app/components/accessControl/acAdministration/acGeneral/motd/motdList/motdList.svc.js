@@ -8,21 +8,31 @@ class motdListService {
         this.dataService = dataService;
     }
 
-    getMotdIdentifierList(params) {
-        return this.dataService.getgMotdIdentifierList(params).then(result => result.data);
-    }
+    // getMotdList(params) {
+    //     return this.dataService.getMotdList(params).then(result => result.data);
+    // }
 
     getMotdListColumns(lang) {
         return [
             {
                 "alignment": "center",
-                "dataField": 'motdIdentifier',
-                "caption":   lang.MOTD_IDENTIFIER
+                "dataField": 'motdTitle',
+                "caption":   lang.MOTD_TITLE
             },
             {
                 "alignment": "center",
-                "dataField": 'description',
-                "caption":   lang.DESCRIPTION
+                "dataField": 'ExpireDate',
+                "caption":   lang.MOTD_DATE_EXPIRE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'readEveryLogin',
+                "caption":   lang.MOTD_READ_EVERY_LOGIN
+            },
+            {
+                "alignment": "center",
+                "dataField": 'appliesToAc',
+                "caption":   lang.APPLIES_TO_AC
             },
             {
                 "alignment": "center",

@@ -9,12 +9,13 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
-    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
+        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = nonconformancedomain;
         this.ncScope = $scope;
+        this.$compile = $compile;
         this.ncDiscrepancyService = ncDiscrepancyService;
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
@@ -897,16 +898,16 @@ class ncDiscrepancyController extends NonconformanceController {
                 let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
                 validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
                 this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
-                this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.getIsStatusViewOnly();
+                this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.investigationAttachSettings.isViewOnly;
                 if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS') && (this.ncRecord.ncStatus != 'WA') && (this.ncRecord.ncStatus != 'VD')) {
                     let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
                     this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
                     this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
                     this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
                 }
-                if (this.ncType.activateTaskPlanningDis == 'F') {
-                    this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
-                }
+                // if (this.ncType.activateTaskPlanningDis == 'F') {
+                //     this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
+                // }
 
                 switch (this.ncRecord.ncStatus) {
                     case "NEW":
@@ -1834,7 +1835,8 @@ class ncDiscrepancyController extends NonconformanceController {
                                     self.domain.setHighestLetter( self.scope.letterHighest );
                                     if ( self.ncRecord.ncStatus == 'SPR' || self.ncRecord.ncStatus == 'WPD' ) {
                                         // this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
-                                        super.navigateToPage( 'ncdiscrepancy', {}, true );
+                                        let isAutoDisplayPopup75 = self.ncType ? (self.ncType.frcDsplyPrePop == 'T' && self.ncRecord.ncStatus == 'WPD' && self.ncType.typePrePopup == 75) : false;
+                                        super.navigateToPage( 'ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75 }, true );
                                     } else {
                                         self.changeState();
                                     }
@@ -2333,8 +2335,8 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly () {
-        this.setIsStatusViewOnly( true );
+    setScreenViewOnly (canEditThisStatus) {
+        this.setIsStatusViewOnly( true, canEditThisStatus );
         this.discrepancyAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.investigationAttachSettings.isViewOnly = true;
@@ -2342,8 +2344,10 @@ class ncDiscrepancyController extends NonconformanceController {
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
-    setIsStatusViewOnly ( disabled ) {
+    setIsStatusViewOnly ( disabled, canEditThisStatus ) {
+        if (!canEditThisStatus) {
         this.isStatusViewOnly = disabled;
+        }
         this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -2402,6 +2406,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( this.isFromNcUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.scope.letterHighest = '';
+                    this.isPopup75ModalReadOnly =  true;
                 } else {
                     let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
                     this.canEditWithoutReverse = false;
@@ -2421,11 +2426,21 @@ class ncDiscrepancyController extends NonconformanceController {
                             }
                         }
                     }
+                    let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
-                        this.setScreenViewOnly();
+                        this.setScreenViewOnly(canEditThisStatus);
                     }
+                    this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
+                    || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) )
+                    || (this.domain.isNCOnHold())
+                    || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
+                    || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F')) );
+                    if (this.$stateParams.autoDisplayPopup75) {
+                        this.openPopup75();
+                }
                 }
                 this.enableDisableFields();
+
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
                         super.lockNc(this.ncRecord.ncsn);
@@ -2985,7 +3000,11 @@ class ncDiscrepancyController extends NonconformanceController {
 
     partNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (this.isFromPopup75) {
+            this.fillPartNumberInPopup75(selectedRow[0]);
+        } else {
         this.ncLineItem.dispPn = selectedRow[0].partNumber;
+    }
     }
 
     /**Used when WD status is disabled and while processing from WPD to WA */
@@ -3043,6 +3062,421 @@ class ncDiscrepancyController extends NonconformanceController {
     navigateToCorrectiveAction() {
         let casn = this.getSnFromNumber(this.ncLineItem.canumber);
         this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name });
+    }
+
+    openPopup75() {
+        this.initializePopup75AndLoadData();
+        angular.element("#popUp75Modal").modal("show");
+}
+
+    initializePopup75AndLoadData() {
+        this.isPopup75ModalReadOnly = false;
+        this.popUp75PnList = [];
+        this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
+
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.disableDeleteButton = false;
+        this.multiSelectFindForm = false;
+        this.newRec = 0;
+
+        this.popUp75SerialNumContainer = this.enums.POP_UP_75_SERIAL_NUM_CONTAINER;
+        this.popUp75SerialNumGridConfig = this.getPopup75SerialNumGridConfig();
+        this.popUp75SerialNumList = [];
+
+        this.popUp75PnContainer = this.enums.POP_UP_75_PN_CONTAINER;
+        this.popUp75PnGenericName = this.enums.POP_UP_75_PN_GENERIC_NAME;
+        this.popUp75PnGridConfig = this.getPopup75PnGridConfig();
+
+        this.loadPopup75PnData();
+        this.getNcSerialMaster();
+    }
+
+    getPopup75SerialNumGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getPopup75SerialNumGridColumns(this.vari[0]);
+        gridConfig.height = 250;
+        gridConfig.scrolling = {
+            "mode": 'infinte'
+        };
+        gridConfig.showBorders = true;
+
+        return gridConfig;
+    }
+
+    getPopup75PnGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.getPopup75GridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 250;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true,
+        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !self.newRec) {
+                e.component.selectRowsByIndexes(0);
+                self.selectedRelationIndex = 0;
+                self.selectedRelation = self.popUp75PnList[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.newRec);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (self.relationDataEdited == false) {
+                self.selectedRelationIndex = self.popUp75PnList.indexOf(e.selectedRowsData[0]);
+                self.selectedRelation = self.popUp75PnList[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
+            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.isPopup75ModalReadOnly ) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("partNumber", "allowEditing", false);
+                e.component.columnOption("serialNumber", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("partNumber", "allowEditing", true);
+                e.component.columnOption("serialNumber", "allowEditing", true);
+            }
+            if (self.relationDataEdited == false) {
+                self.newRec = self.popUp75PnList.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRec);
+            } else {
+                e.cancel = true;
+            }
+            self.selectedRelationCopy = angular.copy(self.selectedRelation);
+        };
+
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            var index = self.popUp75PnList.indexOf(e.data);
+            if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
+                e.cancel = true;
+            }
+            self.oldRecord.ncTracePopupDetailPk = e.data.ncTracePopupDetailPk;
+            self.gridDataCopyBeforeInserting = angular.copy(self.popUp75PnList);
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'partNumber') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.partNumber) {
+                            container.append(`${options.data.partNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="!vm.isPopup75ModalReadOnly && vm.openPnFindFormForPopup75(${options.rowIndex})"></i>`)(self.ncScope));
+                        }
+                    };
+                    col.validationRules = [
+                        {
+                            "type":    "required",
+                            "message": self.vari[0].PLEASE_ENTER_VALID_PART_NUMBER
+                        },
+                    ];
+                }
+            });
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField == "partNumber") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.partNumber = args.value ? args.value.toUpperCase() : "";
+                    self.relationDataEdited = true;
+                };
+            } else if (e.dataField == "serialNumber") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.serialNumber = args.value ? args.value.toUpperCase() : "";
+                    self.relationDataEdited = true;
+                };
+            }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.popUp75PnContainer, self.popUp75PnGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.popUp75PnContainer, self.popUp75PnGenericName, self.gridConfigList, self.vari[0], false);
+        };
+
+        return gridConfig;
+    }
+
+    loadPopup75PnData() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncRecord.ncsn,
+        };
+        this.dataService.getNcPopup75Data(params)
+            .then(data => {
+                $log.info('popUp75PnList: ', data);
+                if (data.data.message) {
+                    let warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gDllFormsRec = data.data.gDllFormsRec;
+                    this.popup75ObjHeader = data.data.ncTracePopupHeader;
+                    this.popup75Obj = data.data.popup75InfoObj;
+                    this.popUp75PnList = data.data.popUp75PnList || [];
+                    getGridInstance(this.popUp75PnContainer).refresh();
+                }
+            });
+    }
+
+    getNcSerialMaster() {
+        let params = {
+            "ncsn":         this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit,
+        };
+
+        this.dataService.getNcSerialMaster(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                // angular.element("#warningMessNcDiscrep").modal("show");
+            } else {
+                // this.ncSerialCreateList = data.data.ncSerialCreateList;
+                this.popUp75SerialNumList =  data.data.ncSerialMasterList || [];
+            }
+        });
+    }
+
+    addPopup75Relation() {
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+        let params = {
+            "partNumber":           "",
+            "partNumberDesc":       "",
+            "serialNumber":         "",
+            "businessUnit":         this.userData.businessUnit,
+            "ncTracePopupDetailPk": 0,
+            "whoModified":          "",
+            "dateModified":         null,
+            "ncsn":                 this.ncRecord.ncsn,
+            "poupId":               0
+        };
+        this.popUp75PnList.push(params);
+        this.selectedRelationIndex = this.popUp75PnList.length - 1;
+        this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+        this.newRec = this.selectedRelationIndex;
+        let dataGrid = getGridInstance(this.popUp75PnContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+    }
+
+    deleteNcPopup75PnRelation() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.modelClickYes();
+                }
+            });
+    }
+
+    modelClickYes() {
+        this.deleteRelation();
+    }
+
+    deleteRelation() {
+        let params = {
+            "ncTracePopupDetailInfo": [],
+            "ncsn":                   this.popup75ObjHeader.ncsn,
+            "businessUnit":           this.popup75ObjHeader.businessUnit,
+            "isDeleting":             true
+        };
+        params.ncTracePopupDetailInfo.push(this.selectedRelation);
+        this.dataService.saveUpdateNcPopup75DetailData(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.popUp75PnList.splice(this.selectedRelationIndex, 1);
+                if (this.popUp75PnList.length > 0) {
+                    if (this.selectedRelationIndex == 0) {
+                        this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                    } else {
+                        this.selectedRelationIndex--;
+                        this.newRec = this.selectedRelationIndex;
+                        this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                    }
+                    let dataGrid = getGridInstance(this.popUp75PnContainer);
+                    dataGrid.selectRows(this.selectedRelation, false);
+                }
+                this.popUp75PnList = data.data.popUp75PnList;
+                getGridInstance(this.popUp75PnContainer).refresh();
+            }
+        });
+    }
+
+    saveUpdateNcPopup75PnRelation() {
+        // this.relationDataEdited = false;
+        // this.relationNewRecord = false;
+        this.newRec = this.selectedRelationIndex;
+
+        if (!this.selectedRelation.partNumber || !this.selectedRelation.serialNumber) {
+            let warningMessage = (!this.selectedRelation.partNumber) ? this.vari[0].PLEASE_ENTER_VALID_PART_NUMBER : this.vari[0].PLEASE_ENTER_SERIAL_NUMBER;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.setParamOnError();
+        } else {
+            let params = {
+                "ncTracePopupDetailInfo": [ this.selectedRelation ],
+                "ncsn":                   this.popup75ObjHeader.ncsn,
+                "businessUnit":           this.popup75ObjHeader.businessUnit,
+                "isDeleting":             false
+            };
+            this.dataService.saveUpdateNcPopup75DetailData(params).then(result => {
+                if (result.data.message) {
+                    if (result.data.message == "PLEASE_ENTER_VALID_PART_NUMBER") {
+                        let warningMessage = this.vari[0].PLEASE_ENTER_VALID_PART_NUMBER;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (this.oldRecord.ncTracePopupDetailPk != 0) {
+                            this.loadPopup75PnData();
+                        }
+                    } else {
+                        let warningMessage = result.data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    this.relationDataEdited = false;
+                    this.relationNewRecord = false;
+                    this.popUp75PnList = result.data.popUp75PnList;
+                    getGridInstance(this.popUp75PnContainer).refresh();
+                }
+            });
+        }
+    }
+
+    rowCancelChanges() {
+        if (this.relationNewRecord == true) {
+            this.popUp75PnList.splice(this.selectedRelationIndex, 1);
+            if (this.popUp75PnList.length > 0) {
+                if (this.selectedRelationIndex == 0) {
+                    this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                } else {
+                    this.selectedRelationIndex--;
+                    this.newRec = this.selectedRelationIndex;
+                    this.selectedRelation = this.popUp75PnList[this.selectedRelationIndex];
+                }
+                let dataGrid = getGridInstance(this.popUp75PnContainer);
+                dataGrid.selectRows(this.selectedRelation, false);
+            }
+        } else {
+            this.selectedRelation = this.selectedRelationCopy;
+            this.popUp75PnList[this.selectedRelationIndex] = this.selectedRelationCopy;
+        }
+
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+    }
+
+    //Find Form Start
+    openPnFindFormForPopup75(index) {
+        this.isFromPopup75 = true;
+        let datagrid = getGridInstance(this.popUp75PnContainer);
+        this.gridKey = datagrid.getKeyByRowIndex(index);
+        this.gridDataCopyBeforeInserting = angular.copy(this.popUp75PnList);
+        this.oldRecord = this.gridKey;
+        this.insertPartNumber();
+    }
+
+    fillPartNumberInPopup75(data) {
+        this.gridKey.partNumber = data.partNumber;
+        this.gridKey.partNumberDesc = data.partDesc;
+        this.gridKey.businessUnit = this.userData.businessUnit;
+        this.gridKey.whoModified = this.userData.loginId;
+        this.gridKey.dateModified = null;
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+    }
+    //Find Form End
+
+    setParamOnError() {
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        return currentDate;
+    }
+
+    getPopup75SerialNumGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'sn',
+                "caption":      lang.TRACEABLE_SERIAL_NUMBER,
+                "allowEditing": false
+            }
+        ];
+        return columns;
+    }
+
+    getPopup75GridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.DETAIL_SUBCOMPONENT_PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBER,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partDesc',
+                "caption":      lang.PART_DESCRIPTION,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partCritDesc',
+                "caption":      lang.PART_CRITICALITY_DESC,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false
+            }
+        ];
+        return columns;
     }
 }
 

@@ -71,7 +71,16 @@ class CaActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'delayMin',
-                "caption":   lang.ACTION_DELAY_TIME
+                "caption":            lang.ACTION_DELAY_TIME,
+                "calculateCellValue": function (data) {
+                    let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
+                    let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
+                    let mins = Math.trunc(((data.delayMin) ? (data.delayMin % 60) : 0));
+                    let dayCount = days ? (days + ' days, ') : null;
+                    let hrsMins = hrs + ' hrs, ' + mins + ' min';
+                    let cellVal = dayCount ? (dayCount + hrsMins) : hrsMins;
+                    return cellVal;
+            },
             },
             {
                 "alignment":    'center',

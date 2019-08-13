@@ -41,7 +41,7 @@
                                     <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.toolNum"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].DESCRIPTION}}</label>
                                 </div>
@@ -65,7 +65,15 @@
                                     <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.stockRoom" ng-disabled="vm.gtDataReadOnly == true" name="none" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="vm.isForTransfer">
+                                <div class="col-sm-3">
+                                    <label>{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+                                </div>
+                                <div class="col-sm-9 input-group add-on">
+                                    <input type="text" class="form-control" ng-model="vm.findForm.requestingEmployee"  name="none" autocomplete="off"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                                 </div>
@@ -80,7 +88,7 @@
                                     </datalist>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].CATEGORY_CODE}}</label>
                                 </div>
@@ -92,7 +100,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 </div>
@@ -104,7 +112,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
                                 </div>
@@ -113,7 +121,7 @@
                                         ng-model="vm.findForm.calStandard"></div>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER}}</label>
                                 </div>
@@ -121,7 +129,7 @@
                                     <input type="text" class="form-control" ng-model="vm.findForm.manufacturerSn"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].RANGE}}</label>
                                 </div>
@@ -129,7 +137,7 @@
                                     <input type="text" class="form-control" ng-model="vm.findForm.rangeNum"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].CALIBRATION_SUPPLIER}}</label>
                                 </div>
@@ -142,7 +150,7 @@
                                     </datalist>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].CUSTOMER}}</label>
                                 </div>
@@ -155,7 +163,7 @@
                                     </datalist>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows">
+                            <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
                                     <label>{{vm.vari[0].TOOL_FAMILY}}</label>
                                 </div>

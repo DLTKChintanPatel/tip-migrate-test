@@ -51,32 +51,32 @@ class woOpStepRelService {
                 "caption":   lang.OPERATION_METHOD
             },
             {
-                "alignment":    'center',
-                "dataField":    'qtyAccepted',
-                "allowEditing": false,
-                "caption":      lang.ACCEPTED_QTY,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                // "allowEditing": false,
+                "caption":   lang.ACCEPTED_QTY,
+                // "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'qtyScrap',
-                "allowEditing": false,
-                "caption":      lang.SCRAPPED_QTY,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                // "allowEditing": false,
+                "caption":   lang.SCRAPPED_QTY,
+                // "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'qtyNcr',
-                "allowEditing": false,
-                "caption":      lang.NCR_QTY,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'qtyNcr',
+                // "allowEditing": false,
+                "caption":   lang.NCR_QTY,
+                // "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'qtyMfg',
-                "allowEditing": false,
-                "caption":      lang.MFG_COMPLETION_QTY,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                // "allowEditing": false,
+                "caption":   lang.MFG_COMPLETION_QTY,
+                // "cssClass":     'readonly'
             },
             {
                 "alignment": 'center',

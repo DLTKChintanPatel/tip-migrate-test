@@ -616,7 +616,19 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     });
                 }
             };
-            if (aFile.dmStatus == 'OBS') {
+            if (aFile.dmStatus == 'VD') {
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
+                modalSettings.modalMessage = thisScope.vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID;
+                modalSettings.canShowCancel = true;
+                modalSettings.modalOkText = thisScope.vari[0].YES;
+                modalSettings.modalCancelText = thisScope.vari[0].NO;
+                showModal(modalSettings).result.then(function () {
+                    doDownloadFile();
+                }, () => {
+                    return;
+                });
+            } else if (aFile.dmStatus == 'OBS') {
                 let modalSettings = getDefaultModalSettings();
                 modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
                 modalSettings.modalMessage = thisScope.vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE;

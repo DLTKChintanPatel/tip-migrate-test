@@ -1,4 +1,4 @@
-// LINT_TAG 168CC16CE467A4DDF113E1675F5DA21CB1C6BF36F868694EFEA038688B2496D7
+// LINT_TAG 811E1DA09EFD9E24AE5BBDBF2D2FD5CEA1BFECD53544221A7F303C0C3C99D4C9
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -353,7 +353,7 @@ class GridController {
             "height":          500,
             "wordWrapEnabled": true,
             "cacheEnabled":    false,
-            "onContentReady":  ( e ) => {
+            "onContentReady":  ( e, showRecordNum ) => {
                 console.info( 'onContentReady super' );
                 let gridInstance = e.component;
                 let columnChooserView = e.component.getView( "columnChooserView" );
@@ -369,9 +369,17 @@ class GridController {
                     // updateColumnChooserData(gridInstance);
                     initDragging( gridInstance );
                 }
-                /*const gridContainer = e.element[0].id;
-                $(".recordNumInfoSelector").show();
-                $("#" + gridContainer + "recordNum").val(e.component.totalCount());*/
+                const gridContainer = e.element[0].id;
+                // $(".recordNumInfoSelector").hide();
+                if (gridContainer != '{{vm.gridcontainer}}') {
+                    $("#" + gridContainer + "recordNumInfo").hide();
+                    if (showRecordNum) {
+                        if (e.component.totalCount() != null || e.component.totalCount() != undefined) {
+                            $("#" + gridContainer + "recordNumInfo").show();
+                            $("#" + gridContainer + "recordNum").val(e.component.totalCount());
+                        }
+                    }
+                }
             },
             "customizeColumns": ( columns ) => {
                 columns.sort( function ( column1, column2 ) {

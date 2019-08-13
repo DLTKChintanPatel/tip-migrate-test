@@ -1,4 +1,4 @@
-// LINT_TAG 3BED901F6D2C3D4D9E8A1B2A15293CD09969836006DCCD2F0A358D5982524430
+// LINT_TAG A12E775BAEC63F6F1DCA71123D7A3E16C71564F6702153D1A4D5342EA1094B13
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -257,7 +257,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             if (this.partFindDataField === 'llPartNumber') {
                 const partFieldMap = {
                     "llPartNumber":          row.partNumber,
-                    "llPartRev":             row.partRevision,
+                    "llPnRev":               row.partRevision,
                     "partDesc":              row.partDesc,
                     "externallyManged":      row.externallyManged,
                     "partCriticalityCode":   row.partCriticalityCode,

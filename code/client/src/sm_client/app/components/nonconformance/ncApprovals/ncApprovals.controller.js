@@ -85,9 +85,11 @@ class NcApprovalsController extends NonconformanceController {
         if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
             self.activate();
         } else {
+            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
             self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
             angular.element( '#warningMessNcAppr' ).modal( 'show' );
         }
+    }
     }
 
     activate () {

@@ -1,4 +1,4 @@
-// LINT_TAG FB83FFEA113C850CFB4712D1F72E48AC868D03C553549760F722DC3224F8402E
+// LINT_TAG D00BBCBA09F984486E7D0C57AE3433FD26E4AAA48745464B427B26F6E3C807D1
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -850,8 +850,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly() {
-        this.setIsStatusViewOnly(true);
+    setScreenViewOnly(canEditThisStatus) {
+        this.setIsStatusViewOnly(true, canEditThisStatus);
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
@@ -860,8 +860,10 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    setIsStatusViewOnly(disabled) {
-        this.isStatusViewOnly = disabled;
+    setIsStatusViewOnly(disabled, canEditThisStatus) {
+        if (!canEditThisStatus) {
+            this.isStatusViewOnly = disabled;
+        }
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
@@ -1638,15 +1640,16 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
+            let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
-                this.setScreenViewOnly();
+                this.setScreenViewOnly(canEditThisStatus);
             }
         }
     }
 
     /** Set element state based on NC type */
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+        if (readOnlyValue == 'T' || (this.getIsStatusViewOnly())) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
@@ -3930,7 +3933,7 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && (this.ncRecord.ncsn == null || this.domain.isNcUpdating) && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
@@ -4977,7 +4980,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             } else {
                 if (this.ncType.autoAllocateWoSn == "F") {
-                    this.openAllocateDeallocateWorkOrderModal(self.assocWo, true);
+                    this.openAllocateDeallocateWorkOrderModal(self.assocWo.workOrder, true);
                 } else {
                     this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
                 }
@@ -5074,7 +5077,7 @@ class NcIdentificationController extends NonconformanceController {
 
         let params = {
             "partNumber":   this.ncRecord.ncPn,
-            "workOrder":    workOrder.workOrder,
+            "workOrder":    workOrder,
             "businessUnit": this.userData.businessUnit
         };
 

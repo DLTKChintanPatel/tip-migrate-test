@@ -215,7 +215,7 @@
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.assigneeGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
+                            <button type="button" id="assgineeGridClickOK" class="btn btn-primary" data-dismiss="modal" ng-enter="vm.assigneeGridClickOK()" ng-click="vm.assigneeGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

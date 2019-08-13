@@ -35,12 +35,17 @@
                 </div>
             </div>
         </div>
-        <div class="row">
+        <!-- <div class="row">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}
                 </legend>
                 <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </fieldset>
+        </div> -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div id="commentsMemo" contenteditable="true" ng-change="vm.memoTextModified()" class="form-control input-md" style="overflow:auto;height:250px" ng-model="vm.domain.currentAOCRecord.memoText"></div>
+            </div>
         </div>
     </div>
 </div>

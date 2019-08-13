@@ -1319,6 +1319,7 @@ class QueryBuilderController extends ComponentController {
             isValid = false;
             //break;
         }
+        if (isValid) {
         switch ( valType ) {
             case "doublenumber":
                 if ( !criteriaValue[0] || !criteriaValue[1] ) {
@@ -1392,6 +1393,7 @@ class QueryBuilderController extends ComponentController {
                     }
                 }
                 break;
+        }
         }
         return isValid;
     }

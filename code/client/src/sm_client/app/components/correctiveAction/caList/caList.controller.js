@@ -180,7 +180,7 @@ class CaListController extends CorrectiveActionController {
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            superOnContentReady( e );
+            superOnContentReady( e, true );
 
             $log.info( 'onContentReady', e );
             var dataGrid = getGridInstance(self.caListGridContainer);

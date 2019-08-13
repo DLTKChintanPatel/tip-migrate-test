@@ -1,12 +1,12 @@
 // LINT_TAG CC1A94ADE41A78E57DB35D256A2760BE52F0AFAEBA94EAA336FC667B01C0ECB3
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
+import ComponentController from '../../../../components.controller';
 
 class MotdController extends ComponentController {
-    constructor(name, dataService, motdDomain, motdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
-
+    // constructor(name, dataService, motdDomain, motdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, motdService, dataService, $state, motdDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope, motdDomain);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = motdDomain;
@@ -14,7 +14,7 @@ class MotdController extends ComponentController {
         this.timeout = $timeout;
         this.$state = $state;
         this.$stateParams = $stateParams;
-
+        this.motdService = motdService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
 
@@ -24,8 +24,13 @@ class MotdController extends ComponentController {
             this.domain.accessType = 'V';
         }
 
+        console.log("Motd:", this);
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
         $scope.$on( 'tip:logout', ( event ) => {
-            $log.info( "auditident tip:logout", event );
+            $log.info( "motd tip:logout", event );
             this.removeOrAddListeners( false );
             var doLogout = this.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
@@ -51,14 +56,32 @@ class MotdController extends ComponentController {
 
     saveMotdData(status) {
         let params = {};
-        params.gMotdIdentifierPk = this.domain.selectedRow.gmotdIdentifierPk;
-        params.motdIdentifier = this.domain.selectedRow.motdIdentifier;
+        params.gmotdPk = this.domain.selectedRow.gmotdPk;
+        params.motdTitle = this.domain.selectedRow.motdTitle;
         params.businessUnit = this.domain.selectedRow.businessUnit ? this.domain.selectedRow.businessUnit : this.userData.businessUnit;
-        params.rStatus = status ? status : this.domain.selectedRow.rstatus;
-        params.description = this.domain.selectedRow.description;
+        params.expireDate = this.domain.selectedRow.expireDate;
+        params.readEveryLogin = this.domain.selectedRow.readEveryLogin;
+        params.appliesToAc = this.domain.selectedRow.appliesToAc;
+        params.appliesToCa = this.domain.selectedRow.appliesToCa;
+        params.appliesToGt = this.domain.selectedRow.appliesToGt;
+        params.appliesToIp = this.domain.selectedRow.appliesToIp;
+        params.appliesToNc = this.domain.selectedRow.appliesToNc;
+        params.appliesToRi = this.domain.selectedRow.appliesToRi;
+        params.appliesToSn = this.domain.selectedRow.appliesToSn;
+        params.appliesToSpc = this.domain.selectedRow.appliesToSpc;
+        params.appliesToSr = this.domain.selectedRow.appliesToSr;
+        params.appliesToAm = this.domain.selectedRow.appliesToAm;
+        params.appliesToCh = this.domain.selectedRow.appliesToCh;
+        params.appliesToTm = this.domain.selectedRow.appliesToTm;
+        params.appliesToDm = this.domain.selectedRow.appliesToDm;
+        params.appliesToDmv = this.domain.selectedRow.appliesToDmv;
+        params.appliesToSpr = this.domain.selectedRow.appliesToSpr;
+        params.appliesToSfe = this.domain.selectedRow.appliesToSfe;
+        params.dmvUnrestricted = this.domain.selectedRow.dmvUnrestricted;
+
         let self = this;
-        let isNew = (!this.domain.selectedRow.gmotdIdentifierPk);
-        return this.dataService.saveMotdIdentifier(params).then(result => {
+        let isNew = (!this.domain.selectedRow.gmotdPk);
+        return this.dataService.saveMotd(params).then(result => {
             $log.info("saveMotdData result: ", result);
             let data = result.data;
             if (data.message) {
@@ -68,12 +91,11 @@ class MotdController extends ComponentController {
                 this.domain.recordEdited = false;
 
                 if (isNew) {
-                    this.domain.motdListGridData.push(data.gMotdIdentier);
+                    this.domain.motdListGridData.push(data.gMotdTitle);
                     this.domain.currentRecordIndex = this.domain.motdListGridData.length - 1;
                     this.changeRecord();
                 } else {
-                    self.domain.selectedRow.gmotdIdentifierPk = data.gMotdIdentier.gmotdIdentifierPk;
-                    self.domain.selectedRow.rstatus = data.gMotdIdentier.rstatus;
+                    self.domain.selectedRow.gmotdPk = data.gMotd.gmotdPk;
                     this.domain.origRow = angular.copy(this.domain.selectedRow);
                 }
             }
@@ -83,7 +105,6 @@ class MotdController extends ComponentController {
     addMotd() {
         this.domain.selectedRow = {};
         this.domain.selectedRow.businessUnit = this.userData.businessUnit;
-        this.domain.selectedRow.rStatus = "A";
         this.$state.go("app.motd.motddetail", {}, { "reload": "app.motd.motddetail" });
     }
 

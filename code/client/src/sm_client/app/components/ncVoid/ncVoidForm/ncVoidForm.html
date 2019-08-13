@@ -50,6 +50,11 @@
 <div class="modal2" id="voidCommentModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VOID_COMMENTS_TITLE}}">
+                    <div>{{vm.vari[0].VOID_COMMENTS_TITLE}}</div>
+                </h5>
+            </div>
             <div class="modal-body" style="white-space:pre-line;">
                 <textarea style="width:100%;" rows="25" id="voidComment" ng-model="vm.domain.currentVoidRecord.voidComment"></textarea>
             </div>

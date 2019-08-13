@@ -4,7 +4,7 @@
         <div  class="white-bk">
             <div class="row" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.isAuditReadOnly || vm.domain.amPwadmin.insertCriteria != 'T'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                    <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.hasEdit || vm.domain.amPwadmin.insertCriteria != 'T' || vm.domain.selectedListRow.auditStatus == 'W'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromAmUIConfig || vm.userData.menuAccessMap.AMfrmAmType472.accessType != 'E'"
                         ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
@@ -301,12 +301,12 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
+                    <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(false)" ng-disabled="!vm.selRowData.amResult" ng-attr-title="{{vm.vari[0].INSERT_BLANK }}"><div class="fixed-length" >{{vm.vari[0].INSERT_BLANK }}</div></button>
                     <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaType(true)" ng-attr-title="{{vm.vari[0].INSERT_COMMON }}"><div class="fixed-length" >{{vm.vari[0].INSERT_COMMON }}</div></button>
-                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
+                    <button type="button" data-dismiss="modal" class="btn btn-primary" ng-click="vm.deleteCriteria()" ng-hide="vm.selRowData.amResult.critType != 'X'" ng-attr-title="{{vm.vari[0].DELETE_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
-                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.selectedCriteria.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}</div></button>
+                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(true)" ng-hide="vm.selRowData.amResult.critType != 'X'" ng-attr-title="{{vm.vari[0].EDIT_INSERTED }}"><div class="fixed-length" >{{vm.vari[0].EDIT_INSERTED }}</div></button>
+                        <button type="button"  class="btn btn-primary" ng-click="vm.editCriteria(false)" ng-hide="vm.selRowData.amResult.critType != 'X'" ng-attr-title="{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}"><div class="fixed-length" >{{vm.vari[0].INSERT_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
@@ -342,7 +342,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"></textarea>
                         </div>
                     </div>
                     <div class="row">
@@ -354,7 +354,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" >{{vm.vari[0].CANCEL }}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.insertCriteriaDone()" ng-disabled="!vm.insertCriteriaObj.commonCriteria && !vm.insertCriteriaObj.blankCriteria && !vm.insertCriteriaObj.blankDescription && !vm.insertCriteriaObj.blankInstructions" data-dismiss="modal" ng-attr-title="{{vm.vari[0].DONE }}"><div class="fixed-length" >{{vm.vari[0].DONE }}</div></button>
             </div>
         </div>
     </div>

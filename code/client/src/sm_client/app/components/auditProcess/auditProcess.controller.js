@@ -1,4 +1,4 @@
-// LINT_TAG F662F61DED7B507159FCF3F641B38B84429AFFE9DBF231653967C98E79F19BE9
+// LINT_TAG DA865D9900B43507423C479CFF1A16AD7D01EA16C408CE5D052233F6FC068632
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -45,9 +45,11 @@ class AuditProcessController extends ComponentController {
             }
         }
         this.domain.isAuditReadOnly = true;
+        this.domain.hasEdit = false;
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
             if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
                 this.domain.isAuditReadOnly = false;
+                this.domain.hasEdit = true;
             }
         }
         this.loadAndPopulateCodesInDomain();

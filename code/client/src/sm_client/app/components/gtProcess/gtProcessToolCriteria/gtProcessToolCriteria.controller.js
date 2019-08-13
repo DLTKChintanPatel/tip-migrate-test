@@ -1,4 +1,4 @@
-// LINT_TAG CDF7BA794DDADBBD5C6241A9E4728D296824AE2FD6EFAFFDE02A32DB4DF21F78
+// LINT_TAG 6F4AA535B3F06EE0967430549C56F4126876253F1C8D5AFBE86817E1B0B2E4FB
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -16,10 +16,8 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.scope = $scope;
 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
-        this.domain = gtprocessdomain;
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-        this.userData = this.dataService.getUser().getUserData();
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.futureRowIndex = null;
@@ -57,33 +55,37 @@ class GtProcessToolCriteriaController extends GtProcessController {
         } );
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
-            self.$state.go(self.$state.current, {}, { "reload": true });
+            self.domain.resetToolCriteria();
+            self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
+            self.loadInspectionData();
+            self.activateCal(self);
+            //self.$state.go(self.$state.current, {}, { "reload": true });
         } );
 
-        this.activateCal();
+        this.activateCal(this);
     }
 
-    activateCal() {
+    activateCal(self) {
         $( "#gtInspectionImageDiv" ).draggable( {
             "handle": 'img',
         } );
-        this.attachmentBarSetup();
-        this.setScreenAccess();
+        self.attachmentBarSetup();
+        self.setScreenAccess(self);
     }
 
-    setScreenAccess() {
-        this.screenViewOnly = false;
-        if (this.domain.gtSelectRow.inspStatus != "S") {
-            if (this.domain.gtSelectRow.inspStatus == "C") {
-                if (this.userData.gtData.gtPwadmin.editClosedCal === "T" && this.domain.gtSelectRow.inspStatus == "C") {
-                    this.screenViewOnly = false;
-                } else if (this.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && this.domain.gtSelectRow.inspStatus == "P") {
-                    this.screenViewOnly = false;
+    setScreenAccess(self) {
+        self.screenViewOnly = false;
+        if (self.domain.gtSelectRow.inspStatus != "S") {
+            if (self.domain.gtSelectRow.inspStatus == "C") {
+                if (self.domain.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.gtSelectRow.inspStatus == "C") {
+                    self.screenViewOnly = false;
+                } else if (self.domain.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.gtSelectRow.inspStatus == "P") {
+                    self.screenViewOnly = false;
                 } else {
-                    this.screenViewOnly = true;
+                    self.screenViewOnly = true;
                 }
             } else {
-                this.screenViewOnly = true;
+                self.screenViewOnly = true;
             }
         }
 

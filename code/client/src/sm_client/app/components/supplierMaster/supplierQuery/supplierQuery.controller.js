@@ -111,7 +111,7 @@ class SupplierQueryController extends SupplierMasterController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e);
+            superOnContentReady(e, true);
             var dataGrid = getGridInstance(self.smListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.currentRecordIndex == null) {

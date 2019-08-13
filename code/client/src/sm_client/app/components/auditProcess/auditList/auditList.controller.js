@@ -92,6 +92,13 @@ class AuditListController extends AuditProcessController {
         $scope.$on('AM_RELOAD', function(event, arg) {
             self.reloadGridData();
         });
+
+        this.domain.isAuditReadOnly = true;
+        if (this.userData.menuAccessMap.AMfrmAMAudit384) {
+            if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
+                this.domain.isAuditReadOnly = false;
+    }
+        }
     }
 
     initDragging($gridElement, self) {
@@ -191,7 +198,7 @@ class AuditListController extends AuditProcessController {
             $log.info('onRowClick');
 
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
-            self.domain.setSelectedListRow(self.domain.currentAuditRecordIndex);
+            self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
             if (gridDoubleClick(e)) {
                 this.navigateBasedOnStatus(e.data, this.fromState);
             }
@@ -203,7 +210,7 @@ class AuditListController extends AuditProcessController {
         }*/
         let superOnContentReady = this.gridConfig.onContentReady;
         this.gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
             $log.info('onContentReady');
             var dataGrid = getGridInstance(this.gridContainer);

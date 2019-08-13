@@ -6,24 +6,23 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from '../../grid/grid';
-import messageDialogBox from '../../messageDialogBox/messageDialogBox';
+import messageDialogBox from '../../../../../messageDialogBox/messageDialogBox';
 import motdQueryComponent from './motdQuery.component';
 import motdQueryService from './motdQuery.svc';
 
-let motdQuery = angular.module('motdlist', [
+let motdQuery = angular.module('motdQuery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.motd.motdlist', {
-                "url":      '/motdlist',
-                "template": '<motdlist></motdlist>'
+            .state('app.motd.motdquery', {
+                "url":      '/motdquery',
+                "template": '<motdquery></motdquery>'
             });
     })
-    .directive('motdlist', motdQueryComponent)
+    .directive('motdquery', motdQueryComponent)
     .factory('motdQueryService', motdQueryService.factory);
 
 export default motdQuery;

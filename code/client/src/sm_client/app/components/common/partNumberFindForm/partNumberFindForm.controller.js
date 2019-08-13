@@ -232,6 +232,7 @@ class PartNumberFindFormController {
     }
 
     clickPartNumberOkFunction () {
+        this.clearFields();
         let dataGrid = getGridInstance( this.partNumberListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.partNumberFindFormGridClickOK( selectedRows );

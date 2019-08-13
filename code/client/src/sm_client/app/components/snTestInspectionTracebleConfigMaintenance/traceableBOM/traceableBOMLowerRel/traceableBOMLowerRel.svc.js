@@ -15,7 +15,7 @@ class TraceableBOMLowerRelService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'llPartRev',
+                "dataField": 'llPnRev',
                 "caption":   lang.DESIGN_REVISION
             },
             {

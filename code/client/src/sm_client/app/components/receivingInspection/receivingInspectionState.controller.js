@@ -346,8 +346,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.domain.initiationCriteria = true;
-                this.domain.actualCriteriaGridData = data.riCriteriaRecords;
-                this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
+                // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
+                // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
                 if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
                     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                 } else {
@@ -519,7 +519,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
                     if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
-                        this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                        this.segmentScope.$broadcast('RELOAD_PREVIEW_CRITERIA_TAB');
                     } else {
                         this.$state.go('app.receivinginspection.receivinginspectioncriteria');
                     }

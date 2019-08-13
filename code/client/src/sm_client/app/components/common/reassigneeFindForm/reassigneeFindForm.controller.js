@@ -119,6 +119,9 @@ class ReassigneeFindFormController {
                     });
                 }
             }
+            setTimeout(() => {
+                $('#assgineeGridClickOK').focus();
+            }, 500);
         });
     }
 
@@ -151,6 +154,9 @@ class ReassigneeFindFormController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
+            setTimeout(() => {
+                $('#assgineeGridClickOK').focus();
+            }, 500);
         };
         gridConfig.stateStoring = {
             "enabled":       true,

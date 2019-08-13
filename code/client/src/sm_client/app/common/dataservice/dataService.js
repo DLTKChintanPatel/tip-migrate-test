@@ -1,4 +1,4 @@
-// LINT_TAG E1AB922B2EF9954A31F83D07E7B650216BCDC1FD7721F3EEF387BFB19D72BC26
+// LINT_TAG 15F687996FC994290EADFFBE4666EFF71F8B71022E5CB541FFC5496EF375D81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -336,7 +336,7 @@ class DataService {
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
-        this.updateLoggedInUsers(api);
+        //this.updateLoggedInUsers(api);
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
@@ -1542,6 +1542,14 @@ class DataService {
 
     getAuditCriteria(params) {
         return this.doPut('audit/getAuditResult', params);
+    }
+
+    updateBlankResult(params) {
+        return this.doPut('audit/updateBlankResult', params);
+    }
+
+    deleteBlankResult(params) {
+        return this.doPut('audit/deleteBlankResult', params);
     }
 
     addAuditResult(params) {
@@ -2962,6 +2970,19 @@ class DataService {
 
     voidNonconformance(params) {
         return this.doPut('nc/voidNonconformance', params);
+    }
+
+    // NC Popup 75
+    getNcPopup75Data(params) {
+        return this.doPut('nc/getNcPopup75Data', params);
+    }
+
+    saveUpdateNcPopup75DetailData(params) {
+        return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    getPopupListData(params) {
+        return this.doPut('nc/getPopupListData', params);
     }
 
     // DEMO FOR CREE
@@ -7958,6 +7979,10 @@ class DataService {
         return this.doPut("interface/getEmailMsg", params);
     }
 
+    getMotdQueryResult(params) {
+        return this.doPut('/getMotdQueryResult', params);
+    }
+    
     saveOperationTimeLapseData(params) {
         return this.doPut('dataCapture/createOrUpdateOperationTimeLapse', params);
     }

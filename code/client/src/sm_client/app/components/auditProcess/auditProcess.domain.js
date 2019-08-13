@@ -1,4 +1,4 @@
-// LINT_TAG A7CBF68B5F2EC7A200112E3B9223179A07A87183714745ADA5731DB1DD7402EB
+// LINT_TAG 724D93E829A0779598CA671B6D853977AC766BD052BCCC7FD34DD082598F81B9
 'use strict';
 import $log from 'hlog';
 
@@ -40,7 +40,7 @@ class AuditProcessDomain {
         this.amType = [];
         this.isFromUIConfiguration = false;
         this.mapSource = [];
-        this.isAuditReadOnly = true;
+        // this.isAuditReadOnly = true;
         this.auditCriteriaAndDetails = null;
     }
 

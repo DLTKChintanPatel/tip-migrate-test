@@ -26,7 +26,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
 
         // if (this.domain.secGrpToDispCdRelationGridData && this.domain.secGrpToDispCdRelationGridData.length > 0) {
         //     this.secGrpToDispCdRelationGridData = this.domain.secGrpToDispCdRelationGridData;
-        // } else 
+        // } else
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToDispCdRelationGridData();
         }
@@ -41,7 +41,6 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
 
         var self = this;
         $scope.$on('RECORD_CHANGED', function (event, arg) {
@@ -62,17 +61,16 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
 
     loadSecGrpToDispCdRelationGridData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+        };
         this.dataService.getSecGrpToDispCdRelList(params)
             .then(data => {
                 $log.info('secGrpToDispCdRelationGridData: ', data);
                 if (data.data.message) {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                else {
+                } else {
                     if (data.data.securityGrpToDispCdRelList) {
                         this.secGrpToDispCdRelationGridData = data.data.securityGrpToDispCdRelList;
                     } else {
@@ -88,10 +86,10 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            securityGroup: this.domain.currentSelectedRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            gsecToDisCdRelPk: 0
-        }
+            "securityGroup":    this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":     this.userData.businessUnit,
+            "gsecToDisCdRelPk": 0
+        };
         this.secGrpToDispCdRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToDispCdRelationGridData.length - 1;
         this.selectedRelation = this.secGrpToDispCdRelationGridData[this.selectedRelationIndex];
@@ -104,7 +102,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
             });
@@ -117,9 +115,9 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
     deleteRelation() {
         let params = {
             "secGrpToDispCdRelList": [],
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit" : this.userData.businessUnit,
-            "isDeleting" : true
+            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":          this.userData.businessUnit,
+            "isDeleting":            true
         };
         params.secGrpToDispCdRelList.push(this.selectedRelation);
         this.dataService.updateSecGrpToDispCdRel(params).then(data => {
@@ -149,8 +147,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         let data = [];
         let param = {
             "gsecToDisCdRelPk": 0,
-            "disCode":  this.selectedRelation.disCode ? this.selectedRelation.disCode.toUpperCase() : null,
-            "businessUnit": this.selectedRelation.businessUnit
+            "disCode":          this.selectedRelation.disCode ? this.selectedRelation.disCode.toUpperCase() : null,
+            "businessUnit":     this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectFindForm) {
@@ -188,7 +186,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -215,7 +213,6 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -236,8 +233,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -269,8 +265,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_DISP_CD
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_DISP_CD
                         },
                     ];
                 }
@@ -288,7 +284,6 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                 };
             }
         };
-
 
         return gridConfig;
     }
@@ -322,7 +317,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
-    
+
     //For single
     dispositionCodeFindFormMultipleGridClickOK(data) {
         this.saveSecGrpToDispCdRel(data);
@@ -336,15 +331,15 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
 
         let params = {
             "secGrpToDispCdRelList": [],
-            "securityGroup": null,
-            "businessUnit": this.userData.businessUnit
+            "securityGroup":         null,
+            "businessUnit":          this.userData.businessUnit
         };
         for (var i = 0; i < data.length; i++) {
-            if(data[i].disCode){
+            if (data[i].disCode) {
                 var exists = false;
                 for (var j = 0; j < this.secGrpToDispCdRelationGridData.length; j++) {
                     exists = false;
-    
+
                     if (!this.multiSelectFindForm && this.gridDataCopyBeforeInserting[j].disCode && (this.gridDataCopyBeforeInserting[j].disCode == data[i].disCode)) {
                         exists = true;
                         break;
@@ -352,33 +347,30 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var secGrpToDispCdRel = {
                         "gsecToDisCdRelPk": this.oldRecord.gsecToDisCdRelPk ? this.oldRecord.gsecToDisCdRelPk : 0,
-                        "securityGroup": this.domain.currentSelectedRecord.securityGroup,
-                        "disCode": data[i].disCode,
-                        "businessUnit": this.userData.businessUnit,
+                        "securityGroup":    this.domain.currentSelectedRecord.securityGroup,
+                        "disCode":          data[i].disCode,
+                        "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate()
+                        "whoModified":      this.userData.loginId,
+                        "dateModified":     this.getCurrentDate()
                     };
                     params.secGrpToDispCdRelList.push(secGrpToDispCdRel);
                     params.isDeleting = false;
                 } else {
-                    let warningMessage = this.vari[0].DUPLICATE_NC_DISP_REL_EXIST
+                    let warningMessage = this.vari[0].DUPLICATE_NC_DISP_REL_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     if (data[i].gsecToDisCdRelPk == 0) {
-                        this.setParamOnError();    
+                        this.setParamOnError();
                     } else {
                         this.multiSelectFindForm = false;
                     }
-    
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
-
-            }else{
+            } else{
                 let warningMessage = this.vari[0].ENTER_VALID_DISP_CD;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 var exists = true;
@@ -398,7 +390,6 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                         let warningMessage = result.data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-
                 } else {
                     if (this.multiSelectFindForm) {
                         this.relationDataEdited = false;
@@ -412,7 +403,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }

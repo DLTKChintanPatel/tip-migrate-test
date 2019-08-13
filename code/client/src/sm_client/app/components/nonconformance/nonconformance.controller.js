@@ -598,12 +598,17 @@ class NonconformanceController extends ComponentController {
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message) {
-                        this.$state.go('error', { "data": data.message });
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        if (data.ncTypeList) {
                         this.ncTypeListGridData = data.ncTypeList;
+                            this.ncTypeListGridData = data.ncTypeList;
                         this.domain.isNcCreating = true;
                         this.domain.isNcCreateInit = true;
                         angular.element('#NcTypeSelect').modal('show');
+                        } else {
+                            this.messageDialogBoxService.show("ERROR_ENCOUNTERED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                     }
                 });
         }
@@ -2282,6 +2287,7 @@ class NonconformanceController extends ComponentController {
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
+        elementToView.carryForwardData = (elementToView.carryForwardData == "T") ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         if (this.isFromNcUIConfig) {
             elementToView.forceRequired = elementToView.isRequired;
@@ -2368,9 +2374,14 @@ class NonconformanceController extends ComponentController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
+                            if (data.elements[i].carryForwardData) {
+                                this.popupView = this.popupView ? this.popupView : [];
+                                this.popupView.push(data.elements[i]);
+                            } else {
                             this.NCDrawerView.push(data.elements[i]);
                         }
                     }
+                }
                 }
             });
         }
@@ -2662,6 +2673,14 @@ class NonconformanceController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
+                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
+
+                    if (!data.carryForwardData || data.carryForwardData == "F") {
+                        data.carryForwardData = false;
+                    } else if (data.carryForwardData == "T") {
+                        data.carryForwardData = true;
+                    }
+                    //(elementToView.carryForwardData == "T") ? true : false;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch (this.lookUpUIElementById[key].elementType) {
                         case 'input':
@@ -3285,6 +3304,19 @@ class NonconformanceController extends ComponentController {
             }
             this.workFlowStepFind = "";
         }
+    }
+
+    checkIfSupplierNeeded(currentLineItem, causeCodeList, causeCodePopName, modalId) {
+        if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
+            let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
+            if (causeCodesWithChargeSup.length > 0 && !this.ncRecord.ncSupplier) {
+                this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
+                angular.element( '#' + modalId ).modal( 'show' );
+                return true;
+}
+            return false;
+        }
+        return false;
     }
 }
 

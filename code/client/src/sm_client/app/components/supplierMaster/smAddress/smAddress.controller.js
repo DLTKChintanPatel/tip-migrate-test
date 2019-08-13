@@ -30,7 +30,7 @@ class SmAddressController extends SupplierMasterController {
         this.initUISortingOptions();
         this.uilayoutPromise.then( res => {
             this.loadSMAddressData();
-            if (this.domain.currentSupplier && this.domain.currentSupplier.siteCode) {
+            if (this.domain.currentSupplierNumber && this.domain.currentSiteCode) {
                 this.getSiteDetails();
             } else {
                 this.clearFields();
@@ -848,7 +848,8 @@ class SmAddressController extends SupplierMasterController {
                 this.smRecord.isSmCreating = "F";
                 // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
                 // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
-                this.loadUILayout();
+                // this.loadUILayout();
+                this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             });
     }
 
