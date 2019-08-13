@@ -1,4 +1,4 @@
-// LINT_TAG 5AA634CEE5ED1451BDA76DE65585458BCBF73C18E97C45D33B4AB05A1D198F71
+// LINT_TAG F38C2587C6E07078D28FC5426BAC62DC5D5864C3029FEC2900829595BC5111AA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -44,6 +44,8 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
@@ -510,4 +512,20 @@ public class AccessController {
         return response;
     }
 
+    @RequestMapping(value = "/getMotdQueryResult", method = RequestMethod.PUT)
+    public @ResponseBody
+    MotdQueryResponseDTO getMotdList(@RequestBody MotdQueryRequestDTO request) {
+        MotdQueryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getMotdQueryResult(request);
+            }
+        } catch (Exception e) {
+            response = new MotdQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
 }
