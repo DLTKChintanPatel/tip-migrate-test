@@ -33,13 +33,16 @@
                                  name="none" autocomplete="off"/>
                             </div>
                             <div class="col-sm-6">
-                                <select class="form-control"
+                                <!-- <select class="form-control"
                                     ng-model="vm.domain.currentSelectedRecord.vlowRating"
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >
                                 <option ng-repeat="select in vm.statusCodeList track by $index" value="{{select}}">{{select}}</option>
-                                </select>
+                                </select> -->
+                                <select ng-model="vm.domain.currentSelectedRecord.vhiRating" ng-change="vm.dataChanged()" class="form-control" 
+                                ng-options="temp['supplierStatus'] as (temp['supplierStatus'] + ' - ' + (temp['statusDesc'] ? temp['statusDesc'] : '')) for temp in vm.statusCodeList"
+                                ng-disabled="vm.isScreenReadOnly"></select>
                             </div>
                         </div> 
                     </div>
@@ -49,13 +52,16 @@
                         </label>
                         <div class="row">
                             <div class="col-sm-6">
-                                <select class="form-control"
+                                <!-- <select class="form-control"
                                     ng-model="vm.domain.currentSelectedRecord.vhiRating"
                                     ng-change="vm.dataChanged()"
                                     ng-disabled="vm.isScreenReadOnly"
                                 >
                                 <option ng-repeat="select in vm.statusCodeList  track by $index" value="{{select}}">{{select}}</option>
-                                </select>
+                                </select> -->
+                                <select ng-model="vm.domain.currentSelectedRecord.vlowRating" ng-change="vm.dataChanged()" class="form-control" 
+                                ng-options="temp['supplierStatus'] as (temp['supplierStatus'] + ' - ' + (temp['statusDesc'] ? temp['statusDesc'] : '')) for temp in vm.statusCodeList"
+                                ng-disabled="vm.isScreenReadOnly"></select>
                             </div>
                         </div>
                     </div>
