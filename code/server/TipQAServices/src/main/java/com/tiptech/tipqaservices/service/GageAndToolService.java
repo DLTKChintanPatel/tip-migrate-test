@@ -1,4 +1,4 @@
-// LINT_TAG 3F9D18A4400B667BBE478043F0CDC5E1CDCABA917384AA0CDD6BD83A74F11CFB
+// LINT_TAG C125A845A12E67F123279DE204AD02E86B533173EAE627F959899FAEE194D61A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1018,7 +1018,7 @@ public class GageAndToolService {
             gtMaster.setRStatus("A");
         }
         if(isNullorEmpty(gtMaster.getUseAsFreqAdj())) {
-            gtMaster.setUseAsFreqAdj("A");
+            gtMaster.setUseAsFreqAdj("F");
         }
         if(isNullorEmpty(gtMaster.getPmStatus())) {
             gtMaster.setPmStatus("N");
