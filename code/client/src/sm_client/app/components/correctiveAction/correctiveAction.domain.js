@@ -1,4 +1,4 @@
-// LINT_TAG 451611566A8B61FFEA65F9FDB5ABC23D2EDB4DADA9A1D76B80F3A75F346D08D4
+// LINT_TAG A1C7A1A105EC449A5147A82B841B5B1A1C5BC977ABC525F3EF253C4E13E96C22
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,7 @@ class CorrectiveActionDomain {
         this.selectedListRow = null;
         this.currentCaRecordIndex = 0;
         this.currentGridResults = [];
+        this.gridList = [];
         this.caList = [];
         this.mapSource = [];
         this.memoMap = new Map();
@@ -70,6 +71,14 @@ class CorrectiveActionDomain {
 
     getCurrentGridResults () {
         return this.currentGridResults;
+    }
+
+    setGridResults(results) {
+        this.gridList = results;
+    }
+
+    getGridResults() {
+        return this.gridList;
     }
 
     // users PwAdmin security priv information
