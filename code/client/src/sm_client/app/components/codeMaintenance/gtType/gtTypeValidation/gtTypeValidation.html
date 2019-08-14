@@ -134,7 +134,7 @@
                 <div class="col-sm-4 col-md-4 col-lg-4">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MAINTENANCE_SCREEN}}">{{vm.vari[0].MAINTENANCE_SCREEN}}</legend>
-                        <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_INSPECTION_DUE}}</label>
+                        <label style="padding-left: 10px;">{{vm.vari[0].DATE_NEXT_CALIBRATION_INSPECTION_DUE}}</label>
                         <div class="col-xs-1">
                             <input type="checkbox" id="inpectiosDue" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueMaint" ng-disabled="vm.domain.screenIsViewOnly"
@@ -148,7 +148,7 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CALIBRATION_LOT_RESULT}}">{{vm.vari[0].CALIBRATION_LOT_RESULT}}</legend>
                             <div class="col-sm-4 col-md-4 col-lg-4">
-                                <label>{{vm.vari[0].DATE_CALIBRATION_STARTED}}</label>
+                                <label style="padding-left: 10px;">{{vm.vari[0].DATE_CALIBRATION_STARTED}}</label>
                                 <div class="col-xs-1">
 
                                     <input type="checkbox" id="calibrationStarted" class="ng-pristine ng-untouched ng-valid ng-empty"
@@ -157,7 +157,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
-                                <label>{{vm.vari[0].DATE_CALIBRATION_DUE}} </label>
+                                <label style="padding-left: 10px;">{{vm.vari[0].DATE_CALIBRATION_DUE}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockCalDueRslt" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueRslt" ng-disabled="vm.domain.screenIsViewOnly"
@@ -165,7 +165,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
-                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}} </label>
+                                <label style="padding-left: 10px;">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockNextCalDate" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockNextCalDate" ng-disabled="vm.domain.screenIsViewOnly"
@@ -178,9 +178,9 @@
                     <div class="row">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTIONS_IN_FORM_SUPPLIER}}">
-                                Transaction in Form supplier</legend>
+                                {{vm.vari[0].TRANSACTIONS_IN_FROM_SUPPLIER}}</legend>
                             <div class="col-sm-6 col-md-6 col-lg-6">
-                                <label>{{vm.vari[0].DATE_CALIBRATION_COMPLETED}} </label>
+                                <label style="padding-left: 10px;">{{vm.vari[0].DATE_CALIBRATION_COMPLETED}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockInDateCompleted" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockInDateCompleted" ng-disabled="vm.domain.screenIsViewOnly"
@@ -188,7 +188,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-6">
-                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label style="padding-left: 10px;">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockCalDueInSup" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueInSup" ng-disabled="vm.domain.screenIsViewOnly"
@@ -211,14 +211,14 @@
                             ng-options="item for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
-                        <label>{{vm.vari[0].REQUIRED_DATE_NEXT_CALIBRATION_DUE}}</label>
+                        <label>{{vm.vari[0].REQUIRED_DATE_NEXT_FROM_CALIBRATION_DUE}}</label>
                     </div>
                     <div class="row">
                         <select class="form-control" ng-model="vm.domain.gtType.certificateReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
-                        <label>{{vm.vari[0].REQUIRE_CERTIFICATION_NUMBER}}</label>
+                        <label>{{vm.vari[0].REQUIRE_FROM_CERTIFICATION_NUMBER}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="rrEmployeeField" class="ng-pristine ng-untouched ng-valid ng-empty"
