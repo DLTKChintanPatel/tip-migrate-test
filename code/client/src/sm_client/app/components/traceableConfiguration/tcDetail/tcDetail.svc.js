@@ -1,4 +1,4 @@
-// LINT_TAG CF51195F18F1CA0B64583F28D9B4668FDA20A1242AF70828A8F05F9F0241F4BF
+// LINT_TAG B988E1E08C4FD9B1DB1FCD6E5D6F41717020E7D5B51E833BCBA07F258AEC398E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1659,7 +1659,8 @@ class tcDetailService {
             'llcustText',
             'totalQuantity',
             'lowerLevelComments',
-            'stepOrder'
+            'stepOrder',
+            'stepOrderSub'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
