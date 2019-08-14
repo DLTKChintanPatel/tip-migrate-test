@@ -1,4 +1,4 @@
-// LINT_TAG 2F7B351D51AB5CC25C68F4CBE699F873247A872D295AC200326DE8B65DB75EB6
+// LINT_TAG 34A840F648239C7E450B8AF7EE5DCEDAF1DA9A14FFECEBBE1E1519BCE3C84718
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2806,11 +2806,15 @@ class TcDetailController extends TraceableConfigurationController {
 
     clickAddLower() {
         $log.info("clickAddLower");
-        getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
-            getGridInstance(this.tcLowerLevelGridContainer).addRow();
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        dataGrid.saveEditData().then(() => {
+            dataGrid.addRow();
             // this.lowerLevelMemo = "";
             // this.jumpToPage = true;
-            getGridInstance(this.tcLowerLevelGridContainer).saveEditData();  //23430
+            dataGrid.saveEditData();  //23430
+            this.$timeout(() => {
+                dataGrid.selectRowsByIndexes([ this.tcLowerLevelList.length - 1 ]);
+            }, 100);
         });
     }
 
