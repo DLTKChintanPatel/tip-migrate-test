@@ -1,4 +1,4 @@
-// LINT_TAG F38A2BA52D654FE0716982109F8E5D842ABA661C00EA181A60638BDE3E69115E
+// LINT_TAG CF51195F18F1CA0B64583F28D9B4668FDA20A1242AF70828A8F05F9F0241F4BF
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1744,12 +1744,18 @@ class tcDetailService {
     }
 
     onRowClick ( e ) {
-        if ( e.component.hasEditData() ) {
-            e.component.saveEditData().then( data =>{
-                e.component.editRow( e.rowIndex );
-            } );
+        if (e.component.hasEditData()) {
+            e.component.saveEditData().then(data =>{
+                e.component.editRow(e.rowIndex);
+                // setTimeout(() => {
+                //     e.component.selectRowsByIndexes(e.rowIndex);
+                // }, 0);
+            });
         } else {
-            e.component.editRow( e.rowIndex );
+            e.component.editRow(e.rowIndex);
+            // setTimeout(() => {
+            //     e.component.selectRowsByIndexes(e.rowIndex);
+            // }, 0);
         }
     }
 

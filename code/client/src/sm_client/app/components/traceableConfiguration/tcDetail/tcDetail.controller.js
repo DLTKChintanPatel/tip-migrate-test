@@ -1,4 +1,4 @@
-// LINT_TAG 77A7FAB4864E59EBD7178C60C8A65497FB44B2EF067C82F7B45DEDAB205D7697
+// LINT_TAG 2F7B351D51AB5CC25C68F4CBE699F873247A872D295AC200326DE8B65DB75EB6
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -811,13 +811,14 @@ class TcDetailController extends TraceableConfigurationController {
                         container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
                     };
                     col.editCellTemplate = (container, options) => {
-                        $('<div style="position: absolute; left: 0; top: 0; z-index: 1000;"/>').dxTextBox({
+                        container.empty();
+                        $('<div style="z-index: 1000;"/>').dxTextBox({
                             "value":          options.value,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value);
                             }
                         }).appendTo(container);
-                        container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
+                        container.append(this.$compile(`<i class="fa fa-ellipsis-v" style="position: absolute; right: 0; top: 0; z-index: 1001;" ng-disabled="!vm.domain.userCanEdit || !vm.domain.snPwadmin || !vm.domain.snPwadmin.allowLowerConfigInsert == 'T'" ng-click="vm.openPartNumberFindFormModalForLower(${options.rowIndex})"></i>`)(this.scope));
                     };
                 }
             } );
