@@ -1,4 +1,4 @@
-// LINT_TAG 5943B5C168E7473D6A5F6E3373D3F94D01FC4EBCDEC3D4737B7AE84E8AF95DB1
+// LINT_TAG 1F5A56F2AB58A4333D0EBF9FF6A600BC8D604BEFE7D79C0F44540AA26A205E9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -263,7 +263,6 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.dataCaptureLevel = "O";
         this.screenIsViewOnly = false;
         this.newRecord = true;
-        this.dataModified();
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInsertEditing = false;
@@ -272,11 +271,13 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain.customDataCalcGridData = [];
         this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
         this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
+        this.dataModified();
     }
 
     dataModified() {
         this.domain.saveDataDisable = false;
-        this.segmentRecord.dataCaptureLevel = (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLeve;
+        this.segmentRecord.dataCaptureLevel =
+        (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
     }
 
     cancelChanges() {
@@ -353,6 +354,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToCH = ((this.segmentRecord.appliesToCH == true || this.segmentRecord.appliesToCH == 'T') ? 'T' : 'F');
             newElement.appliesToRI = ((this.segmentRecord.appliesToRI == true || this.segmentRecord.appliesToRI == 'T') ? 'T' : 'F');
             newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
+
             //Prepare data to send to server-- start
             let params = angular.copy(newElement);
             //create clob---Start
@@ -698,7 +700,7 @@ class DataSegmentDetailController extends DataSegmentController {
 
         function validateGridData(self) {
             var firstRow = self.timeLapseEventListData.find(r => r.id == 0);
-            if(!firstRow){
+            if (!firstRow) {
                 self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
                 angular.element('#warningModal').modal('show');
                 return false;
@@ -736,7 +738,7 @@ class DataSegmentDetailController extends DataSegmentController {
                                 this.selectedElementType.id == 'sectionHeader' ||
                                 this.selectedElementType.id == 'radiogroup' ||
                                 this.selectedElementType.id == 'spcDataEntry' ||
-                                this.selectedElementType.id == 'customDataCalculatoin' ||
+                                this.selectedElementType.id == 'customDataCalculation' ||
                                 this.selectedElementType.id == 'timeLapseEvent');
     }
 
@@ -1003,13 +1005,11 @@ class DataSegmentDetailController extends DataSegmentController {
                 "elementId":          null
             };
 
-            
-            if(self.isFirstTimeLapseRow){
+            if (self.isFirstTimeLapseRow) {
                 newRow.id = 0;
                 self.timeLapseEventListData.unshift(newRow);
                 self.selectedTimeLapseIndex = 0;
-            }
-            else{
+            } else {
                 newRow.id = self.nextTimeLapseId++;
                 self.timeLapseEventListData.push(newRow);
                 self.selectedTimeLapseIndex = self.timeLapseEventListData.length - 1;
