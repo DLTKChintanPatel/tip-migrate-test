@@ -27,6 +27,14 @@
                         {{vm.vari[0].SR_MONTHLY_RESULT}}
                     </a>
                 </li>
+                <li id="PoDetail" role="presentation" ui-sref-active="active" style="max-width:20em">
+                    <a id="nav_sub_tab_outbound_interface" ng-attr-title="{{vm.vari[0].PO_DETAIL}}"
+                        class="inner_tab wrap-lablel"
+                        ui-sref="app.accesscontrol.businessunitsetup.businessunitintegration.businessunitpodetail.agentlog"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].PO_DETAIL}}
+                    </a>
+                </li>
             </ul>
             <ui-view></ui-view>
         </div>
