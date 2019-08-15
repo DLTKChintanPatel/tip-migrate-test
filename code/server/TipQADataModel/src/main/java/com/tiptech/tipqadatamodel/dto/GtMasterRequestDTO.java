@@ -1,4 +1,4 @@
-// LINT_TAG 452E59020B06F80F120700DD30CDE01ED5ACDB6ED824CE66B03ACA39E859CEEC
+// LINT_TAG EBEE79E76BAE9D154D4963A0A77E75A488212B638B795490FAE60C1FEE57EAC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,6 +187,7 @@ public class GtMasterRequestDTO extends BaseDTO {
     private String commentText;
     private String catalogText;
     private String toolLimitationComments;
+    private String storageType;
 
     /**
      * @return the toolNum
@@ -1912,6 +1913,14 @@ public class GtMasterRequestDTO extends BaseDTO {
 
     public void setToolLimitationComments(String toolLimitationComments) {
         this.toolLimitationComments = toolLimitationComments;
+    }
+
+    public String getStorageType() {
+        return storageType;
+    }
+
+    public void setStorageType(String storageType) {
+        this.storageType = storageType;
     }
 
 }
