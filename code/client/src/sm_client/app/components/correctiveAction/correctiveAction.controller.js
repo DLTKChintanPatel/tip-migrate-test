@@ -856,6 +856,7 @@ class CorrectiveActionController extends ComponentController {
                     self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
                     self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
                     angular.element( '#warningMessCa' ).modal( 'show' );
+                    this.scope.$broadcast( 'CA_REASSIGNED' );
                 }
             } );
         } else {
