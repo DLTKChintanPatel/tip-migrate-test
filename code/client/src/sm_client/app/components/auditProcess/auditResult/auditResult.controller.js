@@ -1,4 +1,4 @@
-// LINT_TAG 2C9AD7C7C5FDB1FA57EF9E697CE96666578FF44F6EDC667BE9BDF6477B607DE4
+// LINT_TAG 74740175CC9521AB35C18EA4E40E3796EA31B6ED86AA20B88294CE62E9E07C77
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -449,7 +449,8 @@ class AuditResultController extends AuditProcessController {
             let rowData = e.data;
             if (gridDoubleClick(e)) {
                 let params = {
-                    "casn": rowData.casn
+                    "casn":                   rowData.casn,
+                    "amIdentificationParams": this.params
                 };
                 this.$state.go('app.correctiveaction.caidentification', params);
             }
@@ -2271,11 +2272,13 @@ class AuditResultController extends AuditProcessController {
     }
 
     canMarkUnapproved() {
-        let amType = this.auditCriteriaAndDetails.amType;
-        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
-            return false;
+        if (this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.amType) {
+            let amType = this.auditCriteriaAndDetails.amType;
+            if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+                return false;
+            }
+            return true;
         }
-        return true;
     }
 
     markUnapproved() {
