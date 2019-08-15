@@ -1,4 +1,4 @@
-// LINT_TAG 8B085ECA446B1F6892CE4736B807FD9853A7D7ECC737C3DFB6E7D05BC752FD23
+// LINT_TAG F15931556C2A6D42DC5DDF0C01AC3A5E6AA5B3F5E9322E3ADB393ABCB8FA28C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,8 +60,8 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ListDMTemplatesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMDocumentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMDocumentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
@@ -828,16 +828,16 @@ public class LookupController {
         return response;
     }
     
-    @RequestMapping(value = "/find/dmTemplates", method = RequestMethod.PUT)
-    public ListDMTemplatesResponseDTO findDMTemplates(@RequestBody ListDMTemplatesRequestDTO req) {
-        ListDMTemplatesResponseDTO response = null;
+    @RequestMapping(value = "/find/dmDocuments", method = RequestMethod.PUT)
+    public ListDMDocumentsResponseDTO findDMDocuments(@RequestBody ListDMDocumentsRequestDTO req) {
+        ListDMDocumentsResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = lookupService.findDMTemplates(req);
+                response = lookupService.findDMDocuments(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new ListDMTemplatesResponseDTO();
+            response = new ListDMDocumentsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
