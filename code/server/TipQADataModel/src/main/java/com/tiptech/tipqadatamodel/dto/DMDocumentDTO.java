@@ -1,4 +1,4 @@
-// LINT_TAG 8EA60BA11B66610088544D1D1E20C8270459CE663182B54AF62B3E345799ECD2
+// LINT_TAG 56E43F29037E920B525520FB74101EC1E4C67398D5E61F3E184745B734D537E
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -7,7 +7,7 @@ import java.math.BigDecimal;
  *
  * @author tab
  */
-public class DMTemplateDTO {
+public class DMDocumentDTO {
     
     private BigDecimal dmsn;
     private String docTitle;

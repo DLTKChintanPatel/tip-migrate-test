@@ -1,4 +1,4 @@
-// LINT_TAG 2DED5B24A7FC31795908FE6D4E2903E92B33D4D0E352F5525C65B23B0181FF5D
+// LINT_TAG 4AC668B8883B5008DBFA5C2E9747F249F83EB8EFF51FFEE4BBF5959B57768594
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,6 +37,8 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.Ca6MPopup;
+import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
@@ -156,6 +158,8 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
+import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
+import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
@@ -1696,6 +1700,9 @@ public class CorrectiveActionService extends BaseDAO {
             date = correctObj.getCaDateReq();
         }
         String previousStatus = correctObj.getCaStatus();
+        if (!this.isPopup81Valid(previousStatus, correctObj, response, caTypeObj)) {
+            return response;
+        }
         switch (req.getNextState()) {
             case "WCA":
                 //server check to make sure processing from right state
@@ -3242,5 +3249,79 @@ public class CorrectiveActionService extends BaseDAO {
         CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(req.getCasn(),req.getBusinessUnit(),req.getCaLetter());
         response.setCalineCls(calineCls);
         return response;
+    }
+    
+    public Ca6MPopupDataDTO getCa6MPopupData(CaClsLetterRequestDTO req) throws Exception {
+        Ca6MPopupDataDTO response = new Ca6MPopupDataDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        Ca6MPopup ca6MPopupData = correctiveActionDAO.getCa6MPopupData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+        long ca6MPopupPk = 0;
+        if (ca6MPopupData != null) {
+            ca6MPopupPk = ca6MPopupData.getCa6MPopupPk();            
+        }
+        List<Ca6MPopupDTO> ca6MPopupCodes = correctiveActionDAO.getCa6MPopupCodes(businessUnitList, ca6MPopupPk);
+        
+        response.setCa6MPopupData(ca6MPopupData);
+        response.setCa6MPopupCodes(ca6MPopupCodes);
+        return response;
+    }
+    
+    public BaseDTO saveCa6MPopupData(Ca6MPopupDataDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        Ca6MPopup popupData = req.getCa6MPopupData();
+        popupData.setDateModified(dateUtils.getCurrentDBDate());
+        correctiveActionDAO.saveCa6MPopupData(popupData);
+        long tempCa6mPopupPk = 0;
+        if (req.getCa6MPopupData().getCa6MPopupPk() == 0) {
+            Ca6MPopup ca6MPopupData = correctiveActionDAO.getCa6MPopupData(req.getCa6MPopupData().getCasn(), req.getCa6MPopupData().getBusinessUnit(), req.getCa6MPopupData().getCaLetter()); 
+            tempCa6mPopupPk = ca6MPopupData.getCa6MPopupPk();
+        } else {
+            tempCa6mPopupPk = req.getCa6MPopupData().getCa6MPopupPk();
+        }
+        final long ca6mPopupPk = tempCa6mPopupPk;
+        List<Ca6MPopupDTO> ca6MPopupCodes = req.getCa6MPopupCodes();
+        ca6MPopupCodes.forEach((popupCodeRecord) -> {
+            Ca6MPopupCodesRel popupCodeRel = new Ca6MPopupCodesRel();
+            popupCodeRel.setCa6MPopupPk(ca6mPopupPk);
+            popupCodeRel.setgDllCodesPk(popupCodeRecord.getgDllCodesPk());
+            if ("A".equals(popupCodeRecord.getUpdated())) {
+                try {
+                    correctiveActionDAO.saveCa6MPopupCodesRel(popupCodeRel);
+                } catch (Exception ex) {
+                    Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            } else if ("D".equals(popupCodeRecord.getUpdated())) {
+                try {
+                    correctiveActionDAO.deleteCa6MPopupCodesRel(popupCodeRel);
+                } catch (Exception ex) {
+                    Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+        });
+        return response;
+    }
+    
+    private boolean isPopup81Valid(String currentStatus, Correct caRecord, CaProcessResponseDTO response, CaTypeHist caTypeRecord){
+        boolean isValid = true;
+        if (("NEW".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltDisPop()) && caTypeRecord.getTypeDisPopup() == 81) ||
+                ("WCA".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltCaPop()) && caTypeRecord.getTypeCaPopup() == 81) ||
+                ("WFL".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltFlwPop()) && caTypeRecord.getTypeFlwPopup() == 81)) {
+            List<CalineD> calineDList = correctiveActionDAO.getCalineDList(caRecord.getCasn(), caRecord.getBusinessUnit());
+            String currentLetter = "";
+            for (CalineD calineD : calineDList) {
+                if (!calineD.getCaLetter().equals(currentLetter)) {
+                    currentLetter = calineD.getCaLetter();
+                    Ca6MPopup ca6MPopupData = correctiveActionDAO.getCa6MPopupData(caRecord.getCasn(), caRecord.getBusinessUnit(), calineD.getCaLetter());
+                    if (ca6MPopupData == null) { 
+                        isValid = false;
+                        response.setMessage("THE_CA_6M_POPUP_MUST_BE_COMPLETED");
+                    }
+                }
+                if (!isValid){
+                    break;
+                }
+            }
+        }
+        return isValid;
     }
 }
