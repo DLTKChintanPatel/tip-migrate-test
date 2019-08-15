@@ -264,7 +264,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -296,7 +296,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
                     } else {
-                        this.domain.currentSelectedRecord = null;
+                        this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
@@ -346,11 +346,11 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     navToListTab() {
-        this.$state.go('app.codemaintenance.gtmaster.gtmasterlist');
+        this.$state.go('app.gtmaster.gtmastergridview');
     }
 
     navToQueryTab() {
-        this.$state.go('app.codemaintenance.gtmaster.gtmasterquery');
+        this.$state.go('app.gtmaster.gtmastergridview');
     }
 
     navToFormViewTab( forceReload, params ) {

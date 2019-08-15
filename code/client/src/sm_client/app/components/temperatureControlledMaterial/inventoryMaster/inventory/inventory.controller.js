@@ -90,7 +90,11 @@ class inventoryController extends InventoryMasterController {
     }
 
     allowShelfLifeExpirationDate() {
-        return this.domain.imSetup.allowShelfLifeExpirationEntry == 'T';
+        return this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
+    }
+
+    allowEditRemainingRoomMins() {
+        return this.domain.pwAdmin.allowEntryRemRoomMins == 'T';
     }
 
     getMemoText() {
