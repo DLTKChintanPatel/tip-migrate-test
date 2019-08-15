@@ -1,4 +1,4 @@
-// LINT_TAG 15B88171E740D18FFF0B1F46B5A6A88B0B55ADAE4A545DF7F99EB95CE147C074
+// LINT_TAG 11EDDBBC5882AD590D1822489FD0A789FFC782BABE533F402AD30C83EC6FB036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,9 @@ public class AgentOptions {
     
     @JsonProperty("TEscalationOptions.Data")
     public TEscalationOptions tEscalationOptions;
+    
+    @JsonProperty("TPODetailOptions.Data")
+    public TPODetailOptions poDetailOptions;
 
     public AgentOptions() {
         
