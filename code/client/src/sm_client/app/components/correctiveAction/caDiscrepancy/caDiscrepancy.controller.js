@@ -1,4 +1,4 @@
-// LINT_TAG 4019774E82B60FCF423246EA8B0B20CAFB2267E18B0101D1859AB4B1597BC587
+// LINT_TAG CC9E588E627E905E6625D61420BB9222F965B5B76EACA6D58B0AABEE50654D3B
 
 'use strict';
 import $log from 'hlog';
@@ -7,6 +7,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
     constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
@@ -2087,6 +2088,18 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     saveClosureAttachment(attach) {
         this.closureAttachmentSettings.attachmentGrp = attach;
+    }
+
+    showDispPopUp() {
+        if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
+            if (this.caData.caTypes.typeDisPopup == 81) {
+                this.ca6mPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#ca6mPopUpForm').modal('show');
+                    openCa6mPopUp(this, false);
+                }, 0);
+            }
+        }
     }
 }
 
