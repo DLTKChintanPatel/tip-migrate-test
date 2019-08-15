@@ -1,10 +1,11 @@
-// LINT_TAG 7CAC4E20C50685D6D0F7D07CF4CB7359D2BFA5A30D69912AF82840B172313D60
+// LINT_TAG 71BE009C55C33AB54CF8D0B5A997E3BA699A1168415FE3049BC399B5CBA7FD58
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 
 class CaFollowUpController extends CorrectiveActionController {
     constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
@@ -1392,6 +1393,18 @@ class CaFollowUpController extends CorrectiveActionController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaFlw' ).modal( 'show' );
+    }
+
+    showFlwPopUp() {
+        if (this.caData.caTypes.typeFlwPopup != null && this.caData.caTypes.typeFlwPopup > 0) {
+            if (this.caData.caTypes.typeFlwPopup == 81) {
+                this.ca6mPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#ca6mPopUpForm').modal('show');
+                    openCa6mPopUp(this, false);
+                }, 0);
+            }
+        }
     }
 }
 

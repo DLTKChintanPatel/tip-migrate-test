@@ -1,4 +1,4 @@
-// LINT_TAG F0ECDFAA498DF625DCB741594B715ED7FA217DD4F9555DDA5101B1F129031C1E
+// LINT_TAG 7A3A64B4FE18AD17E00DC19291F97B081EB37B19BDAC91B2AA14F5418DB16EFB
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -84,7 +84,7 @@ class CaListController extends CorrectiveActionController {
         this.applyMenuItemAccess ();
 
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
-            this.caListGridData = this.domain.getCurrentGridResults();
+            this.caListGridData = this.domain.getGridResults();
             this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
                 "store":    this.caListGridData,
@@ -224,7 +224,7 @@ class CaListController extends CorrectiveActionController {
                             if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
                                 self_.domain.currentCaRecordIndex = 0;
                                 self_.domain.selectedListRow = self_.domain.currentGridResults[0];
-            }
+                            }
                             self_.changeSelectedRow();
                         });
                 }
@@ -244,9 +244,9 @@ class CaListController extends CorrectiveActionController {
                     let self_ = this;
                     if (newFilter || newSortOptions) {
                         self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.setCurrentGridResults(items);
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self.domain.setCurrentGridResults(items);
                             // if ( !self_.firstLoad ) {
                             //     self_.domain.currentCaRecordIndex = 0;
                             //     self_.setRecord( ( self_.domain.getCurrentGridResults()[self_.domain.currentCaRecordIndex] ), self_.parentScope );
@@ -254,9 +254,9 @@ class CaListController extends CorrectiveActionController {
                             // } else {
                             //     self_.firstLoad = false;
                             // }
-                        });
+                            });
+                    }
                 }
-            }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -368,6 +368,7 @@ class CaListController extends CorrectiveActionController {
                     } );
                     this.firstLoad = true;
                     this.domain.setCurrentGridResults( this.caListGridData );
+                    this.domain.setGridResults( this.caListGridData );
                     if (this.caListGridData && this.caListGridData.length == 1) {
                         this.domain.currentCaRecordIndex = 0;
                         this.domain.setSelectedListRow(this.caListGridData[0]);

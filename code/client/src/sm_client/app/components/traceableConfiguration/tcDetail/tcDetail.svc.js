@@ -1,4 +1,4 @@
-// LINT_TAG F38A2BA52D654FE0716982109F8E5D842ABA661C00EA181A60638BDE3E69115E
+// LINT_TAG B988E1E08C4FD9B1DB1FCD6E5D6F41717020E7D5B51E833BCBA07F258AEC398E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1659,7 +1659,8 @@ class tcDetailService {
             'llcustText',
             'totalQuantity',
             'lowerLevelComments',
-            'stepOrder'
+            'stepOrder',
+            'stepOrderSub'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
@@ -1744,12 +1745,18 @@ class tcDetailService {
     }
 
     onRowClick ( e ) {
-        if ( e.component.hasEditData() ) {
-            e.component.saveEditData().then( data =>{
-                e.component.editRow( e.rowIndex );
-            } );
+        if (e.component.hasEditData()) {
+            e.component.saveEditData().then(data =>{
+                e.component.editRow(e.rowIndex);
+                // setTimeout(() => {
+                //     e.component.selectRowsByIndexes(e.rowIndex);
+                // }, 0);
+            });
         } else {
-            e.component.editRow( e.rowIndex );
+            e.component.editRow(e.rowIndex);
+            // setTimeout(() => {
+            //     e.component.selectRowsByIndexes(e.rowIndex);
+            // }, 0);
         }
     }
 

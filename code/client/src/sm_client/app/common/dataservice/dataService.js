@@ -1,4 +1,4 @@
-// LINT_TAG 15F687996FC994290EADFFBE4666EFF71F8B71022E5CB541FFC5496EF375D81
+// LINT_TAG 5E244F841F09DF9253EF8D2C3911F0BBE9AFF6C4482CC70CA3B69F00F564E589
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7740,6 +7740,14 @@ class DataService {
 
     massUpdateInventoryList(params) {
         return this.doPut('tcm/massUpdateInventoryList', params);
+    }
+
+    getCa6MPopupData(params) {
+        return this.doPut("ca/getCa6MPopupData", params);
+    }
+
+    saveCa6MPopupData(params) {
+        return this.doPut("ca/saveCa6MPopupData", params);
     }
 
     static factory($q, $http, restService) {
