@@ -1,4 +1,4 @@
-// LINT_TAG B8B0DD9C19BFCF447BDDF5805A215803CBBC1F9C7677C139279B968D9D5E14CE
+// LINT_TAG 20DA16E63AC6CC67DBDE6BF5BA7CD34B9FED701C13F9ADC91E42FB5893F698E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -977,27 +977,30 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
 
-        self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData.planApprovalStatus != null &&
+        self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
             rowData.planApprovalStatus != 'APPROVED');
+        if (rowData) {
+            let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
+            let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+            let timeLapseWarningPromise = self.checkForTimeLapseWarning();
 
-        let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
-        let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
-        let timeLapseWarningPromise = self.checkForTimeLapseWarning();
-
-        // rjw: we need the record changed broadcast to fire after Operations are loaded,
-        // otherwise the SFE Nonconformance list cannot load and be configured correctly.
-        promise1.then(function () {
-            promise2.then(function () {
-                timeLapseWarningPromise.then(function() {
-                    let promise3 = self.verifyOrCorrectActivePage(self);
-                    promise3.then(function () {
-                        $log.info("SFE WOrkOrder changed & Operations loaded");
-                        self.scope.$broadcast('SFE_RECORD_CHANGED');
-                        deferred.resolve();
+            // rjw: we need the record changed broadcast to fire after Operations are loaded,
+            // otherwise the SFE Nonconformance list cannot load and be configured correctly.
+            promise1.then(function () {
+                promise2.then(function () {
+                    timeLapseWarningPromise.then(function() {
+                        let promise3 = self.verifyOrCorrectActivePage(self);
+                        promise3.then(function () {
+                            $log.info("SFE WOrkOrder changed & Operations loaded");
+                            self.scope.$broadcast('SFE_RECORD_CHANGED');
+                            deferred.resolve();
+                        });
                     });
                 });
             });
-        });
+        } else {
+            deferred.resolve();
+        }
         return deferred.promise;
     }
 
@@ -4617,7 +4620,7 @@ class ShopFloorExecutionController extends ComponentController {
                             break;
                         }
                         case 'customDataCalculation': {
-                            if(this.savedCustomDataCalcElementId && element.elementId == this.savedCustomDataCalcElementId) {
+                            if (this.savedCustomDataCalcElementId && element.elementId == this.savedCustomDataCalcElementId) {
                                 data.numberValue = this.customElementData[key];
                             } else {
                                 data = null;
@@ -4628,7 +4631,7 @@ class ShopFloorExecutionController extends ComponentController {
                             break;
                         }
                     }
-                    if(data) {
+                    if (data) {
                         customElementDataDTO.push(data);
                     }
                 }
@@ -6096,7 +6099,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isRecordSelected() {
-        return this.domain.selectedWorkOrderData.workOrder ? true : false;
+        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? true : false);
     }
 
     //get SN PwAdmin Data
@@ -7181,7 +7184,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customElementData[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id][i].measure;
                         }
                     }
-                    this.savedCustomDataCalcElementId = customCalcElement.id; 
+                    this.savedCustomDataCalcElementId = customCalcElement.id;
                     this.saveInitCustomElementsData();
                 } else {
                     gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
