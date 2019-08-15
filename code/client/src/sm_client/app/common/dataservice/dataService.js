@@ -7737,7 +7737,11 @@ class DataService {
     getMotdQueryResult(params) {
         return this.doPut('/getMotdQueryResult', params);
     }
-    
+
+    massUpdateInventoryList(params) {
+        return this.doPut('tcm/massUpdateInventoryList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
