@@ -1,4 +1,4 @@
-// LINT_TAG FD79E50D25C5CA71EBC85C9293EC9B3B3F08A729CA77027919F00CF6FC11EA53
+// LINT_TAG 1A0BEC301C263F1BB7F385854D93374AD7469697620DEA3B789878B5D60C8CE4
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,4 +22,7 @@ public class TPODetailOptions {
 
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonProperty("NoOfDaysToPurgeLog")
+    public Long noOfDaysToPurgeLog;
 }

@@ -8224,3 +8224,7 @@ CA_6M_CODE_TYPE=Code Type
 SELECT_A_RECORD=Please select a record before continuing.
 SELECT_PRIMARY_CAUSE=Please select a Primary Cause before continuing.
 THE_CA_6M_POPUP_MUST_BE_COMPLETED=The Pop Up must be completed before processing to the next status.
+OBTAIN_ROUTE_CODE_FROM_ITEM_MASTER_AND_UPDATE_PURCHASE_DETAIL_RECORD_WHEN_REPROCESSING_A_LINE_ITEM = Obtain Route Code from Item Master and Update Purchase Detail record when Reprocessing a Line Item
+PO_DETAIL = PO Detail
+ENABLE = Enable
+DISABLE = Disable
