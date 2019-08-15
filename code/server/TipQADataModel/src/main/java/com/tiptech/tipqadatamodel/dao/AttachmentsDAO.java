@@ -1,4 +1,4 @@
-// LINT_TAG D8D252B92457E2A8B3A714E087D41394F42462AE4D985E413ABAD414870C8B00
+// LINT_TAG 7DBBCA31465EA04B97CC360EDD4BCA6FDCD9EDCF1E0CEB0353A4E2CACA14A136
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -336,6 +336,8 @@ public class AttachmentsDAO extends BaseDAO {
         }
         if(req.isFindFillInTemplates()) {
             sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
+        } else {
+            sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
         }
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
