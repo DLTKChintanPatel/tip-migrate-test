@@ -1,4 +1,4 @@
-// LINT_TAG AF90CC1477EED8A2284B20CC37D6F3448CA31F4A4CC91B106DF0441C0C44732D
+// LINT_TAG 7AA25D10169B5C1E0952EFC6E75B09CEFFC6328BF7BE8E31DEAF4F1A555FECFB
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1863,6 +1863,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaCause' ).modal( 'show' );
+    }
+
+    showCAPopUp() {
+        if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
+            if (this.caData.caTypes.typeCaPopup == 81) {
+                this.ca6mPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#ca6mPopUpForm').modal('show');
+                    openCa6mPopUp(this, false);
+                }, 0);
+            }
+        }
     }
 }
 
