@@ -1,4 +1,4 @@
-// LINT_TAG 7F3B310472AD0F3ABB6DD0AE35C13C947D162316288F33ECED073129FAD8D88E
+// LINT_TAG DD0682EFE198A1ED7D5FD2EB9A8512598C48499FF9A3B5865001C73A6E8917E3
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -674,15 +674,15 @@ class GTMasterIdentificationController extends GTMasterController {
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-        this.setElementState("stockRoom", "F", this.gttypedomain.gtType.locValidate, "F");
-        this.setElementState("toolNum", "F", this.gttypedomain.gtType.calStdValidate, "F");
-        this.setElementState("category", "F", this.gttypedomain.gtType.categoryValidate, "F");
-        this.setElementState("fedSupplyCode", "F", this.gttypedomain.gtType.fedSupplyCodeValidate, "F");
-        this.setElementState("fedSupplyClass", "F", this.gttypedomain.gtType.fedSupplyClassValidate, "F");
-        this.setElementState("manufacturer", "F", this.gttypedomain.gtType.manufacturerValidate, "F");
-        this.setElementState("toolClass", "F", this.gttypedomain.gtType.toolClassValidate, "F");
-        this.setElementState("poNumber", "F", this.gttypedomain.gtType.poValidate, "F");
-        this.setElementState("partNumber", "F", this.gttypedomain.gtType.pnValidate, "F");
+        this.setElementState("stockRoom", "F", this.gtType.locValidate, "F");
+        this.setElementState("toolNum", "F", this.gtType.calStdValidate, "F");
+        this.setElementState("category", "F", this.gtType.categoryValidate, "F");
+        this.setElementState("fedSupplyCode", "F", this.gtType.fedSupplyCodeValidate, "F");
+        this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
+        this.setElementState("manufacturer", "F", this.gtType.manufacturerValidate, "F");
+        this.setElementState("toolClass", "F", this.gtType.toolClassValidate, "F");
+        this.setElementState("poNumber", "F", this.gtType.poValidate, "F");
+        this.setElementState("partNumber", "F", this.gtType.pnValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -694,15 +694,15 @@ class GTMasterIdentificationController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.gttypedomain.gtType.locValidate = self.lookUpUIElementById.stockRoom.validationType;
-        self.gttypedomain.gtType.calStdValidate = self.lookUpUIElementById.toolNum.validationType;
-        self.gttypedomain.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
-        self.gttypedomain.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
-        self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
-        self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
-        self.gttypedomain.gtType.manufacturerValidate = self.lookUpUIElementById.manufacturer.validationType;
-        self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
-        self.gttypedomain.gtType.poValidate = self.lookUpUIElementById.poNumber.validationType;
+        self.gtType.locValidate = self.lookUpUIElementById.stockRoom.validationType;
+        self.gtType.calStdValidate = self.lookUpUIElementById.toolNum.validationType;
+        self.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
+        self.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
+        self.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
+        self.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
+        self.gtType.manufacturerValidate = self.lookUpUIElementById.manufacturer.validationType;
+        self.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
+        self.gtType.poValidate = self.lookUpUIElementById.poNumber.validationType;
 
         self.gttypedomain.setRecordEdited();
     }
@@ -1504,7 +1504,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue":               "storageType",
                 "codePropertyName":        "storageType",
                 "descriptionPropertyName": "storageTypeDesc",
-                "ngChangeEventName":       "gtStatusCodeUpdated",
+                "ngChangeEventName":       "dataModified",
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,

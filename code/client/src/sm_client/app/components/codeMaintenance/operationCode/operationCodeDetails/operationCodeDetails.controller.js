@@ -1,4 +1,4 @@
-// LINT_TAG 369FDB83EE95A6A0CBB5836F31A8363FCB233CDB346008F3855AE78334D72C74
+// LINT_TAG FA1E2C9A69DAAFC974E8838C4F051FEE6AC61AD8FB42CE01F6DC7257535841D
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -527,6 +527,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
+                            this.operationRecord.commonOperation = data.operationRecord.commonOperation == 'T' ? true : false;
                             this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();
                             this.requiredToolsList = data.requiredToolsList;
