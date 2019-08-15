@@ -110,12 +110,14 @@ class inventoryController extends InventoryMasterController {
                     } else {
                         this.timeout(()=>{
                             this.memoText = data.data.memoHtml;
+                            $("#inventoryTabMemo").html(data.data.memoHtml);
                         });
                         this.prevMemoText = data.data.memoHtml;
                     }
                 });
         } else {
             this.memoText = '';
+            $("#inventoryTabMemo").html('');
         }
     }
 
@@ -231,7 +233,7 @@ class inventoryController extends InventoryMasterController {
             },
             "businessUnit":   this.userData.businessUnit,
             "commentUpdated": this.prevMemoText == this.memoText ? false : true,
-            "commentText":    this.memoText,
+            "commentText":    this.removeHeadAndBodyTagsFromHTML(this.memoText),
             "isNew":          this.domain.newRecord
         };
 
