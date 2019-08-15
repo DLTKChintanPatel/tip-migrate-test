@@ -1,4 +1,4 @@
-// LINT_TAG 3436EB062A7D8EB6CE6C34082E098DC000BC6A1F0AA5E6BB6EC08907161C7E65
+// LINT_TAG 96809AABBFD91C0631B95C9D69B60E05BAB95A4AC931682EB62EBC8ECB1CD3F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,7 @@ import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -1442,6 +1443,32 @@ public class CorrectiveActionController {
         } catch (Exception e) {
             response = new CaClsLetterResponseDTO();
             //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCa6MPopupData", method = RequestMethod.PUT)
+    public @ResponseBody Ca6MPopupDataDTO getCa6MPopupData(@RequestBody CaClsLetterRequestDTO req) {
+        Ca6MPopupDataDTO response = null;
+        try {
+            response = correctiveActionService.getCa6MPopupData(req);
+        } catch (Exception e) {
+            response = new Ca6MPopupDataDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/saveCa6MPopupData", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO saveCa6MPopupData(@RequestBody Ca6MPopupDataDTO req) {
+        BaseDTO response = null;
+        try {
+            response = correctiveActionService.saveCa6MPopupData(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
         return response;
