@@ -8226,3 +8226,6 @@ SELECT_PRIMARY_CAUSE=Please select a Primary Cause before continuing.
 THE_CA_6M_POPUP_MUST_BE_COMPLETED=The Pop Up must be completed before processing to the next status.
 OBTAIN_DM_TEMPLATE = Obtain DM Template
 LINK_TO_FILE = Link to File
+ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS = Attempted to enter File Address as a Web Address.
+PATH = PATH
+ENTER_A_FILE_ADDRESS = Enter a File Address
