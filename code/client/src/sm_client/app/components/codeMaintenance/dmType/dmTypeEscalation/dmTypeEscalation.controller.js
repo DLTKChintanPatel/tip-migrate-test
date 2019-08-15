@@ -1,12 +1,12 @@
-// LINT_TAG B9C9570E97E8B4C4661A7D072AB22F248887EC30BA1C8D58388BFE43C91CBACE
+// LINT_TAG 33C31B07726C17A86458AF628C0946363CFDE27FE64F4A921238BAEEDA459C7C
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 import { openNotificationTemplateFindForm } from "../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
 
 class dmTypeEscalationController extends dmTypeController {
-    constructor(dmTypeEscalationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
-        super('dmTypeEscalation', dataService, dmtypedomain, dmTypeEscalationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeEscalationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTypeEscalation', dataService, dmtypedomain, dmTypeEscalationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

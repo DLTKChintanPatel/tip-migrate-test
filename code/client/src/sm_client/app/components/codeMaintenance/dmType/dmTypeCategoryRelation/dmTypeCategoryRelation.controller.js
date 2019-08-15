@@ -1,4 +1,4 @@
-// LINT_TAG E2EC040BBA35D135AF93D999BC38F253BAAAF528A8E4292F9090E4595D3ABEAE
+// LINT_TAG 1782393BAB6B1732A262C6E4F2264C757EF6DC59F8DB7F74AE758683983214AE
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -8,8 +8,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import * as dx from 'DevExpress';
 
 class dmCategoryController extends dmTypeController {
-    constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile) {
-        super('dmCategoryController', dataService, dmtypedomain, ncTypeSetupTaskPlanTemplateService, $state, $stateParams, $q, $scope, $timeout, $compile);
+    constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
+        super('dmCategoryController', dataService, dmtypedomain, ncTypeSetupTaskPlanTemplateService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

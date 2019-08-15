@@ -1,18 +1,18 @@
-// LINT_TAG 79195F5BACB1BCB93CEDD4F6687780ADFFE6893DC21C22ECFDC1AFB57BD0CE9F
+// LINT_TAG CE4EB55839EBE1C6A04C65C6B647C345F7EA7FB289C196ADACF4CC05346FD742
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 
 class dmTypeVoidRevReassignController extends dmTypeController {
-    constructor(dmTypeVoidRevReassignService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
-        super('dmTypeVoidRevReassign', dataService, dmtypedomain, dmTypeVoidRevReassignService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeVoidRevReassignService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTypeVoidRevReassign', dataService, dmtypedomain, dmTypeVoidRevReassignService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.dmTypeVoidRevReassignService = dmTypeVoidRevReassignService;
         this.manageScreenAccess();
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -30,22 +30,22 @@ class dmTypeVoidRevReassignController extends dmTypeController {
         } );
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isDMTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
 
     reassignPromptModified() {
-        if(this.domain.dmType.promptForCommentsReassign == 'F') {
+        if (this.domain.dmType.promptForCommentsReassign == 'F') {
             this.domain.dmType.forceReassignComment = 'F';
         }
         this.dataModified();
     }
 
     reversePromptModified() {
-        if(this.domain.dmType.promptForCommentsReverse == 'F') {
+        if (this.domain.dmType.promptForCommentsReverse == 'F') {
             this.domain.dmType.forceReverseComment = 'F';
         }
         this.dataModified();
