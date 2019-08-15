@@ -8172,7 +8172,6 @@ PLEASE_ENTER_SERIAL_NUMBER = Please enter Serial Number
 MUST_COMPLETE = Must Complete
 AUTO_DISPLAY = Auto Display
 TRACEABLE_SERIAL_NUMBER = Traceable Serial Number
-
 LOGGED_IN_USERS = Logged In Users
 LOGIN_ID = Login Id
 CONNECT_TIME = Connect Time
@@ -8190,7 +8189,6 @@ APPLIES_TO_SELECTION_IS_REQUIRED = Atleast one "Applies to" selection is require
 IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB = If you are using a Cause Code that has Charge Supplier With Failure set to true, you must enter a supplier on the Identification Tab.
 THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID=The Document you are about to view has been marked as Void, would you like to still view this document?
 VOID_COMMENTS_TITLE = Comments on Why this Document is being Voided
-
 UPDATE_FAILED=Update failed!
 COMM_CRIT_NOT_FOUND=Common criteria not found.
 FAILED_TO_DELETE=Failed to delete the record.
@@ -8198,7 +8196,6 @@ CANNOT_DELETE=Cannot delete this record.
 AQL_RELATION=AQL Relation
 ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK = Allow Transaction / Allocation for Lab Work 
 ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY = Allow Transaction / Allocation for Lab Work Only
-
 MOTD=Message of the day
 MOTD_TITLE=Title (Summary)
 MOTD_EXPIRE_DATE=Date MOTD Expires
@@ -8213,3 +8210,17 @@ THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_
 
 PLEASE_SELECT_AN_INVENTORY_STATUS = Please select an Inventory Status
 MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY = Mass Update has been performed successfully
+TRANSACTIONS_IN_FROM_SUPPLIER=Transactions In From Supplier
+REQUIRED_DATE_NEXT_FROM_CALIBRATION_DUE=Required Date Next Calibration Due on Check in From Supplier Screen
+REQUIRE_FROM_CERTIFICATION_NUMBER=Require Certification Number on Check in From Supplier Screen
+ADD_CAUSE=Add Cause
+REMOVE_CAUSE=Remove Cause
+PRIMARY_CAUSE=Primary cause
+SECONDARY_CAUSE=Secondary cause
+TERTIARY_CAUSE=Tertiary cause
+CA_6M_POPUP_CODE=Code
+CA_6M_POPUP_ADD_CODES=CA 6M Popup Add Codes
+CA_6M_CODE_TYPE=Code Type
+SELECT_A_RECORD=Please select a record before continuing.
+SELECT_PRIMARY_CAUSE=Please select a Primary Cause before continuing.
+THE_CA_6M_POPUP_MUST_BE_COMPLETED=The Pop Up must be completed before processing to the next status.
