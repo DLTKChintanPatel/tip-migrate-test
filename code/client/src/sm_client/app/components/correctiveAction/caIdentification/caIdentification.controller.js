@@ -1,4 +1,4 @@
-// LINT_TAG 200EFE5E9105258A3C54C2785F483B3C63548A9CD9542A679ACB4EFF090AF723
+// LINT_TAG 952B529452B8CC3DCBF550A8ACA6A40B64E2C54B80C72E1BAF5660DAB869A1D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -34,6 +34,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.location = $location;
         this.caIdentificationService = caIdentificationService;
         this.messageDialogBoxService = messageDialogBoxService;
+        if (this.stateParams && this.stateParams.amIdentificationParams) {
+            this.domain.setAmIdentificationParams(this.stateParams.amIdentificationParams);
+        }
 
         //if redirected from a ca-link
         let url = new URL(window.location.href);

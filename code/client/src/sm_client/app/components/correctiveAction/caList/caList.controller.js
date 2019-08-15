@@ -1,4 +1,4 @@
-// LINT_TAG 7A3A64B4FE18AD17E00DC19291F97B081EB37B19BDAC91B2AA14F5418DB16EFB
+// LINT_TAG 9EE1612575FD762DB6976471720493C9918176D8E39E90B2B3E8CF41BC39F3EC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -459,6 +459,7 @@ class CaListController extends CorrectiveActionController {
     }
 
     changeSelectedRow (preserve) {
+        this.domain.clearPreviousStateData();
         let dataGrid = getGridInstance( this.caListGridContainer );
         if (dataGrid.pageSize() != 8) {
             dataGrid.pageSize(8);
