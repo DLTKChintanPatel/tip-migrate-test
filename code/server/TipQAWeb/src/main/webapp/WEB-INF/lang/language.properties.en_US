@@ -8225,3 +8225,4 @@ SELECT_A_RECORD=Please select a record before continuing.
 SELECT_PRIMARY_CAUSE=Please select a Primary Cause before continuing.
 THE_CA_6M_POPUP_MUST_BE_COMPLETED=The Pop Up must be completed before processing to the next status.
 OBTAIN_DM_TEMPLATE = Obtain DM Template
+LINK_TO_FILE = Link to File
