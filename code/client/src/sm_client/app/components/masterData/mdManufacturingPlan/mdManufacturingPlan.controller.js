@@ -1,4 +1,4 @@
-// LINT_TAG F5A7E86D93E84C3691A0B1E3F330A8137E9F485244B1D46B0034BB34BA3B3D31
+// LINT_TAG 728E8392852E777AB2663F744971331BAA73AC2D128F70FD1C493E2F5F2ED080
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -43,6 +43,19 @@ class MdManufacturingPlanController extends masterDataController {
         if (this.domain.planningApprovalTypeList.length == 0) {
             this.loadPlanningApprovalTypeList();
         }
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     loadPlanningTypeList() {
