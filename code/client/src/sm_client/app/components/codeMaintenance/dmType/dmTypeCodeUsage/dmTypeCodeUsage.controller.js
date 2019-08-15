@@ -1,11 +1,11 @@
-// LINT_TAG E99079E7E31C5E53A9C353C250EB8271F2A8CA0953AD22BF3A3964D41BFE2098
+// LINT_TAG 60960F8243CEBADFCFC13C7BA9858BE69C45CB328B91A71E1C6C22FADC1BDD2
 'use strict';
 import $log from 'hlog';
 import DmTypeController from '../dmType.controller';
 
 class DmTypeCodeUsageController extends DmTypeController {
-    constructor(dmTypeCodeUsageService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout){
-        super('dmTypeCodeUsage', dataService, dmtypedomain, dmTypeCodeUsageService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeCodeUsageService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTypeCodeUsage', dataService, dmtypedomain, dmTypeCodeUsageService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
@@ -14,7 +14,7 @@ class DmTypeCodeUsageController extends DmTypeController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -32,48 +32,48 @@ class DmTypeCodeUsageController extends DmTypeController {
         } );
     }
 
-    manageScreenAccess(){
+    manageScreenAccess() {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
         this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.userData.businessUnit != this.domain.dmType.businessUnit){
+        if (this.userData.businessUnit != this.domain.dmType.businessUnit) {
             this.screenIsViewOnly = true;
-            this.gridCanEdit = !this.screenIsViewOnly
+            this.gridCanEdit = !this.screenIsViewOnly;
         }
     }
 
-    useSerialFromSnEdit(val){
+    useSerialFromSnEdit(val) {
         this.domain.setEditedNcType('useSerialFromSn', val);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('forceSerialUse', 'F');
         }
     }
     allowConfigUpdateRrEdit(val) {
         this.domain.setEditedNcType('allowConfigUpdateRr', this.domain.ncType.allowConfigUpdateRR);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
             this.domain.setNcTypeAndEditedType('allowConfigUpdateWd', 'F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl','F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo','F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl', 'F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo', 'F');
         }
     }
 
-    usingCaTraceEdit(val){
+    usingCaTraceEdit(val) {
         this.domain.setEditedNcType('usingCaTrace', val);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('pventClsWOpnCa', 'F');
-            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation','F');
+            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation', 'F');
             this.enablePartCostEvaluationFalseExtend();
         }
     }
 
     enablePartCostEvaluationEdit(val) {
         this.domain.setEditedNcType('enablePartCostEvaluation', val);
-        if(val == 'F') {
+        if (val == 'F') {
             this.enablePartCostEvaluationFalseExtend();
         }
     }
 
-    enablePartCostEvaluationFalseExtend(){        
+    enablePartCostEvaluationFalseExtend() {
         this.domain.setNcTypeAndEditedType('useTypeToCaTypeRel', 'F');
         this.domain.setNcTypeAndEditedType('partCost', null);
         this.domain.setNcTypeAndEditedType('pieceCostUsed', 'TP');

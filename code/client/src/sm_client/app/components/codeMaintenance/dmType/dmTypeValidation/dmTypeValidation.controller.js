@@ -1,11 +1,11 @@
-// LINT_TAG 584504B30799F6A235696B4C5D71954DEDCB8EF27BADB1ED535E56FB1A3E78DA
+// LINT_TAG 90B672463B35F6855DC67028AD1BA59A3A7397E2278BEE65BA30718C814DF54E
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
 
 class dmTypeValidationController extends dmTypeController {
-    constructor(dmTypeValidationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout) {
-        super('dmTypeValidation', dataService, dmtypedomain, dmTypeValidationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dmTypeValidationService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('dmTypeValidation', dataService, dmtypedomain, dmTypeValidationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;

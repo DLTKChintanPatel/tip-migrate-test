@@ -1,4 +1,4 @@
-// LINT_TAG 6E5DA160C4192A4AFE4BCB777A1E54F3FE89B5305C776138EF8E023E801DD7AA
+// LINT_TAG 2C9AD7C7C5FDB1FA57EF9E697CE96666578FF44F6EDC667BE9BDF6477B607DE4
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -302,7 +302,10 @@ class AuditResultController extends AuditProcessController {
                 this.gridInstance.selectRowsByIndexes(0);
                 // self1.changeRow(e.component.getSelectedRowsData( 0 )[0], e.component);
             } else {
-                e.component.selectRowsByIndexes(e.component.getRowIndexByKey(this.selRowKey));
+                var selectedRowKeys = e.component.getSelectedRowKeys();
+                if (selectedRowKeys.length < 1) {
+                    e.component.selectRowsByIndexes(e.component.getRowIndexByKey(this.selRowKey));
+                }
             }
             /* var selectedRowKeys = e.component.getSelectedRowKeys();
              if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
@@ -459,7 +462,7 @@ class AuditResultController extends AuditProcessController {
         this.selRowKey = rowData;
         this.selRowData = rowData;
         this.updateCriteriaSection(rowData);
-        gridInstance.editRow(gridInstance.getRowIndexByKey(rowData));
+        //gridInstance.editRow(gridInstance.getRowIndexByKey(rowData));
     }
 
     defaultUiFields() {
@@ -1009,7 +1012,7 @@ class AuditResultController extends AuditProcessController {
                     this.checkForCaRequired();
                     if (this.auditCriteriaGridData && this.auditCriteriaGridData.length > 0 && this.gridInstance) {
                         this.changeRow( this.auditCriteriaGridData[0], this.gridInstance);
-                        this.gridInstance.selectRowsByIndexes(0);
+                        this.gridInstance.clearSelection(0);
                     }
                 });
         }

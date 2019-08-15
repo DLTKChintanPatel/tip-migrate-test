@@ -1,11 +1,11 @@
-// LINT_TAG CB74786E2FBF5BAF4A7A42858DC91502EA903B45B3B42AED6098CAFE23335A3B
+// LINT_TAG 6D3933111D7A5102B95CECFC256A500ADD4674BC17F424FB54F052E30B64C19A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../../components.controller';
 
 class DMTypeController extends ComponentController {
-    constructor(name, dataService, dmtypedomain, dmtypeservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, dmtypedomain, dmtypeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = dmtypedomain;
         this.dmtypeservice = dmtypeservice;
@@ -17,6 +17,7 @@ class DMTypeController extends ComponentController {
         this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.useHistory = "";
         this.newDMType = false;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (this.userData.menuAccessMap.DMfrmDmType651) {
             if (this.userData.menuAccessMap.DMfrmDmType651.accessType == "E") {
@@ -33,7 +34,7 @@ class DMTypeController extends ComponentController {
         }
 
         $scope.$on('tip:logout', () => {
-            $log.info("ncCauseCorrective tip:logout");
+            $log.info(" tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
@@ -357,6 +358,33 @@ class DMTypeController extends ComponentController {
         } else {
             return true;
         }
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let allowedState = [ 'app.dmtype.dmtypeactivation', 'app.dmtype.dmtypecodeusage', 'app.dmtype.dmtypecomments', 'app.dmtype.dmtypeescalation', 'app.dmtype.dmtypeintegration', 'app.dmtype.dmtypevalidation', 'app.dmtype.dmtypevoidrevreassign' ];
+        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable) && !allowedState.includes(goingToState);
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false; }
+                break;
+        }
+        return doLogout;
     }
 }
 
