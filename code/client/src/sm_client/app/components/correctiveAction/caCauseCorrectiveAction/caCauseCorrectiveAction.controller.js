@@ -1,4 +1,4 @@
-// LINT_TAG D7717F6EDE7AF86262503CF59D57BA97848F0873109E32476628625D0E3A3E4D
+// LINT_TAG EB765C0092A344368A4C4988C305474DF4B49BB23CD924845CCEC4EDEDBDB88
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -869,7 +869,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
         }
-        this.setElementState( "actionDueDate", "F", "O", "F" );
+        this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit != 'T', "O", "F" );
     }
 
     populateCodes () {
