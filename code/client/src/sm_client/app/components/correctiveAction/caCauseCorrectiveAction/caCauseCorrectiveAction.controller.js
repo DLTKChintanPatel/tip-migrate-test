@@ -1,4 +1,4 @@
-// LINT_TAG EB765C0092A344368A4C4988C305474DF4B49BB23CD924845CCEC4EDEDBDB88
+// LINT_TAG 290E272E0386085719C04BC59C036A29878644FD8159F955BB31CF9E3F17FA54
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1754,7 +1754,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     getStandardTextMemo ( selectedRowData ) {
         $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   "CA",
+            "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standMessMtsn,
             "businessUnit": selectedRowData.businessUnit

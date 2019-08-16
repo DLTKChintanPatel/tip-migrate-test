@@ -1,4 +1,4 @@
-// LINT_TAG A2D50DBE232A0835227ACEE176ECFB64577B4A80DB049A7739E9DB6A4BFCB1D9
+// LINT_TAG 7F752B4DBA20FAC61D420AF51B13C7F08032B089BFE8C12E09A6D10512D37651
 
 'use strict';
 import $log from 'hlog';
@@ -1835,7 +1835,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     getStandardTextMemo ( selectedRowData ) {
         $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   "CA",
+            "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standMessMtsn,
             "businessUnit": selectedRowData.businessUnit
