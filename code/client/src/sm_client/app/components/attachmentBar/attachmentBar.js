@@ -1,4 +1,4 @@
-// LINT_TAG 667608095C1871BB86D135FBBEF54270AA9506AB42A3E3689981D5BB5B5C029B
+// LINT_TAG DC50B7464FD0531F2F66BD92DA47F3CBA75B2568E62239E9BAF4D97739D12A4A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -81,11 +81,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
     var getDefaultModalSettings = function () {
         return {
-            "modalHeader":     "Warning:",
+            "modalHeader":     thisScope.vari[0].WARNING + ":",
             "modalMessage":    "",
             "canShowCancel":   false,
-            "modalOkText":     "Ok",
-            "modalCancelText": "Cancel"
+            "modalOkText":     thisScope.vari[0].OK,
+            "modalCancelText": thisScope.vari[0].CANCEL
         };
     };
 
@@ -200,7 +200,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
                 } else {
                     var modalSettings = getDefaultModalSettings();
-                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
                     modalSettings.modalMessage = response.data.message;
 
                     showModal( modalSettings );
@@ -231,7 +231,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
                 } else {
                     var modalSettings = getDefaultModalSettings();
-                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
                     modalSettings.modalMessage = response.data.message;
 
                     showModal( modalSettings );
@@ -280,7 +280,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             inputElem = document.createElement( "INPUT" );
             inputElem.setAttribute( "type", "file" );
             inputElem.setAttribute( "ng-model", "file" );
-            inputElem.setAttribute( "ng-change", "uploadFileChecks()" );
+            inputElem.setAttribute( "ng-change", "uploadFileChecks(false)" );
             //inputElem = document.getElementById('fileSelect');
 
             inputElem.addEventListener( 'change', function ( evt ) {
@@ -288,7 +288,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 //                $scope.$apply(function() {
                 fileRef = selectedFiles[0];
                 fileName = fileRef.name;
-                thisScope.uploadFileChecks();
+                thisScope.uploadFileChecks(false);
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
                 //                });
             }, false );
@@ -370,7 +370,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         attachmentUploadDTO = aFile;
     };
 
-    thisScope.uploadFileChecks = function () {
+    thisScope.uploadFileChecks = function (isImageOrVideo = false) {
         var modalInstance = null;
         var modalSettings = {};
         //User presses cancel on the file dialog the fileRef can be null.
@@ -386,11 +386,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 modalSettings.size = 'md';
 
                 if (thisScope.settings.invalidFileMessage) {
-                    modalSettings.modalHeader = "Error:";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
                     modalSettings.modalMessage = thisScope.settings.invalidFileMessage;
                 } else {
-                    modalSettings.modalHeader = "Error:";
-                    modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
+                    modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+                    modalSettings.modalMessage = thisScope.vari[0].SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES;
                 }
                 showModal(modalSettings);
 
@@ -402,11 +402,32 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
         if (thisScope.settings.maxAttachmentSize > 0 &&
             ((fileRef && fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) ||
-             (fileData && fileData.size > thisScope.settings.maxAttachmentsSize * 1048576))) {
+             (fileData && fileData.size > thisScope.settings.maxAttachmentSize * 1048576))) {
             modalSettings = getDefaultModalSettings();
 
-            modalSettings.modalHeader = "Error:";
-            modalSettings.modalMessage = "File size cannot exceed " + thisScope.settings.maxAttachmentSize + " MB";
+            let message;
+            if (!isImageOrVideo) {
+                message = thisScope.vari[0].FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+            } else {
+                message = thisScope.vari[0].FILE_SIZE_OF_THE_IMAGE_VIDEO_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
+            }
+
+            let size;
+            if (fileRef) {
+                size = fileRef.size;
+                if (fileData) {
+                    if (fileData.size > size) {
+                        size = fileData.size;
+                    }
+                }
+            } else {
+                size = fileData.size;
+            }
+            message = message.replace('%1%', `${Math.ceil(size / 1048576)}`);
+            message = message.replace('%2%', `${thisScope.settings.maxAttachmentSize}`);
+
+            modalSettings.modalHeader = thisScope.vari[0].ERROR + ":";
+            modalSettings.modalMessage = message;
 
             showModal( modalSettings );
 
@@ -427,8 +448,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
             modalSettings = getDefaultModalSettings();
 
-            modalSettings.modalHeader = "Warning:";
-            modalSettings.modalMessage = "An existing attachment with that name already exists. Do you wish to update it?";
+            modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
+            modalSettings.modalMessage = thisScope.vari[0].EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT;
             modalSettings.size = 'md';
             modalSettings.canShowCancel = true;
 
@@ -449,8 +470,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
         if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
             modalSettings = getDefaultModalSettings();
-            modalSettings.modalHeader = "Warning:";
-            modalSettings.modalMessage = 'Is this attachment considered "Proprietary" or "Export Restricted"?';
+            modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
+            modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED;
             modalSettings.canShowCancel = true;
             modalSettings.modalOkText = "Yes";
             modalSettings.modalCancelText = "No";
@@ -1031,14 +1052,14 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                             fileName = fileName + '.png';
                         }
                         fileData = blob;
-                        thisScope.uploadFileChecks();
+                        thisScope.uploadFileChecks(true);
                     });
                 } else {
                     let index = fileName.indexOf('.webm');
                     if (index == -1 || index != fileName.length - 5) {
                         fileName = fileName + '.webm';
                     }
-                    thisScope.uploadFileChecks();
+                    thisScope.uploadFileChecks(true);
                 }
             }, function () {
                 cleanup();
