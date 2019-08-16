@@ -1,4 +1,4 @@
-// LINT_TAG D1667DDE627A3E04E1BD4F32335B95561E314D0881714FF6E6F194BB18529FC1
+// LINT_TAG E732D346CD38CD4EEAC5B4F63433E58CB7238F191B0F6EF84FA3BD96B89B1AD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,7 +102,7 @@ import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DMTemplateDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
@@ -152,8 +152,8 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ListDMTemplatesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMDocumentsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMDocumentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskCodeDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
@@ -934,11 +934,11 @@ public class LookupService {
         return response;
     }
 
-    public ListDMTemplatesResponseDTO findDMTemplates(ListDMTemplatesRequestDTO req) {
-        ListDMTemplatesResponseDTO response = new ListDMTemplatesResponseDTO();
+    public ListDMDocumentsResponseDTO findDMDocuments(ListDMDocumentsRequestDTO req) {
+        ListDMDocumentsResponseDTO response = new ListDMDocumentsResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<DMTemplateDTO> dmTemplateList = attachmentsDAO.listDMTemplates(businessUnits, req);
-        response.setDmTemplateList(dmTemplateList);
+        List<DMDocumentDTO> dmDocumentList = attachmentsDAO.listDMDocuments(businessUnits, req);
+        response.setDmDocumentList(dmDocumentList);
         return response;
     }
 

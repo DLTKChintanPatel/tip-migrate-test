@@ -1,4 +1,4 @@
-// LINT_TAG 23E3DC2FAF1BE24610CFC0DD38CFFFAFEE7273BDE8F551CD329E7E20ABAD73CD
+// LINT_TAG AC2FD2A76060048CFB9FE3C9743E4E0B14715CD35069004D1B576F4ACD222D2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -318,7 +318,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " t.alw_view_obs_doc, \n" );
         sql.append( " t.alw_view_superseded_doc, \n" );
         sql.append( " t.alw_view_exp_review_date_doc, \n" );
-        sql.append( " r.document_stored_as\n" );
+        sql.append( " r.document_stored_as, \n" );
+        sql.append( " d.is_fill_in_template \n");
         if ( "T".equals( req.getIsOwnedByParent() ) ) {
             sql.append( " FROM  dm_released r, dm_type t, DM_CHILD_DOCS CHD, DM_DOCUMENT_HIST D \n" );
         } else {
@@ -594,6 +595,7 @@ public class DMDocumentDAO extends BaseDAO {
             record.setAlwViewSupersededDoc( (String) element[33] );
             record.setAlwViewExpReviewDateDoc( (String) element[34] );
             record.setDocumentStoredAs( (String) element[35] );
+            record.setIsFillInTemplate( (String) element[36] );
 
             response.add( record );
         }
@@ -1533,7 +1535,7 @@ public class DMDocumentDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getKeyword())) {
             query.setParameter("keyword", request.getKeyword());
         }
-
+        
         List<Object[]> queryResult = query.list();
         List<FindFormDmNumberRecordDTO> response = new ArrayList();
         for (Object[] element : queryResult) {
