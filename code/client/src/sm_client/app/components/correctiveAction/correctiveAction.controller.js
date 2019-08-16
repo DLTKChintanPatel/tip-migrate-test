@@ -1,4 +1,4 @@
-// LINT_TAG 585D5AECB9F74E52BE2A219090B9360D9EB4CA26A67EBE7F2BAE13C1173FCDDB
+// LINT_TAG 46BA08FC6595CD83B777EDED576FC7211BC113A4E95659B201726DA74E9DD45F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -139,6 +139,7 @@ class CorrectiveActionController extends ComponentController {
     setHeaderInfo ( rowData, thisScope ) {
         if ( rowData ) {
             thisScope.revision = rowData.revision;
+            thisScope.caRev = rowData.caRev;
             thisScope.caStatus = rowData.caStatus;
             thisScope.whoModified = rowData.whoModified;
             thisScope.dateModified = rowData.dateModified;
