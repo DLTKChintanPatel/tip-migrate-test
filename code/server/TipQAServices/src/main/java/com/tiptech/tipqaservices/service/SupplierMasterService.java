@@ -1,4 +1,4 @@
-// LINT_TAG 5C5A42A49DE701CBA52EFD6FCC507BEFDA195ECA09058B6EA69B4E5A152DE2A9
+// LINT_TAG D9692BFBF74726CA8CCF6E7B437960311215D5C8DCFE629D62203216183AF9CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,6 +139,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
+import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -681,6 +682,14 @@ public class SupplierMasterService {
             response.setMessage( "INVALID_SUBTIER_SUPPLIER" );
             return response;
         }
+        
+        SubtierSupplierListResponseDTO currentList = gVendorDAO.getSubtierSuppliersList( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit() );
+        for(SubtierSupplierListItemDTO temp : currentList.getSubtiers()){
+            if(temp.getgVendorPk() == subvend.getGVendorPk()){
+                return currentList;
+            }
+        }
+        
         // get site pk
         GVendorSites siteInfo = gVendorSitesDAO.getVendorDetails( req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
 
