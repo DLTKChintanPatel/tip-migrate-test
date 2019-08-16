@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                <input type="text" maxlength="5" id="location" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="location" autocomplete="off">
+                <input type="text" maxlength="25" id="location" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="location" autocomplete="off">
             </div>
         </div>
     </div>
@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc" ng-disabled="vm.domain.viewOnly" name="locationDesc" autocomplete="off">
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc" ng-disabled="vm.domain.viewOnly" name="locationDesc" autocomplete="off">
                 </div>
             </div>
         </div>
