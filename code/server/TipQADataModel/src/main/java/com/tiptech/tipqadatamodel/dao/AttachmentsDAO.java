@@ -1,4 +1,4 @@
-// LINT_TAG B496478A44B055E906BE328058B40797983C39BA3CEEEDDF660DECAC1D600ECA
+// LINT_TAG 7DBBCA31465EA04B97CC360EDD4BCA6FDCD9EDCF1E0CEB0353A4E2CACA14A136
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -37,8 +37,8 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DMTemplateDTO;
-import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMDocumentDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMDocumentsRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import com.tiptech.tipqadatamodel.interfaces.GrpToAttach;
@@ -260,7 +260,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<DMTemplateDTO> listDMTemplates(List<String> businessUnits, ListDMTemplatesRequestDTO req) {
+    public List<DMDocumentDTO> listDMDocuments(List<String> businessUnits, ListDMDocumentsRequestDTO req) {
         StringBuilder sql = new StringBuilder(1000);
         sql.append("SELECT d.DMSN, ");
         sql.append("d.DOC_TITLE, ");
@@ -334,7 +334,11 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("       WHERE (KEYWORD LIKE :keyword) ");
             sql.append("         AND BUSINESS_UNIT = r.BUSINESS_UNIT) ");
         }
-        sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
+        if(req.isFindFillInTemplates()) {
+            sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
+        } else {
+            sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
+        }
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
@@ -365,9 +369,9 @@ public class AttachmentsDAO extends BaseDAO {
         }
         
         List<Object[]> resultList = query.list();
-        List<DMTemplateDTO> response = new ArrayList<>();
+        List<DMDocumentDTO> response = new ArrayList<>();
         for(Object[] row : resultList) {
-            DMTemplateDTO entry = new DMTemplateDTO();
+            DMDocumentDTO entry = new DMDocumentDTO();
             entry.setDmsn((BigDecimal)row[0]);
             entry.setDocTitle((String)row[1]);
             entry.setDocRev((String)row[2]);

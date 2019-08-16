@@ -796,16 +796,16 @@ public class GageAndToolService {
             response.setMessage("RECORD_NOT_FOUND");
         } else {
             if(req.isIsDeleting()) {
-                req.setRStatus("I");
+                gtMaster.setRStatus("I");
             } else if(req.isIsReactivating()){
-                req.setRStatus("A");
+                gtMaster.setRStatus("A");
             }
-            req.setWhoModified(userInfo.getLoginId());
-            req.setToolNumRev(gtMaster.getToolNumRev() + 1);
-            copyProperties(req, gtMaster);
+            gtMaster.setWhoModified(userInfo.getLoginId());
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+//            copyProperties(req, gtMaster);
             gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
         }
-        BeanUtils.copyProperties(gtMaster, response);
+//        BeanUtils.copyProperties(gtMaster, response);
         return response;
     }
     

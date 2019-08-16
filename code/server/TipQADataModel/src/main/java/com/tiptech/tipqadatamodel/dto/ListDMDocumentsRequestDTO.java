@@ -1,3 +1,4 @@
+// LINT_TAG F7E32F4EA2B1C46975DAFD8A827DEACEA068860B26C23DCCC0D84B2BA6BF8AE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author tab
  */
-public class ListDMTemplatesRequestDTO extends BaseRequestDTO {
+public class ListDMDocumentsRequestDTO extends BaseRequestDTO {
 
     private String loginId;
     private Long dmsn;
@@ -20,6 +21,7 @@ public class ListDMTemplatesRequestDTO extends BaseRequestDTO {
     private String factoryCode;
     private String locationCode;
     private String keyword;
+    private boolean findFillInTemplates;
 
     public String getLoginId() {
         return loginId;
@@ -92,6 +94,13 @@ public class ListDMTemplatesRequestDTO extends BaseRequestDTO {
     public void setKeyword(String keyword) {
         this.keyword = keyword;
     }
-    
+
+    public boolean isFindFillInTemplates() {
+        return findFillInTemplates;
+    }
+
+    public void setFindFillInTemplates(boolean findFillInTemplates) {
+        this.findFillInTemplates = findFillInTemplates;
+    }
     
 }
