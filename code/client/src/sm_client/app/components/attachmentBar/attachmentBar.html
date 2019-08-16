@@ -4,12 +4,12 @@
                 ng-disabled="settings.isViewOnly" ng-class="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}">
       </button>
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
-        <div role="menuitem" class="padLeft">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentInsert == 'T'">
           <input type="radio" value="insert" ng-model="maintenanceType" id="insert" ng-disabled="insertDisable">
           <label class="smallText padLeft" for="insert">{{vari[0].INSERT_FILE }}
           </label>
         </div>
-        <div role="menuitem" class="padLeft">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentRemove == 'T'">
           <input type="radio" value="remove" ng-model="maintenanceType">
           <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
@@ -19,10 +19,20 @@
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_WEB}}
           </label>
         </div>
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentLink == 'T'">
+          <input type="radio" value="linkFile" ng-model="maintenanceType">
+          <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_FILE}}
+          </label>
+        </div>
         <!-- <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'"> -->
         <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T' && userData.licenseInfo.dm">
+          <input type="radio" value="linkDm" ng-model="maintenanceType">
+          <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_DM}}
+          </label>
+        </div>
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentObtainTemplate == 'T' && userData.licenseInfo.dm">
           <input type="radio" value="linkDmTemplate" ng-model="maintenanceType">
-          <label class="smallText padLeft" for="insert">{{ vari[0].LINK_DM_TEMPLATE}}
+          <label class="smallText padLeft" for="insert">{{ vari[0].OBTAIN_DM_TEMPLATE}}
           </label>
         </div>
         <div class="divider">
@@ -45,7 +55,7 @@
           </tr>
           <tr role="menuitem" ng-repeat="attachment in attachments">
             <td class="mediumText smallPadding">
-              <a ng-click="selectFile(attachment)" href>{{attachment.filename}}</a></td>
+              <a ng-click="selectFile(attachment)" href>{{attachment.filenameShort}}</a></td>
             <td class="centerText smallText smallPadding">{{attachment.proprietary == 'T' ? 'Y' : 'N'}}</td>
           </tr>
         </table>
@@ -77,7 +87,7 @@
         </tr>
         <tr role="menuitem" ng-repeat="attachment in attachments">
           <td class="mediumText smallPadding">
-            <a ng-click="downloadFile(attachment)" href>{{attachment.filename}}</a></td>
+            <a ng-click="downloadFile(attachment)" href>{{attachment.filenameShort}}</a></td>
           <td class="centerText smallText smallPadding">{{attachment.proprietary == 'T' ? 'Y' : 'N'}}</td>
         </tr>
       </table>
@@ -85,13 +95,19 @@
     &nbsp;<div class="btn-group" ng-repeat="attachment in attachments">
       <a href>
         <div ng-if="attachment.storeFile == 'T' && attachment.storeDoc != 'T'">
-          <button class="glyphicon glyphicon-file enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+          <button class="glyphicon glyphicon-file enabled noOutline largeText" ng-attr-title="{{attachment.filename}}" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
         </div>
-        <div ng-if="attachment.storeDoc == 'T'">
-          <button class="glyphicon glyphicon-link enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        <div ng-if="attachment.storeDoc == 'T' && !attachment.isDmTemplate">
+          <button class="glyphicon glyphicon-link enabled noOutline largeText" ng-attr-title="{{attachment.filename}}" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
         </div>
-        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T'">
-          <button class="glyphicon glyphicon-globe enabled noOutline largeText" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        <div ng-if="attachment.storeDoc == 'T' && attachment.isDmTemplate">
+          <button class="glyphicon glyphicon-link enabled noOutline largeText" ng-attr-title="{{attachment.filename}}" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && !attachment.filename.includes('file:///')">
+          <button class="glyphicon glyphicon-globe enabled noOutline largeText" ng-attr-title="{{attachment.filename}}" title="{{attachment.filenameShort}}" ng-click="downloadFile(attachment)"></button>
+        </div>
+        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && attachment.filename.includes('file:///')">
+          <button class="glyphicon glyphicon-copy enabled noOutline largeText" ng-attr-title="{{attachment.filename.substring('file:///'.length)}} - {{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}" title="{{attachment.filenameShort}}" ng-click="copyToClipboard(attachment)"></button>
         </div>
       </a>
     </div>

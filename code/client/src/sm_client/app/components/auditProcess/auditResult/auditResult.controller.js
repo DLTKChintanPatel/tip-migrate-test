@@ -1,4 +1,4 @@
-// LINT_TAG 6E5DA160C4192A4AFE4BCB777A1E54F3FE89B5305C776138EF8E023E801DD7AA
+// LINT_TAG 74740175CC9521AB35C18EA4E40E3796EA31B6ED86AA20B88294CE62E9E07C77
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -302,7 +302,10 @@ class AuditResultController extends AuditProcessController {
                 this.gridInstance.selectRowsByIndexes(0);
                 // self1.changeRow(e.component.getSelectedRowsData( 0 )[0], e.component);
             } else {
-                e.component.selectRowsByIndexes(e.component.getRowIndexByKey(this.selRowKey));
+                var selectedRowKeys = e.component.getSelectedRowKeys();
+                if (selectedRowKeys.length < 1) {
+                    e.component.selectRowsByIndexes(e.component.getRowIndexByKey(this.selRowKey));
+                }
             }
             /* var selectedRowKeys = e.component.getSelectedRowKeys();
              if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
@@ -446,7 +449,8 @@ class AuditResultController extends AuditProcessController {
             let rowData = e.data;
             if (gridDoubleClick(e)) {
                 let params = {
-                    "casn": rowData.casn
+                    "casn":                   rowData.casn,
+                    "amIdentificationParams": this.params
                 };
                 this.$state.go('app.correctiveaction.caidentification', params);
             }
@@ -459,7 +463,7 @@ class AuditResultController extends AuditProcessController {
         this.selRowKey = rowData;
         this.selRowData = rowData;
         this.updateCriteriaSection(rowData);
-        gridInstance.editRow(gridInstance.getRowIndexByKey(rowData));
+        //gridInstance.editRow(gridInstance.getRowIndexByKey(rowData));
     }
 
     defaultUiFields() {
@@ -1009,7 +1013,7 @@ class AuditResultController extends AuditProcessController {
                     this.checkForCaRequired();
                     if (this.auditCriteriaGridData && this.auditCriteriaGridData.length > 0 && this.gridInstance) {
                         this.changeRow( this.auditCriteriaGridData[0], this.gridInstance);
-                        this.gridInstance.selectRowsByIndexes(0);
+                        this.gridInstance.clearSelection(0);
                     }
                 });
         }
@@ -2268,11 +2272,13 @@ class AuditResultController extends AuditProcessController {
     }
 
     canMarkUnapproved() {
-        let amType = this.auditCriteriaAndDetails.amType;
-        if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
-            return false;
+        if (this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.amType) {
+            let amType = this.auditCriteriaAndDetails.amType;
+            if (this.domain.amRecord.auditStatus != 'S' || amType.reqApprovalBeforeComplete != 'T' || this.domain.amPwadmin.allowAuditUnapprove != 'T' || this.params.auditApproved != 'T') {
+                return false;
+            }
+            return true;
         }
-        return true;
     }
 
     markUnapproved() {

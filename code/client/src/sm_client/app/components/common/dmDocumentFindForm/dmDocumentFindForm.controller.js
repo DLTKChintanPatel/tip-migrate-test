@@ -1,198 +1,215 @@
-// LINT_TAG 791B7249B7FAD9F40E71C26E7C6F0C0C3D3B2FD4B5509272E6B39D098339303A
+// LINT_TAG 271E0CA6D96E1AA687479308A19F079679F494136040991A6FC408C0B8983627
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+
 var parentScope = {};
+var dmTemp;
 
 class DmDocumentFindFormController extends ComponentController {
-	constructor($stateParams, $state, $q, $scope, dataService) {
-        super('dmDocumentFindForm', dataService, $state, $q, $scope);
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+        super( 'DmDocumentFindFormController', dataService, $state, $q, $scope );
         this.name = 'dmDocumentFindForm';
         this.dataService = dataService;
-        this.dmDocumentListGridContainer = 'dmDocumentListGridContainer';
+        this.scope = $scope;
+        var generateUid = function (separator) {
+            var delim = separator || "-";
+            function S4() {
+                return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+            }
+            return (S4() + S4() + delim + S4() + delim + S4() + delim + S4() + delim + S4() + S4() + S4());
+        };
+        this.dmDocumentListGridContainer = 'dmDocumentListGridContainer' + generateUid('');
+        this.methodTypes = [];
+        this.setupDone = false;
+        this.isOKDisabled = true;
+        this.showDmDocumentFindForm = false;
+        this.findDmDocumentQuery = true;
+        this.findDmDocumentQueryResult = false;
+        dmTemp = this;
+    }
+
+    setup () {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initializeForm();
-    }
-    
-    initializeForm(){
-        this.dmDocumentListGridConfig = this.getSupplierListGridConfig();
+        this.findForm = {};
         this.dmDocumentListGridData = [];
-        this.findForm ={};
+        this.dmDocumentListGridConfig = this.getDmDocumentListGridConfig();
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true;
-        }
-        return false;
+    cancel () {
+        this.showDmDocumentFindForm = false;
+        this.findDmDocumentQuery = true;
+        this.findDmDocumentQueryResult = false;
     }
 
-    findSuppliers(){
-        angular.element('#supplierListTab').trigger('click');
-        if(this.findForm.dateLastSurvayedFrom && !this.findForm.dateLastSurvayedTo){
-            this.findForm.dateLastSurvayedTo = this.findForm.dateLastSurvayedFrom
-        }
+    findDmDocument () {
+        $log.info( "findDmDocument" );
+        this.showDmDocumentFindForm = true;
+        this.findDmDocumentQuery = false;
+        this.findDmDocumentQueryResult = true;
         this.dmDocumentListGridData = [];
-        let params ={
-            supplier:this.findForm.supplier,
-            siteCode:this.findForm.siteCode,
-            supplierName: this.findForm.supplierName,
-            supplierName2: this.findForm.supplierName2,
-            srCategory: this.findForm.srCategory,
-            city: this.findForm.city,
-            state: this.findForm.state,
-            purchasingContact: this.findForm.purchasingContact,
-            qualityContact: this.findForm.qualityContact,
-            supplierType: this.findForm.supplierType,
-            dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
-            dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
-            certified: this.findForm.certified == true ? 'T' : (this.findForm.certified == false ? 'F' : this.findForm.certified),
-            mrpStatus: this.findForm.mrpStatus,
-            mfgOnly: this.findForm.mfgOnly == true ? 'T' : (this.findForm.mfgOnly == false ? 'F' : this.findForm.mfgOnly),
-            parentSupplierId: this.findForm.parentSupplierId,
-            businessUnit: this.userData.businessUnit,
-            subtierType:null
-        }
 
-        if(parentScope.name == "smAssociatedSubtiers"){
-            params.subtierType = "subtier";
-            params.mfgOnly = null;
-            params.certified = null;
-        }
+        let params = {
+            "businessUnit":        this.dataService.getUser().getUserData().businessUnit,
+            "loginId":             this.dataService.getUser().getUserData().loginId,
+            "dmsn":                this.findForm.dmsn ? this.findForm.dmsn : null,
+            "title":               this.findForm.title ? this.findForm.title : null,
+            "dmType":              this.findForm.dmType ? this.findForm.dmType : null,
+            "dmCategoryCode":      this.findForm.dmCategoryCode ? this.findForm.dmCategoryCode : null,
+            "referenceDocument":   this.findForm.referenceDocument ? this.findForm.referenceDocument : null,
+            "factoryCode":         this.findForm.factoryCode ? this.findForm.factoryCode : null,
+            "locationCode":        this.findForm.locationCode ? this.findForm.locationCode : null,
+            "keyword":             this.findForm.keyword ? this.findForm.keyword : null,
+            "findFillInTemplates": this.findFillInTemplates
+        };
 
-        this.dataService.findSupplierList(params).then(data =>{
-            if(data.data.message){
-                this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
+        this.dataService.findDmDocumentList( params ).then( data => {
+            if ( data.data.message ) {
+                parentScope.warningMessage = data.data.message;
+                this.isOKDisabled = true;
+                this.showDmDocumentFindForm = false;
+                this.findDmDocumentQuery = true;
+                this.findDmDocumentQueryResult = false;
+            } else {
+                this.dmDocumentListGridData = data.data.dmDocumentList;
+                console.log(`DM template list: ${JSON.stringify(this.dmDocumentListGridData)}`);
+                if ( !this.dmDocumentListGridData || !( this.dmDocumentListGridData.length > 0 ) ) {
+                    this.isOKDisabled = true;
+                }
             }
-            else{
-                this.dmDocumentListGridData = data.data.gVendorDataList;
-            }
-        });
+        } );
     }
 
-    getSupplierListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getSupplierListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320;
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.dmDocumentListGridContainer);
-
-            if (this.userData.activateSupplierBySiteCode && !dataGrid.columnOption('siteCode')) {
-                dataGrid.addColumn(
-                    {
-                        alignment: 'center',
-                        dataField: 'siteCode',
-                        caption: this.vari[0].SITE_CODE,
-                        visibleIndex: 2
-                    }
-                );
-            }
-
+    getDmDocumentListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getDmDocumentListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.dmDocumentListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.supplierRowData = e.component.getSelectedRowsData(0)[0];
-            }     
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.dmDocumentRowData = e.component.getSelectedRowsData( 0 )[0];
+                this.isOKDisabled = false;
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.dmDocumentRowData = e.data;
+            this.isOKDisabled = false;
+        };
+        return gridConfig;
+    }
+
+    getDmDocumentListGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'dmsn',
+                "caption":   lang.DMSN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'docTitle',
+                "caption":   lang.TITLE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'docRev',
+                "caption":   lang.DOCUMENT_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'filename',
+                "caption":   lang.FILE_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dmCategory',
+                "caption":   lang.DM_CATEGORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
+                "caption":   lang.DM_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dmReferenceDoc',
+                "caption":   lang.REFERENCE_DOCUMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang.LOCATION
+            },
+        ];
+        return columns;
+    }
+
+    clickDmDocumentOkFunction () {
+        $log.info( "clickDmDocumentOkFunction" );
+        let dataGrid = getGridInstance( this.dmDocumentListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.showDmDocumentFindForm = false;
+        this.findDmDocumentQuery = true;
+        this.findDmDocumentQueryResult = false;
+        if ( selectedRows && selectedRows.length > 0 ) {
+            parentScope.selectDmDocumentFind( selectedRows[0] );
         }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.supplierRowData = e.data;
-        }
-        return gridConfig; 
     }
 
-    getSupplierListGridColumns(lang){
-        this.columns = [
-            {
-                alignment: 'center',
-                dataField: 'supplierNumber',
-                caption: lang.DM_NUMBER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'vName',
-                caption: lang.TITLE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'enterprizeIdentifier',
-                caption: lang.DOCUMENT_REVISION,
-            },
-            {
-                id:"subtierType",
-                alignment: 'center',
-                dataField: 'subtierType',
-                caption: lang.DM_TYPE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'vStatus',
-                caption: lang.DM_CATEGORY_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'parentVNumber',
-                caption: lang.REFERENCE_DOCUMENT,
-            },
-            {
-                alignment: 'center',
-                dataField: 'toolMfgOnly',
-                caption: lang.FACTORY_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'issuingAgencyCode',
-                caption: lang.LOCATION_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'enterprizeIdentifier',
-                caption: lang.KEYWORD,
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-            },
-        ]
-
-        return this.columns;
-    }
-
-    supplierGridClickOK(){
-        parentScope.dmDocumentFindFormGridClickOK(this.supplierRowData);
-        parentScope.validateSupplierAndGetSiteCodes();
-    }
-
-    supplierGridClickCancel(){
+    dmDocumentGridClickCancel () {
+        this.showDmDocumentFindForm = false;
+        this.findDmDocumentQuery = true;
+        this.findDmDocumentQueryResult = false;
+        // angular.element( '#DmDocumentFind' ).modal( 'hide' );
         this.clearFields();
-        if(parentScope.dmDocumentFindFormClickCancel) {
-            parentScope.dmDocumentFindFormClickCancel();
-        }
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.supplierRowData = {}
+    clearFields () {
+        $log.info( "clearFields" );
+        this.findForm = {};
+        this.dmDocumentRowData = {};
+    }
+
+    goToTab (tab) {
+        this.findDmDocumentQuery = false;
+        this.findDmDocumentQueryResult = false;
+        this[tab] = true;
     }
 }
 
-export function openSupplierFindForm(pageScope){
-    angular.element('#supplierQueryTab').trigger('click');
+export function openDmDocumentFindForm ( pageScope, findFillInTemplates ) {
+    dmTemp.showDmDocumentFindForm = true;
+    dmTemp.findDmDocumentQuery = true;
+    dmTemp.findDmDocumentQueryResult = false;
+    dmTemp.findFillInTemplates = findFillInTemplates;
+    $log.info( "openDmDocumentFindForm" );
     parentScope = pageScope;
-    // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
+    dmTemp.setup();
+
+    // ffo.lang = parentScope.vari[0];
+    // ffo.setup();
+    // ffo.appliesTo = applyModules;
+    // angular.element( '#DmDocumentFind' ).modal( 'show' );
+    // angular.element( '#ffoQueryTab' ).trigger( 'click' );
 }
 
-export default SupplierFindFormController;
+export default DmDocumentFindFormController;

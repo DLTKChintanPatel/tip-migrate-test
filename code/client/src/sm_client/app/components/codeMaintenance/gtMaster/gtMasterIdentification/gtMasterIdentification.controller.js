@@ -32,6 +32,7 @@ class GTMasterIdentificationController extends GTMasterController {
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
         } else {
+            this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
         }
 
@@ -659,15 +660,15 @@ class GTMasterIdentificationController extends GTMasterController {
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-        this.setElementState("stockRoom", "F", this.gttypedomain.gtType.locValidate, "F");
-        this.setElementState("toolNum", "F", this.gttypedomain.gtType.calStdValidate, "F");
-        this.setElementState("category", "F", this.gttypedomain.gtType.categoryValidate, "F");
-        this.setElementState("fedSupplyCode", "F", this.gttypedomain.gtType.fedSupplyCodeValidate, "F");
-        this.setElementState("fedSupplyClass", "F", this.gttypedomain.gtType.fedSupplyClassValidate, "F");
-        this.setElementState("manufacturer", "F", this.gttypedomain.gtType.manufacturerValidate, "F");
-        this.setElementState("toolClass", "F", this.gttypedomain.gtType.toolClassValidate, "F");
-        this.setElementState("poNumber", "F", this.gttypedomain.gtType.poValidate, "F");
-        this.setElementState("partNumber", "F", this.gttypedomain.gtType.pnValidate, "F");
+        this.setElementState("stockRoom", "F", this.gtType.locValidate, "F");
+        this.setElementState("toolNum", "F", this.gtType.calStdValidate, "F");
+        this.setElementState("category", "F", this.gtType.categoryValidate, "F");
+        this.setElementState("fedSupplyCode", "F", this.gtType.fedSupplyCodeValidate, "F");
+        this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
+        this.setElementState("manufacturer", "F", this.gtType.manufacturerValidate, "F");
+        this.setElementState("toolClass", "F", this.gtType.toolClassValidate, "F");
+        this.setElementState("poNumber", "F", this.gtType.poValidate, "F");
+        this.setElementState("partNumber", "F", this.gtType.pnValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
