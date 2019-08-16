@@ -1,4 +1,4 @@
-// LINT_TAG 4186B992144D3F5595E4BF4C19753947246DEA996DE445A2EA7937219DB60A16
+// LINT_TAG 808C50A0120BB2D853B6D204CCA0CD444EAC1A73853EE39751A4DEED6D35A906
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -188,6 +188,12 @@ class AuditListController extends AuditProcessController {
 
         this.gridConfig.columns = this.auditListService.getAuditListGridColumns(self.vari[0], this.$scope, this.$compile);
         // this.gridConfig['columnResizingMode'] = 'widget';
+        if (!self.domain.getAmPwadmin() || aelf.domain.getAmPwadmin().alwProcessGridExport == 'F') {
+            self.gridConfig.export = {
+                "enabled":                 false,
+                "allowExportSelectedData": false
+            };
+        }
         this.gridConfig.columnAutoWidth = true;
         this.gridConfig.wordWrapEnabled = true;
         this.gridConfig.paging = {

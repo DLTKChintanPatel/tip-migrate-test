@@ -1,4 +1,4 @@
-// LINT_TAG FC4C8DCD50932B284CF0D30C8143DA72D11986FA14D912ED770234D57A914558
+// LINT_TAG 58110FB3D008FB87A8E32D7391F9C0E6F1A2A36A85EC43EEF350ED090494E518
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -175,7 +175,7 @@ class AuditProcessController extends ComponentController {
 
     canPrintOrPreviewReport() {
         let result = false;
-        if (this.canEditAudits() && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwProcessRptPrint == 'T') {
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwProcessRptPrint == 'T') {
             result = true;
         }
         return result;
