@@ -24,6 +24,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.vari = this.dataService.returnLanguage();
         this.defaultCalibrationListGridContainer = "defaultCalibrationListGridContainer";
         this.defaultCalibrationHistoryListGenericName = "defaultCalibrationHistoryListGenericName";
+        if ($stateParams && $stateParams.accessType) {
+            this.defaultcalibrationdomain.accessType = $stateParams.accessType;
+        }
         //this.critRecord.preloadQtyType=true;
         var self = this;
         this.getValue = function() {

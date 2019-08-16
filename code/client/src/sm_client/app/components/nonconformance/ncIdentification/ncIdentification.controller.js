@@ -1747,9 +1747,9 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
-        let canViewCost = this.userData.businessUnitObj.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
-        this.setElementState("ncPnCost", "T", canViewCost, "F");
-        this.setElementState("partExtendedCost", "T", canViewCost, "F");
+        // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
+        this.setElementState("ncPnCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
+        this.setElementState("partExtendedCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
 
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
