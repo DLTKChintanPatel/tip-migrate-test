@@ -8243,3 +8243,4 @@ SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES = S
 EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT = An existing attachment with that name already exists. Do you wish to update it
 IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED = Is this attachment considered "Proprietary" or "Export Restricted"?
 
+TRACEABLE_MFG=Traceable Manufacturer
