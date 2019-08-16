@@ -520,6 +520,7 @@ class GTMasterController extends CodeMaintenanceController {
                         if (message) {
                             if (message == "DUPLICATE_GTMASTER") {
                                 this.focusId = 'toolNum';
+                                this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
                                 angular.element('#warningMessGTMasterIdentification').modal('show');
                             } else {
                                 this.handleValidationErrors(message);

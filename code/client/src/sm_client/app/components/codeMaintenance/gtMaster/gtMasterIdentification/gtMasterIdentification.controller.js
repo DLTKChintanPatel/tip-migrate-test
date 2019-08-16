@@ -44,6 +44,7 @@ class GTMasterIdentificationController extends GTMasterController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.populateCodes();
             self.updateViews(self);
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -1819,7 +1820,6 @@ class GTMasterIdentificationController extends GTMasterController {
 
     /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
     bindDataToScreen(self) {
-        self.populateCodes();
         // getDefaultContacts
         if (self.userData.restrictSupplier) {
             self.domain.gtMaster.businessUnit = self.userData.businessUnit;
@@ -1850,6 +1850,7 @@ class GTMasterIdentificationController extends GTMasterController {
             //TODO - initialize if needed
             // self.setHeaderInfo( self.domain.gtMaster, self.parentScope );
         }
+        self.populateCodes();
         self.formatDate(self);
         self.loadUILayout(self);
     }

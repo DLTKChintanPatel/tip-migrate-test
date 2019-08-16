@@ -1,4 +1,4 @@
-// LINT_TAG 6A8FA1751B75DB0CF8C6152DF15697FC59EA4F6238D9E59176BFDC16AEF380D1
+// LINT_TAG 4595308292EF56D91B0A5C713F033BFDA682AAB8C56D873374101CC7C3E61A67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -102,6 +102,7 @@ class NonconformanceController extends ComponentController {
     setHeaderInfo(rowData, thisScope) {
         if (rowData) {
             thisScope.revision = rowData.revision;
+            thisScope.ncRev = rowData.ncRev;
             thisScope.ncStatus = rowData.ncStatus;
             thisScope.ncType = rowData.ncType;
             thisScope.ncTypeRev = rowData.ncTypeRev;
