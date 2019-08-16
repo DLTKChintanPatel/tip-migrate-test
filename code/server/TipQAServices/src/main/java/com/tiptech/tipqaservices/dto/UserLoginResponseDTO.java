@@ -55,6 +55,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private LicenseResponseDTO licenseInfo;
     private List<GSetupModule> clientModuleList;
     private String supervisor;
+    private String showPartCost;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -385,6 +386,16 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setSupervisor(String supervisor) {
         this.supervisor = supervisor;
     }
+
+    public String getShowPartCost() {
+        return showPartCost;
+    }
+
+    public void setShowPartCost(String showPartCost) {
+        this.showPartCost = showPartCost;
+    }
+    
+    
     
   
     @Override

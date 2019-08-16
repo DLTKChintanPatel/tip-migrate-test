@@ -406,6 +406,7 @@ public class UserService {
         userLoginResponseDTO.setRestrictCustomer(acIdsBum.getRestrictCustomer());
         //Add the projectAccess parameter to the responseDTO
         userLoginResponseDTO.setProjectAccess(acIdsBum.getProjectAccess());
+        userLoginResponseDTO.setShowPartCost(acIdsBum.getShowPartCost());
         if(defaultAcIdSupplierRel != null) {
             userLoginResponseDTO.setIsSupplier(true);
             userLoginResponseDTO.setRestrictSupplier(defaultAcIdSupplierRel.getSupplierNumber());
