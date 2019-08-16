@@ -361,7 +361,7 @@ SM_PROCESS=Process
 COMPONENT_EFFECTIVE_END_DATE=Component Effective End Date
 ASSIGN=Assign
 STATUS_CHANGED_BY=Status Changed By
-DUPLICATE_GTMASTER=A duplicate GT Type already exists in the database.
+DUPLICATE_GTMASTER=A duplicate GT Master already exists in the database.
 LINE_QUANTITY=Line Quantity
 SELECT_TOOL_TYPE=Select Tool Type
 SUBSCRIBED_TO=Subscribed To
@@ -8234,3 +8234,4 @@ PATH = Path
 ENTER_A_FILE_ADDRESS = Enter a File Address
 FIND_DM_DOCUMENT = Find DM Document
 LINK_TO_DM = Link to DM
+
