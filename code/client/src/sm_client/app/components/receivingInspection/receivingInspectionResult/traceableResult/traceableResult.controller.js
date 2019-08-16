@@ -1,4 +1,4 @@
-// LINT_TAG D62E37B11211AB1180903A044CB65A7CF2B3C9E173644020FA4871DC4FD0A7AC
+// LINT_TAG 971EC6131980DEFE8CC58ED0138B5AC246E9E58362B688E46409F58D49B8314B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -412,22 +412,26 @@ class TraceableResultController extends RIResultController {
 
     nonOpenAllowed () {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
-        for (let row of dataGrid.getSelectedRowsData()) {
-            if (row.action != 'O') {
-                return false;
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (row.action != 'O') {
+                    return false;
+                }
             }
+            return true;
         }
-        return true;
     }
 
     openAllowed () {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
-        for (let row of dataGrid.getSelectedRowsData()) {
-            if (!row.action || (row.action == 'O') || (row.action == 'N' && row.riNcsn)) {
-                return false;
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (!row.action || (row.action == 'O') || (row.action == 'N' && row.riNcsn)) {
+                    return false;
+                }
             }
+            return true;
         }
-        return true;
     }
 
     openTraceable() {

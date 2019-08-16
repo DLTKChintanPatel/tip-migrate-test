@@ -1,4 +1,4 @@
-// LINT_TAG D00BBCBA09F984486E7D0C57AE3433FD26E4AAA48745464B427B26F6E3C807D1
+// LINT_TAG 6534325167CD8D331A3296D3A7C1F8EFF27CF38BAED362BA4B816877DC331BFD
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -218,6 +218,18 @@ class NcIdentificationController extends NonconformanceController {
             this.isTraceByLotDateHeat = false;
             this.isTraceBySerial = false;
             super.emptyHeaderInfo(this.parentScope);
+            let newNcRecord = {
+                "revision":     1,
+                "ncStatus":     'NEW',
+                "whoModified":  'NA',
+                "ncWhoResp":    this.userData.loginId,
+                "ncSupplier":   this.userData.restrictSupplier,
+                "siteCode":     this.userData.restrictSupplierSite,
+                "businessUnit": this.userData.businessUnit,
+                "modLinkFrom":  '',
+                "ncnumber":     this.domain.getNcType().typeCode + '-NEW'
+            };
+            this.setHeaderInfo( newNcRecord, this.parentScope ); 
         }
         this.lookUp = {};
         this.ncRecord = {};
@@ -1747,9 +1759,9 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
-        let canViewCost = this.userData.businessUnitObj.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
-        this.setElementState("ncPnCost", "T", canViewCost, "F");
-        this.setElementState("partExtendedCost", "T", canViewCost, "F");
+        // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
+        this.setElementState("ncPnCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
+        this.setElementState("partExtendedCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
 
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");

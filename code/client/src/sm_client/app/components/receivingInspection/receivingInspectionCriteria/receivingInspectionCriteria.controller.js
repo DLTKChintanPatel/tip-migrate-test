@@ -1,4 +1,4 @@
-// LINT_TAG 752767EE44CDB27E1C57CF49F15F236C0F3C3EC11B75E37CFB21F0AA4E45531B
+// LINT_TAG 3DD5450CDE1A019C38FE00ABFF3E5E03A118ED575421DFCCD744D12B7735C0E0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2304,6 +2304,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.domain.RICriteriaListData[c].failQty = data.failQty;
             }
         }
+    }
+
+    isSerialPiecePairMember(array, pair) {
+        for (let i = 0; i < array.length; i++) {
+            if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
+                return true;
+            }
+        }
+        return false;
     }
 
     isMeasurementPass(measure, specMin, specMax, target, toleranceType) {
