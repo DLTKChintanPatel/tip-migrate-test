@@ -8235,4 +8235,5 @@ ENTER_A_FILE_ADDRESS = Enter a File Address
 FIND_DM_DOCUMENT = Find DM Document
 LINK_TO_DM = Link to DM
 REVISION_LETTER = Revision Letter
-
+FIND_SURVEY_APPROVAL_CLASS = Find Survey Approval Class
+AUDIT_MODULE_RESULTS = Audit Module Results

@@ -1,4 +1,4 @@
-// LINT_TAG E732D346CD38CD4EEAC5B4F63433E58CB7238F191B0F6EF84FA3BD96B89B1AD3
+// LINT_TAG 11DB803C9BF167DA142D65D542F9ABA3207A1F926619DD16E7043C54C38D0D1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalClassDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
@@ -142,6 +143,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
@@ -418,6 +421,9 @@ public class LookupService {
     
     @Autowired
     private GSetupDAO gSetupDAO;
+    
+    @Autowired
+    private GApprovalClassDAO gApprovalClassDAO;
     
     final static Logger logger = LogManager.getLogger(LookupService.class);
     
@@ -1237,6 +1243,13 @@ public class LookupService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setOperationCodeList(gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(), 
                 request.getOperationCode(), request.getOperationDesc(), businessUnitList));
+        return response;
+    }
+    
+    public FindFormSurveyApprovalListResponseDTO findSurveyApprovalList(FindFormSurveyApprovalListRequestDTO request){
+        FindFormSurveyApprovalListResponseDTO response = new FindFormSurveyApprovalListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setSurveyApprovalList(gApprovalClassDAO.getSurveyApprovalClasses(businessUnitList, "A", request.getAppClass(), request.getAppDescription()));
         return response;
     }
 }

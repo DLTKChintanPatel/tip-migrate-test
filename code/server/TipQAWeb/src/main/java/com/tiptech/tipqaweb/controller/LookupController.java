@@ -1,4 +1,4 @@
-// LINT_TAG F15931556C2A6D42DC5DDF0C01AC3A5E6AA5B3F5E9322E3ADB393ABCB8FA28C7
+// LINT_TAG C25FAABC906FEA61F3280D814B1FEDC79401088B442AF221BE44089C3177564A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSurveyApprovalListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
@@ -1191,6 +1193,21 @@ public class LookupController {
             response = new GetGWorkOrderOperationStepsListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/findSurveyApprovalList", method = RequestMethod.PUT)
+    public FindFormSurveyApprovalListResponseDTO findSurveyApprovalList(@RequestBody FindFormSurveyApprovalListRequestDTO request) {
+        FindFormSurveyApprovalListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = lookupService.findSurveyApprovalList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindFormSurveyApprovalListResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }
