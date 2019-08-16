@@ -1,15 +1,16 @@
-// LINT_TAG 9540E8069577BD766CE6CA19418CFB53031ACB013214089732E7B169CE841EC0
+// LINT_TAG 688E642FCFA89D1B16F1A798B8CA89C124598EAE9125E8F83113189B060CD9AA
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openSurveyApprovalFindForm } from '../../common/surveyApprovalFindForm/surveyApprovalFindForm.controller';
 
 class SmSurveyResultsController extends SupplierMasterController {
-    constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smSurveyResults', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
-
+        this.messageDialogBoxService = messageDialogBoxService;
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
         this.location = $location;
@@ -19,7 +20,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { data: this.warningMessage });
+            this.$state.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsSurveyResults7 == "E") {
             this.userCanEdit = true;
         } else {
@@ -50,7 +51,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 self.domain.setSupplierReadOnly(false);
                 self.isSmViewOnly = !self.userCanEdit;
                 if (self.domain.rwChange) {
-                    self.$state.go(self.stateName, {}, { reload: self.stateName });
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
             self.loadSurveyResults();
@@ -62,8 +63,21 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         $scope.$on('SR_RECORD_CANCEL', function () {
             self.loadSurveyResults();
-        }); 
+        });
 
+        $scope.$on('tip:logout', () => {
+            $log.info("smGeneral tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     activate() {
@@ -84,9 +98,9 @@ class SmSurveyResultsController extends SupplierMasterController {
         if (this.domain.smRecords.smResults && curSite) {
             $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
             let vendorSurveyRequestDTO = {
-                businessUnit: curBU,
-                siteCode: curSite,
-                supplierNumber: curSup
+                "businessUnit":   curBU,
+                "siteCode":       curSite,
+                "supplierNumber": curSup
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
                 .then(data => {
@@ -119,36 +133,47 @@ class SmSurveyResultsController extends SupplierMasterController {
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
-            connectWith: '#SMSurveyResultsParentId .tipitem',
+            "connectWith": '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
 
         this.sortableOptionsCriticalView = {
-            connectWith: '#SMSurveyResultsParentId .tipitem',
+            "connectWith": '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
+
+        this.sortableAuditResultsView = {
+            "connectWith": '#SMSurveyResultsParentId .tipitem',
+            'ui-floating': true,
+            "stop":        (e, ui) => {
+                var logEntry = this.auditResultsView.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        };
 
         this.sortableOptionsSMDrawer = {
-            disabled: true
-        }
+            "disabled": true
+        };
         this.sortableOptionsCriticalView = {
-            disabled: true
-        }
+            "disabled": true
+        };
     }
 
-    assingViewDataSources(criticalView, adminDrawerView) {
+    assingViewDataSources(criticalView, adminDrawerView, auditResultsView) {
         this.assignUILayoutDataSources(criticalView);
         this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(auditResultsView);
     }
 
     defaultUiFields() {
@@ -157,191 +182,194 @@ class SmSurveyResultsController extends SupplierMasterController {
         ];
         this.criticalView = [
             {
-                id: "surveyLast",
-                elementType: "date",
-                displayLabelID: "DATE_LAST_SURVEYED",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "surveyLast",
-                ngChangeEventName: "dataModified",
+                "id":                "surveyLast",
+                "elementType":       "date",
+                "displayLabelID":    "DATE_LAST_SURVEYED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "surveyLast",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "surveyBy",
-                elementType: "input",
-                displayLabelID: "SURVEY_BY",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                maxlength: 80,
-                dataSourceName: "smRecord",
-                bindValue: "surveyBy",
-                isDrilldown: true,
-                drilldownClickEventName: "drilldownSurveyBy",
-                ngChangeEventName: "dataModified",
+                "id":                      "surveyBy",
+                "elementType":             "mixedcaseinput",
+                "displayLabelID":          "SURVEY_BY",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "maxlength":               80,
+                "dataSourceName":          "smRecord",
+                "bindValue":               "surveyBy",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownSurveyBy",
+                "ngChangeEventName":       "dataModified",
             },
             {
-                id: "amsn",
-                elementType: "number",
-                displayLabelID: "SEQUENCE_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "amsn",
-                ngChangeEventName: "dataModified",
+                "id":                "amsn",
+                "elementType":       "number",
+                "displayLabelID":    "SEQUENCE_NUMBER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "amsn",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "surveyNext",
-                elementType: "date",
-                displayLabelID: "DATE_SURVEY_DUE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "surveyNext",
-                ngChangeEventName: "dataModified",
+                "id":                "surveyNext",
+                "elementType":       "date",
+                "displayLabelID":    "DATE_SURVEY_DUE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "surveyNext",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "sfollowDue",
-                elementType: "date",
-                displayLabelID: "DATE_FOLLOW_UP_DUE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "sfollowDue",
-                ngChangeEventName: "dataModified",
+                "id":                "sfollowDue",
+                "elementType":       "date",
+                "displayLabelID":    "DATE_FOLLOW_UP_DUE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "sfollowDue",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "pcntMaxWeighted",
-                elementType: "input",
-                displayLabelID: "PERCENT_MAX_WEIGHTED_SCORE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "pcntMaxWeighted",
-                ngChangeEventName: "dataModified",
+                "id":                "surveyType",
+                "elementType":       "input",
+                "displayLabelID":    "SURVEY_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "maxlength":         10,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "surveyType",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "surveyType",
-                elementType: "input",
-                displayLabelID: "SURVEY_TYPE",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                maxlength: 10,
-                dataSourceName: "smRecord",
-                bindValue: "surveyType",
-                ngChangeEventName: "dataModified",
+                "id":                "sfollowDone",
+                "elementType":       "date",
+                "displayLabelID":    "DATE_FOLLOW_UP_COMPLETED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "sfollowDone",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "sfollowDone",
-                elementType: "date",
-                displayLabelID: "DATE_FOLLOW_UP_COMPLETED",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "sfollowDone",
-                ngChangeEventName: "dataModified",
+                "id":                "surveyReq",
+                "elementType":       "input",
+                "displayLabelID":    "SURVEY_REQUIRED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "maxlength":         1,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "surveyReq",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "pcntPassed",
-                elementType: "number",
-                displayLabelID: "PERCENT_QUALITY_PASSED",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "pcntPassed",
-                ngChangeEventName: "dataModified",
+                "id":                "certificationFlag",
+                "elementType":       "checkbox",
+                "displayLabelID":    "CERTIFIED_SUPPLIER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "certificationFlag",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "surveyReq",
-                elementType: "input",
-                displayLabelID: "SURVEY_REQUIRED",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                maxlength: 1,
-                dataSourceName: "smRecord",
-                bindValue: "surveyReq",
-                ngChangeEventName: "dataModified",
-            },
-            {
-                id: "appClass",
-                elementType: "input",
-                displayLabelID: "SURVEY_APPROVAL_CLASS",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                maxlength: 10,
-                dataSourceName: "smRecord",
-                bindValue: "appClass",
-                ngChangeEventName: "dataModified",
-            },
-            {
-                id: "certificationFlag",
-                elementType: "checkbox",
-                displayLabelID: "CERTIFIED_SUPPLIER",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "certificationFlag",
-                ngChangeEventName: "dataModified",
-            },
-            {
-                id: "comments",
-                elementType: "attachmentbarWithTextarea",
-                displayLabelID: "SM_COMMENTS",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "comments",
-                width: "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
-                attachmentSettingsName: "commentsAttachSettings",
-                attachmentSaveEventName: "saveCommentsAttachments",
-                ngChangeEventName: "updateCommentsText",
-                zoomMemoEventName: "openZoomMemoForm",
+                "id":                      "comments",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "SM_COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "smRecord",
+                "bindValue":               "comments",
+                "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
+                "attachmentSettingsName":  "commentsAttachSettings",
+                "attachmentSaveEventName": "saveCommentsAttachments",
+                "ngChangeEventName":       "updateCommentsText",
+                "zoomMemoEventName":       "openZoomMemoForm",
             }
 
         ];
 
+        this.auditResultsView = [
+            {
+                "id":                "appClass",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "SURVEY_APPROVAL_CLASS",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "maxlength":         10,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "appClass",
+                "ngChangeEventName": "dataModified",
+                "ngClickEventName":  "openSurveyApprovalFind"
+            },
+            {
+                "id":                "pcntMaxWeighted",
+                "elementType":       "input",
+                "displayLabelID":    "PERCENT_MAX_WEIGHTED_SCORE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "pcntMaxWeighted",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "pcntPassed",
+                "elementType":       "number",
+                "displayLabelID":    "PERCENT_QUALITY_PASSED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "smRecord",
+                "bindValue":         "pcntPassed",
+                "ngChangeEventName": "dataModified",
+            },
+        ];
     }
 
-    dataModified(){
+    dataModified() {
         this.domain.dataEdited = true;
     }
 
     initAttachmentBars() {
         this.commentsAttachSettings = {
-            isViewOnly: false,
-            moduleType: "SR",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "SR",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -392,7 +420,7 @@ class SmSurveyResultsController extends SupplierMasterController {
             isValid = false;
         }
         if (!isValid) {
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
+            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
             angular.element('#warningMess').modal('show');
         }
         $log.info("validateRequired: " + isValid);
@@ -402,14 +430,12 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     /**Draw red borders around required fields. */
     drawRedBorders() {
-
         if (this.lookUpUIElementById["certificationFlag"].isRequired && !this.smRecord.certificationFlag) {
             this.lookUpUIElementById["certificationFlag"].drawRedBorder = true;
         } else {
             this.lookUpUIElementById["certificationFlag"].drawRedBorder = false;
         }
     }
-
 
     /**Draw red borders around required fields. */
     eraseRedBorders() {
@@ -419,8 +445,8 @@ class SmSurveyResultsController extends SupplierMasterController {
     /** Load default UI layout. Layout saving feature is not available for this screen */
     loadUILayout() {
         this.defaultUiFields();
-        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
-        let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
+        this.assingViewDataSources(this.criticalView, this.adminDrawerView, this.auditResultsView);
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         if (this.isSmViewOnly) {
             this.setScreenViewOnly();
@@ -430,11 +456,10 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     updateViews() {
         $log.info('updateViews');
-        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+        this.assingViewDataSources(this.criticalView, this.adminDrawerView, this.auditResultsView);
     }
 
     emptySiteInfo() {
-
         // SurveyResultsTab
         this.smRecord.supplier = '';
         this.smRecord.siteCode = '';
@@ -464,8 +489,8 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.smRecord.skipLotUseSupplier = 'F';
 
         let srConfigurationReRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            srCategory: 'DEFAULT'
+            "businessUnit": this.userData.businessUnit,
+            "srCategory":   'DEFAULT'
         };
         this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
             .then(data => {
@@ -486,16 +511,16 @@ class SmSurveyResultsController extends SupplierMasterController {
     loadMemoText() {
         let userData = this.dataService.getUser().getUserData();
         let memoRequestDto = {
-            moduleType: "G",
-            rStatus: "A",
-            mtsn: this.smRecord.surveyMtsn,
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         this.smRecord.surveyMtsn,
+            "businessUnit": this.userData.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.dataService.getMemo(memoRequestDto)
                 .then(data => {
                     this.smRecord.comments = data.data.text;
-                    $log.info("memo:" + data.data.text)
+                    $log.info("memo:" + data.data.text);
                 });
         } else {
             this.smRecord.comments = '';
@@ -511,7 +536,6 @@ class SmSurveyResultsController extends SupplierMasterController {
         console.log("updateCommentsText");
         this.smRecord.isCommentsRevised = "T";
         this.dataModified();
-
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -539,18 +563,71 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     setScreenViewOnly() {
         this.isSmViewOnly = true;
-        let combinedArrayOfAllSection = [this.criticalView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     openZoomMemoForm(element) {
         this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show")
-        openZoomMemoForm(this);
+        angular.element("#zoomMemo").modal("show");
+        openZoomMemoForm(this, this.vari[0].COMMENTS);
     }
 
     drilldownSurveyBy() {
-        this.viewInfoDrilldown(this.smRecord.surveyBy , this.vari[0].SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.smRecord.surveyBy, this.vari[0].SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    openSurveyApprovalFind() {
+        angular.element("#surveyApprovalQuery").modal("show");
+        openSurveyApprovalFindForm(this);
+    }
+
+    surveyApprovalFindFormGridClickOK(row) {
+        this.smRecord.appClass = row.appClass;
+        this.dataModified();
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        this.domain.dataEdited = false;
+                                        this.domain.isCreating = false;
+                                        this.cancelClick();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 export default SmSurveyResultsController;
