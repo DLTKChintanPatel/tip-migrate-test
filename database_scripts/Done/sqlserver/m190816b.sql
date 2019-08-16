@@ -1,4 +1,12 @@
--- Reload RI type fields to get correct order and add additonal fields for RI query. 
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2017
+    mods by: Paul
+       date: 08/16/2019
+   versions: 7.10
+      issue: WEB
+       desc: 
+*/ 
 
 delete from q_type_fields where q_type = 'RI' and q_field_id < 100000;
 
@@ -78,8 +86,8 @@ insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 370, 106, 'RI_INFO_GROUP', 'text');          -- SITE_CODE
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 375, 357, 'RI_INFO_GROUP', 'text');          -- STARTED_BY
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 380, 843, 'RI_INFO_GROUP', 'number');        -- SOURCE_INSPECTION
---insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 385, 830, 'RI_INFO_GROUP', 'text');          -- SUB_TIER_SUPPLIER_NAME
---insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 390, 831, 'RI_INFO_GROUP', 'text');          -- SUB_TIER_SUPPLIER_NUMBER
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 385, 830, 'RI_INFO_GROUP', 'text');          -- SUB_TIER_SUPPLIER_NAME
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 390, 831, 'RI_INFO_GROUP', 'text');          -- SUB_TIER_SUPPLIER_NUMBER
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 395,  97, 'RI_INFO_GROUP', 'text');          -- SUPPLIER
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 400, 101, 'RI_INFO_GROUP', 'text');          -- SUPPLIER_PART_NUMBER
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 405, 386, 'RI_INFO_GROUP', 'text');          -- SUPPLIER_SERIAL
@@ -92,3 +100,4 @@ insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 440, 389, 'RI_CRITERIA_GROUP', 'text');      -- DEFECT_CODE
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI', 445, 390, 'RI_CRITERIA_GROUP', 'critType');  -- TYPE_OF_CRIT
 
+Insert Into SQL_UPDATE values ('m190816b', '7.10.11', GETDATE(), GETDATE());

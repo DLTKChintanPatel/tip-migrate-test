@@ -28,22 +28,15 @@ insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) v
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (867, 'MANUFACTURER_CAGE_CODE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.MFG_CAGE_CODE');
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (868, 'INSPECTION_STATUS', 'RI_INFO_GROUP', 'inspStatus', 'RI_RECORD.INSP_STATUS');
 
-update q_field
-set DISPLAY_KEY = 'PART_DESCRIPTION'
-where id = 369;
+update q_field set DISPLAY_KEY = 'PART_DESCRIPTION' where id = 369;
 
-update q_choice
-set op_id = '299'
-where op_id = '298'
-and q_value in ('A', 'I');
+update q_choice set op_id = '299' where op_id = '298' and q_value in ('A', 'I');
 
 insert into q_op_group (name) values ('inspOrigin');
 insert into q_op_group (name) values ('inspStatus');
 
-insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed)
-  values ('303', 'TEXT_CONTAINED_IN_LIST', 'inspOrigin', 'col in (snip)', 'choicemulti', 'T');
-insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed)
-  values ('304', 'TEXT_CONTAINED_IN_LIST', 'inspStatus', 'col in (snip)', 'choicemulti', 'T');
+insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed) values ('303', 'TEXT_CONTAINED_IN_LIST', 'inspOrigin', 'col in (snip)', 'choicemulti', 'T');
+insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed) values ('304', 'TEXT_CONTAINED_IN_LIST', 'inspStatus', 'col in (snip)', 'choicemulti', 'T');
 
 insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 1, 'I', 'INTERNAL');
 insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 2, 'R', 'RECEIVER');
@@ -53,3 +46,4 @@ insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 1, 'W
 insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 2, 'S', 'STARTED');
 insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 3, 'C', 'COMPLETED');
 
+Insert Into SQL_UPDATE values ('m190816a', '7.10.11', GETDATE(), GETDATE());
