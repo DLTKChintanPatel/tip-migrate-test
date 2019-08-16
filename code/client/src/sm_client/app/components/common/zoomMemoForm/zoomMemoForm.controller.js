@@ -1,3 +1,4 @@
+// LINT_TAG FC33B242FB093421AF332FEF32B89EB84BC36A57BF51BF13EA5503682DCE1FB3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,16 +18,17 @@ class ZoomMemoFormController extends ComponentController {
         zmf = self;
     }
 
-    setElement ( element ) {
+    setElement ( element, header ) {
         this.zoomElement = element;
+        this.header = header;
         $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
 }
 
-export function openZoomMemoForm ( pageScope ) {
+export function openZoomMemoForm ( pageScope, header ) {
     $log.info( "openZoomMemoForm" );
     parentScope = pageScope;
-    zmf.setElement( pageScope.zoomElement );
+    zmf.setElement( pageScope.zoomElement, header );
 }
 
 export default ZoomMemoFormController;

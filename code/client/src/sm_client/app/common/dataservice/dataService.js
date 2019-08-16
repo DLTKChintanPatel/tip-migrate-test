@@ -1,4 +1,4 @@
-// LINT_TAG 48A04EFE52EC729DF64C4D5A48921A747F387D838EE457A709045A1272BBAA9E
+// LINT_TAG EF5A7B3E3D0D6AC51A998295F4EA5FF505F06DB9C0F605E7ECC697AA8BA57AC6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3974,6 +3974,10 @@ class DataService {
 
     findAlternatePartList(params) {
         return this.doPut('find/getAlternatePart', params);
+    }
+
+    findSurveyApprovalList(params) {
+        return this.doPut('find/findSurveyApprovalList', params);
     }
 
     findCauseCodeList(params) {
