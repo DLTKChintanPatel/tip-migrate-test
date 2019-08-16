@@ -1,4 +1,4 @@
-// LINT_TAG EB765C0092A344368A4C4988C305474DF4B49BB23CD924845CCEC4EDEDBDB88
+// LINT_TAG 1A683D513BC63488591FB81DD0C08CECC96E43FFD49BE8292ED5A176B8AA8918
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -687,20 +687,22 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
             {
                 "id":                      "humanFactorCategory",
-                "elementType":             "dropdown",
+                "elementType":             "codeWithDescription",
                 "displayLabelID":          "HUMAN_FACTOR_CATEGORY",
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "humanFactorCategoryList",
                 "bindValue":               "humanFactorCategory",
+                "codePropertyName":        "humanFactorCategory",
+                "descriptionPropertyName": "humanFactorCategoryDesc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
-            },
+            }
         ];
 
         this.permanentView = [
@@ -892,11 +894,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
 
         this.caLineItem.humanFactorCategoryList = [];
-        if ( this.caLineItem.humanFactorContribution ) {
-            this.caLineItem.humanFactorCategoryList.push( "" );
-            for ( i = 0; i < this.caData.caHumanFactorCategoryList.length; i++ ) {
-                this.caLineItem.humanFactorCategoryList.push( this.caData.caHumanFactorCategoryList[i].humanFactorCategory );
-            }
+        if ( this.caData.caHumanFactorCategoryList ) {
+            this.caLineItem.humanFactorCategoryList = this.caData.caHumanFactorCategoryList;
         }
     }
 
