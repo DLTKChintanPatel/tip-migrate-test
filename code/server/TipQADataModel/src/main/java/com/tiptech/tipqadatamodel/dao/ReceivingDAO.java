@@ -1,4 +1,4 @@
-// LINT_TAG DD60618F91A9FD7BFD64826CBDAC10F453344ACE9FB636E1A7AC1121A197FB27
+// LINT_TAG B8C0524D5F555F017220B44AD808A3F9615747E09A0F7901B820F9C9B0113D09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,6 +425,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
 
+    @Transactional
     public void saveRiRecord(RiRecord riRecord) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         saveRiRecord(session, riRecord);
@@ -2484,10 +2485,16 @@ public class ReceivingDAO extends BaseDAO {
         if(!isNull(request.getRiPrioritySn())) {
             sb.append("  AND RI_PRIORITY.RI_PRIORITY_SN = :riPrioritySn\n");
         }
+        if(request.isOnlyWithPartNumber()) {
+            sb.append("  AND RI_PRIORITY.PART_NUMBER IS NOT NULL\n");
+        }
+        if(request.isOnlyWithPoLineNumber()) {
+            sb.append(" AND ((RI_PRIORITY.PO_NUMBER IS NOT NULL) OR (RI_PRIORITY.LINE_NUMBER IS NOT NULL))\n");
+        }
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n"
                 + "         RI_PRIORITY.PO_NUMBER,\n"
                 + "         RI_PRIORITY.LINE_NUMBER");
-
+        
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(request.getInspPriority())) {
