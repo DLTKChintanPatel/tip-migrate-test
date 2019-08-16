@@ -30,7 +30,7 @@ class GTMasterIdentificationController extends GTMasterController {
         if (this.$state.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
-            this.gtType = gttypedomain.gtType;
+            // this.gtType = gttypedomain.gtType;
         } else {
             this.gtType = this.domain.gtType || {};
             this.isFromGtMasterUIConfig = false;
@@ -655,21 +655,27 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtType = {};
+        if (this.gttypedomain && this.$state.current.name.includes('gttypeuiconfig')) {
+            gtType = this.gttypedomain.gtType;
+        } else {
+            gtType = this.gtType;
+        }
         if (this.domain.newRecord) {
             let isToolReadyOnly = (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "T") ? "T" : "F";
             this.setElementState("toolNum", isToolReadyOnly, "O", "T");
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-        this.setElementState("stockRoom", "F", this.gtType.locValidate, "F");
-        this.setElementState("toolNum", "F", this.gtType.calStdValidate, "F");
-        this.setElementState("category", "F", this.gtType.categoryValidate, "F");
-        this.setElementState("fedSupplyCode", "F", this.gtType.fedSupplyCodeValidate, "F");
-        this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
-        this.setElementState("manufacturer", "F", this.gtType.manufacturerValidate, "F");
-        this.setElementState("toolClass", "F", this.gtType.toolClassValidate, "F");
-        this.setElementState("poNumber", "F", this.gtType.poValidate, "F");
-        this.setElementState("partNumber", "F", this.gtType.pnValidate, "F");
+        this.setElementState("location", "F", gtType.locValidate, "F");
+        this.setElementState("toolNum", "F", gtType.calStdValidate, "F");
+        this.setElementState("category", "F", gtType.categoryValidate, "F");
+        this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
+        this.setElementState("fedSupplyClass", "F", gtType.fedSupplyClassValidate, "F");
+        this.setElementState("manufacturer", "F", gtType.manufacturerValidate, "F");
+        this.setElementState("toolClass", "F", gtType.toolClassValidate, "F");
+        this.setElementState("poNumber", "F", gtType.poValidate, "F");
+        this.setElementState("partNumber", "F", gtType.pnValidate, "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
@@ -681,7 +687,7 @@ class GTMasterIdentificationController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.gttypedomain.gtType.locValidate = self.lookUpUIElementById.stockRoom.validationType;
+        self.gttypedomain.gtType.locValidate = self.lookUpUIElementById.location.validationType;
         self.gttypedomain.gtType.calStdValidate = self.lookUpUIElementById.toolNum.validationType;
         self.gttypedomain.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
         self.gttypedomain.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
@@ -757,10 +763,10 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue":               "stockRoom",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
             },
             {
                 "id":                      "custodian",
@@ -921,10 +927,10 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isRequiredIconVisible":   true,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "locationCmnts",
