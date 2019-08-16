@@ -1,4 +1,4 @@
-// LINT_TAG DA865D9900B43507423C479CFF1A16AD7D01EA16C408CE5D052233F6FC068632
+// LINT_TAG FC4C8DCD50932B284CF0D30C8143DA72D11986FA14D912ED770234D57A914558
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -171,6 +171,14 @@ class AuditProcessController extends ComponentController {
             }
         }
         return res;
+    }
+
+    canPrintOrPreviewReport() {
+        let result = false;
+        if (this.canEditAudits() && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwProcessRptPrint == 'T') {
+            result = true;
+        }
+        return result;
     }
 
     markRecordChanged() {
