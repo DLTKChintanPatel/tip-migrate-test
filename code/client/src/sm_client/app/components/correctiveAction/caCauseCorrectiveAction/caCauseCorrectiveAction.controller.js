@@ -1,4 +1,4 @@
-// LINT_TAG 7AA25D10169B5C1E0952EFC6E75B09CEFFC6328BF7BE8E31DEAF4F1A555FECFB
+// LINT_TAG D7717F6EDE7AF86262503CF59D57BA97848F0873109E32476628625D0E3A3E4D
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1705,13 +1705,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         } else {
                             for (let standardText of data1.standardTextList) {
                                 if (standardText.appliesToCaCause == 'T') {
-                                    this.standardTextGridData.push({
-                                        "messagenum":             standardText.shortDesc,
-                                        "standMessMtsn":          standardText.standardTextMtsn,
-                                        "attachmentGrp":          standardText.attachmentGrp,
-                                        "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                        "businessUnit":           standardText.businessUnit
-                                    });
+                                    //Avoid duplicate insertions into the array
+                                    if (!this.standardTextGridData.some(e => (
+                                        e.messagenum === standardText.shortDesc &&
+                                        e.businessUnit === standardText.businessUnit))) {
+                                        this.standardTextGridData.push({
+                                            "messagenum":             standardText.shortDesc,
+                                            "standMessMtsn":          standardText.standardTextMtsn,
+                                            "attachmentGrp":          standardText.attachmentGrp,
+                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                            "businessUnit":           standardText.businessUnit
+                                        });
+                                    }
                                 }
                             }
                         }
