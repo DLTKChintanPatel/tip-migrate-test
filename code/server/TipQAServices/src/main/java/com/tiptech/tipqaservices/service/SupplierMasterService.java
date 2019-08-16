@@ -1,4 +1,4 @@
-// LINT_TAG 9CA43EB6E90E3CE5BE9417EAFD0F233B96B0C26BCF24FE7B9B46E789E8E4CB4E
+// LINT_TAG 5C5A42A49DE701CBA52EFD6FCC507BEFDA195ECA09058B6EA69B4E5A152DE2A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -520,7 +520,8 @@ public class SupplierMasterService {
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
-            BeanUtils.copyProperties( request, smRecord );
+            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec" };
+            BeanUtils.copyProperties( request, smRecord, excluded);
             //this.initializeOrUpdateSM(request, smRecord);
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 String[] excludedProperties = { "isCommentsRevised" };
