@@ -1,4 +1,4 @@
-// LINT_TAG 2B04D6B29D189707936FB105CA3DCFA74B35E49F049BBF5CC40110D6A1B91A59
+// LINT_TAG DD540E45B07D957035854C2A3CD3222461D10B1EB787F03A1B762D6171C77C6D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3757,27 +3757,31 @@ public class NonconformanceService {
                         //ncApprList.put(req.getGroupId(),ncAppr);
                     }
                     if (!isNull(approvalGroups)) {
+                        Set<String> approvalsWithoutDuplicates = new HashSet<>();
                         for (int i = 0; i < approvalGroups.size(); i++) {
-                            //Reassign to fist approval group in list
-                            if (!found) {
-                                reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup(), null);
-                                found = true;
+                            if(!approvalsWithoutDuplicates.contains(approvalGroups.get(i).getApprovalGroup())) {
+                                //Reassign to fist approval group in list
+                                if (!found) {
+                                    reassignNc(null, aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup(), null);
+                                    found = true;
+                                }
+                                NcAppr ncAppr = new NcAppr();
+                                ncAppr.setNcsn(aNonconformance.getNcsn());
+                                ncAppr.setPresp(approvalGroups.get(i).getApprovalGroup());
+                                if (approvalGroups.get(i).getDisposition() != null) {
+                                    GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(approvalGroups.get(i).getDisposition(), aNonconformance.getBusinessUnit());
+                                    ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
+                                }
+                                ncAppr.setRevision(aNonconformance.getNcRev());
+                                ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                                ncAppr.setAsmntOrder(approvalGroups.get(i).getAsmntOrder());
+                                if(!isNull(approvalGroups.get(i).getAsmntOrder()) && approvalGroups.get(i).getAsmntOrder() > lastAsmntOrder){
+                                    lastAsmntOrder = approvalGroups.get(i).getAsmntOrder();
+                                }
+                                nonconformanceDAO.saveNcAppr(ncAppr);
+                                //ncApprList.put(approvalGroups.get(i).getApprovalGroup(),ncAppr);
+                                approvalsWithoutDuplicates.add(approvalGroups.get(i).getApprovalGroup());
                             }
-                            NcAppr ncAppr = new NcAppr();
-                            ncAppr.setNcsn(aNonconformance.getNcsn());
-                            ncAppr.setPresp(approvalGroups.get(i).getApprovalGroup());
-                            if (approvalGroups.get(i).getDisposition() != null) {
-                                GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(approvalGroups.get(i).getDisposition(), aNonconformance.getBusinessUnit());
-                                ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
-                            }
-                            ncAppr.setRevision(aNonconformance.getNcRev());
-                            ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
-                            ncAppr.setAsmntOrder(approvalGroups.get(i).getAsmntOrder());
-                            if(!isNull(approvalGroups.get(i).getAsmntOrder()) && approvalGroups.get(i).getAsmntOrder() > lastAsmntOrder){
-                                lastAsmntOrder = approvalGroups.get(i).getAsmntOrder();
-                            }
-                            nonconformanceDAO.saveNcAppr(ncAppr);
-                            //ncApprList.put(approvalGroups.get(i).getApprovalGroup(),ncAppr);
                         }
                     }
 //                    for (NcProgramToLogin relation : programLogins) {
