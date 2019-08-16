@@ -8238,3 +8238,6 @@ LINK_TO_DM = Link to DM
 REVISION_LETTER = Revision Letter
 FIND_SURVEY_APPROVAL_CLASS = Find Survey Approval Class
 AUDIT_MODULE_RESULTS = Audit Module Results
+RATING_ALERT_NOTIFICATION_REPORT = Rating Alert Notification Report
+PRINTER = Printer
+DESTINATION = Destination
