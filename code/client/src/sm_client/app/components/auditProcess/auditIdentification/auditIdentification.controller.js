@@ -1,4 +1,4 @@
-// LINT_TAG 64D84A713DF618A863F31EC3D6E02AF74A4207E36739CFAD41E2229B1CCFCA09
+// LINT_TAG B1C6F480C2D105D95B949D066A4C274C24CC1BAAC7E058EF23CC05EEBA9B2514
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1180,6 +1180,12 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridContainerForProcessCodeList = this.enums.AUDIT_PROCESS_CODE_GRID_CONTAINER;
         this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
+        if (this.domain.isAuditReadOnly || !this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwProcessGridExport == 'F') {
+            this.gridConfigForProcessCodeList.export = {
+                "enabled":                 false,
+                "allowExportSelectedData": false
+            };
+        }
         this.gridConfigForProcessCodeList.selection = { "mode": "multiple" };
         this.gridConfigForProcessCodeList.columns = this.auditIdentificationService.getProcessCodeListGridColumns(vari[0], this.$scope, this.$compile);
         this.gridConfigForProcessCodeList.stateStoring = initGridStateStoring(this, this.gridContainerForProcessCodeList, this.processCodeListGenericName);

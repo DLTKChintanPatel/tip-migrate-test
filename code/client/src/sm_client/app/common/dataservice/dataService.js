@@ -1,4 +1,4 @@
-// LINT_TAG 5E244F841F09DF9253EF8D2C3911F0BBE9AFF6C4482CC70CA3B69F00F564E589
+// LINT_TAG 48A04EFE52EC729DF64C4D5A48921A747F387D838EE457A709045A1272BBAA9E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -588,8 +588,8 @@ class DataService {
         return this.doPut('dm/applyTemplate', params);
     }
 
-    findDmTemplateList(params) {
-        return this.doPut('find/dmTemplates', params);
+    findDmDocumentList(params) {
+        return this.doPut('find/dmDocuments', params);
     }
 
     getIpInspectionDetails(qryParms) {

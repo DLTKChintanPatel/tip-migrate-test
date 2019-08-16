@@ -46,6 +46,10 @@ class CaActionHistoryController extends CorrectiveActionController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
 
+        $scope.$on( 'CA_REASSIGNED', function () {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        } );
+
         $scope.$on('tip:logout', () => {
             $log.info("caActionHistory tip:logout");
             self.removeOrAddListeners(false);

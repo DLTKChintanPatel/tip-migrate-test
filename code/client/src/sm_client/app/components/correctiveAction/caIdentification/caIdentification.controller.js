@@ -1,4 +1,4 @@
-// LINT_TAG 952B529452B8CC3DCBF550A8ACA6A40B64E2C54B80C72E1BAF5660DAB869A1D
+// LINT_TAG 7EDAB2D86487E45A14443DB3956EC3BC36888BEB2D0C9635407C3AC3934202CE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2849,12 +2849,21 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord && (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) && !this.isStatusViewOnly;
+            return !this.caLinkedDocumentModified &&
+                    this.caRecord &&
+                    this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
+                    (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
+                    !this.isStatusViewOnly;
         }
     }
 
     canDeleteCaLinkedDocument() {
-        if (!this.isFromCaUIConfig && !this.caLinkedDocumentModified && this.caRecord && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly) {
+        if (!this.isFromCaUIConfig &&
+            !this.caLinkedDocumentModified &&
+            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
+            this.caRecord &&
+            this.caRecord.caStatus == 'NEW' &&
+            !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if (row) {
                 return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
@@ -2870,7 +2879,12 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return this.caRecord && this.caRecord.caStatus == 'NEW' && this.caLinkedDocumentModified && !this.isStatusViewOnly && this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom;
+            return (
+                this.caRecord && this.caRecord.caStatus == 'NEW' &&
+                this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
+                this.caLinkedDocumentModified &&
+                !this.isStatusViewOnly &&
+                this.caLinkedDocumentModifiedRow.modLinkNum && this.caLinkedDocumentModifiedRow.modLinkFrom);
         }
     }
 

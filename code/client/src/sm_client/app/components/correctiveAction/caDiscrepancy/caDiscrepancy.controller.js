@@ -1,4 +1,4 @@
-// LINT_TAG CC9E588E627E905E6625D61420BB9222F965B5B76EACA6D58B0AABEE50654D3B
+// LINT_TAG A2D50DBE232A0835227ACEE176ECFB64577B4A80DB049A7739E9DB6A4BFCB1D9
 
 'use strict';
 import $log from 'hlog';
@@ -1786,13 +1786,18 @@ class caDiscrepancyController extends CorrectiveActionController {
                         } else {
                             for (let standardText of data1.standardTextList) {
                                 if (standardText.appliesToCaDiscrepancy == 'T') {
-                                    this.standardTextGridData.push({
-                                        "messagenum":             standardText.shortDesc,
-                                        "standMessMtsn":          standardText.standardTextMtsn,
-                                        "attachmentGrp":          standardText.attachmentGrp,
-                                        "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                        "businessUnit":           standardText.businessUnit
-                                    });
+                                    //Avoid duplicate insertions into the array
+                                    if (!this.standardTextGridData.some(e => (
+                                        e.messagenum === standardText.shortDesc &&
+                                            e.businessUnit === standardText.businessUnit))) {
+                                        this.standardTextGridData.push({
+                                            "messagenum":             standardText.shortDesc,
+                                            "standMessMtsn":          standardText.standardTextMtsn,
+                                            "attachmentGrp":          standardText.attachmentGrp,
+                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                            "businessUnit":           standardText.businessUnit
+                                        });
+                                    }
                                 }
                             }
                         }

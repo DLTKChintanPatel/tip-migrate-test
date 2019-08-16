@@ -1,4 +1,4 @@
-// LINT_TAG 4D199A9A1D4FB435347E02CBEA8E678540DBE0C1ABD1D352AFAD3EAD87B88075
+// LINT_TAG 585D5AECB9F74E52BE2A219090B9360D9EB4CA26A67EBE7F2BAE13C1173FCDDB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -174,7 +174,8 @@ class CorrectiveActionController extends ComponentController {
             this.Scope.name.indexOf( 'calist' ) == -1 &&
             this.domain.getCaRecord() &&
             (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
-            this.domain.getCaRecord().caStatus != 'CLS' );
+            this.domain.getCaRecord().caStatus != 'CLS' &&
+            this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T');
     }
 
     getPwadmin () {
@@ -856,6 +857,7 @@ class CorrectiveActionController extends ComponentController {
                     self.updateCaRecordFieldAfterReassign( self, data.data.caRecord );
                     self.warningMessage = self.vari[0].CA_REASSIGNED_TO + " " + data.data.caRecord.caWhoResp;
                     angular.element( '#warningMessCa' ).modal( 'show' );
+                    this.scope.$broadcast( 'CA_REASSIGNED' );
                 }
             } );
         } else {
