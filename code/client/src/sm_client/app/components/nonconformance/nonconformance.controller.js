@@ -1,4 +1,4 @@
-// LINT_TAG 4595308292EF56D91B0A5C713F033BFDA682AAB8C56D873374101CC7C3E61A67
+// LINT_TAG 4F076D65794859F5CD09EA6D620DDE494A514C243F0741E42A7C2098AF507671
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,7 +28,7 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/ipinspectresult") {
+        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/ipinspectresult") {
             this.savePreviousState();
         }
 
