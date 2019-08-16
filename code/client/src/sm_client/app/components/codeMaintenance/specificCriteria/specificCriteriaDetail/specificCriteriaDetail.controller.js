@@ -1,4 +1,4 @@
-// LINT_TAG 9BA6768D2CCBDBAFA4DC9055F4D224C76720D3C6BF036B552D038FF2CFDE5E15
+// LINT_TAG DF168D59DD8B985D438FE00EFBB33F48472D36C45ABA073462CC39B3CEB0907C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -159,7 +159,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {

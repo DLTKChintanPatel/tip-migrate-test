@@ -1,4 +1,4 @@
-// LINT_TAG 1A20AA143AA25388BDFE7A8B4FD533D77C8C734CE7851EBED7D6233085ABF54E
+// LINT_TAG 18FE195EA044581BE0263B464E4E5C0AA370D20A12D7927A40E4FA0CCD7A2246
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -151,7 +151,8 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {

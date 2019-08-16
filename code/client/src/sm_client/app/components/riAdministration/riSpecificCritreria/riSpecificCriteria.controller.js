@@ -1,4 +1,4 @@
-// LINT_TAG F15800E6B392559695E12FDC5D6251EB4B0D0A3CC1C8AE53D0B44253BD0442F9
+// LINT_TAG BB7E25A08D8A960FFA54B75E18D84F43B5C7C62F1A766E3E8C70A7DB2A72B99B
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -317,6 +317,15 @@ class RiSpecificCriteriaController extends ComponentController {
             if (this.checkIfInspectionTypesSelected()) {
                 this.warningYesNoMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
                 angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
+                return;
+            }
+            if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                if (this.domain.modifiedCritRecord.planCode == 'F') {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                }
+                angular.element("#specCriteriaParentWarningModal").modal("show");
                 return;
             }
             this.domain.userAcceptedWarnings = [];
@@ -650,6 +659,10 @@ class RiSpecificCriteriaController extends ComponentController {
             result = true;
         }
         return result;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.domain.modifiedCritRecord.planCode == 'F' || this.domain.modifiedCritRecord.planCode == '%') && (!this.domain.modifiedCritRecord.percentQty || this.domain.modifiedCritRecord.percentQty < 1 || Math.ceil(this.domain.modifiedCritRecord.percentQty) != this.domain.modifiedCritRecord.percentQty);
     }
 
     isEmptyOrNull(fieldValue) {
@@ -1316,7 +1329,7 @@ class RiSpecificCriteriaController extends ComponentController {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
-                "xmlString":    xmlData         
+                "xmlString":    xmlData
             };
             this.dataService.uploadRiCriteria(params).then( data => {
                 if ( data.data.message ) {

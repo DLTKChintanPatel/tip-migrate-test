@@ -1,4 +1,4 @@
-// LINT_TAG 72CDD63BD156E431DCC25F888B1625338E9B7EF78239FF6A50EEB974696620AF
+// LINT_TAG 3CA1338D2F6BCEDAF99493501DF35F9894ADFFD7F2C9A8C8C507E3E51D040252
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -134,8 +134,28 @@ class RiCommonCriteriaController extends ComponentController {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element("#riCommCriteriaParentWarningModal").modal("show");
+        } else if (this.checkIfNoApplies()) {
+            this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
+            isValid = false;
+        } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
+            if (this.domain.selectedListRow.planCode == 'F') {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+            }
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
+            isValid = false;
         }
         return isValid;
+    }
+
+    checkIfNoApplies () {
+        return (this.domain.selectedListRow.firstarticle != 'T' && this.domain.selectedListRow.lotByLot != 'T' && this.domain.selectedListRow.rework != 'T' && this.domain.selectedListRow.engineering != 'T' && this.domain.selectedListRow.sourceInsp != 'T' && this.domain.selectedListRow.appliesToCertify != 'T');
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.domain.selectedListRow.planCode == 'F' || this.domain.selectedListRow.planCode == '%') && (!this.domain.selectedListRow.percentQty || this.domain.selectedListRow.percentQty < 1 || Math.ceil(this.domain.selectedListRow.percentQty) != this.domain.selectedListRow.percentQty);
     }
 
     cancelEdit() {

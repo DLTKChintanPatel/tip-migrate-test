@@ -1,4 +1,4 @@
-// LINT_TAG 694E72ED8223533F00776E02435922978A2A8A6DDB8B55BC8BEA1DEA286A9EF8
+// LINT_TAG 652650B246E126B469F55D158150116DF2CF38EC16DB59472CA3F68C36A5E787
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -137,7 +137,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
