@@ -1,4 +1,4 @@
-// LINT_TAG 7AA25D10169B5C1E0952EFC6E75B09CEFFC6328BF7BE8E31DEAF4F1A555FECFB
+// LINT_TAG EB765C0092A344368A4C4988C305474DF4B49BB23CD924845CCEC4EDEDBDB88
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -869,7 +869,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
         }
-        this.setElementState( "actionDueDate", "F", "O", "F" );
+        this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit != 'T', "O", "F" );
     }
 
     populateCodes () {
@@ -1705,13 +1705,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         } else {
                             for (let standardText of data1.standardTextList) {
                                 if (standardText.appliesToCaCause == 'T') {
-                                    this.standardTextGridData.push({
-                                        "messagenum":             standardText.shortDesc,
-                                        "standMessMtsn":          standardText.standardTextMtsn,
-                                        "attachmentGrp":          standardText.attachmentGrp,
-                                        "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
-                                        "businessUnit":           standardText.businessUnit
-                                    });
+                                    //Avoid duplicate insertions into the array
+                                    if (!this.standardTextGridData.some(e => (
+                                        e.messagenum === standardText.shortDesc &&
+                                        e.businessUnit === standardText.businessUnit))) {
+                                        this.standardTextGridData.push({
+                                            "messagenum":             standardText.shortDesc,
+                                            "standMessMtsn":          standardText.standardTextMtsn,
+                                            "attachmentGrp":          standardText.attachmentGrp,
+                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                            "businessUnit":           standardText.businessUnit
+                                        });
+                                    }
                                 }
                             }
                         }
