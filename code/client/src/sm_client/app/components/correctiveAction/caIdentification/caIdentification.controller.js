@@ -1,4 +1,4 @@
-// LINT_TAG 7EDAB2D86487E45A14443DB3956EC3BC36888BEB2D0C9635407C3AC3934202CE
+// LINT_TAG 23C7F48CFC8396170EBF4CE55BB121AFC6C3FB76AD8CF549B9130F24EEABA7BE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2765,7 +2765,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             if (!options.data.modLinkNum) {
                                 container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
                             } else {
-                                container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-findform" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
+                                container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
                             }
                         };
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG 4D0EA293BAFF563F732AE8FE15F1077D69AB9C43487CD797369C3D57F8A27EE
+// LINT_TAG 4189F6ACCAC6253A329C7F188851CA576BEE267DDC1C65DA868E87052F5B06FC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -683,9 +683,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.keyDataModified = true;
         };
         gridConfig.onEditorPreparing = (e) => {
-            this.currentSelectedKeyData = e.row.data;
-            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
-            this.changeSelectedKeyData();
+            if (e.row) {
+                this.currentSelectedKeyData = e.row.data;
+                this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.row.data.riTransactPk);
+                this.changeSelectedKeyData();
+            }
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 4595308292EF56D91B0A5C713F033BFDA682AAB8C56D873374101CC7C3E61A67
+// LINT_TAG FAEA8BA242390C10E6273DDBC8AE58D9A4A1E65572C6B1DE37F82FA99A18FAA7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -28,7 +28,7 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/ipinspectresult") {
+        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/ipinspectresult") {
             this.savePreviousState();
         }
 
@@ -925,7 +925,6 @@ class NonconformanceController extends ComponentController {
             this.domain.setSelectedListRow(null);
             this.domain.clear();
             angular.element('#NcTypeSelect').modal('hide');
-
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
                 if (ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {

@@ -1,4 +1,4 @@
-// LINT_TAG FC4C8DCD50932B284CF0D30C8143DA72D11986FA14D912ED770234D57A914558
+// LINT_TAG B790FB2AEDD29C6F8E7B7BA174D179A7014B65F289CF3458422A27F6E954EA1B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -93,7 +93,7 @@ class AuditProcessController extends ComponentController {
 
     setPwadmin(self) {
         if (!self.domain.amPwadmin) {
-            this.dataService.getAMPwadmin().then(data => {
+            return self.dataService.getAMPwadmin().then(data => {
                 $log.info('get AMPWADMIN: ', data);
                 if (data.data.message) {
                     self.$state.go('error', { "data": data.data.message });
@@ -101,6 +101,10 @@ class AuditProcessController extends ComponentController {
                     self.domain.setAmPwadmin(data.data.pwadmin);
                 }
             });
+        } else {
+            let deferred = self.$q.defer();
+            deferred.resolve([]);
+            return deferred.promise;
         }
     }
 
@@ -175,7 +179,7 @@ class AuditProcessController extends ComponentController {
 
     canPrintOrPreviewReport() {
         let result = false;
-        if (this.canEditAudits() && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwProcessRptPrint == 'T') {
+        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwProcessRptPrint == 'T') {
             result = true;
         }
         return result;

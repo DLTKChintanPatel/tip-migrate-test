@@ -1,8 +1,9 @@
-// LINT_TAG 25B48B5A07E391ABBE9CB8DC25C716E4075CA9EF4C330480C218930920E58B93
+// LINT_TAG 971EC6131980DEFE8CC58ED0138B5AC246E9E58362B688E46409F58D49B8314B
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
 import GridController from '../../../grid/grid.controller';
+import * as dx from 'DevExpress';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -15,7 +16,7 @@ import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTr
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 
 class TraceableResultController extends RIResultController {
-    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
+    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
         super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService);
         this.scope = $scope;
         this.location = $location;
@@ -27,7 +28,7 @@ class TraceableResultController extends RIResultController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.Timeout = $timeout;
         this.canCreateConfig = true;
-
+        this.$compile = $compile;
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RITraceableResultGenericName = this.enums.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         this.RITraceableResultGridConfig = this.getListGridConfig(this);
@@ -222,8 +223,47 @@ class TraceableResultController extends RIResultController {
             this.domain.currentRITraceableResultIndex = this.domain.RITraceableResultData.indexOf(e.data);
             this.changeSelectedRow();
         };
-
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, index) => {
+            superCustomizeColumns(columns, index);
+            $.each(columns, (index_, col) => {
+                if (col.dataField === 'riNcsn') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.riNcsn) {
+                            container.append(`${options.data.riNcsn} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.riNcsn) {
+                            container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.scope));
+                        }
+                    };
+                }
+            });
+        };
         return gridConfig;
+    }
+
+    navigateToLinkedDocument(rowIndex) {
+        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+        if (row.riNcsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": row.riNcsn, "stateToReturn": this.$state.current.name });
+        }
+    }
+
+    getFilteredCaLinkedDocumentData () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        if ( dataGrid ) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
+            let query = dx.data.query(this.domain.RITraceableResultData);
+            if (filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
+        }
     }
 
     firstTraceRecord() {
@@ -372,22 +412,26 @@ class TraceableResultController extends RIResultController {
 
     nonOpenAllowed () {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
-        for (let row of dataGrid.getSelectedRowsData()) {
-            if (row.action != 'O') {
-                return false;
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (row.action != 'O') {
+                    return false;
+                }
             }
+            return true;
         }
-        return true;
     }
 
     openAllowed () {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
-        for (let row of dataGrid.getSelectedRowsData()) {
-            if (!row.action || (row.action == 'O') || (row.action == 'N' && row.riNcsn)) {
-                return false;
+        if (dataGrid) {
+            for (let row of dataGrid.getSelectedRowsData()) {
+                if (!row.action || (row.action == 'O') || (row.action == 'N' && row.riNcsn)) {
+                    return false;
+                }
             }
+            return true;
         }
-        return true;
     }
 
     openTraceable() {
