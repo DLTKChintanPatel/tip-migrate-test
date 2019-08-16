@@ -1,4 +1,4 @@
-// LINT_TAG 9CEF4431B5253054044BE9BE0C1783FD2936D8FDE9C24C64294A507E7E7FA4CE
+// LINT_TAG 481FFB7EE3BAC524A0F4E30E06CF54E0C9F3A01B9E19F73B19090CBCE41125DA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -41,6 +41,9 @@ public class AttachmentsService {
     
     @Autowired
     private ServletContext context;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     final static Logger logger = LogManager.getLogger(AttachmentsService.class);
     
@@ -93,6 +96,7 @@ public class AttachmentsService {
     }
     
     public AttachmentResponseDTO updateAttachment(AttachmentUpdateRequestDTO aRequest) throws SQLException {
+        aRequest.setLoginId(userInfo.getLoginId());
         return attachmentsDAO.updateAttachment(aRequest);
     }
     
@@ -117,6 +121,7 @@ public class AttachmentsService {
         AttachmentUpdateRequestDTO updateRequest = new AttachmentUpdateRequestDTO();
         PropertyHelper.copyProperties(attachmentTo, updateRequest, getNullPropertyNames(attachmentTo));
         updateRequest.setUpdateKind(UpdateKind.MoveGroup);
+        updateRequest.setLoginId(userInfo.getLoginId());
         
         AttachmentResponseDTO moveGroupResponse = attachmentsDAO.updateAttachment(updateRequest);
 

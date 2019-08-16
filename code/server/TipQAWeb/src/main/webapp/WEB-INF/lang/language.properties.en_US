@@ -8234,10 +8234,17 @@ PATH = Path
 ENTER_A_FILE_ADDRESS = Enter a File Address
 FIND_DM_DOCUMENT = Find DM Document
 LINK_TO_DM = Link to DM
-
 REVISION_LETTER = Revision Letter
 FIND_SURVEY_APPROVAL_CLASS = Find Survey Approval Class
 AUDIT_MODULE_RESULTS = Audit Module Results
 RATING_ALERT_NOTIFICATION_REPORT = Rating Alert Notification Report
 PRINTER = Printer
 DESTINATION = Destination
+AUDIT_MODULE_RESULTS = Audit Module Results
+FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE = The file size %1% MB of the file being saved is greater than the Maximum Attachment file size of %2% MB.
+FILE_SIZE_OF_THE_IMAGE_VIDEO_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE = The file size %1% MB of the image/video being saved is greater than the Maximum Attachment file size of %2% MB.
+SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES = Selected file type is not allowed to Upload. Please select allowed file types.
+EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT = An existing attachment with that name already exists. Do you wish to update it
+IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED = Is this attachment considered "Proprietary" or "Export Restricted"?
+
+TRACEABLE_MFG=Traceable Manufacturer

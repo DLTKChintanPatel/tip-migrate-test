@@ -186,6 +186,9 @@ public class TrainingManagementService {
         if(request.isIsDeleting()){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), businessUnitList);
             skillLevelRec.setRStatus("I");
+            skillLevelRec.setRevision(skillLevelRec.getRevision() + 1);
+            skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
+            skillLevelRec.setWhoModified(userInfo.getLoginId());
             inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
         }
         else if(request.isIsUpdating() || request.isIsReactivating()){

@@ -1,4 +1,4 @@
-// LINT_TAG 5129C91153D01E4E82BA4A733344E9D784728739E739FA9676082F6F5F322BA0
+// LINT_TAG C0F7EA7F7E771F8612ED3FE980D6FEF80DBABD15A717F732E626708A1C4E1514
 package com.tiptech.tipqadatamodel.dto;
 
 public class RiPriorityListRequestDTO  extends BaseRequestDTO {
@@ -9,6 +9,8 @@ public class RiPriorityListRequestDTO  extends BaseRequestDTO {
     private String inspPriority;
     private String project;
     private Long riPrioritySn;
+    private boolean onlyWithPartNumber;
+    private boolean onlyWithPoLineNumber;
 
     public String getPartNumber() {
         return partNumber;
@@ -56,6 +58,22 @@ public class RiPriorityListRequestDTO  extends BaseRequestDTO {
 
     public void setRiPrioritySn(Long riPrioritySn) {
         this.riPrioritySn = riPrioritySn;
+    }
+
+    public boolean isOnlyWithPartNumber() {
+        return onlyWithPartNumber;
+    }
+
+    public void setOnlyWithPartNumber(boolean onlyWithPartNumber) {
+        this.onlyWithPartNumber = onlyWithPartNumber;
+    }
+
+    public boolean isOnlyWithPoLineNumber() {
+        return onlyWithPoLineNumber;
+    }
+
+    public void setOnlyWithPoLineNumber(boolean onlyWithPoLineNumber) {
+        this.onlyWithPoLineNumber = onlyWithPoLineNumber;
     }
 
     @Override
