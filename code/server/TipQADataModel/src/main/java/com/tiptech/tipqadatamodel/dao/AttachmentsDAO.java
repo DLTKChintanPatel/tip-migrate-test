@@ -1,4 +1,4 @@
-// LINT_TAG 5C4D34F02D28903545FE7C0852BA19E8F3EC45E0DF25162772E5D81EC63B4FE7
+// LINT_TAG 12305287F65235CBAE0EEC5D8881E92B3639024E09101D7AD8A78CBC47955F20
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -43,7 +43,6 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import com.tiptech.tipqadatamodel.interfaces.GrpToAttach;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -85,8 +84,8 @@ public class AttachmentsDAO extends BaseDAO {
     @Autowired
     private NextIdGeneratorFactory idFactory;
     
-    @Autowired
-    private DateUtils dateUtils;
+//    @Autowired
+//    private DateUtils dateUtils;
 
     private Map<String, Class> attachTableMap = new HashMap();
 
@@ -521,7 +520,7 @@ public class AttachmentsDAO extends BaseDAO {
         }
         String critTableName = aRequest.getModuleType() + "_CRIT_ATTACH";
         String relTableName = aRequest.getModuleType() + "_GRP_TO_ATTACH";
-        String histTableName = aRequest.getModuleType() + "_ATTACH_HIST";
+//        String histTableName = aRequest.getModuleType() + "_ATTACH_HIST";
         String businessUnit = aRequest.getBusinessUnit();
         
         long attachGrp;
@@ -569,7 +568,7 @@ public class AttachmentsDAO extends BaseDAO {
         if (canContinue) {
             switch (aRequest.getUpdateKind()) {
                 case Update:
-                    responseDTO = modifyAttachment(aRequest, critTableName, histTableName, attachGrp);
+                    responseDTO = modifyAttachment(aRequest, critTableName, /* histTableName, */ attachGrp);
                     if (responseDTO.getAtSn() != 0) {
                         sql.setLength(0);
                         sql.append("update ");
@@ -587,7 +586,7 @@ public class AttachmentsDAO extends BaseDAO {
                     }
                     break;
                 case Insert:
-                    responseDTO = insertAttachment(aRequest, critTableName, histTableName, attachGrp);
+                    responseDTO = insertAttachment(aRequest, critTableName, /* histTableName, */ attachGrp);
                     if (responseDTO.getAtSn() != 0) {
                         StringBuilder sqlInsert = new StringBuilder(200);
                         sqlInsert.append(sqlBase.toString());
@@ -620,7 +619,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    private AttachmentResponseDTO modifyAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, String histTableName, long attachGrp) throws SQLException {
+    private AttachmentResponseDTO modifyAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         // rjw - added this comment from existing for reference on why we query for rev:
@@ -663,42 +662,42 @@ public class AttachmentsDAO extends BaseDAO {
         int rowCount = query.executeUpdate();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
         if (rowCount == 1) {
-            sql = new StringBuilder(200);
-            sql.append("INSERT INTO ");
-            sql.append(histTableName);
-            sql.append(" (AT_SN, FILENAME, STORE_FILE, ATTACHMENT,  ");
-            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, R_STATUS, ");
-            sql.append(" ATTACHMENT_GRP, DATE_MODIFIED, WHO_MODIFIED) ");
-            sql.append(" values (:AT_SN, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
-            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
-            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, 'A', ");
-            sql.append("   :ATTACHMENT_GRP, :DATE_MODIFIED, :WHO_MODIFIED) ");
-
-            query = session.createSQLQuery(sql.toString());
-            query.setParameter("AT_SN", aRequest.getAtSn());
-            query.setParameter("FILENAME", aRequest.getFilename());
-            query.setParameter("STORE_FILE", aRequest.getStoreFile());
-            query.setParameter("ATTACHMENT", aRequest.getAttachment());
-            query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
-            query.setParameter("STORE_DOC", aRequest.getStoreDoc());
-            query.setParameter("DMSN", aRequest.getDmsn());
-            query.setParameter("PROPRIETARY", aRequest.getProprietary());
-            query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
-            query.setParameter("DOC_REV", aRequest.getDocRev());
-            query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
-            query.setParameter("ATTACHMENT_GRP", attachGrp);
-            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());
-            query.setParameter("WHO_MODIFIED", aRequest.getLoginId());
-            rowCount = query.executeUpdate();
-            if (rowCount == 1) {
+//            sql = new StringBuilder(200);
+//            sql.append("INSERT INTO ");
+//            sql.append(histTableName);
+//            sql.append(" (AT_SN, FILENAME, STORE_FILE, ATTACHMENT,  ");
+//            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
+//            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, R_STATUS, ");
+//            sql.append(" ATTACHMENT_GRP, DATE_MODIFIED, WHO_MODIFIED) ");
+//            sql.append(" values (:AT_SN, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
+//            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
+//            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, 'A', ");
+//            sql.append("   :ATTACHMENT_GRP, :DATE_MODIFIED, :WHO_MODIFIED) ");
+//
+//            query = session.createSQLQuery(sql.toString());
+//            query.setParameter("AT_SN", aRequest.getAtSn());
+//            query.setParameter("FILENAME", aRequest.getFilename());
+//            query.setParameter("STORE_FILE", aRequest.getStoreFile());
+//            query.setParameter("ATTACHMENT", aRequest.getAttachment());
+//            query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+//            query.setParameter("STORE_DOC", aRequest.getStoreDoc());
+//            query.setParameter("DMSN", aRequest.getDmsn());
+//            query.setParameter("PROPRIETARY", aRequest.getProprietary());
+//            query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
+//            query.setParameter("DOC_REV", aRequest.getDocRev());
+//            query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
+//            query.setParameter("ATTACHMENT_GRP", attachGrp);
+//            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());
+//            query.setParameter("WHO_MODIFIED", aRequest.getLoginId());
+//            rowCount = query.executeUpdate();
+//            if (rowCount == 1) {
                 responseDTO.setMessage("Success: Update " + critTableName);
                 responseDTO.setAttachmentGrp(attachGrp);
                 responseDTO.setAtSn(aRequest.getAtSn());
                 responseDTO.setAtRev(newAtRev);
-            } else {
-                responseDTO.setMessage("Failure: Update " + critTableName);
-            }
+//            } else {
+//                responseDTO.setMessage("Failure: Update " + critTableName);
+//            }
         } else {
             responseDTO.setMessage("Failure: Update " + critTableName);
         }
@@ -706,7 +705,7 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     @Transactional
-    private AttachmentResponseDTO insertAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, String histTableName, long attachGrp) throws SQLException {
+    private AttachmentResponseDTO insertAttachment(AttachmentUpdateRequestDTO aRequest, String critTableName, /* String histTableName, */ long attachGrp) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         sql.append("INSERT INTO ");
         sql.append(critTableName);
@@ -736,42 +735,42 @@ public class AttachmentsDAO extends BaseDAO {
         int rowCount = query.executeUpdate();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
         if (rowCount == 1) {
-            sql = new StringBuilder(200);
-            sql.append("INSERT INTO ");
-            sql.append(histTableName);
-            sql.append(" (AT_SN, FILENAME, STORE_FILE, ATTACHMENT,  ");
-            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
-            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, R_STATUS, ");
-            sql.append(" ATTACHMENT_GRP, DATE_MODIFIED, WHO_MODIFIED) ");
-            sql.append(" values (:AT_SN, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
-            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
-            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, 'A', ");
-            sql.append("   :ATTACHMENT_GRP, :DATE_MODIFIED, :WHO_MODIFIED) ");
-
-            query = session.createSQLQuery(sql.toString());
-            query.setParameter("AT_SN", newAtSn);
-            query.setParameter("FILENAME", aRequest.getFilename());
-            query.setParameter("STORE_FILE", aRequest.getStoreFile());
-            query.setParameter("ATTACHMENT", aRequest.getAttachment());
-            query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
-            query.setParameter("STORE_DOC", aRequest.getStoreDoc());
-            query.setParameter("DMSN", aRequest.getDmsn());
-            query.setParameter("PROPRIETARY", aRequest.getProprietary());
-            query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
-            query.setParameter("DOC_REV", aRequest.getDocRev());
-            query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
-            query.setParameter("ATTACHMENT_GRP", attachGrp);
-            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());
-            query.setParameter("WHO_MODIFIED", aRequest.getLoginId());
-            rowCount = query.executeUpdate();
-            if (rowCount == 1) {
+//            sql = new StringBuilder(200);
+//            sql.append("INSERT INTO ");
+//            sql.append(histTableName);
+//            sql.append(" (AT_SN, FILENAME, STORE_FILE, ATTACHMENT,  ");
+//            sql.append(" BUSINESS_UNIT, STORE_DOC, DMSN, PROPRIETARY, ");
+//            sql.append(" DMSN_BUSINESS_UNIT, DOC_REV, DOC_VIEWED, R_STATUS, ");
+//            sql.append(" ATTACHMENT_GRP, DATE_MODIFIED, WHO_MODIFIED) ");
+//            sql.append(" values (:AT_SN, :FILENAME, :STORE_FILE, :ATTACHMENT, ");
+//            sql.append("   :BUSINESS_UNIT, :STORE_DOC, :DMSN, :PROPRIETARY,  ");
+//            sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED, 'A', ");
+//            sql.append("   :ATTACHMENT_GRP, :DATE_MODIFIED, :WHO_MODIFIED) ");
+//
+//            query = session.createSQLQuery(sql.toString());
+//            query.setParameter("AT_SN", newAtSn);
+//            query.setParameter("FILENAME", aRequest.getFilename());
+//            query.setParameter("STORE_FILE", aRequest.getStoreFile());
+//            query.setParameter("ATTACHMENT", aRequest.getAttachment());
+//            query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+//            query.setParameter("STORE_DOC", aRequest.getStoreDoc());
+//            query.setParameter("DMSN", aRequest.getDmsn());
+//            query.setParameter("PROPRIETARY", aRequest.getProprietary());
+//            query.setParameter("DMSN_BUSINESS_UNIT", aRequest.getDmsnBusinessUnit());
+//            query.setParameter("DOC_REV", aRequest.getDocRev());
+//            query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
+//            query.setParameter("ATTACHMENT_GRP", attachGrp);
+//            query.setParameter("DATE_MODIFIED", dateUtils.getCurrentDBDate());
+//            query.setParameter("WHO_MODIFIED", aRequest.getLoginId());
+//            rowCount = query.executeUpdate();
+//            if (rowCount == 1) {
                 responseDTO.setMessage("Success: Insert " + critTableName);
                 responseDTO.setAttachmentGrp(attachGrp);
                 responseDTO.setAtSn(newAtSn);
                 responseDTO.setAtRev(newAtRev);
-            } else {
-                responseDTO.setMessage("Failure: Insert " + critTableName);
-            }
+//            } else {
+//                responseDTO.setMessage("Failure: Insert " + critTableName);
+//            }
         } else {
             responseDTO.setMessage("Failure: Insert " + critTableName);
         }
