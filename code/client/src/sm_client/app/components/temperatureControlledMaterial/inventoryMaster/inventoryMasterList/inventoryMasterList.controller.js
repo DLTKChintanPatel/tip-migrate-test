@@ -268,7 +268,7 @@ class InventoryMasterListController extends InventoryMasterController {
         if (this.newInvnStatus) {
             let params = {
                 "newInvnStatus":   this.newInvnStatus,
-                "massComments":    this.massCommentsText ? "<br> <br>" + this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+                "massComments":    this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
                 "inverntoryList":  this.selectedRowsDataForMassUpdate.map(row=> row.inventoryItemNumber),
                 "businessUnit":    this.userData.businessUnit,
                 "attachmentGroup": this.massAttachmentGrp
