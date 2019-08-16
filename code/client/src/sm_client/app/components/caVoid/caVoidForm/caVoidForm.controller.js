@@ -6,16 +6,15 @@ import caVoidController from '../caVoid.controller';
 class caVoidFormController extends caVoidController {
     constructor(caVoidFormService, dataService, $state, cavoiddomain, $stateParams, $q, $scope, $timeout) {
         super('caVoidForm', dataService, cavoiddomain, caVoidFormService, $state, $stateParams, $q, $scope, $timeout);
-        
+
         this.caVoidFormService = caVoidFormService;
-         
+
         this.initialize();
 
         var self = this;
         $scope.$on( 'CA_VOID_CHANGED', function () {
             self.changeSelectedRow();
         } );
-
     }
 
     initialize() {
@@ -25,13 +24,13 @@ class caVoidFormController extends caVoidController {
         } else {
             this.query = {};
         }
-       
+
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.criticalView];
+        let combinedArrayOfAllSection = [ this.criticalView ];
         // let combinedArrayOfAllSection = [this.criticalView, this.standardView];
         this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignUILayoutDataSources(this.criticalView);
-        // this.assignUILayoutDataSources(this.standardView);  
+        // this.assignUILayoutDataSources(this.standardView);
     }
 
     defaultUiFields () {
@@ -313,7 +312,7 @@ class caVoidFormController extends caVoidController {
 
     clickWarningYes() {
         angular.element('#warningVoidYesNo').modal('hide');
-        //TODO 
+        //TODO
         angular.element('#voidCommentModal').modal('show');
     }
 
@@ -324,12 +323,11 @@ class caVoidFormController extends caVoidController {
     voidCommentCancel() {
         angular.element('#voidCommentModal').modal('hide');
         this.query.voidComment = "";
-        this.doVoid();
     }
 
     voidCommentOK() {
         angular.element('#voidCommentModal').modal('hide');
-        this.doVoid()
+        this.doVoid();
     }
 
     removeCurrentRecord() {
@@ -351,7 +349,7 @@ class caVoidFormController extends caVoidController {
 
     doVoid() {
         $log.info("doVoid", this.query.voidComment);
-        
+
         var self = this;
         this.caVoidFormService.voidCorrectiveAction(this.query).then( data=>{
             $log.info("doVoid", data);
