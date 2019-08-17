@@ -406,10 +406,18 @@ class GTMasterPropertyRecordController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtPwadmin =  this.domain.userData.gtData.gtPwadmin || {};
+        let isContractFieldsReadonly = gtPwadmin.editContractFields == 'T' ? 'F' : 'T';
         this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
         this.setElementState("fedSupplyCode", "F", this.gtType.fedSupplyCodeValidate, "F");
-        this.setElementState("owningContract", this.gtType.editContract, this.gtType.contractValidate, "F");
+        this.setElementState("owningDepartment", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDoc", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningOrganization", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractPostDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("contractAuthDate", isContractFieldsReadonly, "O", "F");
+        this.setElementState("owningContract", (isContractFieldsReadonly == 'T' || this.gtType.editContract == 'F') ? 'T' : 'F', this.gtType.contractValidate, "F");
         this.setElementState("toolClass", "F", this.gtType.toolClassValidate, "F");
+        this.setElementState("invLastAccounted", gtPwadmin.allowEditInvLastAccounted == 'T' ? 'F' : 'T', "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

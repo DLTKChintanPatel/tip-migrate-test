@@ -27,6 +27,11 @@ class GTMasterController extends CodeMaintenanceController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         let self = this;
+
+        if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
+            this.domain.userData = angular.copy(this.userData);
+        }
+
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
         });
