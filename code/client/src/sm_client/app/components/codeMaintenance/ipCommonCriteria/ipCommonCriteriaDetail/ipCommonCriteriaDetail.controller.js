@@ -1,4 +1,4 @@
-// LINT_TAG 88045D97115C9FD24C0D1A7812544A52113EBEE6A521989587515ADA1BED730D
+// LINT_TAG DA1AB1C2CAEB89F5AF7FDE7D6997996F09CA778037CF8E175776764324E35E33
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -130,7 +130,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {

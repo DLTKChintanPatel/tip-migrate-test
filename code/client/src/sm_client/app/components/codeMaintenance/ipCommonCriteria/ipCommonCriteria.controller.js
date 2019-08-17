@@ -1,4 +1,4 @@
-// LINT_TAG 6D0DE4D072036FBA020AC3D977802C886F722D9D409141DBB1D49A9C2AE4C856
+// LINT_TAG 7E270F4D142C2E86250714F86BABA182B685E61BEB0EF1FEF7E1CBBA5544AC0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -255,9 +255,31 @@ class IpCommonCriteriaController extends ComponentController {
                 //     return;
                 // }
             }
+            if (this.checkIfNoApplies()) {
+                this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                return;
+            }
+            if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                if (this.domain.modifiedCritRecord.planCode == 'F') {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                }
+                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                return;
+            }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
         }
+    }
+
+    checkIfNoApplies () {
+        return (this.domain.modifiedCritRecord.firstarticle != 'T' && this.domain.modifiedCritRecord.lotByLot != 'T' && this.domain.modifiedCritRecord.rework != 'T' && this.domain.modifiedCritRecord.engineering != 'T');
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.domain.modifiedCritRecord.planCode == 'F' || this.domain.modifiedCritRecord.planCode == '%') && (!this.domain.modifiedCritRecord.percentQty || this.domain.modifiedCritRecord.percentQty < 1 || Math.ceil(this.domain.modifiedCritRecord.percentQty) != this.domain.modifiedCritRecord.percentQty);
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {

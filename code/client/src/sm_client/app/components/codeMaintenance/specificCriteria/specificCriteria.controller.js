@@ -1,4 +1,4 @@
-// LINT_TAG 3709F154E9EFD94C57276F25541A3201A5FC204B8337971960B4C24B5A0BC613
+// LINT_TAG 1F908DFCEB3E94735A63B057854717EEAE349357281F10C9CEBC70DE6A3B3F5C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -302,9 +302,22 @@ class SpecificCriteriaController extends ComponentController {
                     return;
                 }
             }
+            if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                if (this.domain.modifiedCritRecord.planCode == 'F') {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                } else {
+                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                }
+                angular.element("#specCriteriaParentWarningModal").modal("show");
+                return;
+            }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
         }
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.domain.modifiedCritRecord.planCode == 'F' || this.domain.modifiedCritRecord.planCode == '%') && (!this.domain.modifiedCritRecord.percentQty || this.domain.modifiedCritRecord.percentQty < 1 || Math.ceil(this.domain.modifiedCritRecord.percentQty) != this.domain.modifiedCritRecord.percentQty);
     }
 
     cancelEdit () {

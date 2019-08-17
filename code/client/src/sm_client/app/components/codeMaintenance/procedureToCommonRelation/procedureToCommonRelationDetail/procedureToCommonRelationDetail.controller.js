@@ -1,4 +1,4 @@
-// LINT_TAG B31F931DD47407A2D56B05EE6BAF751A95F559AEF45C742976FC28CD591423C1
+// LINT_TAG F5639A303FE8BBB22B02BFAC6B36ED256EC92A7A8BE7EA978187D3D0BF6DA6E0
 'use strict';
 import $log from 'hlog';
 import ProcedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -59,10 +59,10 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            if(this.proceduretocommonrelationdomain.doCreateNew) {
+            if (this.proceduretocommonrelationdomain.doCreateNew) {
                 this.createNewCrit();
             } else {
-                this.loadDataOnScreen();    
+                this.loadDataOnScreen();
             }
         } );
 
@@ -129,7 +129,8 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -286,7 +287,7 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.measurementReq = "F";
-            this.critRecord.allowAttributeSpecs = "F"
+            this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
@@ -408,7 +409,7 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
-            case "1916":
+            case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
@@ -432,6 +433,7 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
 
                 this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
+            }
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
@@ -691,7 +693,7 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
-        this.emptyDescriptionFields()
+        this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -946,11 +948,11 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
         return gridConfig;
     }
 
-    emptyDescriptionFields(){
+    emptyDescriptionFields() {
         this.methodDesc = "";
         this.classificationCodeDesc = "";
         this.skillLevelDesc = "";
-        this.inspectionLevelDesc ="";
+        this.inspectionLevelDesc = "";
     }
 
     cleanup ( eventType, event ) {
@@ -986,6 +988,7 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }

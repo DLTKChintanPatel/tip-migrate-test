@@ -1,4 +1,4 @@
-// LINT_TAG 6A63C46B6B0B0264478DBC136414343856956E170242C579BC09350336F93FEA
+// LINT_TAG ABF76B9A9FF5C8C3A5BFE4F92796C9D32B54431BDD287B6541002FBBD7003CC2
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -48,7 +48,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "insertFileOnly":      true
         };
 
         this.specificInstructionAuditTrailAttachmentSettings = {

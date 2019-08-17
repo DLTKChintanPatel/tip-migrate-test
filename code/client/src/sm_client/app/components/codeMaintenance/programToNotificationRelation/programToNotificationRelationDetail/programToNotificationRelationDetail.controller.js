@@ -1,4 +1,4 @@
-// LINT_TAG E1334F208A78F1F3E660EF52BE64D2A3FF34AA3B44B6DE277232E2C413B10842
+// LINT_TAG C5706F8B97142F39FEB18FDE6C51F5D87290017E0127E7B39CFB09467E1F3F79
 'use strict';
 import $log from 'hlog';
 import ProgramToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -59,10 +59,10 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            if(this.programtonotificationrelationdomain.doCreateNew) {
+            if (this.programtonotificationrelationdomain.doCreateNew) {
                 this.createNewCrit();
             } else {
-                this.loadDataOnScreen();    
+                this.loadDataOnScreen();
             }
         } );
 
@@ -129,7 +129,8 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -286,7 +287,7 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.measurementReq = "F";
-            this.critRecord.allowAttributeSpecs = "F"
+            this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
@@ -408,7 +409,7 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
-            case "1916":
+            case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
@@ -432,6 +433,7 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
 
                 this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
+            }
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
@@ -691,7 +693,7 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
-        this.emptyDescriptionFields()
+        this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -946,11 +948,11 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
         return gridConfig;
     }
 
-    emptyDescriptionFields(){
+    emptyDescriptionFields() {
         this.methodDesc = "";
         this.classificationCodeDesc = "";
         this.skillLevelDesc = "";
-        this.inspectionLevelDesc ="";
+        this.inspectionLevelDesc = "";
     }
 
     cleanup ( eventType, event ) {
@@ -986,6 +988,7 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
         switch ( this.okExecute ) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }
