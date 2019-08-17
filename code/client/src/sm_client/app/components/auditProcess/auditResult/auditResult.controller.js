@@ -1795,11 +1795,14 @@ class AuditResultController extends AuditProcessController {
         let displayGenerateCa = false;
         if (this.auditCriteriaGridData) {
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
-                if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
+                if (this.auditCriteriaGridData[i].amResult.caRequired == "T" || this.auditCriteriaGridData[i].amResult.caRequired == true) {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "T";
                     if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
                         isCaRequired = true;
                         break;
                     }
+                } else {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "F";
                 }
             }
             if (this.isRecordViewOnly == false && isCaRequired == true) {
@@ -1811,7 +1814,21 @@ class AuditResultController extends AuditProcessController {
             }
         }
         this.setCaRequired(displayGenerateCa);
+        this.convertToTorFValues();
         return displayGenerateCa;
+    }
+
+    convertToTorFValues() {
+        // Somehow it will setting caRequired to "true" or "false". Have to convert back to T and F
+        if (this.auditCriteriaGridData) {
+            for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
+                if (this.auditCriteriaGridData[i].amResult.caRequired == "T" || this.auditCriteriaGridData[i].amResult.caRequired == true) {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "T";
+                } else {
+                    this.auditCriteriaGridData[i].amResult.caRequired = "F";
+                }
+            }
+        }
     }
 
     generateCA() {
