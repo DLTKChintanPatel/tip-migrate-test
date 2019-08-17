@@ -2657,7 +2657,7 @@ public class NonconformanceService {
             ncRecord.setNcSerials(booleanToSimpleString(request.isIsSerialized()));
             ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
             ncRecord.setRevision(0);
-            BigDecimal cost =BigDecimal.valueOf(0);
+            BigDecimal cost = !isNull(req.getPartExtendedCost()) ? req.getPartExtendedCost() : BigDecimal.valueOf(0);
             ncRecord.setPartExtendedCost(cost);
             ncRecord.setNcLotControlled(booleanToSimpleString(request.isIsLotControlled()));
             ncRecord.setNcTypeRev(ncType.getTypeRev());

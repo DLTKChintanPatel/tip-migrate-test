@@ -1,4 +1,4 @@
-// LINT_TAG AA66D055BBD7696749D15F8611CA38F8AD47D59790648F649C32BD7707D6D3ED
+// LINT_TAG FDCBE196D2DE11BE6015C089C519794F507C2E711FFC86788C7EEDC50FE2A970
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,7 @@ import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -364,6 +365,21 @@ public class SupplierMasterController {
             //System.out.println(req.toString());
             logger.error( e.getMessage(), e );
             response = new SiteDetailsResultDTO();
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "sm/getSiteDetailsList", method = RequestMethod.PUT )
+    public @ResponseBody SiteDetailsListResultDTO getSiteDetailsList ( @RequestBody BaseSupplierRequestDTO req ) {
+        SiteDetailsListResultDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSiteDetailsList( req );
+            }
+        } catch ( Throwable e ) {
+            response = new SiteDetailsListResultDTO();
+            logger.error( e.getMessage(), e );
             response.setMessage( e.getMessage() );
         }
         return response;

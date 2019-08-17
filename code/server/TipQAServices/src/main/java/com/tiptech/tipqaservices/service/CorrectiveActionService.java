@@ -1063,7 +1063,8 @@ public class CorrectiveActionService extends BaseDAO {
                 canSave = true;
             }
             if ((request.isIsCaUpdating() || request.isIsCaCreating()) && isNullorEmpty(response.getMessage())) {
-                BeanUtils.copyProperties(requestCaRecord, caRecord);
+                String[] excludedProperties1 = {"correctPk"};
+                BeanUtils.copyProperties(requestCaRecord, caRecord, excludedProperties1);
                 this.initializeOrUpdateCA(request, caRecord);
                 if (request.isIsCaUpdating()) {
                     String[] excludedProperties = {"correctPk", "whoModified", "revision", "dateModified", "isFollowupTextRevised", "isApprovalTextRevised", "isEffectTextRevised"};
@@ -1071,6 +1072,7 @@ public class CorrectiveActionService extends BaseDAO {
                             || ("T".equalsIgnoreCase(caRecord.getIsFollowupTextRevised()))
                             || ("T".equalsIgnoreCase(caRecord.getIsApprovalTextRevised()))
                             || ("T".equalsIgnoreCase(caRecord.getIsEffectTextRevised())));
+                    
                 }
                 List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 

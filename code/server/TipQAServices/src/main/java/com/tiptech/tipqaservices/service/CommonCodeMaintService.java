@@ -2875,6 +2875,10 @@ public class CommonCodeMaintService {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtCalCriteria gtCalCriteria = null;
+        if(req.getCritCode().equals("DFLT")){
+            businessUnits.clear();
+            businessUnits.add(req.getBusinessUnit());
+        }
         gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibration(businessUnits, req.getCritCode());
         GtCalCriteria newgtCalCriteria = new GtCalCriteria();
         if(req.isIsNew()) {
