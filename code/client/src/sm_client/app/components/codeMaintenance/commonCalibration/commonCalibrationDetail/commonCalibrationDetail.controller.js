@@ -1,4 +1,4 @@
-// LINT_TAG E5BD7AD8724528E863E5502200E451E85CA3E7D9A41B62163FDC70AFC587ED7F
+// LINT_TAG A1BDAAB9A718C414CBDD87A0EC2D52D941B22D897B78AFBF75A95DEE76106926
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -129,7 +129,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -416,7 +417,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         let pcode = this.critRecord.planCode;
         let tarr;
         switch (pcode) {
-            case "1916":
+            case "1916": {
                 let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
                 this.generateElementArrayFromObjects(tempArray, this.classCodeElementArrayList, "classification");
                 tarr = this.levelList.filter(item => item.planCode == "1916");
@@ -440,6 +441,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
                 this.populateDescriptionField("inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList);
                 break;
+            }
             case "Z14":
             default:
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification");
@@ -921,6 +923,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         switch (this.okExecute) {
             case "methodReset":
                 this.resetMethod();
+                break;
             default:
                 break;
         }

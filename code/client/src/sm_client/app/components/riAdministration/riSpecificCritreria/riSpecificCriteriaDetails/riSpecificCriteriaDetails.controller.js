@@ -1,4 +1,4 @@
-// LINT_TAG A349EC349AA5FE52C88C50436668B88DB6C9BDC81758CB61B86F7D87AFB555FD
+// LINT_TAG 8B088274DE6969D8B1F3CADBFF970D1ACBA6117D04829C023792511F802779F9
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -149,7 +149,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {

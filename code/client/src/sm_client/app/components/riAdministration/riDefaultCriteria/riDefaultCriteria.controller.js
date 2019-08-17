@@ -1,4 +1,4 @@
-// LINT_TAG ED0F6ED54BCA373B017292D00D63862F8ECA35A6304341B2EA0D0B5F6CB6548F
+// LINT_TAG F4EFF90AB80E11965B73F003B6BB4A9E6B6135850935538A7DA2EE63E27EDDF0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -135,7 +135,8 @@ class RiDefaultCriteriaController extends ComponentController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {
@@ -644,8 +645,20 @@ class RiDefaultCriteriaController extends ComponentController {
             isValid = false;
             this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+        } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
+            if (this.critRecord.planCode == 'F') {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+            } else {
+                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+            }
+            angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
         }
         return isValid;
+    }
+
+    checkIfNoQuantityOrPercentageSpecified () {
+        return (this.critRecord.planCode == 'F' || this.critRecord.planCode == '%') && (!this.critRecord.percentQty || this.critRecord.percentQty < 1 || Math.ceil(this.critRecord.percentQty) != this.critRecord.percentQty);
     }
 
     visibleAttachmentSaveEvent(attachmentGrp) {

@@ -1,4 +1,4 @@
-// LINT_TAG 211C3C8554A01E3BCC5E681A0507124934A476CBC540DA1F568F029986494504
+// LINT_TAG 20E37090DC3F5E051DC12D45019E3AE46C7AD0DEFDD39FBD4BB2980DB9A63934
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -130,7 +130,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "attachmentGrp":          0,
             "viewingDoc":             false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
+            "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ],
+            "insertFileOnly":         true
         };
 
         this.instructionAttachSettings = {

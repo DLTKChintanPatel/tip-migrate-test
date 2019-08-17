@@ -47,14 +47,14 @@ class GtResultsController extends GtProcessController {
             }
             lookUpUIElementById["cirtificateNumber"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T';
             if (recordType == "C") {
-                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T';
+                lookUpUIElementById["passOrFail"].isReadOnly = (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T') || this.domain.userData.gtData.gtPwadmin.allowEditCalPf == 'F';
                 lookUpUIElementById["supplier"].isReadOnly = gtMasterRec.calIntOrExt == "I";
                 lookUpUIElementById["siteCode"].isReadOnly = gtMasterRec.calIntOrExt == "I";
                 lookUpUIElementById["calibrationCost"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'W' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal == 'F');
                 lookUpUIElementById["calibWithAdj"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T';
                 lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.editClosedCal != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true : false);
             } else {
-                lookUpUIElementById["passOrFail"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.allowEditClosedPm != 'T';
+                lookUpUIElementById["passOrFail"].isReadOnly = (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.allowEditClosedPm != 'T') || this.domain.userData.gtData.gtPwadmin.allowEditCalPf == 'F';
                 lookUpUIElementById["supplier"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
                 lookUpUIElementById["siteCode"].isReadOnly = !this.isSupplierSiteCodeEditable(pmSchedList);
                 lookUpUIElementById["locationCode"].isReadOnly = this.domain.gtSelectRow.inspStatus == 'C' && this.domain.userData.gtData.gtPwadmin.allowEditClosedPm != 'T' ? true : (this.domain.gtSelectRow.inspStatus != 'C' ? true : false);

@@ -442,7 +442,12 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtPwadmin = this.domain.userData.gtData.gtPwadmin || {};
         this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
+        this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
+        this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
+        this.setElementState("recalcCalStatusDate", gtPwadmin.allowEditRecalcDueDate == 'T' ? 'F' : 'T', "O", "F");
+
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

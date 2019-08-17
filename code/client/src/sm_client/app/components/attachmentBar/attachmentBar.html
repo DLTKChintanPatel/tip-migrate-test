@@ -4,7 +4,7 @@
                 ng-disabled="settings.isViewOnly" ng-class="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}">
       </button>
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
-        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentInsert == 'T'">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentInsert == 'T' && !settings.useDmTemplate">
           <input type="radio" value="insert" ng-model="maintenanceType" id="insert" ng-disabled="insertDisable">
           <label class="smallText padLeft" for="insert">{{vari[0].INSERT_FILE }}
           </label>
@@ -14,23 +14,23 @@
           <label class="smallText padLeft" for="remove">{{ vari[0].REMOVE_ATTACHMENT}}
           </label>
         </div>
-        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentWeb == 'T'">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentWeb == 'T' && !settings.useDmTemplate && !settings.insertFileOnly">
           <input type="radio" value="linkUrl" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_WEB}}
           </label>
         </div>
-        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentLink == 'T'">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentLink == 'T' && !settings.useDmTemplate && !settings.insertFileOnly">
           <input type="radio" value="linkFile" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_FILE}}
           </label>
         </div>
         <!-- <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate && businessUnitObj.attachmentDoc == 'T'"> -->
-        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T' && userData.licenseInfo.dm">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentDoc == 'T' && userData.licenseInfo.dm && !settings.useDmTemplate && !settings.insertFileOnly">
           <input type="radio" value="linkDm" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].LINK_TO_DM}}
           </label>
         </div>
-        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentObtainTemplate == 'T' && userData.licenseInfo.dm">
+        <div role="menuitem" class="padLeft" ng-show="businessUnitObj.attachmentObtainTemplate == 'T' && userData.licenseInfo.dm && !settings.insertFileOnly">
           <input type="radio" value="linkDmTemplate" ng-model="maintenanceType">
           <label class="smallText padLeft" for="insert">{{ vari[0].OBTAIN_DM_TEMPLATE}}
           </label>
@@ -71,7 +71,7 @@
     </div>
     <div class="btn-group">
       <button type="button" class='glyphicon glyphicon-camera noMargin' title="Capture Image" ng-click="captureImage()"
-            ng-disabled="settings.isViewOnly || !isCameraAvailable" ng-class="{'disabled': settings.isViewOnly || !isCameraAvailable, 'enabled': !settings.isViewOnly && isCameraAvailable}">
+            ng-disabled="settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate" ng-class="{'disabled': settings.isViewOnly || !isCameraAvailable || settings.useDmTemplate, 'enabled': !settings.isViewOnly && isCameraAvailable && !settings.useDmTemplate}">
       </button>
     </div>
     <div uib-keyboard-nav uib-dropdown class="btn-group">
