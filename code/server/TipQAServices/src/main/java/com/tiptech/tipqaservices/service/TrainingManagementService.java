@@ -243,6 +243,9 @@ public class TrainingManagementService {
             String[] excluded = {"gInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
+                requestData.setRevision(skillLevelRec.getRevision() + 1);
+                requestData.setDateModified(dateUtils.getCurrentDBDate());
+                requestData.setWhoModified(userInfo.getLoginId());
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
             else if(request.isIsCreating()){         

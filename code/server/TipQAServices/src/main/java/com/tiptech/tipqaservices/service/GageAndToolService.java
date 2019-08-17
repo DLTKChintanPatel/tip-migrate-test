@@ -790,7 +790,8 @@ public class GageAndToolService {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
 //        Avoid unused local variables such as 'businessUnits'
 //        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        String rStatus =  req.isIsDeleting() ? "A" : req.isIsReactivating() ? "I" : "A";
+        GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum(), rStatus);
 
         if(gtMaster == null) {
             response.setMessage("RECORD_NOT_FOUND");
