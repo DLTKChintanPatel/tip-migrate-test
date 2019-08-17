@@ -138,6 +138,7 @@ class GTMasterGridViewController extends GTMasterController {
         if (params && this.userData && this.userData.gtData) {
             params.stockRoom = this.userData.gtData.stockRoom;
             params.toolType = this.userData.gtData.gtype;
+            params.rStatus = self.domain.activeRecords ? 'A' : 'I';
             this.queryGtMaster(params).then(data => {
                 $log.info("loadGTMasterData results: ", data);
                 if (data.message) {

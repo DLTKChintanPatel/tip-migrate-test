@@ -63,7 +63,7 @@ class GtProcessListController extends GtProcessController {
 
     init() {
         super.initialize();
-        if ( this.userData.gtData && this.userData.gtData.gtPwadmin) {
+        if ( this.userData.gtData && this.domain.userData.gtData.gtPwadmin) {
             this.initialLoad(this);
         }
     }
@@ -321,8 +321,8 @@ class GtProcessListController extends GtProcessController {
             params.status = this.domain.pmStatus;
             params.strList = this.domain.pmTypes;
         }
-        params.type = this.userData.gtData.gtype;
-        params.skippable = this.userData.gtData.stockRoom;
+        params.type = this.domain.userData.gtData.gtype;
+        params.skippable = this.domain.userData.gtData.stockRoom;
         this.domain.lastQuery = params;
         let self = this;
         this.gtProcessListService.queryGtProcessList(params).then( data => {
