@@ -14,6 +14,7 @@ class GTMasterDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentSelectedRecord = [];
+        this.activeRecords = true;
     }
 
     createRecord() {
