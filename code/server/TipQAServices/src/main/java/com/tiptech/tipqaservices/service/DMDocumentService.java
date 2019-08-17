@@ -1,4 +1,4 @@
-// LINT_TAG 5AFFB06E42CB5225CC16866C4E32FD947699F25E9772D9F812B1866E904A574F
+// LINT_TAG DF46AEF91940EC9E63A911119A3BB4C23BDB5A643BE8CB6C1161FA5FD77868DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -307,9 +307,9 @@ public class DMDocumentService {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
         //Get a parent level dm document
-        DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument( req.getBusinessUnit(), req.getDmsn() );
+        DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument( req.getBusinessUnit(), req.getDmsn(), req.isShowAll() );
 
-        DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews( upperLevel );
+        DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews( upperLevel, req.isShowAll() );
 
         //setting parent record for tree view with parentId of 0(top node)
         List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
@@ -325,7 +325,7 @@ public class DMDocumentService {
         return response;
     }
 
-    public DocumentFamilyViewResponseDTO documentFamilyViews ( DmDocument req ) throws IllegalAccessException, InvocationTargetException {
+    public DocumentFamilyViewResponseDTO documentFamilyViews ( DmDocument req, boolean showAllDocs ) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
         DocumentFamilyNodeView responseChart = new DocumentFamilyNodeView();
         DocumentFamilyNodeView childChart = new DocumentFamilyNodeView();
@@ -335,12 +335,12 @@ public class DMDocumentService {
         //Get ChildUseGroup number 
         DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup( req.getBusinessUnit(), req.getDmsn(), req.getDocRev() );
         if ( dMChildDocs != null ) {
-            List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup() );
+            List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup(), showAllDocs );
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
-                DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn() );
+                DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn(), true );
                 DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
-
+                
                 BeanUtils.copyProperties( tempTree, upperLevel );
                 tempTree.setParentId( req.getDmsn() );
                 if ( "T".equals( lowerList1.getDocSuperseded() ) ) {
@@ -352,7 +352,7 @@ public class DMDocumentService {
 
                 if ( upperLevel != null ) {
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
-                    responseTemp = documentFamilyViews( upperLevel );
+                    responseTemp = documentFamilyViews( upperLevel, showAllDocs );
                     childChart = responseTemp.getDocumentFamilyNodeView();
                     chartChildren.add( childChart );
                     BeanUtils.copyProperties( tempTree, upperLevel );
@@ -362,7 +362,6 @@ public class DMDocumentService {
 
                 } else {
                     chartChildren.add( tempChart );
-
                     //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
                     tempTree.setKeyId( ( upperLevel.getDmsn() * -1 ) );
                     responseTree.add( tempTree );
