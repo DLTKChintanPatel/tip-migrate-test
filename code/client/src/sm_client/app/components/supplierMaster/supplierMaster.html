@@ -27,10 +27,10 @@
             </span> -->
         </div>
         <span style="white-space:nowrap; display:inline-block" class="pull-right">
-            <button class="btn btn-default" title="First Supplier" ng-disabled="vm.domain.dataEdited" ng-click="vm.moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn btn-default" title="Previous Supplier" ng-disabled="vm.domain.dataEdited" ng-click="vm.moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-            <button class="btn btn-default" title="Next Supplier" ng-disabled="vm.domain.dataEdited" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-            <button class="btn btn-default" title="Last Supplier" ng-disabled="vm.domain.dataEdited" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn btn-default" ng-title="First Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn btn-default" title="Previous Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+            <button class="btn btn-default" title="Next Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+            <button class="btn btn-default" title="Last Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn btn-primary" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateSupplier()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn btn-default" title="Create" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || vm.domain.dataEdited" ng-click="vm.createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
             <button class="btn btn-default" title="Save" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
