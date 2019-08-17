@@ -1,4 +1,4 @@
-// LINT_TAG 4189F6ACCAC6253A329C7F188851CA576BEE267DDC1C65DA868E87052F5B06FC
+// LINT_TAG 9A928766259BA93DE0B7E225C4804EEC8FC571EF9C28E347E2D08F6B593F18CA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -1057,7 +1057,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 }
             });
         } else if (this.getInspStatus() == 'S') {
-            if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
+            let hasModifiedRiRecord = this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord ? true : false;
+            let record = hasModifiedRiRecord ? this.domain.modifiedRiIdentRec.riRecord : this.domain.currentSelectedRI;
+            if (record.qtyOpen != record.lotQty) {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
