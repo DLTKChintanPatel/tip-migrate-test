@@ -2042,7 +2042,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F", this.caType.editDateRespDueWoReverse);
             this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F", this.caType.editDateExtendedWoReverse);
             this.setElementState("dateIdentified", "F", "F", "F");
-            let canViewCost = this.userData.showPartCost == "T" ? caType.costValidate : "D";
+            let canViewCost = this.userData.showPartCost == "T" ? this.caType.costValidate : "D";
             this.setElementState("partStdCost", "F", canViewCost, "F");
             this.setElementState("workOrderCost", "F", canViewCost, "F");
 
