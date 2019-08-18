@@ -1,4 +1,4 @@
-// LINT_TAG 1C2251BF4F2BA5094B980BE303CE3E78D15EE2D6F3C62D2622C984FE9A405555
+// LINT_TAG A36EFF8A7C4493B19C057239E7BD41E370F8A0AFCBA114C6BCB3B8E3A77903A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -126,7 +126,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.TOOL_NUMBER
+                "caption":   lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
