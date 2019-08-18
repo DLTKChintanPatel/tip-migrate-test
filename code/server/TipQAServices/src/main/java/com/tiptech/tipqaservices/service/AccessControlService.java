@@ -1,4 +1,4 @@
-// LINT_TAG 73B2C25EF150C53430D4CE2B7FC0845BC4E431FDDE996EF5C88BB6621D1F6397
+// LINT_TAG BEBE22405CAE32D6D5A6FD1A9D85514D344E9C14E79076C156C9B9080A80EDAF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -899,7 +899,7 @@ public class AccessControlService {
     }
     
      private void updateDmRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws SQLException, Exception{
-        DmDocument dmRecord = dmDocumentDAO.getupperLevelDocument(session, docRecord.getBusinessUnit(), docRecord.getSequence()) ;
+        DmDocument dmRecord = dmDocumentDAO.getupperLevelDocument(session, docRecord.getBusinessUnit(), docRecord.getSequence(), false) ;
         DmDocumentHist dmRecordHist = new DmDocumentHist();
         if(!isNullorEmpty(newAssignedTo)){
             dmRecord.setWhoResp(newAssignedTo);

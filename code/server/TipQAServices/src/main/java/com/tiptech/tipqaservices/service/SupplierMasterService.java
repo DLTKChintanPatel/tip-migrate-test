@@ -1,4 +1,4 @@
-// LINT_TAG D9692BFBF74726CA8CCF6E7B437960311215D5C8DCFE629D62203216183AF9CA
+// LINT_TAG 56B5B5FA624DE33C7A7A89A79118E9F8A18C129D0CAC132EF7F90E2FB1327E43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportD
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -186,7 +187,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import static org.terracotta.context.query.Matchers.context;
 
 /**
  *
@@ -604,6 +604,35 @@ public class SupplierMasterService {
             }
         }
         return temp;
+    }
+    
+    public SiteDetailsListResultDTO getSiteDetailsList ( BaseSupplierRequestDTO req ) {
+        SiteDetailsListResultDTO response = new SiteDetailsListResultDTO();
+        boolean listHasAddress = false;
+        
+        List<GVendorSites> siteList =  supplierMasterDAO.getSiteDetailsList(req.getBusinessUnit(), req.getSupplierNumber(), "A");
+        boolean onlySiteCode = (siteList.size() == 1);
+        
+        for ( GVendorSites site : siteList ) {
+            if ( !isSiteDetailsAddressEmpty( site ) ) {
+                listHasAddress = true;
+                break;
+            }
+        }
+        
+        List<SiteDetailsResultDTO> dtoList = new ArrayList<>();
+        for ( GVendorSites site : siteList ) {
+            SiteDetailsResultDTO dto = new SiteDetailsResultDTO();
+            PropertyHelper.copyProperties(site, dto);
+            dto.setIsOnlySiteCode(onlySiteCode);
+            dto.setListHasAddress(listHasAddress);
+            
+            dtoList.add(dto);
+        }
+        
+        response.setAddressDtoList(dtoList);
+        
+        return response;
     }
 
 //    private void initializeOrUpdateSM ( SmCreateOrUpdateRequestDTO req, GVendor smRecord ) {

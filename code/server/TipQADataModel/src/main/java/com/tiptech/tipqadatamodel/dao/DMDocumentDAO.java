@@ -1,4 +1,4 @@
-// LINT_TAG AC2FD2A76060048CFB9FE3C9743E4E0B14715CD35069004D1B576F4ACD222D2B
+// LINT_TAG 75ABE2213764B55984BE9EE82EB007AE2FB5D3EDBCC58B87613D65F19D1A72AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -932,27 +932,29 @@ public class DMDocumentDAO extends BaseDAO {
         return response;     
     }
 
-    public DmDocument getupperLevelDocument ( String businessUnit, Long dmsn ) {
+    public DmDocument getupperLevelDocument ( String businessUnit, Long dmsn, boolean showAllDocs ) {
         Session session = sessionFactory.getCurrentSession();
-        DmDocument dmDocument = this.getupperLevelDocument(session, businessUnit, dmsn);
+        DmDocument dmDocument = this.getupperLevelDocument(session, businessUnit, dmsn, showAllDocs);
         return dmDocument;
     }
     
-    public DmDocument getupperLevelDocument ( Session session, String businessUnit, Long dmsn ) {
+    public DmDocument getupperLevelDocument ( Session session, String businessUnit, Long dmsn, boolean showAllDocs ) {
 
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT DM_DOCUMENT.*, \n" );
-        sb.append( "(SELECT DOCUMENT_STORED_AS  \n" );
-        sb.append( "FROM DM_RELEASED  \n" );
-        sb.append( "WHERE     DM_DOCUMENT.DOC_REV = DM_RELEASED.DOC_REV  \n" );
-        sb.append( "AND DM_DOCUMENT.DMSN = DM_RELEASED.DMSN  \n" );
-        sb.append( "AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)  \n" );
-        sb.append( ") AS DOCUMENTSTORED \n" );
+        sb.append( "SELECT DM_DOCUMENT.* \n" );
+        if(!showAllDocs) {
+            sb.append( ", (SELECT DOCUMENT_STORED_AS  \n" );
+            sb.append( "FROM DM_RELEASED  \n" );
+            sb.append( "WHERE     DM_DOCUMENT.DOC_REV = DM_RELEASED.DOC_REV  \n" );
+            sb.append( "AND DM_DOCUMENT.DMSN = DM_RELEASED.DMSN  \n" );
+            sb.append( "AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)  \n" );
+            sb.append( ") AS DOCUMENTSTORED \n" );       
+        }
         sb.append( "FROM DM_DOCUMENT \n" );
         sb.append( "WHERE     DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND REVISION = (SELECT MAX (REVISION) \n" );
-        sb.append( "FROM DM_DOCUMENT_HIST \n" );
+        sb.append( "FROM DM_DOCUMENT \n" );
         sb.append( " WHERE DMSN = :DMSN AND \n" );
         sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT)" );
 
@@ -982,11 +984,15 @@ public class DMDocumentDAO extends BaseDAO {
         cr.add( Restrictions.eq( "docRev", docRev ) );
         cr.add( Subqueries.propertyEq( "childUseGroup", maxRevisionQuery ) );
 
-        DmChildDocs dmChildDocs = (DmChildDocs) cr.uniqueResult();
-        return dmChildDocs;
+        List<DmChildDocs> dmChildDocs = cr.list();
+        if(!dmChildDocs.isEmpty()) {
+            return dmChildDocs.get(0);
+        } else {
+            return null;
+        }
     }
 
-    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, Long dMChildUseGroup ) {
+    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, Long dMChildUseGroup, boolean showAllDocs ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT C.DMSN, \n" );
@@ -1029,6 +1035,12 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "FROM DM_CHILD_DOCS C \n" );
         sb.append( "LEFT JOIN DM_RELEASED R \n" );
         sb.append( "ON (C.BUSINESS_UNIT = R.BUSINESS_UNIT AND C.CHILD_DMSN = R.DMSN AND C.CHILD_DOC_REV = R.DOC_REV )\n");
+        sb.append( "AND R.DOC_REV_INDEX = \n" );
+        sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+        sb.append( "FROM DM_RELEASED x \n" );
+        sb.append( "WHERE     x.DMSN = R.DMSN \n" );
+        sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
+        sb.append( "AND x.DOC_REV = R.DOC_REV) \n" );
         sb.append( "LEFT JOIN DM_DOCUMENT_HIST D \n");
         sb.append( "ON (C.BUSINESS_UNIT = D.BUSINESS_UNIT AND C.CHILD_DMSN = D.DMSN AND C.CHILD_DOC_REV = D.DOC_REV ),\n");
         sb.append( "DM_TYPE  T \n" );
@@ -1037,15 +1049,17 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND D.REVISION = \n" );
         sb.append( "(SELECT MAX (REVISION) \n" );
         sb.append( "FROM DM_DOCUMENT_HIST x \n" );
-        sb.append( "WHERE     x.DOC_REV = R.DOC_REV \n" );
+        sb.append( "WHERE     x.DOC_REV = D.DOC_REV \n" );
         sb.append( "AND x.DMSN = D.DMSN \n" );
         sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT) \n" );
-        sb.append( "AND R.DOC_REV_INDEX = \n" );
-        sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
-        sb.append( "FROM DM_RELEASED x \n" );
-        sb.append( "WHERE     x.DMSN = R.DMSN \n" );
-        sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
-        sb.append( "AND x.DOC_REV = R.DOC_REV) \n" );
+        if(!showAllDocs) {
+            sb.append( "AND R.DOC_REV_INDEX = \n" );
+            sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+            sb.append( "FROM DM_RELEASED x \n" );
+            sb.append( "WHERE     x.DMSN = R.DMSN \n" );
+            sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
+            sb.append( "AND x.DOC_REV = R.DOC_REV) \n" );      
+        }
         sb.append( "AND D.DM_TYPE_CODE NOT IN \n" );
         sb.append( "(SELECT DM_TYPE_CODE \n" );
         sb.append( "FROM G_SEC_TO_DM_TYPE \n" );
