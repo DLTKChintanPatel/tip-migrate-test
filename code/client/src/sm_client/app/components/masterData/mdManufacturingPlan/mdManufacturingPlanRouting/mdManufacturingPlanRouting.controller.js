@@ -1,4 +1,4 @@
-// LINT_TAG CF2B8E636D5CF2AC9643761896972FD6ACF458C9C106244BA6E614F3AE751276
+// LINT_TAG FAABB03B1AE15BCA8A74B36F314D314BD137596BB9621D67AFB7183469B4314D
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -40,13 +40,17 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         } );
 
         $scope.$on("MASS_UPDATE_WORK_ORDER", () => {
-            if (this.name == this.domain.currentScreenName) {
+            if (this.name == this.domain.currentScreenName && this.domain.currentSelectedRecord.planApprovalStatus != "NEW") {
                 this.messageDialogBoxService.show(this.getVariMessage("DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE"),
                     this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
                     if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.openMassUpdate();
                     }
                 });
+            }
+            if (this.domain.fromRemoveRouting) {
+                this.domain.routingData = {};
+                this.domain.fromRemoveRouting = false;
             }
         });
     }
@@ -507,10 +511,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     openMassUpdate() {
         openMassUpdateWorkOrder(this, this.domain.oldRouteCode, this.domain.routingData.gRouteCode.routeRev);
-        if (this.domain.fromRemoveRouting) {
-            this.domain.routingData = {};
-            this.domain.fromRemoveRouting = false;
-        }
     }
 
     findRouting() {
