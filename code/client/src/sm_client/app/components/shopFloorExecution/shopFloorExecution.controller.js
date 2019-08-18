@@ -1,4 +1,4 @@
-// LINT_TAG 20DA16E63AC6CC67DBDE6BF5BA7CD34B9FED701C13F9ADC91E42FB5893F698E9
+// LINT_TAG 742D15495D0B72DB7BBE15987AFB68FC1CD75193BE8A135B585DE0FC039206E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4831,17 +4831,16 @@ class ShopFloorExecutionController extends ComponentController {
                             let warningMessage = "";
                             let flag = false;
                             if (new Date(curDate) > new Date(row.shelfLifeWipExpirationDate)) {
-                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
+                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 flag = true;
                             } else if (new Date(curDate) > new Date(row.shelfLifeExpirationDate)) {
-                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
+                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 flag = true;
                             } else if (new Date(curDate) > new Date(row.roomTemperatureExpirationDate)) {
-                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
+                                warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 flag = true;
                             }
                             if (flag) {
-                                warningMessage = warningMessage.replace("%1%", row.inventoryItemNumber);
                                 this.tempInventoryGridData = row;
                                 openMaterialExpirationWarningMessages(this, warningMessage, [ row ]);
                             } else {

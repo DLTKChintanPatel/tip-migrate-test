@@ -1,4 +1,4 @@
-// LINT_TAG 7E34015CDCC6082DF450F27C89F77BA135A7B58B5386D99AAD166E430CAA34EF
+// LINT_TAG 2FE48225EDB2299DA5A49F107EEAD8D03A223E1764AE9E1670700D0A13D1BAA3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -396,10 +396,9 @@ class TcmTransactionOutController extends ComponentController {
                         this.setFocusToMainField();
                     });
                 } else if (data.message && data.takeConfirmation) {
-                    if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW") {
+                    if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
                         this.tempInventoryGridData = data.inventoryList;
-                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
-                        expireWarining = expireWarining.replace('%1%', params.inventoryItemNumber);
+                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                         openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
