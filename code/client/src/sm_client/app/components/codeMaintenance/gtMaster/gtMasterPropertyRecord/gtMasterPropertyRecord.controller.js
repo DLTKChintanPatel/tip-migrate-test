@@ -408,6 +408,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
     enableDisableFields() {
         let gtPwadmin =  this.domain.userData.gtData.gtPwadmin || {};
         let isContractFieldsReadonly = gtPwadmin.editContractFields == 'T' ? 'F' : 'T';
+        let isInventoryFieldsReadonly = gtPwadmin.editInventoryFields == 'T' ? 'F' : 'T';
         this.setElementState("fedSupplyClass", "F", this.gtType.fedSupplyClassValidate, "F");
         this.setElementState("fedSupplyCode", "F", this.gtType.fedSupplyCodeValidate, "F");
         this.setElementState("owningDepartment", isContractFieldsReadonly, "O", "F");
@@ -416,6 +417,11 @@ class GTMasterPropertyRecordController extends GTMasterController {
         this.setElementState("contractPostDate", isContractFieldsReadonly, "O", "F");
         this.setElementState("contractAuthDate", isContractFieldsReadonly, "O", "F");
         this.setElementState("owningContract", (isContractFieldsReadonly == 'T' || this.gtType.editContract == 'F') ? 'T' : 'F', this.gtType.contractValidate, "F");
+        this.setElementState("invDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invPostDate", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDoc", isInventoryFieldsReadonly, "O", "F");
+        this.setElementState("invRefDocDate", isInventoryFieldsReadonly, "O", "F");
+        // this.setElementState("invLastAccounted", isContractFieldsReadonly, "O", "F");
         this.setElementState("toolClass", "F", this.gtType.toolClassValidate, "F");
         this.setElementState("invLastAccounted", gtPwadmin.allowEditInvLastAccounted == 'T' ? 'F' : 'T', "O", "F");
     }
