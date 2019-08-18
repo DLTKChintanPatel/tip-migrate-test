@@ -350,6 +350,7 @@
         <security:intercept-url pattern="/views/fonts/**" access="permitAll"/>
         <security:intercept-url pattern="/views/assets/**" access="permitAll"/>
         <security:intercept-url pattern="/authorize" access="permitAll"/>
+        <security:intercept-url pattern="/migration/**" access="permitAll"/>
         <security:intercept-url pattern="/sm/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/login" access="permitAll"/>
         <security:intercept-url pattern="/sfs/callback" access="permitAll"/>

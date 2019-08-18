@@ -16,6 +16,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -32,9 +33,9 @@ public class RiPoLineItemDAO {
     private SessionFactory sessionFactory;
 
     @Transactional
-    public RiPoLineItem getSiRecordsForPO(String businessUnit, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
+    public RiPoLineItem getSiRecordsForPO(List<String> businessUnitList, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
         Session session = sessionFactory.getCurrentSession();
-        return getSiRecordsForPO(session, businessUnit, poNumber, poLine, PoLineNumSi, releaseNum);
+        return getSiRecordsForPO(session, businessUnitList, poNumber, poLine, PoLineNumSi, releaseNum);
     }
     
     @Transactional
@@ -62,9 +63,11 @@ public class RiPoLineItemDAO {
         return siRecords;
     }
 
-    public RiPoLineItem getSiRecordsForPO(Session session, String businessUnit, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
+    public RiPoLineItem getSiRecordsForPO(Session session, List<String> businessUnits, String poNumber, long poLine, String PoLineNumSi, long releaseNum) {
         Criteria cr = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        //cr.add(Restrictions.eq("businessUnit", businessUnit));
+        
+        cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("releaseNum", releaseNum));
         if("T".equals(PoLineNumSi)) {
@@ -97,12 +100,12 @@ public class RiPoLineItemDAO {
 
     public Boolean updateSavePoLine(RiPoLineItem poLineItem, Boolean isNewRecord) throws Exception {
         Boolean response = false;
-       // Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
 
         try{
-         //   tx = session.beginTransaction();
-           // tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
 
             if(isNewRecord){
                 poLineItem.setRStatus("A");
@@ -111,16 +114,32 @@ public class RiPoLineItemDAO {
             else{
                 session.update(poLineItem);
             }
-         //   tx.commit();
+            tx.commit();
             session.close();
             response = true;
         } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e;
         }
         return response;
     }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+
 }

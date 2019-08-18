@@ -21,6 +21,13 @@ public class GUiRecordsToElements extends DomainBase {
     public GUiRecordsToElements() {
     }
 
+    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName) {
+        this.GUiCustomRecordsPk = GUiCustomRecordsPk;
+        this.GUiElementsPk = GUiElementsPk;
+        this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
+        this.screenName = screenName;
+    }
+    
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision) {
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;

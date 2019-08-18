@@ -1,4 +1,4 @@
-// LINT_TAG F166987A52408EC7BAA36030DB04A18318620B802DC4DE860A6D2C3C676182FC
+// LINT_TAG 8E4A3BE755F8E9888120C07B791343A70B37557941B4C5AA246FB59B99C15054
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -129,16 +129,17 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         
         query.setParameter("businessUnit", businessUnit);
         
-        Object queryResponse = query.getSingleResult();
+        List<Object[]> queryResponse = query.list();
+        
         WorkOrderOperationResponseDTO response = new WorkOrderOperationResponseDTO();
-        if(queryResponse != null && queryResponse.getClass().isArray()) {
-            Object[] objectArr = (Object[])queryResponse;
+        if(queryResponse != null && queryResponse.size() == 1) {
+            Object[] objectArr = queryResponse.get(0);
             response.setStepOrder((objectArr[0] == null) ? null : ((Number) objectArr[0]).longValue());
             response.setStepOrderSub((objectArr[1] == null) ? null : ((Number) objectArr[1]).longValue());
             response.setOperationCode((String)objectArr[2]);
             response.setWorkOrder((String)objectArr[3]);
         } else {
-            response.setMessage("Invalid Routing Information Provided.");
+            response.setMessage("INVALID_ROUTING_MESSAGE");
         }
 
         return response;

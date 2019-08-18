@@ -153,20 +153,20 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     }
     
     public Boolean createOrUpdateSupplierStatus(SrStatChange srStatChange){
-       // Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-          //  tx = session.beginTransaction();
-           // tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(srStatChange); 
-         //   tx.commit();
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close(); 
             isSuccess = false;
             throw e; 
@@ -175,7 +175,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
     }
     
     public Boolean updateGHostVendorStatus(GHostVendorStatus gHostVendorStatus){
-       // Transaction tx = null;
+        Transaction tx = null;
         ZNextId zNextIdGHostVendorStatus = null;
         if(gHostVendorStatus.getTransId()== 0){
             zNextIdGHostVendorStatus = getNext("G_HOST_VENDOR_STATUS", gHostVendorStatus.getBusinessUnit(), "TRANS_ID");   
@@ -184,16 +184,16 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(gHostVendorStatus); 
-//            tx.commit();
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close(); 
             isSuccess = false;
             throw e; 

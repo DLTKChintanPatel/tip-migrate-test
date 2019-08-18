@@ -1,4 +1,4 @@
-// LINT_TAG 5A8ED4244E42473B1F391CB0B73356105CC2D240E74B30C231020C01238EA527
+// LINT_TAG 3426CBA3A47CBBCFF248FC6FA7192FDE9EA8343CD3946BD590BC0726E1D57CF3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1243,4 +1243,12 @@ public class OperationDAO extends BaseDAO {
         return response;
     }
     
+    public GOperation getOperation(long gOperationPk){
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.eq("GOperationPk", gOperationPk));
+        GOperation gOp = (GOperation) cr.uniqueResult();
+        return gOp;
+    }
 }

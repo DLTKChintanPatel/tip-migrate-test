@@ -27,12 +27,17 @@ public class AcPwadmin  extends DomainBase {
     }
 
     
-    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge) {
+    public void update(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge, String alwAddEditInterfaceProfile, String alwDeleteInterfaceProfile, String alwAccessConfigureSchema, String alwApplyView, String alwPreviewViewResults) {
        this.acPwadminPk = acPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;
        this.alwFullOrLimitedLoginEdit = alwFullOrLimitedLoginEdit;
        this.alwApprScheduleRecPurge = alwApprScheduleRecPurge;
+       this.alwAddEditInterfaceProfile = alwAddEditInterfaceProfile;
+       this.alwDeleteInterfaceProfile = alwDeleteInterfaceProfile;
+       this.alwAccessConfigureSchema = alwAccessConfigureSchema;
+       this.alwApplyView = alwApplyView;
+       this.alwPreviewViewResults = alwPreviewViewResults;
 //       this.personnelAccess = personnelAccess;
     }
     

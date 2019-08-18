@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.DmTypeExt" optimistic-lock="version" table="DM_TYPE_EXT">
+        <comment></comment>
+        <id name="dmTypePk" column="DM_TYPE_PK">
+            <generator class="foreign">
+                <param name="property">dmType</param>
+            </generator>
+        </id>
+        <one-to-one name="dmType" constrained="true"/>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="dmTypeCode" type="string">
+            <column name="DM_TYPE_CODE" length="30" not-null="true"/>
+        </property>
+        <property name="useEmailForDm" type="string">
+            <column name="USE_EMAIL_FOR_DM" length="1"/>
+        </property>
+        <property name="notiTempltWarnUser" type="string">
+            <column name="NOTI_TEMPLT_WARN_USER" length="100"/>
+        </property>
+        <property name="notiTempltReassigned" type="string">
+            <column name="NOTI_TEMPLT_REASSIGNED" length="100"/>
+        </property>
+        <property name="notiTempltEscalation" type="string">
+            <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
+        </property>
+
+    </class>
+</hibernate-mapping>
+

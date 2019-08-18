@@ -1,4 +1,4 @@
-// LINT_TAG 2ED5F8B1B11411070AFD3595D598C126EFFC77C9209A3825235E45FB83E303B2
+// LINT_TAG 9EBFDC14E63C39DF4CDD0A280416CA1557F3C4D4529F9E801B06E45B3A0F3AFA
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -12,15 +12,12 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
-
 /**
  *
  * @author Anand
  */
 
 @Repository(value = "RiSerialsDAO")
-@Transactional
 public class RiSerialsDAO extends BaseDAO {
     
     @Autowired
@@ -34,12 +31,12 @@ public class RiSerialsDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.saveOrUpdate(riSerial);
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
+        } finally {
+            session.close();
         }
     }
     

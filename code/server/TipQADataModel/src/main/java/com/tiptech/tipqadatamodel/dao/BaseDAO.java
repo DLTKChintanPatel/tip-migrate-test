@@ -47,7 +47,8 @@ public class BaseDAO {
     public Boolean saveOrUpdate(Object object){
         Transaction tx = null;
         Boolean isSuccess = false;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(object); 
@@ -58,6 +59,8 @@ public class BaseDAO {
                 tx.rollback(); 
             }
             throw e; 
+        } finally {
+            session.close();
         }
         return isSuccess;
     }
@@ -226,4 +229,20 @@ public class BaseDAO {
         //session.saveOrUpdate(zNextId);
     }
 */
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+
 }

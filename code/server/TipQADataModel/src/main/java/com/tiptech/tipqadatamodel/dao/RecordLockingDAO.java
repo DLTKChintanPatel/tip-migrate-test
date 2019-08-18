@@ -1,4 +1,4 @@
-// LINT_TAG F6AE974AC7C98AEB6002F349E1ACCCB78D0EF96B533733705C4781AF39D7B8EE
+// LINT_TAG 6A517F0744973B6933A8A2770A0D8F185A1D1FFAED76DB980B4EC46C2019B0B4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -85,7 +85,6 @@ public class RecordLockingDAO extends BaseDAO{
 //        return (deleteCount > 0);
         
         StringBuilder sql = new StringBuilder(2048);
-        
         sql.append("DELETE FROM G_LOCK_FILE WHERE \n");
         if (lockSN > 0L) {
             sql.append(" LOCK_SN = :LOCK_SN \n");
@@ -111,10 +110,8 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
         //int updated = 
-        int deleteCount = query.executeUpdate();
-        return (deleteCount > 0);
-        //if (updated == 1) return true;
-        //else return false;
+        query.executeUpdate();
+        return true;
     }
     
     public List<GLockFile> getRecordLocks(Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {

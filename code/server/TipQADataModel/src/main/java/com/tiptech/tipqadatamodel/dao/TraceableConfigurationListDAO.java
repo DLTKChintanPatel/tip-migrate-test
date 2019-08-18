@@ -543,10 +543,20 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             if(!bomUpperLevels.isEmpty()) {
                 bomUpperLevel = bomUpperLevels.get(0);
             } else {
+                bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", requestDTO.getPartRevision(), requestDTO.getBusinessUnit());
+                if(!bomUpperLevels.isEmpty()) {
+                    bomUpperLevel = bomUpperLevels.get(0);
+                } else {
                 bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), workOrder, snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
                 if(!bomUpperLevels.isEmpty()) {
                     bomUpperLevel = bomUpperLevels.get(0);
-                    bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
+                    } else {
+                        bomUpperLevels = itemDAO.getBomUpperLevelList(requestDTO.getPartNumber(), "N/A", snSetup.getSubstPartRev(), requestDTO.getBusinessUnit());
+                        if (!bomUpperLevels.isEmpty()) {
+                            bomUpperLevel = bomUpperLevels.get(0);
+//                            bomUpperLevel.setUlPartNumber(requestDTO.getPartRevision());
+                }
+            }
                 }
             }
             

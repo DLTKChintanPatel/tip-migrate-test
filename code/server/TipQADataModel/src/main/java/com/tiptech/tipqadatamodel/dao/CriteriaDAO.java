@@ -1,4 +1,4 @@
-// LINT_TAG 50AD52EE98E3F4133B365E3EDF4EAD2E3D2E63FBADEED587FD8BA74A392BE3B7
+// LINT_TAG C252797DA2FDCCFE3DAA56979BE65C1A4D016CFDE7DA37E860749F553A87007F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -932,15 +932,18 @@ public class CriteriaDAO extends BaseDAO{
     }
     
     public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc){
-        StringBuilder sb = new StringBuilder();    
-        sb.append(" Select crit.* FROM AM_COMM_CRIT crit \n " +
-                " INNER JOIN (SELECT CRIT_CODE, MAX(CRIT_REV) as maxRev \n" +
-                " FROM AM_COMM_CRIT \n" +
-                " GROUP BY CRIT_CODE) groupedRec \n" +
-                " ON groupedRec.CRIT_CODE = crit.CRIT_CODE \n" +
-                " AND groupedRec.maxRev = crit.CRIT_REV \n" + 
-                " WHERE 1 = 1 \n" + 
-                " AND crit.BUSINESS_UNIT IN :businessUnitList \n");
+        StringBuilder sb = new StringBuilder(); 
+        sb.append("SELECT ");
+        sb.append("crit.CRIT_SN, crit.CRIT_CODE, crit.CRIT_DESC, crit.CRIT_REV, crit.CRIT_DATE, crit.CRIT_CODE_ORDER, crit.WHO_MODIFIED, \n");
+        sb.append("crit.SKILL_LEVEL, crit.INST_MTSN, crit.MIN_SCORE, crit.MAX_SCORE, crit.WEIGHT, crit.PASS_FAIL_REQUIRED, crit.R_STATUS, \n");
+        sb.append("crit.ATTACHMENT_GRP, crit.BUSINESS_UNIT, crit.ATTACHMENT_GRP_TEMPLATE, crit.AM_COMM_CRIT_PK \n");
+        sb.append("FROM AM_COMM_CRIT crit \n ");
+        sb.append("INNER JOIN (SELECT CRIT_CODE, MAX(CRIT_REV) as maxRev \n");
+        sb.append(" FROM AM_COMM_CRIT \n");
+        sb.append(" GROUP BY CRIT_CODE) groupedRec \n");
+        sb.append(" ON groupedRec.CRIT_CODE = crit.CRIT_CODE \n");
+        sb.append(" AND groupedRec.maxRev = crit.CRIT_REV \n");
+        sb.append("WHERE crit.BUSINESS_UNIT IN :businessUnitList \n");
         if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
                 sb.append(" AND crit.CRIT_CODE like :critCode \n");
@@ -974,7 +977,9 @@ public class CriteriaDAO extends BaseDAO{
             crit.setCritCode((String) item[1] );
             crit.setCritDesc((String) item[2] );
             crit.setCritRev(((Number) item[3]).longValue() );
-            crit.setCritDate((Date) item[4] );
+            if(item[4] != null) {
+                crit.setCritDate((Date) item[4] );
+            }
             if(item[5] != null){
                crit.setCritCodeOrder( ((Number) item[5]).longValue() ); 
             }
@@ -984,13 +989,13 @@ public class CriteriaDAO extends BaseDAO{
                 crit.setInstMtsn(((Number) item[8]).longValue() );
             }
             if(item[9] != null){
-                crit.setMinScore( new BigDecimal(item[9].toString()) );
+                crit.setMinScore( (BigDecimal)item[9] );
             }
             if(item[10] != null){
-                crit.setMaxScore( new BigDecimal(item[10].toString()) );
+                crit.setMaxScore( (BigDecimal)item[10] );
             }
             if(item[11] != null){
-                crit.setWeight( new BigDecimal(item[11].toString()) );
+                crit.setWeight( (BigDecimal)item[11] );
             }
             crit.setPassFailRequired((String) item[12] );
             crit.setRStatus((String) item[13] );

@@ -1,4 +1,4 @@
-// LINT_TAG 146A052CBA0EB32055AE5033A60A7F8D2DAAD3E07B6CB2FEFDECA62B209E41C1
+// LINT_TAG A0608BA5D5234260BEE956CD29572E6B53DE69184B80ACA7D1838F8467BBB8C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -86,6 +87,52 @@ public class RiResultDAO extends BaseDAO {
         List<RiNumResult> response = session.createQuery(criteria).getResultList();
         return response;
     }
+    
+    public RiNumResult getRiNumResultForImport ( RiNumResult request) {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "SELECT * \n" );
+        sb.append( "FROM RI_NUM_RESULT WHERE R_STATUS = 'A'\n" );
+	sb.append( "AND (CRIT_CODE = :critCode)\n" ); 
+	sb.append( "AND CRIT_TYPE = 'S'\n" );
+        sb.append( "AND (RISN = :risn)\n" );
+        
+        if ( request.getCritSn() != null ) {
+            sb.append( "AND (CRIT_SN = :critSn)\n" );
+        }
+        if ( !isNullorEmpty( request.getSerialNum() ) ) {
+            sb.append( "AND (SERIAL_NUM = :serialNum)\n" );
+        }
+        if ( !isNullorEmpty( request.getPiece() ) ) {
+            sb.append( "AND (PIECE = :piece)\n" );
+        }
+        if ( !isNullorEmpty( request.getMeasurementType() ) ) {
+            sb.append( "AND (MEASUREMENT_TYPE = :measurementType)\n" );
+        }
+        sb.append( "AND (BUSINESS_UNIT = :businessUnit)\n" );
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( RiNumResult.class );
+                
+        query.setParameter( "businessUnit", request.getBusinessUnit() );
+	query.setParameter( "critCode", request.getCritCode() );
+        query.setParameter( "risn", request.getRisn() );
+        if ( request.getCritSn() != null ) {
+            query.setParameter( "critSn", request.getCritSn() );
+        }
+        if ( !isNullorEmpty( request.getSerialNum() ) ) {
+            query.setParameter( "serialNum", request.getSerialNum() );
+        }
+        if ( !isNullorEmpty( request.getPiece() ) ) {
+            query.setParameter( "piece", request.getPiece() );
+        }
+        if ( !isNullorEmpty( request.getMeasurementType() ) ) {
+            query.setParameter( "measurementType", request.getMeasurementType() );
+        }
+        RiNumResult response = (RiNumResult) query.uniqueResult();
+                
+        return response;
+    }
 
     @Transactional
     public List<RiResult> getRiResultList(String businessUnit, Long risn) {
@@ -154,6 +201,20 @@ public class RiResultDAO extends BaseDAO {
             return null;
         }
         return riList.get(0);
+    }
+    
+    @Transactional
+    public RiResult getRiResult(String businessUnit, long risn, String critCode, long critSn, String critType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( RiResult.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "risn", risn ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        cr.add( Restrictions.eq( "critType", critType ) );
+
+        RiResult riResult = (RiResult) cr.uniqueResult();
+        return riResult;
     }
 
     @Transactional

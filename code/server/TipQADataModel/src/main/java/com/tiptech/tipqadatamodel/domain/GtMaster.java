@@ -1,4 +1,4 @@
-// LINT_TAG 7407DE9C8000A59C82455E09AF7C9D2BBF9154CEDEDD42D2857E9B30F529493E
+// LINT_TAG FABA792D1A448F9F604C43299E4C57466C28C63605ADA8D5B6F29DD7796257BF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -137,7 +137,7 @@ public class GtMaster  extends DomainBase {
      private String whoConfirmed;
      private String toolCriticalityCode;
      private Long priority;
-     private String storageType;
+     private String storageType = "N/A";
 
     public GtMaster() {
     }

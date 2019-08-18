@@ -1,4 +1,4 @@
-// LINT_TAG F4B1ADBC546F4AA252D9B2E93339B7C356A2D246968CF1F862409CB6D6D151E4
+// LINT_TAG 4EA83E3365861E533D872CE513B94795B0C33250B62ADC21750F755FDA42C852
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -32,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerParts;
@@ -44,11 +46,14 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
@@ -165,6 +170,12 @@ import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataResponseDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRowDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataRequestDTO;
+import com.tiptech.tipqaservices.dto.TimeLapseWarningDataResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
@@ -174,6 +185,7 @@ import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.security.InvalidParameterException;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -329,6 +341,9 @@ public class ShopFloorService {
     
     @Autowired
     private TraceableConfigurationListService traceableConfigurationListService;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -366,6 +381,7 @@ public class ShopFloorService {
         List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<Long> timeControlledElements = new ArrayList<>();
+        List<Long> timeLapseElements = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false);
@@ -406,9 +422,9 @@ public class ShopFloorService {
                     operationCustomElement.setDisplayName(String.valueOf(elementDto.getLabel()));
                     customDataSegments.put(String.valueOf(elementDto.getElementId()), operationCustomElement);
                     //Create columns for custom elements
-                    if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) {
-                        //if not timeControlled
-                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader")) {
+                    if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) || (customDataFields.get("timeLapseWarning") == null && elementDto.getElementType().equals("timeLapseEvent"))) {
+                        //if not timeControlled and timeLapseEvent
+                        if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader") && !elementDto.getElementType().equals("timeLapseEvent")) {
                             CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
                             customDataField.setElementId(String.valueOf(elementDto.getElementId()));
                             customDataField.setDisplayName(elementDto.getLabel());
@@ -429,9 +445,19 @@ public class ShopFloorService {
                             CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
                             customDataFields.put("duration", duration);
                         }
+                        else if(elementDto.getElementType().equals("timeLapseEvent")){
+                            timeLapseElements.add(elementDto.getElementId());
+                            CustomDataFieldDTO timeLapseExpirationDate = new CustomDataFieldDTO("timeLapseExpirationDate", "Time Lapse Expiration Date");
+                            customDataFields.put("timeLapseExpirationDate", timeLapseExpirationDate);
+                            CustomDataFieldDTO timeLapseWarning = new CustomDataFieldDTO("timeLapseWarning", "Time Lapse Warning");
+                            customDataFields.put("timeLapseWarning", timeLapseWarning);
+                        }
                     } else {
                         if(elementDto.getElementType().equals("timeControlled")) {
                             timeControlledElements.add(elementDto.getElementId());
+                        }
+                        else if(elementDto.getElementType().equals("timeLapseEvent")) {
+                            timeLapseElements.add(elementDto.getElementId());
                         }
                     }
                 }
@@ -447,7 +473,7 @@ public class ShopFloorService {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
                 }
                 for(CustomElementDTO elementDto : customElementResponse.getElements()){ 
-                    if(!timeControlledElements.contains(elementDto.getElementId())) {
+                    if(!timeControlledElements.contains(elementDto.getElementId()) && !timeLapseElements.contains(elementDto.getElementId())) {
                         //Fill data for the elements other than time duration
                         if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
                             switch(elementDto.getElementType()) {
@@ -474,14 +500,17 @@ public class ShopFloorService {
                                     break;
                             }
                         }
-                    } else {
+                    } else if(timeControlledElements.contains(elementDto.getElementId())){
                         //Fill data for Time Duration Fields
                         if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
                             this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, savedDataMap.get(String.valueOf(elementDto.getElementId())), currentTime);
                         } else {
                             this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, new SnCustomData(), currentTime);
                         }
-                    } 
+                    } else if(timeLapseElements.contains(elementDto.getElementId())){
+                        //Fill data for Time Lapse Fields
+                        this.fillTimeLapseElementData(elementDto, customDataSegmentsResponse, row, currentTime);
+                    }
                 }
                     
 //                }
@@ -1000,6 +1029,8 @@ public class ShopFloorService {
                 }
             }
             
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
+            newClock.setWorkShift(acIdsBum.getWorkShift());
             sfeClockDAO.saveSfeClockRecord(newClock);
             response.setSuccess(true);
             UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
@@ -1852,6 +1883,9 @@ public class ShopFloorService {
 
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         Integer dcnt = 0;
+        
+        GSetup gSetup = gSetupDAO.getGSetup();
+        int maxCnt = (int) gSetup.getMaxRecordCount();
 
         String customer = userInfo.getRestrictCustomer();
         String bu = userInfo.getBusinessUnit();
@@ -2014,8 +2048,12 @@ public class ShopFloorService {
             criteria.add(" GWOOS.WORK_ORDER IS NULL ");
         }
 
-        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates );
-
+        List<SFEWorkOrderDTO> temp = shopFloorDAO.findWorkOrderList( bu, customer, criteria, joins, dates, maxCnt );
+        if(temp != null && maxCnt > 0 && temp.size() > maxCnt) {
+            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            temp.remove(maxCnt);
+        }
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
 
         for ( SFEWorkOrderDTO rec : temp ) {
@@ -3095,5 +3133,178 @@ public class ShopFloorService {
         return response;
     }
     
+    public TimeLapseOperationDataResponseDTO getTimeLapseOperationData(TimeLapseOperationDataRequestDTO request) throws SQLException{
+        TimeLapseOperationDataResponseDTO response = new TimeLapseOperationDataResponseDTO();
+        List<OperationTimeLapseData> timeLapseEventRows = customElementDao.getOperationTimeLapseList(request.getgOperationPk(), request.getgUiElementPk(), request.getOpCodeRevision());
+        List<TimeLapseOperationDataRowDTO> timeLapseDataRows = new ArrayList<>();
+        for(OperationTimeLapseData row : timeLapseEventRows){
+            GUiElements element = customElementDao.getUiElementByPk(row.getDataSegmentPk());
+            GOperation operation = operationDAO.getOperation(row.getOperationCodeCollectionPk());
+            if (element != null && operation != null) {
+                if (Objects.equals(element.getElementType(), "datetime")) {
+                    response.setCompletionDate(getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), row.getStepOrder(), row.getSubStepOrder(), element.getGUiElementsPk()));
+                }
+
+                TimeLapseOperationDataRowDTO timeLapseDataRow = new TimeLapseOperationDataRowDTO();
+                timeLapseDataRow.setgUiElementsPk(element.getGUiElementsPk());
+                timeLapseDataRow.setSegmentName(element.getLabel());
+                timeLapseDataRow.setSegmentType(element.getElementType());
+                if (element.getAttributes() != null) {
+                    Clob clobObject = element.getAttributes();
+                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    timeLapseDataRow.setAttributes(clobString);
+                }
+                timeLapseDataRow.setgOperationPk(operation.getGOperationPk());
+                timeLapseDataRow.setOperationCode(operation.getOperationCode());
+                timeLapseDataRow.setStepOrder(row.getStepOrder());
+                timeLapseDataRow.setSubStepOrder(row.getSubStepOrder());
+                if (Objects.equals(element.getElementType(), "datetime")) {
+                    response.setDateTimeRow(timeLapseDataRow);
+                } else {
+                    timeLapseDataRows.add(timeLapseDataRow);
+                }
+            }
+        }
+        
+        response.setGridRows(timeLapseDataRows);
+        GUiElements eventElement = customElementDao.getUiElementByPk(request.getgUiElementPk());
+        Clob clob = eventElement.getAttributes();
+        String clobString = clob.getSubString(1, (int) clob.length());
+        response.setAttribute(clobString);
+        response.setgOperationPk(request.getgOperationPk());
+        response.setgUiElementsPk(request.getgUiElementPk());
+        return response;
+    }
+
+    private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk) {
+        try{
+            long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit);
+            return customData != null ? customData.getDateValue() : null;
+        } catch (NullPointerException e){
+            return null;
+        }
+    }
     
+    public TimeLapseWarningDataResponseDTO getTimeLapseWarningData(TimeLapseWarningDataRequestDTO request) throws SQLException{
+        TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()));
+        List<TimeLapseOperationDataResponseDTO> eventList = new ArrayList<>();
+        for(WorkOrderOperationsResponseDTO operation : operationList){
+            GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getOpcodeRevision(), request.getModuleName());
+            if (customRecord != null) {
+                List<GUiElements> timeLapseElements = customElementDao.getTimeLapseEvents(customRecord.getGUiCustomRecordsPk());
+                for (GUiElements element : timeLapseElements) {
+                    Date endDate = getElementDateValue(request.getWorkOrder(), request.getBusinessUnit(), operation.getOperationCode(), operation.getStepOrder(), operation.getStepOrderSub(), element.getGUiElementsPk());
+                    TimeLapseOperationDataRequestDTO dataRequest = new TimeLapseOperationDataRequestDTO();
+                    dataRequest.setBusinessUnit(request.getBusinessUnit());
+                    dataRequest.setWorkOrder(request.getWorkOrder());
+                    dataRequest.setgOperationPk(operation.getGOperationPk());
+                    dataRequest.setgUiElementPk(element.getGUiElementsPk());
+                    dataRequest.setOpCodeRevision(operation.getOpcodeRevision());
+                    TimeLapseOperationDataResponseDTO timeLapseEventData = getTimeLapseOperationData(dataRequest);
+                    TimeLapseOperationDataRowDTO dateTimeRow = timeLapseEventData.getDateTimeRow();
+
+                    if(dateTimeRow != null){
+                        WorkOrderOperationsResponseDTO dateTimeOperation = operationList.stream()
+                                .filter(x -> x.getGOperationPk() == dateTimeRow.getgOperationPk() && x.getStepOrder() == dateTimeRow.getStepOrder() && x.getStepOrderSub() == dateTimeRow.getSubStepOrder())
+                                .findFirst()
+                                .orElse(null);
+
+                        if (dateTimeOperation != null && !"W".equals(dateTimeOperation.getOperationStatus()) && timeLapseEventData.getCompletionDate() != null && endDate == null) {
+                            response.setShowTimeLapseWarning(true);
+                            eventList.add(timeLapseEventData);
+                        }
+                    }
+                }
+            }
+        }
+
+        response.setTimeLapseEventsData(eventList);
+        response.setCurrentDate(utilDAO.getDBCurrentDate());
+        return response;
+    }
+    
+    private void fillTimeLapseElementData(CustomElementDTO currentElement,  Map<String, OperationCustomElement> customDataSegmentsResponse, SFEWorkOrderDTO workOrderRecord, Date currentTime) throws SQLException, IOException {
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+        
+        // get time Lapse Event Data
+        TimeLapseOperationDataRequestDTO timeLapseDataRequest = new TimeLapseOperationDataRequestDTO();
+        timeLapseDataRequest.setBusinessUnit(workOrderRecord.getBusinessUnit());
+        timeLapseDataRequest.setgOperationPk(workOrderRecord.getGOperationPk());
+        timeLapseDataRequest.setWorkOrder(workOrderRecord.getWorkOrder());
+        timeLapseDataRequest.setgUiElementPk(currentElement.getGUiElementsPk());
+        timeLapseDataRequest.setOpCodeRevision(workOrderRecord.getOpcodeRevision());
+        TimeLapseOperationDataResponseDTO timeLapseEventData = getTimeLapseOperationData(timeLapseDataRequest);
+        
+        //timeLapse warning Date
+        OperationCustomElement timeLapseWarningElement = new OperationCustomElement();
+        timeLapseWarningElement.setElementId("timeLapseWarning");
+        
+        // get warn minutes from element attributes
+        Long warnMinutes = null;
+        if (!StringHelper.isNullorEmpty(currentElement.getAttributes())){
+            ObjectMapper mapper = new ObjectMapper();
+            List<TimeLapseEventAttributesDTO> rows = mapper.readValue(currentElement.getAttributes(), mapper.getTypeFactory().constructCollectionType(List.class, TimeLapseEventAttributesDTO.class));
+            rows.sort((x1, x2) -> {
+                long diff = x2.getRowId() - x1.getRowId();
+                if(diff > 0){
+                    return 1;
+                }
+                else {
+                    return -1;
+                }
+            });
+            
+            for(TimeLapseEventAttributesDTO row : rows) {
+                if(row.getWarnMinutes() != null) {
+                    warnMinutes = row.getWarnMinutes();
+                    break;
+                }
+            }
+        }
+        Date warnDate = null;
+        if (warnMinutes != null && timeLapseEventData.getCompletionDate() != null) {
+            long time = timeLapseEventData.getCompletionDate().getTime();
+            warnDate = new Date(time + warnMinutes * 60 * 1000);
+        }
+        
+        timeLapseWarningElement.setElementValue(warnDate != null ? sdf.format(warnDate) : null);
+        timeLapseWarningElement.setTimeControlElementId(currentElement.getElementId());
+        timeLapseWarningElement.setElementType(currentElement.getElementType());
+        timeLapseWarningElement.setDisplayName(currentElement.getLabel());
+        customDataSegmentsResponse.put(String.valueOf("timeLapseWarning"), timeLapseWarningElement);
+        
+        // Time Lapse Expiration Date
+        OperationCustomElement timeLapseExpirationElement = new OperationCustomElement();
+        timeLapseExpirationElement.setElementId("timeLapseExpirationDate");
+        
+        Long maxDuration = null;
+        for (TimeLapseOperationDataRowDTO durationRow : timeLapseEventData.getGridRows()) {
+            if (!StringHelper.isNullorEmpty(durationRow.getAttributes())) {
+                String jsonString = durationRow.getAttributes();
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode actualObj = mapper.readTree(jsonString);
+                JsonNode jsonNode1 = actualObj.get("maxDuration");
+                Long duration = jsonNode1 != null ? jsonNode1.asLong() : null;
+                if(duration != null) {
+                    maxDuration = duration;
+                    break;
+                }
+            }
+        }
+        
+        Date expireDate = null;
+        if (maxDuration != null && timeLapseEventData.getCompletionDate() != null) {
+            long time = timeLapseEventData.getCompletionDate().getTime();
+            expireDate = new Date(time + maxDuration * 60 * 1000);
+        }
+        
+        timeLapseExpirationElement.setElementValue(expireDate != null ? sdf.format(expireDate) : null);
+        timeLapseExpirationElement.setTimeControlElementId(currentElement.getElementId());
+        timeLapseExpirationElement.setElementType(currentElement.getElementType());
+        timeLapseExpirationElement.setDisplayName(currentElement.getLabel());
+        customDataSegmentsResponse.put(String.valueOf("timeLapseExpirationDate"), timeLapseExpirationElement);
+    }
 }

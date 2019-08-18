@@ -1,4 +1,4 @@
-// LINT_TAG D80211538B6AEA1673A7B3DC75145BB2E8D8241EBC731D4C6849671F6670B219
+// LINT_TAG AF99CB617D6285652E8CE4644D05854C03048AA044E4C1A2BACC04823C718F9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -515,20 +515,20 @@ public class CustomerDAO {
 
     public void saveAddressCustomerData(GCustomerSites gCustomerSites) {
 
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
 
             session.saveOrUpdate(gCustomerSites);
-//            tx.commit();
+            tx.commit();
             session.close();
 
         } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e;
         }
@@ -635,23 +635,38 @@ public class CustomerDAO {
     
     public void saveUpdateCustomerData(GCustomer gCustomer) {
 
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
 
             session.saveOrUpdate(gCustomer);
-//            tx.commit();
+            tx.commit();
             session.close();
 
         } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e;
         }
+    }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
 }

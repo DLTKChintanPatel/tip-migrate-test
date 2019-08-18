@@ -3,11 +3,14 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransUseInfoObj;
+import com.tiptech.tipqadatamodel.dto.GtTransactionInFromTransferDTO;
 import java.util.List;
 
 public class FindFormAssetNumberResponseDTO extends BaseDTO {
 
     private List<GtMaster> gtMasterList;
+    private List<GtTransUseInfoObj> transactionList;
 
     public FindFormAssetNumberResponseDTO() {
     }
@@ -19,4 +22,14 @@ public class FindFormAssetNumberResponseDTO extends BaseDTO {
     public void setGtMasterList(List<GtMaster> gtMasterList) {
         this.gtMasterList = gtMasterList;
     }
+
+    public List<GtTransUseInfoObj> getTransactionList() {
+        return transactionList;
+    }
+
+    public void setTransactionList(List<GtTransUseInfoObj> transactionList) {
+        this.transactionList = transactionList;
+    }
+    
+    
 }

@@ -49,6 +49,17 @@ public class GUiCustomRecords  extends DomainBase {
        this.moduleFk = moduleFk;
        this.moduleRev = moduleRev;
     }
+
+    public GUiCustomRecords(long revision, String whoModified, Date dateModified, String RStatus, String moduleName, long moduleFk, long moduleRev, String enableCustomDataCapture) {
+        this.revision = revision;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.RStatus = RStatus;
+        this.moduleName = moduleName;
+        this.moduleFk = moduleFk;
+        this.moduleRev = moduleRev;
+        this.enableCustomDataCapture = enableCustomDataCapture;
+    }
    
     public long getGUiCustomRecordsPk() {
         return this.GUiCustomRecordsPk;

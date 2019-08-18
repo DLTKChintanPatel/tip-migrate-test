@@ -1,4 +1,4 @@
-// LINT_TAG B3A058B52414A4B8DC06F524C26D56AF2F5646B223530F1FC6E0D0BF5258BCF4
+// LINT_TAG 93BB1C82C08688FA7E1C1B7E624A9983DB3EA338A3CA7BC2D7909C03876D6209
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,14 @@ public class NcTypeExtHist {
     private String lockSubstepOrder;
     private String lockNcEndItemSn;
     private String forceDefectLoc;
+    private String notiTempltWarnUser;
+    private String notiTempltEscalation;
+    private String notiTempltAssigned;
+    private String notiTempltApproved;
+    private String notiTempltTaskCompleted;
+    private String useEmailForNc;
+    private String useEmailForApproved;
+    private String useEmailForTaskCompleted;
     // one-to-one
     @JsonIgnore
     private NcTypeHist ncTypeHist;
@@ -212,6 +220,70 @@ public class NcTypeExtHist {
 
     public void setNcTypeHist(NcTypeHist ncTypeHist) {
         this.ncTypeHist = ncTypeHist;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
+        this.notiTempltWarnUser = notiTempltWarnUser;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTempltEscalation) {
+        this.notiTempltEscalation = notiTempltEscalation;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public String getNotiTempltApproved() {
+        return notiTempltApproved;
+    }
+
+    public void setNotiTempltApproved(String notiTempltApproved) {
+        this.notiTempltApproved = notiTempltApproved;
+    }
+
+    public String getNotiTempltTaskCompleted() {
+        return notiTempltTaskCompleted;
+    }
+
+    public void setNotiTempltTaskCompleted(String notiTempltTaskCompleted) {
+        this.notiTempltTaskCompleted = notiTempltTaskCompleted;
+    }
+
+    public String getUseEmailForNc() {
+        return useEmailForNc;
+    }
+
+    public void setUseEmailForNc(String useEmailForNc) {
+        this.useEmailForNc = useEmailForNc;
+    }
+
+    public String getUseEmailForApproved() {
+        return useEmailForApproved;
+    }
+
+    public void setUseEmailForApproved(String useEmailForApproved) {
+        this.useEmailForApproved = useEmailForApproved;
+    }
+
+    public String getUseEmailForTaskCompleted() {
+        return useEmailForTaskCompleted;
+    }
+
+    public void setUseEmailForTaskCompleted(String useEmailForTaskCompleted) {
+        this.useEmailForTaskCompleted = useEmailForTaskCompleted;
     }
 
 }

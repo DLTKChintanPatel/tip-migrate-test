@@ -1,4 +1,4 @@
-// LINT_TAG F4B5ACBE0DE58FC79A4E10351D1479E3F498B679A60A0745EED20E4B28B1B17F
+// LINT_TAG FB210E02D915CD12D25280E108B49B895FDC915EE073E9B13EA2EF86A7D1305C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,7 +112,11 @@ import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPwadminDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -229,6 +233,54 @@ public class AuditController {
             }
         } catch (Exception e) {
             response = new SavedCriteriaListResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/audit/addAuditResult", method = RequestMethod.PUT)
+    public @ResponseBody CriteriaDetailsResponseDTO addAuditResult(@RequestBody AuditResultAddRequestDTO req){
+        CriteriaDetailsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.addAuditResult(req);
+            }
+        } catch (Exception e) {
+            response = new CriteriaDetailsResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/updateBlankResult", method = RequestMethod.PUT)
+    public @ResponseBody AuditSaveResponseDTO updateBlankResult(@RequestBody UpdateBlankResultRequestDTO req){
+        AuditSaveResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.updateBlankResult(req);
+            }
+        } catch (Exception e) {
+            response = new AuditSaveResponseDTO();
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "audit/deleteBlankResult", method = RequestMethod.PUT)
+    public @ResponseBody SuccessDTO deleteBlankResult(@RequestBody DeleteBlankResultRequestDTO req){
+        SuccessDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = auditService.deleteBlankResult(req);
+            }
+        } catch (Exception e) {
+            response = new SuccessDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

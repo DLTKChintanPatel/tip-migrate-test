@@ -14,10 +14,12 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.type.IntegerType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -216,16 +218,24 @@ public class GVendorDAO {
     }
 
     public Boolean updateSmRecord(GVendor smRecord) throws Exception{
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(smRecord);
-            session.close(); 
+            tx.commit();
+            session.close();
             isSuccess = true;
         } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
-            throw e; 
-        } 
+            isSuccess = false;
+            throw e;
+        }
         return isSuccess;
     }
     
@@ -482,6 +492,21 @@ public class GVendorDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<GVendor> vendorList = (List<GVendor>) cr.list();
         return vendorList;
+    }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 48B1ED17BD195533CC44A41AFE49339A909F2E96EAC704BC3CFFDC3609ACE905
+// LINT_TAG FEFE7DE4D8DE61DFB70DBFB837F5FFF8BF01A8592273C6D5A6FA5262C66A332F
 package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
@@ -732,7 +732,7 @@ public class LoggingAspect {
             logData.setEventType("Execute");
         }
         
-        String yearMonth = processMonthlyResultsRequest.getRatingYear() + processMonthlyResultsRequest.getRatingMonth();
+        String yearMonth = processMonthlyResultsRequest.getRatingYear() + "/" + processMonthlyResultsRequest.getRatingMonth();
         
         logData.setvNumber(processMonthlyResultsRequest.getSupplier());
         logData.setSiteCode(processMonthlyResultsRequest.getSiteCode());

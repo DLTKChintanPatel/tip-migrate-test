@@ -233,25 +233,25 @@ public class GRouteCodeDAO extends BaseDAO{
     }
     
     public Boolean saveOrUpdateRouteCode(GRouteCode gRouteCode, boolean isNew) {
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try { 
-//            tx = session.beginTransaction(); 
-//            tx.setTimeout(1000); 
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if(isNew){
                 session.save(gRouteCode);
             }
             else{
                 session.update(gRouteCode);
             }
-//            tx.commit(); 
+            tx.commit();
             session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
-//            if (tx != null) { 
-//                tx.rollback(); 
-//            } 
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close(); 
             isSuccess = false;
             throw e; 
@@ -708,6 +708,21 @@ public class GRouteCodeDAO extends BaseDAO{
             response.add(new GRouteOperationStepsDetailsDTO(element));
         });
         return response;
+    }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
     
     public GRouteCode getRouteCodeByManufacturingPlan(Long planNumber, Long planRevision, List<String> businessUnitList) {

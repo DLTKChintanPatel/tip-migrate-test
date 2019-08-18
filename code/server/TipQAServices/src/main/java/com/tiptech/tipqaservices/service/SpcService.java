@@ -1,4 +1,4 @@
-// LINT_TAG 1218F791266B456184BBBB32F10B0E85BFBA0999DE833BCAE2D71C83822588B5
+// LINT_TAG D604440DDF4EAB3BC9E940273421EAFACAB82CC36800283AA34A76D24ED9BFBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -284,7 +284,7 @@ public class SpcService {
         }
         List<SpcSetupDTO> setups = spcSetupDAO.listSpcSetups(businessUnits, null);
         SpcSetupDTO setup = setups.get(0);
-        if (!isNull(criterion)) {
+        if (!isNull(criterion) && (criterion.getSpecMax() != null && criterion.getSpecMin() != null && criterion.getSpecMin().compareTo(criterion.getSpecMax()) <= 0)) {
             long critSn = criterion.getCritSn();
             spcDAO.registerNumResult(businessUnit, sessionSn, critSn, measure);
             List<SpcSession> allSessions = spcDAO.listSessions(businessUnits, null, criterion.getPartNumber(), criterion.getPartRevision(), criterion.getOperationCode(), 25);
@@ -857,7 +857,7 @@ public class SpcService {
         try {
             emailService.createEmailRecord(null, criterionInfo + " " + session.getSessionSn(), "SPC", recipient, eventJoiner.toString(),
                     userInfo.getLoginId(), criterion.getBusinessUnit(), "", new ArrayList<>(),
-                    "", 0, 0, null, null, null, null, false, false, "", "", "");
+                    "", 0, 0, null, null, null, null, false, false, "", "", "", null, null, null);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 30767C9B713963A3EE2A695B6D624898E3091C9B871B62B1BBA85FD3A938E1F4
+// LINT_TAG 998C301F8341254C43C66653EEDB81CEDEA9A44C5CB785FA13BC46D7DF49ED1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1156,13 +1156,13 @@ public class PurchasingDetailDAO extends BaseDAO {
         if (StringUtils.isNotEmpty(request.getSourceInsp())) {
             sql.append(" AND COMM.SOURCE_INSP = 'T' \n");
         }
-        if (StringUtils.isNotEmpty(request.getAppliesToCertify())) {
-            if ("T".equals(request.getAppliesToCertify())) {
-                sql.append(" AND COMM.APPLIES_TO_CERTIFY = 'T' \n");
-            } else {
-                sql.append(" AND (COMM.APPLIES_TO_CERTIFY <> 'T' OR COMM.APPLIES_TO_CERTIFY IS NULL) \n");
-            }
+        if (StringUtils.isNotEmpty(request.getAppliesToCertify()) && "T".equals(request.getAppliesToCertify())) {
+            sql.append(" AND COMM.APPLIES_TO_CERTIFY = 'T' \n");
         }
+//            else {
+//                sql.append(" AND (COMM.APPLIES_TO_CERTIFY <> 'T' OR COMM.APPLIES_TO_CERTIFY IS NULL) \n");
+//            }
+//        }
 
         if (("T").equals(reqCritApproval)) {
             sql.append(getCommonCriteriaApprovalSql());

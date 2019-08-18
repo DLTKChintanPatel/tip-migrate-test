@@ -45,6 +45,8 @@ import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MdPwadminResponseDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
+//import com.tiptech.tipqaservices.dto.MotdQueryRequestDTO;
+//import com.tiptech.tipqaservices.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
@@ -528,4 +530,20 @@ public class AccessController {
         return response;
     }
 
+//    @RequestMapping(value = "/getMotdQueryResult", method = RequestMethod.PUT)
+//    public @ResponseBody
+//    MotdQueryResponseDTO getMotdList(@RequestBody MotdQueryRequestDTO request) {
+//        MotdQueryResponseDTO response = null;
+//        try {
+//            if (request != null && request.validate()) {
+//                response = accessControlService.getMotdQueryResult(request);
+//}
+//        } catch (Exception e) {
+//            response = new MotdQueryResponseDTO();
+//            logger.error(e.getMessage(), e);
+//            response.setMessage(e.getMessage());
+//        }
+//        return response;
+//    }
+    
 }

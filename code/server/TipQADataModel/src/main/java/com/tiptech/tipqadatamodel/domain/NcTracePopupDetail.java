@@ -1,7 +1,12 @@
-// LINT_TAG 848452A6FB56DBD69EF346E0C9B33A35ECE62CC019927BDF862D43AA74A7865F
+// LINT_TAG 9FF8AA677F95647E12AA5BCDC3EB26E78F0894AFDC0BD025B6F315DD7D14EDE1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 
 import java.util.Date;
 
@@ -11,14 +16,16 @@ import java.util.Date;
 public class NcTracePopupDetail  extends DomainBase {
 
 
-     private long ncTracePopupDetailPk;
-     private long popupId;
-     private long ncsn;
-     private String businessUnit;
-     private String partNumber;
-     private String serialNumber;
-     private String whoModified;
-     private Date dateModified;
+     protected long ncTracePopupDetailPk;
+     protected long popupId;
+     protected long ncsn;
+     protected String businessUnit;
+     protected String partNumber;
+     protected String serialNumber;
+     protected String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     protected Date dateModified;
 
     public NcTracePopupDetail() {
     }

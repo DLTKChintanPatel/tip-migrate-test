@@ -48,5 +48,8 @@
     <property name="deptNum" type="string">
       <column length="20" name="DEPT_NUM"/>
     </property>
+    <property name="workShift" type="string">
+      <column length="20" name="WORK_SHIFT"/>
+    </property>
   </class>
 </hibernate-mapping>

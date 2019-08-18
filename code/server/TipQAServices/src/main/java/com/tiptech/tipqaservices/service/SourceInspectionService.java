@@ -1,4 +1,4 @@
-// LINT_TAG BAC9770759D4A7812C46083D3A1CCCCB5DFA082333C0DA6A2A70174B3FEE8B32
+// LINT_TAG 9ED267A2F28A21D0AF3F499B43A17753755E321ED7276FC34A5D86886966D244
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -391,7 +391,7 @@ public class SourceInspectionService {
             emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", request.getWhoResp(), "NEW",
                     siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
                     null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-                    null, null, false, false, "", "", "");
+                    null, null, false, false, "", "", "", null, null, null);
         }else{
             String errorMessage = "";
             if(!siConfig.getDfltContact1().equals("")){
@@ -409,7 +409,10 @@ public class SourceInspectionService {
 
     public SiRecordsResponseDTO getSIRecord(SiRecordsRequestDTO request) throws Exception {
         SiRecordsResponseDTO response = new SiRecordsResponseDTO();
-        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(request.getBusinessUnit(), request.getPoNumber(),
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+
+        RiPoLineItem siRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnits, request.getPoNumber(),
                 request.getPoLine(), request.getReqPoLineNumSi(), request.getReleaseNum());
         
         if(siRecord == null){
@@ -417,8 +420,7 @@ public class SourceInspectionService {
             return response;
         }
         
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-
+        
         if (siRecord != null && siRecord.getPartNumber() != null) {
             GItemMaster siItem = itemDAO.getItemMaster(siRecord.getPartNumber(), businessUnits);
             response.setSiPartRecord(siItem);
@@ -1927,7 +1929,7 @@ public class SourceInspectionService {
         emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
             siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
             null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-            null, null, false, false, "", "", "");
+            null, null, false, false, "", "", "", null, null, null);
         
         riRecordDAO.UpdateSIRecord(siRecord);
         response.setSiRecords(siRecord);
