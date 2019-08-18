@@ -1,4 +1,4 @@
-// LINT_TAG 7F752B4DBA20FAC61D420AF51B13C7F08032B089BFE8C12E09A6D10512D37651
+// LINT_TAG 9749DA029813B6BC9AF91065D239ADD6A0C16D2627148436909D4F1D1FDD9AA5
 
 'use strict';
 import $log from 'hlog';
@@ -224,7 +224,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         };
         this.standardTextAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "CA",
+            "moduleType":          "G",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
