@@ -1,4 +1,4 @@
-// LINT_TAG EF5A7B3E3D0D6AC51A998295F4EA5FF505F06DB9C0F605E7ECC697AA8BA57AC6
+// LINT_TAG AC41E234476072DA488F95076A6BE6EA5BA28583D25C9AD5A3C86BB2FCF98DD5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3227,6 +3227,10 @@ class DataService {
 
     getSiteDetails(params) {
         return this.doPut('/supplierMaster/getSiteDetails', params);
+    }
+
+    getSiteDetailsList(params) {
+        return this.doPut('sm/getSiteDetailsList', params);
     }
 
     getReportSetupRecord(params) {

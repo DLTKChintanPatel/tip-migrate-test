@@ -1,4 +1,4 @@
-// LINT_TAG 3FA951CB1BF43A85E39C34A09402397932F3AC0CADC288F3D3642EA113A0837C
+// LINT_TAG 7CE81D0F3FACD2F089D34C16C4630FD0D05D4959B286A15193806AC528041533
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -14,6 +14,7 @@ class SmAddressController extends SupplierMasterController {
         this.stateName = $state.current.name;
         this.location =  $location;
         this.smAddressService = smAddressService;
+
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -27,23 +28,27 @@ class SmAddressController extends SupplierMasterController {
         this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.loadUILayout();
         this.activate();
+        this.addressList = [];
         this.initUISortingOptions();
         this.uilayoutPromise.then( res => {
             this.loadSMAddressData();
             if (this.domain.currentSupplierNumber && this.domain.currentSiteCode) {
                 this.getSiteDetails();
-            } else {
-                this.clearFields();
+            } else if (!this.activateBySiteCode) {
+                this.getSiteDetailsList();
             }
         });
 
         this.updateReports = false;
-        this.originalReportsValue = false;
 
         let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            self.getSiteDetails();
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode) {
+                self.getSiteDetails();
+            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
+                self.getSiteDetailsList();
+            }
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -61,7 +66,11 @@ class SmAddressController extends SupplierMasterController {
 
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            self.getSiteDetails();
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode) {
+                self.getSiteDetails();
+            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
+                self.getSiteDetailsList();
+            }
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -82,7 +91,11 @@ class SmAddressController extends SupplierMasterController {
         });
 
         $scope.$on('SR_RECORD_CANCEL', function () {
-            self.getSiteDetails();
+            if (self.addressList && self.addressList.length && self.addressIdx > -1) {
+                self.gotoAddress();
+            } else {
+                self.createAddress();
+            }
         });
 
         this.loginIdFindFromData = '';
@@ -517,6 +530,7 @@ class SmAddressController extends SupplierMasterController {
 
     dataModified() {
         this.domain.dataEdited = true;
+        this.addressEdited = true;
     }
 
     loadSMAddressData() {
@@ -544,45 +558,48 @@ class SmAddressController extends SupplierMasterController {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
-            if (this.useForReports != this.originalReportsValue) {
+            if (this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
                 smRecordParams.isReportsUpdating = "T";
             } else {
                 smRecordParams.isReportsUpdating = "F";
             }
-            this.smAddressService.saveSmAddress(smRecordParams)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    let message = data.message;
-                    if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
+            var self = this;
+            this.smAddressService.saveSmAddress(smRecordParams).then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newrec = data.smRecord;
+                    if ( self.smRecord.isSmCreating === "T" ) {
+                        if ( self.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
+                            self.domain.currentSupplier.siteCode = newrec.siteCode;
+                            self.domain.setCurrentSiteCode(newrec.siteCode);
+                            self.addressList[0] = newrec;
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            self.addressList.push(newrec);
+                            self.addressIdx = self.addressList.length - 1;
                         }
-                        angular.element('#warningMess').modal('show');
                     } else {
-                        if ( this.smRecord.isSmCreating === "T" ) {
-                            this.domain.currentSupplier.siteCode = this.smRecord.siteCode;
-                            this.domain.setCurrentSiteCode(this.smRecord.siteCode);
-                        }
-                        this.smRecord = data.smRecord;
-                        this.smRecord.isSmUpdating = "T";
-                        this.smRecord.isSmCreating = "F";
-                        // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
-                        // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
-                        this.formatDate();
-                        this.eraseRedBorders();
-                        this.lookUpUIElementById["siteCode"].isReadOnly = true;
-                        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-
-                        if (data.smRecord.useForReports == "T") {
-                            this.loadUILayout();
-                        }
-                        this.domain.dataEdited = false;
+                        self.addressList[self.addressIdx] = newrec;
                     }
-                    //this.domain.siteCodes = null;
-                    //super.getSupplierSites();
-                });
+                    self.gotoAddress();
+                    self.formatDate();
+                    self.eraseRedBorders();
+                    self.lookUpUIElementById["siteCode"].isReadOnly = true;
+                    self.assignViewDataSources(self.criticalView, self.adminDrawerView);
+
+                    if (data.smRecord.useForReports == "T") {
+                        self.addressList.forEach( (site) => {
+                            site.useForReports = ( (site.gvendorSitesPk == data.smRecord.gvendorSitesPk) ? 'T' : 'F');
+                        });
+                        self.loadUILayout();
+                    }
+                    self.domain.dataEdited = false;
+                    self.addressEdited = false;
+                }
+                //this.domain.siteCodes = null;
+                //super.getSupplierSites();
+            });
         } else {
             this.drawRedBorders();
         }
@@ -612,8 +629,7 @@ class SmAddressController extends SupplierMasterController {
         }
         $log.info("isValid: ", isValid);
         if (!isValid) {
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
-            angular.element('#warningMess').modal('show');
+            this.messageDialogBoxService.show('ENTER_REQUIRED_FIELDS', this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
@@ -733,8 +749,8 @@ class SmAddressController extends SupplierMasterController {
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result =>{
             if(result.message){
-                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                angular.element('#warningMess').modal('show');
+                let warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
  */    }
@@ -813,7 +829,7 @@ class SmAddressController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" || !this.userCanEdit) {
             this.setScreenViewOnly();
         }
     }
@@ -824,7 +840,7 @@ class SmAddressController extends SupplierMasterController {
     //         this.smRecord.useForReports = 'T';
     //     }
     // }
-    clearFields() {
+    createAddress() {
         this.emptySiteInfo();
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
@@ -836,21 +852,43 @@ class SmAddressController extends SupplierMasterController {
 
     getSiteDetails() {
         $log.info("getSiteDetails");
-        let siteDetailsRequestDTO = {
+        let params = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "siteCode":       this.domain.currentSiteCode,
             "supplierNumber": this.domain.currentSupplierNumber
         };
-        this.dataService.getSiteDetails(siteDetailsRequestDTO)
-            .then(data => {
-                this.smRecord = data.data;
-                this.smRecord.isSmUpdating = "T";
-                this.smRecord.isSmCreating = "F";
-                // this.originalReportsValue = this.smRecord.useForReports == "T" ? "T" : "F";
-                // this.onlySiteOrIsCurrentReportsUser = (this.smRecord.isOnlySiteCode == "T" || this.originalReportsValue == "T") ? true : false;
-                // this.loadUILayout();
-                this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-            });
+        this.smAddressService.getSiteDetails(params).then(data => {
+            this.addressList = [];
+            this.smRecord = data;
+            let s = angular.copy(this.smRecord);
+            this.addressList.push(s);
+            this.addressIdx = 0;
+            this.smRecord.isSmUpdating = "T";
+            this.smRecord.isSmCreating = "F";
+            this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+        });
+    }
+
+    getSiteDetailsList() {
+        $log.info("getSiteDetailsList");
+        let params = {
+            "businessUnit":   this.domain.supplierBusinessUnit,
+            "supplierNumber": this.domain.currentSupplierNumber
+        };
+        var self = this;
+        this.smAddressService.getSiteDetailsList(params).then( data => {
+            $log.info("getSiteDetailsList: ", data);
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.addressList = data.addressDtoList;
+                self.addressIdx = -1;
+                if (self.addressList && self.addressList.length) {
+                    self.addressIdx = 0;
+                    self.gotoAddress();
+                }
+            }
+        });
     }
 
     validateInternalContact1() {
@@ -877,7 +915,7 @@ class SmAddressController extends SupplierMasterController {
             // Check for mixed case
             this.warningMessage = this.isSingleCase(this.smRecord[id]);
             if ( this.warningMessage ) {
-                angular.element('#warningMess').modal('show');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.smRecord[id] = "";
             } else {
                 let params = {
@@ -886,13 +924,60 @@ class SmAddressController extends SupplierMasterController {
                 this.smAddressService.validateInternalContact(params).then(data =>{
                     $log.info('validateInternalContact', data);
                     if (data.message) {
-                        this.warningMessage = this.vari[0][data.message];
-                        angular.element('#warningMess').modal('show');
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.smRecord[id] = "";
                     }
                 });
             }
         }
+    }
+
+    hasPrevious() {
+        if (this.addressList && this.addressList.length && this.addressIdx > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    hasNext() {
+        if (this.addressList && this.addressList.length && this.addressIdx < (this.addressList.length - 1)) {
+            return true;
+        }
+        return false;
+    }
+
+    first() {
+        this.addressIdx = 0;
+        this.gotoAddress();
+    }
+
+    prev() {
+        this.addressIdx--;
+        this.gotoAddress();
+    }
+
+    next() {
+        this.addressIdx++;
+        this.gotoAddress();
+    }
+
+    last() {
+        this.addressIdx = this.addressList.length - 1;
+        this.gotoAddress();
+    }
+
+    gotoAddress() {
+        this.smRecord = angular.copy(this.addressList[this.addressIdx]);
+        this.smRecord.isSmUpdating = "T";
+        this.smRecord.isSmCreating = "F";
+        this.domain.dataEdited = false;
+        this.addressEdited = false;
+        if (this.smRecord.useForReports == 'T') {
+            this.lookUpUIElementById.useForReports.isReadOnly = true;
+        } else {
+            this.lookUpUIElementById.useForReports.isReadOnly = false;
+        }
+        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
     }
 
     openLoginIdFindFormForPrimaryInternalContact() {
