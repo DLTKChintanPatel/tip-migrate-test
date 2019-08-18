@@ -1,4 +1,4 @@
-// LINT_TAG 28E2EA40CD586AA40AF8C352EC1441FB491A4D36D2BCA8994B31D22065D4FCFF
+// LINT_TAG D62C91D9A435F873D278F77A971605C8DF8DDB068BB17DB377656A3220D65BCC
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1037,7 +1037,8 @@ class DmParentDocumentController extends dmEvaluationController {
     viewDocFamily() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "showAll":      true
         };
 
         this.dataService.getDMFamilyViewerList(params)

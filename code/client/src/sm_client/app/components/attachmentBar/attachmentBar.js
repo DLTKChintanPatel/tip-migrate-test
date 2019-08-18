@@ -1,4 +1,4 @@
-// LINT_TAG B0FDEA2879CE38E6ABF41EF2DE1E983B43F8B02CC7F072119650F85C24598BAD
+// LINT_TAG E9F29E2BA32B504212E57C93FAC9DFC52A1DF515ACB76C4A3DD2A890DB7A1A99
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,6 +20,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     var API_BASE_URL = restService.getUrl();
     let rootScope = $rootScope;
     var thisScope = $scope;
+    let timeout = $timeout;
     thisScope.attachments = [];
     var generateUid = function (separator) {
         var delim = separator || "-";
@@ -31,6 +32,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.imageCaptureId = "imageCapture" + generateUid('');
     thisScope.imageCanvasId = "imageCanvas" + generateUid('');
     thisScope.hasAttachments = false;
+    thisScope.holdDmDocumentOpen = false;
     thisScope.isCameraAvailable = window.location.protocol == 'https:' || window.location.hostname == 'localhost' || window.location.hostname == '127.0.0.1';
     $scope.vari = dataService.returnLanguage();
     $scope.dataService = dataService;
@@ -327,17 +329,27 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     };
 
     var doLinkDm = function () {
-        thisScope.canDoUpload = false;
+        thisScope.holdDmDocumentOpen = true;
         thisScope.closeMaintenanceMenu();
+        thisScope.canDoUpload = false;
         thisScope.linkingDmTemplate = false;
         openDmDocumentFindForm(thisScope, false);
+        $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
+            thisScope.holdDmDocumentOpen = false;
+        });
     };
 
     var doLinkDmTemplate = function () {
-        thisScope.canDoUpload = false;
+        thisScope.holdDmDocumentOpen = true;
         thisScope.closeMaintenanceMenu();
+        thisScope.canDoUpload = false;
         thisScope.linkingDmTemplate = true;
         openDmDocumentFindForm(thisScope, true);
+        $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
+            thisScope.holdDmDocumentOpen = false;
+        });
     };
 
     thisScope.okMaintenanceMenu = function () {
