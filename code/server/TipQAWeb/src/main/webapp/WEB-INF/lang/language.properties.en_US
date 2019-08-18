@@ -8894,3 +8894,7 @@ MOTD_CHECK_ALL=Check All
 MOTD_SETTINGS_FOR_DM_VIEWER=MOTD settings for DM viewer
 MOTD_DM_VIEWER=DM viewer
 APPLIES_TO_AC=Applies To AC
+
+ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Shelf Life WIP Expiration Date have expired as listed below
+ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Shelf Life Days Expiration Date have expired as listed below
+ONE_OR_MORE_INVENTORY_ITEM_NUMBER_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW = One or more Inventory Item Number Room Life Days Expiration Date have expired as listed below
