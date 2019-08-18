@@ -1,4 +1,4 @@
-// LINT_TAG 42FD3FCCBAB44BA3040C0EB2C2374F65933A62669973C7830A6D6CDC289F750B
+// LINT_TAG E9F29E2BA32B504212E57C93FAC9DFC52A1DF515ACB76C4A3DD2A890DB7A1A99
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -335,8 +335,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.linkingDmTemplate = false;
         openDmDocumentFindForm(thisScope, false);
         $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
             thisScope.holdDmDocumentOpen = false;
-            thisScope.$apply();
         });
     };
 
@@ -347,8 +347,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.linkingDmTemplate = true;
         openDmDocumentFindForm(thisScope, true);
         $('#dmDocumentFindFormModal').on('hidden.bs.modal', function (e) {
+            $log.info('closed dmDocumentFindFormModal');
             thisScope.holdDmDocumentOpen = false;
-            thisScope.$apply();
         });
     };
 
