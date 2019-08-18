@@ -12,25 +12,25 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision > 0"  name="operationCodeField" autocomplete="off" capitalize="true">
+                    <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.revision > 0"  name="operationCodeField" autocomplete="off" capitalize="true">
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.operationRecord.operationDesc" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly" name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.operationRecord.operationDesc" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" name="none" autocomplete="off">
                 </div>
                 <div class=" equal-margin has-feedback">
                     <label>{{vm.vari[0].ROUTE_CODE }}</label>
-                    <input type="text" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly" ng-change="vm.dataModified()"  capitalize="true" name="none" autocomplete="off"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                    <input type="text" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"  capitalize="true" name="none" autocomplete="off"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].OPERATION_METHOD }}</label>
-                    <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.operationMethodChanged();"></select>
+                    <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.operationMethodChanged();"></select>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
                 </div>          
             </div>
             <div>
@@ -40,23 +40,23 @@
                 </div>
     
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlFromHost"  ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].FROM_HOST}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlFromHost"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].FROM_HOST}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlManufacturing" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].MANUFACTURING}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlManufacturing" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].MANUFACTURING}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlInspection"  ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].INSPECTION}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlInspection"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].INSPECTION}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].OSP}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].OSP}}</label>
                 </div>
                 <div>
                     <div>
                         <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
                     </div>
                     <div>
-                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N' || vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N' || vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()">
                             <option ng-repeat="witnessReqSelect in vm.reqSfeWitnessList"value="{{witnessReqSelect}}">{{witnessReqSelect}}</option>
                         </select>
                     </div>
@@ -74,16 +74,16 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.warnOfOpenNc" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.warnOfOpenNc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.allowProWOpennc" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.allowProWOpennc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.preventIfPriorIncomplete"  ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.preventIfPriorIncomplete"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
                 </div>
             </div>
             <!-- <div>
@@ -102,7 +102,7 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
                 </div>-->
                 <div>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"/><label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved"/><label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
                 </div>
                 <!-- <div>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"/><label>{{vm.vari[0].PART_MODIFICATION_POP_UP}}</label>
@@ -112,7 +112,7 @@
                 <hr class="sqm-hr ">
                 <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
             </div>
-            <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.screenIsViewOnly"></attachmentbar>
+            <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved"></attachmentbar>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
                 <input type="text" class="form-control" ng-model="vm.operationRecord.planApprovalStatus" readonly >
@@ -149,19 +149,19 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.appliesToIp" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].IP_MODULE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToIp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].IP_MODULE}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.appliesToRouting" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].SN_MODULE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToRouting" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].SN_MODULE}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.appliesToSpc" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].SPC_MODULE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToSpc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].SPC_MODULE}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.appliesToNc" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToNc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.useAsDevhistRec" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.useAsDevhistRec" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
                 </div>
             </div>
             <div>   
@@ -171,10 +171,10 @@
                 </div>
                 <div>
                     <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    <input type="number" class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/>
+                    <input type="number" class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()"/>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>
                 </div>
             </div>
             <div>
@@ -186,11 +186,11 @@
                     <div class="col-sm-12">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                            <label><input type="checkbox" ng-model="vm.operationRecord.reqToolUsage" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            <label><input type="checkbox" ng-model="vm.operationRecord.reqToolUsage" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input type="number" ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                            <input type="number" ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isPlanApproved || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                         </div>
                     </div>
                 </div>

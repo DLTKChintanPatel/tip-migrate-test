@@ -1,4 +1,4 @@
-// LINT_TAG 60DE121B60BB523A55D4D407CE2CDB81E01DD9339E51044E91F95A1A8E2D3983
+// LINT_TAG 63D52D763E9D309367EAC6E455A7829E0D67F6C79460286252709C4349A28F66
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -80,6 +80,9 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
         this.screenIsViewOnly = false;
+
+        this.updateIsApprovalStatus();
+
         if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType ) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
@@ -211,6 +214,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         };
         this.screenIsViewOnly = false;
         this.isNew = true;
+        this.updateIsApprovalStatus();
         this.initializeDmTemplate();
     }
 
@@ -494,6 +498,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.screenIsViewOnly = true;
         }
         this.initializeDmTemplate();
+        this.updateIsApprovalStatus();
     }
 
     saveData () {
@@ -540,6 +545,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.domain.deleteDisable = false;
                             this.domain.createNewDisable = false;
                             this.isNew = false;
+                            this.updateIsApprovalStatus();
                             let formParams = {
                                 "operationRecord": this.operationRecord
                             };
@@ -664,11 +670,19 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     disableCommonOperation() {
-        let disableCO = this.domain.isScreenReadOnly || this.operationRecord.planNumber;
+        let disableCO = this.domain.isScreenReadOnly || this.operationRecord.planNumber || this.isPlanApproved;
         if (this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode')) {
             return this.isNew || disableCO;
         } else {
             return disableCO;
+        }
+    }
+
+    updateIsApprovalStatus() {
+        if (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED") {
+            this.isPlanApproved = true;
+        } else {
+            this.isPlanApproved = false;
         }
     }
 }
