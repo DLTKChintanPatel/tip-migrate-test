@@ -1,4 +1,4 @@
-// LINT_TAG 3FB979B68DCD56D5F9F0AD896219807473B63D29207D080B99AFF1F151277A37
+// LINT_TAG C224E269B07E708540CC3A0CF04AD0B9976221C974F460071CD547C752E902E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,27 +16,29 @@ import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecu
 import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
 import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
 import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
+import loggedInUsers from './acAdministration/acGeneral/loggedInUsers/loggedInUsers';
 import 'angular-ui-sortable';
 
 let accessControl = angular.module('app.accessControl', [
-        'ui.router',
-        'ui.bootstrap',
-        loginId.name,
-        menuItemAccess.name,
-        businessUnitSetup.name,
-        acSecurityGroup.name,
-        globalProductParameters.name,
-        transactionLog.name,
-        cloneData.name
+    'ui.router',
+    'ui.bootstrap',
+    loginId.name,
+    menuItemAccess.name,
+    businessUnitSetup.name,
+    acSecurityGroup.name,
+    globalProductParameters.name,
+    transactionLog.name,
+    cloneData.name,
+    loggedInUsers.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.accesscontrol', {
-                abstract: true,
-                url: '/accesscontrol',
-                template: '<accesscontrol></accesscontrol>'
+                "abstract": true,
+                "url":      '/accesscontrol',
+                "template": '<accesscontrol></accesscontrol>'
             });
     })
     .directive('accesscontrol', accessControlComponent)

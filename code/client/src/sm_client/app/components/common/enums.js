@@ -1,4 +1,4 @@
-// LINT_TAG DD8608B6698F979698CF001C2E4545535D6564B8416A8BCB27782A9D1DD936FF
+// LINT_TAG 297F922737EE0FA13562245CFCDA1343C2CDDBB762A6D996FD0460CF5D7B4AE9
 'use strict';
 
 class Enums {
@@ -130,6 +130,10 @@ class Enums {
         this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
         this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
         this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
+        this.SFE_TIME_LAPSE_INFO_GRID_CONTAINER = 'sfetimelapseinfogridcontainer';
+        this.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME = 'sfetimelapseinfogridgenericname'
+        this.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER = 'sfetimelapsecompeltiongridcontainer';
+        this.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER = 'sfetimelapsecommencementgridcontainer';
 
         // GT grids
         this.GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer';
@@ -1162,6 +1166,20 @@ class Enums {
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
+
+        // Popup 75 
+        this.POP_UP_75_SERIAL_NUM_CONTAINER = "popUp75SerialNumContainer";
+        this.POP_UP_75_PN_CONTAINER = "popUp75PnContainer";
+
+        this.POP_UP_75_PN_GENERIC_NAME = "popUp75PnGenericName";
+
+        // Logged In Users
+        this.LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer';
+        this.LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName';
+
+        // Select BOM part revision container
+        this.SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer';
+
         //Data Segment Time Lapse Event
         this.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER = "timeLapseEventListGridContainer";
         this.TIME_LAPSE_EVENT_LIST_GENERIC_NAME = "timeLapseEventListGenericName";

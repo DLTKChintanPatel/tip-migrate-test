@@ -1,4 +1,4 @@
-// LINT_TAG 6F32B9C99BCEF46D6B64CDC3CE18784329A5B847E592BFB68B250D12E1A384CF
+// LINT_TAG 25B48B5A07E391ABBE9CB8DC25C716E4075CA9EF4C330480C218930920E58B93
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -370,39 +370,84 @@ class TraceableResultController extends RIResultController {
         ];
     }
 
-    singleOpAllowed () {
+    nonOpenAllowed () {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
-        return dataGrid ? dataGrid.getSelectedRowsData().length == 1 : true;
+        for (let row of dataGrid.getSelectedRowsData()) {
+            if (row.action != 'O') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    openAllowed () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        for (let row of dataGrid.getSelectedRowsData()) {
+            if (!row.action || (row.action == 'O') || (row.action == 'N' && row.riNcsn)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     openTraceable() {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows.length == 1) {
-            let qty = selectedRows[0].qtySn;
-            this.decrementQtyBasedOnAction(selectedRows[0].action, qty);
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.qtySn;
+                this.decrementQtyBasedOnAction(selectedRow.action, qty);
+                // this.Timeout(() => {
+                //     selectedRow.action = 'O';
+                //     dataGrid.selectRows(selectedRow, false);
+                // }, 0);
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
+            }
             this.Timeout(() => {
-                selectedRows[0].action = 'O';
-                dataGrid.selectRows(selectedRows[0], false);
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = 'O';
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.Timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
             }, 0);
-            this.domain.modifiedRiIdentRec.riRecord.qtyOpen += qty;
             this.domain.setFlagChange(true);
-            dataGrid.repaint();
+            // dataGrid.repaint();
         }
     }
 
     actionOnTraceable(action, varName) {
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows.length == 1) {
-            let qty = selectedRows[0].qtySn;
+        if (selectedRows.length > 0) {
+            for (let selectedRow of selectedRows) {
+                let qty = selectedRow.qtySn;
+                // this.Timeout(() => {
+                //     selectedRow.action = action;
+                //     dataGrid.selectRows(selectedRow, false);
+                // }, 0);
+                this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
+                this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
+            }
             this.Timeout(() => {
-                selectedRows[0].action = action;
-                dataGrid.selectRows(selectedRows[0], false);
+                for (let selectedRow of selectedRows) {
+                    selectedRow.action = action;
+                }
+                if (selectedRows.length > 1) {
+                    dataGrid.selectRows(selectedRows, false);
+                } else {
+                    this.Timeout(() => {
+                        dataGrid.selectRows(selectedRows[0], false);
+                    }, 0);
+                    dataGrid.repaint();
+                }
             }, 0);
-            this.domain.modifiedRiIdentRec.riRecord[varName] += qty;
-            this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= qty;
-            dataGrid.repaint();
+            // dataGrid.repaint();
             this.domain.setFlagChange(true);
         }
     }
@@ -787,11 +832,10 @@ class TraceableResultController extends RIResultController {
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
-        let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
-        Promise.all( [ promise1 ] ).then( data => {
+        this.getUserPreference().then( () => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -824,6 +868,9 @@ class TraceableResultController extends RIResultController {
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                 } else {
                     this.warningMessage = data.message;
@@ -1035,7 +1082,7 @@ class TraceableResultController extends RIResultController {
                     }
                 }
             }
-            this.skipSerialNUmberValidation = false;
+            this.tccData.skipSerialPartValidation = false;
             this.serialNumberValidationFailed = false;
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
@@ -1057,13 +1104,15 @@ class TraceableResultController extends RIResultController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 

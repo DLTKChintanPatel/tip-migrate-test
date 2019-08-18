@@ -72,7 +72,7 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
             (fromModuleScreen == "PLANNING_APPROVAL_TYPE") ||
-            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR")) {
+            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD")) {
             angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
@@ -119,6 +119,9 @@ class ReassigneeFindFormController {
                     });
                 }
             }
+            setTimeout(() => {
+                $('#assgineeGridClickOK').focus();
+            }, 500);
         });
     }
 
@@ -151,6 +154,9 @@ class ReassigneeFindFormController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
+            setTimeout(() => {
+                $('#assgineeGridClickOK').focus();
+            }, 500);
         };
         gridConfig.stateStoring = {
             "enabled":       true,
@@ -322,7 +328,11 @@ class ReassigneeFindFormController {
         }
 
         angular.element('#reassignModel').modal('hide');
-        this.reassign();
+        if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
+            this.getAppIds();
+        } else {
+            this.reassign();
+        }
     }
 
     getModuleForScreenName(moduleScreenName) {
@@ -597,6 +607,8 @@ class ReassigneeFindFormController {
                 } else if (fromModuleScreen == "DM_DEPT_TO_APPROVAL") {
                     parentScope.approverFindFormGridClickOK(multiResults);
                     angular.element('#findAssigneeModel').modal('hide');
+                } else if (fromModuleScreen == "NC_TYPE_FIELD") {
+                    parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
@@ -618,9 +630,6 @@ class ReassigneeFindFormController {
             case "CH":
             case "CH_APPROVALS":
                 parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
-                break;
-            case "NC_TYPE_FIELD":
-                parentScope.reassignNcTypeId(this.newWhoResp, this.reassignComntText);
                 break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp, this.reassignComntText);

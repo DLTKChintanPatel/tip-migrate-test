@@ -1,17 +1,27 @@
-// LINT_TAG 9AC109C8C913A31862CD510913D50C4FEC596E31AD260AD00831E0F4708D6DDA
+// LINT_TAG A45FCA91ACAE47FE4B5E8FF6ECBA526B0BC8FF92B5967F0ED616C0F5649E4959
 'use strict';
 import $log from 'hlog';
 
 import BusinessUnitIntegrationController from '../businessUnitIntegration.controller';
 
 class BusinessUnitEmailIntegrationController extends BusinessUnitIntegrationController {
-    constructor(dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
-        super(dataService, businessUnitSetupDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(name, dataService, businessUnitEmailIntegrationDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout) {
+        super(name, dataService, businessUnitEmailIntegrationDomain, businessUnitEmailIntegrationService, $state, $stateParams, $q, $scope, $timeout);
         super.activate();
         this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
-        this.domain = businessUnitSetupDomain;
+        this.domain = businessUnitEmailIntegrationDomain;
         this.businessUnitEmailIntegrationService = businessUnitEmailIntegrationService;
+    }
+
+    booleanToTF(val) {
+        return val == "true" ? "T" : "F";
+    }
+
+    TFtoBoolean(val) {
+        return val == "T" ? "true" : "false";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 86EEEA2CBC24750A33790CD1884E025DB4892DA71EDE68751CEE9E0B41A3039
+// LINT_TAG 3FB5F47227F1239B5E4C5FBB7631BCF56F32AC1285F9F6E6A82DF0B0E2AE03B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -33,6 +33,8 @@ class TraceableBOMController extends ComponentController {
         this.traceableBOMLowerHistoryGenericName = this.enums.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        this.domain.copyUlsn = false;
 
         // this.domain.isScreenReadOnly = false;
         this.domain.isUpperListState = $state.is('app.traceablebom.traceablebomupperlist');

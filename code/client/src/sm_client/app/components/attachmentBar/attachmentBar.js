@@ -1,4 +1,4 @@
-// LINT_TAG 4B51F8AB18C43850A3B063A69CAA2B93C105EE712DB9EA9EBF8CA93D1ED035C9
+// LINT_TAG 3A765230A9C7A7EB674E1515628A136B9D7E39EC5F5164ADE746F72FE29A92D0
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -113,7 +113,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             "templateUrl": 'modalMessage.html',
             "controller":  modalController,
             "size":        modalSettings.size || 'sm',
-            "backdrop":    'static'
+            "backdrop":    'static',
+            "windowClass": 'zindex-for-attachment-warning-modal'
         });
     };
 
@@ -615,7 +616,19 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                     });
                 }
             };
-            if (aFile.dmStatus == 'OBS') {
+            if (aFile.dmStatus == 'VD') {
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
+                modalSettings.modalMessage = thisScope.vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID;
+                modalSettings.canShowCancel = true;
+                modalSettings.modalOkText = thisScope.vari[0].YES;
+                modalSettings.modalCancelText = thisScope.vari[0].NO;
+                showModal(modalSettings).result.then(function () {
+                    doDownloadFile();
+                }, () => {
+                    return;
+                });
+            } else if (aFile.dmStatus == 'OBS') {
                 let modalSettings = getDefaultModalSettings();
                 modalSettings.modalHeader = thisScope.vari[0].DOWNLOADING_DM_DOCUMENT;
                 modalSettings.modalMessage = thisScope.vari[0].THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE;

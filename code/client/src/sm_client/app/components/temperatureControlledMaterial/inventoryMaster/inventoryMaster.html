@@ -171,7 +171,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
                                     <div id="inventoryMasterMemo" ng-model="vm.requalificationCommentText" contenteditable="true"
                                          class="form-control input-md"
-                                         style="overflow:auto;resize:both;height:300px;"></div>
+                                         style="overflow:auto;height:300px;"></div>
                                     <attachmentbar class="dropup" settings="vm.requalificationAttachSettings"
                                                    save-parent="vm.saveRequalificationAttachments(attachmentGrp)"></attachmentbar>
                                 </div>
@@ -234,7 +234,7 @@
                                         contenteditable="(vm.domain.isScreenReadOnly || vm.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T')? 'false' : 'true' "
                                             ng-model="vm.domain.changeStatusComment"
                                             class="form-control input-md"
-                                            style="overflow:auto;resize:both;height:300px;"></div>
+                                            style="overflow:auto;height:300px;"></div>
                                         <attachmentbar class="dropup" settings="vm.changeStatusAttachmentSettings"
                                                        save-parent="vm.saveChangeStatusAttachment(attachmentGrp)"></attachmentbar>
                                     </div>

@@ -2,10 +2,10 @@
     <div class="row">
         <div class="col-sm-9 col-sm-9"></div>
         <div class="col-md-2 col-sm-2" style="float: right;">
-            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}">
+            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelSaving()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
                 {{vm.vari[0].CANCEL}}
             </button>
-            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}">
+            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="vm.saveScheduleData()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
                 {{vm.vari[0].SAVE}}
             </button>
         </div>
@@ -19,7 +19,7 @@
                         ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.agentServer">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.agentInfoListEscalation.agentServer">
                         <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -31,7 +31,7 @@
                 </div>
                 <div class="col-md-3 has-feedback">
                     <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
-                        ng-model="vm.adminLoginId" autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
+                        ng-model="vm.TEscalationOptions.AdminLoginId" autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
                         ng-click="vm.lookupAssignedTo()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
                         class="form-control-feedback">
@@ -45,7 +45,7 @@
                         ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.scheduleType">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEscalationOptions.ScheduleType" ng-change="vm.valueChanged()">
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -53,7 +53,7 @@
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
                 </div>
-                <div ng-if="vm.scheduleType == 'Weekly'">
+                <div ng-if="vm.TEscalationOptions.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
                         <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDay"
                             ng-change="vm.valueChanged()">
@@ -61,7 +61,7 @@
                         </select>
                     </div>
                 </div>
-                <div ng-if="vm.scheduleType == 'Monthly'">
+                <div ng-if="vm.TEscalationOptions.ScheduleType == 'Monthly'">
                     <div class="col-md-2" style="padding-left: 0;">
                         <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.ScheduleDate"
                             ng-change="vm.valueChanged()">
@@ -69,7 +69,7 @@
                         </select>
                     </div>
                 </div>
-                <div ng-if="vm.scheduleType == 'Minutes' || vm.scheduleType == 'Hours'">
+                <div ng-if="vm.TEscalationOptions.ScheduleType == 'Minutes' || vm.TEscalationOptions.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
                         <input ng-disabled="vm.screenIsViewOnly" type="number" class="form-control"
                             ng-change="vm.valueChanged()"
@@ -77,7 +77,7 @@
                             ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);">
                     </div>
                 </div>
-                <div ng-if="vm.scheduleType == 'Daily' || vm.scheduleType == 'Weekly' || vm.scheduleType == 'Monthly'">
+                <div ng-if="vm.TEscalationOptions.ScheduleType == 'Daily' || vm.TEscalationOptions.ScheduleType == 'Weekly' || vm.TEscalationOptions.ScheduleType == 'Monthly'">
                     <div class="col-md-3" style="padding-left: 0;">
                         <input ng-disabled="vm.screenIsViewOnly" type="time" class="form-control"
                             ng-model="vm.ScheduleTime" style="color: rgb(153, 153, 153);" ng-change="vm.valueChanged()"
@@ -89,7 +89,7 @@
                 <div class="col-md-2"></div>
                 <div class="col-md-7 col-sm-7">
                     <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
-                        ng-model="vm.provideCCcopyToCurEsc" ng-true-value="'T'" ng-false-value="'F'">
+                        ng-model="vm.TEscalationOptions.SendCC" ng-true-value="'T'" ng-false-value="'F'">
                     <label>{{vm.vari[0].PROVIDE_CC_COPY_BELONG_TO_CURRENT_ESCALATION}}</label>
                 </div>
             </div>
@@ -101,7 +101,7 @@
                         ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.agentStatus" />
+                    <input class="form-control" ng-disabled="true" ng-model="vm.agentInfoListEscalation.agentStatus" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -110,7 +110,7 @@
                         ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.lastRunTime" />
+                    <input class="form-control" ng-disabled="true" ng-model="vm.agentInfoListEscalation.lastRunTime" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -119,7 +119,7 @@
                         ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.nextStartTime" />
+                    <input class="form-control" ng-disabled="true" ng-model="vm.agentInfoListEscalation.nextStartTime" />
                 </div>
             </div>
         </div>

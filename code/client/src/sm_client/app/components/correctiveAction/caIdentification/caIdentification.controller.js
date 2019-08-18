@@ -1,4 +1,4 @@
-// LINT_TAG 8B376C8BDE2034B848482D03CD33D5D9D5E5B8C9A4B0A4C4631F5BD49D6F7B4E
+// LINT_TAG 200EFE5E9105258A3C54C2785F483B3C63548A9CD9542A679ACB4EFF090AF723
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -22,6 +22,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
+import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
@@ -1568,6 +1569,8 @@ class CaIdentificationController extends CorrectiveActionController {
                             } else {
                                 if (this.state.previousState.name == "app.auditprocess.auditresult" || this.domain.isCAFromAM) {
                                     this.domain.isCAFromAM = false;
+                                    this.domain.setIsCaCreating(false);
+                                    this.domain.setIsCaUpdating(false);
                                     this.$state.go('app.auditprocess.auditresult', this.stateParams);
                                 } else {
                                     this.domain.setIsCaCreating(false);
@@ -1922,11 +1925,16 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
+                    if (!this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
+                        this.setScreenViewOnly();
+                    }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked));
                     let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
                                                 (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T');
+                    this.canEditWithoutReverse = canEditWithoutReverse;
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
+                    this.setIsStatusViewOnly(!this.canEditThisStatus);
                     if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA))) {
                         this.setScreenViewOnly();
                     }
@@ -1951,7 +1959,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             uiElement.isReadOnly = true;
         } else {
-            uiElement.isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+            uiElement.isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         uiElement.validationType = validateValue;
         uiElement.isLocked = readOnlyValue == 'T' ? true : false;
@@ -1995,24 +2003,25 @@ class CaIdentificationController extends CorrectiveActionController {
 
     enableDisableFields() {
         if (this.caType) {
+            let caRevsStat = this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/);
             this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
-            this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F");
+            this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", this.caType.editProjContWoReverse);
             this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");
             this.setElementState("caDrawNum", "F", this.caType.drawingNumValidate, "F");
             this.setElementState("caDrawRev", "F", this.caType.drawingRevValidate, "F");
             this.setElementState("caEndItemSn", "F", this.caType.enditemSnValidate, "F");
-            this.setElementState("caFactoryCode", "F", this.caType.factryCdValidate, "F");
-            this.setElementState("caLocation", this.caType.lockLocationFld, this.caType.locationValidate, "F");
+            this.setElementState("caFactoryCode", "F", this.caType.factryCdValidate, "F", this.caType.editFactoryWoReverse);
+            this.setElementState("caLocation", this.caType.lockLocationFld, this.caType.locationValidate, "F", this.caType.editLocationCodeWoReverse);
             this.setElementState("caPartCriticality", "F", this.caType.partCriticalityValidate, "F");
-            this.setElementState("caPn", this.caType.lockPnFld, this.caType.pnValidate, "F");
-            this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F");
-            this.setElementState("caSummary", "F", "O", this.caType.forceCaSummary);
-            this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F");
+            this.setElementState("caPn", this.caType.lockPnFld, this.caType.pnValidate, "F", this.caType.editPartWoReverse);
+            this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", this.caType.editCaPriorityWoReverse);
+            this.setElementState("caSummary", "F", "O", this.caType.forceCaSummary, this.caType.editSummaryWoReverse);
+            this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", this.caType.editAssocPartsWoReverse);
             this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
-            this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F");
+            this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
             this.setElementState("customerNumber", this.caType.lockCustomerNumber, this.caType.customerNumberValidate, "F");
-            this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified);
-            this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F");
+            this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, this.caType.editDateSubCustWoReverse);
+            this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F", this.caType.editFracasWoReverse);
             this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
             this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
             this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
@@ -2020,15 +2029,15 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("productGroup", "F", this.caType.productGroupValidate, "F");
             this.setElementState("productSubgroup", "F", this.caType.productSubGroupValidate, "F");
             this.setElementState("caProgramcode", this.caType.lockProgramFld, this.caType.programValidate, "F");
-            this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F");
+            this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", this.caType.editProjContWoReverse);
             this.setElementState("salesOrderLineNumber", "F", this.caType.salesOrdLineNumValidate, "F");
             this.setElementState("salesOrderNumber", "F", this.caType.salesOrdNumValidate, "F");
-            this.setElementState("workCenter", this.caType.lockWorkCntrFld, this.caType.wcValidate, "F");
-            this.setElementState("workOrder", "F", this.caType.woValidate, "F");
+            this.setElementState("workCenter", this.caType.lockWorkCntrFld, this.caType.wcValidate, "F", this.caType.editWorkCenterWoReverse);
+            this.setElementState("workOrder", "F", this.caType.woValidate, "F", this.caType.editWorkOrderWoReverse);
             this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
-            this.setElementState("dateResponseReceived", "F", "F", "F");
-            this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F");
-            this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F");
+            this.setElementState("dateResponseReceived", "F", "F", "F", this.caType.editDateRespRecWoReverse);
+            this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit != 'T', "F", "F", this.caType.editDateRespDueWoReverse);
+            this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit != 'T', "F", "F", this.caType.editDateExtendedWoReverse);
             this.setElementState("dateIdentified", "F", "F", "F");
             let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? caType.costValidate : "D";
             this.setElementState("partStdCost", "T", canViewCost, "F");
@@ -2049,9 +2058,18 @@ class CaIdentificationController extends CorrectiveActionController {
             //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
             //  Otherwise if <businessUnit>.activateSupplierBySiteCode == 'F' then
             //  siteCode validate is "O" (because it's not D)
-            this.setElementState("caSupplier", this.caType.lockSupplierFld, this.caType.snValidate, "F");
+            this.setElementState("caSupplier", this.caType.lockSupplierFld, this.caType.snValidate, "F", this.caType.editSupplierWoReverse);
             let siteValidate = (this.caType.siteCodeValidate == 'D' || this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') ? this.caType.siteCodeValidate : this.caType.snValidate;
-            this.setElementState("siteCode", this.caType.lockSiteCode, siteValidate, "F");
+            this.setElementState("siteCode", this.caType.lockSiteCode, siteValidate, "F", this.caType.editSupplierWoReverse);
+
+            if (!caRevsStat) {
+                this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", "F");
+                this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", "F");
+                this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", "F");
+                this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", "F");
+                this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, "F");
+                this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
+            }
         }
     }
 
@@ -2605,7 +2623,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     extendedCommentsOkClick() {
         angular.element('#addCommentsCaIdent').modal('hide');
-        this.dateExtendedComments = this.vari[0].DATE_EXTENDED_CHANGED + this.caRecord.caExtension.toString() + '\r\n' + this.dateExtendedComments;
+        this.dateExtendedComments = this.vari[0].DATE_EXTENDED_CHANGED + this.dateToFrmtDate( this.caRecord.caExtension ) + '\r\n' + this.dateExtendedComments;
     }
 
     drilldownSupervisor() {
@@ -2828,7 +2846,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified && this.caRecord && this.caRecord.caStatus == 'NEW' && !this.isStatusViewOnly;
+            return !this.caLinkedDocumentModified && this.caRecord && (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) && !this.isStatusViewOnly;
         }
     }
 
@@ -2921,6 +2939,9 @@ class CaIdentificationController extends CorrectiveActionController {
     saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             let modLinkSn = this.parseSerialNumber(this.caLinkedDocumentModifiedRow.modLinkNum);
+            if (this.caLinkedDocumentModifiedRow.modLinkFrom === "AM") {
+                modLinkSn = this.caLinkedDocumentModifiedRow.modLinkNum;
+            }
             if (modLinkSn !== null) {
                 let params = {
                     "linkedDocument": {
@@ -2955,7 +2976,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     cancelCaLinkedDocumentChanges () {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0) {
+            if (this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk === 0 || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == undefined || this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk == null) {
                 this.caLinkedDocumentGridData.splice(this.caLinkedDocumentGridData.length - 1, 1);
             } else if (this.caLinkedDocumentSavedRow) {
                 for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
@@ -3041,6 +3062,11 @@ class CaIdentificationController extends CorrectiveActionController {
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openComplaintFindForm(this, false);
                 }, 0);
+            } else if (row.modLinkFrom == 'AM') {
+                this.findFormLoaded.audit = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    openAuditFindForm(this, false);
+                }, 0);
             }
         }
     }
@@ -3081,6 +3107,12 @@ class CaIdentificationController extends CorrectiveActionController {
     complaintFindFormGridClickOK(row) {
         if (row) {
             this.updateModLinkNumForFindForm(row.chnumber);
+        }
+    }
+
+    auditFindFormGridClickOK(rows) {
+        if (rows && rows.length > 0) {
+            this.updateModLinkNumForFindForm(rows[0].amsn);
         }
     }
 

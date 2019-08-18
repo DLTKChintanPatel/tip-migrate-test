@@ -1,4 +1,4 @@
-// LINT_TAG 366EC252DDCA0B330D3E175C9218B06150E5D139F3CD08A3F88176DDBBC12792
+// LINT_TAG BA41467D5D2A1DB74288D489E0032AABD5E8336B0CDDF62C97D727D1BD0C18FA
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { hideFirstPane } from '../../splitter/splitter';
-
+import moment from 'moment';
 class SfeListController extends ShopFloorExecutionController {
     constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, $compile, $interval) {
         super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService);
@@ -139,6 +139,18 @@ class SfeListController extends ShopFloorExecutionController {
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
             $log.info("CONDITIONFORMAT_READY: ", event, val);
             setupConditionFormat(self, "SN");
+        });
+
+        this.getCurrentDate();
+    }
+
+    getCurrentDate() {
+        this.dataService.getCurrentDBTime().then(data => {
+            if (data.message) {
+                this.currentDate = new Date();
+            } else {
+                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+            }
         });
     }
 
@@ -769,6 +781,34 @@ class SfeListController extends ShopFloorExecutionController {
                                 break;
                             default:
                                 break;
+                        }
+                    }
+                }
+                return false;
+            case "timeLapseWarning":
+                if (data.customDataSegments && data.customDataSegments.timeLapseWarning) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseWarning.elementValue) {
+                            let updatedDate = moment(this.currentDate);
+                            let expirationDate = moment(this.dateToFrmtDate(data.customDataSegments.timeLapseWarning.elementValue));
+                            if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case "timeLapseExpirationDate":
+                if (data.customDataSegments && data.customDataSegments.timeLapseExpirationDate) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseExpirationDate.elementValue) {
+                            let updatedDate = moment(this.currentDate);
+                            let expirationDate = moment(this.dateToFrmtDate(data.customDataSegments.timeLapseExpirationDate.elementValue));
+                            if (updatedDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                                return true;
+                            }
                         }
                     }
                 }

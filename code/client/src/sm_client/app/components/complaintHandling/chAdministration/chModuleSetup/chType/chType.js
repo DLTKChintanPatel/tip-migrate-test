@@ -1,4 +1,4 @@
-// LINT_TAG 9A97AE77A905CDF9C886667B0446D6E458CDD103F9B8B02C3641FC4BA87C3C6A
+// LINT_TAG 13C55F225251F844B1231498DCC177EDD4F164F56F716C275FBC63D5DF16C8EF
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -33,6 +33,7 @@ import chTypeRelProgramCode from './chTypeRelations/chTypeRelProgramCode/chTypeR
 import chTypeRelApprovalGroup from './chTypeRelations/chTypeRelApprovalGroup/chTypeRelApprovalGroup';
 import chTypeUiConfig from './chTypeUiConfig/chTypeUiConfig';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
+import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
 
 let chType = angular.module('app.chType', [
     'ui.router',
@@ -58,7 +59,8 @@ let chType = angular.module('app.chType', [
     chTypeRelProgramCode.name,
     chTypeRelApprovalGroup.name,
     chTypeUiConfig.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    notificationTemplateFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

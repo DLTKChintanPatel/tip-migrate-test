@@ -1,4 +1,4 @@
-// LINT_TAG 1A031794787EAFBCD65D5C56E885A9B361D89A89DF01ACA0B4B4DEFCD14F2A23
+// LINT_TAG 1D6531E09A97CC71BDFF51773405CE732CC97609861F32A2BDB2C81D5C12F61A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1293,6 +1293,9 @@ class IpInspectController extends ComponentController {
                     this.domain.inspectDetails.ipRec.dueDate = this.frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
                     angular.copy( this.domain.inspectDetails, this.domain.origDetails );
                     this.domain.setFlagChange( false );
+                    setTimeout(() => {
+                        this.scope.$apply();
+                    });
                 }
             } );
         }
@@ -2242,6 +2245,12 @@ class IpInspectController extends ComponentController {
     }
 
     openInpspectionProcessCodeModal () {
+        if ('T' != this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm) {
+            this.setIpInspectMessage ( this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED );
+            angular.element( "#ipInspectWarn" ).modal( "show" );
+            return;
+        }
+
         angular.element( '#inspectionProcessCodeModal' ).modal( 'show' );
         this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig();
         if ( this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0 ) {

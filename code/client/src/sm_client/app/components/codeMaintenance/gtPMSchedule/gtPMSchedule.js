@@ -13,6 +13,7 @@ import workCenterFindForm  from '../../common/workCenterFindForm/workCenterFindF
 import procedureCodeFindForm  from '../../common/procedureCodeFindForm/procedureCodeFindForm';
 import assetStatusFindForm  from '../../common/assetStatusFindForm/assetStatusFindForm';
 import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
+import stockRoomLocFindForm  from '../../common/stockRoomLocFindForm/stockRoomLocFindForm';
 
 let gtPMSchedule = angular.module( 'app.gtpmschedule', [
     'ui.router',
@@ -23,6 +24,7 @@ let gtPMSchedule = angular.module( 'app.gtpmschedule', [
     procedureCodeFindForm.name,
     assetStatusFindForm.name,
     assetNumberFindForm.name,
+    stockRoomLocFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

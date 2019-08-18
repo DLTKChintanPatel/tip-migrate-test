@@ -1,16 +1,16 @@
-// LINT_TAG 1A62EDD52EF8BBE6703C0CEBDD96A2236F4BE562361B83BBB8A9AF9665D0B787
+// LINT_TAG 4CD4F38A9CE3E918AFEAD8B2B80981CA28429065790C7D8D05AE04BBF4B949AF
 'use strict';
 import template from './businessUnitIntegration.html!text';
-import controller from './businessUnitIntegration.controller';
+import controller from './businessUnitIntegrationState.controller';
 
 let businessUnitIntegrationComponent = function () {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 

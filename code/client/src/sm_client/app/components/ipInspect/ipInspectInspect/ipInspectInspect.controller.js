@@ -1,4 +1,4 @@
-// LINT_TAG B78A317637BF56230D2CD0E41F1DE668C6609149EC653B4112915DCCB0B7FB28
+// LINT_TAG E907499E68D1B89B06391499850088FFC0ADC653120668532C3071A93395E12A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -676,8 +676,8 @@ class IpInspectInspectController extends IpInspectController {
     //on rowChange with same criteria
     validateSingleRow (rows) {
         let plist = [];
-        let p = this.measurementsValidation( this, rows );
-        plist.push(p);
+        // let p = this.measurementsValidation( this, rows );
+        // plist.push(p);
         // p = this.duplicateSnCheckValidation( this );
         // plist.push(p);
         return Promise.all(plist);
@@ -690,10 +690,10 @@ class IpInspectInspectController extends IpInspectController {
         plist.push(p);
         p = this.requireTextValidation( this, rows );
         plist.push(p);
-        p = this.requirePassFailValidation( this, rows );
-        plist.push(p);
-        p = this.measurementsValidation( this, rows );
-        plist.push(p);
+        // p = this.requirePassFailValidation( this, rows );
+        // plist.push(p);
+        // p = this.measurementsValidation( this, rows );
+        // plist.push(p);
         p = this.duplicateSnCheckValidation( this );
         plist.push(p);
         return Promise.all(plist);
@@ -1808,6 +1808,24 @@ class IpInspectInspectController extends IpInspectController {
         }
     }
 
+    isSerialPiecePairMember(array, pair) {
+        for (let i = 0; i < array.length; i++) {
+            if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    removeSerialPiecePairFromArray(array, pair) {
+        for (let i = 0; i < array.length; i++) {
+            if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
+                array.splice(i, 1);
+                break;
+            }
+        }
+    }
+
     calculatePassFailQty(data) {
         //Variable Actual
         if (data.measurementType == "V") {
@@ -1837,24 +1855,32 @@ class IpInspectInspectController extends IpInspectController {
                     data.passQty = multiComplete;
                     data.failQty = multiFailed;
                 } else { //multiple rows per piece
-                    let totalDone = 0;
+                    let passes = [];
+                    let failures = [];
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[j].serialNumber == data.serialNumber && dupRows[j].piece == data.piece && dupRows[j].measure != null) {
-                            totalDone++;
+                        let pair = {
+                            "serialNumber": dupRows[j].serialNumber,
+                            "piece":        dupRows[j].piece
+                        };
+                        if (dupRows[j].measure != null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
+                            dupRows[j].isMeasurementFailed = false;
+                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                                passes.push(pair);
+                            }
+                        } else if (dupRows[j].measure != null) {
+                            dupRows[j].isMeasurementFailed = true;
+                            if (this.isSerialPiecePairMember(passes, pair)) {
+                                this.removeSerialPiecePairFromArray(passes, pair);
+                            }
+                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                                failures.push(pair);
+                            }
+                        } else {
+                            dupRows[j].isMeasurementFailed = false;
                         }
                     }
-                    if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
-                        data.isMeasurementFailed = false;
-                    } else if (data.measure != null) {
-                        data.isMeasurementFailed = true;
-                    }
-                    if (totalDone < 2) {
-                        if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
-                            data.passQty++;
-                        } else if (data.measure != null) {
-                            data.failQty++;
-                        }
-                    }
+                    data.passQty = passes.length;
+                    data.failQty = failures.length;
                 }
             } else { //one row per criteria
                 if (data.measure != null && this.isMeasurementPass(data.measure, data.specMin, data.specMax, data.target, data.toleranceType)) {
@@ -1892,19 +1918,32 @@ class IpInspectInspectController extends IpInspectController {
                     data.passQty = multiComplete;
                     data.failQty = multiFailed;
                 } else { //multiple rows per piece
-                    let totalDone = 0;
+                    let passes = [];
+                    let failures = [];
                     for (let j = 0; j < dupRows.length; j++) {
-                        if (dupRows[j].serialNumber == data.serialNumber && dupRows[j].piece == data.piece && dupRows[j].attribute != null) {
-                            totalDone++;
+                        let pair = {
+                            "serialNumber": dupRows[j].serialNumber,
+                            "piece":        dupRows[j].piece
+                        };
+                        if (dupRows[j].attribute == "PASS") {
+                            dupRows[j].isMeasurementFailed = false;
+                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                                passes.push(pair);
+                            }
+                        } else if (dupRows[j].attribute == "FAIL") {
+                            dupRows[j].isMeasurementFailed = true;
+                            if (this.isSerialPiecePairMember(passes, pair)) {
+                                this.removeSerialPiecePairFromArray(passes, pair);
+                            }
+                            if (!this.isSerialPiecePairMember(failures, pair)) {
+                                failures.push(pair);
+                            }
+                        } else {
+                            dupRows[j].isMeasurementFailed = false;
                         }
                     }
-                    if (totalDone < 2) {
-                        if (data.attribute == "PASS") {
-                            data.passQty++;
-                        } else if (data.attribute == "FAIL") {
-                            data.failQty++;
-                        }
-                    }
+                    data.passQty = passes.length;
+                    data.failQty = failures.length;
                 }
             } else { //one row per criteria
                 if (data.attribute == "PASS") {
@@ -1919,7 +1958,6 @@ class IpInspectInspectController extends IpInspectController {
                 }
             }
         }
-
         for (let c = 0; c < this.ipInspectInspectionGridData.length; c++) {
             if (this.ipInspectInspectionGridData[c].critCode == data.critCode) {
                 this.ipInspectInspectionGridData[c].passQty = data.passQty;
@@ -2419,9 +2457,14 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     disableCustomButton() {
-        let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
-        if (row && row.length > 0) {
-            return !(row[0].measurementType == 'V' && row[0].toleranceType == 'C');
+        let dataGrid = getGridInstance( this.ipInspectInspectionGridContainer );
+        if (dataGrid) {
+            let row = gridGetSelectedRowsDataAll( this.ipInspectInspectionGridContainer );
+            if (row && row.length > 0) {
+                return !(row[0].measurementType == 'V' && row[0].toleranceType == 'C');
+            } else {
+                return true;
+            }
         } else {
             return true;
         }
@@ -2498,64 +2541,80 @@ class IpInspectInspectController extends IpInspectController {
 
     goBackCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            if (rowIndex != 0) {
-                rowIndex = rowIndex - 1;
-                dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != 0) {
+                    rowIndex = rowIndex - 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
             }
         }
     }
 
     goForwardCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            if (rowIndex != (rows.length - 1)) {
-                rowIndex = rowIndex + 1;
-                dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != (rows.length - 1)) {
+                    rowIndex = rowIndex + 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
             }
         }
     }
 
     goFirstCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let rowIndex = 0;
-        dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let rowIndex = 0;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
     }
 
     goLastCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let rowIndex = rows.length - 1;
-        dataGrid.selectRowsByIndexes([ rowIndex ]);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let rowIndex = rows.length - 1;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
     }
 
     disableForwardCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            return (rowIndex == rows.length - 1);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == rows.length - 1);
+            }
+            return true;
+        } else {
+            return true;
         }
-        return true;
     }
 
     disableBackCustom() {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer );
-        let rows = dataGrid.getVisibleRows();
-        let keys = dataGrid.getSelectedRowKeys();
-        if (keys && keys.length > 0) {
-            let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
-            return (rowIndex == 0);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == 0);
+            }
+            return true;
+        } else {
+            return true;
         }
-        return true;
     }
 
     evaluateFormula() {

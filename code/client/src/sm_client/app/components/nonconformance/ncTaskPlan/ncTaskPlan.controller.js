@@ -290,10 +290,10 @@ class NcTaskPlanController extends NonconformanceController {
         };
         gridConfig.onRowUpdated = ( e ) =>{
             $log.info( 'onRowUpdated', e );
-            let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
-            dataGrid.saveEditData().then( () => {
-                this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
-            } );
+            // let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
+            // dataGrid.saveEditData().then( () => {
+            //     this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
+            // } );
             // this.isRowUpdated = true;
         };
         gridConfig.onRowUpdating = ( e ) =>{
@@ -1288,6 +1288,9 @@ class NcTaskPlanController extends NonconformanceController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                }
+                if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
+                    this.saveTaskPlans( true, false );
                 }
                 doLogout = false;
                 break;

@@ -333,7 +333,7 @@ class NcListController extends NonconformanceController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('ncList onContentReady', e);
-            superOnContentReady(e);
+            superOnContentReady(e, true);
 
             var dataGrid = getGridInstance(self.ncListGridContainer);
             if (self.domain.getNcList().length > 0 && self.firstLoad) {
@@ -502,10 +502,10 @@ class NcListController extends NonconformanceController {
                         self.$state.go('error', { "data": data.data.message });
                     } else {
                         self.ncListGridData = data.data.ncList ? data.data.ncList : [];
-                        for (var i = 0; i < self.ncListGridData.length; i++) {
-                            self.ncListGridData[i].ncDateCreated = new Date(self.ncListGridData[i].ncDateCreated);
-                        }
+
                         self.buildAdditionalGridColumns(self);
+                        self.updateDateGridColumnsToMapSource(self);
+
                         self.pivotGridConfig = updatePivotGridConfig(self.ncListGridData);
                         self.mapSource = new DevExpress.data.DataSource({
                             "store":    self.ncListGridData,
@@ -813,6 +813,27 @@ class NcListController extends NonconformanceController {
             }
         }
         return doLogout;
+    }
+
+    updateDateGridColumnsToMapSource(self) {
+        var datagrid = getGridInstance(this.ncListGridContainer);
+        var columnCount = datagrid.columnCount();
+        var dateFields = [];
+
+        for (var i = 0; i < columnCount; i++) {
+            var column = datagrid.columnOption(i);
+            if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
+                dateFields.push(column.dataField);
+            }
+        }
+
+        for (var j = 0; j < self.ncListGridData.length; j++) {
+            for (var k = 0; k < dateFields.length; k++) {
+                if (self.ncListGridData[j][dateFields[k]]) {
+                    self.ncListGridData[j][dateFields[k]] = new Date(self.ncListGridData[j][dateFields[k]]);
+                }
+            }
+        }
     }
 }
 

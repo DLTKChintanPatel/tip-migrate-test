@@ -184,7 +184,7 @@ class IpInspectListController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady( e );
+            superOnContentReady( e, true );
             var dataGrid = getGridInstance( this.gridContainer );
 
             let filter = dataGrid.getCombinedFilter();

@@ -1,4 +1,4 @@
-// LINT_TAG EBFD2AE9BB8CEB139348B14BFF84BE250B90253788714B75D341351ED2914711
+// LINT_TAG FE89E5FC92DF0197D3C441B35F298A7FA8BE06C5B2BF7AAE10C80ED22550B452
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -27,11 +27,12 @@ import CorrectiveActionFindForm from './../../common/correctiveActionFindForm/co
 import NonconformanceFindForm from './../../common/nonconformanceFindForm/nonconformanceFindForm';
 import ComplaintFindForm from './../../common/complaintFindForm/complaintFindForm';
 import AlternatePartFindForm from './../../common/alternatePartFindForm/alternatePartFindForm';
+import auditFindForm from './../../common/auditFindForm/auditFindForm';
 
 let caIdentification = angular.module('caIdentification', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'supplierfindform', 'partnumberfindform',
     'ponumberfindform', 'programfindform', 'projectfindform', 'factoryfindform', 'zoommemoform', 'locationfindform',
-    'infodrilldownform', 'datasegmentfindform', CorrectiveActionFindForm.name, NonconformanceFindForm.name,
+    'infodrilldownform', 'datasegmentfindform', CorrectiveActionFindForm.name, NonconformanceFindForm.name, auditFindForm.name,
     ComplaintFindForm.name, AlternatePartFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

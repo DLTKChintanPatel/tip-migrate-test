@@ -1,4 +1,4 @@
-// LINT_TAG A47F7D90690866921B2AAD136F238147CE68C4C6617CD2F9A607F98E8A9F0D83
+// LINT_TAG D00BBCBA09F984486E7D0C57AE3433FD26E4AAA48745464B427B26F6E3C807D1
 'use strict';
 import $log from 'hlog';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
@@ -95,6 +95,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncPwAdmin = this.domain.getPwadmin();
         this.traceByLotGridCanEdit = true;
         this.addNewReceiversFlag = false;
+        this.associatedWoListGridData = [];
         // this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
         if (this.$state.current.name.includes('nctypesetupuiconfig')) {
@@ -849,8 +850,8 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly() {
-        this.setIsStatusViewOnly(true);
+    setScreenViewOnly(canEditThisStatus) {
+        this.setIsStatusViewOnly(true, canEditThisStatus);
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
@@ -859,8 +860,10 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    setIsStatusViewOnly(disabled) {
-        this.isStatusViewOnly = disabled;
+    setIsStatusViewOnly(disabled, canEditThisStatus) {
+        if (!canEditThisStatus) {
+            this.isStatusViewOnly = disabled;
+        }
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
                 super.unlockNc(this.ncRecord.ncsn);
@@ -985,22 +988,30 @@ class NcIdentificationController extends NonconformanceController {
             data = data.data;
             $log.info("Received for getWorkOrderOperationStepsListFindForm call ", data);
             if (data.message) {
-                warningMessage = self.vari[0].INVALID_ROUTING_MESSAGE;
-                if ('M' == self.ncType.validateRouting) {
-                    warningMessage = warningMessage + self.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
-                            if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                defer.resolve(true);
-                            } else {
-                                defer.resolve(false);
-                            }
-                        });
-                } else if ('P' == self.ncType.validateRouting) {
-                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data.message == "INVALID_ROUTING_MESSAGE") {
+                    let warningMessage = self.vari[0].INVALID_ROUTING_MESSAGE;
+                    if ('M' == self.ncType.validateRouting) {
+                        warningMessage = warningMessage + self.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE;
+                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    defer.resolve(true);
+                                } else {
+                                    defer.resolve(false);
+                                }
+                            });
+                    } else if ('P' == self.ncType.validateRouting) {
+                        self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        defer.resolve(false);
+                    }
+                } else {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                     defer.resolve(false);
                 }
             } else {
+                self.ncRecord.operationCode = data.operationCode;
+                self.ncRecord.stepOrder = data.stepOrder;
+                self.ncRecord.stepOrderSub = data.stepOrderSub;
                 defer.resolve(true);
             }
         });
@@ -1629,15 +1640,16 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
+            let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
-                this.setScreenViewOnly();
+                this.setScreenViewOnly(canEditThisStatus);
             }
         }
     }
 
     /** Set element state based on NC type */
     setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+        if (readOnlyValue == 'T' || (this.getIsStatusViewOnly())) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
@@ -1742,7 +1754,13 @@ class NcIdentificationController extends NonconformanceController {
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         this.lookUpUIElementById.workOrder.isAddButtonEnable = this.ncType.allowMultipleWorkOrders == 'T' && !this.domain.isNcCreating && !this.getIsStatusViewOnly() ? true : false;
-
+        if (this.lookUpUIElementById.workOrder.isAddButtonEnable) {
+            if (!this.ncRecord || (this.ncRecord && (
+                (this.ncType.moveCcaToCls == "T" && this.ncRecord.ncStatus == "WCA") ||
+                this.ncRecord.ncStatus == "CLS" || this.ncRecord.ncStatus == "WCL" || this.ncRecord.ncStatus == "WA"))) {
+                this.lookUpUIElementById.ncRecNum.isAddButtonEnable = false;
+            }
+        }
         //  Per discussion w/Jim on clarifying the requirements for Site Code:
         //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
         //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
@@ -3915,7 +3933,7 @@ class NcIdentificationController extends NonconformanceController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig && (this.ncRecord.ncsn == null || this.domain.isNcUpdating) && !this.continueWithoutSaving) {
+                        if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
@@ -4079,6 +4097,7 @@ class NcIdentificationController extends NonconformanceController {
 
     openWorkOrderFindForm() {
         this.findFormLoaded.workOrder = true;
+        this.addingAssociatedWO = false;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#WorkOrderFind').modal('show');
             openWorkOrderFindForm(this);
@@ -4088,6 +4107,7 @@ class NcIdentificationController extends NonconformanceController {
     selectWorkOrderFind(selectedRow) {
         angular.element('#WorkOrderFind').modal('hide');
         if (this.addingAssociatedWO) {
+            //this.addingAssociatedWO = false;
             this.addNewAssociatedWO(selectedRow);
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
@@ -4894,7 +4914,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
                 this.assocWoReadOnly = (!statusArr.includes(this.ncRecord.ncStatus));
                 this.addingAssociatedWO = true;
-                this.associatedWoListGridData = data.data.workOrderList;
+                this.associatedWoListGridData = data.data.workOrderList ? data.data.workOrderList : [];
                 this.assocWoCount = this.associatedWoListGridData.length;
                 this.assocWoIndex = 0;
                 self.repaintGrid = true;
@@ -4932,7 +4952,7 @@ class NcIdentificationController extends NonconformanceController {
         this.findFormLoaded.workOrder = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             angular.element('#WorkOrderFind').modal('show');
-            openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", this.ncRecord.ncPn);
+            openWorkOrderFindForm(this, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
         }, 0);
     }
 
@@ -4960,7 +4980,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
             } else {
                 if (this.ncType.autoAllocateWoSn == "F") {
-                    this.openAllocateDeallocateWorkOrderModal(self.assocWo, true);
+                    this.openAllocateDeallocateWorkOrderModal(self.assocWo.workOrder, true);
                 } else {
                     this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
                 }
@@ -4969,7 +4989,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     assocWoQtyAccept() {
-        angular.element('#asssocWoQty').modal('hide');
+        angular.element('#assocWoQty').modal('hide');
         this.appendAssocWO(this.assocWo);
         this.updateAssociatedWO(null, null);
     }
@@ -5196,7 +5216,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessNcIdent').modal('show');
             } else {
-                this.associatedWoListGridData = data.workOrderList;
+                this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
 
                 let reqParams = {
                     "ncnumber":       this.ncRecord.ncnumber,

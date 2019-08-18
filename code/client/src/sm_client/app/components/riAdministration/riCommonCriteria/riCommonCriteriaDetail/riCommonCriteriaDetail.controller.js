@@ -1,4 +1,4 @@
-// LINT_TAG 603BC035B99DC27DAABC8B087C7301ADB6FC267DA9C5116F371AB4F50B234957
+// LINT_TAG 211C3C8554A01E3BCC5E681A0507124934A476CBC540DA1F568F029986494504
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -302,11 +302,28 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     getInspectionLevelListByPlanCode() {
         let filteredLevelList = [];
         for (let level of this.levelList) {
-            if (this.domain.selectedListRow && level.planCode == this.domain.selectedListRow.planCode) {
+            if (this.domain.selectedListRow && (level.planCode == this.domain.selectedListRow.planCode || (!this.isPlanCodeSpecial() && !level.planCode))) {
                 filteredLevelList.push(level);
             }
         }
         this.generateElementArrayFromObjects(filteredLevelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
+    }
+
+    isPlanCodeSpecial () {
+        switch (this.domain.selectedListRow.planCode) {
+            case "F":
+                return true;
+            case "%":
+                return true;
+            case "AUTO":
+                return true;
+            case "Z14":
+                return true;
+            case "1916":
+                return true;
+            default:
+                return false;
+        }
     }
 
     classCodeChanged () {
@@ -322,7 +339,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "classCodeReset";
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-                // this.enableDisableBasedOnPlanCode();
             }
         } else {
             this.oldClassification = this.domain.selectedListRow.classification;
@@ -341,7 +357,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
-                this.enableDisableBasedOnPlanCode();
                 return;
             } else {
                 this.oldMethod = this.domain.selectedListRow.planCode;
@@ -364,9 +379,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     resetMethod () {
         $log.info( "resetMethod: ", this.oldMethod );
         this.domain.selectedListRow.planCode = this.oldMethod;
-        this.domain.selectedListRow.inspectionLevel = null;
-        this.domain.selectedListRow.percentQty = null;
-        this.domain.selectedListRow.aql = null;
+        // this.domain.selectedListRow.inspectionLevel = null;
+        // this.domain.selectedListRow.percentQty = null;
+        // this.domain.selectedListRow.aql = null;
         this.getAqlSampleListByPlanCode();
         this.getInspectionLevelListByPlanCode();
         if (this.domain.selectedListRow.planCode != '1916') {

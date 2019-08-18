@@ -1,4 +1,4 @@
-// LINT_TAG E508C9C7A9C16480234D454D0DF622DCB7AC04EA21F643908EB232179146B332
+// LINT_TAG 20DA16E63AC6CC67DBDE6BF5BA7CD34B9FED701C13F9ADC91E42FB5893F698E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -68,6 +68,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.promptInvItemNumberGridGenericName = this.enums.SFE_PROMPT_DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.materialExpirViewOverrideGridContainer = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER;
         this.materialExpirViewOverrideGridGenericName = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
+        this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
+        this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
+        this.sfeTimeLapseCommencementGridContainer = this.enums.SFE_TIME_LAPSE_COMMENCEMENT_GRID_CONTAINER;
+        this.sfeTimeLapseCompletionGridContainer = this.enums.SFE_TIME_LAPSE_COMPLETION_GRID_CONTAINER;
         this.skillLevelInfoGridData = [];
         this.serialNumbersGridData = [];
         this.viewTimeGridData = [];
@@ -265,6 +269,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.notificationService = notificationService;
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
+
+        this.initializeCustomDataMeasurementVariables();
     }
 
     onNotificationArrived(data) {
@@ -971,24 +977,30 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
 
-        self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData.planApprovalStatus != null &&
+        self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
             rowData.planApprovalStatus != 'APPROVED');
+        if (rowData) {
+            let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
+            let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+            let timeLapseWarningPromise = self.checkForTimeLapseWarning();
 
-        let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
-        let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
-
-        // rjw: we need the record changed broadcast to fire after Operations are loaded,
-        // otherwise the SFE Nonconformance list cannot load and be configured correctly.
-        promise1.then(function () {
-            promise2.then(function () {
-                let promise3 = self.verifyOrCorrectActivePage(self);
-                promise3.then(function () {
-                    $log.info("SFE WOrkOrder changed & Operations loaded");
-                    self.scope.$broadcast('SFE_RECORD_CHANGED');
-                    deferred.resolve();
+            // rjw: we need the record changed broadcast to fire after Operations are loaded,
+            // otherwise the SFE Nonconformance list cannot load and be configured correctly.
+            promise1.then(function () {
+                promise2.then(function () {
+                    timeLapseWarningPromise.then(function() {
+                        let promise3 = self.verifyOrCorrectActivePage(self);
+                        promise3.then(function () {
+                            $log.info("SFE WOrkOrder changed & Operations loaded");
+                            self.scope.$broadcast('SFE_RECORD_CHANGED');
+                            deferred.resolve();
+                        });
+                    });
                 });
             });
-        });
+        } else {
+            deferred.resolve();
+        }
         return deferred.promise;
     }
 
@@ -1807,6 +1819,11 @@ class ShopFloorExecutionController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
                 "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workShift',
+                "caption":   lang.WORK_SHIFT
             }
         ];
         return columns;
@@ -1815,26 +1832,28 @@ class ShopFloorExecutionController extends ComponentController {
     performClockOn() {
         var self = this;
         this.doExtendChecks = true;
-        runClockOn(this.userData.loginId, this.domain, this).then(result => {
-            $log.info("performClockOn: ", result);
-            let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList');
-            if (result.clockedOn) {
-                if (result.userId == self.userData.loginId) {
-                    self.getClockState();
+        this.checkForTimeLapseWarning().then(() => {
+            runClockOn(this.userData.loginId, this.domain, this).then(result => {
+                $log.info("performClockOn: ", result);
+                let hasOpenNcList = lodash.has(this.domain.currentOperationInfo, 'openNcList');
+                if (result.clockedOn) {
+                    if (result.userId == self.userData.loginId) {
+                        self.getClockState();
+                    } else {
+                        self.getClockState(result.userId);
+                    }
+                    this.setWorkOrderToWIPIfStatusIsREL();
+                    if (hasOpenNcList) {
+                        this.domain.currentOperationInfo.isOperationEditable = true;
+                        this.domain.currentOperationInfo.isOperationReadOnly = false;
+                    }
                 } else {
-                    self.getClockState(result.userId);
+                    if (hasOpenNcList) {
+                        this.domain.currentOperationInfo.isOperationEditable = false;
+                        this.domain.currentOperationInfo.isOperationReadOnly = false;
+                    }
                 }
-                this.setWorkOrderToWIPIfStatusIsREL();
-                if (hasOpenNcList) {
-                    this.domain.currentOperationInfo.isOperationEditable = true;
-                    this.domain.currentOperationInfo.isOperationReadOnly = false;
-                }
-            } else {
-                if (hasOpenNcList) {
-                    this.domain.currentOperationInfo.isOperationEditable = false;
-                    this.domain.currentOperationInfo.isOperationReadOnly = false;
-                }
-            }
+            });
         });
     }
 
@@ -1886,6 +1905,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.loadPieceLevelDataCaptureGrid();
         });
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
+        this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
+        this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
@@ -1917,21 +1938,17 @@ class ShopFloorExecutionController extends ComponentController {
 
     getMaterialExpirViewOverrideList() {
         this.materialExpirViewOverrideGridData = [];
+        this.viewOverrideAttachSettings.attachmentGrp = 0;
         let params = {
             "modLinkFrom":  "SFE_MAT_ALLOC",
             "matAllocSnsn": this.elementIdSn,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getMaterialExpirViewOverrideList(params).then(res => {
-            if (res.data.message) {
-                this.domain.messageDialogBoxService.show(res.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.shopFloorExecutionService.getMaterialExpirViewOverrideList(params).then(res => {
+            if (res.message) {
+                this.domain.messageDialogBoxService.show(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.materialExpirViewOverrideGridData = res.data.materialExpirSupOverrideList;
-                if (this.materialExpirViewOverrideGridData && this.materialExpirViewOverrideGridData.length > 0) {
-                    this.materialExpirViewOverrideGridData.forEach(item => {
-                        this.loadViewOverrideMemoText(item);
-                    });
-                }
+                this.materialExpirViewOverrideGridData = res.materialExpirSupOverrideList;
                 angular.element('#materialExpirViewOverrideModal').modal('show');
             }
         });
@@ -1965,9 +1982,9 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
 
-        gridConfig.onRowClick = (e) => {
-            this.viewOverrideAttachSettings.attachmentGrp = e.data.overrideAttachmentGrp;
-            this.currentSelectedViewOverrideRecord = e.data;
+        gridConfig.onSelectionChanged = (e) => {
+            this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
+            this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
         };
 
         return gridConfig;
@@ -2925,59 +2942,65 @@ class ShopFloorExecutionController extends ComponentController {
             "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
             "controlMfg":   currentOp.operation.opControlManufacturing
         };
-        let promise1 = this.loadCustomElements();
-        Promise.all([ promise1 ]).then(() => {
-            let promise2 = this.getSavedElementsData();
-            Promise.all([ promise2 ]).then(() => {
-                this.dataService.getGSerialAssignRecords(params).then(data => {
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningModalParent").modal("show");
+        this.checkForTimeLapseWarning().then(() => {
+            let promise1 = this.loadCustomElements();
+            Promise.all([ promise1 ]).then(() => {
+                let promise2 = this.getSavedElementsData();
+                Promise.all([ promise2 ]).then(() => {
+                    if (!this.validateCustomDataCalculationSegment()) {
+                        this.$state.go('sfeoperations');
                     } else {
-                        console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
-                        this.scrapQty = 0;
-                        this.hasDestroyedSerial = false;
-                        if (data.data.serializedWorkOrder == true) {
-                            // Serializes WO
-                            this.serialNumbers = [];
-                            this.assignedSerialNumbers = [];
-                            this.serialNumbers = data.data.gSerialUnassigned;
-                            this.scrapStatusBySerial = {};
-                            for (let key in data.data.gSerialAssignList) {
-                                this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
-                            }
-                            for (let key in this.scrapStatusBySerial) {
-                                this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
-                            }
-                            for (let key in this.scrapStatusBySerial) {
-                                if (this.scrapStatusBySerial[key]) {
-                                    this.scrapQty++;
-                                }
-                            }
-                            this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
-                            if (completeAll) {
-                                this.serialNumbers = this.serialNumbers.filter(function (x) {
-                                    return !self.scrapStatusBySerial[x];
-                                });
-                                if (this.serialNumbers.length > 0) {
-                                    this.completionQty = this.serialNumbers.length;
-                                    this.completionSerialNumbersValidation(this.serialNumbers);
-                                }
+                        this.dataService.getGSerialAssignRecords(params).then(data => {
+                            if (data.data.message) {
+                                this.warningMessage = data.data.message;
+                                angular.element("#warningModalParent").modal("show");
                             } else {
-                                angular.element("#serialCompletionModal").modal("show");
-                            }
-                        } else {
-                            // Nonserializes WO
-                            if (!this.priorStepOrdersIncomplete()) {
-                                //Proceed
-                                if (completeAll) {
-                                    this.getCompletionQty(completeAll);
-                                    this.nonSerializedCompleteClickOk();
+                                console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
+                                this.scrapQty = 0;
+                                this.hasDestroyedSerial = false;
+                                if (data.data.serializedWorkOrder == true) {
+                                    // Serializes WO
+                                    this.serialNumbers = [];
+                                    this.assignedSerialNumbers = [];
+                                    this.serialNumbers = data.data.gSerialUnassigned;
+                                    this.scrapStatusBySerial = {};
+                                    for (let key in data.data.gSerialAssignList) {
+                                        this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                                    }
+                                    for (let key in this.scrapStatusBySerial) {
+                                        this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
+                                    }
+                                    for (let key in this.scrapStatusBySerial) {
+                                        if (this.scrapStatusBySerial[key]) {
+                                            this.scrapQty++;
+                                        }
+                                    }
+                                    this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
+                                    if (completeAll) {
+                                        this.serialNumbers = this.serialNumbers.filter(function (x) {
+                                            return !self.scrapStatusBySerial[x];
+                                        });
+                                        if (this.serialNumbers.length > 0) {
+                                            this.completionQty = this.serialNumbers.length;
+                                            this.completionSerialNumbersValidation(this.serialNumbers);
+                                        }
+                                    } else {
+                                        angular.element("#serialCompletionModal").modal("show");
+                                    }
                                 } else {
-                                    this.nonSerializedCompletionModalOpen();
+                                    // Nonserializes WO
+                                    if (!this.priorStepOrdersIncomplete()) {
+                                        //Proceed
+                                        if (completeAll) {
+                                            this.getCompletionQty(completeAll);
+                                            this.nonSerializedCompleteClickOk();
+                                        } else {
+                                            this.nonSerializedCompletionModalOpen();
+                                        }
+                                    }
                                 }
                             }
-                        }
+                        });
                     }
                 });
             });
@@ -3842,6 +3865,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     loadCustomElements() {
+        this.customDataCalculationElements = [];
+        this.elementIdtoCustomElement = {};
         this.isCustomElementEdited = false;
         this.sortableOptionsCustomDataCaptureView = {
             "connectWith": '#CAIdentificationParentId .tipitem',
@@ -3915,14 +3940,15 @@ class ShopFloorExecutionController extends ComponentController {
                             if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                                 this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
                             }
-                            if (this.customDataCaptureView[i].elementType === 'timeControlled') {
-                                this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8";
+                            if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
+                                this.customDataCaptureView[i].width = "col-xs-12 col-sm-12 col-md-12";
                             }
                             this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
                             this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
                             //Convert String to JSON object
-                            if (this.customDataCaptureView[i].attributes) {
+                            if (this.customDataCaptureView[i].attributes &&
+                                this.customDataCaptureView[i].elementType != 'timeLapseEvent') {
                                 let lData = JSON.parse(this.customDataCaptureView[i].attributes);
                                 lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
                                 lData.tempNumMinValue = angular.copy(lData.numMinValue);
@@ -3963,6 +3989,48 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].spcDataEntryList = this.customDataCaptureView[i].spcDataEntryList || [];
                                 this.customDataCaptureView[i].spcDataEntryListConfig = this.getSpcDataEntryGridConfig(this.customDataCaptureView[i]);
                                 this.customDataCaptureView[i].spcDataEntryCanEdit = this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
+                                var dataFetchParams = {
+                                    "businessUnit":   this.userData.businessUnit,
+                                    "gOperationPk":   this.domain.currentOperationInfo.operation.goperationPk,
+                                    "gUiElementPk":   this.customDataCaptureView[i].guiElementsPk,
+                                    "opCodeRevision": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                                    "workOrder":      this.domain.selectedWorkOrderData.workOrder
+                                };
+                                this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
+                                    if (data.message) {
+                                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                        angular.element('#sfeWarningMess').modal('show');
+                                    } else {
+                                        var endTime = this.customElementData[this.customDataCaptureView[i].bindValue];
+                                        this.customDataCaptureView[i].dateTimeRow = data.dateTimeRow;
+                                        if (data.completionDate) {
+                                            this.customDataCaptureView[i].dateTimeRow.completionDate = this.frmtDateToDate(data.completionDate);
+                                        }
+                                        this.setTimeLapseAttributeValuesToGridRows(data.gridRows, data.attribute, endTime);
+                                        if (endTime) {
+                                            //this.customDataCaptureView[i].endTime = endTime;
+                                            var duration = this.getTimeLapseDuration(endTime, this.frmtDateToDate(data.completionDate));
+                                            data.gridRows.forEach(row => {
+                                                row.duration = duration;
+                                            });
+                                        }
+                                        //this.customDataCaptureView[i].infoGridData = data.gridRows || [];
+                                        this.timeLapseInfoGridDataCollection[this.customDataCaptureView[i].elementId] = data.gridRows || [];
+                                    }
+                                });
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
+                                this.customDataCaptureView[i].dataFetched = false;
+                                this.customDataCaptureView[i].gridGenerated = false;
+                                let customDataCalcGridMaintData = this.customDataCaptureView[i].customGrid ? this.customDataCaptureView[i].customGrid : [];
+                                this.customDataCalcGridData[this.customDataCaptureView[i].id] = customDataCalcGridMaintData;
+                                this.currentCustomGrid[this.customDataCaptureView[i].id] = angular.copy(this.customDataCalcGridData[this.customDataCaptureView[i].id]);
+                                this.editCustomDataRow[this.customDataCaptureView[i].id] = false;
+                                this.numOfCustomRows[this.customDataCaptureView[i].id] = this.currentCustomGrid[this.customDataCaptureView[i].id].length;
+                                this.customDataCalculationElements.push(this.customDataCaptureView[i]);
+                                this.elementIdtoCustomElement[this.customDataCaptureView[i].id] = this.customDataCalculationElements.length - 1;
                             }
                         }
                         // this.getSavedElementsData();
@@ -4262,6 +4330,15 @@ class ShopFloorExecutionController extends ComponentController {
                                 }
                                 break;
                             }
+                            case 'timeLapseEvent': {
+                                this.customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
+                                break;
+                            }
+                            case 'customDataCalculation': {
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
+                                this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb[i].elementId]].gridGenerated = true;
+                                break;
+                            }
                             default: {
                                 break;
                             }
@@ -4270,6 +4347,9 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
+
+        this.customDataCalcIndex = 0;
+        this.customDataCalc();
     }
 
     /**Return memotext for mtsn*/
@@ -4527,7 +4607,8 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         case 'date':
                         case 'datetime':
-                        case 'datetimewithstamp': {
+                        case 'datetimewithstamp':
+                        case 'timeLapseEvent': {
                             data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         }
@@ -4538,11 +4619,21 @@ class ShopFloorExecutionController extends ComponentController {
                             data.textValue = this.customElementData[key + 'oven'];
                             break;
                         }
+                        case 'customDataCalculation': {
+                            if (this.savedCustomDataCalcElementId && element.elementId == this.savedCustomDataCalcElementId) {
+                                data.numberValue = this.customElementData[key];
+                            } else {
+                                data = null;
+                            }
+                            break;
+                        }
                         default: {
                             break;
                         }
                     }
-                    customElementDataDTO.push(data);
+                    if (data) {
+                        customElementDataDTO.push(data);
+                    }
                 }
             }
         }
@@ -4606,6 +4697,14 @@ class ShopFloorExecutionController extends ComponentController {
                 //Un-Stamp
                 element.dataSource[element.bindValue] = "";
             }
+        } else if (element.elementType == 'timeLapseEvent') {
+            this.dataService.getCurrentDBTime().then(result => {
+                this.customElementData[element.id] = this.frmtDateToDate(result.data.currentDate, true);
+                var duration = this.getTimeLapseDuration(this.customElementData[element.id], element.dateTimeRow.completionDate);
+                this.timeLapseInfoGridDataCollection[element.elementId].forEach(row => {
+                    row.duration = duration;
+                });
+            });
         } else if (!element.dataSource[element.bindValue2]) {
             //Stemp
             this.dataService.getCurrentDBTime().then(result => {
@@ -4692,7 +4791,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "elementId":    elementId
+            "elementId":    this.elementIdSn
         };
         this.fromStartTimeStamp = true;
         this.dataService.getMaterialAllocationListWithBlankDataSegment(params).then(result => result.data)
@@ -5727,7 +5826,8 @@ class ShopFloorExecutionController extends ComponentController {
                     // [ "stepOrder", "=", null ],
                     // "or",
                     // [
-                    [ "stepOrder", "=", currentOp.stepOrder ]
+                    [ "stepOrder", "=", currentOp.stepOrder ],
+                    [ "stepOrderSub", "=", currentOp.stepOrderSub ]
                     // ]
                 ];
             }
@@ -5999,19 +6099,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isRecordSelected() {
-        return this.domain.selectedWorkOrderData.workOrder ? true : false;
-    }
-
-    loadViewOverrideMemoText(item) {
-        let descriptionMemoReqDto = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         item.overrideMtsn ? item.overrideMtsn : 0,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getMemoText(descriptionMemoReqDto).then(data => {
-            item.comments = (data.data.message == null) ? data.data.text : "";
-        });
+        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? true : false);
     }
 
     //get SN PwAdmin Data
@@ -6202,11 +6290,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
-        let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
-        Promise.all( [ promise1 ] ).then( data => {
+        this.getUserPreference().then( () => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -6240,6 +6327,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    if (this.snBOMUpperList.length > 0) {
+                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                    }
                 } else {
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
@@ -6472,13 +6562,15 @@ class ShopFloorExecutionController extends ComponentController {
             if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
-            this.tccData.skipSerialNUmberValidation = true;
+            // this.tccData.skipSerialPartValidation = true;
             this.serialNumberValidationFailed = false;
+            this.createConfig(true);
         }
         if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.NO_TRACEABLE_BOM_FOR_PN = false;
             this.skipBomUpperLevelValidation = true;
+            this.createConfig(true);
         }
     }
 
@@ -6720,6 +6812,613 @@ class ShopFloorExecutionController extends ComponentController {
     //         this.tccData.operationCode = selectedRow[0].operationCode;
     //     }
     // }
+
+    isTimeLapseEndTimeStampDisabled() {
+        return this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C';
+    }
+
+    getTimeLapseInfoGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseInfoGridColumns(this.vari[0]);
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        //let superOnContentReady = gridConfig.onContentReady;
+        // gridConfig.onContentReady = (e) => {
+        //     $log.info('TimeLapseInfo onContentReady');
+        //     //superOnContentReady(e);
+        // };
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+    setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
+        var eventGridRows = JSON.parse(eventAttribute);
+        list.forEach(item => {
+            if (item.attributes) {
+                var attributes = JSON.parse(item.attributes);
+                item.minDuration = attributes.minDuration || null;
+                item.maxDuration = attributes.maxDuration || null;
+                var row = eventGridRows.find(r => r.elementsPk == item.gUiElementsPk);
+                item.warnMinutes = row.warnMinutes || null;
+            }
+        });
+    }
+
+    getTimeLapseDuration (endTime, completionDate) {
+        return Math.round((endTime - completionDate) / (1000 * 60));
+    }
+
+    getTimeLapseCommencementGridConfig(columns) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCommencementGridColumns(this.vari[0]);
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.height = 120;
+        return gridConfig;
+    }
+
+    getTimeLapseCompletionGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCompletionGridColumns(this.vari[0]);
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.height = 200;
+        return gridConfig;
+    }
+
+    checkForTimeLapseWarning() {
+        this.timeLapseWarningDeferred = this.$q.defer();
+        var params = {
+            "businessUnit": this.userData.businessUnit,
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "routeRev":     this.domain.selectedWorkOrderData.routeRev,
+            "moduleName":   "SN"
+        };
+
+        this.shopFloorExecutionService.checkForTimeLapseWarning(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#sfeWarningMess').modal('show');
+                this.timeLapseWarningDeferred.resolve();
+            } else {
+                if (data.showTimeLapseWarning) {
+                    this.initiateTimeLapseWarning(data);
+                } else {
+                    this.timeLapseWarningDeferred.resolve();
+                }
+            }
+        });
+
+        return this.timeLapseWarningDeferred.promise;
+    }
+
+    initiateTimeLapseWarning(warningData) {
+        this.timeLapseCommencementGridConfig = this.getTimeLapseCommencementGridConfig();
+        this.timeLapseCompletionGridConfig = this.getTimeLapseCompletionGridConfig();
+        var firstData = warningData.timeLapseEventsData[0];
+        var dateTimeRow = firstData.dateTimeRow;
+        dateTimeRow.completionDate = this.frmtDateToDate(firstData.completionDate);
+        this.timeLapseCommencementGridData = [ dateTimeRow ];
+        this.timeLapseWarningData = {};
+        this.timeLapseWarningData.currentTime = this.frmtDateToDate(warningData.currentDate);
+        this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, firstData.attribute);
+        var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
+        var maxDurationRow = firstData.gridRows.find(x=> x.maxDuration);
+        var warnMinuteRow = firstData.gridRows.find(x=> x.warnMinutes);
+        this.timeLapseWarningData.warningDate = getDateAfterDuration(warnMinuteRow.warnMinutes);
+        this.timeLapseWarningData.mustCompletionDate = getDateAfterDuration(maxDurationRow.maxDuration);
+        firstData.gridRows.forEach(row => {
+            row.elapsedTime = elapsedTime;
+        });
+        this.timeLapseCompletionGridData = firstData.gridRows;
+        angular.element('#timeLapseWarningModal').modal('show');
+
+        function getDateAfterDuration(duration) {
+            var warnDate = angular.copy(dateTimeRow.completionDate);
+            warnDate.setMinutes( warnDate.getMinutes() + duration );
+            return warnDate;
+        }
+    }
+
+    closeTimeLapseWarning() {
+        angular.element('#timeLapseWarningModal').modal('hide');
+        this.timeLapseWarningDeferred.resolve();
+    }
+    initializeCustomDataMeasurementVariables() {
+        this.retrievalMethods = [
+            {
+                "Method": "Entry"
+            },
+            {
+                "Method": "Formula"
+            },
+            {
+                "Method": "Polling"
+            },
+            {
+                "Method": "Static"
+            }
+        ];
+        this.customDataCalculationElements = [];
+        this.elementIdtoCustomElement = {};
+        this.customDataCalcGridContainer = "sfeCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.customDataCalcGridData = {};
+        this.currentCustomGrid = {};
+        this.currentSnCustomData = {};
+        this.editCustomDataRow = {};
+        this.numOfCustomRows = {};
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang.VARIABLE_ACTUAL,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.measure;
+                    if ( options.data.retrievalMethod == 'Formula' ) {
+                        container.addClass('readonly');
+                    } else {
+                        container.css('background-color', '#ffef00');
+                    }
+                    if (options.data.toleranceMin && options.data.toleranceMax) {
+                        if (options.data.measure) {
+                            let measureVar = options.data.measure ? Number(options.data.measure) : 0;
+                            let minVar = Number(options.data.toleranceMin);
+                            let maxVar = Number(options.data.toleranceMax);
+                            if (measureVar >= minVar
+                                && measureVar <= maxVar) {
+                                container.css('background-color', 'green');
+                            } else {
+                                container.css('background-color', 'red');
+                            }
+                        } else  {
+                            if (options.data.retrievalMethod != 'Formula') {
+                                container.css('background-color', '#ffef00');
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    "retrievalMethod",
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.RETRIEVAL_METHOD,
+                "lookup":       {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "Method",
+                    "displayExpr": "Method"
+                },
+            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'deviceId',
+            //     "caption":   lang.DEVICE_ID
+            // },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MIN
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MAX
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'formula',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.FORMULA
+            }
+        ];
+        return columns;
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.onContentReady = ( e ) => {
+            let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+            var dataGrid = getGridInstance(this.customDataCalcGridContainer + id);
+            self.customDataCalcGridInstance = e.component;
+        };
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.retrievalMethod == "Formula") {
+                    if (e.dataField == "measure") {
+                        e.editorOptions.readOnly = true;
+                    }
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+            let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+            self.editCustomDataRow[id] = true;
+            self.evaluateFormula(id);
+        };
+
+        // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        // gridConfig.onToolbarPreparing = (e) => {
+        //     getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        // };
+
+        return gridConfig;
+    }
+
+    cancelCustomDataChanges(customCalcElement) {
+        this.customDataCalcGridData[customCalcElement.id] = angular.copy(this.currentCustomGrid[customCalcElement.id]);
+        this.editCustomDataRow[customCalcElement.id] = false;
+    }
+
+    saveCustomDataChanges(customCalcElement) {
+        let index = 0;
+        for (; index < this.customDataCalcGridData[customCalcElement.id].length ; index++) {
+            let row = this.customDataCalcGridData[customCalcElement.id][index];
+            if (row.measure && row.toleranceMin && row.toleranceMax) {
+                if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
+                    let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
+                    this.warningMessage = message.replace("%1%", customCalcElement.label);
+                    angular.element('#sfeWarningMess').modal('show');
+                    return;
+                }
+            }
+        }
+        this.saveCustomDataToDb(customCalcElement);
+    }
+
+    saveCustomDataToDb(customCalcElement) {
+        let customDataCalc = {};
+        var gridData = [];
+        customDataCalc.customGrid = this.customDataCalcGridData[customCalcElement.id];
+        let gridString = JSON.stringify(customDataCalc);
+        let snCustomDataCalc = this.currentSnCustomData[customCalcElement.id] ? this.currentSnCustomData[customCalcElement.id] : null;
+        if (snCustomDataCalc) {
+            snCustomDataCalc.customDataCalc = gridString;
+        }
+        let params = {
+            "snCustDataCalc": snCustomDataCalc,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.dataService.saveCustomDataCalcRunTimeDataForSn(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.messsage;
+                angular.element('#sfeWarningMess').modal('show');
+            } else {
+                if (data.data.snCustDataCalc) {
+                    this.currentSnCustomData[customCalcElement.id] = data.data.snCustDataCalc;
+                    let customData = data.data.snCustDataCalc.customDataCalc;
+                    gridData = JSON.parse(customData).customGrid;
+                    this.editCustomDataRow[customCalcElement.id] = false;
+                    let finalValue = 0;
+                    var i = 0;
+                    for (; i < this.customDataCalcGridData[customCalcElement.id].length ; i++) {
+                        if (this.customDataCalcGridData[customCalcElement.id][i].finalChekbox == "T") {
+                            this.customElementData[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id][i].measure;
+                        }
+                    }
+                    this.savedCustomDataCalcElementId = customCalcElement.id;
+                    this.saveInitCustomElementsData();
+                } else {
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                }
+                for (let i = 0 ;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+            }
+        });
+    }
+
+    customDataCalc() {
+        if (this.customDataCalcIndex < this.customDataCalculationElements.length) {
+            if (this.customDataCalculationElements[this.customDataCalcIndex].gridGenerated) {
+                this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn);
+            } else {
+                let customCalcElement = this.customDataCalculationElements[this.customDataCalcIndex];
+                var gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                let customJson = {
+                    "customGrid": gridData
+                };
+                this.currentSnCustomData[customCalcElement.id] = {};
+                let gridString = JSON.stringify(customJson);
+                let snCustomDataCalc = {
+                    "customDataCalc": gridString,
+                    "businessUnit":   this.userData.businessUnit,
+                    "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                    "gUiElementsFk":  customCalcElement.guiElementsPk,
+                    "elementId":      customCalcElement.elementId,
+                    "snsn":           this.elementIdSn,
+                    "moduleName":     "SN"
+                };
+                this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
+
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        }
+    }
+
+    getCustomDataCalcRunTimeData(customCalcElement, stepSn) {
+        var gridData = [];
+        let params = {
+            "snsn":         stepSn,
+            "gUiElementFk": customCalcElement.guiElementsPk,
+            "opCodePk":     this.domain.currentOperationInfo.operation.goperationPk,
+            "businessUnit": this.userData.businessUnit
+
+        };
+        this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
+            if (data.data.message) {
+                this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.customData) {
+                    this.currentSnCustomData[customCalcElement.id] = data.data.customData;
+                    let customData = data.data.customData.customDataCalc;
+                    gridData = this.sortCustomDataByDisplayOrder(JSON.parse(customData).customGrid);
+                } else {
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    let customJson = {
+                        "customGrid": gridData
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = {};
+                    let gridString = JSON.stringify(customJson);
+                    let snCustomDataCalc = {
+                        "customDataCalc": gridString,
+                        "businessUnit":   this.userData.businessUnit,
+                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk":  customCalcElement.guiElementsPk,
+                        "elementId":      customCalcElement.elementId,
+                        "snsn":           this.elementIdSn,
+                        "moduleName":     "SN"
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
+                }
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        });
+    }
+
+    sortCustomDataByDisplayOrder(gridData) {
+        var i = 0;
+        if (gridData && gridData.length > 0) {
+            gridData.sort((a, b)=>{
+                if (a.displayOrder < b.displayOrder) {
+                    return -1;
+                }
+                if (a.displayOrder > b.displayOrder) {
+                    return 1;
+                }
+                return 0;
+            });
+        }
+        return gridData;
+    }
+
+    goBackCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != 0) {
+                    rowIndex = rowIndex - 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
+            }
+        }
+    }
+
+    goForwardCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                if (rowIndex != (rows.length - 1)) {
+                    rowIndex = rowIndex + 1;
+                    dataGrid.selectRowsByIndexes([ rowIndex ]);
+                }
+            }
+        }
+    }
+
+    goFirstCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rowIndex = 0;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
+    }
+
+    goLastCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let rowIndex = rows.length - 1;
+            dataGrid.selectRowsByIndexes([ rowIndex ]);
+        }
+    }
+
+    disableForwardCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == rows.length - 1);
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    disableBackCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == 0);
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    evaluateFormula(id) {
+        for (let item in this.customDataCalcGridData[id]) {
+            if (!this.isNullOrEmpty(this.customDataCalcGridData[id][item].formula)) {
+                let identifierValues = {};
+                this.customDataCalcGridData[id].forEach(element => {
+                    identifierValues[element.identifier] = element.measure ? Number(element.measure) : 0;
+                });
+                let currentFormula = this.customDataCalcGridData[id][item].formula;
+                for (let key in identifierValues) {
+                    currentFormula = currentFormula.split(key).join(identifierValues[key]);
+                }
+                this.customDataCalcGridData[id][item].measure = eval(currentFormula);
+            }
+        }
+        getGridInstance(this.customDataCalcGridContainer + id).refresh();
+    }
+
+    validateCustomDataCalculationSegment() {
+        var i = 0;
+        for (; i < this.customDataCaptureView.length;) {
+            if (this.customDataCaptureView[i].elementType == 'customDataCalculation'
+               && this.customDataCaptureView[i].dataCaptureLevel == 'O'
+               && !this.customElementData[this.customDataCaptureView[i].elementId]) {
+                let warningMessage = this.getVariMessage("THE_CUSTOM_DATA_CALCULATION_FORM_ASSOCIATED_HAVE_NOT_BEEN_COMPLETED");
+                warningMessage = warningMessage.replace("%1%", this.customDataCaptureView[i].label);
+                this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            } else {
+                i++;
+            }
+        }
+        return true;
+    }
 }
 
 export default ShopFloorExecutionController;

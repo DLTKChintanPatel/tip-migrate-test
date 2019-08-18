@@ -2772,9 +2772,13 @@ tipadminuidrawer .admin-drawer-container{
     overflow:auto;
 }
 
-// textarea {
-//   resize: none;
-// }
+textarea {
+  resize: none;
+}
+
+div {
+  resize: none;
+}
 
 .uppercase input{
    text-transform: uppercase;
@@ -4603,4 +4607,8 @@ div.camera-modal > div.modal-dialog {
 
 .enable-language-select .dropdown-menu {
   width: 555px;
+}
+
+.zindex-for-attachment-warning-modal{
+  z-index: 1080 !important;
 }

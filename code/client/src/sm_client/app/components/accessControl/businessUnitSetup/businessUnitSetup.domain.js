@@ -1,4 +1,4 @@
-// LINT_TAG 513A5C1AC6D4C087F92C3F7692ECB732A485FFBFB5D60EEEA5792BF8F1DF55E9
+// LINT_TAG 6A57D79BFCBEF99A91ED51560D6446F33D5C572338BBC5E6874BB1EFFCDE6FD
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -195,14 +195,13 @@ class BusinessUnitSetupDomain {
             "workOrderAsLotCode":          'F',
             "useCauseCodePaymentDisp":     'F',
             "approvalGroup":               "",
-            "costpointDitPaymentDisp":     'F',
+            "costpointDitPaymentDisp":     'C',
             "activatePurgeData":           'F',
             "oraRiSerialTrans":            'F',
             "sendOnlyCompletedReceiver":   'F',
             "autoCreateLotConfiguration":  'F',
-
-            "hostOrganizationAslEnabled": "F",
-            "hostOrganizationAslList":    "F"
+            "hostOrganizationAslEnabled":  "F",
+            "hostOrganizationAslList":     "F"
         };
         this.dataModified = true;
         this.newRec = true;

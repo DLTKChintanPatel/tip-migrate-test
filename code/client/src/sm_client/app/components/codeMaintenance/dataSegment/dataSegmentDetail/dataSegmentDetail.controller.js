@@ -1,4 +1,4 @@
-// LINT_TAG B8C51E767338F6F9E0C191B8F04101C6D5A0DDBFADA82B82BD1143F4BAB6B66C
+// LINT_TAG 1F5A56F2AB58A4333D0EBF9FF6A600BC8D604BEFE7D79C0F44540AA26A205E9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -50,7 +50,9 @@ class DataSegmentDetailController extends DataSegmentController {
             self.loadData();
         });
         $scope.$on('SAVE_DATA', function (event, arg) {
-            self.addCustomElement();
+            if (self.isValidCustomElement()) {
+                self.addCustomElement();
+            }
         });
         $scope.$on('CANCEL_DATA', function (event, arg) {
             self.cancelChanges();
@@ -261,7 +263,6 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.dataCaptureLevel = "O";
         this.screenIsViewOnly = false;
         this.newRecord = true;
-        this.dataModified();
         this.isFirstTimeLapseRow = true;
         this.nextTimeLapseId = 1;
         this.isTimeLapseRowInsertEditing = false;
@@ -269,16 +270,20 @@ class DataSegmentDetailController extends DataSegmentController {
         this.timeLapseEventListData = [];
         this.domain.customDataCalcGridData = [];
         this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
+        this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
+        this.dataModified();
     }
 
     dataModified() {
         this.domain.saveDataDisable = false;
-        this.segmentRecord.dataCaptureLevel = this.selectedElementType.id == 'customDataCalculatoin' ? 'O' : this.segmentRecord.dataCaptureLevel;
+        this.segmentRecord.dataCaptureLevel =
+        (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
     }
 
     cancelChanges() {
         this.domain.saveDataDisable = true;
         this.selectedTimeLapseIndex = 0;
+        this.editCustomDataRow = false;
         this.loadData();
     }
 
@@ -349,6 +354,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.appliesToCH = ((this.segmentRecord.appliesToCH == true || this.segmentRecord.appliesToCH == 'T') ? 'T' : 'F');
             newElement.appliesToRI = ((this.segmentRecord.appliesToRI == true || this.segmentRecord.appliesToRI == 'T') ? 'T' : 'F');
             newElement.appliesToIP = ((this.segmentRecord.appliesToIP == true || this.segmentRecord.appliesToIP == 'T') ? 'T' : 'F');
+
             //Prepare data to send to server-- start
             let params = angular.copy(newElement);
             //create clob---Start
@@ -694,8 +700,14 @@ class DataSegmentDetailController extends DataSegmentController {
 
         function validateGridData(self) {
             var firstRow = self.timeLapseEventListData.find(r => r.id == 0);
+            if (!firstRow) {
+                self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
+                angular.element('#warningModal').modal('show');
+                return false;
+            }
+
             var element = self.timeLapseRowLookUp.find(r => r.guiElementsPk == firstRow.elementsPk);
-            if (!firstRow || element.elementType != 'datetime') {
+            if (element.elementType != 'datetime') {
                 self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
                 angular.element('#warningModal').modal('show');
                 return false;
@@ -726,7 +738,7 @@ class DataSegmentDetailController extends DataSegmentController {
                                 this.selectedElementType.id == 'sectionHeader' ||
                                 this.selectedElementType.id == 'radiogroup' ||
                                 this.selectedElementType.id == 'spcDataEntry' ||
-                                this.selectedElementType.id == 'customDataCalculatoin' ||
+                                this.selectedElementType.id == 'customDataCalculation' ||
                                 this.selectedElementType.id == 'timeLapseEvent');
     }
 
@@ -776,6 +788,24 @@ class DataSegmentDetailController extends DataSegmentController {
 
     selectInventoryItemNumberFind(data) {
         this.submitData.invItemNumber = data.inventoryItemNumber;
+    }
+
+    isValidCustomElement() {
+        let isValid = ((this.segmentRecord.appliesToOperation == true)
+        || (this.segmentRecord.appliesToAM == true)
+        || (this.segmentRecord.appliesToDM == true)
+        || (this.segmentRecord.appliesToGT == true)
+        || (this.segmentRecord.appliesToSN == true)
+        || (this.segmentRecord.appliesToCA == true)
+        || (this.segmentRecord.appliesToNC == true)
+        || (this.segmentRecord.appliesToRI == true)
+        || (this.segmentRecord.appliesToIP == true)
+        || (this.segmentRecord.appliesToCH == true));
+        if (!isValid) {
+            this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
+            angular.element('#warningModal').modal('show');
+        }
+        return isValid;
     }
 
     cleanup(eventType, event) {
@@ -885,11 +915,13 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.OnRowRemoved = (e) => {
             this.domain.saveDataDisable = false;
         };
+        var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             // hiding the command column in row mode
             e.component.columnOption("command:edit", "visible", false);
             this.selectTimeLapseGridDefaultIndex(e.component);
+            onContentReadySuper(e);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -973,11 +1005,18 @@ class DataSegmentDetailController extends DataSegmentController {
                 "elementId":          null
             };
 
-            newRow.id = self.isFirstTimeLapseRow ? 0 : self.nextTimeLapseId++;
-            self.timeLapseEventListData.push(newRow);
+            if (self.isFirstTimeLapseRow) {
+                newRow.id = 0;
+                self.timeLapseEventListData.unshift(newRow);
+                self.selectedTimeLapseIndex = 0;
+            } else {
+                newRow.id = self.nextTimeLapseId++;
+                self.timeLapseEventListData.push(newRow);
+                self.selectedTimeLapseIndex = self.timeLapseEventListData.length - 1;
+            }
+
             self.domain.saveDataDisable = false;
             self.isTimeLapseRowInsertEditing  = true;
-            self.selectedTimeLapseIndex = self.timeLapseEventListData.length - 1;
             self.isTimeLapseNewRow = true;
             self.isFirstTimeLapseRow = false;
         }
@@ -1286,7 +1325,7 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     disableCustomDataOp() {
-        return !this.domain.currentSelectedDataSegment;
+        return this.selectedElementType ? this.selectedElementType.id != 'customDataCalculation' : true;
     }
 }
 

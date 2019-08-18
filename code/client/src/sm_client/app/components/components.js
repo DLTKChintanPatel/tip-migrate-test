@@ -1,4 +1,4 @@
-// LINT_TAG 6E5EBE8853B0D40B88818357D639333F90A1B505AD6E7902FA80086D3B480406
+// LINT_TAG 7DDF9E5C089440AD31EC5E81C29AFE3F0F6C58148FB72DDC8061610AF27064D
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -167,9 +167,14 @@ import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
 import './fracas/fracas';
+import './accessControl/acAdministration/acGeneral/motd/motd';
 
 //Module specific angular modules
 import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
+import caNotificationTemplate from "./correctiveAction/caAdministration/caNotificationTemplate/caNotificationTemplate";
+import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
+import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
+import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -329,6 +334,11 @@ export default angular.module('app.components', [
     "app.traceconfigmassdataentry",
     "app.gagerr",
     riSkipLotGeneral.name,
-    "app.fracas"
+    "app.fracas",
+    ncNotificationTemplate.name,
+    chNotificationTemplate.name,
+    dmNotificationTemplate.name,
+    caNotificationTemplate.name,
+    "app.motd"
 ])
     .controller('ComponentController', ComponentController);

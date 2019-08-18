@@ -86,6 +86,18 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12 has-feedback">
+                                    <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    <input type="text" class="form-control"
+                                        ng-model="vm.domain.ncType.notiTempltWarnUser" ng-change="vm.dataModified()"
+                                        ng-disabled="vm.screenIsViewOnly" />
+                                    <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
+                                        ng-hide="vm.screenIsViewOnly"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
                         </fieldset>
                     </div>
                     <div class="col-md-6 col-xs-12 col-sm-6">
@@ -169,6 +181,18 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12 has-feedback">
+                                    <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    <input type="text" class="form-control"
+                                        ng-model="vm.domain.ncType.notiTempltEscalation" ng-change="vm.dataModified()"
+                                        ng-disabled="vm.screenIsViewOnly" />
+                                    <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
+                                        ng-hide="vm.screenIsViewOnly"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
                         </fieldset>
                     </div>
                 </div>
@@ -211,21 +235,81 @@
                                         <div class="row">
                                             <div class="col-md-12 col-xs-12 col-sm-12">
                                                 <div class="row margin-btn-rows">
-                                                    <div class="col-md-12 col-sm-12">
+                                                    <div class="col-md-6 col-sm-6">
                                                         <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"  ng-model="vm.domain.ncType.sendTaskEmailAssigned" ng-change="vm.dataModified()"/>
                                                         <label>{{vm.vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                     </div>
-                                                </div>
-                                                <div class="row margin-btn-rows">
-                                                    <div class="col-md-12 col-sm-12">
-                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0) || vm.domain.ncType.statusForTaskEmail == 'W'"  ng-model="vm.domain.ncType.sendTaskEmailApproved" ng-change="vm.dataModified()"/>
-                                                        <label>{{vm.vari[0].SEND_EMAIL_WHEN_NC_APPROVED}}</label>
+                                                    <div class="col-md-6 col-sm-6"
+                                                        ng-show="vm.domain.ncType.sendTaskEmailAssigned == 'T'">
+                                                        <div class="row margin-btn-rows">
+                                                            <div class="col-md-4 col-sm-4">
+                                                                <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                                            </div>
+                                                            <div class="col-md-8 col-sm-8">
+                                                                <input type="text" class="form-control"
+                                                                    ng-model="vm.domain.ncType.notiTempltAssigned"
+                                                                    ng-change="vm.dataModified()"
+                                                                    ng-disabled="vm.screenIsViewOnly" />
+                                                                <span
+                                                                    ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
+                                                                    ng-hide="vm.screenIsViewOnly"
+                                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                    class="form-control-feedback"><i
+                                                                        class="fa fa-ellipsis-v"></i></span>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                                 <div class="row margin-btn-rows">
-                                                    <div class="col-md-12 col-sm-12">
-                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0) || vm.domain.ncType.statusForTaskEmail == 'W'"  ng-model="vm.domain.ncType.sendTaskEmailPrior" ng-change="vm.dataModified()"/>
+                                                    <div class="col-md-6 col-sm-6">
+                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"  ng-model="vm.domain.ncType.sendTaskEmailApproved" ng-change="vm.dataModified()"/>
+                                                        <label>{{vm.vari[0].SEND_EMAIL_WHEN_NC_APPROVED}}</label>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-6"
+                                                        ng-show="vm.domain.ncType.sendTaskEmailApproved == 'T'">
+                                                        <div class="row margin-btn-rows">
+                                                            <div class="col-md-4 col-sm-4">
+                                                                <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                                            </div>
+                                                            <div class="col-md-8 col-sm-8">
+                                                                <input type="text" class="form-control"
+                                                                    ng-model="vm.domain.ncType.notiTempltApproved"
+                                                                    ng-change="vm.dataModified()"
+                                                                    ng-disabled="vm.screenIsViewOnly" />
+                                                                <span
+                                                                    ng-click="vm.openNotificationTemplateFindForm('notiTempltApproved')"
+                                                                    ng-hide="vm.screenIsViewOnly"
+                                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                    class="form-control-feedback"><i
+                                                                        class="fa fa-ellipsis-v"></i></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row margin-btn-rows">
+                                                    <div class="col-md-6 col-sm-6">
+                                                        <input type="checkbox"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || !vm.domain.ncType || !(vm.domain.ncType.ncTypePk > 0)"  ng-model="vm.domain.ncType.sendTaskEmailPrior" ng-change="vm.dataModified()"/>
                                                         <label>{{vm.vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-6"
+                                                        ng-show="vm.domain.ncType.sendTaskEmailPrior == 'T'">
+                                                        <div class="row margin-btn-rows">
+                                                            <div class="col-md-4 col-sm-4">
+                                                                <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                                            </div>
+                                                            <div class="col-md-8 col-sm-8">
+                                                                <input type="text" class="form-control"
+                                                                    ng-model="vm.domain.ncType.notiTempltTaskCompleted"
+                                                                    ng-change="vm.dataModified()"
+                                                                    ng-disabled="vm.screenIsViewOnly" />
+                                                                <span
+                                                                    ng-click="vm.openNotificationTemplateFindForm('notiTempltTaskCompleted')"
+                                                                    ng-hide="vm.screenIsViewOnly"
+                                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                    class="form-control-feedback"><i
+                                                                        class="fa fa-ellipsis-v"></i></span>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -276,3 +360,5 @@
         </div>
     </div>
 </div>
+
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>

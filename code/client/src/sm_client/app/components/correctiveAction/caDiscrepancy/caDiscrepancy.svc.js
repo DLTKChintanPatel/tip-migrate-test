@@ -1,4 +1,4 @@
-// LINT_TAG 26B6536D154E54555D2B67485B19C1ED3A2DE6D1B84C4E349AB4BDE3C5E92C7A
+// LINT_TAG F3B42A980F6A11F77CFC455E8CF41A6EA53A6228AF41DCD61628177BE1535350
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,10 @@ class caDiscrepancyService {
 
     getNextDateInRange(request) {
         return this.dataService.getNextDateInRange(request).then(result => result.data);
+    }
+
+    getCaClsLetter(request) {
+        return this.dataService.getCaClsLetter(request).then(result => result.data);
     }
 
     getCaTypeListGridColumns ( lang ) {

@@ -280,7 +280,7 @@
 		</div>
 	</div>
 </div> -->
-<div ng-if="vm.element.elementType == 'numbersearchable' && vm.element.isVisible && !vm.element.isReadOnly">
+<div ng-if="vm.element.elementType == 'numbersearchable' && vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -548,7 +548,7 @@
 	</div>
 	<div class="row">
 		<div class="col-sm-9">
-			<input id="{{vm.element.id}}" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="form-control col-md-6 {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 		<div class="col-sm-3" ng-if="!vm.element.dataSource[vm.element.bindValue]">
 			<span>

@@ -1,138 +1,127 @@
 // LINT_TAG 1EF35BF62AFADE6AD4C4E063E6AA297035D77A91CB84BF33686D0051A36B59BE
 'use strict';
 import $log from 'hlog';
-import FracasController from '../fracas.controller';
-import GridController from '../../grid/grid.controller';
-import { gridDoubleClick, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import MotdController from '../motd.controller';
 
-//This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
-//Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
-class FracasListController extends FracasController {
-    constructor ( dataService, fracasDomain, fracasListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( 'fracasList', dataService, fracasDomain, fracasListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
-
-        this.fracasListService = fracasListService;
-
-        this.fracasGridContainer = this.enums.FRACAS_LIST_GRID_CONTAINER;
-        this.fracasGenericName = this.enums.FRACAS_LIST_GRID_GENERIC_NAME;
-        this.fracasGridConfig = this.getGridConfig(this);
-
-        this.domain.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.domain.fracasListGridData,
-            "paginate": false
-        } );
+class MotdQueryController extends MotdController {
+    constructor(motdQueryService, dataService, $state, motdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super("motdQuery", motdQueryService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.motdQueryService = motdQueryService;
+        this.parentScope = $scope.$parent.$parent.vm;
     }
 
     clearQuery() {
-        this.domain.queryFracas = "";
-        this.domain.queryDesc = "";
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            "motdTitle":       null,
+            "expireDate":      null,
+            "readEveryLogin":  false,
+            "appliesToAc":     false,
+            "appliesToCa":     false,
+            "appliesToGt":     false,
+            "appliesToIp":     false,
+            "appliesToNc":     false,
+            "appliesToRi":     false,
+            "appliesToSn":     false,
+            "appliesToSpc":    false,
+            "appliesToSr":     false,
+            "appliesToAm":     false,
+            "appliesToCh":     false,
+            "appliesToTm":     false,
+            "appliesToDm":     false,
+            "appliesToDmv":    false,
+            "appliesToSpr":    false,
+            "appliesToSfe":    false,
+            "dmvUnrestricted": false
+        };
     }
 
-    runQuery() {
-        let params = {};
-        params.businessUnit = this.userData.businessUnit;
-        params.rStatus = this.domain.active ? 'A' : 'I';
-        params.fracasIdentifier = this.domain.queryFracas;
-        params.description = this.domain.queryDesc;
-        let self = this;
-        this.fracasListService.getFracasIdentifierList(params).then( data => {
-            $log.info("runQuery results: ", data);
-            if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+    queryData() {
+        $log.info( 'queryData' );
+
+        let expireDateTo = angular.copy(this.domain.queryData.expireDateTo);
+        let expireDateFrom = angular.copy(this.domain.queryData.expireDateFrom);
+
+        if (expireDateFrom && !expireDateTo) {
+            expireDateTo = expireDateFrom;
+        } else if (!expireDateFrom && expireDateTo) {
+            expireDateFrom = expireDateTo;
+        }
+
+        expireDateTo = expireDateTo ? moment(new Date(expireDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+
+        let params = {
+            "motdSn": this.domain.queryData.motdSn,
+            "motdTitle": this.domain.queryData.motdTitle,
+            "expireDateFrom": expireDateFrom,
+            "expireDateTo": expireDateTo,
+            "readEveryLogin": this.domain.queryData.readEveryLogin == null ? null : (this.domain.queryData.readEveryLogin ? 'T' : 'F'),
+            "appliesToAc": this.domain.queryData.appliesToAc == null ? null : (this.domain.queryData.appliesToAc ? 'T' : 'F'),
+            "appliesToCa": this.domain.queryData.appliesToCa == null ? null : (this.domain.queryData.appliesToCa ? 'T' : 'F'),
+            "appliesToGt": this.domain.queryData.appliesToGt == null ? null : (this.domain.queryData.appliesToGt ? 'T' : 'F'),
+            "appliesToIp": this.domain.queryData.appliesToIp == null ? null : (this.domain.queryData.appliesToIp ? 'T' : 'F'),
+            "appliesToNc": this.domain.queryData.appliesToNc == null ? null : (this.domain.queryData.appliesToNc ? 'T' : 'F'),
+            "appliesToRi": this.domain.queryData.appliesToRi == null ? null : (this.domain.queryData.appliesToRi ? 'T' : 'F'),
+            "appliesToSn": this.domain.queryData.appliesToSn == null ? null : (this.domain.queryData.appliesToSn ? 'T' : 'F'),
+            "appliesToSpc": this.domain.queryData.appliesToSpc == null ? null : (this.domain.queryData.appliesToSpc ? 'T' : 'F'),
+            "appliesToSr": this.domain.queryData.appliesToSr == null ? null : (this.domain.queryData.appliesToSr ? 'T' : 'F'),
+            "appliesToAm": this.domain.queryData.appliesToAm == null ? null : (this.domain.queryData.appliesToAm ? 'T' : 'F'),
+            "appliesToCh": this.domain.queryData.appliesToCh == null ? null : (this.domain.queryData.appliesToCh ? 'T' : 'F'),
+            "appliesToTm": this.domain.queryData.appliesToTm == null ? null : (this.domain.queryData.appliesToTm ? 'T' : 'F'),
+            "appliesToDm": this.domain.queryData.appliesToDm == null ? null : (this.domain.queryData.appliesToDm ? 'T' : 'F'),
+            "appliesToDmv": this.domain.queryData.appliesToDmv == null ? null : (this.domain.queryData.appliesToDmv ? 'T' : 'F'),
+            "appliesToSpr": this.domain.queryData.appliesToSpr == null ? null : (this.domain.queryData.appliesToSpr ? 'T' : 'F'),
+            "appliesToSfe": this.domain.queryData.appliesToSfe == null ? null : (this.domain.queryData.appliesToSfe ? 'T' : 'F'),
+            "dmvUnrestricted": this.domain.queryData.dmvUnrestricted == null ? null : (this.domain.queryData.dmvUnrestricted ? 'T' : 'F'),
+            "businessUnit": this.userData.businessUnit,
+        };
+
+        this.motdQueryService.getMotdQueryResult( params ).then( data => {
+            $log.info( 'motdList: ', data );
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.fracasListGridData = data.gFracasIdentifierList;
+                let modifiedData = data.motdList.map(row => {
+                    row.expireDateValue = this.dateToFrmtDateDetailed(row.expireDate);
+                    row.readEveryLoginValue = row.readEveryLogin == 'T' ? true : false;
+                    row.appliesToAcValue = row.appliesToAc == 'T' ? true : false;
+                    row.appliesToCaValue = row.appliesToCa == 'T' ? true : false;
+                    row.appliesToGtValue = row.appliesToGt == 'T' ? true : false;
+                    row.appliesToIpValue = row.appliesToIp == 'T' ? true : false;
+                    row.appliesToNcValue = row.appliesToNc == 'T' ? true : false;
+                    row.appliesToRiValue = row.appliesToRi == 'T' ? true : false;
+                    row.appliesToSnValue = row.appliesToSn == 'T' ? true : false;
+                    row.appliesToSpcValue = row.appliesToSpc == 'T' ? true : false;
+                    row.appliesToSrValue = row.appliesToSr == 'T' ? true : false;
+                    row.appliesToAmValue = row.appliesToAm == 'T' ? true : false;
+                    row.appliesToChValue = row.appliesToCh == 'T' ? true : false;
+                    row.appliesToTmValue = row.appliesToTm == 'T' ? true : false;
+                    row.appliesToDmValue = row.appliesToDm == 'T' ? true : false;
+                    row.appliesToDmvValue = row.appliesToDmv == 'T' ? true : false;
+                    row.appliesToSprValue = row.appliesToSpr == 'T' ? true : false;
+                    row.appliesToSfeValue = row.appliesToSfe == 'T' ? true : false;
+                    row.dmvUnrestrictedValue = row.dmvUnrestricted == 'T' ? true : false;
+                    return row;
+                });
+                this.domain.originalGridData = modifiedData;
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedRecord = null;
+                this.$state.go('app.motd.motdlist');
             }
-        });
+        } );
     }
 
-    getGridConfig(self) {
-        $log.info("getGridConfig");
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = self.fracasListService.getFracasListColumns( self.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        };
-        gridConfig.paginate = false;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady( e );
-            var dataGrid = getGridInstance( this.fracasGridContainer );
-
-            let filter = dataGrid.getCombinedFilter();
-            $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-            var lastSelectedRow = self.domain.selectedRow;
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && lastSelectedRow == null ) {
-                e.component.selectRowsByIndexes( 0 );
-                if ( e.component.getSelectedRowsData( 0 )[0] ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
-                    self.domain.selectedRow = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.currentRecordIndex = 0;
-                }
-            } else if ( lastSelectedRow ) {
-                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
-                //self.setHeaderInfo(lastSelectedRow, this.parentScope);
-            }
-
-            this.domain.mapSource.filter( filter ? filter : null );
-            this.domain.mapSource.sort( sortOptions ? sortOptions : null );
-
-            this.domain.currentGridResults = this.domain.mapSource.store()._array;
-
-            if ( filter || sortOptions ) {
-                this.domain.mapSource.load()
-                    .done( function ( items ) {
-                        $log.info( 'My filtered datasource', items );
-                        self.domain.currentGridResults = items;
-                        if ( !self.firstLoad ) {
-                            self.domain.currentRecordIndex = 0;
-                            self.domain.selectedRow = self.domain.currentGridResults[self.domain.currentRecordIndex];
-                            self.changeSelectedRow();
-                        } else {
-                            self.firstLoad = false;
-                        }
-                    } );
-            }
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            if ( e.key ) {
-                self.domain.selectedRow = e.data;
-                self.domain.origRow = angular.copy(self.domain.selectedRow);
-                self.domain.currentRecordIndex = e.rowIndex;
-            }
-            if (gridDoubleClick(e)) {
-                this.$state.go("app.fracas.fracasdetail");
-            }
-        };
-        gridConfig.stateStoring = initGridStateStoring( this, this.fracasGridContainer, this.fracasGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.fracasGridContainer, this.fracasGenericName, this.fracasGridConfig, this.vari[0] );
-
-        return gridConfig;
+    dateChanged(dateField) {
+        if(this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
+            this.domain.queryData[dateField] = null;
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 
-    changeSelectedRow () {
-        let dataGrid = getGridInstance( this.fracasGridContainer );
-        dataGrid.selectRows( [ this.domain.selectedRow ], false );
-    }
 }
 
-export default FracasListController;
+export default MotdQueryController;

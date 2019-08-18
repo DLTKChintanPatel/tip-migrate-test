@@ -1,4 +1,4 @@
-// LINT_TAG 7C9A794B2FB9A7CFE6010C14980CCE57BF5FD0F765C65B9D354E82755D6A8686
+// LINT_TAG 4149D675F2AA23C922485E04CDBE1965524050189B330FA8259CC932FC3B54CD
 /**
  * Base controller class
  */
@@ -40,8 +40,15 @@ class ComponentController {
             this.userData = dataService.getUser().getUserData();
             if (this.userData) {
                 if (!domain.businessUnit || (domain.businessUnit && domain.businessUnit != this.userData.businessUnit)) {
+                    let callConstructor = true;
+                    if (!domain.businessUnit) {
+                        //Most likely a class like MessageBoxDialogService
+                        callConstructor = false;
+                    }
                     domain.businessUnit = this.userData.businessUnit;
-                    domain.constructor();
+                    if (callConstructor && domain.constructor.length == 0) {
+                        domain.constructor();
+                    }
                 }
             }
         }
@@ -1382,7 +1389,7 @@ class ComponentController {
     }
     handleBarcode(barcode, partNumberFunc, serialNumberFunc) {
         let matches = barcode.match(/^(.*)\|(.*)$/);
-        if (matches.length === 3) {
+        if (matches && matches.length === 3) {
             if (partNumberFunc) {
                 partNumberFunc(matches[1]);
             }

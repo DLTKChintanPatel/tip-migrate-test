@@ -21,7 +21,7 @@
                         {{vm.vari[0].OUTBOUND_INTERFACE}}
                     </a>
                 </li>
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:20em"
+                <li id="oracle" role="presentation" ui-sref-active="active" style="max-width:20em"
                     ng-show="vm.domain.hasOracleInterfaceProfile">
                     <a id="nav_sub_tab_outbound_interface" ng-attr-title="{{vm.vari[0].ORACLE_INTERFACE}}"
                         class="inner_tab wrap-lablel"
@@ -29,6 +29,16 @@
                         aria-controls="tab_oracle"
                         role="tab">
                         {{vm.vari[0].ORACLE_INTERFACE}}
+                    </a>
+                </li>
+                <li id="deltek" role="presentation" ui-sref-active="active" style="max-width:20em"
+                    ng-show="vm.domain.hasOracleInterfaceProfile">
+                    <a id="nav_sub_tab_outbound_interface" ng-attr-title="{{vm.vari[0].DELTEK_INTERFACE}}"
+                        class="inner_tab wrap-lablel"
+                        ui-sref="app.accesscontrol.businessunitsetup.businessunitinterface.businessunitdeltekinterface"
+                        aria-controls="tab_oracle"
+                        role="tab">
+                        {{vm.vari[0].DELTEK_INTERFACE}}
                     </a>
                 </li>
             </ul>

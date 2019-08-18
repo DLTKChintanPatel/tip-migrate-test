@@ -97,8 +97,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.isFromNcUIConfig ) {
             self.activate();
         } else {
+            if (this.domain.isNcUpdating || this.domain.isNcCreating) {
             self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
             angular.element( '#warningMessNcCause' ).modal( 'show' );
+        }
         }
         setTimeout( function () {
             self.dataLoading = false;
@@ -352,7 +354,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     populateCodes () {
         this.ncLineItem.causeCodeList = [];
         if ( this.ncDomainData.ncCauseCodes ) {
-            this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes;
+            this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes.filter(row => row.ncTraceCauseScr === "T") ;
         }
         this.ncLineItem.correctCodeList = [];
         if ( this.ncDomainData.ncCaCodes ) {
@@ -632,16 +634,18 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         }
     }
 
-    setScreenViewOnly () {
-        this.setIsStatusViewOnly( true );
+    setScreenViewOnly (canEditThisStatus) {
+        this.setIsStatusViewOnly( true, canEditThisStatus );
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
-    setIsStatusViewOnly ( disabled ) {
+    setIsStatusViewOnly ( disabled, canEditThisStatus ) {
+        if (!canEditThisStatus) {
         this.isStatusViewOnly = disabled;
+        }
         this.domain.setProcessEnabled( !disabled );
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -713,6 +717,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             }
             if ( this.isRequired( "caCode", this.ncLineItem.caCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
+                this.checkModifyNclineC();
+                return false;
+            }
+            if (this.ncLineItem.caCode && this.ncType.srCauseCodeUsedFromTab == 'C' && this.checkIfSupplierNeeded(this.ncLineItem, this.ncDomainData.ncCauseCodes, "caCode", "warningMessNcCause")) {
                 this.checkModifyNclineC();
                 return false;
             }
@@ -874,7 +882,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     changeState () {
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
-            super.navigateToPage( 'ncdiscrepancy' );
+            let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 75) : false;
+            super.navigateToPage( 'ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75 } );
+            // super.navigateToPage( 'ncdiscrepancy' );
         } else if ( this.ncRecord.ncStatus == 'WD' ) {
             if (this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
                 // this.$state.go('app.nonconformance.ncidentification');
@@ -951,8 +961,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             }
                         }
                     }
+                    let canEditThisStatus = this.ncRecord.ncStatus == "WCA" || this.canEditWithoutReverse;
                     if ( !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) || (this.domain.isNCOnHold()) ) {
-                        this.setScreenViewOnly();
+                        this.setScreenViewOnly(canEditThisStatus);
                     }
                 }
 

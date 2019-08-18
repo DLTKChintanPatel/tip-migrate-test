@@ -215,7 +215,43 @@
             </fieldset>
         </div>
     </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">Notification</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.chTypeExt.notiTempltReassigned"
+                                       ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"/>
+                                <span ng-click="vm.openNotificationTemplateFindForm()"
+                                      ng-hide="vm.domain.isScreenReadOnly"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-sm-12">
+                                <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CH_REASSIGNMENTS}}">
+                                    <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.chTypeExt.useEmailForCh"
+                                           ng-true-value="'T'" ng-false-value="'F'"
+                                           ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
+                                    {{vm.vari[0].SEND_EMAILS_WITH_CH_REASSIGNMENTS}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
 </div>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>

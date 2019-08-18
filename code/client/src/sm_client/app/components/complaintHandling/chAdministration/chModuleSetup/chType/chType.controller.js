@@ -1,4 +1,4 @@
-// LINT_TAG B63A140D51D14D8627E8A2E0CE4F04260688F14AA9E44B93D3408E39251F443F
+// LINT_TAG FC3189C807EE3E16FA25FDC577C59365E8A7B44357842A8C6BD0BCF42D7563CF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -35,7 +35,7 @@ class ChTypeController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.chtype")){
+        if (!this.$state.previousState.name.includes("app.chtype")) {
             this.domain.clear();
         }
 
@@ -50,8 +50,8 @@ class ChTypeController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
-            if(!this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+            if (!this.domain.showHistory) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -127,7 +127,7 @@ class ChTypeController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -135,31 +135,31 @@ class ChTypeController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            chType: this.domain.currentSelectedRecord,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
-        }
+            "chType":       this.domain.currentSelectedRecord,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
         this.chTypeService.deleteChType(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
-        })
+        });
     }
 
     removeFromGrid() {
-        if(this.domain.chTypeGridData.length > 0) {
+        if (this.domain.chTypeGridData.length > 0) {
             let index = this.domain.chTypeGridData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
-            if(index != -1) {
+            if (index != -1) {
                 this.domain.chTypeGridData.splice(index, 1);
                 index = this.domain.chTypeGridOriginalData.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
                 this.domain.chTypeGridOriginalData.splice(index, 1);
                 index = this.domain.chTypeGridResults.findIndex(item => item.type === this.domain.currentSelectedRecord.type);
                 this.domain.chTypeGridResults.splice(index, 1);
                 this.domain.createMapSource();
-                if(this.domain.chTypeGridResults.length > 0) {
-                    if(this.domain.chTypeGridResults.length == index) {
+                if (this.domain.chTypeGridResults.length > 0) {
+                    if (this.domain.chTypeGridResults.length == index) {
                         index--;
                     }
                     this.domain.currentRecordIndex = index;
@@ -175,17 +175,17 @@ class ChTypeController extends ComponentController {
     saveChanges() {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
-            chType: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
-            memoText: this.domain.currentSelectedRecord.memoText,
-            memoTextEdited: this.domain.memoTextEdited
-        }
-        if(params.chType.chType && params.chType.chType != '') {
-            if((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
+            "chType":         this.domain.currentSelectedRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.domain.currentSelectedRecord.memoText,
+            "memoTextEdited": this.domain.memoTextEdited,
+        };
+        if (params.chType.chType && params.chType.chType != '') {
+            if ((!params.chType.dfltApprGrpWe && params.chType.dfltApprGrpWeCc) ||
              (!params.chType.dfltApprGrpWca && params.chType.dfltApprGrpWcaCc) ||
              (!params.chType.dfltApprGrpWcl && params.chType.dfltApprGrpWclCc)) {
-                 let warningMessage = this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE');
-                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.getVariMessage('CANNOT_ENTER_A_C_EMAIL_RECIPIENT_FOR_AUTO_ASSIGNING_WITHOUT_ALSO_HAVING_A_PRIMARY_ASSIGNEE');
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveUpdateChType(params);
             }
@@ -196,24 +196,24 @@ class ChTypeController extends ComponentController {
 
     saveUpdateChType(params) {
         this.chTypeService.saveUpdateChType(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                if(data.message == "CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION") {
+                if (data.message == "CH_HISTORY_RECORD_ACTIVATION_CONFIRMATION") {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             let paramsToReactivate = {
-                                chType: this.domain.currentSelectedRecord,
-                                businessUnit: this.domain.currentSelectedRecord.businessUnit,
-                                histReactivate: true
-                            }
+                                "chType":         this.domain.currentSelectedRecord,
+                                "businessUnit":   this.domain.currentSelectedRecord.businessUnit,
+                                "histReactivate": true
+                            };
                             this.saveUpdateChType(paramsToReactivate);
-                        } else if(response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             let paramsToReactivate = {
-                                chType: this.domain.currentSelectedRecord,
-                                businessUnit: this.domain.currentSelectedRecord.businessUnit,
-                                histReactivate: true,
-                                useDefaultForReactivate: true
-                            }
+                                "chType":                  this.domain.currentSelectedRecord,
+                                "businessUnit":            this.domain.currentSelectedRecord.businessUnit,
+                                "histReactivate":          true,
+                                "useDefaultForReactivate": true
+                            };
                             this.saveUpdateChType(paramsToReactivate);
                         }
                     });
@@ -229,7 +229,7 @@ class ChTypeController extends ComponentController {
                 this.domain.setCustomerTypeDetails();
                 this.scope.$broadcast("CH_TYPE_RECORD_CHANGED");
             }
-        })
+        });
     }
 
     cancelChanges() {
@@ -240,181 +240,187 @@ class ChTypeController extends ComponentController {
 
     getNewCHType() {
         return {
-            activateParallelEmails: "F",
-            activateWa: "F",
-            activateWc: "F",
-            activateWca: "F",
-            activateWcl: "F",
-            activateWe: "F",
-            allowPopupPrinting: "T",
-            allowPortalViewWoCause: "F",
-            alwEditWoRevPopup: "F",
-            alwRvrsFromCls: "F",
-            alwVdFromCls: "T",
-            alwVdFromNew: "T",
-            alwVdFromWa: "T",
-            alwVdFromWc: "T",
-            alwVdFromWca: "T",
-            alwVdFromWcl: "T",
-            alwVdFromWe: "T",
-            attachmentGrp: 0,
-            autoAssignAuthorWa: "F",
-            autoAssignAuthorWc: "F",
-            autoAssignAuthorWca: "F",
-            autoAssignAuthorWcl: "F",
-            autoAssignAuthorWe: "F",
-            businessUnit: this.userData.businessUnit,
-            chShowCaDesc: "F",
-            chShowCcDesc: "F",
-            chType: null,
-            chTypePk: null,
-            combineWpWcTabs: "F",
-            commentsMtsn: 0,
-            complaintValidate: "O",
-            contractValidate: "O",
-            customerQarNumValidate: "O",
-            customerTypeValidate: "O",
-            customerValidate: "O",
-            deviceRelValidate: "O",
-            deviceRelValidate2: "O",
-            deviceRelValidate3: "O",
-            deviceSiteLocValidate: "O",
-            deviceTypeValidate: "O",
-            dfltApprGrpWc: null,
-            dfltApprGrpWcCc: null,
-            dfltApprGrpWca: null,
-            dfltApprGrpWcaCc: null,
-            dfltApprGrpWcl: null,
-            dfltApprGrpWclCc: null,
-            dfltApprGrpWe: null,
-            dfltApprGrpWeCc: null,
-            dfltChLotQty: null,
-            dfltChQtyCh: null,
-            dfltCustomerType: null,
-            dfltDeviceSiteLoc: null,
-            dfltDeviceType: null,
-            dfltEventLocation: null,
-            dfltLotNumber: null,
-            dfltManufactureSite: null,
-            dfltProductModelNum: null,
-            dfltSourceCode: null,
-            elapsedTimeIndValidate: "O",
-            environmentCodeValidate: "O",
-            escNotifyNew: null,
-            escNotifyWa: null,
-            escNotifyWc: null,
-            escNotifyWca: null,
-            escNotifyWcl: null,
-            escNotifyWe: null,
-            escOverdueNew: null,
-            escOverdueWa: null,
-            escOverdueWc: null,
-            escOverdueWca: null,
-            escOverdueWcl: null,
-            escOverdueWe: null,
-            eventLocationValidate: "O",
-            fillCaWca: "F",
-            fillCcWca: "F",
-            forceChSummary: "F",
-            forceCostWorkType: "F",
-            forceLotQty: "F",
-            forceReassignComment: "F",
-            forceReverseComment: "F",
-            frcCmpltCaPop: "F",
-            frcCmpltClsPop: "F",
-            frcCmpltCompPop: "F",
-            frcCmpltEvalPop: "F",
-            frcCmpltIdentPop: "F",
-            frcDsplyCaPop: "F",
-            frcDsplyClsPop: "F",
-            frcDsplyCompPop: "F",
-            frcDsplyEvalPop: "F",
-            frcDsplyIdentPop: "F",
-            institutionValidate: "O",
-            invoiceDocNumValidate: "O",
-            locationValidate: "O",
-            lockWorkSupervisorFld: "F",
-            lotCodeValidate: "O",
-            lotNumberValidate: "O",
-            manPartNumValidate: "O",
-            manSiteValidate: "O",
-            modelNumberValidate: "O",
-            ncType: null,
-            otherValidate: "O",
-            patientRelValidate: "O",
-            patientRelValidate2: "O",
-            patientRelValidate3: "O",
-            pnValidate: "O",
-            printCaPop: "F",
-            printClsPop: "F",
-            printCompPop: "F",
-            printEvalPop: "F",
-            printIdentPop: "F",
-            productGroupValidate: "O",
-            productSubGroupValidate: "O",
-            programValidate: "O",
-            projectValidate: "O",
-            pventClsWOpnCa: "F",
-            pventClsWOpnNc: "F",
-            quantityShippedValidate: "O",
-            reasCmntPrmpt: "F",
-            reqComplaintQuantity: "F",
-            reqCustQarNumber: "F",
-            reqCustomerNotified: "F",
-            reqDefectCode: "F",
-            reqDeviceType: "F",
-            reqEventDescription: "N",
-            reqInstitution: "F",
-            reqLotCode: "F",
-            reqModelNumber: "F",
-            reqNcIfValid: "F",
-            reqRmaNumber: "F",
-            reqValue: "F",
-            resetEscIfReassign: "T",
-            restrictCls: "F",
-            rmaNumberValidate: "O",
-            rstatus: "A",
-            rvrsCmntPrmpt: "F",
-            salesOrderLineitemValidate: "O",
-            salesOrderNumValidate: "O",
-            sourceValidate: "O",
-            supplierPartValidate: "O",
-            typeAdmin: null,
-            typeCaPopup: 0,
-            typeClsPopup: 0,
-            typeCompPopup: 0,
-            typeDesc: null,
-            typeEvalPopup: 0,
-            typeIdentPopup: 0,
-            typeOrder: null,
-            typeSpecTitle: null,
-            useCauseToTypeRel: "F",
-            useComplaintToTypeRel: "F",
-            useCustomerToPartRel: "F",
-            useDeviceToTypeRel: "F",
-            useSourceToTypeRel: "F",
-            useTypeToCaTypeRel: "F",
-            useTypeToProdGrpRel: "F",
-            useTypeToProdSubgrpRel: "F",
-            useTypeToProgramRel: "F",
-            usingCaTrace: "F",
-            usingNcTrace: "F",
-            validateFracasIdentifier: "O",
-            valueValidate: "O",
-            woValidate: "O",
-            workSupervisorValidate: "O"
-        }
+            "activateParallelEmails":     "F",
+            "activateWa":                 "F",
+            "activateWc":                 "F",
+            "activateWca":                "F",
+            "activateWcl":                "F",
+            "activateWe":                 "F",
+            "allowPopupPrinting":         "T",
+            "allowPortalViewWoCause":     "F",
+            "alwEditWoRevPopup":          "F",
+            "alwRvrsFromCls":             "F",
+            "alwVdFromCls":               "T",
+            "alwVdFromNew":               "T",
+            "alwVdFromWa":                "T",
+            "alwVdFromWc":                "T",
+            "alwVdFromWca":               "T",
+            "alwVdFromWcl":               "T",
+            "alwVdFromWe":                "T",
+            "attachmentGrp":              0,
+            "autoAssignAuthorWa":         "F",
+            "autoAssignAuthorWc":         "F",
+            "autoAssignAuthorWca":        "F",
+            "autoAssignAuthorWcl":        "F",
+            "autoAssignAuthorWe":         "F",
+            "businessUnit":               this.userData.businessUnit,
+            "chShowCaDesc":               "F",
+            "chShowCcDesc":               "F",
+            "chType":                     null,
+            "chTypePk":                   null,
+            "combineWpWcTabs":            "F",
+            "commentsMtsn":               0,
+            "complaintValidate":          "O",
+            "contractValidate":           "O",
+            "customerQarNumValidate":     "O",
+            "customerTypeValidate":       "O",
+            "customerValidate":           "O",
+            "deviceRelValidate":          "O",
+            "deviceRelValidate2":         "O",
+            "deviceRelValidate3":         "O",
+            "deviceSiteLocValidate":      "O",
+            "deviceTypeValidate":         "O",
+            "dfltApprGrpWc":              null,
+            "dfltApprGrpWcCc":            null,
+            "dfltApprGrpWca":             null,
+            "dfltApprGrpWcaCc":           null,
+            "dfltApprGrpWcl":             null,
+            "dfltApprGrpWclCc":           null,
+            "dfltApprGrpWe":              null,
+            "dfltApprGrpWeCc":            null,
+            "dfltChLotQty":               null,
+            "dfltChQtyCh":                null,
+            "dfltCustomerType":           null,
+            "dfltDeviceSiteLoc":          null,
+            "dfltDeviceType":             null,
+            "dfltEventLocation":          null,
+            "dfltLotNumber":              null,
+            "dfltManufactureSite":        null,
+            "dfltProductModelNum":        null,
+            "dfltSourceCode":             null,
+            "elapsedTimeIndValidate":     "O",
+            "environmentCodeValidate":    "O",
+            "escNotifyNew":               null,
+            "escNotifyWa":                null,
+            "escNotifyWc":                null,
+            "escNotifyWca":               null,
+            "escNotifyWcl":               null,
+            "escNotifyWe":                null,
+            "escOverdueNew":              null,
+            "escOverdueWa":               null,
+            "escOverdueWc":               null,
+            "escOverdueWca":              null,
+            "escOverdueWcl":              null,
+            "escOverdueWe":               null,
+            "eventLocationValidate":      "O",
+            "fillCaWca":                  "F",
+            "fillCcWca":                  "F",
+            "forceChSummary":             "F",
+            "forceCostWorkType":          "F",
+            "forceLotQty":                "F",
+            "forceReassignComment":       "F",
+            "forceReverseComment":        "F",
+            "frcCmpltCaPop":              "F",
+            "frcCmpltClsPop":             "F",
+            "frcCmpltCompPop":            "F",
+            "frcCmpltEvalPop":            "F",
+            "frcCmpltIdentPop":           "F",
+            "frcDsplyCaPop":              "F",
+            "frcDsplyClsPop":             "F",
+            "frcDsplyCompPop":            "F",
+            "frcDsplyEvalPop":            "F",
+            "frcDsplyIdentPop":           "F",
+            "institutionValidate":        "O",
+            "invoiceDocNumValidate":      "O",
+            "locationValidate":           "O",
+            "lockWorkSupervisorFld":      "F",
+            "lotCodeValidate":            "O",
+            "lotNumberValidate":          "O",
+            "manPartNumValidate":         "O",
+            "manSiteValidate":            "O",
+            "modelNumberValidate":        "O",
+            "ncType":                     null,
+            "otherValidate":              "O",
+            "patientRelValidate":         "O",
+            "patientRelValidate2":        "O",
+            "patientRelValidate3":        "O",
+            "pnValidate":                 "O",
+            "printCaPop":                 "F",
+            "printClsPop":                "F",
+            "printCompPop":               "F",
+            "printEvalPop":               "F",
+            "printIdentPop":              "F",
+            "productGroupValidate":       "O",
+            "productSubGroupValidate":    "O",
+            "programValidate":            "O",
+            "projectValidate":            "O",
+            "pventClsWOpnCa":             "F",
+            "pventClsWOpnNc":             "F",
+            "quantityShippedValidate":    "O",
+            "reasCmntPrmpt":              "F",
+            "reqComplaintQuantity":       "F",
+            "reqCustQarNumber":           "F",
+            "reqCustomerNotified":        "F",
+            "reqDefectCode":              "F",
+            "reqDeviceType":              "F",
+            "reqEventDescription":        "N",
+            "reqInstitution":             "F",
+            "reqLotCode":                 "F",
+            "reqModelNumber":             "F",
+            "reqNcIfValid":               "F",
+            "reqRmaNumber":               "F",
+            "reqValue":                   "F",
+            "resetEscIfReassign":         "T",
+            "restrictCls":                "F",
+            "rmaNumberValidate":          "O",
+            "rstatus":                    "A",
+            "rvrsCmntPrmpt":              "F",
+            "salesOrderLineitemValidate": "O",
+            "salesOrderNumValidate":      "O",
+            "sourceValidate":             "O",
+            "supplierPartValidate":       "O",
+            "typeAdmin":                  null,
+            "typeCaPopup":                0,
+            "typeClsPopup":               0,
+            "typeCompPopup":              0,
+            "typeDesc":                   null,
+            "typeEvalPopup":              0,
+            "typeIdentPopup":             0,
+            "typeOrder":                  null,
+            "typeSpecTitle":              null,
+            "useCauseToTypeRel":          "F",
+            "useComplaintToTypeRel":      "F",
+            "useCustomerToPartRel":       "F",
+            "useDeviceToTypeRel":         "F",
+            "useSourceToTypeRel":         "F",
+            "useTypeToCaTypeRel":         "F",
+            "useTypeToProdGrpRel":        "F",
+            "useTypeToProdSubgrpRel":     "F",
+            "useTypeToProgramRel":        "F",
+            "usingCaTrace":               "F",
+            "usingNcTrace":               "F",
+            "validateFracasIdentifier":   "O",
+            "valueValidate":              "O",
+            "woValidate":                 "O",
+            "workSupervisorValidate":     "O",
+            "chTypeExt":                  {
+                "useEmailForCh":        'T',
+                "notiTempltWarnUser":   'Default CH Escalation Template',
+                "notiTempltEscalation": 'Default CH Escalation Template',
+                "notiTempltReassigned": 'Default NC Notification Template',
+            }
+        };
     }
 
-    toggleHistory () { 
-        if(!this.domain.showHistory) {
-            if(this.domain.currentSelectedRecord) {
+    toggleHistory () {
+        if (!this.domain.showHistory) {
+            if (this.domain.currentSelectedRecord) {
                 let params = {
-                    chType: this.domain.currentSelectedRecord.chType,
-                    businessUnit: this.domain.currentSelectedRecord.businessUnit
+                    "chType":       this.domain.currentSelectedRecord.chType,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.chTypeService.getChTypeHistory(params).then(data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -457,16 +463,16 @@ class ChTypeController extends ComponentController {
     checkShouldPreventStateChange() {
         let shouldPreventStateChange = false;
         let goingToState = super.getGoingToState();
-        let relationTabList = ['chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
-            'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
-        let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
-            'chEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
-        if(relationTabList.indexOf(this.name) != -1) {
+        let relationTabList = [ 'chTypeRelApprovalGroup', 'chTypeRelCaType', 'chTypeRelCauseCode', 'chTypeRelComplaintCode', 'chTypeRelProcessReportType',
+            'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode' ];
+        let chTypeTabListWithoutListAndUiConfigTab = [ 'chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
+            'chEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment' ];
+        if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
-        } else if(chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
-            let allowedState = ['app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
+        } else if (chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
+            let allowedState = [ 'app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
                 'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chescalation',
-                'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment'];
+                'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment' ];
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
@@ -477,16 +483,21 @@ class ChTypeController extends ComponentController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
-                let shouldPreventStateChange = this.checkShouldPreventStateChange();
-                if (shouldPreventStateChange) {
-                    event.preventDefault();
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                {
+                    super.cleanup();
+                    $log.info( "goingtostate=", super.getGoingToState() );
+                    let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                    if (shouldPreventStateChange) {
+                        event.preventDefault();
+                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    doLogout = false;
                 }
-                doLogout = false;
                 break;
+            default: {
+                break;
+            }
         }
         return doLogout;
     }

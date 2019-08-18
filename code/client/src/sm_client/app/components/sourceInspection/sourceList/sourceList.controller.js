@@ -118,7 +118,7 @@ class SourceListController extends SourceInspectionController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e);
+            superOnContentReady(e, true);
             var dataGrid = getGridInstance(self.sourceListGridContainer);
             let filter = dataGrid.getCombinedFilter();
             $log.info('filter', filter);

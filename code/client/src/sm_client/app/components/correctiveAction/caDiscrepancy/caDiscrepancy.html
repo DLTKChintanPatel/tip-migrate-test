@@ -28,6 +28,7 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-if="!vm.isStatusViewOnly && vm.domain.getCaPwadmin().allowEarlyEditWclComments == 'T' && vm.caRecord.caStatus =='NEW'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromCaUIConfig || !vm.userData.isWebAdmin || !vm.caTypeDomain || vm.caTypeDomain.isScreenReadOnly"
                                 ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                     </div>
@@ -196,6 +197,25 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.changeDocumentType()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Model -->
+<div class="modal" id="closureCommentModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CLOSURE_COMMENTS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row"><div id="closureComments" contenteditable="true" class="form-control input-md" style="overflow:auto;height:400px" ng-model="vm.closureCommentsModel"></div></div>
+                <attachmentbar class="dropup" settings="vm.closureAttachmentSettings" class="form-control input-md" save-parent="vm.saveClosureAttachment(attachmentGrp)"></attachmentbar>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.saveClosureComments()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.cancelClosureComments()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

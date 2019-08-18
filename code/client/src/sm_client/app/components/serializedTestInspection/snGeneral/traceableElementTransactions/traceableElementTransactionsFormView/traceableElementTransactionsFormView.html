@@ -134,6 +134,10 @@
                         }}</label>
                     <input type="number"  class="form-control" ng-model="vm.record.stepOrderSub" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
                 </div>
+                <div class="col-md-4 col-sm-12 has-feedback">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}">{{vm.vari[0].WORK_SHIFT}}</label>
+                    <input type="text"  class="form-control" ng-model="vm.record.workShift" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12 has-feedback">
@@ -320,7 +324,7 @@
                                     <!-- <textarea ng-change="vm.updateText()" ng-disabled="vm.isSfeReadOnly"
                                         id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.caCodeNotes"
                                         ></textarea> -->
-                                    <div id="snComments" contenteditable="true" ng-model="vm.snComments" ng-change="vm.commentChanged()"   class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                                    <div id="snComments" contenteditable="true" ng-model="vm.snComments" ng-change="vm.commentChanged()"   class="form-control input-md" style="overflow:auto;height:200px"></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -338,7 +342,7 @@
                                     <!-- <textarea ng-change="vm.updateText()" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.caCodeNotes"
                                         ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
-                                        <div id="snSpecInst" contenteditable="false" ng-model="vm.snSpecInstText" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                                        <div id="snSpecInst" contenteditable="false" ng-model="vm.snSpecInstText" class="form-control input-md" style="overflow:auto;height:200px"></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -447,7 +451,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                            <div id="snCommentsHist" contenteditable="false" ng-model="vm.snCommentsHist" class="form-control input-md" style="overflow:auto;resize:both;height:200px"></div>
+                            <div id="snCommentsHist" contenteditable="false" ng-model="vm.snCommentsHist" class="form-control input-md" style="overflow:auto;height:200px"></div>
                             <attachmentbar settings="vm.commentsHistAttachSettings"></attachmentbar>
                         </fieldset>
                     </div>
@@ -470,3 +474,4 @@
 <tipworkcenterfind lang='vm.vari[0]' pagescope='vm'></tipworkcenterfind>
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 <tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
+<tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>

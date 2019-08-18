@@ -1,4 +1,4 @@
-// LINT_TAG 95F83DDAB0FDF7F8CB1FA9E3C71F645311673744F0A476A38085E3CE65D1713E
+// LINT_TAG 15F687996FC994290EADFFBE4666EFF71F8B71022E5CB541FFC5496EF375D81
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -301,11 +301,42 @@ class DataService {
             }
         });
     }
+
+    updateLoggedInUsers(api) {
+        // this.updateRequests(hideLoadPanel);
+        if (this.getUser() == undefined) {
+            return;
+        }
+        if (this.getUser().getUserData() == undefined) {
+            return;
+        }
+        if (this.getUser().getUserData().loginId == undefined) {
+            return;
+        }
+        if ((this.getUser().getUserData().businessUnit == undefined)) {
+            return;
+        } else {
+            let loginId = this.getUser().getUserData().loginId;
+            let businessUnit = this.getUser().getUserData().businessUnit;
+            let params = {
+                "loginId":      loginId,
+                "businessUnit": businessUnit,
+                "api":          api
+            };
+            let queryUrl = this.API_BASE_URL + "/saveOrUpdateLoggedInUsers";
+            let queryParams = angular.toJson(params);
+
+            //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+            return HTTP.get(this).put(queryUrl, queryParams);
+        }
+    }
+
     doPut(api, queryData, hideLoadPanel, customHeader) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
+        //this.updateLoggedInUsers(api);
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
@@ -707,6 +738,13 @@ class DataService {
         } else {
             return this.doPut('j_spring_security_logout', {});
         }
+    }
+    deleteLoggedInUsers(loginId, businessUnit) {
+        let params = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut('/deleteLoggedInUsers', params);
     }
     // Start NonconformanceClosureController
 
@@ -1506,6 +1544,18 @@ class DataService {
         return this.doPut('audit/getAuditResult', params);
     }
 
+    updateBlankResult(params) {
+        return this.doPut('audit/updateBlankResult', params);
+    }
+
+    deleteBlankResult(params) {
+        return this.doPut('audit/deleteBlankResult', params);
+    }
+
+    addAuditResult(params) {
+        return this.doPut('audit/addAuditResult', params);
+    }
+
     getAmMemoText(params) {
         return this.doPut('audit/memotext', params);
     }
@@ -2094,6 +2144,10 @@ class DataService {
 
     saveCaClosure(params) {
         return this.doPut('ca/saveClosure', params);
+    }
+
+    getCaClsLetter(params) {
+        return this.doPut('ca/getClsLetter', params);
     }
 
     // validatePO(params){
@@ -2916,6 +2970,19 @@ class DataService {
 
     voidNonconformance(params) {
         return this.doPut('nc/voidNonconformance', params);
+    }
+
+    // NC Popup 75
+    getNcPopup75Data(params) {
+        return this.doPut('nc/getNcPopup75Data', params);
+    }
+
+    saveUpdateNcPopup75DetailData(params) {
+        return this.doPut('nc/saveUpdateNcPopup75DetailData', params);
+    }
+
+    getPopupListData(params) {
+        return this.doPut('nc/getPopupListData', params);
     }
 
     // DEMO FOR CREE
@@ -6365,6 +6432,14 @@ class DataService {
         return this.doPut("ri/splitRiTransact", params);
     }
 
+    uploadRiCriteria(params) {
+        return this.doPut("ri/uploadRiCriteria", params);
+    }
+
+    uploadRiCriteriaResults(params) {
+        return this.doPut("ri/uploadRiCriteriaResults", params);
+    }
+
     listSpcCriteria(params) {
         return this.doPut('spc/listCriteria', params);
     }
@@ -7744,6 +7819,10 @@ class DataService {
         return this.doPut("interface/getAgentInfo", params);
     }
 
+    getAgentDetail(params) {
+        return this.doPut("interface/getAgentDetail", params);
+    }
+
     saveAgentsInfo(params) {
         return this.doPut("interface/saveAgentsInfo", params);
     }
@@ -7864,17 +7943,57 @@ class DataService {
         return this.doPut('ri/saveRiNumCustomDataCalcHist', params);
     }
 
-    static factory($q, $http, restService) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new DataService($q, $http, restService);
+    getTimeLapseOperationData(params){
+        return this.doPut('sf/getTimeLapseOperationData', params)
     }
 
+    getTimeLapseWarningData(params) {
+        return this.doPut('sf/getTimeLapseWarningData', params);
+    }
+
+    getCustomDataCalcRunTimeDataForSn(params) {
+        return this.doPut('sn/dataCapture/getCustDataCalcRunTimeForSn', params);
+    }
+
+    saveCustomDataCalcRunTimeDataForSn(params) {
+        return this.doPut('sn/dataCapture/saveCustDataCalcRunTimeForSn', params);
+    }
+
+    getLoggedInUsersList(params) {
+        return this.doPut('/getLoggedInUsersList', params);
+    }
+
+    getNotificationTemplates(params) {
+        return this.doPut("notificationTemplate/getNotificationTemplates", params);
+    }
+
+    saveNotificationTemplate(params) {
+        return this.doPut("notificationTemplate/saveNotificationTemplate", params);
+    }
+
+    deleteNotificationTemplate(params) {
+        return this.doPut("notificationTemplate/deleteNotificationTemplate", params);
+    }
+
+    getEmailMsg(params) {
+        return this.doPut("interface/getEmailMsg", params);
+    }
+
+    getMotdQueryResult(params) {
+        return this.doPut('/getMotdQueryResult', params);
+    }
+    
     saveOperationTimeLapseData(params) {
         return this.doPut('dataCapture/createOrUpdateOperationTimeLapse', params);
     }
 
     getOperationTimeLapseData(params) {
         return this.doPut('dataCapture/getOperationTimeLapseList', params);
+    }
+
+    static factory($q, $http, restService) {
+        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
+        return new DataService($q, $http, restService);
     }
 }
 

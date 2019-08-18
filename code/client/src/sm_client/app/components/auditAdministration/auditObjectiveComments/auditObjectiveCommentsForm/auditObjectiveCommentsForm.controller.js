@@ -13,25 +13,27 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
         $scope.$on('AOC_RECORD_CHANGED', function (event, arg) {
             self.getMemo();
-            if (self.editorInstance) {
-                if (self.domain.readOnly || self.domain.notCurBU) {
-                    self.editorInstance.option('readOnly', true);
-                } else {
-                    self.editorInstance.option('readOnly', false);
-                }
-            }
+            $('#commentsMemo').attr('contenteditable', !self.domain.readOnly && !self.domain.notCurBU);
+            // if (self.editorInstance) {
+            //     if (self.domain.readOnly || self.domain.notCurBU) {
+            //         self.editorInstance.option('readOnly', true);
+            //     } else {
+            //         self.editorInstance.option('readOnly', false);
+            //     }
+            // }
         });
 
         $scope.$on('AOC_RECORD_CREATE', function (event, arg) {
             self.createNewComment();
+            $('#commentsMemo').attr('contenteditable', !self.domain.readOnly && !self.domain.notCurBU);
 
-            if (self.editorInstance) {
-                if (self.domain.readOnly || self.domain.notCurBU) {
-                    self.editorInstance.option('readOnly', true);
-                } else {
-                    self.editorInstance.option('readOnly', false);
-                }
-            }
+            // if (self.editorInstance) {
+            //     if (self.domain.readOnly || self.domain.notCurBU) {
+            //         self.editorInstance.option('readOnly', true);
+            //     } else {
+            //         self.editorInstance.option('readOnly', false);
+            //     }
+            // }
         });
 
         $scope.$on('AOC_RECORD_DELETE', function (event, arg) {
@@ -44,32 +46,38 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
 
         $scope.$on('AOC_RECORD_CANCEL', function (event, arg) {
             self.changeCancel();
-            if (self.editorInstance) {
-                if (self.domain.readOnly || self.domain.notCurBU) {
-                    self.editorInstance.option('readOnly', true);
-                } else {
-                    self.editorInstance.option('readOnly', false);
-                }
-            }
+            $('#commentsMemo').attr('contenteditable', !self.domain.readOnly && !self.domain.notCurBU);
+            // if (self.editorInstance) {
+            //     if (self.domain.readOnly || self.domain.notCurBU) {
+            //         self.editorInstance.option('readOnly', true);
+            //     } else {
+            //         self.editorInstance.option('readOnly', false);
+            //     }
+            // }
         });
-
+        // let editable = document.getElementById('commentsMemo');
+        // editable.addEventListener('input', () => {
+        //     this.memoTextModified();
+        // });
         $log.info("state: ", this.state);
         if (this.state.params.isNew) {
             this.createNewComment();
-            if (self.editorInstance) {
-                self.editorInstance.option('readOnly', false);
-            }
+            // if (self.editorInstance) {
+            //     self.editorInstance.option('readOnly', false);
+            // }
+            $('#commentsMemo').attr('contenteditable', true);
         } else {
             this.getMemo();
-            if (this.editorInstance) {
-                if (this.domain.readOnly || this.domain.notCurBU) {
-                    this.editorInstance.option('readOnly', true);
-                } else {
-                    this.editorInstance.option('readOnly', false);
+            $('#commentsMemo').attr('contenteditable', !this.domain.readOnly && !this.domain.notCurBU);
+            // if (this.editorInstance) {
+            //     if (this.domain.readOnly || this.domain.notCurBU) {
+            //         this.editorInstance.option('readOnly', true);
+            //     } else {
+            //         this.editorInstance.option('readOnly', false);
+            //     }
+            // }
                 }
             }
-        }
-    }
 
     getMemo() {
         if (this.domain.currentAOCRecord && this.domain.currentAOCRecord.objCommentMtsn) {
@@ -88,6 +96,7 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
                 } else {
                     self.domain.currentAOCRecord.commentChanged = false;
                     self.domain.currentAOCRecord.memoText = data.memoHtml;
+                    $('#commentsMemo').html(data.memoHtml);
                 }
             });
         }
@@ -111,6 +120,10 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
     saveRecord() {
         if (this.validateRecord()) {
             let params = angular.copy(this.domain.currentAOCRecord);
+
+            if (params.dateModified) {
+                params.dateModified = this.frmtDateDetailedToDate(params.dateModified, true);
+            }
             let memoTxt = this.domain.currentAOCRecord.memoText;
             let isNew = (params.amObjCommentsPk ? false : true);
             let self = this;
@@ -149,6 +162,12 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
         });
     }
 
+    memoTextModified() {
+        this.domain.currentAOCRecord.commentChanged = true;
+        this.domain.recordChanged = true;
+        this.domain.markChanged(true);
+    }
+
     changeCancel() {
         this.domain.setCurrentAOC(this.domain.origAOCRecord, this.userData.businessUnit);
         if ( this.domain.currentAOCRecord ) {
@@ -158,27 +177,27 @@ class AuditObjectiveCommentsFormController extends AuditObjectiveCommentsControl
         this.getMemo();
     }
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
-        editorConfig.readOnly = self.domain.readOnly;
-        editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            let instance = e.component;
-            self.editorInstance = e.component;
-            let quillInstance = instance.getQuillInstance();
-            quillInstance.on('text-change', function (delta, oldDelta, source) {
-                if (source == 'user') {
-                    self.domain.markChanged(true);
+    // getEditorConfig() {
+    //     let self = this;
+    //     let editorConfig = this.getDefaultHtmlEditorConfig();
+    //     editorConfig.height = 350;
+    //     editorConfig.readOnly = self.domain.readOnly;
+    //     editorConfig.onContentReady = (e) => {
+    //         $log.info('onContentReady');
+    //         let instance = e.component;
+    //         self.editorInstance = e.component;
+    //         let quillInstance = instance.getQuillInstance();
+    //         quillInstance.on('text-change', function (delta, oldDelta, source) {
+    //             if (source == 'user') {
+    //                 self.domain.markChanged(true);
+    //             }
+    //         });
+    //     };
+    //     editorConfig.bindingOptions = {
+    //         "value": 'vm.domain.currentAOCRecord.memoText'
+    //     };
+    //     return editorConfig;
+    // }
                 }
-            });
-        };
-        editorConfig.bindingOptions = {
-            "value": 'vm.domain.currentAOCRecord.memoText'
-        };
-        return editorConfig;
-    }
-}
 
 export default AuditObjectiveCommentsFormController;

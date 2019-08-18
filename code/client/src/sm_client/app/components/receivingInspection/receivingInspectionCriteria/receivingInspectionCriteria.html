@@ -40,7 +40,7 @@
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].INSTRUCTIONS }}</label>
                     <div id="instructions" contenteditable="true" class="form-control input-md" ng-model="vm.domain.currentSelectedRICriteria.instructionsText" 
-                        style="overflow:auto;resize:both;height:83px" ng-change="vm.changedInstructionsMemotext()"></div>
+                        style="overflow:auto;height:83px" ng-change="vm.changedInstructionsMemotext()"></div>
                 </div>
             </div>
             <div class="row">
@@ -54,7 +54,7 @@
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].RESULT }}</label>
                     <div id="resultRemarks" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()"
-                        ng-model="vm.domain.currentSelectedRICriteria.resultText" style="overflow:auto;resize:both;height:83px"></div>
+                        ng-model="vm.domain.currentSelectedRICriteria.resultText" style="overflow:auto;height:83px"></div>
                 </div>
             </div>
             <div class="row">
@@ -93,6 +93,7 @@
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.fieldReadOnly" ng-click="vm.riRecordToolsClick()" data-toggle="modal" data-target="#riRecordTools">{{vm.vari[0].RECORD_TOOLS}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-if="vm.domain.riFirstArticle" ng-click="vm.faiDetailOpen()">{{vm.vari[0].FAI_DETAIL}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-disabled="vm.domain.currentSelectedRICriteria.toleranceType !='C' || vm.domain.currentSelectedRICriteria.measurementType !='V'" ng-click="vm.customDataCalc()" >{{vm.vari[0].CUSTOM}}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.domain.riSetup.enableIpCriteriaImport == 'T' || !vm.riPwAdmin.allowIpResultsImport == 'T'" ng-disabled="vm.fieldReadOnly || !vm.domain.currentSelectedRICriteria.inspStatus == 'S'" ng-click="vm.importRiCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
         </div>
     </div>
 </div>

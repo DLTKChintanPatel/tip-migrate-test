@@ -1,4 +1,4 @@
-// LINT_TAG 95D736970D995CD383D43329619B74BEBEB07938FB5A5DC0C76D562D2F03F3AC
+// LINT_TAG 92FD4B5A0F9C2AA3E6D94D38488DDCE96240A9DF566DC46D5CEE164F40012D14
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -29,7 +29,7 @@ class CommonCriteriaFindFormController {
         this.commonCriteriaMRUValues = this.dataService.getMRUList( "commonCriteriaMRU" );
     }
 
-    setup(){
+    setup() {
         this.moduleType = moduleType;
     }
 
@@ -61,13 +61,13 @@ class CommonCriteriaFindFormController {
                     this.commonCriteriaListGridData = data.data.riCommCritList;
                 }
             } );
-        } else if( moduleType && moduleType == "AM" ) {
+        } else if ( moduleType && moduleType == "AM" ) {
             angular.element( '#commonCriteriaListTab' ).trigger( 'click' );
             this.commonCriteriaListGridData = [];
             let params = {
-                "critCode":       this.findForm.critCode,
-                "critDesc":       this.findForm.critDesc,
-                "businessUnit":   this.userData.businessUnit
+                "critCode":     this.findForm.critCode,
+                "critDesc":     this.findForm.critDesc,
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.findCommonCriteriaAmList( params ).then( data =>{
                 if ( data.data.message ) {
@@ -161,10 +161,10 @@ class CommonCriteriaFindFormController {
             this.addedColumns = true;
             var dataGrid = getGridInstance( this.commonCriteriaListGridContainer );
             dataGrid.addColumn({
-                    "alignment": 'center',
-                    "dataField": 'classification',
-                    "caption":   this.vari[0].CLASSIFICATION_CODE,
-                });
+                "alignment": 'center',
+                "dataField": 'classification',
+                "caption":   this.vari[0].CLASSIFICATION_CODE,
+            });
         }
     }
 
@@ -183,17 +183,17 @@ class CommonCriteriaFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption": lang.CRITERIA_REVISION        
+                "caption":   lang.CRITERIA_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'classification',
-                "caption": lang.CLASSIFICATION_CODE
+                "caption":   lang.CLASSIFICATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption": lang.SKILL_LEVEL
+                "caption":   lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',

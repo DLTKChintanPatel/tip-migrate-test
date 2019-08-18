@@ -1,4 +1,4 @@
-// LINT_TAG 3FF0E8C5FD3247A13428164456CF46314F7D6D3CD6845466CBE7A2F19DD52D49
+// LINT_TAG B6B0C0F8C3BA9C77F207173417C9C83F5A2F425D90E89EE43E75F18D0468464F
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -40,6 +40,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         super.activate();
         this.initializeVariables();
         this.screenIsViewOnly = false;
+        this.initializeCustomVariable();
         this.loadElements();
     }
 
@@ -54,50 +55,110 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
     }
 
-    updateRecordsToElementsRelation () {
-        let elementIds = {};
-        for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-            elementIds[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].isRequired ? "T" : "F";
+    getOperationTimeLapseDataList (customDataCaptureView) {
+        if ( customDataCaptureView.isDataModified ) {
+            this.isDataModified = true;
         }
-        if ( this.isDataModified ) {
-            let params = {
-                "enableDataCapture": this.enableCustomDataCapture,
-                "moduleFk":          this.operationRecord.goperationPk,
-                "moduleRev":         this.operationRecord.revision,
-                "moduleName":        "SN",
-                "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
-                "screenName":        "shopData",
-                "businessUnit":      this.userData.businessUnit
+        let operationTimeLapseDataList = [];
+        let attributes = customDataCaptureView.attributes;
+        for (let i = 0; i < attributes.length; i++) {
+            let operationTimeLapseObj = {
+                "gOperationPk":              this.operationRecord.goperationPk,
+                "gUiElementPk":              customDataCaptureView.guiElementsPk,
+                "dataSegmentPk":             attributes[i].guiElementsPk,
+                "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
+                "stepOrder":                 attributes[i].stepOrder,
+                "subStepOrder":              attributes[i].subStepOrder,
+                "opCodeRevision":            this.customRecordRev,
             };
-            this.saveConfiguration();
-            return this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
-                let message = data.message;
-                let isSuccess = false;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
-                } else {
-                    isSuccess = true;
-                    if ( data.customRecordDetail ) {
-                        this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                        this.dateModified = data.customRecordDetail.dateModified;
-                        this.whoModified = data.customRecordDetail.whoModified;
-                        this.customRecordRev = data.customRecordDetail.revision;
+            operationTimeLapseDataList.push(operationTimeLapseObj);
+        }
+        return operationTimeLapseDataList;
+    }
+
+    updateRecordsToElementsRelation () {
+        let isValidated = false;
+        isValidated = this.checkValidity(this.customDataCaptureView);
+
+        if ( isValidated ) {
+            let elementIds = {};
+            let operationTimeLapseDataList = [];
+            for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                elementIds[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].isRequired ? "T" : "F";
+            }
+            if ( this.isDataModified ) {
+                let params = {
+                    "enableDataCapture": this.enableCustomDataCapture,
+                    "moduleFk":          this.operationRecord.goperationPk,
+                    "moduleRev":         this.operationRecord.revision,
+                    "moduleName":        "SN",
+                    "loginId":           this.userData.loginId,
+                    "elementIds":        elementIds,
+                    "screenName":        "shopData",
+                    "businessUnit":      this.userData.businessUnit
+                };
+                this.saveConfiguration();
+                this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+                    } else {
+                        this.operationRecord = data.operationRecord;
+                        this.updateGridResult(this.operationRecord);
+
+                        if ( data.customRecordDetail ) {
+                            this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                            this.dateModified = data.customRecordDetail.dateModified;
+                            this.whoModified = data.customRecordDetail.whoModified;
+                            this.customRecordRev = data.customRecordDetail.revision;
+                        }
+
+                        for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                            if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
+                                let operationTimeLapseData = [];
+                                operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
+                                if ( operationTimeLapseData && operationTimeLapseData.length > 0 ) {
+                                    operationTimeLapseDataList = operationTimeLapseDataList.concat(operationTimeLapseData);
+                                }
+                            }
+                        }
+
+                        if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
+                            this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
+                                this.domain.saveDataDisable = true;
+                                if (data.operationUpdated) {
+                                    let formParams = {
+                                        "operationRecord": this.operationRecord
+                                    };
+                                    openOperationUpdateForm(this, formParams);
+                                }
+                                this.loadElements();
+                            });
+                        } else {
+                            this.isDataModified = false;
+                            this.domain.saveDataDisable = true;
+                            this.operationRecord = data.operationRecord;
+                            this.domain.currentSelectedOperationRecord = this.operationRecord;
+                            if (data.operationUpdated) {
+                                let formParams = {
+                                    "operationRecord": this.operationRecord
+                                };
+                                openOperationUpdateForm(this, formParams);
+                            }
+                        }
                     }
-                    this.isDataModified = false;
-                    this.domain.saveDataDisable = true;
-                    this.operationRecord = data.operationRecord;
-                    this.domain.currentSelectedOperationRecord = this.operationRecord;
-                    if (data.operationUpdated) {
-                        let formParams = {
-                            "operationRecord": this.operationRecord
-                        };
-                        openOperationUpdateForm(this, formParams);
-                    }
-                }
-                return isSuccess;
-            } );
+                } );
+            }
+        }
+    }
+
+    updateGridResult(operationRecord) {
+        let length = this.domain.currentOperationCodeGridResults.length;
+        for (let i = 0; i < length; i++) {
+            if ( this.domain.currentOperationCodeGridResults[i].goperationPk == operationRecord.goperationPk ) {
+                this.domain.currentOperationCodeGridResults[i] = angular.copy(operationRecord);
+            }
         }
     }
 
@@ -142,6 +203,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.prepareTimeLapseEvent(this.customDataCaptureView[i], false, i);
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
+                                if (this.customDataCaptureView[i].customGrid) {
+                                    this.customDataCalcGridData[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].customGrid;
+                                } else {
+                                    this.customDataCalcGridData[this.customDataCaptureView[i].elementId] = [];
+                                }
                             }
                         }
                         this.loadUILayout();
@@ -387,6 +455,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     } else {
                         this.prepareElementToDisplay( newElementToAdd );
                         this.customDataCaptureView.push( newElementToAdd );
+
+                        if (newElementToAdd.elementType === 'customDataCalculation') {
+                            if (newElementToAdd.customGrid) {
+                                this.customDataCalcGridData[newElementToAdd.elementId] = newElementToAdd.customGrid;
+                            } else {
+                                this.customDataCalcGridData[newElementToAdd.elementId] = [];
+                            }
+                        }
                         //Update the Piece Level grid
                         let updatedColumns = this.generateColumnsFromElements();
                         let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
@@ -570,6 +646,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.setScreenViewOnly();
         }
+        this.loadElements();
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -731,6 +808,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         gridConfig.onRowUpdating = e => {
             console.log(e);
             selectedRow.isDataModified = true;
+            this.isDataModified = true;
         };
 
         gridConfig['height'] = 400;
@@ -748,75 +826,52 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
     }
 
-    saveTimeLapseEventChanges (timeLapseDataSegmentPK) {
-        let timeLapseDataSegment = this.customDataCaptureView.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
-        let attributes = timeLapseDataSegment.attributes;
-        let error = false;
-        let operationTimeLapseList = [];
+    checkValidity(customDataCaptureView) {
         let warningMessage = "";
+        let error = false;
 
-        for (var i = 0; i < attributes.length; i++) {
-            if ( !attributes[i].operationCodeCollectionPk ) {
-                warningMessage = this.vari[0].PLEASE_ENTER_AN_OPERATION_CODE_COLLECTION_VALUE_BEFORE_CONTINUING;
-                error = true;
-            } else if ( !attributes[i].stepOrder ) {
-                warningMessage = this.vari[0].PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING;
-                error = true;
-            } else if ( !attributes[i].subStepOrder ) {
-                warningMessage = this.vari[0].PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING;
-                error = true;
-            }
-
-            if ( error ) {
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                break;
-            }
-
-            let operationTimeLapseObj = {
-                "gOperationPk":              this.operationRecord.goperationPk,
-                "gUiElementPk":              timeLapseDataSegmentPK,
-                "dataSegmentPk":             attributes[i].guiElementsPk,
-                "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
-                "stepOrder":                 attributes[i].stepOrder,
-                "subStepOrder":              attributes[i].subStepOrder
-            };
-            operationTimeLapseList.push(operationTimeLapseObj);
-        }
-
-        if (!error) {
-            this.isDataModified = true;
-            let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
-            if ( originalTimeLapseDataSegment ) {
-                this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(originalTimeLapseDataSegment), 1 );
-            }
-            this.originalTimeLapseEvents.push(angular.copy(timeLapseDataSegment));
-
-            const promise = this.updateRecordsToElementsRelation();
-            if (promise) {
-                promise.then(isSuccess => {
-                    if (isSuccess) {
-                        operationTimeLapseList = operationTimeLapseList.map(item => {
-                            item.opCodeRevision = this.operationRecord.revision;
-                            return item;
-                        });
-                        let params = {
-                            "timeLapseEventData": operationTimeLapseList
-                        };
-
-                        this.dataService.saveOperationTimeLapseData(params).then(data => {
-                            $log.info('routingList: ', data);
-                            if (data.data.message) {
-                                this.warningMessage = this.getVariMessage(data.data.message);
-                                angular.element('#generalRoutingOpWarningModal').modal('show');
-                            } else {
-                                timeLapseDataSegment.isDataModified = false;
-                                this.loadElements ();
-                            }
-                        });
+        for (let i = 0;i < customDataCaptureView.length;i++) {
+            if (customDataCaptureView[i].elementType === 'timeLapseEvent') {
+                let attributes = customDataCaptureView[i].attributes;
+                for (var j = 0; j < attributes.length; j++) {
+                    if ( !attributes[j].operationCodeCollectionPk ) {
+                        warningMessage = this.vari[0].PLEASE_ENTER_AN_OPERATION_CODE_COLLECTION_VALUE_BEFORE_CONTINUING;
+                        error = true;
+                    } else if ( !attributes[j].stepOrder ) {
+                        warningMessage = this.vari[0].PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING;
+                        error = true;
+                    } else if ( !attributes[j].subStepOrder ) {
+                        warningMessage = this.vari[0].PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING;
+                        error = true;
                     }
-                });
+
+                    if ( error ) {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        break;
+                    }
+                }
+                if ( error )
+                    break;
             }
         }
+
+        return !error;
+    }
+
+    saveTimeLapseEventChanges (operationTimeLapseDataList) {
+        let params = {
+            "timeLapseEventData": operationTimeLapseDataList
+        };
+
+        return this.dataService.saveOperationTimeLapseData(params).then(data => {
+            $log.info('routingList: ', data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            } else {
+                return data;
+            }
+        });
     }
 
     getDataSegments() {
@@ -872,6 +927,175 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 return data.data.timeLapseEventData;
             }
         });
+    }
+
+    initializeCustomVariable() {
+        this.retrievalMethods = [
+            {
+                "Method": "Entry"
+            },
+            {
+                "Method": "Formula"
+            },
+            {
+                "Method": "Polling"
+            },
+            {
+                "Method": "Static"
+            }
+        ];
+        this.customDataCalcGridData = {};
+        this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'displayOrder',
+                "allowEditing": true,
+                "caption":      lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'valueDesc',
+                "caption":   lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": "retrievalMethod",
+                "caption":   lang.RETRIEVAL_METHOD,
+                "lookup":    {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "method",
+                    "displayExpr": "method"
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deviceId',
+                "caption":   lang.DEVICE_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMin',
+                "caption":   lang.TOLERANCE_MIN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMax',
+                "caption":   lang.TOLERANCE_MAX
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'formula',
+                "caption":   lang.FORMULA
+            }
+        ];
+        return columns;
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+
+        gridConfig['selection'] = { "mode": 'single' };
+
+        gridConfig['editing'] =  { "mode": 'cell' };
+
+        gridConfig.onContentReady = ( e ) => {
+            this.customDataCalcGridInstance = e.component;
+        };
+
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.finalChekbox == "F") {
+                    if (e.dataField == "retrievalMethod") {
+                        e.editorOptions.readOnly = false;
+                    } else if (e.dataField == "deviceId") {
+                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
+                            e.editorOptions.readOnly = true;
+                        } else {
+                            e.editorOptions.readOnly = false;
+                        }
+                    } else if (e.dataField == "formula") {
+                        if (e.row.data.retrievalMethod != "Formula") {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
+                } else {
+                    e.row.data.retrievalMethod = "Formula";
+                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId") {
+                        e.editorOptions.readOnly = true;
+                    } else if (e.dataField == "formula") {
+                        e.editorOptions.readOnly = false;
+                    }
+                }
+            }
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
     }
 }
 

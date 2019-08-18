@@ -1,10 +1,10 @@
-// LINT_TAG 51602F16BB16A3ACD1B682DF69AD2093574B934DA57234E74F402B5E0DB65E8E
+// LINT_TAG D0AA47B27630B31A2C7124438565D4D36043A698E78591270B57029E94C36D4A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class SampleMethodToSampleSizeController extends ComponentController {
-    constructor(name, sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope,$timeout, messageDialogBoxService) {
+    constructor(name, sampleMethodToSampleSizeService, dataService, $state, sampleMethodToSampleSizeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = sampleMethodToSampleSizeDomain;
         this.Scope = $scope.vm;
@@ -35,7 +35,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
                 this.springlogout();
             }
         });
-        
+
         if (!this.$state.previousState.name.includes("app.codemaintenance.samplemethodtosamplesize")) {
             this.domain.clear();
         }
@@ -44,12 +44,11 @@ class SampleMethodToSampleSizeController extends ComponentController {
         if (this.domain.accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
         if (!this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -58,7 +57,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
 
     nextRecord() {
         if (!this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentSampleMethodGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -67,7 +66,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
 
     firstRecord() {
         if (!this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -76,7 +75,7 @@ class SampleMethodToSampleSizeController extends ComponentController {
 
     lastRecord() {
         if (!this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentSampleMethodGridResults && this.domain.currentSampleMethodGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentSampleMethodGridResults.length - 1;
             this.setRecord(this.domain.currentSampleMethodGridResults[this.domain.currentRecordIndex]);
@@ -144,7 +143,6 @@ class SampleMethodToSampleSizeController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default SampleMethodToSampleSizeController;

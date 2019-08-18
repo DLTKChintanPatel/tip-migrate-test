@@ -208,7 +208,8 @@ class NonconformanceDomain {
         return (!this.isNCOnHold() &&
             this.getNcData() &&
             this.getNcData().ncRecord &&
-            this.getNcData().ncRecord.ncStatus != 'CLS');
+            this.getNcData().ncRecord.ncStatus != 'CLS' &&
+            this.pwAdmin.alwReassign == 'T');
     }
 
     isNCOnHold() {

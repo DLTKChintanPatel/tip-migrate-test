@@ -1,4 +1,4 @@
-// LINT_TAG 4DCCA36DCEF718524F7FA8C5105FD9C0CA3B249785F43459FC33B5DE53D4C3CB
+// LINT_TAG E1AE3607491987B3377CB4940550FB5EA8B2B51713E28EB7EBFEFA9C52A0CC42
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -13,10 +13,10 @@ import {
 
 class RiMaintenanceClauseCodeController extends RiMaintenanceController {
     constructor(riMaintenanceClauseCodeService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $location, $timeout, riMaintenanceService, messageDialogBoxService) {
-        super("riMaintenanceClauseCode", riMaintenanceClauseCodeService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riMaintenanceClauseCode", riMaintenanceClauseCodeService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.riMaintenanceClauseCodeService = riMaintenanceClauseCodeService;
-        this.riMaintenanceService = riMaintenanceService
+        this.riMaintenanceService = riMaintenanceService;
         this.$location = $location;
         this.domain = riMaintenanceDomain;
         this.warningMessage = "";
@@ -46,8 +46,8 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
 
     createMapSource () {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.riMaintenanceClauseCodeListData,
-            paginate: false
+            "store":    this.riMaintenanceClauseCodeListData,
+            "paginate": false
         });
     }
 
@@ -69,7 +69,6 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
         this.riMaintenanceClauseCodeListGridConfig = this.riMaintenanceClauseCodeSetGridConfig( this );
     }
 
-    
     riMaintenanceClauseCodeSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getRiMaintenanceClauseCodeGridColumns( this.vari[0] );
@@ -101,9 +100,9 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    this.riMaintenanceClauseCodeListData = e.component.getSelectedRowsData(0)[0];
-                    if (this.riMaintenanceClauseCodeListData) {
-                        this.currentSelectedClauseCode = this.riMaintenanceClauseCodeListData;
+                    this.riMaintenanceClauseCodeData = e.component.getSelectedRowsData()[0];
+                    if (this.riMaintenanceClauseCodeData) {
+                        this.currentSelectedClauseCode = this.riMaintenanceClauseCodeData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -127,15 +126,17 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
                         });
                 }
             }
-        }; 
+        };
         gridConfig.onRowClick = (e) => {
             this.setClauseCode(e.data);
             this.currentClauseCodeIndex = e.rowIndex;
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if(e.selectedRowKeys.length > 0) {
-                e.component.byKey(e.selectedRowKeys[0]).then(keyData => {this.loadComment(keyData); });
+            if (e.selectedRowKeys.length > 0) {
+                e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
+                    this.loadComment(keyData);
+                });
             } else {
                 $("#clauseCodeNotes").html("");
                 this.clauseCodeAttachmentSettings.attachmentGrp = 0;
@@ -154,20 +155,20 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
         dataGrid.selectRows(this.currentSelectedClauseCode, false);
     }
 
-    allowFirst(){
+    allowFirst() {
         return this.currentClauseCodeIndex != 0 && this.riMaintenanceClauseCodeListData.length;
     }
-    
-    allowPrev(){
+
+    allowPrev() {
         return this.currentClauseCodeIndex != 0 && this.riMaintenanceClauseCodeListData.length;
     }
-    
-    allowNext(){
-        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length-1 && this.riMaintenanceClauseCodeListData.length;
+
+    allowNext() {
+        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length - 1 && this.riMaintenanceClauseCodeListData.length;
     }
 
     allowLast() {
-        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length-1 && this.riMaintenanceClauseCodeListData.length;
+        return this.currentClauseCodeIndex != this.riMaintenanceClauseCodeListData.length - 1 && this.riMaintenanceClauseCodeListData.length;
     }
 
     prevRecord() {
@@ -200,7 +201,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
 
     setClauseCode(record) {
         this.currentSelectedClauseCode = record;
-        if(record) {
+        if (record) {
             this.loadComment(record);
             this.changeSelectedRow();
         } else {
@@ -212,9 +213,9 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
 
     loadComment(keyData) {
         let memoRequestDto = {
-            "moduleType": "NC",
-            "rStatus": "A",
-            "mtsn": keyData.clauseMtsn,
+            "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         keyData.clauseMtsn,
             "businessUnit": keyData.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
@@ -232,7 +233,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
     loadRiMaintenanceClauseCodeList () {
         if ( this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.commRefNum ) {
             let params = {
-                "commRefNum": this.domain.modifiedRiIdentRec.riRecord.commRefNum,
+                "commRefNum":   this.domain.modifiedRiIdentRec.riRecord.commRefNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             };
             this.listRiMaintenanceClauseCodes( params ).then( data =>{
@@ -260,43 +261,43 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
     warningModalOkClick() {
         let action = this.clickOkAction;
         this.clickOkAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
 
-    listRiMaintenanceClauseCodes(params){
+    listRiMaintenanceClauseCodes(params) {
         return this.dataService.listCommodityCodeClauseCodeRelations(params).then(result => result.data);
     }
-    
+
     getRiMaintenanceClauseCodeGridColumns(lang) {
         let columns = [
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'clauseCode',
-                caption: lang.CLAUSE_ID
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'clauseCode',
+                "caption":      lang.CLAUSE_ID
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'clauseDesc',
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'clauseDesc',
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "cssClass":     'readonly'
             },
             {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                cssClass: 'readonly'
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

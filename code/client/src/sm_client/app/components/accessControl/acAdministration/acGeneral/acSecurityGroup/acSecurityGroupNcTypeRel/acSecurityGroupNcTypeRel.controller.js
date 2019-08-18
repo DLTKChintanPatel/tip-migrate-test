@@ -19,13 +19,14 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
         this.gridDataCopyBeforeInserting = [];
         this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
-        this.gridListConfig = this.getListGridConfigs();
 
         if (this.domain.currentSelectedRecord) {
             this.loadSecGrpToNcTypeRelationGridData();
         }
         this.ncTypeList = [];
-        this.getNcTypeList();
+        this.getNcTypeList().then(data =>{
+            this.gridListConfig = this.getListGridConfigs();
+        });
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.disableDeleteButton = false;
@@ -419,7 +420,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getNcTypeListForCodeMaintenance(params)
+        return this.dataService.getNcTypeListForCodeMaintenance(params)
             .then( result => {
                 $log.info( 'Received: ', result );
                 if ( result.data.message ) {

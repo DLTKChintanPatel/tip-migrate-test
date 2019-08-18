@@ -5,7 +5,8 @@ import MotdController from './motd.controller';
 
 class MotdStateController extends MotdController {
     constructor ( dataService, motdDomain, motdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( 'motd', dataService, motdDomain, motdService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
+        super("motd", motdService, dataService, $state, motdDomain, $stateParams, $q, $scope,  $timeout, messageDialogBoxService);
+
         this.scope = $scope;
         this.activate();
     }

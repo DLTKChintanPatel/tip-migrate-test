@@ -2,17 +2,34 @@
 'use strict';
 import $log from 'hlog';
 
-const MO = new WeakMap();
-class motdDomain {
+const MOTD = new WeakMap();
+class MotdDomain {
     constructor () {
-        MO.set( this, {} );
-
+        MOTD.set( this, {} );
+        this.mapSource = [];
         this.active = true;
+        this.includeChild = false;
+        this.queryData = [];
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.saveDataDisable = true;
+        this.originalGridData = [];
+        this.currentMotdGridResults = [];
+        this.accessType = "";
+        this.readOnly = false;
+    }
+
+    clear () {
+        MOTD.set( this, {} );
+    }
+
+    dumpToLog () {
+        $log.info( 'motdDomain ', MOTD.get( this ) );
     }
 
     static factory () {
-        return new motdDomain();
+        return new MotdDomain();
     }
 }
 
-export default motdDomain;
+export default MotdDomain;

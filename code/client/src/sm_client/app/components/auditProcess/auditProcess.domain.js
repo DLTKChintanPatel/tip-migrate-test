@@ -1,17 +1,17 @@
-// LINT_TAG 2E3FDC5637F466CB920BC3903A523C2C89B0C8427B5011E0546A06F7E0163986
+// LINT_TAG 724D93E829A0779598CA671B6D853977AC766BD052BCCC7FD34DD082598F81B9
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class AuditProcessDomain {
-    constructor(){
-        AP.set(this,{});
-        
+    constructor() {
+        AP.set(this, {});
+
         this.clearAndInitiate();
 
         this.locationCodes = [];
         this.fracasIdentifierList = [];
-        this.factoryCodes =[];
+        this.factoryCodes = [];
         this.currentAuditRecordIndex = 0;
         this.amPwadmin = null;
         this.query = "";
@@ -20,16 +20,16 @@ class AuditProcessDomain {
         this.recordChanged = false;
     }
 
-    dumpToLog(){
+    dumpToLog() {
         /*
         angular.forEach(this.getTcData(), (value,key) => {
             $log.info('ipDomain [',key,'] [',value,']');
         });
         */
-        $log.info('apDomain ',AP.get(this));
+        $log.info('apDomain ', AP.get(this));
     }
 
-    clearAndInitiate(){
+    clearAndInitiate() {
         this.auditResults = [];
         this.currentGridResults = [];
         this.auditListGridState = "";
@@ -40,82 +40,82 @@ class AuditProcessDomain {
         this.amType = [];
         this.isFromUIConfiguration = false;
         this.mapSource = [];
-        this.isAuditReadOnly = true;
+        // this.isAuditReadOnly = true;
         this.auditCriteriaAndDetails = null;
     }
 
-    setCurrentGridResults(results){
+    setCurrentGridResults(results) {
         this.currentGridResults = results;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
-    
-    setQuery(params){
+
+    setQuery(params) {
         this.query = params;
     }
 
-    getQuery(){
+    getQuery() {
         return this.query;
     }
 
-    getAmPwadmin(){
+    getAmPwadmin() {
         return this.amPwadmin;
     }
 
-    setAmPwadmin(amPwadmin){
+    setAmPwadmin(amPwadmin) {
         this.amPwadmin = amPwadmin;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.selectedListRow = selectedListRow;
     }
 
     setAuditList(auditList) {
         this.auditResults = auditList;
-    } 
+    }
 
-    getAuditList(){
+    getAuditList() {
         return this.auditResults;
     }
 
     setAuditListState(state) {
         this.auditListGridState = state;
-    } 
+    }
     setAuditTypeListState(state) {
         this.auditTypeListGridState = state;
-    } 
-    getAuditListState(){
+    }
+    getAuditListState() {
         return this.auditListGridState;
     }
-    getAuditTypeListState(){
+    getAuditTypeListState() {
         return this.auditTypeListGridState;
     }
     setAuditIdentificationParams(params) {
         this.auditIdentificationTabParams = params;
-    } 
+    }
 
-    getAuditIdentificationParams(){
+    getAuditIdentificationParams() {
         return this.auditIdentificationTabParams;
     }
 
     setAuditResultsParams(params) {
         AP.set(this, params);
-    } 
+    }
 
-    getAuditResultsParams(){
+    getAuditResultsParams() {
         return AP.get(this);
     }
 
-    setAmType(type){
+    setAmType(type) {
         this.amType = type;
     }
 
-    getAmType(){
+    getAmType() {
         return this.amType;
     }
 
