@@ -1,9 +1,10 @@
-// LINT_TAG E0C091EF7EF52E995C3D3060B5C02B994D3F788DDEF6A7899D68F632B70C5679
+// LINT_TAG 81760493E765E0DFB0043C6A4F7AC240240290E25A1BA238EC6524CB9A4AF81F
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SmReportSetupController extends SupplierMasterController {
     constructor(smReportSetupService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -373,7 +374,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
-                "bindValue":         "destByPrinter",
+                "bindValue":         "letterGroup",
                 "maxlength":         "3",
                 "ngChangeEventName": "dataModified",
             },
@@ -415,7 +416,7 @@ class SmReportSetupController extends SupplierMasterController {
             },
             {
                 "id":                "ratingAlertUser",
-                "elementType":       "mixedcaseinput",
+                "elementType":       "mixedcasesearchableinput",
                 "displayLabelID":    "EMAIL_LOGIN",
                 "isVisible":         true,
                 "isReadOnly":        false,
@@ -424,6 +425,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "dataSourceName":    "smRecord",
                 "bindValue":         "ratingAlertUser",
                 "ngChangeEventName": "dataModified",
+                "ngClickEventName":  "openloginIdFind"
             },
             {
                 "id":                "alertUseRate",
@@ -697,6 +699,19 @@ class SmReportSetupController extends SupplierMasterController {
           For accessType == "E" default permissions will apply*/
         if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
+        }
+    }
+
+    openloginIdFind() {
+        openLoginIdFindForm(this);
+        angular.element("#loginIdQuery").modal("show");
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        if (rows && rows.length > 0) {
+            this.smRecord.ratingAlertUser = rows[0].loginId;
+            angular.element("#loginIdQuery").modal("hide");
+            this.dataModified();
         }
     }
 

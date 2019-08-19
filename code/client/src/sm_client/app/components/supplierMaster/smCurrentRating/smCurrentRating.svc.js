@@ -9,11 +9,15 @@ class smCurrentRatingService {
     getCurrentRating(params) {
         return this.dataService.getCurrentRating(params).then(result => result.data);
     }
-    
+
+    saveSmGeneral(smRecord) {
+        return this.dataService.saveSmRecord(smRecord).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new smCurrentRatingService(dataService);
     }
 }
 
-smCurrentRatingService.factory.$inject = ['dataService'];
+smCurrentRatingService.factory.$inject = [ 'dataService' ];
 export default smCurrentRatingService;
