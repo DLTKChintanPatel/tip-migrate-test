@@ -1,9 +1,17 @@
--- additional fields for RI query builder use, with related op group, operation, and choice entries. Also a fix for choice where the incorrect operation was specified
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2017
+    mods by: Paul
+       date: 08/16/2019
+   versions: 7.10
+      issue: WEB
+       desc: 
+*/
 
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (842, 'SERIALIZED_RECEIPT', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.IS_SERIALIZED');
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (843, 'SOURCE_INSPECTION', 'RI_INFO_GROUP', 'number', 'RI_RECORD.SRCSN');
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (844, 'CURRENT_OPERATION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.CURRENT_OPERATION');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (845, 'CURRENT_OPERATION_DESCRIPTION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.CURRENT_OPER_DESC');
+insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (869, 'CURRENT_OPERATION_DESCRIPTION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.CURRENT_OPER_DESC');
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (846, 'RECEIPT_LINE', 'RI_INFO_GROUP', 'number', 'RI_RECORD.RECEIPT_LINE');
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (847, 'HAS_INSPECTORS_REMARK_ATTACHMENT', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.HAS_INSPECTOR_ATTACH');
 insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (848, 'AUTOMATED_RECEIVER', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.AUTO_RECEIVER');

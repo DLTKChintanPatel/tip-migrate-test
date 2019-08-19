@@ -21,7 +21,7 @@ insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  45, 853, 'RI_INFO_GROUP', 'text');          -- COUNTRY
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  50, 854, 'RI_INFO_GROUP', 'text');          -- COUNTRY_OF_MELT
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  55, 844, 'RI_INFO_GROUP', 'text');          -- CURRENT_OPERATION
-insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  60, 845, 'RI_INFO_GROUP', 'text');          -- CURRENT_OPERATION_DESCRIPTION
+insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  60, 869, 'RI_INFO_GROUP', 'text');          -- CURRENT_OPERATION_DESCRIPTION
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  65, 344, 'RI_INFO_GROUP', 'text');          -- CUSTOMER
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  70, 864, 'RI_INFO_GROUP', 'text');          -- DATE_CODE
 insert into q_type_fields (q_type, q_order, q_field_id, grouping_key, q_op_group_name) values('RI',  75, 857, 'RI_INFO_GROUP', 'date');          -- DATE_CREATED
