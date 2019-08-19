@@ -1,4 +1,4 @@
-// LINT_TAG 3F9D18A4400B667BBE478043F0CDC5E1CDCABA917384AA0CDD6BD83A74F11CFB
+// LINT_TAG C125A845A12E67F123279DE204AD02E86B533173EAE627F959899FAEE194D61A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -790,22 +790,23 @@ public class GageAndToolService {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
 //        Avoid unused local variables such as 'businessUnits'
 //        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        String rStatus =  req.isIsDeleting() ? "A" : req.isIsReactivating() ? "I" : "A";
+        GtMaster gtMaster = gtMasterDao.getGtMaster(req.getBusinessUnit(), req.getToolNum(), rStatus);
 
         if(gtMaster == null) {
             response.setMessage("RECORD_NOT_FOUND");
         } else {
             if(req.isIsDeleting()) {
-                req.setRStatus("I");
+                gtMaster.setRStatus("I");
             } else if(req.isIsReactivating()){
-                req.setRStatus("A");
+                gtMaster.setRStatus("A");
             }
-            req.setWhoModified(userInfo.getLoginId());
-            req.setToolNumRev(gtMaster.getToolNumRev() + 1);
-            copyProperties(req, gtMaster);
+            gtMaster.setWhoModified(userInfo.getLoginId());
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+//            copyProperties(req, gtMaster);
             gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
         }
-        BeanUtils.copyProperties(gtMaster, response);
+//        BeanUtils.copyProperties(gtMaster, response);
         return response;
     }
     
@@ -1018,7 +1019,7 @@ public class GageAndToolService {
             gtMaster.setRStatus("A");
         }
         if(isNullorEmpty(gtMaster.getUseAsFreqAdj())) {
-            gtMaster.setUseAsFreqAdj("A");
+            gtMaster.setUseAsFreqAdj("F");
         }
         if(isNullorEmpty(gtMaster.getPmStatus())) {
             gtMaster.setPmStatus("N");
@@ -1674,8 +1675,10 @@ public class GageAndToolService {
         gtTransUse.setToolNum(gtMaster.getToolNum());
         gtTransUse.setGtype(gtMaster.getGtype());
         gtTransUse.setToolNumStatus("O");
-        gtTransUse.setOutToolType(request.getTransferScreenInfo().getNewToolType());
-        gtTransUse.setOutStockRoom(request.getTransferScreenInfo().getNewStockRoom());
+        gtTransUse.setOutToolType(gtMaster.getGtype());
+        gtTransUse.setOutStockRoom(gtMaster.getStockRoom());
+        gtTransUse.setInToolType(request.getTransferScreenInfo().getNewToolType());
+        gtTransUse.setInStockRoom(request.getTransferScreenInfo().getNewStockRoom());
         gtTransUse.setOutEmployee(request.getEmployee());
         gtTransUse.setOutDate(currentDbDate);
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask

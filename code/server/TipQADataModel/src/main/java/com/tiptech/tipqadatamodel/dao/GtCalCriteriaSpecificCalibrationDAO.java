@@ -198,7 +198,14 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtCalCriteria.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("critCode", critCode));
+        if(!StringHelper.isNullorEmpty(critCode)){
+            if(critCode.contains("%") || critCode.contains("_")){
+                cr.add(Restrictions.like("critCode", critCode));
+            }
+            else{
+                cr.add(Restrictions.eq("critCode", critCode));
+            }
+        }
         GtCalCriteria gtCalCriteria = (GtCalCriteria) cr.uniqueResult();
         return gtCalCriteria;
     }

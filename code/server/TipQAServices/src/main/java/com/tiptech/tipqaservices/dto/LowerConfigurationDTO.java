@@ -1,3 +1,4 @@
+// LINT_TAG B102F349090BD51C94D6569D4B40F7225E03EE361B1A77E435F0BBEB562300CE
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -105,6 +106,7 @@ public class LowerConfigurationDTO {
     private boolean validateReceiverNumber;
     private int id;
     private Long stepOrder;
+    private Long stepOrderSub;;
 
     public String getLlCustCode() {
         return llCustCode;
@@ -786,6 +788,14 @@ public class LowerConfigurationDTO {
     public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
     
     
     
@@ -902,6 +912,8 @@ public class LowerConfigurationDTO {
         hash = hash ^ Objects.hashCode(this.llPartPlanner);
         hash = hash ^ Objects.hashCode(this.phantomNextAssembly);
         hash = hash ^ Objects.hashCode(this.ecpNumber);
+        hash = hash ^ Objects.hashCode(this.stepOrder);
+        hash = hash ^ Objects.hashCode(this.stepOrderSub);
     
         hash = 53 * hash + (this.validateDateCode ? 1 : 0);
         hash = 53 * hash + (this.validateTraceCode ? 1 : 0);

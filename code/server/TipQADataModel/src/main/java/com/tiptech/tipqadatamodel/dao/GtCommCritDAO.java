@@ -1,4 +1,4 @@
-// LINT_TAG 662BE516C4C70568BE816EF3052C8A1BC293B2DC4C04A19DB9C4A346A325E47E
+// LINT_TAG BFE1C8565694EE2CA9C882284DC02BD0AC3C7B189BE1FBAA09DE0199F0504C92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,10 @@ import com.tiptech.tipqadatamodel.dto.GtCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -412,12 +416,48 @@ public class GtCommCritDAO extends BaseDAO {
         
     public GtCommCritHist getCommonCriteriaHist(String businessUnit, long critRev, long critSn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtCommCritHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("critRev", critRev));
-        cr.add(Restrictions.eq("critSn", critSn));
-        GtCommCritHist calCrit = (GtCommCritHist) cr.uniqueResult();
-        return calCrit;
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtCommCritHist> criteria = builder.createQuery(GtCommCritHist.class);
+        Root<GtCommCritHist> root = criteria.from(GtCommCritHist.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("critSn"), critSn));
+        predicates.add(builder.equal(root.get("critRev"), critRev));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<GtCommCritHist> critList = session.createQuery(criteria).getResultList();
+        
+        if(critList.isEmpty()) {
+            return null;
+        }
+        return critList.get(0);
+    }
+    
+    public GtCommCritHist getCommonCriteriaHist(List<String> buList, long critRev, long critSn) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtCommCritHist> criteria = builder.createQuery(GtCommCritHist.class);
+        Root<GtCommCritHist> root = criteria.from(GtCommCritHist.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("critSn"), critSn));
+        predicates.add(builder.equal(root.get("critRev"), critRev));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        List<GtCommCritHist> critList = session.createQuery(criteria).getResultList();
+        
+        if(critList.isEmpty()) {
+            return null;
+        }
+        return critList.get(0);
     }
     
     public List<GtCalResultInfoObj> getGtCalResultWithCommonCritInfo(List<String> businessUnits, long gtsn){

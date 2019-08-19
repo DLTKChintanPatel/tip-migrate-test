@@ -1,4 +1,4 @@
-// LINT_TAG 5124324426C26E162F0FF8D8D93CBBF50A0A4F260B2C6C9A868E4DE19EA6E89A
+// LINT_TAG 625F279F44937F8121A3740D4463912E2C49364C24130B9BD29328AD65414653
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -17,6 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "FindPersonOrApprGrpDAO")
 @Transactional
 public class FindPersonOrApprGrpDAO extends BaseDAO{
+    
+    final static org.apache.logging.log4j.Logger logger = LogManager.getLogger(FindPersonOrApprGrpDAO.class);
 
     public List<FindPersonResponseDTO> getPersons(String businessUnit, String loginId, String firstName, String lastName, String department, String email, String approvalGroup) throws Exception{
         if (businessUnit == null){
@@ -369,7 +372,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 sql.append(" AND (G_MODEL_TO_LOGINID_REL.MODEL_NUMBER like :endUserPartModelNum)\n ");
             }
             else{
-                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM = :endUserPartModelNum)\n ");
+                sql.append(" AND (G_MODEL_TO_LOGINID_REL.MODEL_NUMBER = :endUserPartModelNum)\n ");
             }
         }
 
@@ -403,19 +406,24 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
     public List<Object[]> findAssigneeByCommodityCode(FindAssigneeRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
-        sql.append("  SELECT G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM, G_COMM_CODE_TO_LOGIN_REL.LOGINID, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.PHONE ,AC_IDS_BUM.PERSONNEL_TITLE, G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n" +
-                "        FROM G_COMM_CODE_TO_LOGIN_REL LEFT JOIN AC_IDS ON AC_IDS.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID LEFT JOIN AC_IDS_BUM ON AC_IDS_BUM.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n" +
-                "   WHERE (AC_IDS.R_STATUS = 'A')\n");
+        sql.append("SELECT G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM, G_COMM_CODE_TO_LOGIN_REL.LOGINID, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.PHONE ,AC_IDS_BUM.PERSONNEL_TITLE, G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n");
+        sql.append("FROM G_COMM_CODE_TO_LOGIN_REL \n");
+        sql.append("LEFT JOIN AC_IDS ON AC_IDS.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID \n");
+        sql.append("LEFT JOIN AC_IDS_BUM ON AC_IDS_BUM.LOGINID = G_COMM_CODE_TO_LOGIN_REL.LOGINID AND AC_IDS_BUM.BUSINESS_UNIT = G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT \n");
+        sql.append("WHERE (AC_IDS.R_STATUS = 'A') \n");
         if(!isNullorEmpty(req.getCommodityCode())){
             if(req.getCommodityCode().contains("%")){
-                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM like :commodityCode)\n");
+                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM like :commodityCode) \n");
             }
             else{
-                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM = :commodityCode)\n");
+                sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM = :commodityCode) \n");
             }
         }
-            sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT = :businessUnit)\n" +
-                "ORDER BY G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM ");
+        
+        sql.append(" AND (G_COMM_CODE_TO_LOGIN_REL.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append("ORDER BY G_COMM_CODE_TO_LOGIN_REL.COMM_REF_NUM ");
+        
+        logger.debug(sql.toString());
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

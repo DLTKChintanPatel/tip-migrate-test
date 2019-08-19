@@ -142,22 +142,21 @@ public class WarehouseDAO {
     }
 
     public GWarehouse saveOrUpdateWarehouseRecord(GWarehouse record, boolean isNew) throws Exception {
-      //  Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-            //tx = session.beginTransaction();
-            //tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if (isNew) {
                 session.save(record);
             } else {
                 session.update(record);
             }
-           // tx.commit();
+            tx.commit();
         } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-           // session.close();
+            if (tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
             session.close();
@@ -276,6 +275,21 @@ public class WarehouseDAO {
                 isSuccess = false;
                 throw e;
             }
+        }
+        return isSuccess;
+    }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
         }
         return isSuccess;
     }

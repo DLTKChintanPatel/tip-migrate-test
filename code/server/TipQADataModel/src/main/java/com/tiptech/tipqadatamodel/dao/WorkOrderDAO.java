@@ -171,20 +171,20 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     public void saveGWorkOrders(GWorkOrders gWorkOrders) throws Exception {
-//        Transaction tx = null;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
 
             session.saveOrUpdate(gWorkOrders);
-//            tx.commit();
+            tx.commit();
             session.close();
 
         } catch (Exception e) {
-//            if (tx != null) {
-//                tx.rollback();
-//            }
+            if (tx != null) {
+                tx.rollback();
+            }
             session.close();
             throw e;
         }
@@ -1660,24 +1660,34 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
     
-     public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter) {
+     public List<WorkOrderTravelerDetailReportDTO> getWorkOrderTravelerDetailRepor(String workOrder, String businessUnit,String serialNumber,String workCenter, long routeRev) {
 
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append("SELECT DISTINCT GWOPS.STEP_ORDER, GWOPS.STEP_ORDER_DESC, GWOPS.OPERATION_CODE, GWOPS.OPERATION_STATUS,GWOPS. WHO_MODIFIED_STEP,GP.OPERATION_DESC\n"
                 + "FROM G_WORK_ORDER_OPERATION_STEPS GWOPS ,G_OPERATION GP\n"
                 + "WHERE  GWOPS.OPERATION_CODE=GP.OPERATION_CODE AND  GWOPS.BUSINESS_UNIT= GP.BUSINESS_UNIT AND GWOPS. WORK_ORDER = :workOrder"
-                + "                AND GWOPS.BUSINESS_UNIT = :businessUnit");
+                + "                AND GWOPS.BUSINESS_UNIT = :businessUnit" 
+                + "                AND GWOPS.STEP_SN IN ");
+        sb.append(" ( SELECT MAX (STEP_SN) \n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append(" AND ROUTE_REV <= :routeRev \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+
          if (!StringHelper.isNullorEmpty(workCenter)) {
-             sb.append("AND GWOPS.WORK_CENTER ");
+             sb.append(" AND GWOPS.WORK_CENTER ");
              sb.append((workCenter.contains("%") || workCenter.contains("_")) ? "LIKE" : "=");
              sb.append(" :workCenter \n ");
 
          }
+         sb.append(" ORDER BY GWOPS.STEP_ORDER \n ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
         if (!StringHelper.isNullorEmpty(workCenter)) {
            query.setParameter("workCenter", workCenter);
         }

@@ -77,4 +77,19 @@ public class RiPoLineShipmentDAO {
         cr.add(Restrictions.eq("shipmentNum", shipmentNum));
         return (RiPoLineShipment) cr.uniqueResult();
     }
+
+    public Boolean saveOrUpdateWithoutTransaction(Object object){
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try  {
+            session.saveOrUpdate(object);
+            isSuccess = true;
+        } catch (Exception e) {
+
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
 }

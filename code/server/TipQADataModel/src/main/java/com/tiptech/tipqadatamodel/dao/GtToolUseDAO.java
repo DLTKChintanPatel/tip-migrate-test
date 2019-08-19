@@ -11,10 +11,13 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolUse;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.GtTransUseInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -406,6 +409,91 @@ public class GtToolUseDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+    
+    public List<GtTransUseInfoObj> getGtToolUseForTranferIn(String toolNum,String businessUnit, String inToolType, String inStockRoom , List<String> businessUnitList, String requestingEmployee){
+        StringBuilder sql = new StringBuilder(3000);
+        
+        sql.append(" SELECT GT_TRANS_USE.*,\n" +
+                "       GT_MASTER.TOOL_NUM_DESC,\n" +
+                "       GT_MASTER.PART_NUMBER,\n" +
+                "       GT_MASTER.PART_REVISION,\n" +
+                "       GT_MASTER.CAL_DUE_DATE,\n" +
+                "       GT_MASTER.UNIT_OF_MEASURE,\n" +
+                "       GT_MASTER.LOCATION,\n" +
+                "       GT_MASTER.LAST_CAL_DATE,\n" +
+                "       GT_MASTER.TEST_STATION_NUM,\n" +
+                "       (SELECT PART_DESC\n" +
+                "          FROM G_ITEM_MASTER\n" +
+                "         WHERE     PART_NUMBER = GT_MASTER.PART_NUMBER\n" +
+                "               AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList)))\n" +
+                "           AS PART_DESC,\n" +
+                "       (SELECT FIRSTNAME\n" +
+                "          FROM AC_IDS\n" +
+                "         WHERE LOGINID = GT_TRANS_USE.OUT_EMPLOYEE)\n" +
+                "           AS FIRSTNAME,\n" +
+                "       (SELECT LASTNAME\n" +
+                "          FROM AC_IDS\n" +
+                "         WHERE LOGINID = GT_TRANS_USE.OUT_EMPLOYEE)\n" +
+                "           AS LASTNAME,\n" +
+                "       (SELECT DEPT_NUM\n" +
+                "          FROM AC_IDS_BUM\n" +
+                "         WHERE LOGINID = GT_TRANS_USE.OUT_EMPLOYEE AND BUSINESS_UNIT = :businessUnit)\n" +
+                "           AS DEPTNUM,\n" +
+                "       (SELECT COUNT (*)\n" +
+                "          FROM gt_prevent_maintenance\n" +
+                "         WHERE     tool_num = gt_master.tool_num\n" +
+                "               AND pm_type = 'Interval'\n" +
+                "               AND BUSINESS_UNIT = :businessUnit)\n" +
+                "           AS PM_Interval_count\n" +
+                "  FROM GT_MASTER  GT_MASTER\n" +
+                "       LEFT JOIN GT_TRANS_USE GT_TRANS_USE\n" +
+                "           ON     (GT_MASTER.TOOL_NUM = GT_TRANS_USE.TOOL_NUM)\n" +
+                "              AND (GT_MASTER.BUSINESS_UNIT = GT_TRANS_USE.BUSINESS_UNIT)\n" +
+                " WHERE     (GT_TRANS_USE.IN_TOOL_TYPE = :inToolType)\n" +
+                "       AND (GT_TRANS_USE.IN_STOCK_ROOM = :inStockRoom)\n" +
+                "       AND GT_TRANS_USE.BUSINESS_UNIT = :businessUnit \n" +
+                "       AND (GT_TRANS_USE.TOOL_NUM_STATUS = 'O')\n" +
+                "       AND GT_MASTER.R_STATUS = 'A' " );
+                if(!isNullorEmpty(requestingEmployee)){
+                    if(requestingEmployee.contains("%") || requestingEmployee.contains("_")){
+                        sql.append(" AND GT_TRANS_USE.OUT_EMPLOYEE like :requestingEmployee ");
+                    }
+                    else{
+                        sql.append(" AND GT_TRANS_USE.OUT_EMPLOYEE = :requestingEmployee ");
+                    }
+                }
+                if(!isNullorEmpty(toolNum)){
+                    if(toolNum.contains("%") || toolNum.contains("_")){
+                        sql.append(" AND GT_TRANS_USE.TOOL_NUM like :toolNum ");
+                    }
+                    else{
+                        sql.append(" AND GT_TRANS_USE.TOOL_NUM = :toolNum ");
+                    }
+                }
+                
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!isNullorEmpty(toolNum)){
+            query.setParameter("toolNum", toolNum);
+        }
+        if(!isNullorEmpty(requestingEmployee)){
+            query.setParameter("requestingEmployee", requestingEmployee);
+        }
+        query.setParameterList("buList", businessUnitList);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("inToolType", inToolType);
+        query.setParameter("inStockRoom", inStockRoom);
+
+        List<Object[]> queryResult = query.list();
+        List<GtTransUseInfoObj> transactionList = new ArrayList<>();
+        for(Object[] element : queryResult){
+            GtTransUseInfoObj record = new GtTransUseInfoObj(element);
+            transactionList.add(record);
+        }
+        
+        return transactionList;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 64FBD7022C56B1828B320D32F947D6DF85DCA0D9401D09137650ABBC8DDF67F5
+// LINT_TAG 9A3B3C92422DD29358CF4F96B36D7CDFE6CF9A4CC105BA690C6D06E20DE91626
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,18 +14,17 @@ import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.AgentUtil;
+import org.apache.logging.log4j.util.Strings;
+import java.net.InetAddress;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-
-import java.net.InetAddress;
 import java.util.*;
 import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
 
 /**
  * @author mob

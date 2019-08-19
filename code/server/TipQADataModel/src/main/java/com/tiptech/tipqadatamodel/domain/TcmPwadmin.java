@@ -11,9 +11,27 @@ public class TcmPwadmin extends DomainBase {
     private String allowInventoryRequalification;
     private String allowPreReleaseCheckOut;
     private String allowInventoryItemSplit;
+    private String allowTransAllocLabWork;
+//    private String allowEntryShelflifeExpdate;
+//    private String allowEntryRemRoomMins;
 
     public TcmPwadmin() {
     }
+
+    public void update(String securityGroup, String businessUnit, long conditionalFormattingAllowance, long tcmPwadminPk, String limitChangeInventoryStatusOnly, String allowInventoryRequalification, String allowPreReleaseCheckOut, String allowInventoryItemSplit) {
+        this.securityGroup = securityGroup;
+        this.businessUnit = businessUnit;
+        this.conditionalFormattingAllowance = conditionalFormattingAllowance;
+        this.tcmPwadminPk = tcmPwadminPk;
+        this.limitChangeInventoryStatusOnly = limitChangeInventoryStatusOnly;
+        this.allowInventoryRequalification = allowInventoryRequalification;
+        this.allowPreReleaseCheckOut = allowPreReleaseCheckOut;
+        this.allowInventoryItemSplit = allowInventoryItemSplit;
+//        this.allowTransAllocLabWork = allowTransAllocLabWork;
+    }
+
+    
+    
 
     public String getSecurityGroup() {
         return securityGroup;
@@ -78,5 +96,31 @@ public class TcmPwadmin extends DomainBase {
     public void setAllowInventoryItemSplit(String allowInventoryItemSplit) {
         this.allowInventoryItemSplit = allowInventoryItemSplit;
     }
+
+    public String getAllowTransAllocLabWork() {
+        return allowTransAllocLabWork;
+    }
+
+    public void setAllowTransAllocLabWork(String allowTransAllocLabWork) {
+        this.allowTransAllocLabWork = allowTransAllocLabWork;
+    }
+
+//    public String getAllowEntryRemRoomMins() {
+//        return allowEntryRemRoomMins;
+//    }
+//
+//    public void setAllowEntryRemRoomMins(String allowEntryRemRoomMins) {
+//        this.allowEntryRemRoomMins = allowEntryRemRoomMins;
+//    }
+
+//    public String getAllowEntryShelflifeExpdate() {
+//        return allowEntryShelflifeExpdate;
+//    }
+//
+//    public void setAllowEntryShelflifeExpdate(String allowEntryShelflifeExpdate) {
+//        this.allowEntryShelflifeExpdate = allowEntryShelflifeExpdate;
+//    }
+    
+    
 
 }

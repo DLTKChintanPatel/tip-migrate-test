@@ -186,6 +186,9 @@ public class TrainingManagementService {
         if(request.isIsDeleting()){
             skillLevelRec = inspSkillLevelDAO.checkSkillLevel(requestData.getSkillLevel(), businessUnitList);
             skillLevelRec.setRStatus("I");
+            skillLevelRec.setRevision(skillLevelRec.getRevision() + 1);
+            skillLevelRec.setDateModified(dateUtils.getCurrentDBDate());
+            skillLevelRec.setWhoModified(userInfo.getLoginId());
             inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, false);
         }
         else if(request.isIsUpdating() || request.isIsReactivating()){
@@ -240,6 +243,9 @@ public class TrainingManagementService {
             String[] excluded = {"gInspSkillLevelPk", "dateModified"};
             if(request.isIsReactivating()){
 //                org.springframework.beans.BeanUtils.copyProperties(requestData, skillLevelRec, excluded);
+                requestData.setRevision(skillLevelRec.getRevision() + 1);
+                requestData.setDateModified(dateUtils.getCurrentDBDate());
+                requestData.setWhoModified(userInfo.getLoginId());
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
             else if(request.isIsCreating()){         
@@ -815,7 +821,7 @@ public class TrainingManagementService {
                 else{
                     gSkillsToEmpUpdate.setOrigBusinessUnit(skillLevelRec.getBusinessUnit());
                 }
-
+                this.setSkillExpiryDate(skillLevelRec, gSkillsToEmpUpdate, businessUnitList);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
                 gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
@@ -825,6 +831,7 @@ public class TrainingManagementService {
                 String[] excludedProperties = {"GSkillsToEmpPk"};
                 BeanUtils.copyProperties(updatesTmSkillToCourseTemp, gSkillsToEmpUpdate, excludedProperties);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
+                this.setSkillExpiryDate(null, gSkillsToEmpUpdate, businessUnitList);
                 gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentDBDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
                 gSkillsToEmpUpdate.setRevision(gSkillsToEmpUpdate.getRevision() + 1);
@@ -832,6 +839,34 @@ public class TrainingManagementService {
             }
         }
         return response;
+    }
+    
+    private void setSkillExpiryDate(GInspSkillLevel skillLevelRec, GSkillsToEmp gSkillsToEmpUpdate, List<String> busienssUnitList){
+        if(isNull(skillLevelRec)){
+            skillLevelRec = inspSkillLevelDAO.checkSkillLevel(gSkillsToEmpUpdate.getSkillLevel(), busienssUnitList);
+        }
+        if(!isNull(gSkillsToEmpUpdate.getDateSkillObtained()) && isNull( gSkillsToEmpUpdate.getDateSkillExpires()) && !isNullorEmpty(skillLevelRec.getFrequencyType()) ){
+            Long frequency = isNull(skillLevelRec.getFrequency()) ? 0L : skillLevelRec.getFrequency();
+            switch(skillLevelRec.getFrequencyType()){
+                case "D":
+                    int daysToAdd = frequency.intValue();
+                    gSkillsToEmpUpdate.setDateSkillExpires(dateUtils.addDay(gSkillsToEmpUpdate.getDateSkillObtained(), daysToAdd));
+                    break;
+                case "W":
+                    int weeksToAdd = frequency.intValue();
+                    gSkillsToEmpUpdate.setDateSkillExpires(DateUtils.addOrSubtractWeeks(gSkillsToEmpUpdate.getDateSkillObtained(), weeksToAdd));
+                    break;
+                case "M":
+                    int monthsToAdd = frequency.intValue();
+                    gSkillsToEmpUpdate.setDateSkillExpires(DateUtils.addOrSubtractMonths(gSkillsToEmpUpdate.getDateSkillObtained(), monthsToAdd));
+                    break;
+                case "N":
+                    gSkillsToEmpUpdate.setDateSkillExpires(null);
+                    break;
+                default:
+                    break;
+            }
+        }
     }
     
     private void savePersonnelToSkillRelComments(GSkillsToEmp record) throws InvalidParameterException, IOException{

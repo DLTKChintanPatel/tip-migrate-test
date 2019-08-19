@@ -1,4 +1,4 @@
-// LINT_TAG 7398AC81B1C67D4E9DD5300828EDD14B7BD159778D5D536F8B0558B20283A35D
+// LINT_TAG C252797DA2FDCCFE3DAA56979BE65C1A4D016CFDE7DA37E860749F553A87007F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -933,6 +933,7 @@ public class CriteriaDAO extends BaseDAO{
     
     public List<AmCommCrit> getAmCommonCriteriaList(List<String> businessUnits, String critCode, String critDesc){
         StringBuilder sb = new StringBuilder(); 
+        sb.append("SELECT ");
         sb.append("crit.CRIT_SN, crit.CRIT_CODE, crit.CRIT_DESC, crit.CRIT_REV, crit.CRIT_DATE, crit.CRIT_CODE_ORDER, crit.WHO_MODIFIED, \n");
         sb.append("crit.SKILL_LEVEL, crit.INST_MTSN, crit.MIN_SCORE, crit.MAX_SCORE, crit.WEIGHT, crit.PASS_FAIL_REQUIRED, crit.R_STATUS, \n");
         sb.append("crit.ATTACHMENT_GRP, crit.BUSINESS_UNIT, crit.ATTACHMENT_GRP_TEMPLATE, crit.AM_COMM_CRIT_PK \n");

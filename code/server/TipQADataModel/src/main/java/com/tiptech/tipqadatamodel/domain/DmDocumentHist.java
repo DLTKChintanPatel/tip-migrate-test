@@ -1,7 +1,11 @@
-// LINT_TAG F487831897BFDA6FDA102AA1E5FD048B9DE123EE1181953DD53A56182FC6D0E5
+// LINT_TAG 8EE8AC44128374F22567980A9519E0669D715CB98E10652EA77C46AE330D1F7B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -21,6 +25,8 @@ public class DmDocumentHist extends DomainBase {
     private String dmCategory;
     private String deptNumber;
     private String dmTypeCode;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCheckedout;
     private String checkedoutBy;
     private Long evalMtsn;
@@ -28,21 +34,31 @@ public class DmDocumentHist extends DomainBase {
     private Long relMtsn;
     private long attachGrpRel;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String revSupersedesPreRev;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateVerified;
     private String verifiedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date docReviewDate;
     private String isVerified;
     private String businessUnit;
     private String filename;
     private Long approvalMtsn;
     private long attachGrpAppr;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date nextEscDate;
     private String lastEscLoginid;
     private String docPath;
     private long dmrsn;
     private String docSuperseded;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateReleased;
     private String factoryCode;
     private String location;
@@ -58,6 +74,8 @@ public class DmDocumentHist extends DomainBase {
     private Long ncsn;
     private String poNumber;
     private Long poLine;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCreate;
     private String contract;
     private String project;
@@ -70,16 +88,26 @@ public class DmDocumentHist extends DomainBase {
     private String programCode;
     private Long escsn;
     private String whoModifiedSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModifiedSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCreateSecondary;
     private String filenameSecondary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateFileModifiedPrimary;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateFileModifiedSecondary;
     private String statusSecondary;
     private String alwReleaseSecdOnly;
     private String docPathSecondary;
     private long dmrsnSecondary;
     private String alwEditPeriodicReviewC;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCheckedin;
     private String checkedinBy;
     private String statusChkoutinundo;

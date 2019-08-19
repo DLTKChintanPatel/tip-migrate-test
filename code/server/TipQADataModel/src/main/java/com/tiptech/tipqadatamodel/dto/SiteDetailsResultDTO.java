@@ -1,6 +1,7 @@
+// LINT_TAG B971DC050B773B481425BCA065868913DAAD483A26F6AE539B98088B923331D8
 package com.tiptech.tipqadatamodel.dto;
 
-public class SiteDetailsResultDTO extends BaseDTO{
+public class SiteDetailsResultDTO extends BaseDTO {
 
      private long GVendorSitesPk;
      private String VNumber;

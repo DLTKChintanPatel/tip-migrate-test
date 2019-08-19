@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -204,6 +205,12 @@ public class TCMCodeMaintenanceService {
         if (!dto.getInActive().isEmpty()) {
             e.setInActive(dto.getInActive());
         }
+        if (!isNullorEmpty(dto.getAlwTransAllocLabWorkOnly()) ) {
+            e.setAlwTransAllocLabWorkOnly(dto.getAlwTransAllocLabWorkOnly());
+        }
+        else{
+            e.setAlwTransAllocLabWorkOnly("F");
+        }
 
         e.setAuthor(userInfo.getLoginId());
         e.setAuthoredAt(dateUtils.getDateTime());
@@ -302,6 +309,13 @@ public class TCMCodeMaintenanceService {
 
         if (!dto.getInActive().isEmpty()) {
             e.setInActive(dto.getInActive());
+        }
+        
+        if (!isNullorEmpty(dto.getAlwTransAllocLabWorkOnly()) ) {
+            e.setAlwTransAllocLabWorkOnly(dto.getAlwTransAllocLabWorkOnly());
+        }
+        else{
+            e.setAlwTransAllocLabWorkOnly("F");
         }
 
         e.setAuthor(userInfo.getLoginId());

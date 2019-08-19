@@ -1,4 +1,4 @@
-// LINT_TAG 4C16677FE5E20E49F4C0CD95D088BEAF2BB9A3FFB8D2D54C5070FC537974D0C3
+// LINT_TAG F8C183813B9C693E580E51A38E55D4DCA7D769D2F43000185C68D61F4BF1ECDD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -993,7 +994,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request) {
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -1075,7 +1076,9 @@ public class ItemDAO extends BaseDAO {
             cr.add( Restrictions.eq( "serialNumberUniqueness", request.getSerialNumberUniqueness()));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.setMaxResults(1000);
+        if(maxRecordCount > 0) {
+             cr.setMaxResults(((int)maxRecordCount + 1));
+        }
 
         List<GItemMaster> gItemMasters = cr.list();
         return gItemMasters;
@@ -3058,5 +3061,39 @@ public class ItemDAO extends BaseDAO {
         }
 
         return snBomLower;
+    }
+    
+    @Transactional
+    public Popup75InfoObjDTO getPartNumberInfo(String partNum, List<String> businessUnits, Popup75InfoObjDTO response) {
+        StringBuilder sql = new StringBuilder(2048);
+            sql.append("SELECT IM.PART_NUMBER,\n" +
+                        "  IM.PART_DESC,\n" +
+                        "  IM.PART_CRITICALITY_CODE,\n" +
+                        "  PC.PART_CRITICALITY_DESC\n" +
+                        " FROM G_ITEM_MASTER IM\n" +
+                        " LEFT JOIN G_PART_CRITICALITY PC\n" +
+                        " ON IM.PART_CRITICALITY_CODE = PC.PART_CRITICALITY_CODE\n" +
+                        " AND IM.BUSINESS_UNIT        = PC.BUSINESS_UNIT\n" +
+                        " WHERE IM.PART_NUMBER        = :partNum \n" +
+                        " AND IM.R_STATUS        = 'A' \n" +
+                        " AND IM.BUSINESS_UNIT          IN ( :businessUnits ) ");
+            
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        //Add parameters in:
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("partNum", partNum);
+        
+        //Execute query and get response:
+        Object[] queryResponseList = (Object[])query.uniqueResult();
+        if(!isNull(queryResponseList)){
+            response.setAssemblyPartNum((String)queryResponseList[0]);
+            response.setAssemblyPartDesc((String)queryResponseList[1]);
+            response.setPartCriticalityCode((String)queryResponseList[2]);
+            response.setPartCriticalityDesc((String)queryResponseList[3]);
+        }
+        return response;
     }
 }

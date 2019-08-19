@@ -19,6 +19,9 @@ public class FindFormAssetNumberRequestDTO extends BaseRequestDTO {
     private String owningOrganization;
     private String toolFamily;
     private List<String> statusList;
+    private String requestingEmployee;
+    
+    private Boolean isForTransfer;
 
     public FindFormAssetNumberRequestDTO() {
     }
@@ -134,5 +137,23 @@ public class FindFormAssetNumberRequestDTO extends BaseRequestDTO {
     public void setStatusList(List<String> statusList) {
         this.statusList = statusList;
     }
+
+    public Boolean getIsForTransfer() {
+        return isForTransfer;
+    }
+
+    public void setIsForTransfer(Boolean isForTransfer) {
+        this.isForTransfer = isForTransfer;
+    }
+
+    public String getRequestingEmployee() {
+        return requestingEmployee;
+    }
+
+    public void setRequestingEmployee(String requestingEmployee) {
+        this.requestingEmployee = requestingEmployee;
+    }
+    
+    
 
 }

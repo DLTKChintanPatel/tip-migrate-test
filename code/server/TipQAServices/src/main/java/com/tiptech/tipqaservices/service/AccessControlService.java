@@ -1,4 +1,4 @@
-// LINT_TAG 34094B84BE5216624C7895E35CE1329780180D6CE8DC0FB9D50BA8FE2CF9D859
+// LINT_TAG BEBE22405CAE32D6D5A6FD1A9D85514D344E9C14E79076C156C9B9080A80EDAF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -95,6 +95,8 @@ import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
@@ -515,7 +517,7 @@ public class AccessControlService {
                     }
                 } else {
                     existingAcIds = accessControlDAO.getLoginId(acIdsToSave.getLoginid());
-                    acIdsToSave.setRevision(acIdsToSave.getRevision() + 1);
+                    acIdsToSave.setRevision(existingAcIds.getRevision() + 1);
                     acIdsToSave.setPasswd(existingAcIds.getPasswd());
                     acIdsToSave.setPasswordSalt(existingAcIds.getPasswordSalt());
                     acIdsToSave.setPasswdExpireDate(existingAcIds.getPasswdExpireDate());
@@ -897,7 +899,7 @@ public class AccessControlService {
     }
     
      private void updateDmRecord(Session session, MassDocReassignQueryRespObj docRecord, String whoModified, Date currDbDate, String newAssignedTo, String newAuthor ) throws SQLException, Exception{
-        DmDocument dmRecord = dmDocumentDAO.getupperLevelDocument(session, docRecord.getBusinessUnit(), docRecord.getSequence()) ;
+        DmDocument dmRecord = dmDocumentDAO.getupperLevelDocument(session, docRecord.getBusinessUnit(), docRecord.getSequence(), false) ;
         DmDocumentHist dmRecordHist = new DmDocumentHist();
         if(!isNullorEmpty(newAssignedTo)){
             dmRecord.setWhoResp(newAssignedTo);
@@ -1068,4 +1070,35 @@ public class AccessControlService {
             }
         }
     }
+
+    public MotdQueryResponseDTO getMotdQueryResult(MotdQueryRequestDTO request) {
+        MotdQueryResponseDTO response = new MotdQueryResponseDTO();
+        String businessUnit = userInfo.getBusinessUnit();
+        response.setMotdList(accessControlDAO.getMotdQueryResult(
+                businessUnit,
+                request.getMotdTitle(),
+                request.getExpireDateFrom(),
+                request.getExpireDateTo(),
+                request.getReadEveryLogin(),
+                request.getAppliesToAc(),
+                request.getAppliesToCa(),
+                request.getAppliesToGt(),
+                request.getAppliesToIp(),
+                request.getAppliesToNc(),
+                request.getAppliesToRi(),
+                request.getAppliesToSn(),
+                request.getAppliesToSpc(),
+                request.getAppliesToSr(),
+                request.getAppliesToAm(),
+                request.getAppliesToCh(),
+                request.getAppliesToTm(),
+                request.getAppliesToDm(),
+                request.getAppliesToDmv(),
+                request.getAppliesToSpr(),
+                request.getAppliesToSfe(),
+                request.getDmvUnrestricted()
+                ));
+        return response;
+    }
+    
 }
