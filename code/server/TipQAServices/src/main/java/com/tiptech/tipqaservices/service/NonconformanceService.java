@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
+import com.tiptech.tipqadatamodel.domain.GSecToApprGrp;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -98,6 +99,7 @@ import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
+import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
@@ -228,6 +230,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import static java.util.Objects.isNull;
 import java.util.HashSet;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -4687,19 +4690,40 @@ public class NonconformanceService {
 
     public ApprovalGroupResponseDTO getApprovalGroupData(ApprovalGroupRequestDTO req){
         ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
+        List<GApprGroupsToLoginRel> respList = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         if(!isNullorEmpty(req.getApprovalGroup())){
             GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup());
             if(!isNull(gApprGroupsRecord)){
                 if(gApprGroupsRecord.getForceLoginidUse().equals("T")){
-                    List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList, "NC");
-                    if (recordList != null && !recordList.isEmpty()) {
-                        for (GApprGroupsToLoginRel rel : recordList) {
-                            AcIds acIds = userDAO.getAcIds(rel.getLoginid());
-                            rel.setFirstName(acIds.getFirstname());
-                            rel.setLastName(acIds.getLastname());
+//                    List<GApprGroupsToLoginRel> recordList = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList, "NC");
+                    List<GSecToApprGrp> gSecToApprList = securityDAO.getSecGrpAssociatedToApprovalGrp(req.getApprovalGroup(), req.getBusinessUnit());
+                    if (gSecToApprList != null && !gSecToApprList.isEmpty()) {
+                        List<String> uniqueLoginIdList = new ArrayList<String>();
+                        for (GSecToApprGrp rel : gSecToApprList) {
+                            List<SecGroupLoginRelDTO> loginIdList = securityDAO.getSecGrpToLoginIdList(rel.getSecurityGroup(), req.getBusinessUnit());
+                            if(!isNull(loginIdList) && !loginIdList.isEmpty()){
+                                for(SecGroupLoginRelDTO secToLoginId : loginIdList){
+                                    if(!uniqueLoginIdList.contains(secToLoginId.getLoginId())){
+                                        uniqueLoginIdList.add(secToLoginId.getLoginId());
+                                        GApprGroupsToLoginRel rec = new GApprGroupsToLoginRel();
+                                        rec.setFirstName(secToLoginId.getFirstName());
+                                        rec.setLastName(secToLoginId.getLastName());
+                                        rec.setLoginid(secToLoginId.getLoginId());
+                                        rec.setBusinessUnit(req.getBusinessUnit());
+                                        rec.setApprovalGroup(req.getApprovalGroup());
+                                        respList.add(rec);
+                                    }
+                                }
+                            }
                         }
-                        response.setLoginIdList(recordList);
+                        if(isNull(respList) || respList.isEmpty()){
+                            response.setMessage("LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        }
+                        else{
+                            response.setLoginIdList(respList);
+                        }
                     } else {
                         response.setMessage("LOGINS_NOT_CONFIGURED_FOR_APPROVAL_GROUP");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

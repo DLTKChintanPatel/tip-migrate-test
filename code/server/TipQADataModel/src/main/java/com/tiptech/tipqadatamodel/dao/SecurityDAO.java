@@ -1144,6 +1144,15 @@ public class SecurityDAO extends BaseDAO {
         GSecToApprGrp secGrpToApp = (GSecToApprGrp) cr.uniqueResult();
         return secGrpToApp;
     }
+    
+    public List<GSecToApprGrp> getSecGrpAssociatedToApprovalGrp(String approvalGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GSecToApprGrp.class);
+        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<GSecToApprGrp> secGrpToAppList = cr.list();
+        return secGrpToAppList;
+    }
 
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
@@ -1178,7 +1187,7 @@ public class SecurityDAO extends BaseDAO {
     public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
         List<SecGroupLoginRelDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
-        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID \n"
+        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID, ID.PHONE, ID.PHONE_EXTENSION, ID.EMAIL, (SELECT PERSONNEL_TITLE FROM AC_IDS_bum WHERE LOGINID = ID.LOGINID AND BUSINESS_UNIT = :businessUnit  \n"
                 + " FROM AC_ID_SECGRP_REL AC, AC_IDS ID, AC_IDS_BUM AB \n"
                 + " WHERE     (AC.LOGINID = ID.LOGINID) \n"
                 + " AND (ID.R_STATUS = 'A') \n"
@@ -1200,6 +1209,10 @@ public class SecurityDAO extends BaseDAO {
             dto.setLastName((String) item[3]);
             dto.setSupervisor((String) item[4]);
             dto.setInspStampId((String) item[5]);
+            dto.setPhone((String) item[6]);
+            dto.setPhoneExtension((String) item[7]);
+            dto.setEmail((String) item[8]);
+            dto.setPersonnelTitle((String) item[9]);
             response.add(dto);
         }
         return response;
