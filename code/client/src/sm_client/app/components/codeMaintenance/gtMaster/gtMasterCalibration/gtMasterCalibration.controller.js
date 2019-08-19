@@ -340,8 +340,10 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     enableDisableFields() {
+        let gtPwadmin = this.domain.userData.gtData.gtPwadmin || {};
         this.setElementState("commRefNum", "F", this.gtType.procedureValidate, "F");
         this.setElementState("toolFamily", "F", this.gtType.toolFamilyValidate, "F");
+        this.setElementState("passFail", gtPwadmin.allowEditCalPf == 'T' ? "F" : "T", "O", "F");
     }
 
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */

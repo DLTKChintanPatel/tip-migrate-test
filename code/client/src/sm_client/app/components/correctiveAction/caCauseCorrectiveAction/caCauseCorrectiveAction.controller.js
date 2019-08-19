@@ -1,4 +1,4 @@
-// LINT_TAG 1A683D513BC63488591FB81DD0C08CECC96E43FFD49BE8292ED5A176B8AA8918
+// LINT_TAG 7A67852263D436C64E0726587E70E96B887E06B6975713E1CEA06B3CFA1B7B42
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -274,7 +274,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
         this.standardTextAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "CA",
+            "moduleType":          "G",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,

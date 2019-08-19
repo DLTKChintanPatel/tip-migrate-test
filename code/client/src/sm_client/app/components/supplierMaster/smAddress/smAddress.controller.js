@@ -1,4 +1,4 @@
-// LINT_TAG 7CE81D0F3FACD2F089D34C16C4630FD0D05D4959B286A15193806AC528041533
+// LINT_TAG CAFA742DAF1A7595937C84D90EB89DA7099522C7FCDB47928C78272C06BA0C26
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -7,13 +7,14 @@ import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.control
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SmAddressController extends SupplierMasterController {
-    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super('smAddress', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
         this.location =  $location;
         this.smAddressService = smAddressService;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
@@ -552,6 +553,47 @@ class SmAddressController extends SupplierMasterController {
         this.$state.go('app.suppliermaster.smaddress', params);
     }
 
+    clickDeleteAddress() {
+        if (this.smRecord.useForReports == 'T') {
+            //shouldn't ever get here.
+            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteAddress();
+                }
+            });
+        }
+    }
+
+    deleteAddress() {
+        $log.info("deleteAddress");
+        if (this.smRecord.useForReports == 'T') {
+            //shouldn't ever get here.
+            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (this.smRecord && this.smRecord.gvendorSitesPk) {
+            var self = this;
+            //
+            let params = angular.copy(this.smRecord);
+            params.rstatus = 'I'; // We don't actually delete, just mark inactive
+            params.srCategory = this.domain.currentSupplier.srCategory;
+            params.isReportsUpdating = "F";
+            this.smAddressService.saveSmAddress(params).then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newrec = data.smRecord;
+                    self.addressList.splice(self.addressIdx, 1);
+                    if (self.addressList.length <= self.addressIdx) {
+                        self.addressIdx--;
+                    }
+                    self.gotoAddress();
+                }
+            });
+        }
+    }
+
     saveData() {
         $log.info("saveData");
         if (this.validateRequiredField()) {
@@ -586,8 +628,7 @@ class SmAddressController extends SupplierMasterController {
                     self.formatDate();
                     self.eraseRedBorders();
                     self.lookUpUIElementById["siteCode"].isReadOnly = true;
-                    self.assignViewDataSources(self.criticalView, self.adminDrawerView);
-
+                    
                     if (data.smRecord.useForReports == "T") {
                         self.addressList.forEach( (site) => {
                             site.useForReports = ( (site.gvendorSitesPk == data.smRecord.gvendorSitesPk) ? 'T' : 'F');
