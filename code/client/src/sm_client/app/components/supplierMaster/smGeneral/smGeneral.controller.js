@@ -510,6 +510,8 @@ class SmGeneralController extends SupplierMasterController {
                     "rstatus":                  this.smRecord.rstatus,
                     "supplierStatus":           this.smRecord.supplierStatus,
                     "comments":                 this.smRecord.comments,
+                    "vpercentGoal":             this.orignalSmRecord.data.vpercentGoal,
+                    "vnumberGoal":              this.orignalSmRecord.data.vnumberGoal,
                     "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
                     "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode
                 };
