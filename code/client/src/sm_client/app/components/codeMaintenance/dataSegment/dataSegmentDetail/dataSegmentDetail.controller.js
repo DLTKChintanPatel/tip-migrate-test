@@ -284,6 +284,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain.saveDataDisable = true;
         this.selectedTimeLapseIndex = 0;
         this.editCustomDataRow = false;
+        this.isTimeLapseRowInsertEditing = false;
         this.loadData();
     }
 
