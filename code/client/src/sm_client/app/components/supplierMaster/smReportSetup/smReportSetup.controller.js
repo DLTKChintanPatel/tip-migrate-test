@@ -1,4 +1,4 @@
-// LINT_TAG 81760493E765E0DFB0043C6A4F7AC240240290E25A1BA238EC6524CB9A4AF81F
+// LINT_TAG E01A4BC45D663748E0E5FB57225D0D4A2AD9E8B980762E59BEB799CF6EDF1201
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -484,16 +484,6 @@ class SmReportSetupController extends SupplierMasterController {
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
             smRecordParams.siteCode = this.domain.getCurrentSiteCode();
-            if ( smRecordParams.vqualEmail ) {
-                smRecordParams.destByEmail = 'T';
-            } else {
-                smRecordParams.destByEmail = 'F';
-            }
-            smRecordParams.destByFax = 'F';
-            smRecordParams.destByPrinter = 'F';
-            if ( smRecordParams.useAlertRating !== 'T' ) {
-                smRecordParams.useAlertRating = 'F';
-            }
             smRecordParams.rstatus = 'A';
             var self = this;
             this.dataService.saveReportSetupRecord(smRecordParams)
