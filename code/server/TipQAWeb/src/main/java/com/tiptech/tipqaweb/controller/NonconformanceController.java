@@ -108,6 +108,7 @@ import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
 import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
@@ -1875,5 +1876,21 @@ public class NonconformanceController {
             response.setMessage(e.getMessage());
         }
         return response;        
+    }
+    
+    @RequestMapping(value = "/nc/performSplitTraceability", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.updateNcSerialMasterForSplitTrace(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 }

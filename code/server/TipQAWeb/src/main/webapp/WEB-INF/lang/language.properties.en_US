@@ -8252,3 +8252,8 @@ SPECIFY_APPLIES_TO_INSPECTION_TYPE = Specify applies to Inspection type.
 CANNOT_DELETE_USE_FOR_REPORTS= You cannot delete a record that is marked "Use for Reports"
 SUB_TIER_SUPPLIER_NAME = Sub-Tier Supplier Name
 SUB_TIER_SUPPLIER_NUMBER = Sub-Tier Supplier Number
+
+SPLIT_QTY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO = Split Quantity cannot be Less than or equals to zero.
+SPLIT_QTY_MUST_BE_LESS_THAN_THE_QUANTITY_OF_ROW_BEING_SPLIT = Split Quantity Must be less then the quantity of row being split.
+PLEASE_SELECT_SINGLE_ROW_TO_PERFORM_SPLIT = Please select a single row to perform split.
+PLEASE_SELECT_ONLY_SINGLE_ROW_TO_PERFORM_SPLIT = Please select only single row to perform split.

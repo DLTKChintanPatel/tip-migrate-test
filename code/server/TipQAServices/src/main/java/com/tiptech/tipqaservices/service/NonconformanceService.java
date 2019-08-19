@@ -200,6 +200,7 @@ import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
@@ -228,7 +229,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Date;
-import static java.util.Objects.isNull;
 import java.util.HashSet;
 import static java.util.Objects.isNull;
 import java.util.Set;
@@ -3003,6 +3003,48 @@ public class NonconformanceService {
             response.setMessage(ex.getMessage());
         }
         return response;
+    }
+    
+    public BaseDTO updateNcSerialMasterForSplitTrace(UpdateTraceSplitRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+        TraceableElementDTO recordToBeUpdated = request.getExistingTraceRow();
+        TraceableElementDTO recordTobeInserted = request.getNewTraceRow();
+        
+        NcSerialMaster ncSerialMasterToUpdate = nonconformanceDAO.getNcSerialMaster(recordToBeUpdated.getTransactSn(), request.getBusinessUnit());
+        ncSerialMasterToUpdate.setQuantity(recordToBeUpdated.getQuantity());
+        
+        NcSerialMaster ncSerialMasterToInsert = new NcSerialMaster();
+        ncSerialMasterToInsert.setBusinessUnit(request.getBusinessUnit());
+        ncSerialMasterToInsert.setNcsn(request.getNcsn());
+        ncSerialMasterToInsert.setModLinkFrom(recordTobeInserted.getModLinkFrom());
+        ncSerialMasterToInsert.setModLinkTransactSn(recordTobeInserted.getModLinkTransactSn());
+        ncSerialMasterToInsert.setSn(recordTobeInserted.getSerialNumber());
+        ncSerialMasterToInsert.setDateCode(recordTobeInserted.getDateCode());
+        ncSerialMasterToInsert.setLotCode(recordTobeInserted.getLotCode());
+        ncSerialMasterToInsert.setHeatCode(recordTobeInserted.getHeatCode());
+        ncSerialMasterToInsert.setQuantity(recordTobeInserted.getQuantity());
+        
+        nonconformanceDAO.updateNcSerialMaster(ncSerialMasterToUpdate);
+        nonconformanceDAO.saveNcSerialMaster(ncSerialMasterToInsert);
+        
+        this.performInsertIntoNcSerialCreate(ncSerialMasterToUpdate, ncSerialMasterToInsert, request.getNcLetter());
+        return new BaseDTO();
+    }
+    
+    private void performInsertIntoNcSerialCreate(NcSerialMaster ncSerialMasterToUpdate, NcSerialMaster ncSerialMasterToInsert, String ncLetter) throws IllegalAccessException, InvocationTargetException{
+        NcSerialCreate ncSerialCreateToUpdate = nonconformanceDAO.getNcSerialCreateByLetter(ncSerialMasterToUpdate.getNcsn(), ncLetter, ncSerialMasterToUpdate.getBusinessUnit(), ncSerialMasterToUpdate.getNcTransactSn());
+        ncSerialCreateToUpdate.setQuantity(ncSerialMasterToUpdate.getQuantity());
+        
+        NcSerialCreate ncSerialCreateToInsert = new NcSerialCreate();
+        ncSerialCreateToInsert.setNcsn(ncSerialMasterToUpdate.getNcsn());
+        ncSerialCreateToInsert.setNcLetter(ncLetter);
+        ncSerialCreateToInsert.setBusinessUnit(ncSerialMasterToUpdate.getBusinessUnit());
+        ncSerialCreateToInsert.setNcTransactSn(ncSerialMasterToInsert.getNcTransactSn());
+        ncSerialCreateToInsert.setQuantity(ncSerialMasterToInsert.getQuantity());
+        ncSerialCreateToInsert.setNcSerialCreatePk(0);
+        
+        nonconformanceDAO.updateNcSerialCreate(ncSerialCreateToUpdate);
+        nonconformanceDAO.saveNcSerialCreate(ncSerialCreateToInsert);
+
     }
 
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
