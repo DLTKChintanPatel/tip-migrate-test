@@ -8255,3 +8255,6 @@ SUB_TIER_SUPPLIER_NUMBER = Sub-Tier Supplier Number
 RATING_GOALS = Rating Goals
 NUMERIC= Numeric
 PCT_IMPROVEMENT = % Improvement
+APPLIES_TO_AC=Applies To AC
+APPLIES_TO_TM=Applies To TM
+APPLIES_TO_DMV=Applies To DMV
