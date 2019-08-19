@@ -1,4 +1,4 @@
-// LINT_TAG 44F0E9A296DC7E47871591C05ECCF0A17E56B9D1BB999B2929FBBEAB8A31D534
+// LINT_TAG 70F461BD460D0A706EDF417920827D56E7DD88B7C374C86ECD658B6727A138D0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4379,6 +4379,14 @@ class DataService {
 
     saveCustomElementDataForRi(params) {
         return this.doPut('ri/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForIp(params) {
+        return this.doPut('ip/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForIp(params) {
+        return this.doPut('ip/dataCapture/saveData', params);
     }
 
     //Data segments

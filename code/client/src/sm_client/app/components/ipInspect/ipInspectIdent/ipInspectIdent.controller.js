@@ -1,4 +1,4 @@
-// LINT_TAG B3B579B5C916C309502B394E86E4DE46D500D95C9F3CED9BCAF951A837773EF3
+// LINT_TAG B31132341BA0E168951A150468CCA07917CF38A823A3D2DAE02C4EBA67F2F52E
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -274,6 +274,10 @@ class IpInspectIdentController extends IpInspectController {
                     if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
                     }
+                    this.loadCustomElementsData();
+                    setTimeout(() => {
+                        this.scope.$apply();
+                    });
                 } );
             });
         }
@@ -1543,8 +1547,10 @@ class IpInspectIdentController extends IpInspectController {
                     self.domain.inspectDetails.ipRec.orderDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.orderDate);
                     self.domain.inspectDetails.ipRec.dueDate = self.frmtDateToDate(self.domain.inspectDetails.ipRec.dueDate);
                     self.domain.origDetails = angular.copy( self.domain.inspectDetails );
-                    self.domain.setFlagChange( false );
-                    super.ipDataWasSaved();
+                    this.saveCustomElementsData().then(() => {
+                        self.domain.setFlagChange( false );
+                        super.ipDataWasSaved();
+                    });
                 }
                 //TODO
                 self.loadUILayout( self );
