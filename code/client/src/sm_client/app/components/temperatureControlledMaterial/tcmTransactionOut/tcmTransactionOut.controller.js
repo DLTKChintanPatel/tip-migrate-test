@@ -1,4 +1,4 @@
-// LINT_TAG 2FE48225EDB2299DA5A49F107EEAD8D03A223E1764AE9E1670700D0A13D1BAA3
+// LINT_TAG 7C30BD5FC4E076FA63B5C3F540FCB8E73FE9C2D811D297E667E5013EC1FC2FBA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -615,10 +615,13 @@ class TcmTransactionOutController extends ComponentController {
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
                 if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
                     this.errorMessageShow = true;
                 } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
                     this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.errorMessageShow = true;
+                } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
                     this.errorMessageShow = true;
                 } else if (data.data.message) {
                     this.authenticateWarningMessage = data.data.message;

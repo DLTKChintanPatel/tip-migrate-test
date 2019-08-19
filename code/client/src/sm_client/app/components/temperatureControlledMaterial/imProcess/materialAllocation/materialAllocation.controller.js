@@ -1,4 +1,4 @@
-// LINT_TAG 8E36B1ADA0AAA543AB9343CFFF767232BA891271FF59D68D2B19C501AA627867
+// LINT_TAG B2DC4538A04BD6FF6C3A30A22A52ABBA28A408E2558D1D0C8AE257612E696E8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -676,10 +676,13 @@ class MaterialAllocationController extends ComponentController {
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
                 if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
                     this.errorMessageShow = true;
                 } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
                     this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.errorMessageShow = true;
+                } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
                     this.errorMessageShow = true;
                 } else if (data.data.message) {
                     this.authenticateWarningMessage = data.data.message;

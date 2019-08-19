@@ -1,4 +1,4 @@
-// LINT_TAG 742D15495D0B72DB7BBE15987AFB68FC1CD75193BE8A135B585DE0FC039206E9
+// LINT_TAG F6F8496B3ED02E4091E320C44A359AE5FDB633CD910A8CA935334206EEF3B5A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1432,19 +1432,39 @@ class ShopFloorExecutionController extends ComponentController {
                 "password": this.supervisorPassword
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
-                    this.errorMessageShow = true;
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    this.errorMessageShow = true;
-                } else if (data.data.message) {
-                    this.authenticateWarningMessage = data.data.message;
-                    this.errorMessageShow = true;
+                if (this.materialExpirSupOverrideFlag === true) {
+                    if (data.data.message == "INVALID_LOGIN_PASS") {
+                        this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
+                        this.errorMessageShow = true;
+                    } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                        this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                        this.errorMessageShow = true;
+                    } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
+                        this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                        this.errorMessageShow = true;
+                    } else if (data.data.message) {
+                        this.authenticateWarningMessage = data.data.message;
+                        this.errorMessageShow = true;
+                    } else {
+                        this.errorMessageShow = false;
+                        this.supervisorAuthenticateSuccess = true;
+                        this.resultsAttachSettings.isViewOnly = false;
+                    }
                 } else {
-                    this.errorMessageShow = false;
-                    this.supervisorAuthenticateSuccess = true;
-                    this.resultsAttachSettings.isViewOnly = false;
+                    if (data.data.message == "INVALID_LOGIN_PASS") {
+                        this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                        this.errorMessageShow = true;
+                    } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                        this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                        this.errorMessageShow = true;
+                    } else if (data.data.message) {
+                        this.authenticateWarningMessage = data.data.message;
+                        this.errorMessageShow = true;
+                    } else {
+                        this.errorMessageShow = false;
+                        this.supervisorAuthenticateSuccess = true;
+                        this.resultsAttachSettings.isViewOnly = false;
+                    }
                 }
             });
         } else {
