@@ -7758,6 +7758,10 @@ class DataService {
         return this.doPut("ca/saveCa6MPopupData", params);
     }
 
+    performSplitTraceability(params) {
+        return this.doPut("nc/performSplitTraceability", params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
