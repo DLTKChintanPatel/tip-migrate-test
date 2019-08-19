@@ -1,4 +1,4 @@
-// LINT_TAG 2A02B7EB76A88D2A7D34BAF15703EFAD5E3628FE7D9DC7B75C32DD9C0AFC9E3
+// LINT_TAG 1E1B5833AB7CD3D5989A6559630B4BB2FC4D9BDB6B243FA8C05DE6C4A7143B2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import static java.util.Objects.isNull;
 public class AgentUtil {
 
     private static String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
+    private static SimpleDateFormat simpleDateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
     /**
      * @param lastRunTime Last time it was run or null
@@ -118,7 +119,7 @@ public class AgentUtil {
 
     public static Date setLastRanQueryParam(SQLQuery query, Date lastRan) {
         if (!isNull(lastRan)) {
-            query.setParameter("lastRan", lastRan);
+            query.setParameter("lastRan", simpleDateFormatter.format(lastRan));
         } else {
             lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
         }
