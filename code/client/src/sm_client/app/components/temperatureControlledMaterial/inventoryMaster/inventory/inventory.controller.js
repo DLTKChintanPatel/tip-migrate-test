@@ -1,4 +1,4 @@
-// LINT_TAG 4A5EB600F788DBB1D8F72A67594A1E3D2683541FD9EF773E6958104F81B2E267
+// LINT_TAG 846BC7D744118D8B67735C3F2547C735CA8B2158CF64D4512D677E326BD81F2B
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -480,7 +480,54 @@ class inventoryController extends InventoryMasterController {
         this.record.workOrder = selectedRow.workOrder;
         this.record.customerId = selectedRow.customerId;
         this.record.project = selectedRow.project;
+        this.workOrderModified();
         this.dataChanged();
+    }
+
+    workOrderModified() {
+        if (this.record.workOrder) {
+            let params = {
+                "workOrder":    this.record.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.message) {
+                    //Do not display message otherwise it will bother the user while typing the workorder manually
+                    // this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    // angular.element('#warningMessNcIdent').modal('show');
+                } else if (data.data.workOrder) {
+                    let workOrder = data.data.workOrder;
+
+                    this.record.mslLevel = workOrder.moistureSensitivityLevel;
+                    this.record.partNumber = workOrder.partNumber;
+                    this.loadPartNumberDetails(workOrder.partNumber);
+                }
+            });
+        }
+    }
+
+    loadPartNumberDetails(partNumber) {
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster, data.data.itemMasterExt);
+                }
+            });
+        }
+    }
+
+    partInfoFromItemMaster(rec, recExt) {
+        this.record.requalificationLimit = recExt.requalificationLimit;
+        this.record.partPlanner = rec.partPlanner;
+        this.record.partDesc = rec.partDesc;
+        this.record.shelfLife = rec.shelfLife;
+        this.record.partBuyer = rec.partBuyer;
+        this.record.roomLifeMinutes = recExt.roomLifeMinutes;
+        this.record.msdsNumber = rec.msdsNumber;
     }
 }
 

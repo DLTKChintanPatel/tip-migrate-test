@@ -1,4 +1,4 @@
-// LINT_TAG DD0682EFE198A1ED7D5FD2EB9A8512598C48499FF9A3B5865001C73A6E8917E3
+// LINT_TAG ED83909E08BBF938FFEF9AA243190173BB6853D8063E48C56AB7AE9E3DD69143
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -95,20 +95,7 @@ class GTMasterIdentificationController extends GTMasterController {
             //Do nothing
         }
 
-        this.domain.gtMaster.storageTypeList = [
-            {
-                'storageType':     'N/A',
-                'storageTypeDesc': 'N/A'
-            },
-            {
-                'storageType':     'COOLER',
-                'storageTypeDesc': 'Cooler'
-            },
-            {
-                'storageType':     'FREEZER',
-                'storageTypeDesc': 'Freezer'
-            }
-        ];
+        this.domain.gtMaster.storageTypeList = this.getStorageTypeList();
 
         this.initAttachmentBars();
         let self = this;
@@ -1879,6 +1866,8 @@ class GTMasterIdentificationController extends GTMasterController {
             self.domain.gtMaster.gtStatusCode = 'NEW';
             self.domain.gtMaster.useAsTstStation = 'F';
             self.domain.gtMaster.isInitilized = true;
+            self.domain.gtMaster.storageTypeList = self.getStorageTypeList();
+            self.domain.gtMaster.storageType = 'N/A';
             //TODO - initialize if needed
             // self.setHeaderInfo( self.domain.gtMaster, self.parentScope );
         }
@@ -2168,6 +2157,24 @@ class GTMasterIdentificationController extends GTMasterController {
         angular.element( '#skillLevelQuery' ).modal( 'hide' );
         this.domain.gtMaster.skillLevel = row.skillLevel;
         this.dataModified();
+    }
+
+    getStorageTypeList() {
+        var storageTypeList = [
+            {
+                'storageType':     'N/A',
+                'storageTypeDesc': 'N/A'
+            },
+            {
+                'storageType':     'COOLER',
+                'storageTypeDesc': 'Cooler'
+            },
+            {
+                'storageType':     'FREEZER',
+                'storageTypeDesc': 'Freezer'
+            }
+        ];
+        return storageTypeList;
     }
 }
 

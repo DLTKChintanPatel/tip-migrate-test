@@ -1,4 +1,4 @@
-// LINT_TAG 7E34015CDCC6082DF450F27C89F77BA135A7B58B5386D99AAD166E430CAA34EF
+// LINT_TAG 7C30BD5FC4E076FA63B5C3F540FCB8E73FE9C2D811D297E667E5013EC1FC2FBA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -396,10 +396,9 @@ class TcmTransactionOutController extends ComponentController {
                         this.setFocusToMainField();
                     });
                 } else if (data.message && data.takeConfirmation) {
-                    if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW") {
+                    if (data.message === "ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW") {
                         this.tempInventoryGridData = data.inventoryList;
-                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_WIP_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
-                        expireWarining = expireWarining.replace('%1%', params.inventoryItemNumber);
+                        let expireWarining = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                         openMaterialExpirationWarningMessages(this, expireWarining, data.inventoryList);
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -616,10 +615,13 @@ class TcmTransactionOutController extends ComponentController {
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
                 if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
                     this.errorMessageShow = true;
                 } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
                     this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.errorMessageShow = true;
+                } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
                     this.errorMessageShow = true;
                 } else if (data.data.message) {
                     this.authenticateWarningMessage = data.data.message;

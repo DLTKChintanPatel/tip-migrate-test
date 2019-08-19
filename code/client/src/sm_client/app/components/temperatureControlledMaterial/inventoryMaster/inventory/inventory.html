@@ -57,7 +57,7 @@
             <div class="row">
                 <input class="form-control" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly"
                        type="text"
-                       ng-model="vm.record.workOrder" style="width:80%"><span
+                       ng-model="vm.record.workOrder" style="width:80%"  ng-blur=vm.workOrderModified()><span
                 ng-click="vm.openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

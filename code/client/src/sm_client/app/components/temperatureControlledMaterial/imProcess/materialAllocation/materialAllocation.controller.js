@@ -1,4 +1,4 @@
-// LINT_TAG BCA83B92E29BE4BDAC8B5C5AF4F070040552C4FA6B61A3E0EB29AD88C063567B
+// LINT_TAG B2DC4538A04BD6FF6C3A30A22A52ABBA28A408E2558D1D0C8AE257612E696E8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -345,8 +345,7 @@ class MaterialAllocationController extends ComponentController {
                         } else {
                             if (new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
                                 this.tempInventoryGridData = result.materialAllocation;
-                                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
-                                warningMessage = warningMessage.replace("%1%", params.inventoryItemNumber);
+                                let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                 openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
                             } else {
                                 result.materialAllocation.isNew = true;
@@ -678,10 +677,13 @@ class MaterialAllocationController extends ComponentController {
             };
             this.dataService.supervisorAuthenticate(params).then(data => {
                 if (data.data.message == "INVALID_LOGIN_PASS") {
-                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
                     this.errorMessageShow = true;
                 } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
                     this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.errorMessageShow = true;
+                } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
+                    this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
                     this.errorMessageShow = true;
                 } else if (data.data.message) {
                     this.authenticateWarningMessage = data.data.message;
