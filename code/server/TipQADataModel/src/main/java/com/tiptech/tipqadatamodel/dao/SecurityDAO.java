@@ -1187,7 +1187,7 @@ public class SecurityDAO extends BaseDAO {
     public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
         List<SecGroupLoginRelDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
-        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID, ID.PHONE, ID.PHONE_EXTENSION, ID.EMAIL, (SELECT PERSONNEL_TITLE FROM AC_IDS_bum WHERE LOGINID = ID.LOGINID AND BUSINESS_UNIT = :businessUnit  \n"
+        sb.append(" SELECT ID.LOGINID, AB.DEPT_NUM, ID.FIRSTNAME, ID.LASTNAME, AB.SUPERVISOR, ID.INSP_STAMP_ID, ID.PHONE, ID.PHONE_EXTENSION, ID.EMAIL, (SELECT PERSONNEL_TITLE FROM AC_IDS_bum WHERE LOGINID = ID.LOGINID AND BUSINESS_UNIT = :businessUnit) AS PERSONNEL_TITLE \n"
                 + " FROM AC_ID_SECGRP_REL AC, AC_IDS ID, AC_IDS_BUM AB \n"
                 + " WHERE     (AC.LOGINID = ID.LOGINID) \n"
                 + " AND (ID.R_STATUS = 'A') \n"
