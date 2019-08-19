@@ -1,4 +1,4 @@
-// LINT_TAG 77A96ADFD30849DF90ABD551D779E4AE12EFA949ABD6A01A4A4DA339482EAAAD
+// LINT_TAG 4CB34A8BA34594843BF3E601B386A3B082C1B915742528011B08BB773E5ED5DF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -9,6 +9,8 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -93,6 +95,50 @@ public class GRouteCode  extends DomainBase {
        this.routeNumber = routeNumber;
        this.routingSequenceId = routingSequenceId;
        this.alternate = alternate;
+    }
+
+    public GRouteCode(Object[] queryResult) {
+        this.routeCode = (String)queryResult[0];
+        this.routeDesc = (String)queryResult[1];
+        if(queryResult[2] != null){
+            this.routeRev = ((BigDecimal)queryResult[2]).longValue();
+        }
+        this.RStatus = (String)queryResult[3];
+        this.whoModified = (String)queryResult[4];
+        this.dateModified = (Date)queryResult[5];
+        this.businessUnit = (String)queryResult[6];
+        if(queryResult[7] != null){
+            this.ncsn = ((BigDecimal)queryResult[7]).longValue();
+        }
+        this.ncnumber = (String)queryResult[8];
+        this.ncLetter = (String)queryResult[9];
+        if(queryResult[10] != null){
+            this.lineNumber = ((BigDecimal)queryResult[10]).longValue();
+        }
+        this.origRouteCode = (String)queryResult[11];
+        this.workOrder = (String)queryResult[12];
+        this.mrpRouteRev = (String)queryResult[13];
+        this.supersedePrev = (String)queryResult[14];
+        this.hostMrpType = (String)queryResult[15];
+        this.hostOrganization = (String)queryResult[16];
+        this.hostLastImportDate = (Date)queryResult[17];
+        this.routeType = (String)queryResult[18];
+        this.routeReleased = (String)queryResult[19];
+        if(queryResult[20] != null){
+            this.routeNumber = ((BigDecimal)queryResult[20]).longValue();
+        }
+        if(queryResult[21] != null){
+            this.routingSequenceId = ((BigDecimal)queryResult[21]).longValue();
+        }
+        this.alternate = (String)queryResult[22];
+        if(queryResult[23] != null){
+            this.GRouteCodePk = ((BigDecimal)queryResult[23]).longValue();
+        }
+        this.planNumber = queryResult[24] == null ? null : ((Number) queryResult[24]).longValue();
+        this.planRevision = queryResult[25] == null ? null : ((Number) queryResult[25]).longValue();
+        this.planApprovalStatus = (String)queryResult[26];
+        this.approvalMtsn = queryResult[27] == null ? null : ((Number) queryResult[27]).longValue();
+        this.attachGrpAppr = queryResult[28] == null ? null : ((Number) queryResult[28]).longValue();
     }
    
     public long getGRouteCodePk() {

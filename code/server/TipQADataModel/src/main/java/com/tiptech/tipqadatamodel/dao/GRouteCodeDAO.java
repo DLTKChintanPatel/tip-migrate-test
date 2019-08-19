@@ -1,4 +1,4 @@
-// LINT_TAG 6593D63B1FC3C2497E6F947FDB9EC27772FF2EB5D9F47B8A0F006046C39532B2
+// LINT_TAG C3DDB332FAD3F87087719F41C264C8C39181EDE4D59D0060765DF94B7A012C51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,92 +68,167 @@ public class GRouteCodeDAO extends BaseDAO{
     }
         
     public List<GRouteCode> getRouteCodeFindForm (FindFormRouteCodeRequestDTO req, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GRouteCode.class);
+        StringBuilder sql = new StringBuilder(4092);
+        sql.append(" SELECT DISTINCT rc.*");
+        sql.append(" FROM G_ROUTE_CODE rc ");
+        sql.append(" INNER JOIN ( SELECT ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
+        sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
+        sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append(" AND rc.R_STATUS = 'A' ");
+
         if(!StringHelper.isNullorEmpty(req.getAlternate())){
             if(req.getAlternate().contains("%") || req.getAlternate().contains("_")){
-                cr.add(Restrictions.like("alternate", req.getAlternate()));
+                sql.append(" AND rc.ALTERNATE LIKE :alternate ");
             }else{
-                cr.add(Restrictions.eq("alternate", req.getAlternate()));
+                sql.append(" AND rc.ALTERNATE = :alternate ");
             }
         }
-        
-        
-        
+
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             if(req.getDescription().contains("%") || req.getDescription().contains("_")){
-                cr.add(Restrictions.like("routeDesc", req.getDescription()));
+                sql.append(" AND rc.ROUTE_DESC LIKE :description ");
             }else{
-                cr.add(Restrictions.eq("routeDesc", req.getDescription()));
+                sql.append(" AND rc.ROUTE_DESC = :description ");
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getHostOrganization())){
             if(req.getHostOrganization().contains("%") || req.getHostOrganization().contains("_")){
-                cr.add(Restrictions.like("hostOrganization", req.getHostOrganization()));
+                sql.append(" AND rc.HOST_ORGANIZATION LIKE :hostOrganization ");
             }else{
-                cr.add(Restrictions.eq("hostOrganization", req.getHostOrganization()));
+                sql.append(" AND rc.HOST_ORGANIZATION = :hostOrganization ");
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getRouteCode())){
             if(req.getRouteCode().contains("%") || req.getRouteCode().contains("_")){
-                cr.add(Restrictions.like("routeCode", req.getRouteCode()));
+                sql.append(" AND rc.ROUTE_CODE LIKE :routeCode ");
             }else{
-                cr.add(Restrictions.eq("routeCode", req.getRouteCode()));
+                sql.append(" AND rc.ROUTE_CODE = :routeCode ");
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getMrpRevision())){
             if(req.getMrpRevision().contains("%") || req.getMrpRevision().contains("_")){
-                cr.add(Restrictions.like("mrpRouteRev", req.getMrpRevision()));
+                sql.append(" AND rc.MRP_ROUTE_REV LIKE :mrpRevision ");
             }else{
-                cr.add(Restrictions.eq("mrpRouteRev", req.getMrpRevision()));
+                sql.append(" AND rc.MRP_ROUTE_REV = :mrpRevision ");
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getOrgRouteCode())){
             if(req.getOrgRouteCode().contains("%") || req.getOrgRouteCode().contains("_")){
-                cr.add(Restrictions.like("origRouteCode", req.getOrgRouteCode()));
+                sql.append(" AND rc.ORIG_ROUTE_CODE LIKE :orgRouteCode ");
             }else{
-                cr.add(Restrictions.eq("origRouteCode", req.getOrgRouteCode()));
+                sql.append(" AND rc.ORIG_ROUTE_CODE = :orgRouteCode ");
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getNcNumber())){
             if(req.getNcNumber().contains("%") || req.getNcNumber().contains("_")){
-                cr.add(Restrictions.like("ncnumber", req.getNcNumber()));
+                sql.append(" AND rc.NCNUMBER LIKE :ncNumber ");
             }else{
-                cr.add(Restrictions.eq("ncnumber", req.getNcNumber()));
+                sql.append(" AND rc.NCNUMBER = :ncNumber ");
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getRoutingType())){
             if(req.getRoutingType().contains("%") || req.getRoutingType().contains("_")){
-                cr.add(Restrictions.like("routeType", req.getRoutingType()));
+                sql.append(" AND rc.ROUTE_TYPE LIKE :routingType ");
             }else{
-                cr.add(Restrictions.eq("routeType", req.getRoutingType()));
+                sql.append(" AND rc.ROUTE_TYPE = :routingType ");
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getRoutingReleased())){
+            sql.append(" AND rc.ROUTE_RELEASED = :routingReleased ");
             if(req.getRoutingReleased().contains("%") || req.getRoutingReleased().contains("_")){
-                cr.add(Restrictions.like("routeReleased", req.getRoutingReleased()));
+                sql.append(" AND rc.ROUTE_RELEASED LIKE :routingReleased ");
             }else{
-                cr.add(Restrictions.eq("routeReleased", req.getRoutingReleased()));
+                sql.append(" AND rc.ROUTE_RELEASED = :routingReleased ");
             }
         }
+
         if(req.getRoutingNumber() != null){
-          cr.add(Restrictions.eq("routeNumber", req.getRoutingNumber()));  
+            sql.append(" AND rc.ROUTE_NUMBER = :routingNumber ");
         }
+
         if( !isNull(req.getRouteRev()) && req.getRouteRev() != 0){
-          cr.add(Restrictions.eq("routeRev", req.getRouteRev()));  
+            sql.append(" AND rc.ROUTE_REV = :routeRev ");
         }
-        
-        if (!isNull(req.getPlanNumber())) {
-            cr.add(Restrictions.eq("planNumber", req.getPlanNumber()));
+
+        if(req.getPlanNumber() != null){
+            sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
         }
-        
-        if (!isNull(req.getPlanRevision()) && req.getPlanRevision() != 0) {
-            cr.add(Restrictions.eq("planRevision", req.getPlanRevision()));
+
+        if(req.getPlanRevision() != null){
+            sql.append(" AND rc.PLAN_REVISION = :planRevision ");
         }
-        
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GRouteCode> response = cr.list();
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("businessUnitList", businessUnitList);
+
+        if(!StringHelper.isNullorEmpty(req.getAlternate())){
+            query.setParameter("alternate", req.getAlternate());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getDescription())){
+            query.setParameter("description", req.getDescription());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getHostOrganization())){
+            query.setParameter("hostOrganization", req.getHostOrganization());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getRouteCode())){
+            query.setParameter("routeCode", req.getRouteCode());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getMrpRevision())){
+            query.setParameter("mrpRevision", req.getMrpRevision());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getOrgRouteCode())){
+            query.setParameter("orgRouteCode", req.getOrgRouteCode());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getNcNumber())){
+            query.setParameter("ncNumber", req.getNcNumber());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getRoutingType())){
+            query.setParameter("routingType", req.getRoutingType());
+        }
+
+        if(!StringHelper.isNullorEmpty(req.getRoutingReleased())){
+            query.setParameter("routingReleased", req.getRoutingReleased());
+        }
+
+        if(req.getRoutingNumber() != null ){
+            query.setParameter("routingNumber", req.getRoutingNumber());
+        }
+
+        if( !isNull(req.getRouteRev()) && req.getRouteRev() != 0){
+            query.setParameter("routeRev", req.getRouteRev());
+        }
+
+        if(req.getPlanNumber()!= null){
+            query.setParameter("planNumber", req.getPlanNumber());
+        }
+
+        if(req.getPlanRevision()!= null){
+            query.setParameter("planRevision", req.getPlanRevision());
+        }
+
+        List<Object[]> queryResult = query.list();
+        List<GRouteCode> response = new ArrayList<>();
+
+        for (Object[] record : queryResult){
+            response.add(new GRouteCode(record));
+        }
+
         return response;
     }
     
