@@ -1,4 +1,4 @@
-// LINT_TAG BEBE22405CAE32D6D5A6FD1A9D85514D344E9C14E79076C156C9B9080A80EDAF
+// LINT_TAG E9597C7C3DAB0D96E6DA2B7AD06A24A5DD8FD248C04F80ECC95EAD93BE782794
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
+import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
@@ -95,8 +96,11 @@ import com.tiptech.tipqaservices.dto.DeleteLoginIdRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.MotdQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.MotdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SetDefaultLoginIdSupplierAccessRequestDTO;
@@ -1099,6 +1103,20 @@ public class AccessControlService {
                 request.getDmvUnrestricted()
                 ));
         return response;
+    }
+    
+    public SaveMotdDTO saveOrUpdateMotd(SaveMotdDTO request, Boolean isDelete) throws SQLException {
+        SaveMotdDTO response = new SaveMotdDTO();
+        GMotd motd = request.getMotd();
+        if(motd != null) {
+            response.setSuccess(accessControlDAO.saveOrUpdateMotd(request.getMotd(), isDelete));
+            response.setMotd(motd);
+        }
+        return response;
+    }
+    
+    public MotdResponseDTO getMotd(MotdRequestDTO request) throws SQLException {
+        return accessControlDAO.getMotd(userInfo.getBusinessUnit(), userInfo.getLoginId(), request.getModuleCode());
     }
     
 }

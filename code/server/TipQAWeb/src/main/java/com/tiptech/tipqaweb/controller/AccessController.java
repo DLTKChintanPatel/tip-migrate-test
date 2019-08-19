@@ -1,4 +1,4 @@
-// LINT_TAG 62B917A7E29144B0247D0605E344617A66EF011C5FAC021C60B72ED303928E03
+// LINT_TAG 90484A628D99C909EF453F49C844B3D75058B45D3FB4C97DA079F7C8A1490A24
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -44,8 +44,11 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.MassDocumentReassignmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.MenuItemAccessMapRespDTO;
-import com.tiptech.tipqaservices.dto.MotdQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.MotdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MotdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MotdResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveSnPwAdminRequestDTO;
 import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
@@ -522,6 +525,52 @@ public class AccessController {
             }
         } catch (Exception e) {
             response = new MotdQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveOrUpdateMotd", method = RequestMethod.PUT)
+    public SaveMotdDTO saveOrUpdateMotd(@RequestBody SaveMotdDTO request) {
+        SaveMotdDTO response = null;
+        try {
+            response = accessControlService.saveOrUpdateMotd(request, false);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveMotdDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/deleteMotd", method = RequestMethod.PUT)
+    public SaveMotdDTO deleteMotd(@RequestBody SaveMotdDTO request) {
+        SaveMotdDTO response = null;
+        try {
+            response = accessControlService.saveOrUpdateMotd(request, true);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveMotdDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getMotd", method = RequestMethod.PUT)
+    public @ResponseBody
+    MotdResponseDTO getMotd(@RequestBody MotdRequestDTO request) {
+        MotdResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getMotd(request);
+            }
+        } catch (Exception e) {
+            response = new MotdResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
