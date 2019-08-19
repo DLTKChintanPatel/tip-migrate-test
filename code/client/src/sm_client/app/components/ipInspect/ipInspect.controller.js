@@ -1,4 +1,4 @@
-// LINT_TAG 1D6531E09A97CC71BDFF51773405CE732CC97609861F32A2BDB2C81D5C12F61A
+// LINT_TAG CC3600F75B4E4DAFB9B1784BAAC1CACAB82996FE185DCF057CC4243F8A22520
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3164,6 +3164,37 @@ class IpInspectController extends ComponentController {
 
     createIpCancel() {
         this.isInitiating = false;
+    }
+
+    updateRecordsToElementsRelation() {
+        let elementIds = {};
+        for (let element in this.domain.lookUpUIElementById) {
+            if (this.domain.lookUpUIElementById[element].isCustomElement) {
+                elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+            }
+        }
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          this.iptypeparamsdomain.selectedListRow.ipTypePk,
+                "moduleRev":         this.iptypeparamsdomain.selectedListRow.typeRev,
+                "moduleName":        "IP",
+                "loginId":           this.userData.loginId,
+                "elementIds":        elementIds,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.dataService.updateRecordsToElementsRelation(params).then(data => {
+                let data1 = data.data;
+                let message = data1.message;
+                if (message) {
+                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    //
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
     }
 }
 

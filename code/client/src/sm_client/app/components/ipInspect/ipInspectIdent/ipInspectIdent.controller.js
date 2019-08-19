@@ -1,4 +1,4 @@
-// LINT_TAG F6E642624D6072B519FAD11AE3FA227CB76DC8B6188D6F0E23CEDB2176B39206
+// LINT_TAG B3B579B5C916C309502B394E86E4DE46D500D95C9F3CED9BCAF951A837773EF3
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1240,8 +1240,8 @@ class IpInspectIdentController extends IpInspectController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         this.saveIpType().then(success => {
             if (success) {
-                // this.updateRecordsToElementsRelation();
-                let ncType = this.iptypeparamsdomain.selectedListRow.typeCode;
+                this.updateRecordsToElementsRelation();
+                let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
                 let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
                 let criticalView = this.getViewWithoutDataSources(this.criticalView);
                 let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
@@ -1252,7 +1252,7 @@ class IpInspectIdentController extends IpInspectController {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
-                    "typeCode":     ncType,
+                    "typeCode":     ipType,
                     "typeRev":      typeRev,
                     "businessUnit": this.userData.businessUnit,
                     "layoutObject": uiLayoutString
