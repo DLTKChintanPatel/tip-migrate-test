@@ -1,4 +1,4 @@
-// LINT_TAG AC41E234476072DA488F95076A6BE6EA5BA28583D25C9AD5A3C86BB2FCF98DD5
+// LINT_TAG 44F0E9A296DC7E47871591C05ECCF0A17E56B9D1BB999B2929FBBEAB8A31D534
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7746,6 +7746,18 @@ class DataService {
         return this.doPut('/getMotdQueryResult', params);
     }
 
+    saveOrUpdateMotd(params) {
+        return this.doPut("saveOrUpdateMotd", params);
+    }
+
+    deleteMotd(params) {
+        return this.doPut("deleteMotd", params);
+    }
+
+    getMotd(params) {
+        return this.doPut('/getMotd', params);
+    }
+    
     massUpdateInventoryList(params) {
         return this.doPut('tcm/massUpdateInventoryList', params);
     }

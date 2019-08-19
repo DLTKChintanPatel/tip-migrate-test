@@ -1,9 +1,12 @@
 <div class=" white-bk" style="padding:20px">
+    <div class="text-center">
+        <button class="btn btn-md btn-primary" ng-click="vm.popMotd()">Pop MOTD</button>
+    </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.record.motdTitle"/>
+                <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.record.motdTitle"/>
             </div>
         </div>
     </div>
@@ -11,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vm.vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input type="date" class="form-control" ng-model="vm.record.expireDate" ng-change="vm.dateChanged('expireDate')">
+                <input type="text" class="form-control" ng-model="vm.record.expireDateValue" ng-change="vm.dateChanged('expireDate')">
             </div>
         </div>
     </div>
@@ -84,6 +87,14 @@
                     <label for="tm">{{vm.vari[0].TM_MODULE}}</label>
                     <div id="appliesToTm" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToTm" ng-change="vm.valueChanged()"></div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <label for="tm">{{vm.vari[0].SFE_MODULE}}</label>
+                    <div id="appliesToSfe" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToSfe" ng-change="vm.valueChanged()"></div>
+                </div>
+                <!-- <div class="row margin-btn-rows">
+                    <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
+                    <div id="appliesToSpr" dx-check-box="{value: false, onValueChanged: checkBoxToggled}" ng-model="vm.record.appliesToSpr" ng-change="vm.valueChanged()"></div>
+                </div> -->
             </div>
         </div>
     </fieldset>    
@@ -114,9 +125,10 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].MOTD}}">{{vm.vari[0].MOTD}}</label>
-                <textarea id="" class="form-control" ng-disabled="vm.record.isScreenReadOnly" ng-change="vm.motdTextUpdated()" rows="15" ng-model="vm.domain.currentSelectedRecord.motdCommentText"></textarea>
+                <textarea id="motdMemo" class="form-control" ng-disabled="vm.record.isScreenReadOnly" ng-change="vm.motdTextUpdated()" rows="15" ng-model="vm.record.motdCommentText"></textarea>
             </div>
         </div>
     </div>
+</div>
 
-</div> 
+<themotdpopup lang='vm.vari[0]' pagescope='vm' ng-if="vm.motdPopUpLoaded"></themotdpopup>
