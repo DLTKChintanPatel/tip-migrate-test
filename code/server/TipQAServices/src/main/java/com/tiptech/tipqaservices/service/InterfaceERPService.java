@@ -206,6 +206,9 @@ public class InterfaceERPService extends BaseBackgroundService {
                 case DEPARTMENT:
                     response = processAgentDepartment(agentInfo, logId);
                     break;
+		case OPERATION:
+                    response = processAgentOperation(agentInfo, logId);
+                    break;
                 case WORK_CENTER:
                     response = processAgentWorkCenter(agentInfo, logId);
                     break;
@@ -272,6 +275,10 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     Boolean processAgentDepartment(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return true;
+    }
+
+    Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         return true;
     }
 

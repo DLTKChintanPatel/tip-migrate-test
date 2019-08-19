@@ -104,8 +104,12 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     @Override
+    Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
+        return interfaceDeltekToTipQaDAO.processAgentOperation(agentInfo, logId);
+    }
+
+    @Override
     Boolean processAgentWorkCenter(AgentInfoDTO agentInfo, long logId) throws Exception {
         return interfaceDeltekToTipQaDAO.processAgentWorkCenter(agentInfo, logId);
     }
-
 }
