@@ -1,4 +1,4 @@
-// LINT_TAG 846BC7D744118D8B67735C3F2547C735CA8B2158CF64D4512D677E326BD81F2B
+// LINT_TAG 98C1075A526117ABD320CB9B48BF255405D1FFF31CB07435D57560800AD0E5E0
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -521,12 +521,12 @@ class inventoryController extends InventoryMasterController {
     }
 
     partInfoFromItemMaster(rec, recExt) {
-        this.record.requalificationLimit = recExt.requalificationLimit;
+        this.record.requalificationLimit = recExt ? recExt.requalificationLimit : null;
         this.record.partPlanner = rec.partPlanner;
         this.record.partDesc = rec.partDesc;
         this.record.shelfLife = rec.shelfLife;
         this.record.partBuyer = rec.partBuyer;
-        this.record.roomLifeMinutes = recExt.roomLifeMinutes;
+        this.record.roomLifeMinutes = recExt ? recExt.roomLifeMinutes : null;
         this.record.msdsNumber = rec.msdsNumber;
     }
 }
