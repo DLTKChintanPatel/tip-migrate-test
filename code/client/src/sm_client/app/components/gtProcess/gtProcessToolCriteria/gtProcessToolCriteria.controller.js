@@ -57,10 +57,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
-            self.loadInspectionData();
-            self.activateCal(self);
-            //self.$state.go(self.$state.current, {}, { "reload": true });
+            self.$state.go(self.$state.current, {}, { "reload": true });
         } );
 
         this.activateCal(this);
@@ -113,9 +110,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
         self.screenViewOnly = false;
         if (self.domain.gtSelectRow.inspStatus != "S") {
             if (self.domain.gtSelectRow.inspStatus == "C") {
-                if (self.domain.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.gtSelectRow.inspStatus == "C") {
+                if (self.domain.userData.gtData.gtPwadmin.editClosedCal === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly = false;
-                } else if (self.domain.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.gtSelectRow.inspStatus == "P") {
+                } else if (self.domain.userData.gtData.gtPwadmin.allowEditClosedPm === "T" && self.domain.processChoice == "P") {
                     self.screenViewOnly = false;
                 } else {
                     self.screenViewOnly = true;
