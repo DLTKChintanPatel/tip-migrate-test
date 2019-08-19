@@ -1,4 +1,4 @@
-// LINT_TAG FF834CF655E7633F51A9EDC40787D6BF93722E4A240437133BCFCFDD06B84E60
+// LINT_TAG C33999C295F741837246498EFC94D8056AFD4CFDF9CFDBA8D82385DB86BA40CF
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -68,7 +68,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     checkSkillValidation(params) {
-        if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
+        if ((!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasTriedValidation(this.validationData.critCode, this.validationData.gtCalResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
