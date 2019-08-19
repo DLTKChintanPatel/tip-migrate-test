@@ -1,4 +1,4 @@
-// LINT_TAG CC3600F75B4E4DAFB9B1784BAAC1CACAB82996FE185DCF057CC4243F8A22520
+// LINT_TAG DD2A0B67917A38148D755111FF6C1365FC13B782D110F10885BC5CD2B625C5E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3168,9 +3168,9 @@ class IpInspectController extends ComponentController {
 
     updateRecordsToElementsRelation() {
         let elementIds = {};
-        for (let element in this.domain.lookUpUIElementById) {
-            if (this.domain.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
