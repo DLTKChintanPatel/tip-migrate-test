@@ -8249,3 +8249,6 @@ TRACEABLE_MFG=Traceable Manufacturer
 SPECIFY_A_VALID_SAMPLING_QUANTITY = Specify a valid sampling Quantity.
 SPECIFY_A_VALID_SAMPLING_PERCENTAGE = Specify a valid sampling Percentage.
 SPECIFY_APPLIES_TO_INSPECTION_TYPE = Specify applies to Inspection type.
+RATING_GOALS = Rating Goals
+NUMERIC= Numeric
+PCT_IMPROVEMENT = % Improvement
