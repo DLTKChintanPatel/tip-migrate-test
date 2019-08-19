@@ -3,337 +3,394 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 
 class SmCurrentRatingController extends SupplierMasterController {
-    constructor(smCurrentRatingService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $element, $timeout) {
+    constructor(smCurrentRatingService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $element, $timeout, messageDialogBoxService) {
         super('smCurrentRating', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout, $location);
-        
+        this.messageDialogBoxService = messageDialogBoxService;
         this.stateParams = $stateParams;
         this.location =  $location;
         this.smCurrentRatingService = smCurrentRatingService;
         this.domain = suppliermasterdomain;
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();        
+        this.suppliermasterSelectedRow = this.domain.getSmRecord();
         this.activate();
         this.initUISortingOptions();
         this.loadSMCurrentRatingData();
 
-        let self = this;                
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+        let self = this;
+        $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if(self.suppliermasterSelectedRow){
-                self.loadCurrentRatings();                
+            if (self.suppliermasterSelectedRow) {
+                self.loadCurrentRatings();
             }
-        });  
+        });
 
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+        $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
-            if(self.suppliermasterSelectedRow){
-                self.loadCurrentRatings();                
+            if (self.suppliermasterSelectedRow) {
+                self.loadCurrentRatings();
             }
-        });  
+        });
+
+        $scope.$on('SR_RECORD_SAVE', function () {
+            self.saveData();
+        });
+
+        $scope.$on('SR_RECORD_CANCEL', function () {
+            self.cancelClick();
+        });
+
+        $scope.$on('tip:logout', () => {
+            $log.info("smGeneral tip:logout");
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
-    
-     activate() {
+
+    activate() {
         super.activate();
         this.lookUp = {};
-        this.smRecord = {};
+        this.orignalSmRecord = {};
     }
 
-     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
-            connectWith: '#SMCurrentRatingParentId .tipitem',
+            "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
         this.sortableOptionsCriticalView = {
-            connectWith: '#SMCurrentRatingParentId .tipitem',
+            "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
-        }
-         this.sortableOptionsRatingSummaryView = {
-            connectWith: '#SMCurrentRatingParentId .tipitem',
+        };
+        this.sortableOptionsRatingSummaryView = {
+            "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
-            stop: (e, ui) => {
+            "stop":        (e, ui) => {
                 var logEntry = this.ratingSummary.map(function (i) {
                     return i.id;
                 }).join(', ');
             }
-        }
+        };
+        this.sortableOptionsRatingGoalsView = {
+            "connectWith": '#SMCurrentRatingParentId .tipitem',
+            'ui-floating': true,
+            "stop":        (e, ui) => {
+                var logEntry = this.ratingGoals.map(function (i) {
+                    return i.id;
+                }).join(', ');
+            }
+        };
     }
 
-
-    assignViewDataSources(criticalView, ratingSummary, adminDrawerView) {
+    assignViewDataSources(criticalView, ratingSummary, adminDrawerView, ratingGoals) {
         this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(ratingSummary)
+        this.assignUILayoutDataSources(ratingSummary);
         this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(ratingGoals);
     }
 
     defaultUiFields() {
         this.adminDrawerView = [
-                  
+
         ];
         this.criticalView = [
             {
-                id: "businessUnit",
-                elementType: "input",
-                displayLabelID: "BUSINESS_UNIT",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "businessUnit",
-                ngChangeEventName: "dataModified",
-            },     
-            {
-                id: "ratingMonth",
-                elementType: "input",
-                displayLabelID: "MONTH",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "ratingMonth",
-                ngChangeEventName: "dataModified",
+                "id":                "businessUnit",
+                "elementType":       "input",
+                "displayLabelID":    "BUSINESS_UNIT",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "businessUnit",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "ratingYear",
-                elementType: "input",
-                displayLabelID: "YEAR",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "ratingYear",
-                ngChangeEventName: "dataModified",
+                "id":                "ratingMonth",
+                "elementType":       "input",
+                "displayLabelID":    "MONTH",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "ratingMonth",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "riActivity",
-                elementType: "input",
-                displayLabelID: "RI_ACTIVITY",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "riActivity",
-                ngChangeEventName: "dataModified",
+                "id":                "ratingYear",
+                "elementType":       "input",
+                "displayLabelID":    "YEAR",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "ratingYear",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "poActivity",
-                elementType: "input",
-                displayLabelID: "PO_ACTIVITY",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "poActivity",
-                ngChangeEventName: "dataModified",
+                "id":                "riActivity",
+                "elementType":       "input",
+                "displayLabelID":    "RI_ACTIVITY",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "riActivity",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "ncActivity",
-                elementType: "input",
-                displayLabelID: "NC_ACTIVITY",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "ncActivity",
-                ngChangeEventName: "dataModified",
+                "id":                "poActivity",
+                "elementType":       "input",
+                "displayLabelID":    "PO_ACTIVITY",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "poActivity",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "ncActivity",
+                "elementType":       "input",
+                "displayLabelID":    "NC_ACTIVITY",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "ncActivity",
+                "ngChangeEventName": "dataModified",
             }
         ];
 
-        this.ratingSummary = [   
-             {
- 
-                 id: "overall1Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_1_MONTH",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall1Month",
-                 ngChangeEventName: "dataModified",
-             },
-             {
-                id: "delivery1Month",
-                elementType: "input",
-                displayLabelID: "DELIVERY_1_MONTH",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "delivery1Month",
-                ngChangeEventName: "dataModified",
+        this.ratingSummary = [
+            {
+
+                "id":                "overall1Month",
+                "elementType":       "input",
+                "displayLabelID":    "OVERALL_1_MONTH",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "overall1Month",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "quality1Month",
-                elementType: "input",
-                displayLabelID: "QUALITY_1_MONTH",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "quality1Month",
-                ngChangeEventName: "dataModified",
-            },
-             {
-                 id: "overall3Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_3_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall3Month",
-                 ngChangeEventName: "dataModified",
-             },
-             {
-                id: "delivery3Month",
-                elementType: "input",
-                displayLabelID: "DELIVERY_3_MONTH_AVG",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "delivery3Month",
-                ngChangeEventName: "dataModified",
+                "id":                "delivery1Month",
+                "elementType":       "input",
+                "displayLabelID":    "DELIVERY_1_MONTH",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "delivery1Month",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "quality3Month",
-                elementType: "input",
-                displayLabelID: "QUALITY_3_MONTH_AVG",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "quality3Month",
-                ngChangeEventName: "dataModified",
-            },
-             {
-                 id: "overall6Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_6_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall6Month",
-                 ngChangeEventName: "dataModified",
-             },
-             {
-                id: "delivery6Month",
-                elementType: "input",
-                displayLabelID: "DELIVERY_6_MONTH_AVG",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "delivery6Month",
-                ngChangeEventName: "dataModified",
+                "id":                "quality1Month",
+                "elementType":       "input",
+                "displayLabelID":    "QUALITY_1_MONTH",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "quality1Month",
+                "ngChangeEventName": "dataModified",
             },
             {
-                id: "quality6Month",
-                elementType: "input",
-                displayLabelID: "QUALITY_6_MONTH_AVG",
-                isVisible: true,
-                isReadOnly: true,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "currentRating",
-                bindValue: "quality6Month",
-                ngChangeEventName: "dataModified",
-            }, 
-             {
-                 id: "overall12Month",
-                 elementType: "input",
-                 displayLabelID: "OVERALL_12_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "overall12Month",
-                 ngChangeEventName: "dataModified",
-             },
-             {
-                 id: "delivery12Month",
-                 elementType: "input",
-                 displayLabelID: "DELIVERY_12_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "delivery12Month",
-                 ngChangeEventName: "dataModified",
-             },
-              {
-                 id: "quality12Month",
-                 elementType: "input",
-                 displayLabelID: "QUALITY_12_MONTH_AVG",
-                 isVisible: true,
-                 isReadOnly: true,
-                 isRequired: false,
-                 drawRedBorder: false,
-                 dataSourceName: "currentRating",
-                 bindValue: "quality12Month",
-                 ngChangeEventName: "dataModified",
-             } 
-         ];
+                "id":                "overall3Month",
+                "elementType":       "input",
+                "displayLabelID":    "OVERALL_3_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "overall3Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "delivery3Month",
+                "elementType":       "input",
+                "displayLabelID":    "DELIVERY_3_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "delivery3Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "quality3Month",
+                "elementType":       "input",
+                "displayLabelID":    "QUALITY_3_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "quality3Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "overall6Month",
+                "elementType":       "input",
+                "displayLabelID":    "OVERALL_6_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "overall6Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "delivery6Month",
+                "elementType":       "input",
+                "displayLabelID":    "DELIVERY_6_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "delivery6Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "quality6Month",
+                "elementType":       "input",
+                "displayLabelID":    "QUALITY_6_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "quality6Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "overall12Month",
+                "elementType":       "input",
+                "displayLabelID":    "OVERALL_12_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "overall12Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "delivery12Month",
+                "elementType":       "input",
+                "displayLabelID":    "DELIVERY_12_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "delivery12Month",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "quality12Month",
+                "elementType":       "input",
+                "displayLabelID":    "QUALITY_12_MONTH_AVG",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "currentRating",
+                "bindValue":         "quality12Month",
+                "ngChangeEventName": "dataModified",
+            }
+        ];
+        this.ratingGoals = [
+            {
+                "id":                "VNumberGoal",
+                "elementType":       "number",
+                "displayLabelID":    "NUMERIC",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "orignalSmRecord",
+                "bindValue":         "vnumberGoal",
+                "ngChangeEventName": "dataModified",
+            },
+            {
+                "id":                "VPercentGoal",
+                "elementType":       "number",
+                "displayLabelID":    "PCT_IMPROVEMENT",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "orignalSmRecord",
+                "bindValue":         "vpercentGoal",
+                "ngChangeEventName": "dataModified",
+            },
+        ];
     }
 
-    dataModified(){
+    dataModified() {
         this.domain.dataEdited = true;
     }
 
     loadUILayout() {
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [this.criticalView, this.ratingSummary, this.adminDrawerView];
+        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
         this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.applyMenuItemAccess();
     }
 
-    loadSMCurrentRatingData() {   
-        this.loadUILayout();      
-        if(this.suppliermasterSelectedRow){
-            this.loadCurrentRatings();             
+    loadSMCurrentRatingData() {
+        this.loadUILayout();
+        if (this.suppliermasterSelectedRow) {
+            this.loadCurrentRatings();
         }
     }
 
     loadCurrentRatings() {
         $log.info("loadCurrentRatings: " + this.suppliermasterSelectedRow.activateSupplierBySiteCode);
         let params = {
-            loginId : this.userData.loginId,
-            supplierNumber : this.domain.currentSupplierNumber,
-            siteCode : this.domain.getCurrentSiteCode()? this.domain.getCurrentSiteCode(): null,            
-            businessUnit : this.domain.supplierBusinessUnit,
-            masterBusinessUnit : this.userData.masterBusinessUnit,
-            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false
-        }
+            "loginId":                  this.userData.loginId,
+            "supplierNumber":           this.domain.currentSupplierNumber,
+            "siteCode":                 this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
+            "businessUnit":             this.domain.supplierBusinessUnit,
+            "masterBusinessUnit":       this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+        };
         // TODO this is not the correct manageSupplierBySiteCode. Should come from supplierBusinessUnit, not user
         this.currentRating = {};
         this.smCurrentRatingService.getCurrentRating(params)
@@ -345,10 +402,11 @@ class SmCurrentRatingController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    angular.element("#warningMess").modal("show");                   
-                }else{
+                    angular.element("#warningMess").modal("show");
+                } else {
                     this.currentRating = data;
-                    this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView); 
+                    this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                    this.loadGVendor();
                 }
             });
     }
@@ -356,7 +414,7 @@ class SmCurrentRatingController extends SupplierMasterController {
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
@@ -364,10 +422,125 @@ class SmCurrentRatingController extends SupplierMasterController {
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.isSmCommodityViewOnly = true;
-        let combinedArrayOfAllSection = [this.criticalView, this.ratingSummary, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection); 
+        let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
+    loadGVendor() {
+        let gVendorRequestDto = {
+            "vnumber":      this.domain.currentSupplierNumber,
+            "businessUnit": this.domain.supplierBusinessUnit
+        };
+        this.dataService.getGVendor(gVendorRequestDto)
+            .then(data => {
+                //this.orignalSmRecord = {};
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.orignalSmRecord = angular.copy(data.data);
+                    this.assignViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals);
+                }
+            });
+    }
+
+    cancelClick() {
+        this.loadCurrentRatings();
+        this.domain.dataEdited = false;
+    }
+
+    saveData() {
+        let smRecordParms = {
+            "supplierType":             this.orignalSmRecord.supplierType,
+            "srCategory":               this.orignalSmRecord.srCategory,
+            "vnumber":                  this.orignalSmRecord.vnumber,
+            "vname":                    this.orignalSmRecord.vname,
+            "vstatus":                  this.orignalSmRecord.vstatus,
+            "mrp_Status":               this.orignalSmRecord.mrp_Status,
+            "parentVNumber":            this.orignalSmRecord.parentVNumber,
+            "poYrToDateAmt":            this.orignalSmRecord.poYrToDateAmt,
+            "prevsYrPoTotalAmt":        this.orignalSmRecord.prevsYrPoTotalAmt,
+            "subtierType":              this.orignalSmRecord.subtierType,
+            "appliesToFracas":          this.orignalSmRecord.appliesToFracas,
+            "toolMfgOnly":              this.orignalSmRecord.toolMfgOnly,
+            "isSmUpdating":             "T",
+            "isSmCreating":             "F",
+            "isCommentsRevised":        "F",
+            "supplierMtsn":             this.orignalSmRecord.supplierMtsn ? this.orignalSmRecord.supplierMtsn : 0,
+            "attachmentGrp":            this.orignalSmRecord.attachmentGrp ? this.orignalSmRecord.attachmentGrp : 0,
+            "vtype":                    this.orignalSmRecord.vtype,
+            "pymntYrToDateAmt":         this.orignalSmRecord.paymentYearToDate,
+            "businessUnit":             this.orignalSmRecord.businessUnit,
+            "fromHost":                 this.orignalSmRecord.fromHost,
+            "rstatus":                  this.orignalSmRecord.rstatus,
+            "supplierStatus":           this.orignalSmRecord.supplierStatus,
+            "comments":                 this.orignalSmRecord.comments,
+            "vpercentGoal":             this.orignalSmRecord.vpercentGoal,
+            "vnumberGoal":              this.orignalSmRecord.vnumberGoal,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
+            "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode
+        };
+
+        this.smCurrentRatingService.saveSmGeneral(smRecordParms)
+            .then(data => {
+                $log.info('Received: ', data);
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.loadCurrentRatings();
+                    this.domain.dataEdited = false;
+                }
+            });
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if (event) {
+                    //Need to show warning when user wants to navigate to different screen without creating a DM
+                    if (this.domain.dataEdited) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    if (this.goingToStateWithoutSaving) {
+                                        this.domain.dataEdited = false;
+                                        this.domain.isCreating = false;
+                                        this.cancelClick();
+                                        this.$state.go(this.goingToStateWithoutSaving, {});
+                                    }
+                                }
+                            });
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default SmCurrentRatingController;

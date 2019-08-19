@@ -1,4 +1,4 @@
-// LINT_TAG D62C91D9A435F873D278F77A971605C8DF8DDB068BB17DB377656A3220D65BCC
+// LINT_TAG E5FA03DF326E518CB0C3BCF37F7CFEF5A3EC8E9663E666510B4D630C3C58D88F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -615,8 +615,7 @@ class DmParentDocumentController extends dmEvaluationController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false,
-            'useDmTemplate':       false
+            "viewingDoc":          false
         };
         this.setupAttachBars(this.commentAttachmentSetting);
     }
